@@ -1,0 +1,26 @@
+{
+  "title": "A frame for a mirror",
+  "solve": 5,
+  "slides": [{
+    "kind": "problem",
+    "id": "mirror",
+    "title": "A rectangular border",
+    "body": ["A one-tile-wide rectangular frame measures eight tiles across and five tiles high, including all four corners."],
+    "parts": [
+      {
+        "id": "purchase",
+        "prompt": "How many tiles go around the mirror?",
+        "fields": [{"id": "total", "type": "number", "label": "Order size", "key": 22, "unit": "tiles"}],
+        "hint": "Draw the two full horizontal runs first.",
+        "review": [{"label": "A corner shared by two runs", "target": "border/turn"}],
+        "solution": "Two rows of eight use sixteen. Each vertical gap needs three more, so order twenty-two. Checking by area gives forty minus eighteen."
+      },
+      {
+        "id": "proof",
+        "prompt": "Show how to count each tile once. Use a sketch or a short explanation.",
+        "fields": [{"id": "method", "type": "sketch", "label": "Counting plan", "rubric": "Assign all four corners to exactly one run apiece. Check that there are no gaps."}],
+        "solution": "Color the whole top and bottom rows. A different color can cover both side strips between those rows. No tile gets both colors."
+      }
+    ]
+  }]
+}

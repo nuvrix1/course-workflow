@@ -1,0 +1,11 @@
+{
+  "kind": "board",
+  "id": "forecast",
+  "title": "A stockroom estimate",
+  "alt": "The counts on several shelves are combined and adjusted for breakage.",
+  "cues": [
+    {"id": "shelves", "say": "A store has three shelves of eight jars each. How many jars could you send out?", "write": "Three shelves of eight jars", "at": "three", "predict": true},
+    {"id": "count", "say": "Each shelf contributes eight. Three times eight gives twenty four jars.", "formula": "3 \\times 8 = 24", "at": "three", "keep": 1},
+    {"id": "breakage", "say": "Two jars are cracked. Subtract two from the count. That leaves twenty two good jars.", "formula": "24 - 2 = 22", "at": "subtract", "keep": 1}
+  ]
+}

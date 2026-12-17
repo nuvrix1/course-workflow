@@ -7,6 +7,21 @@ description: Convert teaching materials into a course website or review an exist
 
 Identify the task a learner should complete independently. Work backward to the decision the task requires and the experience that prepares the learner to make it.
 
+## Work from a clean checkout
+
+The conversion toolkit ships with a local compiler and a fictional course. From the repository root run the following commands. In an installed environment the equivalent command is `courseflow`. If only this skill was copied, use the independent planning guide and inspection tools until the toolkit is available.
+
+```sh
+python -B -m courseflow init ../project
+python -B -m courseflow route ../project corners --details
+python -B -m courseflow build ../project ../site
+python -B -m courseflow check ../site
+```
+
+Replace the starter records with the authorized material. Read the format and production guides in the toolkit's docs directory as needed. Keep private source inventories, generated websites and readings outside the source tree. For an existing site, start with the review commands and avoid overwriting a supplied project.
+
+Use `index` once per changed source set. Select a bounded `packet` for one decision. Keep stable slide and response IDs. Work on a single activity file, using `board` for regular calculations, `film` for special motion and `bank` for a spreadsheet of checked problems. Use the workbook template for live CSV inclusions. Build a silent rehearsal before using the local speech renderer. Check the result with `timeline`, `coverage` and the browser tests. Reuse the private cache between edits. Reserve model work for explanations, misconceptions, original problems and decisions a deterministic check cannot make.
+
 ## Set the scope
 
 - **Plan or review** a route through an existing course. Record the source, the decision to make, a concrete difficulty and a way to verify the proposed repair. Keep review work separate from edits.

@@ -1,0 +1,91 @@
+# Verify a course and the toolkit
+
+Use a fresh checkout. Run commands from its root, with work and output in sibling directories. The standard library handles the build, core tests, clean reproduction and scale tests. Python 3.10 or newer with SQLite is required. Use a recent browser with JavaScript, native MathML and SVG for the full player.
+
+## Check the compiler
+
+```sh
+python -B -m unittest discover -s tests
+node --test tests/calculator.test.cjs
+python -B -m courseflow demo ../rehearsal --strict
+python -B -m courseflow check ../rehearsal
+python -B -m courseflow timeline ../rehearsal calibration deadline
+```
+
+Node 20 or newer runs the standalone arithmetic tests without an npm install. Install Pillow to include the optional raster and metadata test. Install `lxml` from `requirements.txt` for the additional static tracer.
+
+```sh
+python -B convert-course/scripts/trace_unit.py ../rehearsal/outline.csv calibration --details
+python -B convert-course/scripts/cue_sheet.py ../rehearsal/media/calibration--deadline.vtt
+```
+
+For an authored course, start with `lint` and [source reconciliation](production.md#reconcile-sources-and-keys). Follow one complete lesson and its first transfer problem. Check the source conditions, alternatives, units, keys and hint targets. Recalculate at least one answer with a different method. Replace provisional keys with self-check criteria when needed. Check every shared assignment from each of its contributing units.
+
+The builder checks the site before replacing an earlier edition. The separate `check` command reopens all files without using the cache. It checks hashes, links, fragments, media paths, slide and print identities, caption copies, timeline ordering and PCM duration. In a strict build a pacing or narration warning stops publication. Review the actual result in addition to running the checks.
+
+## Exercise the browser
+
+Install the optional test tools and engines once. A hosted Linux test runner may need additional browser libraries.
+
+```sh
+python -m pip install "playwright>=1.55,<2"
+python -m playwright install chromium firefox webkit
+python -B tools/browser_check.py ../rehearsal --http
+python -B tools/learner_check.py ../rehearsal --silent
+```
+
+Use the voiced edition for final acceptance. Build from a [reading pack or local speech model](narration.md). Repeat the following with `--engine firefox` and `--engine webkit`.
+
+```sh
+python -B tools/browser_check.py ../basin --engine chromium
+python -B tools/browser_check.py ../basin --engine chromium --http
+python -B tools/learner_check.py ../basin --engine chromium
+```
+
+The layout sweep accepts other courses. It measures six viewport sizes and inspects the positions of labels after timed actions settle. It checks caption clearance, board shape, overflow and menu selection. The walkthrough uses the demo's IDs and known answers. Adapt the scripted path for your own content. Both scripts use isolated headless contexts and block requests outside the site. They take no screenshots or recordings.
+
+| Case | What to inspect |
+|---|---|
+| Water clock | Stop on the prediction. Seek forward and back through a reveal. Try a transcript jump while playing and while paused. Change speed and captions. |
+| Valve change | Compare the level on each side of the join. Check the grouped subtraction, clock origin, slope and units. Make a sketch and reload. |
+| Inspections | Try just before, on and just after an observation. Use a shared assignment link. Check that optional help returns to a saved draft. |
+| Calibration | Compare two compatible rates on the test stand. Reverse an endpoint, submit, repair it and inspect the previous attempt. Check a departure between scheduled times. |
+| Accessibility | Use keyboard navigation and reduced motion. Check zoom, a narrow screen, a two-line caption, chart values, the printed lesson, written alternatives and storage failure. |
+
+Inspect focus, color contrast, spoken and printed notation, pronunciation, audio quality and the meaning of intermediate drawings. Position tests cannot determine whether a diagram misleads. Ask a fresh learner to solve the last question without your help. Record any unexpected reasoning separately from software defects.
+
+## Reproduce from a new subject
+
+```sh
+python -B tools/clean_course.py
+python -B tools/clean_course.py ../source.zip --keep ../independent
+python -B tools/clean_course.py ../source.zip --voice ../course-assets
+```
+
+The first command needs only the checkout. The others accept a **trusted local source archive** from the step below. A disposable workspace with an empty home runs the CLI under isolated Python. A Python audit hook rejects socket operations in the build subprocesses. The audit hook checks dependencies. Only run trusted code. The ordinary test also disables installed site packages. The voiced variant needs the speech dependencies and verified assets. Use `--python` with an absolute interpreter path to check a different Python installation.
+
+The test writes new source files and a fresh signal-chain course without copying the example activities. It indexes, selects, converts a CSV, checks coverage, builds twice, audits and packs. A private canary must stay out of the packet and site. The second build must write zero changed payload files.
+
+## Test scale and reuse
+
+```sh
+python -B tools/source_scale.py --files 1000 --rows 151
+python -B tools/scale.py --units 1000 --problems 16 --compare
+```
+
+The source test creates 1,001 fictional documents including a duplicate. It verifies bounded selection, stable source IDs and re-extraction of only the changed file. The production test creates 3,000 activities with 36,000 response fields. It checks a cold build, an unchanged build, a single hint edit and an independent build of the edited course. The inventory after that edit must match the independent build. The fixtures use temporary disk space. They make no model calls. Use smaller counts for a quick check.
+
+## Review a local release
+
+```sh
+python -B tools/release.py --strict
+python -B tools/release.py --strict --source-zip ../source.zip
+python -B tools/release.py --verify ../source.zip
+python -B -m courseflow check ../basin
+python -B -m courseflow pack ../basin ../demo.zip
+```
+
+1. Read the [privacy and license review](rights.md). Review all changes, including examples, comments, IDs, file paths and permissions to distribute. Use only reviewed text files. Keep private records, generated media, models and credentials out of the checkout.
+2. Maintain explicit entries for reviewed files in `.gitignore`. The source packer uses this allowlist, checks text and local documentation links, normalizes ZIP metadata and verifies each member after writing. Strict mode flags unlisted workspace files, including build and interpreter caches. Run it in a clean checkout. Generate wheels in a disposable copy.
+3. Keep the source archive separate from the optional synthetic reading pack and the playable site. Inspect every archive, including licenses, metadata and visible content. A real course site or reading pack may contain protected material even when the source toolkit is safe to distribute.
+4. Test from the archive on a fresh path. Compare an offline `--takes` build to the approved site. Check the package hashes again after moving them. The commands here perform no publication.

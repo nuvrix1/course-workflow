@@ -1,0 +1,74 @@
+{
+  "title": "Changing one part of the reporting rule",
+  "slides": [
+    {
+      "id": "strict",
+      "title": "A strict alarm threshold",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "rule",
+          "prompt": "The tank still starts at 4 L. This watch reports high only when the tank holds more than 14 L. A reading of exactly 14 L is low. Minute four is low and minute six is high. How does that affect the endpoints?",
+          "fields": [
+            {
+              "id": "lower",
+              "type": "select",
+              "label": "Five thirds of a liter per minute",
+              "choices": {
+                "include": "Allowed",
+                "exclude": "Excluded"
+              },
+              "key": "exclude"
+            },
+            {
+              "id": "upper",
+              "type": "select",
+              "label": "Five halves of a liter per minute",
+              "choices": {
+                "include": "Allowed",
+                "exclude": "Excluded"
+              },
+              "key": "include"
+            }
+          ],
+          "solution": "At five thirds, minute six has exactly fourteen liters, which now counts as low. At five halves, minute four has exactly fourteen liters and minute six is above it. Only the latter fits.",
+          "hint": "Run each proposed setting to the inspection where equality occurs.",
+          "review": [
+            {
+              "target": "calibration/direct/early",
+              "label": "Translating a reading"
+            }
+          ],
+          "note": "Reasoning (optional)"
+        }
+      ]
+    },
+    {
+      "id": "spills",
+      "title": "A full tank before the second check",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "spill",
+          "prompt": "Suppose the tank can hold at most thirteen liters. Could the original watch have logged the second reading at or above fourteen liters?",
+          "fields": [
+            {
+              "id": "possible",
+              "type": "choice",
+              "label": "Log consistent with capacity",
+              "choices": {
+                "yes": "Yes, with a sufficiently fast inlet.",
+                "no": "No, even with a fast inlet.",
+                "time": "Only if the inspection was late."
+              },
+              "key": "no"
+            }
+          ],
+          "solution": "The maximum amount that can remain is thirteen liters. Further inflow spills. The log and capacity cannot both be correct.",
+          "note": "Reasoning (optional)"
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}

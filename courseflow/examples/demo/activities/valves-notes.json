@@ -1,0 +1,24 @@
+{
+  "title": "Joining two intervals",
+  "slides": [
+    {
+      "id": "join",
+      "title": "The water at the switching instant",
+      "kind": "reading",
+      "body": [
+        "Let \\(b\\) be the time when a valve is turned. If the first net rate is \\(p\\), the amount at that instant is \\(V_b=V_0+pb\\).",
+        "Turning the valve changes the flow rate. As long as nobody dumps water into the tank or removes a bucket all at once, the amount stays continuous. The new line starts at the end of the old one."
+      ]
+    },
+    {
+      "id": "second",
+      "title": "The second clock",
+      "kind": "reading",
+      "body": [
+        "With a new net rate \\(q\\), the amount after the turn is \\(V=V_b+q(t-b)\\). Read \\(t-b\\) as the time spent at the new setting.",
+        "Test any answer by putting the switch time back into the second expression. It must give the amount at the switch. Check that the result is physically possible and the tank has not emptied or overflowed."
+      ]
+    }
+  ],
+  "solve": 0
+}

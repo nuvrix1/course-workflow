@@ -1,0 +1,72 @@
+{
+  "contentNotice": "The original Lantern Basin text, illustrations and synthetic readings are offered under the MIT License in LICENSE.txt to the extent rights apply. Third-party resources keep their own terms.",
+  "edition": "first",
+  "id": "lantern-basin",
+  "pronounce": {
+    "deckhand": "deck hand"
+  },
+  "schema": 1,
+  "sections": [
+    {
+      "id": "water",
+      "title": "Water clocks",
+      "units": [
+        {
+          "checkpoint": "flow-check",
+          "goal": "Use the difference between inlet and outlet rates to predict a trip time.",
+          "homework": "gauges",
+          "id": "flow",
+          "notes": "flow-notes",
+          "prelecture": "flow",
+          "title": "Reading a water clock"
+        },
+        {
+          "checkpoint": "valves-check",
+          "goal": "Join two constant-rate intervals without losing the water already in the tank.",
+          "homework": "watch",
+          "id": "valves",
+          "notes": "valves-notes",
+          "prelecture": "valves",
+          "requires": [
+            "flow"
+          ],
+          "title": "A change of valves"
+        }
+      ]
+    },
+    {
+      "id": "service",
+      "title": "On watch",
+      "units": [
+        {
+          "checkpoint": "rounds-check",
+          "goal": "Separate the moment of crossing from the first inspection that detects it.",
+          "homework": "watch",
+          "id": "rounds",
+          "notes": "rounds-notes",
+          "practice": [
+            "patrol"
+          ],
+          "prelecture": "rounds",
+          "requires": [
+            "valves"
+          ],
+          "title": "Inspections at fixed intervals"
+        },
+        {
+          "checkpoint": "calibration-check",
+          "goal": "Translate inspection evidence into rate bounds and test a proposed departure time.",
+          "homework": "dispatch",
+          "id": "calibration",
+          "notes": "calibration-notes",
+          "prelecture": "calibration",
+          "requires": [
+            "rounds"
+          ],
+          "title": "Calibrating a hidden flow"
+        }
+      ]
+    }
+  ],
+  "title": "Lantern Basin operations"
+}

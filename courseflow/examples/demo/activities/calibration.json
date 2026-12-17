@@ -1,0 +1,2394 @@
+{
+  "title": "Calibrating a hidden flow",
+  "slides": [
+    {
+      "id": "round",
+      "title": "The first high report",
+      "kind": "film",
+      "scene": {
+        "alt": "A vertical tank with a mark at fourteen liters. A clock measures minutes from the opening of the inlet.",
+        "items": {
+          "tank": {
+            "type": "box",
+            "at": [
+              145,
+              92
+            ],
+            "size": [
+              276,
+              400
+            ],
+            "fill": "white",
+            "color": "ink",
+            "width": 3
+          },
+          "water": {
+            "type": "box",
+            "at": [
+              149,
+              412
+            ],
+            "size": [
+              268,
+              76
+            ],
+            "fill": "#aed8f7",
+            "color": "none",
+            "width": 3
+          },
+          "rule": {
+            "type": "line",
+            "at": [
+              121,
+              212
+            ],
+            "to": [
+              454,
+              212
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "mark": {
+            "type": "text",
+            "at": [
+              511,
+              212
+            ],
+            "text": "14 L",
+            "size": 32,
+            "color": "red"
+          },
+          "base": {
+            "type": "line",
+            "at": [
+              110,
+              412
+            ],
+            "to": [
+              177,
+              412
+            ],
+            "color": "blue",
+            "width": 3
+          },
+          "initial": {
+            "type": "text",
+            "at": [
+              70,
+              412
+            ],
+            "text": "4 L",
+            "size": 30,
+            "color": "blue"
+          },
+          "variable": {
+            "type": "text",
+            "at": [
+              277,
+              46
+            ],
+            "text": "Unknown net rate",
+            "size": 33,
+            "color": "ink"
+          },
+          "time": {
+            "type": "box",
+            "at": [
+              575,
+              272
+            ],
+            "size": [
+              280,
+              114
+            ],
+            "fill": "#eff3f7",
+            "color": "gray",
+            "width": 3
+          },
+          "face": {
+            "type": "text",
+            "at": [
+              715,
+              225
+            ],
+            "text": "Clock (min)",
+            "size": 29,
+            "color": "ink"
+          },
+          "zero": {
+            "type": "text",
+            "at": [
+              715,
+              328
+            ],
+            "text": "0",
+            "size": 58,
+            "color": "ink"
+          },
+          "four": {
+            "type": "text",
+            "at": [
+              715,
+              328
+            ],
+            "text": "4",
+            "size": 58,
+            "color": "ink"
+          },
+          "six": {
+            "type": "text",
+            "at": [
+              715,
+              328
+            ],
+            "text": "6",
+            "size": 58,
+            "color": "ink"
+          },
+          "early": {
+            "type": "text",
+            "at": [
+              714,
+              442
+            ],
+            "text": "Below the mark",
+            "size": 32,
+            "color": "gold"
+          },
+          "late": {
+            "type": "text",
+            "at": [
+              714,
+              442
+            ],
+            "text": "At or above",
+            "size": 32,
+            "color": "green"
+          }
+        },
+        "start": [
+          "tank",
+          "water",
+          "rule",
+          "mark",
+          "base",
+          "initial",
+          "variable",
+          "time",
+          "face",
+          "zero"
+        ]
+      },
+      "cues": [
+        {
+          "id": "start",
+          "label": "A missing dial",
+          "say": "At Lantern Basin, the scale on the inlet dial has worn away. We can leave the handle in one position, but we cannot read the rate. We need to know how quickly this tank will fill.",
+          "events": [],
+          "speed": 0.78
+        },
+        {
+          "id": "known",
+          "label": "What the watch knows",
+          "say": "We do know the tank starts with four liters. The red mark is at fourteen. The watch records just one thing each time someone looks. Has the water reached the mark?",
+          "events": [
+            {
+              "at": "four",
+              "mark": [
+                "initial"
+              ]
+            },
+            {
+              "at": "fourteen",
+              "mark": [
+                "mark"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "rule",
+          "label": "The test conditions",
+          "say": "For this run the drain stays shut. The inlet delivers a constant amount per minute. Nothing spills. That last condition matters. Every liter we put in stays in the tank.",
+          "events": [
+            {
+              "at": "constant",
+              "focus": [
+                "variable"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "checks",
+          "label": "The two log entries",
+          "say": "After four minutes the reading is low. At six minutes it is high. That includes a reading exactly on the mark.",
+          "events": [
+            {
+              "at": "four",
+              "show": [
+                "four"
+              ],
+              "hide": [
+                "zero"
+              ],
+              "frame": {
+                "water": [
+                  149,
+                  258,
+                  268,
+                  230
+                ]
+              },
+              "ms": 900
+            },
+            {
+              "at": "low",
+              "show": [
+                "early"
+              ]
+            },
+            {
+              "at": "six",
+              "show": [
+                "six"
+              ],
+              "hide": [
+                "four",
+                "early"
+              ],
+              "frame": {
+                "water": [
+                  149,
+                  183,
+                  268,
+                  305
+                ]
+              },
+              "ms": 740
+            },
+            {
+              "at": "high",
+              "show": [
+                "late"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "claim",
+          "label": "A proposed answer",
+          "say": "A mechanic takes the ten liters we needed and divides by six minutes. That gives a perfectly reasonable rate. But is it the only rate the log allows?",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "plan",
+          "label": "What we can test",
+          "say": "We could settle that with one more measurement. Instead, let us see how much of the answer is already in these two entries. Try two different settings and compare the entries in the log.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "paths",
+      "title": "Two runs with the same log",
+      "kind": "film",
+      "scene": {
+        "alt": "An unknown straight water line begins at four liters. Red marks the reporting level. Vertical guides indicate the inspections.",
+        "items": {
+          "first": {
+            "type": "dot",
+            "at": [
+              0,
+              4
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "mark": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                14
+              ],
+              [
+                8,
+                14
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "checka": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                18
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "checkb": {
+            "type": "curve",
+            "points": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                18
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "slow": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                17.333333333333332
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "fast": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                20
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "a": {
+            "type": "dot",
+            "at": [
+              4,
+              10.666666666666666
+            ],
+            "r": 9,
+            "color": "green"
+          },
+          "b": {
+            "type": "dot",
+            "at": [
+              6,
+              14
+            ],
+            "r": 9,
+            "color": "green"
+          },
+          "c": {
+            "type": "dot",
+            "at": [
+              4,
+              12
+            ],
+            "r": 9,
+            "color": "blue"
+          },
+          "d": {
+            "type": "dot",
+            "at": [
+              6,
+              16
+            ],
+            "r": 9,
+            "color": "blue"
+          },
+          "green": {
+            "type": "text",
+            "at": [
+              277,
+              68
+            ],
+            "text": "10 L in 6 min",
+            "size": 35,
+            "color": "green"
+          },
+          "blue": {
+            "type": "text",
+            "at": [
+              706,
+              68
+            ],
+            "text": "10 L in 5 min",
+            "size": 35,
+            "color": "blue"
+          },
+          "name": {
+            "type": "text",
+            "at": [
+              808,
+              225
+            ],
+            "text": "14 L",
+            "size": 25,
+            "color": "red"
+          }
+        },
+        "start": [
+          "first",
+          "mark",
+          "checka",
+          "checkb",
+          "name"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            8,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            20,
+            4
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "axes",
+          "label": "The test on a graph",
+          "say": "Time increases to the right. The height tells us how much water is in the tank, in liters. The broken vertical lines mark the two inspections. Start both runs at the same blue dot.",
+          "events": [
+            {
+              "at": "vertical",
+              "focus": [
+                "checka",
+                "checkb"
+              ]
+            },
+            {
+              "at": "dot",
+              "mark": [
+                "first"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "slow",
+          "label": "A run lasting six minutes",
+          "say": "Try the setting the mechanic suggested. The green line climbs ten liters in six minutes. Follow that line to the first inspection. The water is below the mark. At the second, it is right on the mark.",
+          "events": [
+            {
+              "at": "green",
+              "show": [
+                "green"
+              ],
+              "trace": [
+                "slow"
+              ],
+              "ms": 2400
+            },
+            {
+              "at": "first inspection",
+              "show": [
+                "a"
+              ]
+            },
+            {
+              "at": "at the second",
+              "show": [
+                "b"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "inclusive",
+          "label": "The equality case",
+          "say": "Would the watch call that second reading high? Remember, the reporting rule says at least fourteen liters.",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "accept",
+          "label": "The first run fits",
+          "say": "Yes. Exactly fourteen counts. The green setting is possible, just as the mechanic thought. Now make a small change to that setting.",
+          "events": [
+            {
+              "at": "yes",
+              "mark": [
+                "b"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "fast",
+          "label": "A run lasting five minutes",
+          "say": "Let two liters in every minute. We fill the same gap in five minutes. This blue line climbs more steeply. At minute four it has reached twelve liters. At minute six it has reached sixteen.",
+          "events": [
+            {
+              "at": "two liters",
+              "show": [
+                "blue"
+              ]
+            },
+            {
+              "at": "blue line",
+              "trace": [
+                "fast"
+              ],
+              "ms": 1900
+            },
+            {
+              "at": "twelve",
+              "show": [
+                "c"
+              ]
+            },
+            {
+              "at": "sixteen",
+              "show": [
+                "d"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "same",
+          "label": "What the log keeps",
+          "say": "Both first readings are low. Both second readings are high. The watch gives us exactly the same log for two different rates. So we should be looking for a range.",
+          "events": [
+            {
+              "at": "first readings",
+              "focus": [
+                "a",
+                "c"
+              ]
+            },
+            {
+              "at": "second readings",
+              "focus": [
+                "b",
+                "d"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "faster",
+      "title": "A third dial setting",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "try",
+          "prompt": "Test a rate of 2.5 L/min. The water starts at 4 L and a high reading includes exactly 14 L. Could that setting give the observed low reading at minute four and high reading at minute six?",
+          "fields": [
+            {
+              "id": "fit",
+              "type": "choice",
+              "label": "Compatibility",
+              "choices": {
+                "yes": "Yes, because the second inspection will be high.",
+                "no": "No, because the first inspection would already be high.",
+                "unknown": "Only a third inspection can settle this."
+              },
+              "errors": {
+                "yes": "Check both entries, including equality at the first inspection.",
+                "unknown": "Try calculating the amount at minute four."
+              },
+              "key": "no"
+            }
+          ],
+          "solution": "At minute four the tank contains exactly fourteen liters. That would be a high reading. This setting fails before the second inspection.",
+          "hint": "How much of the original ten liter gap has been filled at minute four?",
+          "review": [
+            {
+              "target": "calibration/paths/inclusive",
+              "label": "The equality rule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "title": "Endpoints of the crossing interval",
+      "kind": "film",
+      "scene": {
+        "alt": "A number line for possible crossing times in minutes. The two inspections are at four and six minutes.",
+        "items": {
+          "axis": {
+            "type": "arrow",
+            "at": [
+              102,
+              315
+            ],
+            "to": [
+              857,
+              315
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "a": {
+            "type": "line",
+            "at": [
+              259,
+              293
+            ],
+            "to": [
+              259,
+              335
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "b": {
+            "type": "line",
+            "at": [
+              701,
+              293
+            ],
+            "to": [
+              701,
+              335
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "left": {
+            "type": "text",
+            "at": [
+              259,
+              378
+            ],
+            "text": "4",
+            "size": 33,
+            "color": "ink"
+          },
+          "right": {
+            "type": "text",
+            "at": [
+              701,
+              378
+            ],
+            "text": "6",
+            "size": 33,
+            "color": "ink"
+          },
+          "scale": {
+            "type": "text",
+            "at": [
+              480,
+              512
+            ],
+            "text": "Crossing time (min)",
+            "size": 32,
+            "color": "ink"
+          },
+          "bar": {
+            "type": "line",
+            "at": [
+              259,
+              315
+            ],
+            "to": [
+              701,
+              315
+            ],
+            "color": "blue",
+            "width": 9
+          },
+          "open": {
+            "type": "circle",
+            "at": [
+              259,
+              315
+            ],
+            "r": 13,
+            "color": "blue",
+            "fill": "white"
+          },
+          "closed": {
+            "type": "circle",
+            "at": [
+              701,
+              315
+            ],
+            "r": 13,
+            "color": "blue"
+          },
+          "a1": {
+            "type": "text",
+            "at": [
+              257,
+              229
+            ],
+            "text": "Low",
+            "size": 32,
+            "color": "gold"
+          },
+          "b1": {
+            "type": "text",
+            "at": [
+              701,
+              229
+            ],
+            "text": "High",
+            "size": 32,
+            "color": "green"
+          },
+          "law": {
+            "type": "math",
+            "at": [
+              480,
+              73
+            ],
+            "text": "4 < T \\le 6",
+            "size": 47,
+            "color": "ink"
+          },
+          "piece": {
+            "type": "circle",
+            "at": [
+              475,
+              315
+            ],
+            "r": 10,
+            "color": "red"
+          }
+        },
+        "start": [
+          "axis",
+          "a",
+          "b",
+          "left",
+          "right",
+          "scale",
+          "a1",
+          "b1"
+        ]
+      },
+      "cues": [
+        {
+          "id": "time",
+          "label": "An unknown time",
+          "say": "Put the rates aside for a moment. Call the actual crossing time capital t. This line is a time line, measured in minutes. A crossing somewhere between the two checks would certainly work.",
+          "events": [
+            {
+              "at": "somewhere",
+              "show": [
+                "piece"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "left",
+          "label": "The early endpoint",
+          "say": "Slide the crossing all the way back to minute four. The water would be right at the mark when the watch looked. The log would say high. That contradicts the first entry.",
+          "events": [
+            {
+              "at": "slide",
+              "move": {
+                "piece": [
+                  -216,
+                  0
+                ]
+              },
+              "ms": 1650
+            },
+            {
+              "at": "contradicts",
+              "mark": [
+                "a1"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "open",
+          "label": "An open circle",
+          "say": "Keep the number four on the line, but leave the circle open. We can get as close as we like from the right. We cannot use four itself.",
+          "events": [
+            {
+              "at": "circle",
+              "show": [
+                "open"
+              ],
+              "hide": [
+                "piece"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "right",
+          "label": "The late endpoint",
+          "say": "Now try the other end. If the water reaches the mark exactly at minute six, is that consistent with the second entry?",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "closed",
+          "label": "A filled circle",
+          "say": "It is. Fill in this circle. We can include six itself, along with everything between four and six. A crossing even a little later would leave the second reading low.",
+          "events": [
+            {
+              "at": "it is",
+              "show": [
+                "closed"
+              ],
+              "answer": true
+            },
+            {
+              "at": "along",
+              "trace": [
+                "bar"
+              ],
+              "ms": 1150
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "write",
+          "label": "Writing both conditions",
+          "say": "Read the two signs slowly. Four is strictly less than the crossing time. The crossing time is less than or equal to six. Those two signs carry the information in both inspections.",
+          "events": [
+            {
+              "at": "four is",
+              "show": [
+                "law"
+              ]
+            },
+            {
+              "at": "strictly",
+              "focus": [
+                "open"
+              ]
+            },
+            {
+              "at": "equal",
+              "focus": [
+                "closed"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "bounds",
+      "title": "Recovering a range of rates",
+      "kind": "film",
+      "scene": {
+        "alt": "A number line for net rates in liters per minute. Tick marks at five thirds and five halves show the two candidate limits.",
+        "items": {
+          "axis": {
+            "type": "arrow",
+            "at": [
+              110,
+              323
+            ],
+            "to": [
+              845,
+              323
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "ta": {
+            "type": "line",
+            "at": [
+              264,
+              308
+            ],
+            "to": [
+              264,
+              339
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "tb": {
+            "type": "line",
+            "at": [
+              696,
+              308
+            ],
+            "to": [
+              696,
+              339
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "caption": {
+            "type": "text",
+            "at": [
+              480,
+              519
+            ],
+            "text": "Net rate (L/min)",
+            "size": 32,
+            "color": "ink"
+          },
+          "av": {
+            "type": "math",
+            "at": [
+              264,
+              405
+            ],
+            "text": "\\frac{5}{3}",
+            "size": 38,
+            "color": "ink"
+          },
+          "bv": {
+            "type": "math",
+            "at": [
+              696,
+              405
+            ],
+            "text": "\\frac{5}{2}",
+            "size": 38,
+            "color": "ink"
+          },
+          "segment": {
+            "type": "line",
+            "at": [
+              264,
+              323
+            ],
+            "to": [
+              696,
+              323
+            ],
+            "color": "blue",
+            "width": 8
+          },
+          "left": {
+            "type": "circle",
+            "at": [
+              264,
+              323
+            ],
+            "r": 12,
+            "color": "blue"
+          },
+          "right": {
+            "type": "circle",
+            "at": [
+              696,
+              323
+            ],
+            "r": 12,
+            "color": "blue",
+            "fill": "white"
+          },
+          "gap": {
+            "type": "math",
+            "at": [
+              480,
+              78
+            ],
+            "text": "r = \\frac{10}{T}",
+            "size": 41,
+            "color": "ink"
+          },
+          "slow": {
+            "type": "math",
+            "at": [
+              729,
+              77
+            ],
+            "text": "\\frac{10}{6}=\\frac{5}{3}",
+            "size": 37,
+            "color": "green"
+          },
+          "fast": {
+            "type": "math",
+            "at": [
+              729,
+              77
+            ],
+            "text": "\\frac{10}{4}=\\frac{5}{2}",
+            "size": 37,
+            "color": "red"
+          },
+          "combined": {
+            "type": "math",
+            "at": [
+              480,
+              83
+            ],
+            "text": "\\frac{5}{3}\\le r <\\frac{5}{2}",
+            "size": 40,
+            "color": "blue"
+          },
+          "l": {
+            "type": "text",
+            "at": [
+              264,
+              229
+            ],
+            "text": "Slow end",
+            "size": 31,
+            "color": "green"
+          },
+          "r": {
+            "type": "text",
+            "at": [
+              696,
+              229
+            ],
+            "text": "Fast end",
+            "size": 31,
+            "color": "red"
+          }
+        },
+        "start": [
+          "axis",
+          "ta",
+          "tb",
+          "caption",
+          "av",
+          "bv"
+        ]
+      },
+      "cues": [
+        {
+          "id": "gap",
+          "label": "One fixed gap",
+          "say": "Our crossing time is between four and six minutes. The amount we have to gain is fixed at ten liters. So the rate, in liters per minute, is ten divided by the crossing time.",
+          "events": [
+            {
+              "at": "rate",
+              "show": [
+                "gap"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "reverse",
+          "label": "Which end is slow",
+          "say": "Here is the point that is easy to miss. We are dividing by the time. Does the longer trip belong at the fast end of this new line, or the slow end?",
+          "events": [
+            {
+              "at": "dividing",
+              "mark": [
+                "gap"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "minimum",
+          "label": "The slowest possible setting",
+          "say": "Use the full six minutes. Spread the ten liters over all six, and you get the slowest rate. Ten divided by six reduces to five thirds of a liter per minute.",
+          "events": [
+            {
+              "at": "spread",
+              "move": {
+                "gap": [
+                  -236,
+                  0
+                ]
+              },
+              "ms": 1350
+            },
+            {
+              "at": "slowest",
+              "show": [
+                "l"
+              ],
+              "answer": true
+            },
+            {
+              "at": "ten divided",
+              "show": [
+                "slow"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "keep",
+          "label": "The long trip is possible",
+          "say": "We tried that setting on the green graph. It fits. So five thirds is included. Put a filled dot above five thirds.",
+          "events": [
+            {
+              "at": "green",
+              "focus": [
+                "slow",
+                "av"
+              ]
+            },
+            {
+              "at": "filled",
+              "show": [
+                "left"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "maximum",
+          "label": "The fast limit",
+          "say": "At the other extreme, suppose we filled the gap in four minutes. That would take ten divided by four, or five halves of a liter per minute. This is the fast end.",
+          "events": [
+            {
+              "at": "other",
+              "hide": [
+                "slow"
+              ]
+            },
+            {
+              "at": "ten divided",
+              "show": [
+                "fast"
+              ]
+            },
+            {
+              "at": "fast end",
+              "show": [
+                "r"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "exclude",
+          "label": "Test the limit",
+          "say": "Five halves is exactly the setting that failed the first inspection. So we leave this circle open. Any faster setting would also fail that first check.",
+          "events": [
+            {
+              "at": "five halves",
+              "focus": [
+                "fast",
+                "bv"
+              ]
+            },
+            {
+              "at": "open",
+              "show": [
+                "right"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "read",
+          "label": "Reading the rate interval",
+          "say": "Draw the part of the line that survives both tests. The rate is at least five thirds, and strictly less than five halves, in liters per minute. Notice where the filled circle went when we changed from time to rate.",
+          "events": [
+            {
+              "at": "draw",
+              "trace": [
+                "segment"
+              ],
+              "hide": [
+                "gap",
+                "fast"
+              ]
+            },
+            {
+              "at": "at least",
+              "show": [
+                "combined"
+              ]
+            },
+            {
+              "at": "filled",
+              "focus": [
+                "left"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "select",
+      "title": "Checking rates near a boundary",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "bounds",
+          "prompt": "Use the same four liter start, fourteen liter mark and checks at minutes four and six. Which rates could have produced the log?",
+          "fields": [
+            {
+              "id": "rates",
+              "type": "multi",
+              "label": "Select every compatible rate.",
+              "choices": {
+                "smaller": "1.6 L/min",
+                "lower": "5/3 L/min",
+                "middle": "2 L/min",
+                "almost": "2.49 L/min",
+                "upper": "2.5 L/min"
+              },
+              "errors": {
+                "smaller": "Check whether the complete ten liter gap is filled by minute six.",
+                "upper": "Test the rule at minute four."
+              },
+              "key": [
+                "lower",
+                "middle",
+                "almost"
+              ]
+            }
+          ],
+          "solution": "The lower endpoint \\(5/3\\) is allowed. Both 2 and 2.49 fall inside. At 1.6 the second check is low. At 2.5 the first check is high.",
+          "hint": "Multiply each rate by four and by six. Compare each result with the gap.",
+          "note": "Reasoning (optional)"
+        }
+      ]
+    },
+    {
+      "id": "direct",
+      "title": "A check using the readings",
+      "kind": "film",
+      "scene": {
+        "alt": "Two log entries, one below the mark and one at or above it. The equations keep the liters already present separate from the new water.",
+        "items": {
+          "top": {
+            "type": "text",
+            "at": [
+              267,
+              161
+            ],
+            "text": "Minute 4",
+            "size": 32,
+            "color": "gold"
+          },
+          "bottom": {
+            "type": "text",
+            "at": [
+              706,
+              161
+            ],
+            "text": "Minute 6",
+            "size": 32,
+            "color": "green"
+          },
+          "first": {
+            "type": "text",
+            "at": [
+              267,
+              219
+            ],
+            "text": "Below 14 L",
+            "size": 27,
+            "color": "gold"
+          },
+          "last": {
+            "type": "text",
+            "at": [
+              706,
+              219
+            ],
+            "text": "At least 14 L",
+            "size": 27,
+            "color": "green"
+          },
+          "start": {
+            "type": "math",
+            "at": [
+              480,
+              61
+            ],
+            "text": "V=4+rt",
+            "size": 42,
+            "color": "ink"
+          },
+          "a": {
+            "type": "math",
+            "at": [
+              267,
+              304
+            ],
+            "text": "4+4r<14",
+            "size": 39,
+            "color": "ink"
+          },
+          "b": {
+            "type": "math",
+            "at": [
+              706,
+              304
+            ],
+            "text": "4+6r\\ge14",
+            "size": 39,
+            "color": "ink"
+          },
+          "aa": {
+            "type": "math",
+            "at": [
+              267,
+              385
+            ],
+            "text": "4r<10",
+            "size": 39,
+            "color": "ink"
+          },
+          "bb": {
+            "type": "math",
+            "at": [
+              706,
+              385
+            ],
+            "text": "6r\\ge10",
+            "size": 39,
+            "color": "ink"
+          },
+          "aaa": {
+            "type": "math",
+            "at": [
+              267,
+              491
+            ],
+            "text": "r<\\frac{5}{2}",
+            "size": 36,
+            "color": "blue"
+          },
+          "bbb": {
+            "type": "math",
+            "at": [
+              706,
+              491
+            ],
+            "text": "r\\ge\\frac{5}{3}",
+            "size": 36,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "top",
+          "bottom",
+          "first",
+          "last"
+        ]
+      },
+      "cues": [
+        {
+          "id": "reverse",
+          "label": "Going straight to the log",
+          "say": "Here is a second way to check the answer. Use the amount in the tank at each inspection. We will never have to solve for the crossing time. Start with the four liters already in the tank. Add the rate times the elapsed time.",
+          "events": [
+            {
+              "at": "start with",
+              "show": [
+                "start"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "early",
+          "label": "The low reading",
+          "say": "Put in four minutes. Four liters to start, plus four times the rate, must be less than fourteen liters. The first four measures water. The other four measures time.",
+          "events": [
+            {
+              "at": "put in",
+              "focus": [
+                "top"
+              ]
+            },
+            {
+              "at": "four liters",
+              "show": [
+                "a"
+              ]
+            },
+            {
+              "at": "less than",
+              "focus": [
+                "first"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "late",
+          "label": "The high reading",
+          "say": "Now put in six minutes. We start with the same four liters. Add six times the rate. This amount has to be greater than or equal to fourteen liters. The equality belongs with the high reading.",
+          "events": [
+            {
+              "at": "six minutes",
+              "focus": [
+                "bottom"
+              ]
+            },
+            {
+              "at": "four liters",
+              "show": [
+                "b"
+              ]
+            },
+            {
+              "at": "greater",
+              "focus": [
+                "last"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "simplify",
+          "label": "Removing the starting water",
+          "say": "Subtract the initial four liters on both sides of each comparison. On the left we have four times the rate, less than ten. On the right we have six times the rate, at least ten.",
+          "events": [
+            {
+              "at": "subtract",
+              "focus": [
+                "a",
+                "b"
+              ]
+            },
+            {
+              "at": "on the left",
+              "show": [
+                "aa"
+              ]
+            },
+            {
+              "at": "on the right",
+              "show": [
+                "bb"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "divide",
+          "label": "Dividing by elapsed time",
+          "say": "Divide the left comparison by four minutes. The rate is less than five halves. Divide the right comparison by six minutes. The rate is at least five thirds. Both times were positive, so both signs stayed where they were.",
+          "events": [
+            {
+              "at": "divide the left",
+              "mark": [
+                "aa"
+              ]
+            },
+            {
+              "at": "less than five",
+              "show": [
+                "aaa"
+              ]
+            },
+            {
+              "at": "divide the right",
+              "mark": [
+                "bb"
+              ]
+            },
+            {
+              "at": "at least five",
+              "show": [
+                "bbb"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "compare",
+          "label": "Matching the two methods",
+          "say": "Notice that the low reading supplied the upper limit on the rate. The high reading supplied the lower limit. The same two limits came out of the time argument. You can use either method to check the other.",
+          "events": [
+            {
+              "at": "upper",
+              "focus": [
+                "aaa"
+              ]
+            },
+            {
+              "at": "lower",
+              "focus": [
+                "bbb"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "bench",
+      "kind": "lab",
+      "title": "A test stand for possible rates",
+      "body": [
+        "Drag the rate until the minute four reading is just below 14 L. Find a second setting that matches the same log. Then change the initial level and repeat. The upper part of a line leaves the plot when it exceeds the scale."
+      ],
+      "lab": {
+        "x": [
+          "Time (min)",
+          0,
+          8,
+          1
+        ],
+        "y": [
+          "Water (L)",
+          0,
+          24,
+          4
+        ],
+        "controls": [
+          {
+            "id": "start",
+            "label": "Initial amount",
+            "min": 1,
+            "max": 8,
+            "step": 0.5,
+            "value": 4,
+            "unit": "L"
+          },
+          {
+            "id": "rate",
+            "label": "Net gain",
+            "min": 1,
+            "max": 3,
+            "step": 0.01,
+            "value": 2,
+            "unit": "L/min"
+          }
+        ],
+        "curves": [
+          {
+            "label": "Water",
+            "expr": "start+rate*x"
+          },
+          {
+            "label": "Switch",
+            "expr": "14"
+          }
+        ],
+        "readings": [
+          {
+            "label": "At 4 min",
+            "expr": "start+rate*4",
+            "unit": "L"
+          },
+          {
+            "label": "At 6 min",
+            "expr": "start+rate*6",
+            "unit": "L"
+          },
+          {
+            "label": "Trip time",
+            "expr": "(14-start)/rate",
+            "unit": "min"
+          }
+        ]
+      }
+    },
+    {
+      "id": "deadline",
+      "title": "A departure deadline",
+      "kind": "film",
+      "scene": {
+        "alt": "The tank starts at four liters again. A new green line marks a target of sixteen liters.",
+        "items": {
+          "vessel": {
+            "type": "box",
+            "at": [
+              111,
+              99
+            ],
+            "size": [
+              308,
+              409
+            ],
+            "fill": "white",
+            "color": "ink",
+            "width": 3
+          },
+          "water": {
+            "type": "box",
+            "at": [
+              115,
+              423
+            ],
+            "size": [
+              300,
+              81
+            ],
+            "fill": "#a9d8ff",
+            "color": "none",
+            "width": 3
+          },
+          "goal": {
+            "type": "line",
+            "at": [
+              80,
+              171
+            ],
+            "to": [
+              460,
+              171
+            ],
+            "color": "green",
+            "width": 4,
+            "dash": true
+          },
+          "label": {
+            "type": "text",
+            "at": [
+              267,
+              131
+            ],
+            "text": "16 L",
+            "size": 33,
+            "color": "green"
+          },
+          "initial": {
+            "type": "text",
+            "at": [
+              278,
+              460
+            ],
+            "text": "4 L",
+            "size": 31,
+            "color": "ink"
+          },
+          "gap": {
+            "type": "text",
+            "at": [
+              695,
+              148
+            ],
+            "text": "12 L to gain",
+            "size": 35,
+            "color": "ink"
+          },
+          "slow": {
+            "type": "math",
+            "at": [
+              702,
+              245
+            ],
+            "text": "r = \\frac{5}{3}",
+            "size": 38,
+            "color": "ink"
+          },
+          "time": {
+            "type": "math",
+            "at": [
+              702,
+              358
+            ],
+            "text": "12 \\div \\frac{5}{3} = \\frac{36}{5}",
+            "size": 37,
+            "color": "ink"
+          },
+          "result": {
+            "type": "text",
+            "at": [
+              695,
+              478
+            ],
+            "text": "7.2 min",
+            "size": 42,
+            "color": "blue",
+            "bold": true
+          }
+        },
+        "start": [
+          "vessel",
+          "water",
+          "goal",
+          "label",
+          "initial"
+        ]
+      },
+      "cues": [
+        {
+          "id": "reset",
+          "label": "A new departure",
+          "say": "Now we have to make a decision. The next ferry needs sixteen liters in the tank. We drain the tank back to four. We keep the inlet at the very same setting as before. Can we promise sixteen liters in seven minutes?",
+          "events": [],
+          "speed": 0.78
+        },
+        {
+          "id": "gap",
+          "label": "The new gap",
+          "say": "The new target is two liters higher. We now have to gain twelve liters. We know a range of rates. Which end of that range should decide what we can promise?",
+          "events": [
+            {
+              "at": "twelve",
+              "show": [
+                "gap"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "worst",
+          "label": "The slow test",
+          "say": "The slowest setting gives the latest arrival. If we allow enough time for that setting, all the faster ones will reach the mark as well. Use five thirds of a liter per minute.",
+          "events": [
+            {
+              "at": "slowest",
+              "focus": [
+                "gap"
+              ]
+            },
+            {
+              "at": "five thirds",
+              "show": [
+                "slow"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "divide",
+          "label": "The longest wait",
+          "say": "Divide twelve liters by five thirds of a liter per minute. Dividing by five thirds multiplies by three fifths. That gives thirty six fifths of a minute.",
+          "events": [
+            {
+              "at": "divide twelve",
+              "show": [
+                "time"
+              ]
+            },
+            {
+              "at": "three fifths",
+              "focus": [
+                "time"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "run",
+          "label": "Testing the promise",
+          "say": "Watch the level at the slow setting. Seven minutes go by. The water is still short of the line. At seven point two minutes, the water just touches it.",
+          "events": [
+            {
+              "at": "watch",
+              "hide": [
+                "initial"
+              ],
+              "frame": {
+                "water": [
+                  115,
+                  178,
+                  300,
+                  326
+                ]
+              },
+              "ms": 3700
+            },
+            {
+              "at": "seven point",
+              "show": [
+                "result"
+              ],
+              "frame": {
+                "water": [
+                  115,
+                  171,
+                  300,
+                  333
+                ]
+              },
+              "answer": true,
+              "ms": 560
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "explain",
+          "label": "Why one example is enough",
+          "say": "That single allowed setting breaks the seven minute promise. You do not have to show that every setting fails. You only need one that can fail. Seven point two minutes is enough if the assumptions continue to hold.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "promise",
+      "title": "A different departure mark",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "guarantee",
+          "prompt": "Use the same range of net rates and start again at 4 L. The new target is 19 L. Which departure guarantee follows from the log?",
+          "fields": [
+            {
+              "id": "bound",
+              "type": "choice",
+              "label": "Earliest guaranteed time",
+              "choices": {
+                "six": "6 min",
+                "eight": "8 min",
+                "nine": "9 min",
+                "none": "No finite guarantee"
+              },
+              "errors": {
+                "six": "The fastest possible setting cannot protect against slower ones.",
+                "eight": "Check the slow endpoint.",
+                "none": "There is a positive lower bound on the rate."
+              },
+              "key": "nine"
+            }
+          ],
+          "solution": "We must gain fifteen liters. Even at the slowest allowed rate, \\(15\\div\\frac{5}{3}=9\\) minutes. This endpoint is attainable, so an earlier guarantee fails.",
+          "hint": "Try the smallest rate the two readings permit.",
+          "review": [
+            {
+              "target": "calibration/deadline/worst",
+              "label": "The slow test"
+            }
+          ],
+          "note": "Reasoning (optional)"
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "When the handle moves",
+      "kind": "film",
+      "scene": {
+        "alt": "An unknown straight water line begins at four liters. Red marks the reporting level. Vertical guides indicate the inspections.",
+        "items": {
+          "first": {
+            "type": "dot",
+            "at": [
+              0,
+              4
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "mark": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                14
+              ],
+              [
+                8,
+                14
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "checka": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                18
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "checkb": {
+            "type": "curve",
+            "points": [
+              [
+                6,
+                0
+              ],
+              [
+                6,
+                18
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "steady": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                8,
+                20
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "piece": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                6,
+                16
+              ],
+              [
+                8,
+                18
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "low": {
+            "type": "dot",
+            "at": [
+              4,
+              8
+            ],
+            "r": 9,
+            "color": "green"
+          },
+          "high": {
+            "type": "dot",
+            "at": [
+              6,
+              16
+            ],
+            "r": 9,
+            "color": "green"
+          },
+          "constant": {
+            "type": "text",
+            "at": [
+              480,
+              61
+            ],
+            "text": "One fixed rate",
+            "size": 36,
+            "color": "ink"
+          },
+          "varied": {
+            "type": "text",
+            "at": [
+              480,
+              61
+            ],
+            "text": "Several settings",
+            "size": 36,
+            "color": "green"
+          }
+        },
+        "start": [
+          "first",
+          "mark",
+          "checka",
+          "checkb",
+          "constant"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            8,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            20,
+            4
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "caution",
+          "label": "A limitation of the test",
+          "say": "There is one more entry in the maintenance log. Someone may have moved the handle between inspections. Does that matter? We still know the two readings. Why would the rate calculation change?",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "simple",
+          "label": "One straight path",
+          "say": "The argument used a straight line. With one rate of two liters per minute, the water is below the mark at minute four and above it at minute six.",
+          "events": [
+            {
+              "at": "straight line",
+              "trace": [
+                "steady"
+              ],
+              "ms": 1550
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "counter",
+          "label": "A different history",
+          "say": "Try this path. Add one liter each minute for four minutes. Then add four liters each minute for two minutes. The first check gives eight liters. The second gives sixteen. Both readings agree with the log.",
+          "events": [
+            {
+              "at": "try",
+              "show": [
+                "varied"
+              ],
+              "hide": [
+                "steady",
+                "constant"
+              ]
+            },
+            {
+              "at": "add one",
+              "trace": [
+                "piece"
+              ],
+              "ms": 4400
+            },
+            {
+              "at": "eight liters",
+              "show": [
+                "low"
+              ]
+            },
+            {
+              "at": "sixteen",
+              "show": [
+                "high"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "failure",
+          "label": "Testing an assumption",
+          "say": "One liter per minute was slower than our lower limit. Four was faster than our upper limit. How can both occur? There is no single rate in this run. The handle has moved.",
+          "events": [
+            {
+              "at": "slower",
+              "mark": [
+                "low"
+              ]
+            },
+            {
+              "at": "faster",
+              "mark": [
+                "high"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "valid",
+          "label": "What still follows",
+          "say": "We can still place the crossing between the two inspections if the water kept rising. To promise a time on the next run, we need a reason to expect the same steady setting. Ask about the handle before quoting a time.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "From a log to a decision",
+      "kind": "film",
+      "scene": {
+        "alt": "A number line for net rates in liters per minute. Tick marks at five thirds and five halves show the two candidate limits.",
+        "items": {
+          "axis": {
+            "type": "arrow",
+            "at": [
+              110,
+              323
+            ],
+            "to": [
+              845,
+              323
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "ta": {
+            "type": "line",
+            "at": [
+              264,
+              308
+            ],
+            "to": [
+              264,
+              339
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "tb": {
+            "type": "line",
+            "at": [
+              696,
+              308
+            ],
+            "to": [
+              696,
+              339
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "caption": {
+            "type": "text",
+            "at": [
+              480,
+              519
+            ],
+            "text": "Net rate (L/min)",
+            "size": 32,
+            "color": "ink"
+          },
+          "av": {
+            "type": "math",
+            "at": [
+              264,
+              405
+            ],
+            "text": "\\frac{5}{3}",
+            "size": 38,
+            "color": "ink"
+          },
+          "bv": {
+            "type": "math",
+            "at": [
+              696,
+              405
+            ],
+            "text": "\\frac{5}{2}",
+            "size": 38,
+            "color": "ink"
+          },
+          "segment": {
+            "type": "line",
+            "at": [
+              264,
+              323
+            ],
+            "to": [
+              696,
+              323
+            ],
+            "color": "blue",
+            "width": 8
+          },
+          "left": {
+            "type": "circle",
+            "at": [
+              264,
+              323
+            ],
+            "r": 12,
+            "color": "blue"
+          },
+          "right": {
+            "type": "circle",
+            "at": [
+              696,
+              323
+            ],
+            "r": 12,
+            "color": "blue",
+            "fill": "white"
+          },
+          "gap": {
+            "type": "text",
+            "at": [
+              480,
+              61
+            ],
+            "text": "Same gap, different times",
+            "size": 36,
+            "color": "ink"
+          },
+          "condition": {
+            "type": "math",
+            "at": [
+              480,
+              88
+            ],
+            "text": "\\frac{G}{b}\\le r < \\frac{G}{a}",
+            "size": 38,
+            "color": "ink"
+          },
+          "first": {
+            "type": "text",
+            "at": [
+              266,
+              240
+            ],
+            "text": "Latest trip",
+            "size": 31,
+            "color": "green"
+          },
+          "second": {
+            "type": "text",
+            "at": [
+              695,
+              240
+            ],
+            "text": "Earliest limit",
+            "size": 31,
+            "color": "red"
+          }
+        },
+        "start": [
+          "axis",
+          "ta",
+          "tb",
+          "caption",
+          "av",
+          "bv",
+          "gap"
+        ]
+      },
+      "cues": [
+        {
+          "id": "read",
+          "label": "Read the rule",
+          "say": "Begin with the reporting rule. If a reading on the mark counts as high, the crossing must come after the low check, and no later than the high check.",
+          "events": [],
+          "speed": 0.78
+        },
+        {
+          "id": "pair",
+          "label": "Pair the endpoints",
+          "say": "Keep the gap fixed. A longer time goes with a slower rate. The latest possible trip sets the lower end of the rate interval. The earliest limit sets the upper end.",
+          "events": [
+            {
+              "at": "latest",
+              "show": [
+                "left",
+                "first"
+              ]
+            },
+            {
+              "at": "earliest",
+              "show": [
+                "right",
+                "second"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "transfer",
+          "label": "Changing the numbers",
+          "say": "Call the gap capital g. Call the early time capital a. Call the later time capital b. The rate is at least g divided by b, and less than g divided by a. Both times must be positive.",
+          "events": [
+            {
+              "at": "call the gap",
+              "hide": [
+                "gap"
+              ]
+            },
+            {
+              "at": "at least",
+              "show": [
+                "condition"
+              ],
+              "trace": [
+                "segment"
+              ],
+              "ms": 1450
+            }
+          ],
+          "speed": 0.78,
+          "pronounce": {
+            "a": "/ˈA",
+            "g": "/ʤˈi",
+            "b": "/bˈi"
+          }
+        },
+        {
+          "id": "ask",
+          "label": "Test a promise",
+          "say": "To test a promise, choose the allowed setting that makes the promise hardest to keep. Check it against the original log. Then ask whether the same conditions will hold on the next run.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    }
+  ],
+  "solve": 6
+}

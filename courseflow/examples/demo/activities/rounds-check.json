@@ -1,0 +1,87 @@
+{
+  "title": "Timing the report",
+  "slides": [
+    {
+      "id": "edges",
+      "title": "At the instant of inspection",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "edges",
+          "prompt": "A watch inspects at minutes zero, three, six and nine. Each tank stays high after crossing. Match each crossing time to the first successful inspection.",
+          "fields": [
+            {
+              "id": "early",
+              "type": "select",
+              "label": "Crossing at 2.99 min",
+              "choices": {
+                "three": "3 min",
+                "six": "6 min",
+                "nine": "9 min"
+              },
+              "key": "three"
+            },
+            {
+              "id": "exact",
+              "type": "select",
+              "label": "Crossing at 3 min",
+              "choices": {
+                "three": "3 min",
+                "six": "6 min",
+                "nine": "9 min"
+              },
+              "key": "three"
+            },
+            {
+              "id": "late",
+              "type": "select",
+              "label": "Crossing at 3.01 min",
+              "choices": {
+                "three": "3 min",
+                "six": "6 min",
+                "nine": "9 min"
+              },
+              "key": "six"
+            }
+          ],
+          "solution": "The first two tanks are already high at minute three. The third crosses just after the watch leaves and waits for the check at minute six.",
+          "hint": "At the minute three inspection, which crossings have already occurred?",
+          "note": "Reasoning (optional)"
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "title": "A short high reading",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "miss",
+          "prompt": "An inspection log shows only low readings. The valves may have changed between checks. Which claim does the log support?",
+          "fields": [
+            {
+              "id": "certainty",
+              "type": "choice",
+              "label": "Evidence",
+              "choices": {
+                "never": "The level was always low.",
+                "sample": "The level was low at each inspection.",
+                "middle": "The level was high between two inspections."
+              },
+              "key": "sample"
+            }
+          ],
+          "solution": "Only the inspection instants were observed. Both a steady low level and a short rise followed by a fall can produce the same entries.",
+          "review": [
+            {
+              "target": "rounds/brief/data",
+              "label": "Compare two possible paths"
+            }
+          ],
+          "note": "Reasoning (optional)"
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}

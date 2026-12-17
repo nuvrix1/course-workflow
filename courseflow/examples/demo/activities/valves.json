@@ -1,0 +1,1101 @@
+{
+  "title": "A change of valves",
+  "slides": [
+    {
+      "id": "turn",
+      "title": "A valve turns during filling",
+      "kind": "film",
+      "scene": {
+        "alt": "Time in minutes and water in liters. A valve is turned at minute four.",
+        "items": {
+          "first": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "bend": {
+            "type": "dot",
+            "at": [
+              4,
+              14
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "switch": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "old": {
+            "type": "text",
+            "at": [
+              300,
+              84
+            ],
+            "text": "+3 L/min",
+            "size": 34,
+            "color": "blue"
+          },
+          "new": {
+            "type": "text",
+            "at": [
+              680,
+              84
+            ],
+            "text": "−2 L/min",
+            "size": 34,
+            "color": "red"
+          },
+          "after": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                14
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "flag": {
+            "type": "text",
+            "at": [
+              638,
+              208
+            ],
+            "text": "Valve turns",
+            "size": 27,
+            "color": "red"
+          }
+        },
+        "start": [
+          "switch"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            10,
+            2
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "route",
+          "label": "A second shift",
+          "say": "The ferry has left. Two liters of water remain. The next shift fills the tank at three liters per minute for four minutes.",
+          "events": [
+            {
+              "at": "three liters",
+              "show": [
+                "old"
+              ]
+            },
+            {
+              "at": "for four",
+              "trace": [
+                "first"
+              ],
+              "ms": 1300
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "switch",
+          "label": "The drain opens",
+          "say": "At minute four the inlet closes. A drain now removes two liters per minute. Look at the instant when the handle turns.",
+          "events": [
+            {
+              "at": "closes",
+              "show": [
+                "bend",
+                "flag"
+              ]
+            },
+            {
+              "at": "two liters",
+              "show": [
+                "new"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "jump",
+          "label": "The starting point",
+          "say": "Should the water jump down to its original level? Decide where to put the first dot for the next part of the trip.",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "continuous",
+          "label": "A new direction",
+          "say": "The water already in the tank has nowhere to go in a single instant. Start at the same dot. The slope changes direction as water drains away.",
+          "events": [
+            {
+              "at": "same dot",
+              "mark": [
+                "bend"
+              ]
+            },
+            {
+              "at": "direction",
+              "trace": [
+                "after"
+              ],
+              "hide": [
+                "flag"
+              ],
+              "ms": 1600
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "state",
+      "title": "A pump at the turning point",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "moment",
+          "prompt": "A full minute before the end of filling, the pump is switched off and both valves are closed. What happens just after the change?",
+          "fields": [
+            {
+              "id": "shape",
+              "type": "choice",
+              "label": "Continuation of the graph",
+              "choices": {
+                "jump": "It drops immediately to zero.",
+                "flat": "It becomes horizontal from the current level.",
+                "rises": "It keeps the old upward slope."
+              },
+              "errors": {
+                "jump": "Identify a path for the stored water to leave.",
+                "rises": "Which stream would sustain the old slope?"
+              },
+              "key": "flat"
+            }
+          ],
+          "solution": "Closing both valves stops the net flow. The water already in the tank remains, so the graph turns horizontal without a jump."
+        }
+      ]
+    },
+    {
+      "id": "clocks",
+      "title": "Elapsed time after a switch",
+      "kind": "film",
+      "scene": {
+        "alt": "Time in minutes and water in liters. A valve is turned at minute four.",
+        "items": {
+          "first": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "bend": {
+            "type": "dot",
+            "at": [
+              4,
+              14
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "switch": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "second": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                14
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "point": {
+            "type": "dot",
+            "at": [
+              7,
+              8
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "down": {
+            "type": "curve",
+            "points": [
+              [
+                7,
+                8
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "bracket": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                1
+              ],
+              [
+                7,
+                1
+              ]
+            ],
+            "color": "gold",
+            "width": 7
+          },
+          "duration": {
+            "type": "text",
+            "at": [
+              529,
+              412
+            ],
+            "text": "3 min",
+            "size": 25,
+            "color": "gold"
+          },
+          "f": {
+            "type": "math",
+            "at": [
+              480,
+              59
+            ],
+            "text": "2+3(4)=14",
+            "size": 42,
+            "color": "ink"
+          },
+          "g": {
+            "type": "math",
+            "at": [
+              737,
+              59
+            ],
+            "text": "7-4=3",
+            "size": 40,
+            "color": "gold"
+          },
+          "h": {
+            "type": "math",
+            "at": [
+              704,
+              60
+            ],
+            "text": "14-2(3)=8",
+            "size": 40,
+            "color": "green"
+          }
+        },
+        "start": [
+          "first",
+          "switch",
+          "bend"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            10,
+            2
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "start",
+          "label": "The carried volume",
+          "say": "The first line starts at two liters. Add three liters for each of four minutes. That puts fourteen liters in the tank as the new shift takes over.",
+          "events": [
+            {
+              "at": "add",
+              "show": [
+                "f"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "seven",
+          "label": "Time on the main clock",
+          "say": "At minute seven we need another reading. The drain has been running for only part of those seven minutes. Which part?",
+          "events": [
+            {
+              "at": "minute seven",
+              "move": {
+                "f": [
+                  -240,
+                  0
+                ]
+              }
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "interval",
+          "label": "The drain clock",
+          "say": "Start at four. Stop at seven. The drain has been open for three minutes. Seven minus four gives that interval.",
+          "events": [
+            {
+              "at": "start",
+              "trace": [
+                "bracket"
+              ],
+              "ms": 1550
+            },
+            {
+              "at": "three minutes",
+              "show": [
+                "duration"
+              ],
+              "answer": true
+            },
+            {
+              "at": "seven minus",
+              "show": [
+                "g"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "finish",
+          "label": "The amount remaining",
+          "say": "Take two liters away for each of the three minutes. Starting from fourteen, subtract six. Eight liters remain at minute seven.",
+          "events": [
+            {
+              "at": "starting",
+              "hide": [
+                "g",
+                "duration"
+              ]
+            },
+            {
+              "at": "eight",
+              "show": [
+                "h",
+                "point",
+                "down"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "check",
+          "label": "The slope after the change",
+          "say": "Trace the drain line through that point. A loss of two liters in each minute takes us there. At minute four the same line must return to fourteen liters.",
+          "events": [
+            {
+              "at": "trace",
+              "trace": [
+                "second"
+              ],
+              "ms": 1600
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "title": "A formula for the second interval",
+      "kind": "film",
+      "scene": {
+        "alt": "The original clock starts at zero. The drain clock starts at minute four.",
+        "items": {
+          "axis": {
+            "type": "arrow",
+            "at": [
+              122,
+              350
+            ],
+            "to": [
+              850,
+              350
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "zero": {
+            "type": "text",
+            "at": [
+              146,
+              399
+            ],
+            "text": "0",
+            "size": 31,
+            "color": "ink"
+          },
+          "four": {
+            "type": "text",
+            "at": [
+              430,
+              399
+            ],
+            "text": "4",
+            "size": 31,
+            "color": "ink"
+          },
+          "seven": {
+            "type": "text",
+            "at": [
+              692,
+              399
+            ],
+            "text": "7",
+            "size": 31,
+            "color": "ink"
+          },
+          "label": {
+            "type": "text",
+            "at": [
+              472,
+              491
+            ],
+            "text": "Time since filling began (min)",
+            "size": 30,
+            "color": "ink"
+          },
+          "first": {
+            "type": "line",
+            "at": [
+              146,
+              328
+            ],
+            "to": [
+              430,
+              328
+            ],
+            "color": "blue",
+            "width": 7
+          },
+          "second": {
+            "type": "line",
+            "at": [
+              430,
+              328
+            ],
+            "to": [
+              692,
+              328
+            ],
+            "color": "green",
+            "width": 7
+          },
+          "delta": {
+            "type": "text",
+            "at": [
+              560,
+              267
+            ],
+            "text": "t − 4",
+            "size": 37,
+            "color": "green"
+          },
+          "v": {
+            "type": "math",
+            "at": [
+              480,
+              78
+            ],
+            "text": "V = 14 - 2(t-4)",
+            "size": 46,
+            "color": "ink"
+          },
+          "a": {
+            "type": "math",
+            "at": [
+              707,
+              78
+            ],
+            "text": "V(4)=14",
+            "size": 39,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "axis",
+          "zero",
+          "four",
+          "seven",
+          "label",
+          "first",
+          "second"
+        ]
+      },
+      "cues": [
+        {
+          "id": "delta",
+          "label": "A movable end time",
+          "say": "Replace minute seven by any later time, t. We started draining at four. So the time spent draining is t minus four.",
+          "events": [
+            {
+              "at": "t minus",
+              "show": [
+                "delta"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "law",
+          "label": "Keeping the time grouped",
+          "say": "Begin with fourteen liters. Subtract two times the entire interval, t minus four. Both ends of the interval matter.",
+          "events": [
+            {
+              "at": "subtract",
+              "show": [
+                "v"
+              ]
+            },
+            {
+              "at": "entire",
+              "mark": [
+                "delta"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "test",
+          "label": "At the switch itself",
+          "say": "Try the first instant this formula applies. Put four in for t. How many liters should come out of the calculation?",
+          "events": [
+            {
+              "at": "instant",
+              "move": {
+                "v": [
+                  -218,
+                  0
+                ]
+              },
+              "ms": 1300
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "substitute",
+          "label": "Testing the join",
+          "say": "The interval is zero. The loss is zero, so the result is fourteen liters. We are back at the joining point.",
+          "events": [
+            {
+              "at": "fourteen",
+              "show": [
+                "a"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "title": "Duration and end time",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "duration",
+          "prompt": "The drain opens at minute four. A reading is taken five minutes after it opens. Which number belongs inside the rate times duration calculation?",
+          "fields": [
+            {
+              "id": "interval",
+              "type": "choice",
+              "label": "Drain duration",
+              "choices": {
+                "one": "1 minute",
+                "five": "5 minutes",
+                "nine": "9 minutes"
+              },
+              "key": "five"
+            }
+          ],
+          "solution": "Five minutes is already the elapsed duration. The main clock reads nine. Subtracting four from five would shift the origin twice.",
+          "hint": "Write the reading time and the starting time on a single clock.",
+          "review": [
+            {
+              "target": "valves/clocks/interval",
+              "label": "Review the drain clock"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twice",
+      "title": "One level at two times",
+      "kind": "film",
+      "scene": {
+        "alt": "Time in minutes and water in liters. A valve is turned at minute four.",
+        "items": {
+          "first": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "bend": {
+            "type": "dot",
+            "at": [
+              4,
+              14
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "switch": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "second": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                14
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "target": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                10,
+                8
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "early": {
+            "type": "dot",
+            "at": [
+              2,
+              8
+            ],
+            "r": 10,
+            "color": "blue"
+          },
+          "late": {
+            "type": "dot",
+            "at": [
+              7,
+              8
+            ],
+            "r": 10,
+            "color": "green"
+          },
+          "a": {
+            "type": "curve",
+            "points": [
+              [
+                2,
+                8
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "color": "blue",
+            "width": 3,
+            "dash": true
+          },
+          "b": {
+            "type": "curve",
+            "points": [
+              [
+                7,
+                8
+              ],
+              [
+                7,
+                0
+              ]
+            ],
+            "color": "green",
+            "width": 3,
+            "dash": true
+          },
+          "firsttime": {
+            "type": "text",
+            "at": [
+              265,
+              68
+            ],
+            "text": "2 min",
+            "size": 39,
+            "color": "blue"
+          },
+          "lasttime": {
+            "type": "text",
+            "at": [
+              703,
+              68
+            ],
+            "text": "7 min",
+            "size": 39,
+            "color": "green"
+          }
+        },
+        "start": [
+          "switch",
+          "first",
+          "bend",
+          "second"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            10,
+            2
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "lost",
+          "label": "A lost time stamp",
+          "say": "A page in the log says eight liters. The time stamp is missing. Could you restore the time from the water level alone?",
+          "events": [
+            {
+              "at": "eight",
+              "show": [
+                "target"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "up",
+          "label": "During filling",
+          "say": "Look on the way up. Six liters have been added to the original two. At three liters per minute, that takes two minutes.",
+          "events": [
+            {
+              "at": "way up",
+              "show": [
+                "early",
+                "a"
+              ]
+            },
+            {
+              "at": "two minutes",
+              "show": [
+                "firsttime"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "down",
+          "label": "During draining",
+          "say": "Now look on the way down. The same eight liters appear again at minute seven. A note about which valve was open would resolve the ambiguity.",
+          "events": [
+            {
+              "at": "way down",
+              "show": [
+                "late",
+                "b"
+              ]
+            },
+            {
+              "at": "seven",
+              "show": [
+                "lasttime"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "A check at the join",
+      "kind": "film",
+      "scene": {
+        "alt": "Time in minutes and water in liters. A valve is turned at minute four.",
+        "items": {
+          "first": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                4,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "bend": {
+            "type": "dot",
+            "at": [
+              4,
+              14
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "switch": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                16
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "second": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                14
+              ],
+              [
+                10,
+                2
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "v": {
+            "type": "text",
+            "at": [
+              480,
+              65
+            ],
+            "text": "Amount at the change",
+            "size": 35,
+            "color": "ink"
+          },
+          "t": {
+            "type": "text",
+            "at": [
+              480,
+              65
+            ],
+            "text": "Time since the change",
+            "size": 35,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "switch"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            10,
+            2
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "before",
+          "label": "Finish the first interval",
+          "say": "Finish the first interval. Keep the amount at the change. That amount becomes the starting point for the next interval.",
+          "events": [
+            {
+              "at": "first interval",
+              "trace": [
+                "first"
+              ]
+            },
+            {
+              "at": "amount at",
+              "show": [
+                "v",
+                "bend"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "after",
+          "label": "Restart the elapsed time",
+          "say": "Restart the elapsed time, and use the new signed rate. Check that the two lines meet. A valve changes the slope while the stored water carries over.",
+          "events": [
+            {
+              "at": "restart",
+              "hide": [
+                "v"
+              ]
+            },
+            {
+              "at": "elapsed",
+              "show": [
+                "t"
+              ]
+            },
+            {
+              "at": "rate",
+              "trace": [
+                "second"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}

@@ -2,6 +2,8 @@
 
 import argparse
 import csv
+import json
+import re
 from copy import deepcopy
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -87,7 +89,10 @@ def prose(node):
 def targets(root, path, node, query):
     for value in node.xpath(query):
         file, _, fragment = value.partition("#")
-        target = local_path(root, file, base=path.parent) if file else path
+        destination = urlsplit(file)
+        if destination.scheme or destination.netloc:
+            raise ValueError("Expected an in-course link")
+        target = local_path(root, destination.path, base=path.parent) if destination.path else path
         yield target.relative_to(root).as_posix() + (f"#{fragment}" if fragment else "")
 
 
@@ -135,7 +140,16 @@ def page_rows(root, path, paper, details):
         label = "Optional " if "data-practice" in slide.attrib else ""
         yield f"  {label}{name}  {title}".rstrip()
         if details:
-            for track in targets(root, path, slide, ".//track/@src"):
+            tracks = list(targets(root, path, slide, ".//track/@src"))
+            if not tracks:
+                # Rehearsals have timed captions without an audio player.
+                for raw in slide.xpath(".//@data-film"):
+                    film = json.loads(raw)
+                    base = film.get("base") if isinstance(film, dict) else None
+                    if isinstance(base, str) and re.fullmatch(r"[a-z0-9-]+--[a-z0-9-]+", base):
+                        track = local_path(root, f"media/{base}.vtt")
+                        tracks.append(track.relative_to(root).as_posix())
+            for track in tracks:
                 yield "    Captions: " + track
             for stem in slide.find_class("problem-base-question"):
                 yield "    " + prose(stem)

@@ -1,0 +1,74 @@
+{
+  "title": "Changes to both streams",
+  "slides": [
+    {
+      "id": "exchange",
+      "title": "Larger flows through the same tank",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "both",
+          "prompt": "The switch is above the initial water level. The inlet changes from five to eight liters per minute, and the drain from two to five. The starting level is the same. When will the lamp light?",
+          "fields": [
+            {
+              "id": "time",
+              "type": "choice",
+              "label": "Compared with the old settings",
+              "choices": {
+                "earlier": "Earlier",
+                "same": "At the same time",
+                "later": "Later"
+              },
+              "errors": {
+                "earlier": "Compare what stays in the tank over one whole minute.",
+                "later": "Check whether the inlet also changed."
+              },
+              "key": "same"
+            }
+          ],
+          "solution": "The tank gains three liters each minute in both cases. The original gap is unchanged, so the same number of minutes closes it.",
+          "hint": "How much water remains from a minute of inflow after the drain has taken its share?",
+          "review": [
+            {
+              "target": "flow/rate/formula",
+              "label": "Net rate"
+            },
+            {
+              "target": "flow/explore",
+              "label": "Try the valves"
+            }
+          ],
+          "note": "Reasoning (optional)"
+        }
+      ]
+    },
+    {
+      "id": "near",
+      "title": "A switch below the current level",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "already",
+          "prompt": "A lamp is on whenever the tank holds at least ten liters. The tank starts with twelve. Equal volumes enter and leave every minute. What do you see when the clock starts?",
+          "fields": [
+            {
+              "id": "light",
+              "type": "choice",
+              "label": "Lamp at time zero",
+              "choices": {
+                "on": "On",
+                "off": "Off",
+                "unknown": "It depends on the flow rate."
+              },
+              "key": "on"
+            }
+          ],
+          "solution": "The level already exceeds the switch setting. It stays there because the two streams balance. A positive rise is unnecessary.",
+          "note": "Reasoning (optional)",
+          "hint": "Check the starting condition before using a formula."
+        }
+      ]
+    }
+  ],
+  "solve": 3
+}

@@ -1,0 +1,77 @@
+{
+  "title": "Interpreting the join",
+  "slides": [
+    {
+      "id": "pump",
+      "title": "Stopping a pump",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "pause",
+          "prompt": "At minute six, a running pump stops for two minutes. No water can escape. The flow then resumes at its original rate. Which graph changes occur?",
+          "fields": [
+            {
+              "id": "during",
+              "type": "select",
+              "label": "While stopped",
+              "choices": {
+                "fall": "A fall",
+                "flat": "A flat segment",
+                "rise": "An upward segment"
+              },
+              "key": "flat"
+            },
+            {
+              "id": "after",
+              "type": "select",
+              "label": "After restarting",
+              "choices": {
+                "jump": "A vertical jump",
+                "parallel": "A line parallel to the original rise",
+                "steeper": "A steeper rise to make up lost time"
+              },
+              "key": "parallel"
+            }
+          ],
+          "solution": "Water remains in the tank during the pause. Once the original rate returns, the slope is the same as before. There is no extra flow to catch up.",
+          "note": "Reasoning (optional)",
+          "hint": "Name the net rate in each of the three intervals."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "title": "The wrong clock",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "audit",
+          "prompt": "There are 16 liters at minute five. From then on, one liter leaves each minute. A colleague writes sixteen minus t for the water left, with t measured from the start of the shift. Which change fixes the model?",
+          "fields": [
+            {
+              "id": "repair",
+              "type": "choice",
+              "label": "Correction",
+              "choices": {
+                "elapsed": "Subtract the elapsed time t − 5.",
+                "rate": "Double the rate of loss.",
+                "amount": "Replace sixteen by eleven."
+              },
+              "key": "elapsed"
+            }
+          ],
+          "solution": "At minute five the corrected expression gives sixteen. Each later minute removes one. Both the starting value and the slope agree.",
+          "hint": "Test the expression at the first instant of draining.",
+          "review": [
+            {
+              "target": "valves/rule/test",
+              "label": "Check at the switch"
+            }
+          ],
+          "note": "Reasoning (optional)"
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}

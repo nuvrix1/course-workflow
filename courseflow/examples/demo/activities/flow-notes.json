@@ -1,0 +1,160 @@
+{
+  "title": "Level and rate",
+  "slides": [
+    {
+      "id": "amount",
+      "title": "Two kinds of measurement",
+      "kind": "reading",
+      "body": [
+        "At Lantern Basin, the night ferry departs when a float closes a switch. A number in liters tells you how much water is in the tank. Liters per minute tell you how quickly that amount changes.",
+        "Use positive rates for the amounts entering and leaving. The signed net rate is \\(r=q_{in}-q_{out}\\). L/min multiplied by minutes gives liters."
+      ],
+      "scene": {
+        "alt": "A tank with a six liter starting level and a twelve liter switch. Three liters enter and one leaves every minute.",
+        "items": {
+          "water": {
+            "type": "box",
+            "at": [
+              315,
+              358
+            ],
+            "size": [
+              320,
+              144
+            ],
+            "fill": "sky",
+            "color": "none",
+            "width": 3
+          },
+          "vessel": {
+            "type": "path",
+            "points": [
+              [
+                315,
+                120
+              ],
+              [
+                315,
+                502
+              ],
+              [
+                635,
+                502
+              ],
+              [
+                635,
+                120
+              ]
+            ],
+            "color": "ink",
+            "width": 6
+          },
+          "surface": {
+            "type": "line",
+            "at": [
+              315,
+              358
+            ],
+            "to": [
+              635,
+              358
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "level": {
+            "type": "text",
+            "at": [
+              715,
+              358
+            ],
+            "text": "6 L",
+            "size": 34,
+            "color": "blue"
+          },
+          "rule": {
+            "type": "line",
+            "at": [
+              274,
+              214
+            ],
+            "to": [
+              676,
+              214
+            ],
+            "color": "red",
+            "width": 3,
+            "dash": true
+          },
+          "lamp": {
+            "type": "text",
+            "at": [
+              760,
+              214
+            ],
+            "text": "12 L trip",
+            "size": 32,
+            "color": "red"
+          },
+          "into": {
+            "type": "arrow",
+            "at": [
+              158,
+              136
+            ],
+            "to": [
+              280,
+              136
+            ],
+            "color": "green",
+            "width": 7
+          },
+          "out": {
+            "type": "arrow",
+            "at": [
+              652,
+              454
+            ],
+            "to": [
+              776,
+              454
+            ],
+            "color": "gold",
+            "width": 7
+          },
+          "inlet": {
+            "type": "text",
+            "at": [
+              208,
+              90
+            ],
+            "text": "3 L/min",
+            "size": 33,
+            "color": "green"
+          },
+          "drain": {
+            "type": "text",
+            "at": [
+              746,
+              514
+            ],
+            "text": "1 L/min",
+            "size": 33,
+            "color": "gold"
+          }
+        }
+      }
+    },
+    {
+      "id": "time",
+      "title": "From a gap to a time",
+      "kind": "reading",
+      "body": [
+        "Over an interval of constant rates, \\(V=V_0+rt\\). The tank must remain between empty and full.",
+        "For an upper switch at \\(S>V_0\\), a positive rate gives \\(t=\\frac{S-V_0}{r}\\). If the water stays level or falls, that upper switch is unreachable under these conditions.",
+        "Check by multiplying the rate by the time. You should recover the gap in liters."
+      ]
+    }
+  ],
+  "solve": 0
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Practice watch",
+  "slides": [
+    {
+      "id": "audit",
+      "title": "Reconstructing a missing entry",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "volume",
+          "prompt": "A tank begins with 3 L, gains 2 L/min until minute six, then loses 3 L/min. The report level is 12 L. Sketch the first nine minutes and identify the high interval.",
+          "fields": [
+            {
+              "id": "graph",
+              "type": "sketch",
+              "label": "Water against time",
+              "rubric": "Label both axes with units. Check the turn at minute six and both intersections with the threshold."
+            }
+          ],
+          "solution": "Join (0, 3), (6, 15) and (9, 6), with minutes first and liters second. The first crossing is at minute 4.5 and the last is at minute seven."
+        },
+        {
+          "id": "detect",
+          "prompt": "Inspections occur at minutes one, four, seven and ten. Give the first high reading and explain why it counts.",
+          "fields": [
+            {
+              "id": "liters",
+              "type": "number",
+              "label": "High reading",
+              "unit": "L",
+              "key": 12
+            },
+            {
+              "id": "reason",
+              "type": "short",
+              "label": "Write the relation between the reading and the threshold in one word.",
+              "feedback": "Use a comparison word such as less, equal or greater.",
+              "key": [
+                "equal",
+                "equals",
+                "equality",
+                "same"
+              ]
+            }
+          ],
+          "solution": "At minute four the water is at eleven liters. At minute seven it is exactly twelve. The watch includes equality and reports twelve liters."
+        }
+      ]
+    }
+  ],
+  "solve": 8
+}

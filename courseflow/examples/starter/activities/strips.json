@@ -1,0 +1,27 @@
+{
+  "title": "Two separate runs",
+  "solve": 2,
+  "slides": [{
+    "kind": "problem",
+    "id": "apart",
+    "title": "A gap between the strips",
+    "parts": [{
+      "id": "spare",
+      "prompt": "A strip of four squares ends just before the start of a strip of three. No square belongs to both. How many squares should you order?",
+      "fields": [{
+        "id": "total",
+        "type": "number",
+        "label": "Order size",
+        "unit": "tiles",
+        "key": 7,
+        "abs": 0,
+        "rel": 0,
+        "feedback": "Locate the square that would justify a subtraction."
+      }],
+      "note": "Reasoning (optional)",
+      "hint": "Can you point to a square that was counted twice?",
+      "review": [{"label": "Review the shared tile", "target": "border/turn/overlap"}],
+      "solution": "There is no shared corner. Four plus three gives seven distinct tiles."
+    }]
+  }]
+}

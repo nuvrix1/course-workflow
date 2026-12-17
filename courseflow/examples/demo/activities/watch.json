@@ -1,0 +1,315 @@
+{
+  "title": "The relief watch",
+  "slides": [
+    {
+      "id": "relief",
+      "title": "A tank that fills and empties",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "turn",
+          "prompt": "How much water is present when the valves change?",
+          "fields": [
+            {
+              "id": "peak",
+              "type": "number",
+              "label": "Volume",
+              "feedback": "How many liters were added to the original amount?",
+              "unit": "L",
+              "key": 16
+            }
+          ],
+          "solution": "Three minutes add twelve liters to the initial four. The peak is sixteen liters.",
+          "hint": "End the first interval at the turning time."
+        },
+        {
+          "id": "crossings",
+          "prompt": "Identify the full time window when the water is at or above the reporting level.",
+          "fields": [
+            {
+              "id": "first",
+              "type": "number",
+              "label": "Window opens",
+              "feedback": "Use the filling rate before the turn.",
+              "unit": "min",
+              "key": 2
+            },
+            {
+              "id": "last",
+              "type": "number",
+              "label": "Window closes",
+              "feedback": "Use the amount at the turn and the time since the turn.",
+              "unit": "min",
+              "key": 5
+            }
+          ],
+          "solution": "The rise reaches twelve at \\(t=(12-4)/4=2\\) minutes. To drop from sixteen to twelve takes two minutes after the turn. The window is closed at both ends, from minute two through minute five.",
+          "review": [
+            {
+              "target": "valves/twice/lost",
+              "label": "A repeated level"
+            },
+            {
+              "target": "watch/example",
+              "label": "Worked example"
+            }
+          ],
+          "hint": "Draw a horizontal line through the reporting level. Each slope needs its own calculation."
+        },
+        {
+          "id": "reports",
+          "prompt": "The watch inspects at minutes zero, four and eight. Give the time and reading of the first high report.",
+          "fields": [
+            {
+              "id": "minute",
+              "type": "number",
+              "label": "Report time",
+              "unit": "min",
+              "key": 4
+            },
+            {
+              "id": "amount",
+              "type": "number",
+              "label": "Reading",
+              "feedback": "The reading is taken during draining.",
+              "unit": "L",
+              "key": 14
+            }
+          ],
+          "solution": "Only minute four is in the window. One minute of draining has removed two liters, leaving fourteen.",
+          "review": [
+            {
+              "target": "rounds/watch/report",
+              "label": "The inspection clock"
+            }
+          ]
+        }
+      ],
+      "body": [
+        "The tank starts with 4 L. For three minutes it gains 4 L/min. At minute three the valves turn and it loses 2 L/min. The reporting rule is at least 12 L. Use time from the start of the shift throughout."
+      ]
+    },
+    {
+      "id": "schedule",
+      "title": "Designing a watch schedule",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "spacing",
+          "prompt": "What is the largest inspection spacing that guarantees no more than three extra liters before the report? Any phase of the inspection schedule is possible.",
+          "fields": [
+            {
+              "id": "spacing",
+              "type": "number",
+              "label": "Maximum spacing",
+              "feedback": "Convert the allowed volume into a waiting time.",
+              "unit": "min",
+              "key": 1.5
+            }
+          ],
+          "solution": "Three liters at two liters per minute allow one and a half minutes. The wait is strictly less than the spacing. Any larger spacing admits a crossing just after an inspection with a wait longer than one and a half minutes.",
+          "hint": "Consider the longest possible wait from a crossing to the next inspection.",
+          "review": [
+            {
+              "target": "rounds/delay/maximum",
+              "label": "Bounding a delay"
+            }
+          ]
+        },
+        {
+          "id": "justify",
+          "prompt": "A different tank stays high for exactly two minutes and is high at both endpoints. Show whether a watch that checks every two minutes must detect it.",
+          "fields": [
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Reasoning",
+              "rubric": "Discuss the first inspection at or after the opening of the window. Include a tie and an opening just after a check."
+            }
+          ],
+          "solution": "Yes. At the opening itself a coincident check succeeds. Otherwise the next check occurs strictly less than two minutes after the opening, so the water is still high."
+        }
+      ],
+      "body": [
+        "The first tank rises steadily at 2 L/min, stays above the switch once it crosses, and has room for the extra water. The watch reports a reading equal to the threshold as high."
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A short pumping cycle",
+      "kind": "film",
+      "scene": {
+        "alt": "A pump fills a tank for two minutes, then the drain empties it at the same rate.",
+        "items": {
+          "up": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                4
+              ],
+              [
+                2,
+                10
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "down": {
+            "type": "curve",
+            "points": [
+              [
+                2,
+                10
+              ],
+              [
+                4,
+                4
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "rule": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                7
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "color": "red",
+            "width": 3,
+            "dash": true
+          },
+          "a": {
+            "type": "dot",
+            "at": [
+              1,
+              7
+            ],
+            "r": 9,
+            "color": "red"
+          },
+          "b": {
+            "type": "dot",
+            "at": [
+              3,
+              7
+            ],
+            "r": 9,
+            "color": "red"
+          },
+          "bracket": {
+            "type": "curve",
+            "points": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "color": "gold",
+            "width": 6
+          },
+          "text": {
+            "type": "text",
+            "at": [
+              480,
+              65
+            ],
+            "text": "7 L reporting level",
+            "size": 36,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "rule",
+          "text"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            4,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            12,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "first",
+          "label": "The upward crossing",
+          "say": "Start at four liters. Gain three each minute for two minutes. The water reaches seven after one minute, and ten after two.",
+          "events": [
+            {
+              "at": "gain",
+              "trace": [
+                "up"
+              ],
+              "ms": 1900
+            },
+            {
+              "at": "one minute",
+              "show": [
+                "a"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "last",
+          "label": "The downward crossing",
+          "say": "Now lose three liters each minute. A minute later, the water is back at seven. The main clock reads three minutes.",
+          "events": [
+            {
+              "at": "lose",
+              "trace": [
+                "down"
+              ],
+              "ms": 1400
+            },
+            {
+              "at": "back",
+              "show": [
+                "b"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "window",
+          "label": "A detection window",
+          "say": "Place the inspection anywhere from minute one through minute three and it detects high water. An inspection just outside either end misses it.",
+          "events": [
+            {
+              "at": "anywhere",
+              "trace": [
+                "bracket"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ],
+      "optional": true
+    }
+  ],
+  "solve": 18
+}

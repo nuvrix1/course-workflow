@@ -1,0 +1,899 @@
+{
+  "title": "Inspections at fixed intervals",
+  "slides": [
+    {
+      "id": "watch",
+      "title": "The watch log and the water line",
+      "kind": "film",
+      "scene": {
+        "alt": "A tank gains two liters per minute, starting at two liters. Inspection times are two minutes apart.",
+        "items": {
+          "change": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "threshold": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                9
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "a": {
+            "type": "dot",
+            "at": [
+              0,
+              2
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "b": {
+            "type": "dot",
+            "at": [
+              2,
+              6
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "d": {
+            "type": "dot",
+            "at": [
+              4,
+              10
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "e": {
+            "type": "dot",
+            "at": [
+              6,
+              14
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "t": {
+            "type": "text",
+            "at": [
+              480,
+              55
+            ],
+            "text": "Inspection every 2 min",
+            "size": 36,
+            "color": "ink"
+          },
+          "line": {
+            "type": "text",
+            "at": [
+              636,
+              255
+            ],
+            "text": "9 L",
+            "size": 27,
+            "color": "red"
+          },
+          "cross": {
+            "type": "dot",
+            "at": [
+              3.5,
+              9
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "drop": {
+            "type": "curve",
+            "points": [
+              [
+                3.5,
+                9
+              ],
+              [
+                3.5,
+                0
+              ]
+            ],
+            "color": "red",
+            "width": 3,
+            "dash": true
+          },
+          "inspect": {
+            "type": "curve",
+            "points": [
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "color": "green",
+            "width": 4,
+            "dash": true
+          }
+        },
+        "start": [
+          "change",
+          "t"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            6,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "watch",
+          "label": "The new watch",
+          "say": "The switch is out for repair. A watch keeper checks the water every two minutes instead. At time zero there are two liters. The level rises by two liters each minute.",
+          "events": [],
+          "speed": 0.78
+        },
+        {
+          "id": "marks",
+          "label": "Two kinds of evidence",
+          "say": "Put a dot at every inspection. The line tells us what the water does. The dots tell us what the watch keeper sees.",
+          "events": [
+            {
+              "at": "dot",
+              "show": [
+                "a",
+                "b",
+                "d",
+                "e"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "alarm",
+          "label": "The reporting rule",
+          "say": "Report high water as soon as an inspection finds nine liters or more. Does the report come at the same instant the water reaches nine liters?",
+          "events": [
+            {
+              "at": [
+                "nine",
+                1
+              ],
+              "show": [
+                "threshold",
+                "line"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "crossing",
+          "label": "What happens between looks",
+          "say": "Follow the blue line to the threshold. The crossing comes halfway between minute three and minute four. But there is no inspection at that instant.",
+          "events": [
+            {
+              "at": "threshold",
+              "show": [
+                "cross",
+                "drop"
+              ]
+            },
+            {
+              "at": "halfway",
+              "mark": [
+                "cross"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "report",
+          "label": "What the watch sees",
+          "say": "The first dot high enough is at minute four. By that time the tank holds ten liters. One extra liter arrived before anyone checked.",
+          "events": [
+            {
+              "at": "minute four",
+              "show": [
+                "inspect"
+              ],
+              "answer": true
+            },
+            {
+              "at": "ten",
+              "mark": [
+                "d"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "equal",
+      "title": "A reading on the line",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "tie",
+          "prompt": "Keep the water graph and the schedule. Lower the reporting level to six liters. When does the watch first report high water?",
+          "fields": [
+            {
+              "id": "time",
+              "type": "choice",
+              "label": "First report",
+              "choices": {
+                "zero": "At the initial reading",
+                "two": "At minute two",
+                "four": "At minute four"
+              },
+              "errors": {
+                "four": "Read the equality in the reporting rule carefully."
+              },
+              "key": "two"
+            }
+          ],
+          "solution": "The minute two inspection reads exactly six liters. The rule includes equality, so this is already high water.",
+          "note": "Reasoning (optional)"
+        }
+      ],
+      "body": [
+        "The tank starts at 2 L and gains 2 L/min. Inspections are at minutes 0, 2, 4 and 6. Report at or above the stated level."
+      ]
+    },
+    {
+      "id": "delay",
+      "title": "Bounding a late report",
+      "kind": "film",
+      "scene": {
+        "alt": "A tank gains two liters per minute, starting at two liters. Inspection times are two minutes apart.",
+        "items": {
+          "change": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                6,
+                14
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "threshold": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                9
+              ],
+              [
+                6,
+                9
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "a": {
+            "type": "dot",
+            "at": [
+              0,
+              2
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "b": {
+            "type": "dot",
+            "at": [
+              2,
+              6
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "d": {
+            "type": "dot",
+            "at": [
+              4,
+              10
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "e": {
+            "type": "dot",
+            "at": [
+              6,
+              14
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "next": {
+            "type": "text",
+            "at": [
+              480,
+              63
+            ],
+            "text": "Delay until the next check",
+            "size": 35,
+            "color": "ink"
+          },
+          "span": {
+            "type": "curve",
+            "points": [
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ]
+            ],
+            "color": "gold",
+            "width": 6
+          },
+          "bounds": {
+            "type": "math",
+            "at": [
+              480,
+              66
+            ],
+            "text": "0\\le D < 2",
+            "size": 50,
+            "color": "blue"
+          },
+          "extra": {
+            "type": "math",
+            "at": [
+              711,
+              66
+            ],
+            "text": "E<4",
+            "size": 48,
+            "color": "green"
+          }
+        },
+        "start": [
+          "threshold",
+          "change",
+          "a",
+          "b",
+          "d",
+          "e",
+          "next"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            6,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "early",
+          "label": "Just after an inspection",
+          "say": "Imagine sliding the red line down until the water crosses it just after minute two. How long could the watch miss that high water?",
+          "events": [
+            {
+              "at": "sliding",
+              "move": {
+                "threshold": [
+                  0,
+                  58
+                ]
+              },
+              "ms": 1500
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "maximum",
+          "label": "A whole interval",
+          "say": "The next check is at minute four. The wait can be almost two minutes. It cannot be a full two minutes, because a crossing right on a check is seen immediately.",
+          "events": [
+            {
+              "at": "next check",
+              "trace": [
+                "span"
+              ],
+              "hide": [
+                "next"
+              ]
+            },
+            {
+              "at": "almost",
+              "show": [
+                "bounds"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "volume",
+          "label": "From delay to extra water",
+          "say": "At two liters per minute, less than two minutes of delay means less than four extra liters. The rate turns a time limit into a volume limit.",
+          "events": [
+            {
+              "at": "at two",
+              "move": {
+                "bounds": [
+                  -194,
+                  0
+                ]
+              }
+            },
+            {
+              "at": "four extra",
+              "show": [
+                "extra"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "offset",
+      "title": "A shifted inspection schedule",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "offset",
+          "prompt": "A crossing occurs at minute three and a half. The watch now checks at minutes one, three, five and seven. The water keeps rising. When does the report arrive?",
+          "fields": [
+            {
+              "id": "first",
+              "type": "number",
+              "label": "Clock time",
+              "feedback": "List the inspection times after the crossing.",
+              "unit": "min",
+              "key": 5
+            }
+          ],
+          "solution": "The last check before the crossing is at minute three. The next one is at minute five. The spacing stayed the same, but the origin moved.",
+          "hint": "Write the watch times on the axis first."
+        }
+      ]
+    },
+    {
+      "id": "brief",
+      "title": "A brief excursion above the mark",
+      "kind": "film",
+      "scene": {
+        "alt": "Two inspection times bracket a valve turn. The watch reads six liters at both ends.",
+        "items": {
+          "a": {
+            "type": "dot",
+            "at": [
+              0,
+              6
+            ],
+            "r": 10,
+            "color": "green"
+          },
+          "b": {
+            "type": "dot",
+            "at": [
+              4,
+              6
+            ],
+            "r": 10,
+            "color": "green"
+          },
+          "base": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "up": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                2,
+                12
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "down": {
+            "type": "curve",
+            "points": [
+              [
+                2,
+                12
+              ],
+              [
+                4,
+                6
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "limit": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                9
+              ],
+              [
+                4,
+                9
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "shade": {
+            "type": "curve",
+            "points": [
+              [
+                1,
+                9
+              ],
+              [
+                2,
+                12
+              ],
+              [
+                3,
+                9
+              ]
+            ],
+            "color": "gold",
+            "width": 8
+          },
+          "info": {
+            "type": "text",
+            "at": [
+              480,
+              65
+            ],
+            "text": "Checks at 0 min and 4 min",
+            "size": 35,
+            "color": "ink"
+          },
+          "read": {
+            "type": "text",
+            "at": [
+              480,
+              65
+            ],
+            "text": "Between checks",
+            "size": 37,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "a",
+          "b",
+          "limit",
+          "info"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            4,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            14,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "data",
+          "label": "Two entries in the log",
+          "say": "This watch checks only at minute zero and minute four. Both entries say six liters. Is it safe to conclude that the water never reached nine liters?",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "quiet",
+          "label": "One possible path",
+          "say": "If both valves were closed, the graph would be flat. Those two readings fit that story.",
+          "events": [
+            {
+              "at": "flat",
+              "trace": [
+                "base"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "active",
+          "label": "Another possible path",
+          "say": "Now open the inlet for two minutes and gain three liters each minute. Turn the valve. Drain at the same rate for two minutes. The final reading is still six.",
+          "events": [
+            {
+              "at": "now",
+              "hide": [
+                "info",
+                "base"
+              ]
+            },
+            {
+              "at": "open",
+              "show": [
+                "read"
+              ],
+              "trace": [
+                "up"
+              ],
+              "ms": 1800
+            },
+            {
+              "at": "drain",
+              "trace": [
+                "down"
+              ],
+              "ms": 1800
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "window",
+          "label": "What the log omits",
+          "say": "From minute one through minute three, the water was at or above the mark. Neither check was in that interval. The record alone cannot distinguish these paths.",
+          "events": [
+            {
+              "at": "from minute",
+              "show": [
+                "shade"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.72
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Checking an inspection plan",
+      "kind": "film",
+      "scene": {
+        "alt": "A horizontal time line shows two neighboring inspection marks and a crossing between them.",
+        "items": {
+          "axis": {
+            "type": "arrow",
+            "at": [
+              100,
+              312
+            ],
+            "to": [
+              854,
+              312
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "left": {
+            "type": "line",
+            "at": [
+              252,
+              284
+            ],
+            "to": [
+              252,
+              339
+            ],
+            "color": "green",
+            "width": 6
+          },
+          "right": {
+            "type": "line",
+            "at": [
+              708,
+              284
+            ],
+            "to": [
+              708,
+              339
+            ],
+            "color": "green",
+            "width": 6
+          },
+          "time": {
+            "type": "text",
+            "at": [
+              474,
+              512
+            ],
+            "text": "Time (min)",
+            "size": 29,
+            "color": "ink"
+          },
+          "a": {
+            "type": "text",
+            "at": [
+              252,
+              376
+            ],
+            "text": "2",
+            "size": 31,
+            "color": "ink"
+          },
+          "b": {
+            "type": "text",
+            "at": [
+              708,
+              376
+            ],
+            "text": "4",
+            "size": 31,
+            "color": "ink"
+          },
+          "x": {
+            "type": "circle",
+            "at": [
+              590,
+              312
+            ],
+            "r": 9,
+            "color": "red"
+          },
+          "label": {
+            "type": "text",
+            "at": [
+              590,
+              251
+            ],
+            "text": "Crossing",
+            "size": 28,
+            "color": "red"
+          },
+          "delay": {
+            "type": "arrow",
+            "at": [
+              591,
+              412
+            ],
+            "to": [
+              708,
+              412
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "word": {
+            "type": "text",
+            "at": [
+              651,
+              453
+            ],
+            "text": "Delay",
+            "size": 29,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "axis",
+          "left",
+          "right",
+          "time",
+          "a",
+          "b"
+        ]
+      },
+      "cues": [
+        {
+          "id": "separate",
+          "label": "The two clocks",
+          "say": "Mark the inspections. Then solve for the time the water reaches the line. Keep that crossing separate from the time of the report.",
+          "events": [
+            {
+              "at": "solve",
+              "show": [
+                "x",
+                "label"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "sustain",
+          "label": "Whether the crossing lasts",
+          "say": "If the water stays high, take the next inspection, including a tie. If the water can fall again, check whether it is still high when someone looks.",
+          "events": [
+            {
+              "at": "next inspection",
+              "show": [
+                "delay",
+                "word"
+              ]
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}

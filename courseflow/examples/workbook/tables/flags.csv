@@ -1,0 +1,5 @@
+slide,title,alt,cue,label,say,write,formula,at,keep,predict,answer,hold,speed
+signals,A flag on a parcel,The scanner checks a tray with one hundred parcels.,setup,An inspection tray,A scanner checks one hundred parcels. Ten of them have a loose seal. The rest are fine.,"100 parcels, 10 loose seals",,one hundred,,,,,
+signals,,,loose,Loose seals,Start with the ten loose seals. The scanner flags eight of them. Two go by without a warning.,8 loose seals flagged,,eight,1,,,,
+signals,,,sound,Intact seals,Now check the ninety good seals. The scanner flags twelve of those as well.,12 good seals flagged,,twelve,2,,,,
+signals,,,choose,A parcel from the flagged group,We mix the flagged parcels and pick one at random. Is a loose seal more likely than a good seal? Which counts should we compare?,,,,,yes,,,

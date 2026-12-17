@@ -1,0 +1,24 @@
+{
+  "title": "Inspection times",
+  "slides": [
+    {
+      "id": "ticks",
+      "title": "Continuous change and discrete inspections",
+      "kind": "reading",
+      "body": [
+        "The water rises continuously. The watch logs the water only at specified times. An inspection reports high water when the amount at that instant is at least the trip level.",
+        "For a steady rise, find the time the water reaches the line. Choose the first scheduled inspection at or after that time. An inspection exactly on the line counts."
+      ]
+    },
+    {
+      "id": "delay",
+      "title": "A bound on the delay",
+      "kind": "reading",
+      "body": [
+        "For inspections every \\(d\\) minutes, the delay from a sustained crossing to detection is at least zero and less than \\(d\\). At a steady positive rate \\(r\\), the extra water before detection is less than \\(rd\\).",
+        "A short high-water interval can fit between inspections. When the direction changes, check the full interval against the schedule. A schedule alone cannot guarantee detection of arbitrarily short excursions."
+      ]
+    }
+  ],
+  "solve": 0
+}

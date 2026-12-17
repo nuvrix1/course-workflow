@@ -1,0 +1,62 @@
+{
+  "title": "Tiles at a turn",
+  "slides": [
+    {
+      "id": "turn",
+      "title": "A corner shared by two runs",
+      "kind": "film",
+      "scene": {
+        "alt": "Three square tiles across the top meet a run of three down the right edge. They share the top right square.",
+        "start": ["top", "side", "edge", "mid", "lower"],
+        "items": {
+          "top": {"type": "box", "at": [300, 120], "size": [360, 120], "fill": "sky"},
+          "side": {"type": "box", "at": [540, 240], "size": [120, 240], "fill": "sky"},
+          "edge": {"type": "line", "at": [420, 120], "to": [420, 240]},
+          "mid": {"type": "line", "at": [540, 120], "to": [540, 240]},
+          "lower": {"type": "line", "at": [540, 360], "to": [660, 360]},
+          "corner": {"type": "box", "at": [540, 120], "size": [120, 120], "fill": "#ffd38c"},
+          "count": {"type": "math", "at": [480, 62], "text": "3+3-1=5"}
+        }
+      },
+      "cues": [
+        {
+          "id": "predict",
+          "label": "Both edges",
+          "say": "Count three tiles across the top. Now count three down the side. Do we need six tiles to make this turn?",
+          "predict": true
+        },
+        {
+          "id": "overlap",
+          "speed": 0.8,
+          "label": "The shared tile",
+          "say": "Put a finger on the corner. Your finger is on the last tile in the top row, and the first tile down the side.",
+          "events": [{"at": "corner", "show": ["corner"]}]
+        },
+        {
+          "id": "correct",
+          "label": "Correcting the order",
+          "say": "We counted that one twice. Take away one copy. Five tiles cover the turn.",
+          "events": [{"at": "five", "show": ["count"], "answer": true}]
+        }
+      ]
+    },
+    {
+      "id": "wider",
+      "title": "A longer top edge",
+      "kind": "problem",
+      "parts": [{
+        "id": "extend",
+        "prompt": "Add one tile at the free end of the top row. How many times does a count along both edges include the corner tile?",
+        "fields": [{
+          "id": "copies",
+          "type": "choice",
+          "label": "Times counted",
+          "choices": {"once": "Once", "twice": "Twice", "three": "Three times"},
+          "key": "twice",
+          "errors": {"once": "Trace each run, including its two endpoints."}
+        }],
+        "solution": "Both runs still include the corner. Lengthening the other end does not affect that overlap."
+      }]
+    }
+  ]
+}

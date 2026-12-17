@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "courseflow-local"
+version = "1.0.0"
+description = "Author, check and publish local narrated web courses"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+courseflow = "courseflow.__main__:main"
+
+[project.optional-dependencies]
+voice = ["numpy>=1.26,<3", "onnx>=1.17,<2", "onnxruntime>=1.20,<2", "scipy>=1.13,<2", "pyloudnorm==0.2.0"]
+materials = ["Pillow>=11.3", "pypdf>=6"]
+inspection = ["lxml>=5.4"]
+browser = ["playwright>=1.55,<2"]
+
+[tool.setuptools]
+packages = ["courseflow"]
+
+[tool.setuptools.package-data]
+courseflow = ["web/*.js", "web/*.css", "examples/*/*.json", "examples/*/activities/*.json", "examples/*/tables/*.csv"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

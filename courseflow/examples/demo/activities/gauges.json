@@ -1,0 +1,300 @@
+{
+  "title": "Setting a departure clock",
+  "slides": [
+    {
+      "id": "loading",
+      "title": "A larger vessel",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "fill",
+          "prompt": "Determine the three quantities needed for the deck log.",
+          "fields": [
+            {
+              "id": "rate",
+              "type": "number",
+              "label": "Signed net rate",
+              "feedback": "Account for water lost each minute.",
+              "unit": "L/min",
+              "key": 3
+            },
+            {
+              "id": "gap",
+              "type": "number",
+              "label": "Volume still needed",
+              "feedback": "Measure the gap from the starting level.",
+              "unit": "L",
+              "key": 15
+            },
+            {
+              "id": "time",
+              "type": "number",
+              "label": "Time until the lamp lights",
+              "feedback": "Multiply your time by the signed rate to check it.",
+              "unit": "min",
+              "key": 5
+            }
+          ],
+          "solution": "Each minute brings \\(7-4=3\\) liters. The gap is \\(20-5=15\\) liters, so five minutes suffice. The check is \\(5+3\\times5=20\\) liters.",
+          "hint": "Keep the number in liters separate from the number in liters per minute.",
+          "review": [
+            {
+              "target": "flow/gap/measure",
+              "label": "Reading the two distances"
+            },
+            {
+              "target": "gauges/worked",
+              "label": "Worked example"
+            }
+          ]
+        },
+        {
+          "id": "late",
+          "prompt": "One minute before departure, the drain clogs completely. All other conditions stay fixed. How many seconds after the clog will the lamp light?",
+          "fields": [
+            {
+              "id": "seconds",
+              "type": "number",
+              "label": "Remaining time",
+              "abs": 0.05,
+              "feedback": "Use seconds. How much water remained to be added at the instant of the clog?",
+              "unit": "s",
+              "key": 25.714285714285715
+            }
+          ],
+          "solution": "Only three liters were missing. The inlet now supplies all seven liters per minute to the tank. The delay is \\(\\frac{3}{7}\\) minute, or about 25.71 seconds.",
+          "hint": "Reconstruct what was still missing one minute before the planned departure."
+        }
+      ],
+      "body": [
+        "A ferry tank starts with 5 L. An inlet supplies 7 L/min and a drain takes 4 L/min. The lamp lights at 20 L. Assume the flows are steady unless a part specifies a change."
+      ]
+    },
+    {
+      "id": "measure",
+      "title": "A drain of unknown size",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "inverse",
+          "prompt": "With an inlet of 6 L/min, a tank rises from 9 L to 18 L in four minutes. Infer the drain rate.",
+          "fields": [
+            {
+              "id": "outlet",
+              "type": "number",
+              "label": "Drain rate",
+              "feedback": "The observed rise tells you a difference between the flows.",
+              "unit": "L/min",
+              "key": 3.75
+            }
+          ],
+          "solution": "The net gain is \\(9/4=2.25\\) liters per minute. The drain removes \\(6-2.25=3.75\\) liters per minute. In four minutes it takes fifteen of the incoming twenty-four liters.",
+          "hint": "Which rate does the slope measure?",
+          "review": [
+            {
+              "target": "gauges/steps",
+              "label": "Guided variation"
+            }
+          ]
+        },
+        {
+          "id": "sketch",
+          "prompt": "Sketch the water graph over those four minutes, then show what happens in the next minute if the inlet closes. Label the time and volume units.",
+          "fields": [
+            {
+              "id": "drawing",
+              "type": "sketch",
+              "label": "Graph or description",
+              "rubric": "Include the starting point, the reading at four minutes, a downward final segment, and labeled axes. Compare the magnitudes of the two slopes."
+            }
+          ],
+          "solution": "Join (0 min, 9 L) to (4 min, 18 L). With the inlet closed, only the drain remains. The steeper downward segment ends at (5 min, 14.25 L)."
+        }
+      ]
+    },
+    {
+      "id": "worked",
+      "title": "A measuring cup example",
+      "kind": "film",
+      "scene": {
+        "alt": "A line on a measuring cup marks the target of nine liters.",
+        "items": {
+          "left": {
+            "type": "text",
+            "at": [
+              275,
+              235
+            ],
+            "text": "Start   3 L",
+            "size": 34,
+            "color": "ink"
+          },
+          "right": {
+            "type": "text",
+            "at": [
+              681,
+              235
+            ],
+            "text": "Goal   9 L",
+            "size": 34,
+            "color": "ink"
+          },
+          "arrow": {
+            "type": "arrow",
+            "at": [
+              388,
+              235
+            ],
+            "to": [
+              566,
+              235
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "stream": {
+            "type": "text",
+            "at": [
+              479,
+              335
+            ],
+            "text": "Inlet   5 L/min",
+            "size": 34,
+            "color": "green"
+          },
+          "drain": {
+            "type": "text",
+            "at": [
+              479,
+              411
+            ],
+            "text": "Drain   3 L/min",
+            "size": 34,
+            "color": "gold"
+          },
+          "amount": {
+            "type": "math",
+            "at": [
+              260,
+              72
+            ],
+            "text": "9-3=6",
+            "size": 40,
+            "color": "ink"
+          },
+          "net": {
+            "type": "math",
+            "at": [
+              704,
+              72
+            ],
+            "text": "5-3=2",
+            "size": 40,
+            "color": "ink"
+          },
+          "finish": {
+            "type": "text",
+            "at": [
+              480,
+              525
+            ],
+            "text": "6 L ÷ (2 L/min) = 3 min",
+            "size": 35,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "left",
+          "right",
+          "arrow",
+          "stream",
+          "drain"
+        ]
+      },
+      "cues": [
+        {
+          "id": "gap",
+          "label": "The missing volume",
+          "say": "Suppose the water starts at three liters and needs to reach nine. Subtract the starting volume. The cup needs six more liters.",
+          "events": [
+            {
+              "at": "subtract",
+              "show": [
+                "amount"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "net",
+          "label": "One minute of flow",
+          "say": "Five liters enter each minute and three leave. Keep only the difference, two liters each minute.",
+          "events": [
+            {
+              "at": "difference",
+              "show": [
+                "net"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "duration",
+          "label": "Check the units",
+          "say": "Divide six liters by two liters per minute. That gives three minutes. At two liters each minute we do gain six liters, as required.",
+          "events": [
+            {
+              "at": "three minutes",
+              "show": [
+                "finish"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "steps",
+      "title": "Finding a hidden outlet",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "gain",
+          "prompt": "A tank gains eight liters in two minutes. What is the net rate?",
+          "fields": [
+            {
+              "id": "net",
+              "type": "number",
+              "label": "Net rate",
+              "unit": "L/min",
+              "key": 4
+            }
+          ],
+          "solution": "Each minute contributes half the total rise, four liters."
+        },
+        {
+          "id": "drain",
+          "prompt": "The inlet was nine liters per minute. What was the drain rate?",
+          "fields": [
+            {
+              "id": "loss",
+              "type": "number",
+              "label": "Drain rate",
+              "unit": "L/min",
+              "key": 5
+            }
+          ],
+          "solution": "Four liters stay in the tank each minute, so five of the nine must leave."
+        }
+      ],
+      "guided": true,
+      "optional": true
+    }
+  ],
+  "solve": 13
+}

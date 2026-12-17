@@ -1,0 +1,33 @@
+{
+  "title": "Working with partial information",
+  "slides": [
+    {
+      "id": "models",
+      "title": "A model for the test run",
+      "kind": "reading",
+      "body": [
+        "The amount starts at four liters. The switch responds at fourteen liters or higher. The net rate is a positive constant. There is no spill, leak or change of valves during a test.",
+        "For a gap \\(G>0\\), the time to the mark is \\(T=G/r\\). Keep a strict inequality when the watch has ruled out equality. With inclusive reporting, a low inspection rules out a crossing at that instant."
+      ]
+    },
+    {
+      "id": "endpoints",
+      "title": "Two ways to bound a rate",
+      "kind": "reading",
+      "body": [
+        "A low reading at time \\(a\\) gives \\(ra<G\\). A high reading at \\(b\\) gives \\(rb\\ge G\\). For positive times, the rate satisfies \\(\\frac{G}{b}\\le r<\\frac{G}{a}\\).",
+        "The same conclusion follows from \\(a<T\\le b\\). A longer trip with the same gap means a slower rate. Test each endpoint by running the original inspection rule."
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Checks on a guarantee",
+      "kind": "reading",
+      "body": [
+        "To test whether a schedule works for every consistent rate, choose the rate that produces the most difficult case. For a required minimum amount by a deadline, that is the slowest rate.",
+        "A closed endpoint represents an attainable value. An open endpoint can be approached as closely as desired. Try a specific value on each side before making a claim about an entire interval."
+      ]
+    }
+  ],
+  "solve": 0
+}

@@ -1,0 +1,263 @@
+{
+  "title": "A promise for the last ferry",
+  "slides": [
+    {
+      "id": "new",
+      "title": "An unmarked supply line",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "interval",
+          "prompt": "Find both endpoints of the range of consistent net rates. Indicate whether each endpoint is included.",
+          "fields": [
+            {
+              "id": "min",
+              "type": "number",
+              "label": "Lower endpoint",
+              "feedback": "Which inspection gives the longest possible fill time?",
+              "unit": "L/min",
+              "key": 1.2857142857142858
+            },
+            {
+              "id": "min-open",
+              "type": "select",
+              "label": "Lower endpoint is",
+              "choices": {
+                "open": "Excluded",
+                "closed": "Included"
+              },
+              "key": "closed"
+            },
+            {
+              "id": "max",
+              "type": "number",
+              "label": "Upper endpoint",
+              "feedback": "Check the missing volume and the time of the first low inspection.",
+              "unit": "L/min",
+              "key": 2.25
+            },
+            {
+              "id": "max-open",
+              "type": "select",
+              "label": "Upper endpoint is",
+              "choices": {
+                "open": "Excluded",
+                "closed": "Included"
+              },
+              "key": "open"
+            }
+          ],
+          "solution": "The missing amount is nine liters. At minute four, \\(4r<9\\). At minute seven, \\(7r\\ge9\\). Hence \\(\\frac{9}{7}\\le r<\\frac{9}{4}\\) liters per minute.",
+          "hint": "Write two statements about liters gained. Give equality to just one of them.",
+          "review": [
+            {
+              "target": "calibration/direct/simplify",
+              "label": "Comparing gains"
+            },
+            {
+              "target": "dispatch/example",
+              "label": "A smaller calibration run"
+            }
+          ]
+        },
+        {
+          "id": "launch",
+          "prompt": "On a fresh run from 3 L, the last ferry needs 18 L. Suppose the net rate is unchanged. Find the earliest guaranteed readiness time after starting.",
+          "fields": [
+            {
+              "id": "worst",
+              "type": "number",
+              "label": "Time",
+              "abs": 0.005,
+              "feedback": "Test your promise against the slowest legal setting.",
+              "unit": "min",
+              "key": 11.666666666666666
+            }
+          ],
+          "solution": "The new gap is fifteen liters. At the slow limit the time is \\(15\\times\\frac{7}{9}=\\frac{35}{3}\\) minutes. This is eleven minutes and forty seconds.",
+          "hint": "A claim that works for every allowed setting must work for the slowest one."
+        },
+        {
+          "id": "discrete",
+          "prompt": "The harbor sends a boat only at whole minutes after starting. Which departure time is the earliest one we can guarantee?",
+          "fields": [
+            {
+              "id": "boat",
+              "type": "number",
+              "label": "Departure time",
+              "abs": 0,
+              "rel": 0,
+              "unit": "min",
+              "key": 12
+            }
+          ],
+          "solution": "Eleven minutes can be too early. The next departure is at minute twelve, which works even for the slowest allowed rate."
+        }
+      ],
+      "body": [
+        "An unmarked supply line feeds a test tank. The net rate stays positive and constant. The tank starts with 3 L. The watch reports low at minute four and high at minute seven. A reading of 12 L or more counts as high. There is room for all the water in these runs."
+      ]
+    },
+    {
+      "id": "design",
+      "title": "Buying one extra inspection",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "plan",
+          "prompt": "Propose one extra inspection time that cuts the longest possible interval of crossing times in half. Explain why your choice works for either outcome.",
+          "fields": [
+            {
+              "id": "trial",
+              "type": "written",
+              "label": "Inspection plan",
+              "rubric": "Identify both candidate subintervals. Compare their lengths, identify the boundary that gets equality and explain why no other inspection can reduce the larger length further."
+            }
+          ],
+          "solution": "Inspect at minute 5.5. A high result gives a crossing after four and no later than 5.5. A low result gives a crossing after 5.5 and no later than seven. Each interval is 1.5 minutes long. Their lengths add to three minutes, so one must have length at least 1.5.",
+          "hint": "First optimize the interval of times. The corresponding interval of rates will behave differently."
+        },
+        {
+          "id": "test",
+          "prompt": "If the extra reading is low, calculate the new upper limit on the rate.",
+          "fields": [
+            {
+              "id": "fast",
+              "type": "number",
+              "label": "Upper limit",
+              "abs": 0.001,
+              "unit": "L/min",
+              "key": 1.6363636363636365
+            }
+          ],
+          "solution": "The upper limit is \\(9/5.5=18/11\\) liters per minute. Equality is still excluded because the new reading is low."
+        }
+      ],
+      "body": [
+        "Repeat the original 3 L to 12 L calibration under the same conditions. You can request one additional inspection between the low reading at minute four and the high reading at minute seven."
+      ]
+    },
+    {
+      "id": "example",
+      "title": "A smaller calibration run",
+      "kind": "film",
+      "scene": {
+        "alt": "A low reading at minute two and a high reading at minute three. The tank needs six more liters to reach the mark.",
+        "items": {
+          "lo": {
+            "type": "text",
+            "at": [
+              250,
+              233
+            ],
+            "text": "Low at 2 min",
+            "size": 34,
+            "color": "gold"
+          },
+          "hi": {
+            "type": "text",
+            "at": [
+              710,
+              233
+            ],
+            "text": "High at 3 min",
+            "size": 34,
+            "color": "green"
+          },
+          "gap": {
+            "type": "text",
+            "at": [
+              480,
+              80
+            ],
+            "text": "6 L to gain",
+            "size": 34,
+            "color": "blue"
+          },
+          "a": {
+            "type": "math",
+            "at": [
+              250,
+              336
+            ],
+            "text": "2r<6",
+            "size": 42,
+            "color": "ink"
+          },
+          "b": {
+            "type": "math",
+            "at": [
+              710,
+              336
+            ],
+            "text": "3r\\ge6",
+            "size": 42,
+            "color": "ink"
+          },
+          "answer": {
+            "type": "math",
+            "at": [
+              480,
+              484
+            ],
+            "text": "2\\le r < 3",
+            "size": 45,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "lo",
+          "hi",
+          "gap"
+        ]
+      },
+      "cues": [
+        {
+          "id": "low",
+          "label": "The first observation",
+          "say": "Suppose the tank needs six more liters. A reading on the mark is high. After two minutes the reading is low. So twice the rate is less than six.",
+          "events": [
+            {
+              "at": "twice",
+              "show": [
+                "a"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "high",
+          "label": "The second observation",
+          "say": "After three minutes the reading is high. That means three times the rate is at least six. Divide each comparison by its own time.",
+          "events": [
+            {
+              "at": "three times",
+              "show": [
+                "b"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "range",
+          "label": "Testing the endpoints",
+          "say": "The rate is at least two, but less than three liters per minute. At exactly three we would already be on the mark at minute two. The first reading rules that out.",
+          "events": [
+            {
+              "at": "the rate",
+              "show": [
+                "answer"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ],
+      "optional": true
+    }
+  ],
+  "solve": 19
+}

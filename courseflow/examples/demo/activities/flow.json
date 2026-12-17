@@ -1,0 +1,1403 @@
+{
+  "title": "Reading a water clock",
+  "slides": [
+    {
+      "id": "basin",
+      "title": "The departure signal",
+      "kind": "film",
+      "scene": {
+        "alt": "A six liter level below a switch at twelve liters, an inlet on the left and a drain on the right.",
+        "items": {
+          "water": {
+            "type": "box",
+            "at": [
+              315,
+              358
+            ],
+            "size": [
+              320,
+              144
+            ],
+            "fill": "sky",
+            "color": "none",
+            "width": 3
+          },
+          "vessel": {
+            "type": "path",
+            "points": [
+              [
+                315,
+                120
+              ],
+              [
+                315,
+                502
+              ],
+              [
+                635,
+                502
+              ],
+              [
+                635,
+                120
+              ]
+            ],
+            "color": "ink",
+            "width": 6
+          },
+          "surface": {
+            "type": "line",
+            "at": [
+              315,
+              358
+            ],
+            "to": [
+              635,
+              358
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "level": {
+            "type": "text",
+            "at": [
+              715,
+              358
+            ],
+            "text": "6 L",
+            "size": 34,
+            "color": "blue"
+          },
+          "rule": {
+            "type": "line",
+            "at": [
+              274,
+              214
+            ],
+            "to": [
+              676,
+              214
+            ],
+            "color": "red",
+            "width": 3,
+            "dash": true
+          },
+          "lamp": {
+            "type": "text",
+            "at": [
+              760,
+              214
+            ],
+            "text": "12 L trip",
+            "size": 32,
+            "color": "red"
+          },
+          "into": {
+            "type": "arrow",
+            "at": [
+              158,
+              136
+            ],
+            "to": [
+              280,
+              136
+            ],
+            "color": "green",
+            "width": 7
+          },
+          "out": {
+            "type": "arrow",
+            "at": [
+              652,
+              454
+            ],
+            "to": [
+              776,
+              454
+            ],
+            "color": "gold",
+            "width": 7
+          },
+          "inlet": {
+            "type": "text",
+            "at": [
+              208,
+              90
+            ],
+            "text": "3 L/min",
+            "size": 33,
+            "color": "green"
+          },
+          "drain": {
+            "type": "text",
+            "at": [
+              746,
+              514
+            ],
+            "text": "1 L/min",
+            "size": 33,
+            "color": "gold"
+          },
+          "question": {
+            "type": "text",
+            "at": [
+              472,
+              43
+            ],
+            "text": "When will the lamp light?",
+            "size": 38,
+            "color": "ink"
+          },
+          "extra": {
+            "type": "box",
+            "at": [
+              315,
+              310
+            ],
+            "size": [
+              320,
+              48
+            ],
+            "fill": "#bddfff",
+            "color": "none",
+            "width": 3
+          },
+          "raised": {
+            "type": "line",
+            "at": [
+              315,
+              310
+            ],
+            "to": [
+              635,
+              310
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "eight": {
+            "type": "text",
+            "at": [
+              714,
+              310
+            ],
+            "text": "8 L",
+            "size": 34,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "water",
+          "vessel",
+          "surface",
+          "level",
+          "rule",
+          "lamp"
+        ]
+      },
+      "cues": [
+        {
+          "id": "watch",
+          "label": "The six liter gap",
+          "say": "The night ferry is waiting at Lantern Basin. Its departure lamp lights when the water reaches the red line. There are six liters in the tank now.",
+          "events": [],
+          "speed": 0.78
+        },
+        {
+          "id": "valves",
+          "label": "Two open valves",
+          "say": "We open two valves together. Three liters enter each minute. One liter drains away in the same minute.",
+          "events": [
+            {
+              "at": "three",
+              "show": [
+                "into",
+                "inlet"
+              ]
+            },
+            {
+              "at": "one",
+              "show": [
+                "out",
+                "drain"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "estimate",
+          "label": "A first estimate",
+          "say": "A deckhand sees a gap of six liters. At three liters a minute, that sounds like two minutes. Would you send the ferry then?",
+          "events": [
+            {
+              "at": "two minutes",
+              "show": [
+                "question"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "balance",
+          "label": "One minute later",
+          "say": "Watch the first minute. We pour in three liters, but we only keep two. The level reaches eight liters. That missing liter matters.",
+          "events": [
+            {
+              "at": "keep",
+              "show": [
+                "extra",
+                "raised"
+              ],
+              "hide": [
+                "surface",
+                "level"
+              ]
+            },
+            {
+              "at": "eight",
+              "show": [
+                "eight"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ],
+      "aliases": [
+        "start"
+      ]
+    },
+    {
+      "id": "direction",
+      "title": "A wider drain",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "first",
+          "prompt": "The tank still holds six liters. The inlet delivers three liters per minute. We widen the drain so that four liters leave each minute. What will the level do next?",
+          "fields": [
+            {
+              "id": "trend",
+              "type": "choice",
+              "label": "Water level",
+              "choices": {
+                "up": "Rises",
+                "same": "Stays level",
+                "down": "Falls"
+              },
+              "errors": {
+                "up": "Which stream carries more water in one minute?",
+                "same": "Compare the two volumes transferred during the same minute."
+              },
+              "key": "down"
+            }
+          ],
+          "solution": "Each minute one more liter leaves than enters. The amount in the tank falls until we change a valve or the tank empties.",
+          "hint": "Picture one minute of filling and draining in separate buckets.",
+          "review": [
+            {
+              "target": "flow/basin/balance",
+              "label": "Review one minute of flow"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rate",
+      "title": "Accounting for both streams",
+      "kind": "film",
+      "scene": {
+        "alt": "Separate arrows point into and out of a measuring tank.",
+        "items": {
+          "tank": {
+            "type": "box",
+            "at": [
+              353,
+              234
+            ],
+            "size": [
+              254,
+              202
+            ],
+            "fill": "sky",
+            "color": "ink",
+            "width": 3
+          },
+          "inside": {
+            "type": "text",
+            "at": [
+              480,
+              335
+            ],
+            "text": "Water",
+            "size": 40,
+            "color": "ink"
+          },
+          "left": {
+            "type": "arrow",
+            "at": [
+              165,
+              335
+            ],
+            "to": [
+              335,
+              335
+            ],
+            "color": "green",
+            "width": 8
+          },
+          "right": {
+            "type": "arrow",
+            "at": [
+              621,
+              335
+            ],
+            "to": [
+              791,
+              335
+            ],
+            "color": "gold",
+            "width": 8
+          },
+          "incoming": {
+            "type": "text",
+            "at": [
+              224,
+              278
+            ],
+            "text": "3 L/min",
+            "size": 33,
+            "color": "green"
+          },
+          "outgoing": {
+            "type": "text",
+            "at": [
+              730,
+              278
+            ],
+            "text": "1 L/min",
+            "size": 33,
+            "color": "gold"
+          },
+          "rule": {
+            "type": "math",
+            "at": [
+              480,
+              66
+            ],
+            "text": "r=q_{in}-q_{out}",
+            "size": 40,
+            "color": "ink"
+          },
+          "calc": {
+            "type": "math",
+            "at": [
+              708,
+              66
+            ],
+            "text": "3-1=2",
+            "size": 45,
+            "color": "blue"
+          },
+          "gain": {
+            "type": "text",
+            "at": [
+              485,
+              498
+            ],
+            "text": "Net change in one minute",
+            "size": 31,
+            "color": "ink"
+          },
+          "amount": {
+            "type": "text",
+            "at": [
+              485,
+              544
+            ],
+            "text": "+2 L",
+            "size": 36,
+            "color": "blue",
+            "bold": true
+          }
+        },
+        "start": [
+          "tank",
+          "inside",
+          "left",
+          "right",
+          "incoming",
+          "outgoing"
+        ]
+      },
+      "cues": [
+        {
+          "id": "reference",
+          "label": "Choosing a sign",
+          "say": "Stand inside the tank for a moment. Which stream adds to the water around you? Which one takes water away?",
+          "events": [
+            {
+              "at": "adds",
+              "mark": [
+                "incoming"
+              ]
+            },
+            {
+              "at": "takes",
+              "mark": [
+                "outgoing"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "formula",
+          "label": "The net rate",
+          "say": "Call the net rate r. Take the incoming rate and subtract the outgoing rate. A positive result means the tank is gaining water.",
+          "events": [
+            {
+              "at": "incoming",
+              "show": [
+                "rule"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "subtract",
+          "label": "Substitution",
+          "say": "Keep the units in mind. Both rates are in liters per minute. Three minus one gives two liters per minute.",
+          "events": [
+            {
+              "at": "units",
+              "move": {
+                "rule": [
+                  -239,
+                  0
+                ]
+              },
+              "ms": 1200
+            },
+            {
+              "at": "three",
+              "show": [
+                "calc"
+              ]
+            },
+            {
+              "at": "two",
+              "show": [
+                "gain",
+                "amount"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "sign",
+          "label": "Changing the larger stream",
+          "say": "If four liters leave instead, the difference becomes negative. The minus sign tells us which way the surface moves.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "slope",
+      "title": "From a rate to a line",
+      "kind": "film",
+      "scene": {
+        "alt": "Time in minutes runs to the right. Water in liters is measured vertically. The tank starts at six liters.",
+        "items": {
+          "origin": {
+            "type": "dot",
+            "at": [
+              0,
+              6
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "next": {
+            "type": "dot",
+            "at": [
+              1,
+              8
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "step": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                1,
+                6
+              ],
+              [
+                1,
+                8
+              ]
+            ],
+            "color": "gold",
+            "width": 4,
+            "dash": true
+          },
+          "run": {
+            "type": "text",
+            "at": [
+              192,
+              408
+            ],
+            "text": "1 min",
+            "size": 24,
+            "color": "gold"
+          },
+          "rise": {
+            "type": "text",
+            "at": [
+              306,
+              335
+            ],
+            "text": "2 L",
+            "size": 25,
+            "color": "gold"
+          },
+          "trend": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                5,
+                16
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "guide": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                12
+              ],
+              [
+                6,
+                12
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "axis": {
+            "type": "curve",
+            "points": [
+              [
+                3,
+                12
+              ],
+              [
+                3,
+                0
+              ]
+            ],
+            "color": "gray",
+            "width": 3,
+            "dash": true
+          },
+          "cross": {
+            "type": "dot",
+            "at": [
+              3,
+              12
+            ],
+            "r": 10,
+            "color": "red"
+          },
+          "law": {
+            "type": "math",
+            "at": [
+              480,
+              68
+            ],
+            "text": "V=6+2t",
+            "size": 46,
+            "color": "ink"
+          }
+        },
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            6,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "origin",
+          "label": "At time zero",
+          "say": "Start the clock exactly when the valves open. Put a dot at time zero, six liters above the bottom.",
+          "events": [
+            {
+              "at": "dot",
+              "show": [
+                "origin"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "step",
+          "label": "A step on the graph",
+          "say": "Move one minute to the right. Now climb two liters. We arrive at eight liters, just where the first bucket count put us.",
+          "events": [
+            {
+              "at": "one minute",
+              "show": [
+                "run"
+              ],
+              "trace": [
+                "step"
+              ],
+              "ms": 1600
+            },
+            {
+              "at": "two liters",
+              "show": [
+                "rise",
+                "next"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "repeat",
+          "label": "Equal changes",
+          "say": "Every minute repeats that same step. Join the points. The line keeps its slope because neither valve changes.",
+          "events": [
+            {
+              "at": "join",
+              "trace": [
+                "trend"
+              ],
+              "ms": 1500
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "inside",
+          "label": "Reading between ticks",
+          "say": "Half a minute adds just one liter. The line also tells us what happens between the minute marks. Water in liters equals six plus twice the time in minutes.",
+          "events": [
+            {
+              "at": "six plus",
+              "show": [
+                "law"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "trip",
+          "label": "The trip level",
+          "say": "Now draw the twelve liter line. Where should we drop a vertical line to the clock?",
+          "events": [
+            {
+              "at": "twelve",
+              "show": [
+                "guide"
+              ]
+            }
+          ],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "reading",
+          "label": "Reading the crossing",
+          "say": "Find the intersection first. Drop straight down. Three minutes have passed. The ferry would still have been waiting at two minutes.",
+          "events": [
+            {
+              "at": "intersection",
+              "show": [
+                "cross"
+              ]
+            },
+            {
+              "at": "drop",
+              "show": [
+                "axis"
+              ]
+            },
+            {
+              "at": "three minutes",
+              "mark": [
+                "cross"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "initial",
+      "title": "The initial level on the graph",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "intercept",
+          "prompt": "Both valves stay as before. The clock now starts with eight liters instead of six. Which features of the water graph must change before the tank fills?",
+          "fields": [
+            {
+              "id": "changes",
+              "type": "multi",
+              "label": "Choose all that change.",
+              "choices": {
+                "start": "The height at time zero",
+                "slope": "The slope",
+                "trip": "The time at which the water reaches twelve liters"
+              },
+              "errors": {
+                "slope": "The rate depends on what passes through the valves each minute."
+              },
+              "key": [
+                "start",
+                "trip"
+              ]
+            }
+          ],
+          "solution": "A higher starting dot lifts the line without turning it. The same slope carries the water across a smaller gap, so the switch closes sooner.",
+          "hint": "Sketch a second line through the new starting point."
+        }
+      ]
+    },
+    {
+      "kind": "lab",
+      "id": "explore",
+      "title": "Valve settings and slope",
+      "body": [
+        "Keep the starting amount fixed. Find two different valve settings that give the same rising line. Then make the line horizontal. The plot stops at its limits."
+      ],
+      "lab": {
+        "x": [
+          "Time (min)",
+          0,
+          5,
+          1
+        ],
+        "y": [
+          "Water (L)",
+          0,
+          24,
+          4
+        ],
+        "controls": [
+          {
+            "id": "level",
+            "label": "Starting amount",
+            "min": 2,
+            "max": 10,
+            "step": 1,
+            "value": 6,
+            "unit": "L"
+          },
+          {
+            "id": "feed",
+            "label": "Inlet",
+            "min": 0,
+            "max": 6,
+            "step": 0.5,
+            "value": 3,
+            "unit": "L/min"
+          },
+          {
+            "id": "drain",
+            "label": "Drain",
+            "min": 0,
+            "max": 5,
+            "step": 0.5,
+            "value": 1,
+            "unit": "L/min"
+          }
+        ],
+        "curves": [
+          {
+            "label": "Water in tank",
+            "expr": "level+(feed-drain)*x"
+          },
+          {
+            "label": "Switch",
+            "expr": "12"
+          }
+        ],
+        "readings": [
+          {
+            "label": "Net rate",
+            "expr": "feed-drain",
+            "unit": "L/min"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gap",
+      "title": "Solving for the trip time",
+      "kind": "film",
+      "scene": {
+        "alt": "A rise from six to twelve liters above a time axis. The vertical gap and the horizontal run are different quantities.",
+        "items": {
+          "trend": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                5,
+                16
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "rule": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                12
+              ],
+              [
+                6,
+                12
+              ]
+            ],
+            "color": "red",
+            "width": 3,
+            "dash": true
+          },
+          "climb": {
+            "type": "curve",
+            "points": [
+              [
+                3,
+                6
+              ],
+              [
+                3,
+                12
+              ]
+            ],
+            "color": "green",
+            "width": 6
+          },
+          "run": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                3,
+                6
+              ]
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "delta": {
+            "type": "text",
+            "at": [
+              578,
+              291
+            ],
+            "text": "6 L",
+            "size": 32,
+            "color": "green"
+          },
+          "unknown": {
+            "type": "text",
+            "at": [
+              305,
+              392
+            ],
+            "text": "t min",
+            "size": 32,
+            "color": "green"
+          },
+          "start": {
+            "type": "math",
+            "at": [
+              480,
+              63
+            ],
+            "text": "12=6+2t",
+            "size": 43,
+            "color": "ink"
+          },
+          "reduced": {
+            "type": "math",
+            "at": [
+              704,
+              63
+            ],
+            "text": "6=2t",
+            "size": 43,
+            "color": "blue"
+          },
+          "answer": {
+            "type": "math",
+            "at": [
+              704,
+              63
+            ],
+            "text": "t=3",
+            "size": 43,
+            "color": "blue"
+          },
+          "point": {
+            "type": "dot",
+            "at": [
+              3,
+              12
+            ],
+            "r": 10,
+            "color": "red"
+          }
+        },
+        "start": [
+          "trend",
+          "rule"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            6,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "measure",
+          "label": "The two distances",
+          "say": "The height we need to gain is twelve minus six. That vertical gap is six liters. The horizontal distance is the time we want.",
+          "events": [
+            {
+              "at": "height",
+              "trace": [
+                "climb"
+              ]
+            },
+            {
+              "at": "gap",
+              "show": [
+                "delta"
+              ]
+            },
+            {
+              "at": "horizontal",
+              "show": [
+                "run",
+                "unknown"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "model",
+          "label": "Set the target",
+          "say": "When the switch closes, the amount is twelve liters. So twelve equals the six we started with, plus two times the number of minutes.",
+          "events": [
+            {
+              "at": "so twelve",
+              "show": [
+                "start"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "subtract",
+          "label": "Remove the initial water",
+          "say": "Subtract six from each side. That leaves only the water we gained. Six equals two times t.",
+          "events": [
+            {
+              "at": "subtract",
+              "mark": [
+                "start"
+              ],
+              "move": {
+                "start": [
+                  -225,
+                  0
+                ]
+              },
+              "ms": 1150
+            },
+            {
+              "at": "six equals",
+              "show": [
+                "reduced"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "divide",
+          "label": "Convert liters to minutes",
+          "say": "Divide by two liters per minute. The liters cancel. That gives three minutes. Multiply back to check. Three minutes at two liters per minute gives the six liters we needed.",
+          "events": [
+            {
+              "at": "liters cancel",
+              "mark": [
+                "delta"
+              ]
+            },
+            {
+              "at": "three minutes at",
+              "show": [
+                "point"
+              ]
+            },
+            {
+              "at": [
+                "three",
+                1
+              ],
+              "show": [
+                "answer"
+              ],
+              "hide": [
+                "reduced"
+              ],
+              "answer": true
+            }
+          ],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "title": "A switch above steady water",
+      "kind": "film",
+      "scene": {
+        "alt": "An upper switch and a tank starting below it.",
+        "items": {
+          "rule": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                12
+              ],
+              [
+                6,
+                12
+              ]
+            ],
+            "color": "red",
+            "width": 4,
+            "dash": true
+          },
+          "start": {
+            "type": "dot",
+            "at": [
+              0,
+              6
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "steady": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                6
+              ],
+              [
+                6,
+                6
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "label": {
+            "type": "text",
+            "at": [
+              474,
+              54
+            ],
+            "text": "Inlet = drain",
+            "size": 37,
+            "color": "ink"
+          },
+          "rate": {
+            "type": "text",
+            "at": [
+              477,
+              110
+            ],
+            "text": "Net rate = 0 L/min",
+            "size": 32,
+            "color": "blue"
+          }
+        },
+        "start": [
+          "rule",
+          "start",
+          "label"
+        ],
+        "axes": {
+          "x": [
+            "Time (min)",
+            0,
+            6,
+            1
+          ],
+          "y": [
+            "Water (L)",
+            0,
+            16,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "balanced",
+          "label": "Equal flows",
+          "say": "Before dividing by a rate, try a boundary case. Let three liters come in each minute and three go out. What would the graph look like?",
+          "events": [],
+          "speed": 0.78,
+          "predict": true
+        },
+        {
+          "id": "flat",
+          "label": "A horizontal line",
+          "say": "The amount coming in exactly matches the amount going out. The net rate is zero. Water moves through the pipes, but the amount in the tank stays at six liters.",
+          "events": [
+            {
+              "at": "zero",
+              "show": [
+                "rate"
+              ],
+              "answer": true
+            },
+            {
+              "at": "stays",
+              "trace": [
+                "steady"
+              ],
+              "ms": 1350
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "never",
+          "label": "Checking reachability",
+          "say": "The two lines never meet. No amount of waiting can close this switch while the flows stay equal.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    },
+    {
+      "id": "recap",
+      "title": "Level, rate and time",
+      "kind": "film",
+      "scene": {
+        "alt": "A vertical distance in liters and a horizontal distance in minutes form the legs of a right triangle.",
+        "items": {
+          "ramp": {
+            "type": "line",
+            "at": [
+              175,
+              451
+            ],
+            "to": [
+              697,
+              192
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "rise": {
+            "type": "line",
+            "at": [
+              697,
+              451
+            ],
+            "to": [
+              697,
+              192
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "run": {
+            "type": "line",
+            "at": [
+              175,
+              451
+            ],
+            "to": [
+              697,
+              451
+            ],
+            "color": "gold",
+            "width": 5
+          },
+          "a": {
+            "type": "text",
+            "at": [
+              790,
+              315
+            ],
+            "text": "Gap (L)",
+            "size": 28,
+            "color": "green"
+          },
+          "b": {
+            "type": "text",
+            "at": [
+              430,
+              497
+            ],
+            "text": "Time (min)",
+            "size": 28,
+            "color": "gold"
+          },
+          "r": {
+            "type": "math",
+            "at": [
+              480,
+              65
+            ],
+            "text": "r = q_{in}-q_{out}",
+            "size": 40,
+            "color": "ink"
+          },
+          "t": {
+            "type": "math",
+            "at": [
+              698,
+              65
+            ],
+            "text": "t=\\frac{S-V_0}{r}",
+            "size": 37,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "ramp"
+        ]
+      },
+      "cues": [
+        {
+          "id": "rate",
+          "label": "Start with the streams",
+          "say": "Begin with the streams. Subtract the drain rate from the inlet rate. Check the sign before doing anything else.",
+          "events": [
+            {
+              "at": "subtract",
+              "show": [
+                "r"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "gap",
+          "label": "Find the missing water",
+          "say": "For a switch above the starting level, find the missing water in liters. If the rate is positive, divide that gap by the rate to get the time in minutes.",
+          "events": [
+            {
+              "at": "missing",
+              "show": [
+                "rise",
+                "a"
+              ]
+            },
+            {
+              "at": "positive",
+              "move": {
+                "r": [
+                  -240,
+                  0
+                ]
+              }
+            },
+            {
+              "at": "gap by",
+              "show": [
+                "t",
+                "run",
+                "b"
+              ]
+            }
+          ],
+          "speed": 0.78
+        },
+        {
+          "id": "reverse",
+          "label": "Check in reverse",
+          "say": "Run the calculation in reverse. The minutes times the rate should give you the missing water. Take a moment to try that check on your next calculation.",
+          "events": [],
+          "speed": 0.78
+        }
+      ]
+    }
+  ],
+  "solve": 4
+}
