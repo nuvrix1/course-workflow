@@ -1,0 +1,1588 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switched circuits and feedback in the Laplace domain · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u14">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u14">Unit 14</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Switched circuits and feedback in the Laplace domain</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How does stored charge enter the transform?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-start.mp4" poster="../assets/boards/u14-start-start.webp" aria-label="How does stored charge enter the transform?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.080
+We can solve a switched
+circuit in time by tracking
+
+00:00:04.080 --&gt; 00:00:08.240
+the initial voltage, the final
+voltage and the time constant.
+
+00:00:08.600 --&gt; 00:00:13.160
+Now we&#39;ll solve the very same problem
+with the one sided Laplace transform.
+
+00:00:13.767 --&gt; 00:00:16.261
+If the capacitor is already charged,
+
+00:00:16.261 --&gt; 00:00:19.206
+where does its initial voltage
+enter the calculation?
+
+00:00:23.280 --&gt; 00:00:25.600
+We&#39;ll keep track
+of that initial voltage
+
+00:00:25.600 --&gt; 00:00:27.920
+as we transform the derivative.
+
+00:00:27.920 --&gt; 00:00:31.120
+Then we&#39;ll check the answer
+by going back to time zero.
+
+00:00:31.952 --&gt; 00:00:33.934
+Once we have the transform,
+
+00:00:33.934 --&gt; 00:00:37.427
+we can also ask what sets
+the speed of the response.
+
+00:00:38.147 --&gt; 00:00:41.571
+That will help us predict
+how a system changes
+
+00:00:41.571 --&gt; 00:00:44.995
+when we feed part
+of its output back to the input.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-start-end.webp" width="960" height="720" alt="How does stored charge enter the transform?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Before we close the switch">0:00</button>
+<div><strong>Before we close the switch</strong><div class="math">Where does the initial voltage go?</div>
+<p>We can solve a switched circuit in time by tracking the initial voltage, the final voltage and the time constant. Now we&#39;ll solve the very same problem with the one sided Laplace transform. If the capacitor is already charged, where does its initial voltage enter the calculation?</p></div></li>
+<li data-ms="23040" data-stop="47750">
+<button class="seek" type="button" aria-label="Seek to 0:23, A check in the time domain">0:23</button>
+<div><strong>A check in the time domain</strong><div class="math">What sets the speed of the response?</div>
+<p>We&#39;ll keep track of that initial voltage as we transform the derivative. Then we&#39;ll check the answer by going back to time zero. Once we have the transform, we can also ask what sets the speed of the response. That will help us predict how a system changes when we feed part of its output back to the input.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Initial voltage in an RC circuit">
+<h2><span>Initial voltage in an RC circuit</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-overview.mp4" poster="../assets/boards/u14-overview-start.webp" aria-label="Initial voltage in an RC circuit"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.440
+Suppose the capacitor
+already has three volts
+
+00:00:03.440 --&gt; 00:00:05.840
+across it when we close the switch.
+
+00:00:06.360 --&gt; 00:00:08.440
+The resistor limits the current,
+
+00:00:08.440 --&gt; 00:00:12.520
+so the charge on the capacitor
+can’t change instantaneously.
+
+00:00:13.200 --&gt; 00:00:15.040
+That means v at zero plus,
+
+00:00:15.040 --&gt; 00:00:17.840
+just after switching,
+is still three volts.
+
+00:00:21.760 --&gt; 00:00:23.840
+How quickly does the voltage rise?
+
+00:00:23.840 --&gt; 00:00:28.800
+The time constant tau equals R
+times C, here half a second.
+
+00:00:29.480 --&gt; 00:00:33.560
+As the capacitor charges,
+the voltage across the resistor falls,
+
+00:00:33.560 --&gt; 00:00:35.880
+so the charging current decreases.
+
+00:00:36.560 --&gt; 00:00:39.040
+Eventually that current goes to zero,
+
+00:00:39.040 --&gt; 00:00:43.440
+and the final capacitor voltage equals
+the source voltage of nine volts.
+
+00:00:47.080 --&gt; 00:00:50.520
+Now remove the source
+and start a separate discharge
+
+00:00:50.520 --&gt; 00:00:52.760
+with eight volts at time zero.
+
+00:00:53.440 --&gt; 00:00:56.960
+After one second,
+the capacitor voltage is four volts.
+
+00:00:57.709 --&gt; 00:01:00.869
+In the next second,
+does it lose the same number of volts
+
+00:01:00.869 --&gt; 00:01:02.377
+or the same fraction?
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-overview-end.webp" width="960" height="720" alt="Initial voltage in an RC circuit" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Initial voltage in an RC circuit</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20790">
+<button class="seek" type="button" aria-label="Seek to 0:00, Closing the switch">0:00</button>
+<div><strong>Closing the switch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0^+)=3\,\mathrm V</annotation></semantics></math></span></div>
+<p>Suppose the capacitor already has three volts across it when we close the switch. The resistor limits the current, so the charge on the capacitor can’t change instantaneously. That means v at zero plus, just after switching, is still three volts.</p></div></li>
+<li data-ms="21440" data-stop="46270">
+<button class="seek" type="button" aria-label="Seek to 0:21, Charging through the resistor">0:21</button>
+<div><strong>Charging through the resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mn>0.5</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=0.5\,\mathrm s</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(\infty)=9\,\mathrm V</annotation></semantics></math></span></div>
+<p>How quickly does the voltage rise? The time constant tau equals R times C, here half a second. As the capacitor charges, the voltage across the resistor falls, so the charging current decreases. Eventually that current goes to zero, and the final capacitor voltage equals the source voltage of nine volts.</p></div></li>
+<li data-ms="46920" data-stop="65150">
+<button class="seek" type="button" aria-label="Seek to 0:46, Discharging through a fixed resistor">0:46</button>
+<div><strong>Discharging through a fixed resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0)=8\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(1\,\mathrm s)=4\,\mathrm V</annotation></semantics></math></span></div>
+<p>Now remove the source and start a separate discharge with eight volts at time zero. After one second, the capacitor voltage is four volts. In the next second, does it lose the same number of volts or the same fraction?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A capacitor discharges from 8 V through a fixed resistor. It reaches 4 V after 1 s. What voltage remains after 2 s?</legend>
+<img class="figure" src="../assets/figures/u14-question-2.svg" alt="The discharge starts at 8 volts. After one second the voltage has fallen to 4 volts. The second one-second interval is left open." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 V</span></label>
+<template data-error="0">The capacitor loses the same fraction each second. The second drop is smaller than the first.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2 V</span></label>
+<template data-error="1">The voltage halves every second, going from 8 V to 4 V to 2 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4 V</span></label>
+<template data-error="2">Four volts remains after one second. Discharge continues during the next second.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Compare the fraction of voltage retained over successive equal intervals of an exponential discharge.<div class="reviews"><a href="u14.html?at=46.92#slide-1">0:46 · Discharging through a fixed resistor</a>
+<a href="u14.html#topic-1">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>2 V</b>The voltage halves every second, going from 8 V to 4 V to 2 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 V</b> The voltage halves every second, going from 8 V to 4 V to 2 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Closing a negative-feedback loop">
+<h2><span>Closing a negative-feedback loop</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14.mp4" poster="../assets/boards/u14-start.webp" aria-label="Closing a negative-feedback loop"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.920
+In that discharge,
+equal time intervals
+
+00:00:03.920 --&gt; 00:00:06.400
+gave the same fractional change.
+
+00:00:06.400 --&gt; 00:00:08.800
+Can feedback change the rate?
+
+00:00:10.440 --&gt; 00:00:13.240
+Consider a system
+whose transfer function G of s
+
+00:00:13.240 --&gt; 00:00:17.000
+equals four
+divided by the quantity s plus two.
+
+00:00:17.600 --&gt; 00:00:19.920
+Its pole is at minus two,
+
+00:00:19.920 --&gt; 00:00:22.320
+so the time constant
+is one half second.
+
+00:00:25.342 --&gt; 00:00:29.443
+Let’s feed the output straight back
+and subtract it at the input.
+
+00:00:30.043 --&gt; 00:00:32.523
+The error E driving the system
+
+00:00:32.523 --&gt; 00:00:35.563
+equals the reference
+R minus the output Y.
+
+00:00:36.088 --&gt; 00:00:38.328
+As the output approaches
+the reference,
+
+00:00:38.328 --&gt; 00:00:41.535
+that error shrinks.
+How does this affect the pole?
+
+00:00:44.960 --&gt; 00:00:48.400
+The forward path
+multiplies the error by G,
+
+00:00:48.400 --&gt; 00:00:52.480
+so Y equals G
+times the quantity R minus Y.
+
+00:00:53.090 --&gt; 00:00:56.370
+Multiplying through by s
+plus two gives the quantity
+
+00:00:56.370 --&gt; 00:00:58.930
+s plus two times Y on the left,
+
+00:00:58.930 --&gt; 00:01:01.994
+and four R minus four Y on the right.
+
+00:01:02.754 --&gt; 00:01:05.394
+Adding four Y to both sides changes
+
+00:01:05.394 --&gt; 00:01:08.594
+the factor on the left to s plus six.
+
+00:01:09.274 --&gt; 00:01:11.914
+That gives Y over R equal to four
+
+00:01:11.914 --&gt; 00:01:14.954
+divided by the quantity s plus six.
+
+00:01:15.474 --&gt; 00:01:19.074
+So the pole moves
+from minus two to minus six.
+
+00:01:22.400 --&gt; 00:01:26.560
+Starting from rest, let the reference
+jump to one at time zero.
+
+00:01:27.080 --&gt; 00:01:29.640
+Setting s to zero gives a final gain
+
+00:01:29.640 --&gt; 00:01:32.600
+of four over six, or two thirds.
+
+00:01:33.280 --&gt; 00:01:36.880
+For positive time,
+y of t equals two thirds
+
+00:01:36.880 --&gt; 00:01:40.400
+times the quantity one
+minus e to the minus six t.
+
+00:01:40.760 --&gt; 00:01:44.200
+The output rises from zero
+toward two thirds,
+
+00:01:44.200 --&gt; 00:01:47.240
+with a time constant
+of one sixth of a second.
+
+00:01:50.447 --&gt; 00:01:54.209
+At one sixth of a second,
+the exponent is minus one.
+
+00:01:54.729 --&gt; 00:01:58.329
+So y at one sixth equals two thirds
+
+00:01:58.329 --&gt; 00:02:01.849
+times the quantity one
+minus e to the minus one,
+
+00:02:01.849 --&gt; 00:02:04.089
+or about zero point four two.
+
+00:02:04.710 --&gt; 00:02:07.190
+That’s about
+sixty-three percent of the way
+
+00:02:07.190 --&gt; 00:02:09.496
+to the final value of two thirds.
+
+00:02:10.188 --&gt; 00:02:13.468
+Since the reference stays at one,
+the final error is one
+
+00:02:13.468 --&gt; 00:02:16.002
+minus two thirds, or one third.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-end.webp" width="960" height="720" alt="Closing a negative-feedback loop" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>Closing a negative-feedback loop</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="24430">
+<button class="seek" type="button" aria-label="Seek to 0:00, The forward path">0:00</button>
+<div><strong>The forward path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>4</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle G(s)=\frac4{s+2}</annotation></semantics></math></span></div>
+<p>In that discharge, equal time intervals gave the same fractional change. Can feedback change the rate? Consider a system whose transfer function G of s equals four divided by the quantity s plus two. Its pole is at minus two, so the time constant is one half second.</p></div></li>
+<li data-ms="25080" data-stop="43910">
+<button class="seek" type="button" aria-label="Seek to 0:25, Negative feedback">0:25</button>
+<div><strong>Negative feedback</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mi>R</mi><mo>−</mo><mi>Y</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E=R-Y</annotation></semantics></math></span></div>
+<p>Let’s feed the output straight back and subtract it at the input. The error E driving the system equals the reference R minus the output Y. As the output approaches the reference, that error shrinks. How does this affect the pole?</p></div></li>
+<li data-ms="44560" data-stop="81590">
+<button class="seek" type="button" aria-label="Seek to 0:44, Solving for the output">0:44</button>
+<div><strong>Solving for the output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>Y</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y=G(R-Y)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>⇒</mo><mfrac><mi>Y</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mn>4</mn><mrow><mi>s</mi><mo>+</mo><mn>6</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Rightarrow\frac{Y}{R}=\frac{4}{s+6}</annotation></semantics></math></span></div>
+<p>The forward path multiplies the error by G, so Y equals G times the quantity R minus Y. Multiplying through by s plus two gives the quantity s plus two times Y on the left, and four R minus four Y on the right. Adding four Y to both sides changes the factor on the left to s plus six. That gives Y over R equal to four divided by the quantity s plus six. So the pole moves from minus two to minus six.</p></div></li>
+<li data-ms="82240" data-stop="109630">
+<button class="seek" type="button" aria-label="Seek to 1:22, The response to a unit step">1:22</button>
+<div><strong>The response to a unit step</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false">[</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>t</mi></mrow></msup><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\tfrac23[1-e^{-6t}]</annotation></semantics></math></span></div>
+<p>Starting from rest, let the reference jump to one at time zero. Setting s to zero gives a final gain of four over six, or two thirds. For positive time, y of t equals two thirds times the quantity one minus e to the minus six t. The output rises from zero toward two thirds, with a time constant of one sixth of a second.</p></div></li>
+<li data-ms="110280" data-stop="138630">
+<button class="seek" type="button" aria-label="Seek to 1:50, One time constant later">1:50</button>
+<div><strong>One time constant later</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>≈</mo><mn>0.42</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(\tfrac16)=\tfrac23(1-e^{-1})\approx0.42</annotation></semantics></math></span></div>
+<p>At one sixth of a second, the exponent is minus one. So y at one sixth equals two thirds times the quantity one minus e to the minus one, or about zero point four two. That’s about sixty-three percent of the way to the final value of two thirds. Since the reference stays at one, the final error is one minus two thirds, or one third.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">Negative feedback moves a pole from −2 to −6 in a first-order system. How does the time constant change?</legend>
+<img class="figure" src="../assets/figures/u14-question-4.svg" alt="A pole on the real axis moves from −2 to −6 under feedback." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It becomes one third as long</span></label>
+<template data-error="0">The decay changes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-6t}</annotation></semantics></math></span>. The time constant drops from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> s to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></span> s.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It stays the same</span></label>
+<template data-error="1">The pole sets the decay rate. Moving it farther left makes the response faster.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It becomes three times as long</span></label>
+<template data-error="2">The decay rate triples, so the time needed for the same fractional change decreases.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Write the natural response in terms of the pole and compare its exponent with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow><annotation encoding="application/x-tex">-t/\tau</annotation></semantics></math></span>.<div class="reviews"><a href="u14.html?at=82.24#slide-3">1:22 · The response to a unit step</a>
+<a href="u14.html#topic-3">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>It becomes one third as long</b>The decay changes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-6t}</annotation></semantics></math></span>. The time constant drops from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> s to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></span> s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It becomes one third as long</b> The decay changes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-6t}</annotation></semantics></math></span>. The time constant drops from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> s to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></span> s.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Feedback sign and pole location">
+<h2><span>Feedback sign and pole location</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-summary.mp4" poster="../assets/boards/u14-summary-start.webp" aria-label="Feedback sign and pole location"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.001 --&gt; 00:00:04.555
+What difference does the sign
+at the summing junction make?
+
+00:00:05.178 --&gt; 00:00:07.898
+This time G of s equals one
+
+00:00:07.898 --&gt; 00:00:12.024
+divided by the quantity s plus two,
+with a pole at minus two.
+
+00:00:12.565 --&gt; 00:00:15.685
+We’ll return three
+times the output and change
+
+00:00:15.685 --&gt; 00:00:17.354
+just the sign at the junction.
+
+00:00:20.805 --&gt; 00:00:23.125
+When we subtract three
+times the output,
+
+00:00:23.125 --&gt; 00:00:25.251
+we add three to the denominator.
+
+00:00:25.851 --&gt; 00:00:28.331
+So the closed-loop transfer function
+
+00:00:28.331 --&gt; 00:00:30.571
+H of s equals one
+
+00:00:30.571 --&gt; 00:00:34.171
+divided by the quantity s plus five.
+
+00:00:34.696 --&gt; 00:00:37.096
+The pole moves left to minus five,
+
+00:00:37.096 --&gt; 00:00:39.483
+and a small disturbance
+dies away faster.
+
+00:00:42.800 --&gt; 00:00:44.800
+If we add that same feedback,
+
+00:00:44.800 --&gt; 00:00:48.480
+the denominator becomes
+s plus two minus three.
+
+00:00:49.000 --&gt; 00:00:51.640
+Now H of s equals one
+
+00:00:51.640 --&gt; 00:00:54.840
+divided by the quantity s minus one.
+
+00:00:55.520 --&gt; 00:00:57.520
+That puts the pole at plus one.
+
+00:00:57.520 --&gt; 00:01:01.440
+A disturbance grows,
+so this causal system is unstable.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-summary-end.webp" width="960" height="720" alt="Feedback sign and pole location" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>Feedback sign and pole location</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-initial">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="19990">
+<button class="seek" type="button" aria-label="Seek to 0:00, The return path">0:00</button>
+<div><strong>The return path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle G(s)=\frac1{s+2}</annotation></semantics></math></span></div>
+<p>What difference does the sign at the summing junction make? This time G of s equals one divided by the quantity s plus two, with a pole at minus two. We’ll return three times the output and change just the sign at the junction.</p></div></li>
+<li data-ms="20640" data-stop="41910">
+<button class="seek" type="button" aria-label="Seek to 0:20, Subtracting the feedback">0:20</button>
+<div><strong>Subtracting the feedback</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mn>5</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac1{s+5}</annotation></semantics></math></span></div>
+<p>When we subtract three times the output, we add three to the denominator. So the closed-loop transfer function H of s equals one divided by the quantity s plus five. The pole moves left to minus five, and a small disturbance dies away faster.</p></div></li>
+<li data-ms="42560" data-stop="64030">
+<button class="seek" type="button" aria-label="Seek to 0:42, Adding the feedback">0:42</button>
+<div><strong>Adding the feedback</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac1{s-1}</annotation></semantics></math></span></div>
+<p>If we add that same feedback, the denominator becomes s plus two minus three. Now H of s equals one divided by the quantity s minus one. That puts the pole at plus one. A disturbance grows, so this causal system is unstable.</p></div></li></ol></details></article>
+<article id="slide-initial" tabindex="-1" data-stage="prelecture" data-title="Initial conditions in the s-domain">
+<h2><span>Initial conditions in the s-domain</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-initial.mp4" poster="../assets/boards/u14-initial-start.webp" aria-label="Initial conditions in the s-domain"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.400
+Return to the capacitor
+charging toward nine volts,
+
+00:00:04.400 --&gt; 00:00:06.560
+with a time constant of half a second.
+
+00:00:07.320 --&gt; 00:00:10.760
+Using seconds and volts,
+our equation after switching
+
+00:00:10.760 --&gt; 00:00:15.240
+is one half times the derivative
+of v plus v equals nine.
+
+00:00:15.760 --&gt; 00:00:19.600
+The capacitor voltage just
+before switching is three volts.
+
+00:00:23.200 --&gt; 00:00:26.880
+The one sided transform
+of a derivative has two terms.
+
+00:00:26.880 --&gt; 00:00:29.600
+The second term carries
+the initial voltage.
+
+00:00:30.307 --&gt; 00:00:33.167
+The transform
+of the derivative of v equals s
+
+00:00:33.167 --&gt; 00:00:36.461
+times V of s minus v at zero minus.
+
+00:00:37.221 --&gt; 00:00:39.861
+So in this circuit we subtract three,
+
+00:00:39.861 --&gt; 00:00:42.181
+before multiplying
+by the time constant.
+
+00:00:45.960 --&gt; 00:00:50.440
+The constant source gives nine over s.
+Let&#39;s put both sides together.
+
+00:00:51.200 --&gt; 00:00:55.920
+We have one half times the quantity
+s V of s minus three,
+
+00:00:55.920 --&gt; 00:00:59.280
+plus V of s, equals nine over s.
+
+00:00:59.960 --&gt; 00:01:03.320
+Multiply through by two
+and collect the voltage terms.
+
+00:01:04.080 --&gt; 00:01:07.520
+That gives V of s
+equals three s plus eighteen,
+
+00:01:07.520 --&gt; 00:01:10.880
+all divided by s
+times the quantity s plus two.
+
+00:01:15.000 --&gt; 00:01:17.480
+Multiply by s and set s to zero.
+
+00:01:17.480 --&gt; 00:01:19.640
+That gives the coefficient nine.
+
+00:01:20.160 --&gt; 00:01:23.360
+Multiply the original
+fraction by s plus two
+
+00:01:23.360 --&gt; 00:01:25.520
+and set s to negative two.
+
+00:01:25.520 --&gt; 00:01:28.160
+The other coefficient is negative six.
+
+00:01:28.680 --&gt; 00:01:31.400
+So V of s equals nine over s
+
+00:01:31.400 --&gt; 00:01:34.360
+minus six over the quantity
+s plus two.
+
+00:01:38.270 --&gt; 00:01:41.094
+So v of t equals nine minus six
+
+00:01:41.094 --&gt; 00:01:43.626
+times e to the minus two t volts
+
+00:01:43.626 --&gt; 00:01:46.061
+for t greater than or equal to zero.
+
+00:01:46.741 --&gt; 00:01:48.181
+Now check the curve.
+
+00:01:48.181 --&gt; 00:01:51.461
+At zero we recover
+the original three volts.
+
+00:01:51.461 --&gt; 00:01:54.741
+Long after switching
+we approach nine volts.
+
+00:01:55.101 --&gt; 00:01:59.269
+Both checks work because we kept
+the initial value in the derivative.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-initial-end.webp" width="960" height="720" alt="Initial conditions in the s-domain" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>Initial conditions in the s-domain</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22070">
+<button class="seek" type="button" aria-label="Seek to 0:00, The charging circuit">0:00</button>
+<div><strong>The charging circuit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0.5</mn><mtext> </mtext><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mn>9</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0.5\,\frac{dv}{dt}+v=9</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0^-)=3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Return to the capacitor charging toward nine volts, with a time constant of half a second. Using seconds and volts, our equation after switching is one half times the derivative of v plus v equals nine. The capacitor voltage just before switching is three volts.</p></div></li>
+<li data-ms="22720" data-stop="45150">
+<button class="seek" type="button" aria-label="Seek to 0:22, Transform the derivative">0:22</button>
+<div><strong>Transform the derivative</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="script">L</mi><mrow><mo fence="true">{</mo><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true">}</mo></mrow><mo>=</mo><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathcal{L}\left\{\frac{dv}{dt}\right\}=sV(s)-v(0^-)</annotation></semantics></math></span></div>
+<p>The one sided transform of a derivative has two terms. The second term carries the initial voltage. The transform of the derivative of v equals s times V of s minus v at zero minus. So in this circuit we subtract three, before multiplying by the time constant.</p></div></li>
+<li data-ms="45800" data-stop="74030">
+<button class="seek" type="button" aria-label="Seek to 0:45, Solve for the transform">0:45</button>
+<div><strong>Solve for the transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac><mo stretchy="false">[</mo><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mn>3</mn><mo stretchy="false">]</mo><mtext>  </mtext><mo>+</mo><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>9</mn><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac12[sV(s)-3]\;+V(s)=\frac9s</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>3</mn><mi>s</mi><mo>+</mo><mn>18</mn></mrow><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V(s)=\frac{3s+18}{s(s+2)}</annotation></semantics></math></span></div>
+<p>The constant source gives nine over s. Let&#39;s put both sides together. We have one half times the quantity s V of s minus three, plus V of s, equals nine over s. Multiply through by two and collect the voltage terms. That gives V of s equals three s plus eighteen, all divided by s times the quantity s plus two.</p></div></li>
+<li data-ms="74680" data-stop="97230">
+<button class="seek" type="button" aria-label="Seek to 1:14, Separate the two poles">1:14</button>
+<div><strong>Separate the two poles</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>9</mn><mi>s</mi></mfrac><mo>−</mo><mfrac><mn>6</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V(s)=\frac9s-\frac{6}{s+2}</annotation></semantics></math></span></div>
+<p>Multiply by s and set s to zero. That gives the coefficient nine. Multiply the original fraction by s plus two and set s to negative two. The other coefficient is negative six. So V of s equals nine over s minus six over the quantity s plus two.</p></div></li>
+<li data-ms="97880" data-stop="122230">
+<button class="seek" type="button" aria-label="Seek to 1:37, Return to time">1:37</button>
+<div><strong>Return to time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=(9-6e^{-2t})\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq0</annotation></semantics></math></span></div>
+<p>So v of t equals nine minus six times e to the minus two t volts for t greater than or equal to zero. Now check the curve. At zero we recover the original three volts. Long after switching we approach nine volts. Both checks work because we kept the initial value in the derivative.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-probe">The voltage on a capacitor just before switching is 5 V. What is the one-sided Laplace transform of its voltage derivative?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">sV(s)</annotation></semantics></math></span></span></label>
+<template data-error="0">This expression assumes zero initial voltage.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">sV(s)-5</annotation></semantics></math></span></span></label>
+<template data-error="1">For the one-sided transform starting at zero minus, the derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">sV(s)-v(0^-)</annotation></semantics></math></span>. The stored voltage enters with a minus sign.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">sV(s)+5</annotation></semantics></math></span></span></label>
+<template data-error="2">The initial value is the lower boundary term and is subtracted.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>The lower boundary term from integration by parts carries the initial value.<div class="reviews"><a href="u14.html?at=22.72#slide-initial">0:22 · Transform the derivative</a>
+<a href="u14.html#topic-1">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">sV(s)-5</annotation></semantics></math></span></b>For the one-sided transform starting at zero minus, the derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">sV(s)-v(0^-)</annotation></semantics></math></span>. The stored voltage enters with a minus sign.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">sV(s)-5</annotation></semantics></math></span></b> For the one-sided transform starting at zero minus, the derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">sV(s)-v(0^-)</annotation></semantics></math></span>. The stored voltage enters with a minus sign.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-initial">Prev</a>
+<a class="next" href="#slide-transfer">Next</a></nav></article>
+<article id="slide-transfer" tabindex="-1" data-stage="prelecture" data-title="RC transfer function">
+<h2><span>RC transfer function</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-transfer.mp4" poster="../assets/boards/u14-transfer-start.webp" aria-label="RC transfer function"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.520
+We just calculated
+the capacitor voltage
+
+00:00:03.520 --&gt; 00:00:06.880
+for one particular
+input and one initial charge.
+
+00:00:07.240 --&gt; 00:00:09.974
+Keep the circuit,
+but let the source voltage
+
+00:00:09.974 --&gt; 00:00:12.024
+be any input x of t.
+
+00:00:12.464 --&gt; 00:00:16.544
+Our circuit equation becomes
+one half times the derivative of v
+
+00:00:16.544 --&gt; 00:00:20.304
+with respect to time,
+plus v, equals x of t.
+
+00:00:23.720 --&gt; 00:00:26.840
+Take the one sided
+Laplace transform again.
+
+00:00:26.840 --&gt; 00:00:29.240
+Move the initial voltage
+term to the right.
+
+00:00:29.760 --&gt; 00:00:32.320
+Then the quantity one half s plus one,
+
+00:00:32.320 --&gt; 00:00:35.200
+times V of s, equals X of s
+
+00:00:35.200 --&gt; 00:00:38.000
+plus one half the voltage
+at zero minus.
+
+00:00:38.535 --&gt; 00:00:42.642
+The source and the initial charge
+each contribute to the output.
+
+00:00:42.642 --&gt; 00:00:46.750
+Which term should we keep to describe
+the effect of the input alone?
+
+00:00:50.920 --&gt; 00:00:53.320
+Start with the capacitor discharged.
+
+00:00:53.320 --&gt; 00:00:57.160
+That sets v at zero
+minus equal to zero.
+
+00:00:57.840 --&gt; 00:01:01.840
+The transfer function H of s
+equals the output V of s
+
+00:01:01.840 --&gt; 00:01:06.560
+divided by the input X of s under
+that zero initial condition.
+
+00:01:07.257 --&gt; 00:01:10.290
+Dividing through and multiplying
+top and bottom by two
+
+00:01:10.290 --&gt; 00:01:13.070
+gives two over the quantity
+s plus two.
+
+00:01:17.040 --&gt; 00:01:18.720
+The denominator vanishes
+
+00:01:18.720 --&gt; 00:01:21.840
+at s equal to negative two.
+That&#39;s the pole.
+
+00:01:22.200 --&gt; 00:01:26.568
+It gives an exponential that decays
+as e to the negative two t.
+
+00:01:26.568 --&gt; 00:01:31.449
+Its time constant is one half second,
+the same R C we started with.
+
+00:01:32.073 --&gt; 00:01:35.600
+So the initial charge changes
+the amount of the transient,
+
+00:01:35.600 --&gt; 00:01:38.421
+but this time constant
+belongs to the circuit.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-transfer-end.webp" width="960" height="720" alt="RC transfer function" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>RC transfer function</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-repeat">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="23070">
+<button class="seek" type="button" aria-label="Seek to 0:00, Keep the circuit, change the input">0:00</button>
+<div><strong>Keep the circuit, change the input</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{1}{2}\frac{dv}{dt}+v=x(t)</annotation></semantics></math></span></div>
+<p>We just calculated the capacitor voltage for one particular input and one initial charge. Keep the circuit, but let the source voltage be any input x of t. Our circuit equation becomes one half times the derivative of v with respect to time, plus v, equals x of t.</p></div></li>
+<li data-ms="23720" data-stop="50110">
+<button class="seek" type="button" aria-label="Seek to 0:23, Separate the stored charge">0:23</button>
+<div><strong>Separate the stored charge</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>s</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>X</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (\frac{1}{2}s+1)V(s)=X(s)+\frac{1}{2}v(0^-)</annotation></semantics></math></span></div>
+<p>Take the one sided Laplace transform again. Move the initial voltage term to the right. Then the quantity one half s plus one, times V of s, equals X of s plus one half the voltage at zero minus. The source and the initial charge each contribute to the output. Which term should we keep to describe the effect of the input alone?</p></div></li>
+<li data-ms="50760" data-stop="76230">
+<button class="seek" type="button" aria-label="Seek to 0:50, The zero state response">0:50</button>
+<div><strong>The zero state response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0^-)=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{V(s)}{X(s)}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>=</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle =\frac{2}{s+2}</annotation></semantics></math></span></div>
+<p>Start with the capacitor discharged. That sets v at zero minus equal to zero. The transfer function H of s equals the output V of s divided by the input X of s under that zero initial condition. Dividing through and multiplying top and bottom by two gives two over the quantity s plus two.</p></div></li>
+<li data-ms="76880" data-stop="101590">
+<button class="seek" type="button" aria-label="Seek to 1:16, Check the time scale">1:16</button>
+<div><strong>Check the time scale</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi><mo>=</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle s=-2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=\frac{1}{2}\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>The denominator vanishes at s equal to negative two. That&#39;s the pole. It gives an exponential that decays as e to the negative two t. Its time constant is one half second, the same R C we started with. So the initial charge changes the amount of the transient, but this time constant belongs to the circuit.</p></div></li></ol></details></article>
+<article id="slide-repeat" tabindex="-1" data-stage="prelecture" data-title="Repeated poles">
+<h2><span>Repeated poles</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-repeat.mp4" poster="../assets/boards/u14-repeat-start.webp" aria-label="Repeated poles"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.960
+What if the denominator
+contains the same factor twice?
+
+00:00:04.960 --&gt; 00:00:08.400
+Take Y of s equal to two s plus five,
+
+00:00:08.400 --&gt; 00:00:10.400
+divided by the square of s plus two.
+
+00:00:10.760 --&gt; 00:00:14.040
+There&#39;s only one pole location,
+negative two.
+
+00:00:14.040 --&gt; 00:00:17.480
+But we need two terms
+to account for both powers.
+
+00:00:20.845 --&gt; 00:00:24.136
+Look for a copy of s
+plus two in the numerator.
+
+00:00:24.136 --&gt; 00:00:27.345
+Twice that factor
+gives two s plus four.
+
+00:00:27.793 --&gt; 00:00:31.136
+We&#39;re one short,
+so write two s plus five
+
+00:00:31.136 --&gt; 00:00:33.951
+as twice the quantity
+s plus two, plus one.
+
+00:00:34.311 --&gt; 00:00:37.390
+Now divide both pieces
+by the original denominator.
+
+00:00:41.200 --&gt; 00:00:43.440
+The first piece loses one factor.
+
+00:00:43.440 --&gt; 00:00:45.120
+The second keeps both.
+
+00:00:45.720 --&gt; 00:00:50.200
+That gives Y of s
+equals two over s plus two,
+
+00:00:50.200 --&gt; 00:00:53.480
+plus one over the square of s
+plus two.
+
+00:00:54.369 --&gt; 00:00:57.192
+The first term gives
+an ordinary exponential.
+
+00:00:57.192 --&gt; 00:00:59.839
+The second one has an extra
+factor of time.
+
+00:01:03.600 --&gt; 00:01:06.400
+For time greater than
+or equal to zero,
+
+00:01:06.400 --&gt; 00:01:10.960
+the first fraction gives two
+times e to the minus two t.
+
+00:01:11.586 --&gt; 00:01:16.203
+To get y of t we add the response
+from the repeated power,
+
+00:01:16.203 --&gt; 00:01:18.778
+t times e to the minus two t.
+
+00:01:19.298 --&gt; 00:01:23.458
+That second contribution starts
+at zero and initially rises.
+
+00:01:23.458 --&gt; 00:01:27.458
+In the long run the exponential wins,
+and both terms die away.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-repeat-end.webp" width="960" height="720" alt="Repeated poles" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>Repeated poles</b></span>
+<a class="prev" href="#slide-transfer">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="20030">
+<button class="seek" type="button" aria-label="Seek to 0:00, A repeated factor">0:00</button>
+<div><strong>A repeated factor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>s</mi><mo>+</mo><mn>5</mn></mrow><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y(s)=\frac{2s+5}{(s+2)^2}</annotation></semantics></math></span></div>
+<p>What if the denominator contains the same factor twice? Take Y of s equal to two s plus five, divided by the square of s plus two. There&#39;s only one pole location, negative two. But we need two terms to account for both powers.</p></div></li>
+<li data-ms="20680" data-stop="40070">
+<button class="seek" type="button" aria-label="Seek to 0:20, Match the numerator">0:20</button>
+<div><strong>Match the numerator</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>s</mi><mo>+</mo><mn>5</mn><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2s+5=2(s+2)+1</annotation></semantics></math></span></div>
+<p>Look for a copy of s plus two in the numerator. Twice that factor gives two s plus four. We&#39;re one short, so write two s plus five as twice the quantity s plus two, plus one. Now divide both pieces by the original denominator.</p></div></li>
+<li data-ms="40720" data-stop="62710">
+<button class="seek" type="button" aria-label="Seek to 0:40, Cancel one copy">0:40</button>
+<div><strong>Cancel one copy</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y(s)=\frac{2}{s+2}+\frac{1}{(s+2)^2}</annotation></semantics></math></span></div>
+<p>The first piece loses one factor. The second keeps both. That gives Y of s equals two over s plus two, plus one over the square of s plus two. The first term gives an ordinary exponential. The second one has an extra factor of time.</p></div></li>
+<li data-ms="63360" data-stop="90310">
+<button class="seek" type="button" aria-label="Seek to 1:03, The extra factor of time">1:03</button>
+<div><strong>The extra factor of time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2e^{-2t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +te^{-2t}</annotation></semantics></math></span></div>
+<p>For time greater than or equal to zero, the first fraction gives two times e to the minus two t. To get y of t we add the response from the repeated power, t times e to the minus two t. That second contribution starts at zero and initially rises. In the long run the exponential wins, and both terms die away.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Initial values and feedback">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-recap.mp4" poster="../assets/boards/u14-recap-start.webp" aria-label="Initial values and feedback"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.075 --&gt; 00:00:04.895
+Let&#39;s connect the two ways we&#39;ve
+used the Laplace transform,
+
+00:00:04.895 --&gt; 00:00:06.939
+starting with the charged capacitor.
+
+00:00:07.779 --&gt; 00:00:11.619
+The one sided transform
+of its voltage derivative equals s
+
+00:00:11.619 --&gt; 00:00:15.859
+times V of s minus the voltage
+just before switching.
+
+00:00:16.219 --&gt; 00:00:19.553
+Keep that starting value when
+finding the complete response.
+
+00:00:19.553 --&gt; 00:00:23.535
+For a transfer function,
+set the initial conditions to zero.
+
+00:00:24.253 --&gt; 00:00:27.833
+After inverting the transform,
+check the starting voltage and,
+
+00:00:27.833 --&gt; 00:00:30.608
+if the circuit settles,
+its final voltage.
+
+00:00:34.040 --&gt; 00:00:39.000
+For unity negative feedback the error
+equals the reference minus the output.
+
+00:00:39.440 --&gt; 00:00:42.960
+Solving the loop gives
+output divided by reference
+
+00:00:42.960 --&gt; 00:00:45.360
+equals G divided by one plus G.
+
+00:00:45.360 --&gt; 00:00:49.040
+Positive feedback changes
+that plus to a minus.
+
+00:00:49.733 --&gt; 00:00:52.645
+Find the poles again
+after closing the loop.
+
+00:00:52.645 --&gt; 00:00:56.389
+Their locations tell us whether
+a disturbance dies away or grows.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-recap-end.webp" width="960" height="720" alt="Initial values and feedback" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-repeat">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="33390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Recover the starting point">0:00</button>
+<div><strong>Recover the starting point</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="script">L</mi><mrow><mo fence="true">{</mo><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo fence="true">}</mo></mrow><mo>=</mo><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathcal{L}\left\{\frac{dv}{dt}\right\}=sV(s)-v(0^-)</annotation></semantics></math></span></div>
+<p>Let&#39;s connect the two ways we&#39;ve used the Laplace transform, starting with the charged capacitor. The one sided transform of its voltage derivative equals s times V of s minus the voltage just before switching. Keep that starting value when finding the complete response. For a transfer function, set the initial conditions to zero. After inverting the transform, check the starting voltage and, if the circuit settles, its final voltage.</p></div></li>
+<li data-ms="34040" data-stop="59750">
+<button class="seek" type="button" aria-label="Seek to 0:34, Read the sign at the junction">0:34</button>
+<div><strong>Read the sign at the junction</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mi>R</mi><mo>−</mo><mi>Y</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E=R-Y</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>Y</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mi>G</mi><mrow><mn>1</mn><mo>+</mo><mi>G</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{Y}{R}=\frac{G}{1+G}</annotation></semantics></math></span></div>
+<p>For unity negative feedback the error equals the reference minus the output. Solving the loop gives output divided by reference equals G divided by one plus G. Positive feedback changes that plus to a minus. Find the poles again after closing the loop. Their locations tell us whether a disturbance dies away or grows.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Subtracting the feedback">
+<h2><span>Subtracting the feedback</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A first-order plant has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(s)=1/(s+2)</annotation></semantics></math></span>. A feedback path returns three times the output to the input.</p><img class="figure" src="../assets/figures/cp14.svg" alt="The reference enters a summing junction with positive sign. The plant is one over s plus two. The output returns through a gain of three to a selectable plus or minus input." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) Subtracting the feedback gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(s)=1/(s+5)</annotation></semantics></math></span>. Compared with the original plant, how does a small disturbance behave?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It decays more slowly</span></label>
+<template data-error="0">The pole moved farther left from −2 to −5. The decay rate increased.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It grows</span></label>
+<template data-error="1">The closed-loop pole is negative, so the disturbance decays.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It decays faster</span></label>
+<template data-error="2">The disturbance now contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-5t}</annotation></semantics></math></span>, which dies away faster than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span>.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does the feedback sign enter the denominator?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Write the natural mode for each denominator using the same initial disturbance.<div class="reviews"><a href="u14.html?at=20.64#slide-5">0:20 · Subtracting the feedback</a>
+<a href="u14.html#topic-3">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>It decays faster</b>The disturbance now contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-5t}</annotation></semantics></math></span>, which dies away faster than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It decays faster</b> The disturbance now contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-5t}</annotation></semantics></math></span>, which dies away faster than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) Adding the feedback instead gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(s)=1/(s-1)</annotation></semantics></math></span>. Where is the new pole?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>At +1</span></label>
+<template data-error="0">The denominator vanishes at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math></span>. This positive pole makes the disturbance grow.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>At −1</span></label>
+<template data-error="1">At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=-1</annotation></semantics></math></span> the denominator equals −2. The pole is where the denominator equals zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>At −5</span></label>
+<template data-error="2">That was the pole for subtraction. With addition, the denominator is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s-1</annotation></semantics></math></span>.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Set the closed-loop denominator equal to zero before solving for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>.<div class="reviews"><a href="u14.html?at=42.56#slide-5">0:42 · Adding the feedback</a>
+<a href="u14.html#topic-3">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>At +1</b>The denominator vanishes at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math></span>. This positive pole makes the disturbance grow.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>At +1</b> The denominator vanishes at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">s=1</annotation></semantics></math></span>. This positive pole makes the disturbance grow.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Subtracting the feedback</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Initial charge in the transform">
+<h2><span>Initial charge in the transform</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&gt;0</annotation></semantics></math></span> a capacitor obeys <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mtext> </mtext><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>+</mo><mi>v</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">0.25\,dv/dt+v=6</annotation></semantics></math></span>. Its starting voltage is 2 V, with finite current at switching. Time is in seconds.</p><img class="figure" src="../assets/figures/cp14-2.svg" alt="RC loop with a 6 V source, switch, resistor and capacitor. The capacitor starts at 2 V." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) Which equation includes the initial voltage correctly?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mi>s</mi><mi>V</mi><mo>+</mo><mi>V</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">0.25sV+V=6/s</annotation></semantics></math></span></span></label>
+<template data-error="0">This would set the initial voltage to zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo stretchy="false">(</mo><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi>V</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">0.25(sV-2)+V=6/s</annotation></semantics></math></span></span></label>
+<template data-error="1">The derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">sV-2</annotation></semantics></math></span>. Both terms must be multiplied by 0.25.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo stretchy="false">(</mo><mi>s</mi><mi>V</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi>V</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">0.25(sV+2)+V=6/s</annotation></semantics></math></span></span></label>
+<template data-error="2">Integration by parts subtracts the boundary value at zero minus.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which voltage enters the derivative transform, and which factor multiplies that term?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Use the one-sided derivative rule before multiplying by the time constant.<div class="reviews"><a href="u14.html?at=22.72#slide-initial">0:22 · Transform the derivative</a>
+<a href="u14.html#topic-1">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo stretchy="false">(</mo><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi>V</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">0.25(sV-2)+V=6/s</annotation></semantics></math></span></b>The derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">sV-2</annotation></semantics></math></span>. Both terms must be multiplied by 0.25.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.25</mn><mo stretchy="false">(</mo><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi>V</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">0.25(sV-2)+V=6/s</annotation></semantics></math></span></b> The derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">sV-2</annotation></semantics></math></span>. Both terms must be multiplied by 0.25.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="-4" data-tolerance="0.02">
+<fieldset><legend id="p-check-2-2">2) The solution for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">6+K e^{-4t}</annotation></semantics></math></span> V. What is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Evaluate the expression at zero plus and use capacitor-voltage continuity.<div class="reviews"><a href="u14.html?at=97.88#slide-initial">1:37 · Return to time</a>
+<a href="u14.html#topic-1">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>-4 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mn>6</mn><mo>+</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">2=6+K</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K=-4</annotation></semantics></math></span> V. The negative term decays as the voltage approaches 6 V from below.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-4 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mn>6</mn><mo>+</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">2=6+K</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">K=-4</annotation></semantics></math></span> V. The negative term decays as the voltage approaches 6 V from below.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Initial charge in the transform</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Choosing a feedback gain">
+<h2><span>Choosing a feedback gain</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">The plant is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(s)=2/(s+4)</annotation></semantics></math></span>. The feedback signal is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">Ky</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K\ge0</annotation></semantics></math></span>. Initially it is added to the reference. Assume a causal closed loop.</p><img class="figure" src="../assets/figures/cp14-3.svg" alt="Reference enters a summing junction. The plant is 2 over s plus 4. The output returns through gain K to a positive input at the junction." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-3-1">1) At what value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span> does the closed-loop pole first reach the imaginary axis?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1</span></label>
+<template data-error="0">At unit gain the pole is still at −2.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2</span></label>
+<template data-error="1">The transfer function is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2/(s+4-2K)</annotation></semantics></math></span>. The pole reaches zero when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4-2K=0</annotation></semantics></math></span>, or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K=2</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4</span></label>
+<template data-error="2">The plant numerator of two doubles the effect of the feedback gain.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does the sign at the summing junction affect the coefficient of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi></mrow><annotation encoding="application/x-tex">Y</annotation></semantics></math></span> after you collect terms?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Start with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>K</mi><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Y=G(R+KY)</annotation></semantics></math></span> and set the constant term of the closed-loop denominator to zero.<div class="reviews"><a href="u14.html?at=42.56#slide-5">0:42 · Adding the feedback</a>
+<a href="u14.html#topic-3">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>2</b>The transfer function is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2/(s+4-2K)</annotation></semantics></math></span>. The pole reaches zero when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4-2K=0</annotation></semantics></math></span>, or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K=2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2</b> The transfer function is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2/(s+4-2K)</annotation></semantics></math></span>. The pole reaches zero when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>2</mn><mi>K</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">4-2K=0</annotation></semantics></math></span>, or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K=2</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="0.1" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-2">2) Now subtract the feedback and set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K=3</annotation></semantics></math></span>. What is the time constant?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><mi>R</mi><mo>−</mo><mi>K</mi><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">Y=G(R-KY)</annotation></semantics></math></span> and find the pole of the new denominator.<div class="reviews"><a href="u14.html?at=25.08#slide-3">0:25 · Negative feedback</a>
+<a href="u14.html#topic-3">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>0.1 s</b>With subtraction the denominator is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>K</mi><mo>=</mo><mi>s</mi><mo>+</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">s+4+2K=s+10</annotation></semantics></math></span>. The pole is −10, so the time constant is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">1/10=0.1</annotation></semantics></math></span> s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.1 s</b> With subtraction the denominator is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>4</mn><mo>+</mo><mn>2</mn><mi>K</mi><mo>=</mo><mi>s</mi><mo>+</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">s+4+2K=s+10</annotation></semantics></math></span>. The pole is −10, so the time constant is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>0.1</mn></mrow><annotation encoding="application/x-tex">1/10=0.1</annotation></semantics></math></span> s.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Choosing a feedback gain</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Closed-loop step response">
+<h2><span>Closed-loop step response</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-worked.mp4" poster="../assets/boards/u14-worked-start.webp" aria-label="Closed-loop step response"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.040
+A plant with zero initial conditions
+
+00:00:03.040 --&gt; 00:00:06.000
+has transfer function
+G of s equal to three
+
+00:00:06.000 --&gt; 00:00:08.160
+over the quantity s plus two.
+
+00:00:08.862 --&gt; 00:00:11.859
+We return twice
+its output to the negative input of
+
+00:00:11.859 --&gt; 00:00:13.400
+the summing junction.
+
+00:00:13.400 --&gt; 00:00:17.766
+That gives an error E
+equal to the reference R minus two Y.
+
+00:00:18.446 --&gt; 00:00:21.086
+We want the output for a unit step.
+
+00:00:21.086 --&gt; 00:00:24.846
+First let&#39;s find the transfer function
+of the whole loop.
+
+00:00:28.440 --&gt; 00:00:30.600
+The plant acts on the error.
+
+00:00:30.600 --&gt; 00:00:33.320
+Multiply its transfer function
+by the expression
+
+00:00:33.320 --&gt; 00:00:35.800
+for E and clear the denominator.
+
+00:00:36.160 --&gt; 00:00:39.040
+That gives s plus two, times Y,
+
+00:00:39.040 --&gt; 00:00:42.480
+equals three times the quantity
+R minus two Y.
+
+00:00:43.160 --&gt; 00:00:45.480
+Notice the product of three and two.
+
+00:00:45.480 --&gt; 00:00:48.360
+The feedback contributes
+six copies of Y.
+
+00:00:52.000 --&gt; 00:00:54.480
+Add six Y to both sides.
+
+00:00:54.480 --&gt; 00:00:57.920
+The two copies of Y on
+the left become eight.
+
+00:00:58.520 --&gt; 00:01:01.080
+So the output divided by the reference
+
+00:01:01.080 --&gt; 00:01:04.600
+equals three over the quantity
+s plus eight.
+
+00:01:05.135 --&gt; 00:01:08.366
+The closed loop pole
+is at negative eight.
+
+00:01:08.366 --&gt; 00:01:10.550
+We expect the transient to die away
+
+00:01:10.550 --&gt; 00:01:13.694
+with a time constant
+of one eighth of a second.
+
+00:01:16.920 --&gt; 00:01:19.640
+Only now do we specify the reference.
+
+00:01:19.640 --&gt; 00:01:23.480
+For a unit step,
+R of s equals one over s.
+
+00:01:24.160 --&gt; 00:01:27.520
+Multiplying by the closed loop
+transfer function gives
+
+00:01:27.520 --&gt; 00:01:29.840
+Y of s equals three
+
+00:01:29.840 --&gt; 00:01:33.360
+divided by the product
+of s and s plus eight.
+
+00:01:36.720 --&gt; 00:01:39.680
+The coefficient at zero
+is three eighths.
+
+00:01:39.680 --&gt; 00:01:43.360
+The coefficient at negative eight
+is negative three eighths.
+
+00:01:43.720 --&gt; 00:01:45.797
+Taking out the common factor gives
+
+00:01:45.797 --&gt; 00:01:49.121
+Y of s equals three eighths
+times the difference
+
+00:01:49.121 --&gt; 00:01:52.279
+between one over s
+and one over s plus eight.
+
+00:01:55.600 --&gt; 00:01:58.734
+Inverting, we get y of t
+equals three eighths
+
+00:01:58.734 --&gt; 00:02:02.790
+times the quantity one
+minus e to the minus eight t,
+
+00:02:02.790 --&gt; 00:02:05.186
+for t greater than or equal to zero.
+
+00:02:05.720 --&gt; 00:02:09.030
+It starts at zero
+and approaches three eighths.
+
+00:02:09.030 --&gt; 00:02:12.252
+The final value agrees
+with the gain we get by setting s
+
+00:02:12.252 --&gt; 00:02:15.649
+equal to zero in the closed loop
+transfer function.
+
+00:02:16.409 --&gt; 00:02:19.369
+And the exponential
+has the one eighth second
+
+00:02:19.369 --&gt; 00:02:23.049
+time constant we predicted
+before we applied the step.
+</template>
+</div>
+<img class="board" src="../assets/boards/u14-worked-end.webp" width="960" height="720" alt="Closed-loop step response" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="27630">
+<button class="seek" type="button" aria-label="Seek to 0:00, What signal comes back?">0:00</button>
+<div><strong>What signal comes back?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>G</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle G(s)=\frac{3}{s+2}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mi>R</mi><mo>−</mo><mn>2</mn><mi>Y</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E=R-2Y</annotation></semantics></math></span></div>
+<p>A plant with zero initial conditions has transfer function G of s equal to three over the quantity s plus two. We return twice its output to the negative input of the summing junction. That gives an error E equal to the reference R minus two Y. We want the output for a unit step. First let&#39;s find the transfer function of the whole loop.</p></div></li>
+<li data-ms="28280" data-stop="51030">
+<button class="seek" type="button" aria-label="Seek to 0:28, Collect the output terms">0:28</button>
+<div><strong>Collect the output terms</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mi>Y</mi><mo>=</mo><mn>3</mn><mo stretchy="false">(</mo><mi>R</mi><mo>−</mo><mn>2</mn><mi>Y</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (s+2)Y=3(R-2Y)</annotation></semantics></math></span></div>
+<p>The plant acts on the error. Multiply its transfer function by the expression for E and clear the denominator. That gives s plus two, times Y, equals three times the quantity R minus two Y. Notice the product of three and two. The feedback contributes six copies of Y.</p></div></li>
+<li data-ms="51680" data-stop="76270">
+<button class="seek" type="button" aria-label="Seek to 0:51, Find the closed-loop pole">0:51</button>
+<div><strong>Find the closed-loop pole</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>Y</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mn>3</mn><mrow><mi>s</mi><mo>+</mo><mn>8</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{Y}{R}=\frac{3}{s+8}</annotation></semantics></math></span></div>
+<p>Add six Y to both sides. The two copies of Y on the left become eight. So the output divided by the reference equals three over the quantity s plus eight. The closed loop pole is at negative eight. We expect the transient to die away with a time constant of one eighth of a second.</p></div></li>
+<li data-ms="76920" data-stop="95910">
+<button class="seek" type="button" aria-label="Seek to 1:16, Apply a unit step">1:16</button>
+<div><strong>Apply a unit step</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R(s)=\frac1s</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mrow><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>8</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y(s)=\frac3{s(s+8)}</annotation></semantics></math></span></div>
+<p>Only now do we specify the reference. For a unit step, R of s equals one over s. Multiplying by the closed loop transfer function gives Y of s equals three divided by the product of s and s plus eight.</p></div></li>
+<li data-ms="96560" data-stop="114950">
+<button class="seek" type="button" aria-label="Seek to 1:36, Two simple fractions">1:36</button>
+<div><strong>Two simple fractions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><mrow><mo fence="true">[</mo><mfrac><mn>1</mn><mi>s</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mn>8</mn></mrow></mfrac><mo fence="true">]</mo></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y(s)=\frac38\left[\frac1s-\frac1{s+8}\right]</annotation></semantics></math></span></div>
+<p>The coefficient at zero is three eighths. The coefficient at negative eight is negative three eighths. Taking out the common factor gives Y of s equals three eighths times the difference between one over s and one over s plus eight.</p></div></li>
+<li data-ms="115600" data-stop="146310">
+<button class="seek" type="button" aria-label="Seek to 1:55, Check both limits">1:55</button>
+<div><strong>Check both limits</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>3</mn><mn>8</mn></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>8</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\frac38(1-e^{-8t})</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq0</annotation></semantics></math></span></div>
+<p>Inverting, we get y of t equals three eighths times the quantity one minus e to the minus eight t, for t greater than or equal to zero. It starts at zero and approaches three eighths. The final value agrees with the gain we get by setting s equal to zero in the closed loop transfer function. And the exponential has the one eighth second time constant we predicted before we applied the step.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="A repeated pole in a step response">
+<h2><span>A repeated pole in a step response</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A causal system with no stored energy has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">H(s)=4/(s+2)^2</annotation></semantics></math></span>. Drive it with a unit step at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span>.</p><form class="exercise part" id="step-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-1">1) Which expression is the transform of the output?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4/(s+2)^2</annotation></semantics></math></span></span></label>
+<template data-error="0">This is the transfer function and would give the impulse response.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>s</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4s/(s+2)^2</annotation></semantics></math></span></span></label>
+<template data-error="1">Multiplication by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> differentiates a causal signal under zero initial conditions.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">4/[s(s+2)^2]</annotation></semantics></math></span></span></label>
+<template data-error="2">A unit step contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1/s</annotation></semantics></math></span>, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">Y(s)=4/[s(s+2)^2]</annotation></semantics></math></span>.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Multiply the transfer function by the transform of the input.<div class="reviews"><a href="u14.html?at=50.76#slide-transfer">0:50 · The zero state response</a>
+<a href="u14.html#topic-4">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">4/[s(s+2)^2]</annotation></semantics></math></span></b>A unit step contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1/s</annotation></semantics></math></span>, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">Y(s)=4/[s(s+2)^2]</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">4/[s(s+2)^2]</annotation></semantics></math></span></b> A unit step contributes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">1/s</annotation></semantics></math></span>, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mi>s</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">Y(s)=4/[s(s+2)^2]</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-2">2) Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>A</mi><mi mathvariant="normal">/</mi><mi>s</mi><mo>+</mo><mi>B</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>+</mo><mi>C</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Y=A/s+B/(s+2)+C/(s+2)^2</annotation></semantics></math></span>. Find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Multiply by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> before taking the limit at the origin.<div class="reviews"><a href="u14.html?at=0#slide-repeat">0:00 · Repeated poles</a>
+<a href="u14.html#topic-2">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>1</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=4/2^2=1</annotation></semantics></math></span>. This also gives the final step value because the remaining terms decay.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=4/2^2=1</annotation></semantics></math></span>. This also gives the final step value because the remaining terms decay.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="-2" data-tolerance="0.01">
+<fieldset><legend id="p-step-3">3) Find the coefficient <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> of the highest repeated power.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Cancel both factors of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s+2</annotation></semantics></math></span> by multiplication, then substitute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=-2</annotation></semantics></math></span>.<div class="reviews"><a href="u14.html?at=20.68#slide-repeat">0:20 · Match the numerator</a>
+<a href="u14.html#topic-2">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>-2</b>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=-2</annotation></semantics></math></span>, only the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> term survives on the right. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=4/(-2)=-2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-2</b> At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=-2</annotation></semantics></math></span>, only the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> term survives on the right. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">C=4/(-2)=-2</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-4">4) Matching the remaining coefficient gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">B=-1</annotation></semantics></math></span>. Which output follows for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-2t}-2te^{-2t}</annotation></semantics></math></span></span></label>
+<template data-error="0">The double pole gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-2te^{-2t}</annotation></semantics></math></span>. The result starts at zero and approaches one, consistent with the DC gain.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-3e^{-2t}</annotation></semantics></math></span></span></label>
+<template data-error="1">The squared denominator contributes an extra factor of time.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-2t}-2te^{2t}</annotation></semantics></math></span></span></label>
+<template data-error="2">Positive exponent would require a pole at +2.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>The squared factor produces a factor of time. The sign of the exponent follows the pole location.<div class="reviews"><a href="u14.html?at=63.36#slide-repeat">1:03 · The extra factor of time</a>
+<a href="u14.html#topic-2">Unit 14 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-2t}-2te^{-2t}</annotation></semantics></math></span></b>The double pole gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-2te^{-2t}</annotation></semantics></math></span>. The result starts at zero and approaches one, consistent with the DC gain.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">1-e^{-2t}-2te^{-2t}</annotation></semantics></math></span></b> The double pole gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-2te^{-2t}</annotation></semantics></math></span>. The result starts at zero and approaches one, consistent with the DC gain.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Peak response to a decaying drive">
+<h2><span>Peak response to a decaying drive</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="4.414553294057308" data-tolerance="0.005">
+<fieldset><legend id="p-try">A causal system at rest has transfer function H(s) = 8/(s + 4). The input is 6 exp(−4t)u(t) V with t in seconds. What is the maximum output voltage for t ≥ 0? Round to two decimal places.</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>The input and system share a pole. The inverse transform of the repeated pole includes a factor of t, so the peak occurs after switching.</div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>4.414553 V</b>Y(s) = 48/(s + 4)² gives y(t) = 48t exp(−4t) V for t ≥ 0. The derivative has the sign of 1 − 4t, changing from positive to negative at 0.25 s. The maximum is 12/e V ≈ 4.41 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4.414553 V</b> Y(s) = 48/(s + 4)² gives y(t) = 48t exp(−4t) V for t ≥ 0. The derivative has the sign of 1 − 4t, changing from positive to negative at 0.25 s. The maximum is 12/e V ≈ 4.41 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Peak response to a decaying drive</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="../index.html">Home</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Carry the stored energy across the switch">
+<h2><span>Carry the stored energy across the switch</span></h2>
+<p>A 250 μF capacitor starts at 3 V. At t = 0 a 9 V source drives it through 2 kΩ. Finite resistor current keeps the capacitor voltage continuous. The source sets the final voltage and RC sets the time scale.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0.5</mn><mfrac><mrow><mi mathvariant="normal">d</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mn>9</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0.5\frac{\mathrm{d}v}{\mathrm{d}t}+v=9</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0^+)=3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p class="example">Immediately after switching, v′(0⁺) = (9 − 3)/0.5 = 12 V/s.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Recover the forced and natural terms">
+<h2><span>Recover the forced and natural terms</span></h2>
+<p>Taking the unilateral transform of the derivative gives sV(s) − v(0⁻). Separate the transformed response into terms whose inverse transforms are familiar. A repeated pole creates a polynomial times an exponential.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>9</mn><mi>s</mi></mfrac><mo>−</mo><mfrac><mn>6</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V(s)=\frac9s-\frac6{s+2}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=(9-6e^{-2t})\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\ge0</annotation></semantics></math></span></div>
+<p class="example">The zero-state voltage is 9[1 − e^(−2t)] V. The initial 3 V contributes 3e^(−2t) V.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Move a pole with feedback">
+<h2><span>Move a pole with feedback</span></h2>
+<p>Let the plant be G(s) = 2/(s+2). The summing element supplies r + Ky to its input. Solve for Y/R before deciding whether the step response grows or settles. Move K through 1 and watch the closed-loop pole cross the imaginary axis.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><mi>R</mi><mo>+</mo><mi>K</mi><mi>Y</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y=G(R+KY)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>Y</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mi>G</mi><mrow><mn>1</mn><mo>−</mo><mi>K</mi><mi>G</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>K</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{Y}{R}=\frac{G}{1-KG}=\frac2{s+2-2K}</annotation></semantics></math></span></div>
+
+<div data-demonstration="u14"></div>
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Separate the input from the initial charge">
+<h2><span>Separate the input from the initial charge</span></h2>
+<p>A transfer function gives the output-to-input ratio with zero initial conditions. For a charged capacitor, the derivative also contributes a term involving the voltage just before switching. Keep it until you decide which response you need.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{2}{s+2}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mi>X</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><mfrac><mrow><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mrow><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V(s)=H(s)X(s)+\frac{v(0^-)}{s+2}</annotation></semantics></math></span></div>
+<p class="example">For an RC time constant of half a second, the source produces the first term. The initial voltage produces the second. Set the input to zero to see the stored charge decay on its own. The pole at −2 gives the same time constant in both cases.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Use initial capacitor voltage or inductor current in the transformed circuit equation. Invert each pole term with the causal convention for a switched circuit. For feedback, write the signed junction equation and use the poles of the resulting closed-loop transfer function to check stability.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-overview-start.webp" alt=""></span><b>Initial voltage in an RC circuit</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-start.webp" alt=""></span><b>Closing a negative-feedback loop</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-summary-start.webp" alt=""></span><b>Feedback sign and pole location</b></a>
+<a href="#slide-initial"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-initial-start.webp" alt=""></span><b>Initial conditions in the s-domain</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-transfer"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-transfer-start.webp" alt=""></span><b>RC transfer function</b></a>
+<a href="#slide-repeat"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-repeat-start.webp" alt=""></span><b>Repeated poles</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Subtracting the feedback</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Initial charge in the transform</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Choosing a feedback gain</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Closed-loop step response</b></a>
+<a href="#guided"><span>Guided Practice</span><b>A repeated pole in a step response</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Peak response to a decaying drive</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

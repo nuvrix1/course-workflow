@@ -1,0 +1,141 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.621
+Keep the same jointly Gaussian
+cloud in standardized units.
+
+00:00:04.621 --> 00:00:06.718
+Slide each vertical slice until
+
+00:00:06.718 --> 00:00:09.691
+its center sits on
+the horizontal axis.
+
+00:00:09.691 --> 00:00:14.696
+Could the remaining scatter still
+depend on which slice we chose?
+
+00:00:20.250 --> 00:00:24.650
+In standardized units the prediction
+is the correlation times X.
+
+00:00:24.650 --> 00:00:26.238
+The residual R equals
+
+00:00:26.238 --> 00:00:28.104
+Y minus that prediction.
+
+00:00:28.104 --> 00:00:29.652
+Its covariance with X
+
+00:00:29.652 --> 00:00:31.899
+is the correlation minus itself,
+
+00:00:31.899 --> 00:00:34.611
+or zero. Both are linear combinations
+
+00:00:34.611 --> 00:00:38.884
+of a jointly Gaussian pair,
+so they are independent.
+
+00:00:41.450 --> 00:00:43.982
+Every slice has the same spread.
+
+00:00:43.982 --> 00:00:45.386
+The variance of R
+
+00:00:45.386 --> 00:00:47.231
+equals the variance of Y
+
+00:00:47.231 --> 00:00:51.113
+minus the variance of its independent
+prediction component.
+
+00:00:51.113 --> 00:00:53.282
+In standardized units that leaves
+
+00:00:53.282 --> 00:00:55.697
+one minus the squared correlation.
+
+00:00:55.697 --> 00:00:59.082
+This is the remaining
+mean squared error.
+
+00:01:01.650 --> 00:01:03.408
+Put the centers back.
+
+00:01:03.408 --> 00:01:04.926
+Given X equals x,
+
+00:01:04.926 --> 00:01:07.662
+Y is normal with mean rho times x
+
+00:01:07.662 --> 00:01:10.302
+and variance one minus rho squared.
+
+00:01:10.302 --> 00:01:15.199
+In original units multiply
+that variance by the variance of Y.
+
+00:01:17.750 --> 00:01:21.524
+With zero correlation
+the observation buys nothing here.
+
+00:01:21.524 --> 00:01:23.621
+As the magnitude of correlation
+
+00:01:23.621 --> 00:01:26.366
+approaches one,
+the residual disappears.
+
+00:01:26.366 --> 00:01:29.192
+At either extreme
+the conditional distribution
+
+00:01:29.192 --> 00:01:31.839
+concentrates at a single point.
+
+00:01:34.400 --> 00:01:37.256
+Now remove the joint
+Gaussian assumption.
+
+00:01:37.256 --> 00:01:39.419
+Take our fair switch again.
+
+00:01:39.419 --> 00:01:42.068
+Y is either X or its negative.
+
+00:01:42.068 --> 00:01:45.779
+At every observed x
+the conditional mean is zero.
+
+00:01:45.779 --> 00:01:48.731
+Compare the residuals
+at x equal to one
+
+00:01:48.731 --> 00:01:50.903
+and at x equal to two.
+
+00:01:50.903 --> 00:01:53.667
+Do they have the same spread?
+
+00:01:59.200 --> 00:02:00.667
+The conditional variance
+
+00:02:00.667 --> 00:02:04.747
+is the average of the two squared
+values. Both squares
+
+00:02:04.747 --> 00:02:06.176
+equal x squared.
+
+00:02:06.176 --> 00:02:08.965
+The variance goes from one to four.
+
+00:02:08.965 --> 00:02:13.999
+A flat conditional mean tells us
+nothing about how the spread changes.
+
+00:02:13.999 --> 00:02:17.636
+Joint Gaussianity gave
+us that extra conclusion.

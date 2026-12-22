@@ -1,0 +1,72 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:03.200
+What if the filter delays the message?
+
+00:00:03.200 --> 00:00:07.360
+A common delay for every component
+preserves the shape of the pulse.
+
+00:00:07.960 --> 00:00:11.560
+We want
+y of t to equal a positive gain
+
+00:00:11.560 --> 00:00:15.400
+A times x of t minus a delay d.
+
+00:00:15.840 --> 00:00:20.320
+For that to happen, what must
+the phase do across the message band?
+
+00:00:24.480 --> 00:00:27.520
+Replace t by t minus d in a cosine.
+
+00:00:27.520 --> 00:00:30.880
+The extra angle
+is minus omega times d.
+
+00:00:31.400 --> 00:00:33.640
+So with constant gain,
+
+00:00:33.640 --> 00:00:36.040
+the phase at angular frequency omega
+
+00:00:36.040 --> 00:00:38.760
+must equal negative omega
+times the delay.
+
+00:00:39.120 --> 00:00:43.332
+On an unwrapped phase plot that's
+a straight line through the origin.
+
+00:00:43.332 --> 00:00:46.558
+The steeper the downward slope,
+the longer the delay.
+
+00:00:49.680 --> 00:00:51.920
+At two thousand radians per second
+
+00:00:51.920 --> 00:00:54.960
+the phase on this line
+is negative four radians.
+
+00:00:55.320 --> 00:00:57.240
+Take the negative of the slope.
+
+00:00:57.240 --> 00:01:00.840
+The delay equals four
+divided by two thousand seconds,
+
+00:01:00.840 --> 00:01:02.280
+or two milliseconds.
+
+00:01:02.960 --> 00:01:06.720
+The horizontal axis here
+uses radians per second.
+
+00:01:06.720 --> 00:01:09.760
+If it shows hertz,
+convert to angular frequency
+
+00:01:09.760 --> 00:01:11.520
+before taking that ratio.

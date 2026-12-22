@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.713
+A sensor reports a voltage.
+
+00:00:02.713 --> 00:00:05.254
+In normal operation, hypothesis zero,
+
+00:00:05.254 --> 00:00:07.714
+it's uniform from zero to two.
+
+00:00:07.714 --> 00:00:11.992
+During a fault, hypothesis one,
+the density rises from zero
+
+00:00:11.992 --> 00:00:14.713
+to two over just the first volt.
+
+00:00:14.713 --> 00:00:18.737
+Would you flag a reading
+of one and a half?
+
+00:00:24.300 --> 00:00:27.381
+That reading is impossible
+during a fault.
+
+00:00:27.381 --> 00:00:31.206
+Beyond one volt,
+the fault density drops to zero.
+
+00:00:31.206 --> 00:00:34.665
+Now move left
+to three quarters of a volt.
+
+00:00:34.665 --> 00:00:39.301
+Which model gives more probability
+to a tiny interval there?
+
+00:00:44.850 --> 00:00:47.634
+The fault model gives
+more probability.
+
+00:00:47.634 --> 00:00:52.565
+At three quarters of a volt
+its density is three times as high.
+
+00:00:52.565 --> 00:00:54.632
+From zero through one volt,
+
+00:00:54.632 --> 00:00:56.035
+the likelihood ratio
+
+00:00:56.035 --> 00:00:58.881
+is twice x divided by one half, or
+
+00:00:58.881 --> 00:01:03.328
+four x. Elsewhere on
+the normal support, it's zero.
+
+00:01:05.900 --> 00:01:10.268
+Maximum likelihood flags a fault
+where that ratio exceeds one.
+
+00:01:10.268 --> 00:01:11.966
+Inside the first volt,
+
+00:01:11.966 --> 00:01:15.200
+solve four x
+greater than one. That means
+
+00:01:15.200 --> 00:01:19.592
+one quarter is less than x,
+and x is at most one.
+
+00:01:19.592 --> 00:01:23.346
+We'll break ties in favor
+of normal operation.
+
+00:01:25.900 --> 00:01:30.091
+With positive priors, maximum
+posterior probability flags a fault
+
+00:01:30.091 --> 00:01:31.823
+when the likelihood ratio
+
+00:01:31.823 --> 00:01:34.576
+exceeds pi zero divided by pi one.
+
+00:01:34.576 --> 00:01:37.267
+Could any voltage trigger an alarm if
+
+00:01:37.267 --> 00:01:40.724
+normal operation were
+five times as likely?
+
+00:01:46.250 --> 00:01:48.824
+No. The biggest ratio is four,
+
+00:01:48.824 --> 00:01:52.688
+so it can never overcome
+five to one prior odds.
+
+00:01:52.688 --> 00:01:56.117
+Always check support
+and the range of the ratio
+
+00:01:56.117 --> 00:01:58.728
+before solving for a crossing.

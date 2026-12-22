@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:03.040
+An impulse can pick out a value,
+
+00:00:03.040 --> 00:00:05.760
+or it can shift an entire waveform.
+
+00:00:05.760 --> 00:00:09.120
+The operation between the two
+signals makes the difference.
+
+00:00:09.480 --> 00:00:11.240
+Here x of t equals t
+
+00:00:11.240 --> 00:00:14.920
+for t between zero and three,
+and it's zero elsewhere.
+
+00:00:15.280 --> 00:00:18.000
+Put a unit impulse at time two.
+
+00:00:18.000 --> 00:00:20.080
+First multiply the two signals.
+
+00:00:23.320 --> 00:00:27.080
+At time two the ramp has value two.
+
+00:00:27.080 --> 00:00:29.800
+That's the only value
+the product uses.
+
+00:00:30.420 --> 00:00:33.887
+So x of t times delta of t minus two
+
+00:00:33.887 --> 00:00:36.574
+equals two times delta of t minus two.
+
+00:00:37.099 --> 00:00:41.548
+The result is still an impulse at time
+two, now with weight two.
+
+00:00:44.880 --> 00:00:46.640
+Go back to the unit impulse.
+
+00:00:46.640 --> 00:00:49.520
+In a convolution integral,
+the impulse selects
+
+00:00:49.520 --> 00:00:53.120
+the input at an earlier
+time for every output time.
+
+00:00:53.480 --> 00:00:56.360
+We get x of t convolved
+with delta of t
+
+00:00:56.360 --> 00:00:59.640
+minus two equals x of t minus two.
+
+00:01:00.337 --> 00:01:03.370
+The whole ramp moves
+two units to the right.
+
+00:01:03.370 --> 00:01:05.813
+It now runs from two to five.
+
+00:01:09.240 --> 00:01:10.979
+Treat that delay as a system.
+
+00:01:10.979 --> 00:01:14.539
+Since y of t equals x of t minus two,
+
+00:01:14.539 --> 00:01:16.774
+today's output needs a past input.
+
+00:01:17.374 --> 00:01:20.574
+The system has memory,
+and it is causal
+
+00:01:20.574 --> 00:01:22.814
+because it never needs a future value.
+
+00:01:23.414 --> 00:01:27.014
+Advancing the input instead
+would require us to look ahead.

@@ -1,0 +1,298 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.835
+A repair shop gets
+a request for two pieces
+
+00:00:03.835 --> 00:00:06.700
+of cable of exactly the same length.
+
+00:00:06.700 --> 00:00:10.522
+The customer chooses one length,
+X, in centimeters.
+
+00:00:10.522 --> 00:00:13.402
+The shop has a single piece of length
+
+00:00:13.402 --> 00:00:15.824
+one hundred sixty centimeters.
+
+00:00:18.550 --> 00:00:20.902
+Cut two pieces of length X.
+
+00:00:20.902 --> 00:00:23.135
+The amount left over, H,
+
+00:00:23.135 --> 00:00:25.804
+is one hundred sixty minus twice X.
+
+00:00:25.804 --> 00:00:28.705
+A negative value means we were short.
+
+00:00:28.705 --> 00:00:31.685
+We want ten centimeters in reserve.
+
+00:00:34.450 --> 00:00:37.696
+Across customers,
+use a Gaussian model for X
+
+00:00:37.696 --> 00:00:39.532
+with mean seventy centimeters
+
+00:00:39.532 --> 00:00:42.163
+and standard deviation
+four centimeters.
+
+00:00:42.163 --> 00:00:44.968
+Since the order calls for two pieces,
+
+00:00:44.968 --> 00:00:49.235
+should we add the variances
+of two independent lengths?
+
+00:00:55.300 --> 00:00:58.201
+Both pieces get the very same length.
+
+00:00:58.201 --> 00:01:02.662
+When X is four centimeters above
+average, the reserve falls by
+
+00:01:02.662 --> 00:01:04.014
+eight centimeters.
+
+00:01:04.014 --> 00:01:06.410
+For the standard deviation of H,
+
+00:01:06.410 --> 00:01:09.010
+take the magnitude of negative two.
+
+00:01:09.010 --> 00:01:11.065
+Multiply by four. We get
+
+00:01:11.065 --> 00:01:12.777
+eight centimeters.
+
+00:01:15.450 --> 00:01:17.560
+At the mean order we keep
+
+00:01:17.560 --> 00:01:20.172
+one hundred sixty minus twice seventy,
+
+00:01:20.172 --> 00:01:21.777
+or twenty centimeters.
+
+00:01:21.777 --> 00:01:24.862
+The reserve is Gaussian
+with mean twenty.
+
+00:01:24.862 --> 00:01:27.294
+Its variance is eight squared, or
+
+00:01:27.294 --> 00:01:29.004
+sixty four.
+
+00:01:31.400 --> 00:01:34.271
+The horizontal scale
+doubles and the order
+
+00:01:34.271 --> 00:01:36.209
+of the endpoints reverses.
+
+00:01:36.209 --> 00:01:39.635
+To preserve probability,
+the density must be half
+
+00:01:39.635 --> 00:01:42.095
+as high at the matching point.
+
+00:01:42.095 --> 00:01:45.444
+Which side now represents
+a large order?
+
+00:01:51.500 --> 00:01:55.508
+Large orders are on the right
+in the original graph.
+
+00:01:55.508 --> 00:01:59.813
+They leave small reserves on
+the left in the new graph.
+
+00:01:59.813 --> 00:02:01.592
+For a reserve of h,
+
+00:02:01.592 --> 00:02:04.313
+find the length x of each piece.
+
+00:02:04.313 --> 00:02:06.917
+Subtract h from one hundred sixty.
+
+00:02:06.917 --> 00:02:09.188
+Divide that difference by two.
+
+00:02:09.188 --> 00:02:11.924
+Now the density at a reserve of h
+
+00:02:11.924 --> 00:02:13.436
+is half the original
+
+00:02:13.436 --> 00:02:15.867
+density at that length x.
+
+00:02:18.600 --> 00:02:22.788
+Let's find the risk of leaving
+less than ten centimeters.
+
+00:02:22.788 --> 00:02:26.274
+Subtract twenty and divide by eight.
+Ten becomes
+
+00:02:26.274 --> 00:02:28.473
+negative one point two five.
+
+00:02:28.473 --> 00:02:31.309
+Which tail does the table need?
+
+00:02:37.350 --> 00:02:39.087
+We need the area left
+
+00:02:39.087 --> 00:02:41.583
+of negative one point two five.
+
+00:02:41.583 --> 00:02:43.576
+By symmetry that's the area
+
+00:02:43.576 --> 00:02:46.437
+right of positive one point two five.
+
+00:02:46.437 --> 00:02:50.133
+In the upper tail table,
+use row one point two
+
+00:02:50.133 --> 00:02:53.005
+and column zero point zero five.
+
+00:02:55.750 --> 00:02:59.236
+Follow the highlighted
+row to the marked column.
+
+00:02:59.236 --> 00:03:01.927
+The table gives a tail probability of
+
+00:03:01.927 --> 00:03:04.720
+zero point one zero five six five.
+
+00:03:04.720 --> 00:03:07.822
+In about eleven orders
+out of a hundred,
+
+00:03:07.822 --> 00:03:11.873
+the shop will fail to keep
+the requested reserve.
+
+00:03:14.600 --> 00:03:17.352
+Check directly. A short reserve means
+
+00:03:17.352 --> 00:03:19.337
+one hundred sixty minus twice
+
+00:03:19.337 --> 00:03:21.212
+X is less than ten.
+
+00:03:21.212 --> 00:03:23.612
+When we divide by negative two,
+
+00:03:23.612 --> 00:03:26.520
+which way does the inequality go?
+
+00:03:32.550 --> 00:03:34.533
+It reverses. X must be
+
+00:03:34.533 --> 00:03:37.092
+greater than seventy five centimeters.
+
+00:03:37.092 --> 00:03:40.230
+That's five above
+the mean of seventy, or
+
+00:03:40.230 --> 00:03:43.014
+one point two five
+standard deviations.
+
+00:03:43.014 --> 00:03:45.553
+The same right tail appears.
+
+00:03:48.300 --> 00:03:51.621
+The shop wants enough
+stock to keep at least
+
+00:03:51.621 --> 00:03:55.917
+ten centimeters in reserve on
+ninety nine percent of orders.
+
+00:03:55.917 --> 00:03:57.972
+Call the stock length L.
+
+00:03:57.972 --> 00:04:02.167
+What fraction of orders
+should exceed the new cutoff?
+
+00:04:08.200 --> 00:04:10.475
+One percent should exceed it.
+
+00:04:10.475 --> 00:04:12.136
+Look up a right tail
+
+00:04:12.136 --> 00:04:14.155
+of zero point zero one.
+
+00:04:14.155 --> 00:04:16.594
+The cutoff for X must be about
+
+00:04:16.594 --> 00:04:21.194
+two point three two six
+standard deviations above its mean.
+
+00:04:23.950 --> 00:04:25.321
+Start with seventy
+
+00:04:25.321 --> 00:04:28.543
+and add four times that cutoff.
+That's about
+
+00:04:28.543 --> 00:04:31.804
+seventy nine point three
+centimeters per piece.
+
+00:04:31.804 --> 00:04:33.466
+For our stock length,
+
+00:04:33.466 --> 00:04:35.014
+double that and allow
+
+00:04:35.014 --> 00:04:37.105
+ten more for the reserve.
+
+00:04:37.105 --> 00:04:39.643
+Using the unrounded cutoff gives about
+
+00:04:39.643 --> 00:04:43.541
+one hundred sixty eight point six one
+centimeters.
+
+00:04:46.438 --> 00:04:49.572
+For whole centimeters, round up to
+
+00:04:49.572 --> 00:04:51.859
+one hundred sixty nine.
+
+00:04:51.859 --> 00:04:53.282
+A longer piece
+
+00:04:53.282 --> 00:04:56.331
+moves the threshold to the right,
+
+00:04:56.331 --> 00:04:58.546
+so the risk of falling
+
+00:04:58.546 --> 00:05:01.218
+short can only decrease.

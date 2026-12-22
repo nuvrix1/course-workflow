@@ -1,0 +1,130 @@
+WEBVTT
+
+00:00:00.800 --> 00:00:03.040
+Suppose we tune a receiver to exactly
+
+00:00:03.040 --> 00:00:06.000
+the right frequency,
+yet we hear nothing.
+
+00:00:06.000 --> 00:00:08.080
+Can a phase error explain that?
+
+00:00:08.600 --> 00:00:11.960
+The transmitted signal
+m of t equals the message
+
+00:00:11.960 --> 00:00:15.240
+x of t times cosine omega c t.
+
+00:00:15.920 --> 00:00:19.680
+We'll assume the carrier frequency
+is well above the message band
+
+00:00:19.680 --> 00:00:23.120
+so a low pass filter
+can separate the copies.
+
+00:00:26.640 --> 00:00:29.600
+The receiver multiplies
+by a local oscillator
+
+00:00:29.600 --> 00:00:32.560
+with the same frequency
+and an adjustable phase.
+
+00:00:33.160 --> 00:00:35.880
+Its signal r of t equals twice
+
+00:00:35.880 --> 00:00:39.080
+the cosine of omega c t plus phi.
+
+00:00:39.606 --> 00:00:42.840
+That factor of two compensates
+for the factor of one half
+
+00:00:42.840 --> 00:00:45.079
+when we multiply two cosines.
+
+00:00:48.160 --> 00:00:51.440
+Use the identity twice
+cosine A times cosine B
+
+00:00:51.440 --> 00:00:53.600
+equals cosine of A minus B,
+
+00:00:53.600 --> 00:00:55.440
+plus cosine of A plus B.
+
+00:00:55.972 --> 00:00:59.672
+When we subtract the two angles,
+the time dependence cancels,
+
+00:00:59.672 --> 00:01:01.823
+leaving just the phase difference.
+
+00:01:01.823 --> 00:01:04.748
+When we add them,
+the carrier frequency doubles.
+
+00:01:08.400 --> 00:01:10.240
+Restoring the message factor,
+
+00:01:10.240 --> 00:01:13.760
+m times r equals x times cosine phi,
+
+00:01:13.760 --> 00:01:18.240
+plus x times the cosine of twice
+omega c t plus phi.
+
+00:01:18.840 --> 00:01:22.760
+The first part is the message
+multiplied by a constant.
+
+00:01:22.760 --> 00:01:25.640
+The second is centered
+around twice the carrier.
+
+00:01:26.240 --> 00:01:28.960
+Our ideal low pass filter passes
+
+00:01:28.960 --> 00:01:31.920
+the first part unchanged
+and removes the second.
+
+00:01:35.360 --> 00:01:39.040
+We're left with y
+equals x times cosine phi.
+
+00:01:39.040 --> 00:01:42.800
+With zero phase error, the message
+comes through at full strength.
+
+00:01:43.160 --> 00:01:47.560
+But when phi equals ninety degrees,
+cosine phi is zero,
+
+00:01:47.560 --> 00:01:49.320
+so y is zero.
+
+00:01:50.000 --> 00:01:53.920
+A quarter cycle of phase error
+can silence the receiver even
+
+00:01:53.920 --> 00:01:57.040
+when both oscillators
+have exactly the same frequency.
+
+00:02:01.082 --> 00:02:03.467
+What if we go another quarter turn?
+
+00:02:07.007 --> 00:02:11.247
+At a hundred and eighty degrees,
+cosine phi is negative one.
+
+00:02:11.247 --> 00:02:13.807
+The output equals negative x.
+
+00:02:14.547 --> 00:02:19.347
+The message has come back at full
+amplitude, with its sign reversed.

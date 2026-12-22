@@ -1,0 +1,80 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.504
+Average independent Gaussian
+readings of a fixed temperature.
+
+00:00:04.504 --> 00:00:09.025
+We keep the same error tolerance
+as we collect more readings.
+
+00:00:09.025 --> 00:00:14.066
+Does the chance of exceeding it
+depend on the unknown temperature?
+
+00:00:19.600 --> 00:00:23.467
+With common mean mu
+and positive variance sigma squared,
+
+00:00:23.467 --> 00:00:26.383
+X bar is exactly Gaussian with mean mu
+
+00:00:26.383 --> 00:00:28.071
+and variance sigma squared
+
+00:00:28.071 --> 00:00:29.472
+divided by n.
+
+00:00:29.472 --> 00:00:33.209
+That follows from joint
+Gaussianity and independence.
+
+00:00:35.750 --> 00:00:37.263
+For positive epsilon,
+
+00:00:37.263 --> 00:00:41.759
+the probability that X bar differs
+from mu by at least epsilon
+
+00:00:41.759 --> 00:00:46.055
+equals twice the normal upper tail
+at a standardized cutoff.
+
+00:00:46.055 --> 00:00:49.289
+Multiply epsilon
+by the square root of n.
+
+00:00:49.289 --> 00:00:51.864
+Divide that product by sigma.
+
+00:00:54.400 --> 00:00:56.194
+The mean has canceled.
+
+00:00:56.194 --> 00:01:00.229
+Those fixed edges move farther
+out in standard deviations.
+
+00:01:00.229 --> 00:01:02.869
+The tail probability tends to zero.
+
+00:01:02.869 --> 00:01:05.224
+This is convergence in probability,
+
+00:01:05.224 --> 00:01:08.024
+the weak law of large numbers.
+
+00:01:10.550 --> 00:01:14.180
+The central limit theorem
+asks a different question.
+
+00:01:14.180 --> 00:01:18.908
+Magnify the shrinking fluctuations
+by measuring them in standard errors.
+
+00:01:18.908 --> 00:01:22.688
+For independent identical readings
+of finite positive variance
+
+00:01:22.688 --> 00:01:26.613
+the resulting distribution
+approaches a standard normal.

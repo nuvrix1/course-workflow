@@ -10,9 +10,9 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from courseflow.build import compile_course
-from courseflow.common import EXAMPLES, PACKAGE, Problem
+from courseflow.common import EXAMPLES, PACKAGE, Problem, file_hash
 from courseflow.output import archive
-from tools.release import collect, scan_text, verify
+from tools.release import collect, listed, scan_text, verify, verify_editions
 
 ROOT = PACKAGE.parent
 SKILL = ROOT / "convert-course"
@@ -72,12 +72,30 @@ class PublicToolkit(unittest.TestCase):
             path = self.tmp / name
             archive(ROOT, files, path)
             verify(path, files)
-            archives.append(path.read_bytes())
+            archives.append(file_hash(path))
         self.assertEqual(*archives)
         with ZipFile(self.tmp / "first.zip", "a") as bundle:
             bundle.writestr("extra.txt", "omitted")
         with self.assertRaises(Problem):
             verify(self.tmp / "first.zip", files)
+
+    def test_reviewed_web_editions(self):
+        files = collect(ROOT)
+        for name in ("ece210", "ece313"):
+            prefix = f"examples/{name}/"
+            self.assertIn(prefix + "index.html", files)
+            video = next(k for k in files if k.startswith(prefix) and k.endswith(".mp4"))
+            for key in (video, prefix + "source/films.json", prefix + "media/extra.mp4"):
+                with self.subTest(key=key), self.assertRaises(Problem):
+                    verify_editions({**files, key: "0" * 64})
+            for notice in ("LICENSE", "LICENSE-content.txt", "assets/nunito-OFL.txt"):
+                with self.subTest(notice=notice), self.assertRaises(Problem):
+                    verify_editions({k: v for k, v in files.items() if k != prefix + notice})
+
+    def test_allowlist_paths_are_literal_and_relative(self):
+        for rule in ("!/../x", "!//x", "!/x/./y", "!/x//y", "!/x/*", "!/x/.git/config"):
+            with self.subTest(rule=rule), self.assertRaises(Problem):
+                listed([rule])
 
     def test_high_signal_scan(self):
         for sample in [

@@ -1,0 +1,99 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.785
+Two routes carry our packets.
+
+00:00:02.785 --> 00:00:05.686
+One in five packets takes the tunnel.
+
+00:00:05.686 --> 00:00:08.074
+The others go over the hill.
+
+00:00:08.074 --> 00:00:11.206
+A warning appears on
+half the tunnel packets
+
+00:00:11.206 --> 00:00:14.368
+but only a quarter
+of the hill packets.
+
+00:00:14.368 --> 00:00:17.015
+Which route sent more warnings?
+
+00:00:22.550 --> 00:00:26.216
+Imagine a hundred packets
+split in those proportions.
+
+00:00:26.216 --> 00:00:28.010
+Follow the upper path.
+
+00:00:28.010 --> 00:00:31.610
+Of twenty tunnel packets,
+ten trigger a warning.
+
+00:00:31.610 --> 00:00:34.841
+Of eighty hill packets,
+twenty trigger one.
+
+00:00:34.841 --> 00:00:37.866
+A lower rate can win on volume.
+
+00:00:40.400 --> 00:00:43.190
+To get a path probability, multiply.
+
+00:00:43.190 --> 00:00:45.692
+The probability of tunnel and warning
+
+00:00:45.692 --> 00:00:47.825
+equals the probability of tunnel
+
+00:00:47.825 --> 00:00:50.753
+times the warning
+probability given tunnel.
+
+00:00:50.753 --> 00:00:53.003
+One fifth times one half gives
+
+00:00:53.003 --> 00:00:54.713
+one tenth.
+
+00:00:56.900 --> 00:01:00.980
+The routes cover all packets
+and cannot both be taken.
+
+00:01:00.980 --> 00:01:02.846
+Add their warning paths.
+
+00:01:02.846 --> 00:01:04.875
+The probability of a warning
+
+00:01:04.875 --> 00:01:07.460
+is one tenth plus two tenths, or
+
+00:01:07.460 --> 00:01:09.170
+three tenths.
+
+00:01:11.450 --> 00:01:14.567
+Now reverse the question.
+Bayes' rule gives
+
+00:01:14.567 --> 00:01:17.141
+the probability
+of tunnel given warning
+
+00:01:17.141 --> 00:01:19.613
+as the warning rate given tunnel,
+
+00:01:19.613 --> 00:01:21.603
+times the tunnel probability,
+
+00:01:21.603 --> 00:01:24.491
+divided by the overall
+warning probability.
+
+00:01:24.491 --> 00:01:28.274
+Ten of thirty warnings came
+from the tunnel. That's
+
+00:01:28.274 --> 00:01:29.984
+one third.

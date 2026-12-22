@@ -1,0 +1,1608 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulses, step responses, and sampling · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u12">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u12">Unit 12</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Impulses, step responses, and sampling</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What information does a sample keep?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-start.mp4" poster="../assets/boards/u12-start-start.webp" aria-label="What information does a sample keep?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.887 --&gt; 00:00:05.323
+In convolution we kept track
+of a whole interval of a signal.
+
+00:00:05.323 --&gt; 00:00:08.420
+Now let&#39;s pick out the value
+at a single instant.
+
+00:00:09.020 --&gt; 00:00:12.060
+Repeat that measurement
+at equally spaced times.
+
+00:00:12.060 --&gt; 00:00:16.300
+If we only keep those dots, could two
+different curves fit them exactly?
+
+00:00:20.440 --&gt; 00:00:23.480
+We&#39;ll use an impulse to describe
+a single measurement,
+
+00:00:23.480 --&gt; 00:00:26.600
+then a row of impulses
+to represent sampling.
+
+00:00:27.200 --&gt; 00:00:30.480
+That will let us ask how
+close the samples must be
+
+00:00:30.480 --&gt; 00:00:33.920
+to distinguish a fast
+oscillation from a slow one.
+
+00:00:34.636 --&gt; 00:00:38.731
+First we need to know what
+the weight of one impulse means.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-start-end.webp" width="960" height="720" alt="What information does a sample keep?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="19550">
+<button class="seek" type="button" aria-label="Seek to 0:00, One instant">0:00</button>
+<div><strong>One instant</strong><div class="math">Can two curves give the same samples?</div>
+<p>In convolution we kept track of a whole interval of a signal. Now let&#39;s pick out the value at a single instant. Repeat that measurement at equally spaced times. If we only keep those dots, could two different curves fit them exactly?</p></div></li>
+<li data-ms="20200" data-stop="41390">
+<button class="seek" type="button" aria-label="Seek to 0:20, A row of samples">0:20</button>
+<div><strong>A row of samples</strong><div class="math">How close must the samples be?</div>
+<p>We&#39;ll use an impulse to describe a single measurement, then a row of impulses to represent sampling. That will let us ask how close the samples must be to distinguish a fast oscillation from a slow one. First we need to know what the weight of one impulse means.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Impulse weights">
+<h2><span>Impulse weights</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-overview.mp4" poster="../assets/boards/u12-overview-start.webp" aria-label="Impulse weights"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.400
+The arrow marks
+a unit impulse at one second.
+
+00:00:04.400 --&gt; 00:00:05.760
+Its weight is one.
+
+00:00:06.286 --&gt; 00:00:09.166
+Suppose we multiply
+that impulse by a signal,
+
+00:00:09.166 --&gt; 00:00:11.758
+q of t equals one plus t squared.
+
+00:00:12.118 --&gt; 00:00:14.932
+Which part of the curve
+can affect the impulse?
+
+00:00:17.960 --&gt; 00:00:20.520
+Only the value at one second matters,
+
+00:00:20.520 --&gt; 00:00:23.160
+since the impulse is zero
+everywhere else.
+
+00:00:23.680 --&gt; 00:00:26.320
+At that instant, q of one equals one
+
+00:00:26.320 --&gt; 00:00:28.640
+plus one squared, or two.
+
+00:00:29.182 --&gt; 00:00:32.702
+So the product is still
+an impulse at one second,
+
+00:00:32.702 --&gt; 00:00:34.651
+but now its weight is two.
+
+00:00:38.560 --&gt; 00:00:42.960
+We also encounter impulses when
+we differentiate a signal that jumps.
+
+00:00:43.320 --&gt; 00:00:46.120
+Integrating the derivative
+across the jump gives
+
+00:00:46.120 --&gt; 00:00:47.960
+the change in the signal.
+
+00:00:48.560 --&gt; 00:00:51.680
+So the impulse weight
+equals the final value
+
+00:00:51.680 --&gt; 00:00:53.440
+minus the initial value.
+
+00:00:53.994 --&gt; 00:00:57.101
+What sign will that give
+us for a downward jump?
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-overview-end.webp" width="960" height="720" alt="Impulse weights" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Impulse weights</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="17310">
+<button class="seek" type="button" aria-label="Seek to 0:00, Sampling at one instant">0:00</button>
+<div><strong>Sampling at one instant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>q</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle q(t)=1+t^2</annotation></semantics></math></span></div>
+<p>The arrow marks a unit impulse at one second. Its weight is one. Suppose we multiply that impulse by a signal, q of t equals one plus t squared. Which part of the curve can affect the impulse?</p></div></li>
+<li data-ms="17960" data-stop="37590">
+<button class="seek" type="button" aria-label="Seek to 0:17, The weight of the product">0:17</button>
+<div><strong>The weight of the product</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>q</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle q(1)=1+1^2=2</annotation></semantics></math></span></div>
+<p>Only the value at one second matters, since the impulse is zero everywhere else. At that instant, q of one equals one plus one squared, or two. So the product is still an impulse at one second, but now its weight is two.</p></div></li>
+<li data-ms="38240" data-stop="59790">
+<button class="seek" type="button" aria-label="Seek to 0:38, A jump in the step response">0:38</button>
+<div><strong>A jump in the step response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Weight</mtext><mo>=</mo><mtext>final</mtext><mo>−</mo><mtext>initial</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Weight}=\text{final}-\text{initial}</annotation></semantics></math></span></div>
+<p>We also encounter impulses when we differentiate a signal that jumps. Integrating the derivative across the jump gives the change in the signal. So the impulse weight equals the final value minus the initial value. What sign will that give us for a downward jump?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A step response jumps from 3 to 1. What is the weight of the impulse in its derivative at the jump?</legend>
+<img class="figure" src="../assets/figures/u12-question-2.svg" alt="The step response falls abruptly from a value of 3 on the left to 1 on the right." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>+2</span></label>
+<template data-error="0">The size of the jump is 2. Its downward direction gives a negative weight.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>−2</span></label>
+<template data-error="1">Subtract the old value from the new one. The jump is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1-3=-2</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+1</span></label>
+<template data-error="2">One is the new level. The impulse records the change in level.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Integrate the derivative over a tiny interval that straddles the jump.<div class="reviews"><a href="u12.html?at=38.24#slide-1">0:38 · A jump in the step response</a>
+<a href="u12.html#topic-1">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>−2</b>Subtract the old value from the new one. The jump is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1-3=-2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>−2</b> Subtract the old value from the new one. The jump is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1-3=-2</annotation></semantics></math></span>.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-shift">Next</a></nav></article>
+<article id="slide-shift" tabindex="-1" data-stage="prelecture" data-title="Impulses as samplers and delays">
+<h2><span>Impulses as samplers and delays</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-shift.mp4" poster="../assets/boards/u12-shift-start.webp" aria-label="Impulses as samplers and delays"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.040
+An impulse can pick out a value,
+
+00:00:03.040 --&gt; 00:00:05.760
+or it can shift an entire waveform.
+
+00:00:05.760 --&gt; 00:00:09.120
+The operation between the two
+signals makes the difference.
+
+00:00:09.480 --&gt; 00:00:11.240
+Here x of t equals t
+
+00:00:11.240 --&gt; 00:00:14.920
+for t between zero and three,
+and it&#39;s zero elsewhere.
+
+00:00:15.280 --&gt; 00:00:18.000
+Put a unit impulse at time two.
+
+00:00:18.000 --&gt; 00:00:20.080
+First multiply the two signals.
+
+00:00:23.320 --&gt; 00:00:27.080
+At time two the ramp has value two.
+
+00:00:27.080 --&gt; 00:00:29.800
+That&#39;s the only value
+the product uses.
+
+00:00:30.420 --&gt; 00:00:33.887
+So x of t times delta of t minus two
+
+00:00:33.887 --&gt; 00:00:36.574
+equals two times delta of t minus two.
+
+00:00:37.099 --&gt; 00:00:41.548
+The result is still an impulse at time
+two, now with weight two.
+
+00:00:44.880 --&gt; 00:00:46.640
+Go back to the unit impulse.
+
+00:00:46.640 --&gt; 00:00:49.520
+In a convolution integral,
+the impulse selects
+
+00:00:49.520 --&gt; 00:00:53.120
+the input at an earlier
+time for every output time.
+
+00:00:53.480 --&gt; 00:00:56.360
+We get x of t convolved
+with delta of t
+
+00:00:56.360 --&gt; 00:00:59.640
+minus two equals x of t minus two.
+
+00:01:00.337 --&gt; 00:01:03.370
+The whole ramp moves
+two units to the right.
+
+00:01:03.370 --&gt; 00:01:05.813
+It now runs from two to five.
+
+00:01:09.240 --&gt; 00:01:10.979
+Treat that delay as a system.
+
+00:01:10.979 --&gt; 00:01:14.539
+Since y of t equals x of t minus two,
+
+00:01:14.539 --&gt; 00:01:16.774
+today&#39;s output needs a past input.
+
+00:01:17.374 --&gt; 00:01:20.574
+The system has memory,
+and it is causal
+
+00:01:20.574 --&gt; 00:01:22.814
+because it never needs a future value.
+
+00:01:23.414 --&gt; 00:01:27.014
+Advancing the input instead
+would require us to look ahead.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-shift-end.webp" width="960" height="720" alt="Impulses as samplers and delays" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Impulses as samplers and delays</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-derivative">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22430">
+<button class="seek" type="button" aria-label="Seek to 0:00, One impulse at a delay">0:00</button>
+<div><strong>One impulse at a delay</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=t</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>3</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (0&lt;t&lt;3)</annotation></semantics></math></span></div>
+<p>An impulse can pick out a value, or it can shift an entire waveform. The operation between the two signals makes the difference. Here x of t equals t for t between zero and three, and it&#39;s zero elsewhere. Put a unit impulse at time two. First multiply the two signals.</p></div></li>
+<li data-ms="23080" data-stop="43910">
+<button class="seek" type="button" aria-label="Seek to 0:23, Multiplying by an impulse">0:23</button>
+<div><strong>Multiplying by an impulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)\,\delta(t-2)=2\delta(t-2)</annotation></semantics></math></span></div>
+<p>At time two the ramp has value two. That&#39;s the only value the product uses. So x of t times delta of t minus two equals two times delta of t minus two. The result is still an impulse at time two, now with weight two.</p></div></li>
+<li data-ms="44560" data-stop="68590">
+<button class="seek" type="button" aria-label="Seek to 0:44, Convolving with an impulse">0:44</button>
+<div><strong>Convolving with an impulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>∗</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)*\delta(t-2)=x(t-2)</annotation></semantics></math></span></div>
+<p>Go back to the unit impulse. In a convolution integral, the impulse selects the input at an earlier time for every output time. We get x of t convolved with delta of t minus two equals x of t minus two. The whole ramp moves two units to the right. It now runs from two to five.</p></div></li>
+<li data-ms="69240" data-stop="89590">
+<button class="seek" type="button" aria-label="Seek to 1:09, Is this system causal?">1:09</button>
+<div><strong>Is this system causal?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=x(t-2)</annotation></semantics></math></span></div>
+<p>Treat that delay as a system. Since y of t equals x of t minus two, today&#39;s output needs a past input. The system has memory, and it is causal because it never needs a future value. Advancing the input instead would require us to look ahead.</p></div></li></ol></details></article>
+<article id="slide-derivative" tabindex="-1" data-stage="prelecture" data-title="Differentiating the step response">
+<h2><span>Differentiating the step response</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-derivative.mp4" poster="../assets/boards/u12-derivative-start.webp" aria-label="Differentiating the step response"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:03.280
+Suppose we know
+the response of a linear
+
+00:00:03.280 --&gt; 00:00:06.160
+time invariant system to a unit step.
+
+00:00:06.160 --&gt; 00:00:08.240
+Can we recover its impulse response?
+
+00:00:10.120 --&gt; 00:00:12.680
+The derivative
+of the step is an impulse.
+
+00:00:12.680 --&gt; 00:00:16.680
+Differentiating the step response
+gives the corresponding output.
+
+00:00:17.280 --&gt; 00:00:20.560
+So h of t equals the derivative
+
+00:00:20.560 --&gt; 00:00:24.480
+of the step response,
+s of t, with respect to t.
+
+00:00:27.840 --&gt; 00:00:30.480
+This step response
+jumps from zero to two,
+
+00:00:30.480 --&gt; 00:00:34.320
+then falls along a straight
+line to zero at time two.
+
+00:00:34.760 --&gt; 00:00:37.427
+Between the endpoints
+its slope is negative one,
+
+00:00:37.427 --&gt; 00:00:39.720
+so h of t equals negative one
+
+00:00:39.720 --&gt; 00:00:42.200
+for t strictly between zero and two.
+
+00:00:42.640 --&gt; 00:00:45.440
+On the flat pieces the slope is zero.
+
+00:00:45.440 --&gt; 00:00:46.960
+That leaves the jump.
+
+00:00:50.200 --&gt; 00:00:53.400
+At zero the jump
+has size positive two,
+
+00:00:53.400 --&gt; 00:00:56.040
+so we need an impulse of weight two.
+
+00:00:56.400 --&gt; 00:01:00.800
+Putting both parts together,
+h of t starts with twice delta of t.
+
+00:01:01.480 --&gt; 00:01:04.040
+From that we subtract
+a rectangular pulse,
+
+00:01:04.040 --&gt; 00:01:07.320
+the step at zero
+minus the step delayed by two.
+
+00:01:07.680 --&gt; 00:01:10.240
+At time two the slope changes,
+
+00:01:10.240 --&gt; 00:01:12.640
+but the step response
+is continuous there.
+
+00:01:12.640 --&gt; 00:01:14.240
+There&#39;s no second impulse.
+
+00:01:17.760 --&gt; 00:01:21.508
+Integrate the impulse response
+to recover the step response.
+
+00:01:21.508 --&gt; 00:01:25.867
+The impulse starts us at two, then
+the negative rectangle brings us down.
+
+00:01:26.387 --&gt; 00:01:29.907
+The net area is two
+plus negative one times two,
+
+00:01:29.907 --&gt; 00:01:33.027
+or zero. That&#39;s
+where the step response ends.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-derivative-end.webp" width="960" height="720" alt="Differentiating the step response" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>Differentiating the step response</b></span>
+<a class="prev" href="#slide-shift">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="27030">
+<button class="seek" type="button" aria-label="Seek to 0:00, From step response to impulse response">0:00</button>
+<div><strong>From step response to impulse response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>d</mi><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=\frac{ds(t)}{dt}</annotation></semantics></math></span></div>
+<p>Suppose we know the response of a linear time invariant system to a unit step. Can we recover its impulse response? The derivative of the step is an impulse. Differentiating the step response gives the corresponding output. So h of t equals the derivative of the step response, s of t, with respect to t.</p></div></li>
+<li data-ms="27680" data-stop="49550">
+<button class="seek" type="button" aria-label="Seek to 0:27, Differentiate the smooth parts">0:27</button>
+<div><strong>Differentiate the smooth parts</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=-1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (0&lt;t&lt;2)</annotation></semantics></math></span></div>
+<p>This step response jumps from zero to two, then falls along a straight line to zero at time two. Between the endpoints its slope is negative one, so h of t equals negative one for t strictly between zero and two. On the flat pieces the slope is zero. That leaves the jump.</p></div></li>
+<li data-ms="50200" data-stop="77110">
+<button class="seek" type="button" aria-label="Seek to 0:50, Account for the jump">0:50</button>
+<div><strong>Account for the jump</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=2\delta(t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mo stretchy="false">[</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -[u(t)-u(t-2)]</annotation></semantics></math></span></div>
+<p>At zero the jump has size positive two, so we need an impulse of weight two. Putting both parts together, h of t starts with twice delta of t. From that we subtract a rectangular pulse, the step at zero minus the step delayed by two. At time two the slope changes, but the step response is continuous there. There&#39;s no second impulse.</p></div></li>
+<li data-ms="77760" data-stop="95790">
+<button class="seek" type="button" aria-label="Seek to 1:17, Integrate to check">1:17</button>
+<div><strong>Integrate to check</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mn>2</mn><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2+(-1)\times2=0</annotation></semantics></math></span></div>
+<p>Integrate the impulse response to recover the step response. The impulse starts us at two, then the negative rectangle brings us down. The net area is two plus negative one times two, or zero. That&#39;s where the step response ends.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-probe">A step response falls with slope −1 just before <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span> and is flat just afterward. The two pieces meet continuously. What impulse occurs at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span> in the impulse response?</legend>
+<img class="figure" src="../assets/figures/u12-question-probe.svg" alt="The descending segment joins a horizontal segment with no change in height at time two." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>An impulse of weight −1</span></label>
+<template data-error="0">The incoming slope determines the ordinary derivative on the left.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>No impulse</span></label>
+<template data-error="1">The impulse weight equals the jump in the step response. At a continuous corner the derivative changes value but contains no impulse.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>An impulse of weight +1</span></label>
+<template data-error="2">The change in slope would matter for the second derivative.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Measure the jump in the step response itself.<div class="reviews"><a href="u12.html?at=50.2#slide-derivative">0:50 · Account for the jump</a>
+<a href="u12.html#topic-2">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>No impulse</b>The impulse weight equals the jump in the step response. At a continuous corner the derivative changes value but contains no impulse.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>No impulse</b> The impulse weight equals the jump in the step response. At a continuous corner the derivative changes value but contains no impulse.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-derivative">Prev</a>
+<a class="next" href="#slide-lines">Next</a></nav></article>
+<article id="slide-lines" tabindex="-1" data-stage="prelecture" data-title="Fourier transform of a cosine">
+<h2><span>Fourier transform of a cosine</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-lines.mp4" poster="../assets/boards/u12-lines-start.webp" aria-label="Fourier transform of a cosine"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.887 --&gt; 00:00:04.978
+We&#39;ve seen that an impulse in time
+can carry a finite weight.
+
+00:00:04.978 --&gt; 00:00:07.734
+We can also
+have an impulse in frequency.
+
+00:00:08.094 --&gt; 00:00:12.254
+Consider a cosine that continues
+forever in both directions.
+
+00:00:12.254 --&gt; 00:00:16.014
+Let x of t equal four
+cosine of three t.
+
+00:00:16.374 --&gt; 00:00:19.374
+What frequencies would we need
+to put into the inverse
+
+00:00:19.374 --&gt; 00:00:22.179
+Fourier transform
+to recover this signal?
+
+00:00:26.360 --&gt; 00:00:30.280
+Use the same two exponentials
+we used in the Fourier series.
+
+00:00:30.640 --&gt; 00:00:33.355
+By Euler&#39;s formula,
+four cosine of three
+
+00:00:33.355 --&gt; 00:00:36.317
+t equals two e to the j three t,
+
+00:00:36.317 --&gt; 00:00:39.196
+plus two e to the negative j three t.
+
+00:00:39.636 --&gt; 00:00:43.076
+One term is at positive three radians
+per second.
+
+00:00:43.076 --&gt; 00:00:45.316
+The other is at negative three.
+
+00:00:45.316 --&gt; 00:00:47.636
+Each has coefficient two.
+
+00:00:51.320 --&gt; 00:00:53.240
+Start with the positive frequency.
+
+00:00:53.240 --&gt; 00:00:56.440
+Suppose the impulse there
+has weight A.
+
+00:00:57.120 --&gt; 00:01:00.320
+In the inverse transform,
+the impulse picks out
+
+00:01:00.320 --&gt; 00:01:02.880
+the exponential at positive three.
+
+00:01:02.880 --&gt; 00:01:06.800
+But the integral also has a factor
+of one over two pi.
+
+00:01:07.333 --&gt; 00:01:09.582
+So to get a coefficient of two,
+
+00:01:09.582 --&gt; 00:01:13.215
+we need A divided by two pi
+to equal two.
+
+00:01:13.215 --&gt; 00:01:15.551
+That makes A equal to four pi.
+
+00:01:19.341 --&gt; 00:01:22.061
+The negative frequency
+needs the same weight.
+
+00:01:22.421 --&gt; 00:01:26.581
+Our spectrum X of omega equals four
+pi times delta of omega minus three,
+
+00:01:26.581 --&gt; 00:01:30.181
+plus four pi
+times delta of omega plus three.
+
+00:01:30.541 --&gt; 00:01:33.985
+Check it at time zero.
+The weights add to eight pi.
+
+00:01:33.985 --&gt; 00:01:36.722
+Dividing by two pi gives four,
+
+00:01:36.722 --&gt; 00:01:39.106
+just the height of the cosine at zero.
+
+00:01:39.706 --&gt; 00:01:42.746
+Now imagine taking
+samples of that cosine.
+
+00:01:42.746 --&gt; 00:01:46.506
+Could a different cosine pass
+through those same samples?
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-lines-end.webp" width="960" height="720" alt="Fourier transform of a cosine" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Fourier transform of a cosine</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="25550">
+<button class="seek" type="button" aria-label="Seek to 0:00, A tone of infinite duration">0:00</button>
+<div><strong>A tone of infinite duration</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3</mn><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=4\cos(3t)</annotation></semantics></math></span></div>
+<p>We&#39;ve seen that an impulse in time can carry a finite weight. We can also have an impulse in frequency. Consider a cosine that continues forever in both directions. Let x of t equal four cosine of three t. What frequencies would we need to put into the inverse Fourier transform to recover this signal?</p></div></li>
+<li data-ms="26200" data-stop="50510">
+<button class="seek" type="button" aria-label="Seek to 0:26, Split the cosine">0:26</button>
+<div><strong>Split the cosine</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3</mn><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>j</mi><mn>3</mn><mi>t</mi></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>3</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\cos(3t)=2e^{j3t}+2e^{-j3t}</annotation></semantics></math></span></div>
+<p>Use the same two exponentials we used in the Fourier series. By Euler&#39;s formula, four cosine of three t equals two e to the j three t, plus two e to the negative j three t. One term is at positive three radians per second. The other is at negative three. Each has coefficient two.</p></div></li>
+<li data-ms="51160" data-stop="78510">
+<button class="seek" type="button" aria-label="Seek to 0:51, Find the weight">0:51</button>
+<div><strong>Find the weight</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>A</mi><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{A}{2\pi}=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>A</mi><mo>=</mo><mn>4</mn><mi>π</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A=4\pi</annotation></semantics></math></span></div>
+<p>Start with the positive frequency. Suppose the impulse there has weight A. In the inverse transform, the impulse picks out the exponential at positive three. But the integral also has a factor of one over two pi. So to get a coefficient of two, we need A divided by two pi to equal two. That makes A equal to four pi.</p></div></li>
+<li data-ms="79160" data-stop="109870">
+<button class="seek" type="button" aria-label="Seek to 1:19, Check the pair">1:19</button>
+<div><strong>Check the pair</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo>+</mo><mn>4</mn><mi>π</mi><mi>δ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=4\pi\delta(\omega-3)+4\pi\delta(\omega+3)</annotation></semantics></math></span></div>
+<p>The negative frequency needs the same weight. Our spectrum X of omega equals four pi times delta of omega minus three, plus four pi times delta of omega plus three. Check it at time zero. The weights add to eight pi. Dividing by two pi gives four, just the height of the cosine at zero. Now imagine taking samples of that cosine. Could a different cosine pass through those same samples?</p></div></li></ol></details></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Aliasing of a 7 kHz tone">
+<h2><span>Aliasing of a 7 kHz tone</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12.mp4" poster="../assets/boards/u12-start.webp" aria-label="Aliasing of a 7 kHz tone"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.680
+If we repeat
+our impulse at regular intervals,
+
+00:00:03.680 --&gt; 00:00:06.480
+each weight records one
+sample of the signal.
+
+00:00:07.000 --&gt; 00:00:11.560
+Let the sampling frequency,
+f sub s, be ten kilohertz.
+
+00:00:12.480 --&gt; 00:00:14.960
+Our signal is a cosine with frequency
+
+00:00:14.960 --&gt; 00:00:18.960
+f naught equal to seven kilohertz,
+starting at its peak.
+
+00:00:19.668 --&gt; 00:00:24.110
+The dots mark the values we keep,
+one tenth of a millisecond apart.
+
+00:00:27.120 --&gt; 00:00:30.720
+Dividing seven by ten tells
+us the cosine advances
+
+00:00:30.720 --&gt; 00:00:33.440
+seven tenths of a cycle per sample.
+
+00:00:33.880 --&gt; 00:00:37.960
+After n intervals,
+we’ve gone zero point seven n cycles.
+
+00:00:37.960 --&gt; 00:00:40.440
+Each cycle is two pi radians.
+
+00:00:41.040 --&gt; 00:00:45.040
+So sample x of n
+equals the cosine of two pi
+
+00:00:45.040 --&gt; 00:00:47.120
+times zero point seven n.
+
+00:00:47.480 --&gt; 00:00:51.560
+Could a slower cosine pass
+through every one of those same dots?
+
+00:00:54.800 --&gt; 00:00:57.120
+Picture one turn around the circle.
+
+00:00:57.120 --&gt; 00:01:00.800
+Going forward seven tenths
+leaves us three tenths short.
+
+00:01:01.400 --&gt; 00:01:05.640
+So zero point seven n equals n
+minus zero point three n.
+
+00:01:06.240 --&gt; 00:01:09.200
+Since n is an integer,
+we can drop those n
+
+00:01:09.200 --&gt; 00:01:11.840
+whole cycles without
+changing the cosine.
+
+00:01:12.456 --&gt; 00:01:16.551
+That leaves us going backward
+three tenths of a cycle per sample.
+
+00:01:19.600 --&gt; 00:01:22.320
+Cosine measures
+the horizontal coordinate.
+
+00:01:22.320 --&gt; 00:01:25.520
+Reversing the angle leaves
+that coordinate unchanged.
+
+00:01:26.040 --&gt; 00:01:30.360
+The cosine of negative two pi
+times zero point three n therefore
+
+00:01:30.360 --&gt; 00:01:34.360
+equals the cosine of positive two pi
+times zero point three n.
+
+00:01:35.040 --&gt; 00:01:37.200
+That means a cosine advancing just
+
+00:01:37.200 --&gt; 00:01:40.560
+three tenths of a cycle
+also fits every dot.
+
+00:01:43.760 --&gt; 00:01:48.240
+The frequency of that slower
+cosine is the alias frequency.
+
+00:01:48.760 --&gt; 00:01:52.360
+It equals zero point three
+times the sampling rate,
+
+00:01:52.360 --&gt; 00:01:53.960
+or three kilohertz.
+
+00:01:54.480 --&gt; 00:01:58.320
+An ideal low-pass reconstruction
+keeps frequencies below half
+
+00:01:58.320 --&gt; 00:02:00.880
+the sampling rate,
+here five kilohertz.
+
+00:02:01.424 --&gt; 00:02:03.344
+So we recover the three-kilohertz
+
+00:02:03.344 --&gt; 00:02:06.014
+cosine, even though
+we started with seven.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-end.webp" width="960" height="720" alt="Aliasing of a 7 kHz tone" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Aliasing of a 7 kHz tone</b></span>
+<a class="prev" href="#slide-lines">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="26310">
+<button class="seek" type="button" aria-label="Seek to 0:00, Sampling a cosine">0:00</button>
+<div><strong>Sampling a cosine</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_s=10\,\mathrm{kHz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>0</mn></msub><mo>=</mo><mn>7</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_0=7\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>If we repeat our impulse at regular intervals, each weight records one sample of the signal. Let the sampling frequency, f sub s, be ten kilohertz. Our signal is a cosine with frequency f naught equal to seven kilohertz, starting at its peak. The dots mark the values we keep, one tenth of a millisecond apart.</p></div></li>
+<li data-ms="26960" data-stop="54150">
+<button class="seek" type="button" aria-label="Seek to 0:26, Phase per sample">0:26</button>
+<div><strong>Phase per sample</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>0.7</mn><mi>n</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x[n]=\cos(2\pi\times0.7n)</annotation></semantics></math></span></div>
+<p>Dividing seven by ten tells us the cosine advances seven tenths of a cycle per sample. After n intervals, we’ve gone zero point seven n cycles. Each cycle is two pi radians. So sample x of n equals the cosine of two pi times zero point seven n. Could a slower cosine pass through every one of those same dots?</p></div></li>
+<li data-ms="54800" data-stop="78950">
+<button class="seek" type="button" aria-label="Seek to 0:54, Removing whole cycles">0:54</button>
+<div><strong>Removing whole cycles</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0.7</mn><mi>n</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>0.3</mn><mi>n</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0.7n=n-0.3n</annotation></semantics></math></span></div>
+<p>Picture one turn around the circle. Going forward seven tenths leaves us three tenths short. So zero point seven n equals n minus zero point three n. Since n is an integer, we can drop those n whole cycles without changing the cosine. That leaves us going backward three tenths of a cycle per sample.</p></div></li>
+<li data-ms="79600" data-stop="102950">
+<button class="seek" type="button" aria-label="Seek to 1:19, Reversing the angle">1:19</button>
+<div><strong>Reversing the angle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>0.3</mn><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mo>×</mo><mn>0.3</mn><mi>n</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \cos(-2\pi\times0.3n)=\cos(2\pi\times0.3n)</annotation></semantics></math></span></div>
+<p>Cosine measures the horizontal coordinate. Reversing the angle leaves that coordinate unchanged. The cosine of negative two pi times zero point three n therefore equals the cosine of positive two pi times zero point three n. That means a cosine advancing just three tenths of a cycle also fits every dot.</p></div></li>
+<li data-ms="103600" data-stop="128630">
+<button class="seek" type="button" aria-label="Seek to 1:43, The alias frequency">1:43</button>
+<div><strong>The alias frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>a</mi></msub><mo>=</mo><mn>0.3</mn><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_a=0.3 f_s=3\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>The frequency of that slower cosine is the alias frequency. It equals zero point three times the sampling rate, or three kilohertz. An ideal low-pass reconstruction keeps frequencies below half the sampling rate, here five kilohertz. So we recover the three-kilohertz cosine, even though we started with seven.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">A zero-phase 8 kHz cosine is sampled at 10 kHz. Which slower cosine with the same amplitude and initial phase gives the same samples?</legend>
+<img class="figure" src="../assets/figures/u12-question-4.svg" alt="An 8 kHz cosine over one millisecond. The dots mark eleven samples spaced a tenth of a millisecond apart, including both endpoints." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>2 kHz</span></label>
+<template data-error="0">Advancing 0.8 cycle per sample gives the same cosine values as going back 0.2 cycle. That corresponds to 2 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>4 kHz</span></label>
+<template data-error="1">Four kilohertz advances 0.4 cycle per sample. The original advances 0.8, equivalent to going back 0.2.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>5 kHz</span></label>
+<template data-error="2">Five kilohertz is the baseband edge. At that frequency the samples alternate between opposite peaks.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Express the phase advance per sample in cycles and consider how a cosine behaves under phase reversal.<div class="reviews"><a href="u12.html?at=54.8#slide-3">0:54 · Removing whole cycles</a>
+<a href="u12.html#topic-3">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>2 kHz</b>Advancing 0.8 cycle per sample gives the same cosine values as going back 0.2 cycle. That corresponds to 2 kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 kHz</b> Advancing 0.8 cycle per sample gives the same cosine values as going back 0.2 cycle. That corresponds to 2 kHz.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Nyquist rate after modulation">
+<h2><span>Nyquist rate after modulation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-summary.mp4" poster="../assets/boards/u12-summary-start.webp" aria-label="Nyquist rate after modulation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.320
+How fast should we sample
+to avoid that ambiguity?
+
+00:00:04.840 --&gt; 00:00:07.400
+Here the original band extends
+
+00:00:07.400 --&gt; 00:00:10.600
+from minus two to plus two kilohertz.
+
+00:00:11.315 --&gt; 00:00:16.110
+Before we choose a rate, let’s see
+what happens if we shift that band.
+
+00:00:19.560 --&gt; 00:00:22.360
+Multiplying by a cosine with
+a carrier frequency
+
+00:00:22.360 --&gt; 00:00:25.880
+of eight kilohertz gives
+two shifted copies.
+
+00:00:26.400 --&gt; 00:00:29.200
+On the positive side,
+eight plus two puts
+
+00:00:29.200 --&gt; 00:00:31.600
+the outer edge at ten kilohertz.
+
+00:00:32.120 --&gt; 00:00:36.040
+The other copy extends down
+to minus ten kilohertz.
+
+00:00:39.560 --&gt; 00:00:42.200
+For ordinary low-pass reconstruction,
+
+00:00:42.200 --&gt; 00:00:46.600
+choose a sampling rate greater than
+twice that highest frequency.
+
+00:00:47.280 --&gt; 00:00:50.480
+Twice ten is twenty,
+so f sub s must be
+
+00:00:50.480 --&gt; 00:00:53.360
+greater than twenty kilohertz
+to leave a gap.
+
+00:00:53.720 --&gt; 00:00:57.000
+At twenty-four kilohertz,
+the edge at minus ten repeats
+
+00:00:57.000 --&gt; 00:01:00.760
+at twenty-four minus ten,
+or fourteen kilohertz.
+
+00:01:01.520 --&gt; 00:01:04.640
+That leaves four kilohertz
+between the original band
+
+00:01:04.640 --&gt; 00:01:06.240
+and its nearest copy.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-summary-end.webp" width="960" height="720" alt="Nyquist rate after modulation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>Nyquist rate after modulation</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-boundary">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="18670">
+<button class="seek" type="button" aria-label="Seek to 0:00, Choosing a sampling rate">0:00</button>
+<div><strong>Choosing a sampling rate</strong><div class="math">Baseband reaches 2 kHz</div>
+<p>How fast should we sample to avoid that ambiguity? Here the original band extends from minus two to plus two kilohertz. Before we choose a rate, let’s see what happens if we shift that band.</p></div></li>
+<li data-ms="19320" data-stop="38910">
+<button class="seek" type="button" aria-label="Seek to 0:19, Shifting the band">0:19</button>
+<div><strong>Shifting the band</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Carrier</mtext><mo>=</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Carrier}=8\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>Multiplying by a cosine with a carrier frequency of eight kilohertz gives two shifted copies. On the positive side, eight plus two puts the outer edge at ten kilohertz. The other copy extends down to minus ten kilohertz.</p></div></li>
+<li data-ms="39560" data-stop="68750">
+<button class="seek" type="button" aria-label="Seek to 0:39, Keeping the copies apart">0:39</button>
+<div><strong>Keeping the copies apart</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>s</mi></msub><mo>&gt;</mo><mn>20</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_s&gt;20\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>For ordinary low-pass reconstruction, choose a sampling rate greater than twice that highest frequency. Twice ten is twenty, so f sub s must be greater than twenty kilohertz to leave a gap. At twenty-four kilohertz, the edge at minus ten repeats at twenty-four minus ten, or fourteen kilohertz. That leaves four kilohertz between the original band and its nearest copy.</p></div></li></ol></details></article>
+<article id="slide-boundary" tabindex="-1" data-stage="prelecture" data-title="Sine wave at the Nyquist frequency">
+<h2><span>Sine wave at the Nyquist frequency</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-boundary.mp4" poster="../assets/boards/u12-boundary-start.webp" aria-label="Sine wave at the Nyquist frequency"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.200 --&gt; 00:00:04.400
+We chose a sampling rate
+strictly greater than twice
+
+00:00:04.400 --&gt; 00:00:07.680
+the highest frequency.
+Why be careful about equality?
+
+00:00:08.040 --&gt; 00:00:11.254
+Put a sinusoid right
+at the edge of the band.
+
+00:00:11.254 --&gt; 00:00:14.273
+Let x of t equal the sine of two pi B
+
+00:00:14.273 --&gt; 00:00:18.168
+t, where B is the highest
+frequency in hertz.
+
+00:00:18.688 --&gt; 00:00:22.368
+Start at time zero and take
+two samples per cycle.
+
+00:00:22.368 --&gt; 00:00:24.288
+What values do we record?
+
+00:00:28.600 --&gt; 00:00:33.560
+With that rate, sample time
+n equals n divided by two B.
+
+00:00:34.080 --&gt; 00:00:37.200
+Substituting in the sine,
+the two B cancels.
+
+00:00:37.200 --&gt; 00:00:40.480
+The sample value
+is the sine of pi times n,
+
+00:00:40.480 --&gt; 00:00:42.720
+which is zero for every integer n.
+
+00:00:43.320 --&gt; 00:00:47.160
+The zero signal would give
+us exactly the same samples.
+
+00:00:47.160 --&gt; 00:00:49.480
+We&#39;ve completely missed a tone.
+
+00:00:53.520 --&gt; 00:00:56.480
+If we sample faster,
+the samples no longer
+
+00:00:56.480 --&gt; 00:00:58.720
+all land on zero crossings.
+
+00:00:59.320 --&gt; 00:01:02.440
+So, to cover arbitrary
+phase at the band edge,
+
+00:01:02.440 --&gt; 00:01:06.120
+use a sampling frequency
+strictly greater than twice B.
+
+00:01:06.480 --&gt; 00:01:09.040
+Twice B is called the Nyquist rate.
+
+00:01:09.040 --&gt; 00:01:12.400
+Going above it leaves room
+between the spectral copies.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-boundary-end.webp" width="960" height="720" alt="Sine wave at the Nyquist frequency" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>Sine wave at the Nyquist frequency</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="27790">
+<button class="seek" type="button" aria-label="Seek to 0:00, A tone at the edge of the band">0:00</button>
+<div><strong>A tone at the edge of the band</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>B</mi><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\sin(2\pi B t)</annotation></semantics></math></span></div>
+<p>We chose a sampling rate strictly greater than twice the highest frequency. Why be careful about equality? Put a sinusoid right at the edge of the band. Let x of t equal the sine of two pi B t, where B is the highest frequency in hertz. Start at time zero and take two samples per cycle. What values do we record?</p></div></li>
+<li data-ms="28440" data-stop="52630">
+<button class="seek" type="button" aria-label="Seek to 0:28, Look at the sample values">0:28</button>
+<div><strong>Look at the sample values</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>t</mi><mi>n</mi></msub><mo>=</mo><mfrac><mi>n</mi><mrow><mn>2</mn><mi>B</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t_n=\frac{n}{2B}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><msub><mi>t</mi><mi>n</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>n</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t_n)=\sin(\pi n)=0</annotation></semantics></math></span></div>
+<p>With that rate, sample time n equals n divided by two B. Substituting in the sine, the two B cancels. The sample value is the sine of pi times n, which is zero for every integer n. The zero signal would give us exactly the same samples. We&#39;ve completely missed a tone.</p></div></li>
+<li data-ms="53280" data-stop="75470">
+<button class="seek" type="button" aria-label="Seek to 0:53, Leave room between spectral copies">0:53</button>
+<div><strong>Leave room between spectral copies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>s</mi></msub><mo>&gt;</mo><mn>2</mn><mi>B</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_s&gt;2B</annotation></semantics></math></span></div>
+<p>If we sample faster, the samples no longer all land on zero crossings. So, to cover arbitrary phase at the band edge, use a sampling frequency strictly greater than twice B. Twice B is called the Nyquist rate. Going above it leaves room between the spectral copies.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What a sample can tell us">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-recap.mp4" poster="../assets/boards/u12-recap-start.webp" aria-label="What a sample can tell us"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.920
+With an impulse,
+first look at the operation.
+
+00:00:03.920 --&gt; 00:00:06.160
+Multiplication picks out a value.
+
+00:00:06.160 --&gt; 00:00:09.680
+Convolution gives a shifted
+copy of the signal.
+
+00:00:10.386 --&gt; 00:00:13.064
+When we differentiate
+a signal with a jump,
+
+00:00:13.064 --&gt; 00:00:16.779
+the weight of the impulse is the value
+just after the jump
+
+00:00:16.779 --&gt; 00:00:19.285
+minus the value just before it.
+
+00:00:22.000 --&gt; 00:00:24.640
+Taking samples at regular intervals
+
+00:00:24.640 --&gt; 00:00:27.213
+creates shifted copies
+of the spectrum.
+
+00:00:27.213 --&gt; 00:00:30.880
+Overlapping copies can make two
+different tones indistinguishable.
+
+00:00:31.583 --&gt; 00:00:35.510
+For a signal confined to a band
+around zero, a safe choice
+
+00:00:35.510 --&gt; 00:00:39.566
+is a sampling frequency greater than
+twice the highest frequency present.
+
+00:00:40.166 --&gt; 00:00:44.566
+If we modulate the signal first,
+check that highest frequency again.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-recap-end.webp" width="960" height="720" alt="What a sample can tell us" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-boundary">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="21350">
+<button class="seek" type="button" aria-label="Seek to 0:00, A single impulse">0:00</button>
+<div><strong>A single impulse</strong><div class="math">Value, shift or jump?</div>
+<p>With an impulse, first look at the operation. Multiplication picks out a value. Convolution gives a shifted copy of the signal. When we differentiate a signal with a jump, the weight of the impulse is the value just after the jump minus the value just before it.</p></div></li>
+<li data-ms="22000" data-stop="47550">
+<button class="seek" type="button" aria-label="Seek to 0:22, A train of impulses">0:22</button>
+<div><strong>A train of impulses</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>s</mi></msub><mo>&gt;</mo><mn>2</mn><msub><mi>f</mi><mi>max</mi><mo>⁡</mo></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_s&gt;2f_{\max}</annotation></semantics></math></span></div>
+<p>Taking samples at regular intervals creates shifted copies of the spectrum. Overlapping copies can make two different tones indistinguishable. For a signal confined to a band around zero, a safe choice is a sampling frequency greater than twice the highest frequency present. If we modulate the signal first, check that highest frequency again.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="The outer edge">
+<h2><span>The outer edge</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A signal with frequencies from −1 to +1 kHz is multiplied by a 5 kHz cosine. You want to reconstruct the full modulated waveform with an ordinary low-pass filter.</p><img class="figure" src="../assets/figures/cp12.svg" alt="The input occupies the frequency interval from −1 kHz to +1 kHz. A multiplier combines this signal with a 5 kHz cosine." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) What is the highest positive frequency after modulation?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>4 kHz</span></label>
+<template data-error="0">Four kilohertz is the lower edge of the positive copy.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>5 kHz</span></label>
+<template data-error="1">Five kilohertz is the center of the copy. Its upper edge is 1 kHz higher.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>6 kHz</span></label>
+<template data-error="2">The upper edge shifts from 1 to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5+1=6</annotation></semantics></math></span> kHz.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How did the carrier change the highest frequency you need to preserve?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Draw the original band around the positive carrier frequency and mark its two edges.<div class="reviews"><a href="u12.html?at=19.32#slide-5">0:19 · Shifting the band</a>
+<a href="u12.html#topic-3">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>6 kHz</b>The upper edge shifts from 1 to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5+1=6</annotation></semantics></math></span> kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 kHz</b> The upper edge shifts from 1 to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">5+1=6</annotation></semantics></math></span> kHz.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-2">2) Which sampling rate is greater than twice the highest frequency?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>10 kHz</span></label>
+<template data-error="0">Ten kilohertz is twice the carrier frequency. The upper edge lies above the carrier.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>12 kHz</span></label>
+<template data-error="1">Twelve kilohertz is exactly twice 6 kHz. The question asks for a rate strictly above that value.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>14 kHz</span></label>
+<template data-error="2">Twice 6 kHz is 12 kHz. Sampling at 14 kHz leaves a gap between spectral copies.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>For each candidate rate, mark the edge of its Nyquist band on the same axis as the modulated signal.<div class="reviews"><a href="u12.html?at=39.56#slide-5">0:39 · Keeping the copies apart</a>
+<a href="u12.html#topic-3">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>14 kHz</b>Twice 6 kHz is 12 kHz. Sampling at 14 kHz leaves a gap between spectral copies.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>14 kHz</b> Twice 6 kHz is 12 kHz. Sampling at 14 kHz leaves a gap between spectral copies.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>The outer edge</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Differentiate a step response">
+<h2><span>Differentiate a step response</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An LTI system’s step response jumps from zero to 3 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span>, falls linearly to 1 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span>, and remains at 1.</p><img class="figure" src="../assets/figures/cp12-2.svg" alt="The step response jumps to 3 at zero, decreases linearly to 1 at time two, then remains at 1." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-2-1">1) What impulses occur in the impulse response?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Only weight 3 at zero</span></label>
+<template data-error="0">The jump at zero gives an impulse of weight 3. At two, the slope changes but the value stays continuous, so there is no impulse there.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Weight 3 at zero and weight 1 at two</span></label>
+<template data-error="1">The height one after the corner equals the height just before it. The jump is zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Only weight −1 at two</span></label>
+<template data-error="2">Negative one is the slope of the sloping segment, not an impulse weight.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which parts of the graph produce impulses and which produce ordinary derivatives?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Look for jumps in the value of the step response.<div class="reviews"><a href="u12.html?at=27.68#slide-derivative">0:27 · Differentiate the smooth parts</a>
+<a href="u12.html#topic-2">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>Only weight 3 at zero</b>The jump at zero gives an impulse of weight 3. At two, the slope changes but the value stays continuous, so there is no impulse there.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Only weight 3 at zero</b> The jump at zero gives an impulse of weight 3. At two, the slope changes but the value stays continuous, so there is no impulse there.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-2">2) Include the impulse and the ordinary part. What is the total signed area under the impulse response?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>The derivative on the sloping segment is constant. Add its area to the impulse weight.<div class="reviews"><a href="u12.html?at=50.2#slide-derivative">0:50 · Account for the jump</a>
+<a href="u12.html#topic-2">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>1</b>The derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> over a width of two. Its area of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span> and the impulse weight 3 add to 1, the net change in step response.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1</b> The derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> over a width of two. Its area of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span> and the impulse weight 3 add to 1, the net change in step response.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Differentiate a step response</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Samples that coincide">
+<h2><span>Samples that coincide</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A cosine has frequency 11 kHz, amplitude 1 and zero phase. It is sampled at 12 kHz starting at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/cp12-3.svg" alt="Samples of an 11 kHz cosine at 12 kHz. The graph shows sample indices zero through twelve." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) Which slower zero-phase cosine produces identical samples?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 kHz</span></label>
+<template data-error="0">The remaining phase increment is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span> cycle per sample. Since cosine is even, the samples match a 1 kHz cosine.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>5 kHz</span></label>
+<template data-error="1">Five kilohertz measures the excess above half the sampling frequency. Fold the tone back by that same distance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>6 kHz</span></label>
+<template data-error="2">Six kilohertz is half the sampling rate, which locates the fold.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How many cycles does the input complete between samples? How far is that from one cycle?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Subtract a whole cycle per sample from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>11</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">11/12</annotation></semantics></math></span> cycles per sample.<div class="reviews"><a href="u12.html?at=26.96#slide-3">0:26 · Phase per sample</a>
+<a href="u12.html#topic-3">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>1 kHz</b>The remaining phase increment is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span> cycle per sample. Since cosine is even, the samples match a 1 kHz cosine.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1 kHz</b> The remaining phase increment is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-1/12</annotation></semantics></math></span> cycle per sample. Since cosine is even, the samples match a 1 kHz cosine.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="5" data-tolerance="0.025">
+<fieldset><legend id="p-check-3-2">2) Keep the same 11 kHz tone but change the sampling rate to 16 kHz. What is its lowest nonnegative alias frequency?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">kHz</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Find the distance between the tone and the nearest multiple of the new sampling rate.<div class="reviews"><a href="u12.html?at=79.6#slide-3">1:19 · Reversing the angle</a>
+<a href="u12.html#topic-3">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>5 kHz</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>11</mn><mo>−</mo><mn>16</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|11-16|=5</annotation></semantics></math></span> kHz. This lies below the new 8 kHz folding frequency.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>5 kHz</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>11</mn><mo>−</mo><mn>16</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|11-16|=5</annotation></semantics></math></span> kHz. This lies below the new 8 kHz folding frequency.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Samples that coincide</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Impulse response from a delayed step">
+<h2><span>Impulse response from a delayed step</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-worked.mp4" poster="../assets/boards/u12-worked-start.webp" aria-label="Impulse response from a delayed step"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.839
+A linear time invariant
+system gives us a pulse
+
+00:00:03.839 --&gt; 00:00:05.789
+when we apply a delayed step.
+
+00:00:06.484 --&gt; 00:00:10.930
+The input x of t
+equals the unit step of t minus one.
+
+00:00:11.290 --&gt; 00:00:14.090
+The output has height two from time
+
+00:00:14.090 --&gt; 00:00:17.850
+three to time five
+and is zero elsewhere.
+
+00:00:18.370 --&gt; 00:00:21.730
+What impulse response could
+have produced that output?
+
+00:00:25.560 --&gt; 00:00:29.400
+Call the response
+to a step at zero s of t.
+
+00:00:29.400 --&gt; 00:00:32.040
+Delaying the input by one second
+
+00:00:32.040 --&gt; 00:00:34.680
+delays the entire
+output by one second.
+
+00:00:35.200 --&gt; 00:00:38.400
+So y of t equals s of t minus one.
+
+00:00:38.400 --&gt; 00:00:41.600
+To recover the step response,
+undo that delay.
+
+00:00:42.149 --&gt; 00:00:45.931
+That gives s of t
+equals y of t plus one.
+
+00:00:45.931 --&gt; 00:00:49.334
+The pulse moves left
+to run from two to four.
+
+00:00:53.113 --&gt; 00:00:55.757
+The step response jumps up by two
+
+00:00:55.757 --&gt; 00:00:58.930
+at time two and down
+by two at time four.
+
+00:00:59.553 --&gt; 00:01:03.589
+Write s of t as twice
+the step of t minus two,
+
+00:01:03.589 --&gt; 00:01:06.396
+minus twice the step of t minus four.
+
+00:01:07.076 --&gt; 00:01:10.197
+Now we can differentiate
+the two terms separately.
+
+00:01:13.720 --&gt; 00:01:18.760
+Each step gives an impulse at the same
+location with the same signed weight.
+
+00:01:19.450 --&gt; 00:01:23.569
+We find h of t equals twice
+delta of t minus two,
+
+00:01:23.569 --&gt; 00:01:25.958
+minus twice delta of t minus four.
+
+00:01:26.695 --&gt; 00:01:31.500
+The signs tell us which jump opens
+the pulse and which one closes it.
+
+00:01:35.256 --&gt; 00:01:37.778
+Let&#39;s check by convolving
+with the input.
+
+00:01:37.778 --&gt; 00:01:40.048
+An impulse shifts a copy of x.
+
+00:01:40.568 --&gt; 00:01:45.448
+So y of t equals twice
+x of t minus two,
+
+00:01:45.448 --&gt; 00:01:48.008
+minus twice x of t minus four.
+
+00:01:48.608 --&gt; 00:01:51.248
+Our original step
+already starts at one.
+
+00:01:51.248 --&gt; 00:01:53.888
+Those copies turn on
+at three and five,
+
+00:01:53.888 --&gt; 00:01:57.248
+giving exactly the pulse
+we were asked to reproduce.
+</template>
+</div>
+<img class="board" src="../assets/boards/u12-worked-end.webp" width="960" height="720" alt="Impulse response from a delayed step" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="24910">
+<button class="seek" type="button" aria-label="Seek to 0:00, An input and an output">0:00</button>
+<div><strong>An input and an output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=u(t-1)</annotation></semantics></math></span></div>
+<p>A linear time invariant system gives us a pulse when we apply a delayed step. The input x of t equals the unit step of t minus one. The output has height two from time three to time five and is zero elsewhere. What impulse response could have produced that output?</p></div></li>
+<li data-ms="25560" data-stop="52110">
+<button class="seek" type="button" aria-label="Seek to 0:25, Undo the input delay">0:25</button>
+<div><strong>Undo the input delay</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=s(t-1)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle s(t)=y(t+1)</annotation></semantics></math></span></div>
+<p>Call the response to a step at zero s of t. Delaying the input by one second delays the entire output by one second. So y of t equals s of t minus one. To recover the step response, undo that delay. That gives s of t equals y of t plus one. The pulse moves left to run from two to four.</p></div></li>
+<li data-ms="52760" data-stop="72750">
+<button class="seek" type="button" aria-label="Seek to 0:52, Express the two jumps">0:52</button>
+<div><strong>Express the two jumps</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle s(t)=2u(t-2)-2u(t-4)</annotation></semantics></math></span></div>
+<p>The step response jumps up by two at time two and down by two at time four. Write s of t as twice the step of t minus two, minus twice the step of t minus four. Now we can differentiate the two terms separately.</p></div></li>
+<li data-ms="73400" data-stop="94270">
+<button class="seek" type="button" aria-label="Seek to 1:13, Differentiate the step response">1:13</button>
+<div><strong>Differentiate the step response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=2\delta(t-2)-2\delta(t-4)</annotation></semantics></math></span></div>
+<p>Each step gives an impulse at the same location with the same signed weight. We find h of t equals twice delta of t minus two, minus twice delta of t minus four. The signs tell us which jump opens the pulse and which one closes it.</p></div></li>
+<li data-ms="94920" data-stop="120510">
+<button class="seek" type="button" aria-label="Seek to 1:34, Run the input through the system">1:34</button>
+<div><strong>Run the input through the system</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>4</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2x(t-2)-2x(t-4)</annotation></semantics></math></span></div>
+<p>Let&#39;s check by convolving with the input. An impulse shifts a copy of x. So y of t equals twice x of t minus two, minus twice x of t minus four. Our original step already starts at one. Those copies turn on at three and five, giving exactly the pulse we were asked to reproduce.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="A pair of delayed impulses">
+<h2><span>A pair of delayed impulses</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">An LTI system has impulse response <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t)=\delta(t-1)-\delta(t-3)</annotation></semantics></math></span>. First consider a general input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span>, then take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)=u(t)</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/u12-question-guided.svg" alt="A positive impulse of weight one at t equal to 1 and a negative impulse of weight minus one at t equal to 3." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which expression gives the output for the general input?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(1)-x(3)</annotation></semantics></math></span></span></label>
+<template data-error="0">These samples would come from integrating a product with the impulse pair.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t-1)-x(t-3)</annotation></semantics></math></span></span></label>
+<template data-error="1">Each term gives a delayed copy of the input. The sign of the second weight reverses the second copy.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t+1)-x(t+3)</annotation></semantics></math></span></span></label>
+<template data-error="2">The impulses lie at positive delays. Both copies use earlier values.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Convolution with a shifted unit impulse translates the entire input.<div class="reviews"><a href="u12.html?at=44.56#slide-shift">0:44 · Convolving with an impulse</a>
+<a href="u12.html#topic-1">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t-1)-x(t-3)</annotation></semantics></math></span></b>Each term gives a delayed copy of the input. The sign of the second weight reverses the second copy.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t-1)-x(t-3)</annotation></semantics></math></span></b> Each term gives a delayed copy of the input. The sign of the second weight reverses the second copy.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-2">2) Which description fits the system?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Causal and memoryless</span></label>
+<template data-error="0">A memoryless system uses the input at the observation time alone.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Noncausal with memory</span></label>
+<template data-error="1">Neither delayed term needs a future input.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Causal with memory</span></label>
+<template data-error="2">Both terms use earlier input values. No future value is needed, but the present input alone is insufficient.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Identify which input times are required for an output now.<div class="reviews"><a href="u12.html?at=44.56#slide-shift">0:44 · Convolving with an impulse</a>
+<a href="u12.html#topic-1">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>Causal with memory</b>Both terms use earlier input values. No future value is needed, but the present input alone is insufficient.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Causal with memory</b> Both terms use earlier input values. No future value is needed, but the present input alone is insufficient.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-3">3) For the unit step input, what is the output at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>At this time evaluate both shifted unit steps.<div class="reviews"><a href="u12.html?at=77.76#slide-derivative">1:17 · Integrate to check</a>
+<a href="u12.html#topic-2">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>1</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y(2)=u(1)-u(-1)=1-0=1</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>−</mo><mi>u</mi><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mn>0</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y(2)=u(1)-u(-1)=1-0=1</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-4">4) What is the total area of that step response?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Determine when the second delayed step cancels the first.<div class="reviews"><a href="u12.html?at=77.76#slide-derivative">1:17 · Integrate to check</a>
+<a href="u12.html#topic-2">Unit 12 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>2</b>The step response is a height-one pulse from one to three. Its area is two. Its jumps reproduce the original impulse weights.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2</b> The step response is a height-one pulse from one to three. Its area is two. Its jumps reproduce the original impulse weights.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Two delayed copies from a step response">
+<h2><span>Two delayed copies from a step response</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="13.5" data-tolerance="0.01">
+<fieldset><legend id="p-try">An LTI system at rest has unit-step response s(t) = 3u(t − 1) − u(t − 4). Its input is x(t) = t(5 − t) for 0 &lt; t &lt; 5 and zero elsewhere. What is the output at t = 4.5?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Differentiate the two steps to get weighted impulses. Convolution shifts the input by each impulse delay, preserving the sign of each jump.</div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>13.5</b>The impulse response is 3δ(t − 1) − δ(t − 4). Thus y(4.5) = 3x(3.5) − x(0.5) = 3 × 5.25 − 2.25 = 13.5.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>13.5</b> The impulse response is 3δ(t − 1) − δ(t − 4). Thus y(4.5) = 3x(3.5) − x(0.5) = 3 × 5.25 − 2.25 = 13.5.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Two delayed copies from a step response</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u13.html">Unit 13</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="An impulse can sample a value or shift a whole signal">
+<h2><span>An impulse can sample a value or shift a whole signal</span></h2>
+<p>Multiply a continuous f by an impulse at t = a and its value f(a) becomes the impulse weight. In a convolution integral, the same impulse selects the value of the other signal at a displaced time. Compare the two operations below.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f(t)\delta(t-a)=f(a)\delta(t-a)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo>∗</mo><mi>δ</mi><mo stretchy="false">(</mo><mo>⋅</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \bigl(f\ast\delta(\cdot-a)\bigr)(t)=f(t-a)</annotation></semantics></math></span></div>
+
+<div data-demonstration="impulses"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Recover the impulse response from a step">
+<h2><span>Recover the impulse response from a step</span></h2>
+<p>The derivative of the unit step is an impulse. For an LTI system at rest, differentiate its unit-step response to get the impulse response. A jump produces an impulse with the signed weight of the jump, and each smooth segment contributes its ordinary slope.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>h</mi><mo>∗</mo><mi>u</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle s(t)=(h\ast u)(t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>s</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=\frac{\mathrm{d}s}{\mathrm{d}t}</annotation></semantics></math></span></div>
+<p class="example">If s(t) = u(t − 1) − 2u(t − 3), the impulse weights are +1 at 1 s and −2 at 3 s.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Space the spectral copies">
+<h2><span>Space the spectral copies</span></h2>
+<p>Ideal uniform impulse-train sampling creates copies of the continuous-time spectrum spaced by fₛ in hertz. If the original baseband spectrum extends to B Hz, the neighboring copy begins at fₛ − B. The bands first touch when fₛ − B = B.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mrow><mi>s</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>=</mo><mn>2</mn><mi>B</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_{s,\mathrm{Nyquist}}=2B</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi mathvariant="normal">Ω</mi><mrow><mi>s</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">y</mi><mi mathvariant="normal">q</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>=</mo><mn>2</mn><msub><mi mathvariant="normal">Ω</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Omega_{s,\mathrm{Nyquist}}=2\Omega_{\mathrm{max}}</annotation></semantics></math></span></div>
+<p class="example">For B = 1.5 kHz, the Nyquist rate is 3 kHz. At exactly 3 kHz a 1.5 kHz sine can be sampled at every zero crossing. The samples then look identical to silence. Sampling above 3 kHz leaves a gap and covers any phase at the band edge.</p>
+<div data-demonstration="sampling"></div>
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="From Fourier coefficients to impulse weights">
+<h2><span>From Fourier coefficients to impulse weights</span></h2>
+<p>The inverse Fourier integral in angular frequency divides the spectrum by 2π. A complex exponential with coefficient c therefore needs an impulse of weight 2πc. A cosine contributes one exponential at each of two opposite frequencies.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>A</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo>⟷</mo><mi>π</mi><mi>A</mi><mo stretchy="false">[</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>−</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>+</mo><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A\cos(\omega_0 t) \longleftrightarrow \pi A[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]</annotation></semantics></math></span></div>
+<p class="example">For 4 cos(3t), mark the two impulses at −3 and 3 radians per second. Each has weight 4π. To pass the waveform through an LTI system with a frequency response, multiply each weight by the response at its own frequency.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Impulse multiplication reads a sample, impulse convolution shifts, and differentiation turns a jump into a weighted impulse. To select a sampling rate, first find the outer band edge after any scaling, multiplication, or frequency shift. Keep all frequencies in the same units.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-overview-start.webp" alt=""></span><b>Impulse weights</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-shift"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-shift-start.webp" alt=""></span><b>Impulses as samplers and delays</b></a>
+<a href="#slide-derivative"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-derivative-start.webp" alt=""></span><b>Differentiating the step response</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-lines"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-lines-start.webp" alt=""></span><b>Fourier transform of a cosine</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-start.webp" alt=""></span><b>Aliasing of a 7 kHz tone</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-summary-start.webp" alt=""></span><b>Nyquist rate after modulation</b></a>
+<a href="#slide-boundary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-boundary-start.webp" alt=""></span><b>Sine wave at the Nyquist frequency</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>The outer edge</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Differentiate a step response</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Samples that coincide</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Impulse response from a delayed step</b></a>
+<a href="#guided"><span>Guided Practice</span><b>A pair of delayed impulses</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Two delayed copies from a step response</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

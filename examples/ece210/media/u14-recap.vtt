@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:01.075 --> 00:00:04.895
+Let's connect the two ways we've
+used the Laplace transform,
+
+00:00:04.895 --> 00:00:06.939
+starting with the charged capacitor.
+
+00:00:07.779 --> 00:00:11.619
+The one sided transform
+of its voltage derivative equals s
+
+00:00:11.619 --> 00:00:15.859
+times V of s minus the voltage
+just before switching.
+
+00:00:16.219 --> 00:00:19.553
+Keep that starting value when
+finding the complete response.
+
+00:00:19.553 --> 00:00:23.535
+For a transfer function,
+set the initial conditions to zero.
+
+00:00:24.253 --> 00:00:27.833
+After inverting the transform,
+check the starting voltage and,
+
+00:00:27.833 --> 00:00:30.608
+if the circuit settles,
+its final voltage.
+
+00:00:34.040 --> 00:00:39.000
+For unity negative feedback the error
+equals the reference minus the output.
+
+00:00:39.440 --> 00:00:42.960
+Solving the loop gives
+output divided by reference
+
+00:00:42.960 --> 00:00:45.360
+equals G divided by one plus G.
+
+00:00:45.360 --> 00:00:49.040
+Positive feedback changes
+that plus to a minus.
+
+00:00:49.733 --> 00:00:52.645
+Find the poles again
+after closing the loop.
+
+00:00:52.645 --> 00:00:56.389
+Their locations tell us whether
+a disturbance dies away or grows.

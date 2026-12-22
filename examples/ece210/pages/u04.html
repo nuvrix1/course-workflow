@@ -1,0 +1,1606 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switching in RC and RL circuits · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u04">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u04">Unit 4</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Switching in RC and RL circuits</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What does a circuit remember?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-start.mp4" poster="../assets/boards/u04-start-start.webp" aria-label="What does a circuit remember?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.600
+Last time we could
+find a terminal voltage
+
+00:00:03.600 --&gt; 00:00:05.520
+as soon as we knew the load.
+
+00:00:05.520 --&gt; 00:00:07.760
+Here we&#39;ve connected a capacitor.
+
+00:00:08.466 --&gt; 00:00:12.619
+Suppose it already holds some
+charge when we close the switch.
+
+00:00:12.619 --&gt; 00:00:14.263
+Can its voltage jump straight
+
+00:00:14.263 --&gt; 00:00:16.513
+to the value the source
+would establish?
+
+00:00:19.077 --&gt; 00:00:22.487
+That would require moving
+charge in no time at all.
+
+00:00:26.224 --&gt; 00:00:29.165
+We&#39;ll start just before
+switching and work out
+
+00:00:29.165 --&gt; 00:00:32.274
+what the capacitor carries
+over into the new circuit.
+
+00:00:32.803 --&gt; 00:00:35.252
+Then we&#39;ll look a long time later.
+
+00:00:35.252 --&gt; 00:00:37.532
+Once we know those two voltages,
+
+00:00:37.532 --&gt; 00:00:39.305
+how long does the change take?
+
+00:00:40.014 --&gt; 00:00:42.459
+We&#39;ll answer that question
+for the capacitor
+
+00:00:42.459 --&gt; 00:00:45.331
+and then follow
+the current in an inductor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-start-end.webp" width="960" height="720" alt="What does a circuit remember?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="25070">
+<button class="seek" type="button" aria-label="Seek to 0:00, A switch and a charged capacitor">0:00</button>
+<div><strong>A switch and a charged capacitor</strong><div class="math">Can the voltage jump?</div>
+<p>Last time we could find a terminal voltage as soon as we knew the load. Here we&#39;ve connected a capacitor. Suppose it already holds some charge when we close the switch. Can its voltage jump straight to the value the source would establish? That would require moving charge in no time at all.</p></div></li>
+<li data-ms="25720" data-stop="47910">
+<button class="seek" type="button" aria-label="Seek to 0:25, Two ends of a transient">0:25</button>
+<div><strong>Two ends of a transient</strong><div class="math">How long does the change take?</div>
+<p>We&#39;ll start just before switching and work out what the capacitor carries over into the new circuit. Then we&#39;ll look a long time later. Once we know those two voltages, how long does the change take? We&#39;ll answer that question for the capacitor and then follow the current in an inductor.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Capacitor voltage at switching">
+<h2><span>Capacitor voltage at switching</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-overview.mp4" poster="../assets/boards/u04-overview-start.webp" aria-label="Capacitor voltage at switching"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.804 --&gt; 00:00:03.204
+Suppose a one volt source has been
+
+00:00:03.204 --&gt; 00:00:06.961
+connected to this capacitor
+through a resistor for a long time.
+
+00:00:07.641 --&gt; 00:00:09.721
+The charging current has died away,
+
+00:00:09.721 --&gt; 00:00:12.841
+so there&#39;s no voltage drop
+across the resistor.
+
+00:00:13.601 --&gt; 00:00:16.721
+Just before switching,
+at time zero minus,
+
+00:00:16.721 --&gt; 00:00:20.961
+the capacitor voltage
+is therefore one volt.
+
+00:00:24.462 --&gt; 00:00:26.622
+At time zero the source steps
+
+00:00:26.622 --&gt; 00:00:28.568
+from one volt to five volts.
+
+00:00:29.215 --&gt; 00:00:31.598
+Can the capacitor voltage
+jump with it?
+
+00:00:34.448 --&gt; 00:00:36.688
+Changing that voltage takes charge,
+
+00:00:36.688 --&gt; 00:00:40.528
+and the resistor limits how fast
+charge can reach the plates.
+
+00:00:41.118 --&gt; 00:00:42.798
+So just after switching,
+
+00:00:42.798 --&gt; 00:00:45.438
+the capacitor voltage
+is still one volt.
+
+00:00:48.571 --&gt; 00:00:52.675
+The gap between the two voltages
+is the voltage across the resistor.
+
+00:00:53.035 --&gt; 00:00:56.395
+By Ohm&#39;s law,
+the resistor current is five volts
+
+00:00:56.395 --&gt; 00:01:00.475
+minus the capacitor voltage,
+all divided by the resistance.
+
+00:01:01.395 --&gt; 00:01:04.195
+Right after the switch,
+how many volts are pushing
+
+00:01:04.195 --&gt; 00:01:06.275
+current through that resistor?
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-overview-end.webp" width="960" height="720" alt="Capacitor voltage at switching" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Capacitor voltage at switching</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="23630">
+<button class="seek" type="button" aria-label="Seek to 0:00, Before switching">0:00</button>
+<div><strong>Before switching</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^-)=1\,\mathrm V</annotation></semantics></math></span></div>
+<p>Suppose a one volt source has been connected to this capacitor through a resistor for a long time. The charging current has died away, so there&#39;s no voltage drop across the resistor. Just before switching, at time zero minus, the capacitor voltage is therefore one volt.</p></div></li>
+<li data-ms="24280" data-stop="47750">
+<button class="seek" type="button" aria-label="Seek to 0:24, Switch the source">0:24</button>
+<div><strong>Switch the source</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>s</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_s(0^-)=1\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>s</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_s(0^+)=5\,\mathrm V</annotation></semantics></math></span></div>
+<p>At time zero the source steps from one volt to five volts. Can the capacitor voltage jump with it? Changing that voltage takes charge, and the resistor limits how fast charge can reach the plates. So just after switching, the capacitor voltage is still one volt.</p></div></li>
+<li data-ms="48400" data-stop="69030">
+<button class="seek" type="button" aria-label="Seek to 0:48, Voltage across the resistor">0:48</button>
+<div><strong>Voltage across the resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>R</mi></msub><mo>=</mo><mfrac><mrow><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><msub><mi>v</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_R=\frac{5\,\mathrm V-v_C}{R}</annotation></semantics></math></span></div>
+<p>The gap between the two voltages is the voltage across the resistor. By Ohm&#39;s law, the resistor current is five volts minus the capacitor voltage, all divided by the resistance. Right after the switch, how many volts are pushing current through that resistor?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A 5 V source starts charging a capacitor through a resistor. The capacitor already holds 1 V. What is the initial voltage across the resistor?</legend>
+<img class="figure" src="../assets/figures/u04-question-2.svg" alt="A 5 V source drives a series resistor and a capacitor initially at 1 V. The resistor voltage is measured positive at the source end." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 V</span></label>
+<template data-error="0">One volt is across the capacitor. The rest of the source voltage is across the resistor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>4 V</span></label>
+<template data-error="1">The capacitor starts at 1 V, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">5-1=4</annotation></semantics></math></span> V across the resistor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>5 V</span></label>
+<template data-error="2">The resistor would see all 5 V if the capacitor started uncharged.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Mark the capacitor’s polarity just before switching, then write the loop equation for the next instant.<div class="reviews"><a href="u04.html?at=48.4#slide-1">0:48 · Voltage across the resistor</a>
+<a href="u04.html#topic-1">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>4 V</b>The capacitor starts at 1 V, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">5-1=4</annotation></semantics></math></span> V across the resistor.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 V</b> The capacitor starts at 1 V, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">5-1=4</annotation></semantics></math></span> V across the resistor.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Charging a capacitor">
+<h2><span>Charging a capacitor</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04.mp4" poster="../assets/boards/u04-start.webp" aria-label="Charging a capacitor"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.680
+In the last circuit,
+five volts minus one volt
+
+00:00:03.680 --&gt; 00:00:06.000
+left four volts across the resistor.
+
+00:00:06.520 --&gt; 00:00:11.640
+This time the capacitor voltage
+at zero minus is two volts.
+
+00:00:12.363 --&gt; 00:00:16.603
+The source voltage is eight volts.
+Where will the capacitor voltage
+
+00:00:16.603 --&gt; 00:00:18.350
+start when we close the switch?
+
+00:00:22.111 --&gt; 00:00:25.794
+The switch closes, but the resistor
+keeps the current finite.
+
+00:00:26.314 --&gt; 00:00:28.714
+So the capacitor voltage at zero plus,
+
+00:00:28.714 --&gt; 00:00:31.834
+just after switching,
+is still two volts.
+
+00:00:32.514 --&gt; 00:00:34.834
+That leaves eight minus two,
+
+00:00:34.834 --&gt; 00:00:37.554
+or six volts across the resistor.
+
+00:00:41.360 --&gt; 00:00:44.000
+As the capacitor charges
+toward eight volts,
+
+00:00:44.000 --&gt; 00:00:47.040
+how quickly does
+that six volt gap close?
+
+00:00:47.640 --&gt; 00:00:52.120
+The time constant, tau,
+is resistance times capacitance.
+
+00:00:52.560 --&gt; 00:00:56.640
+Here tau equals one kilohm
+times one microfarad,
+
+00:00:56.640 --&gt; 00:00:58.290
+or one millisecond.
+
+00:01:01.680 --&gt; 00:01:05.280
+The smaller the gap,
+the less current flows,
+
+00:01:05.280 --&gt; 00:01:08.160
+so the capacitor charges more slowly.
+
+00:01:08.830 --&gt; 00:01:11.710
+That gives us exponential
+decay of the gap.
+
+00:01:12.210 --&gt; 00:01:15.490
+Eight volts
+minus the capacitor voltage at time t
+
+00:01:15.490 --&gt; 00:01:19.490
+equals six volts times e to the power
+minus t over tau.
+
+00:01:20.500 --&gt; 00:01:23.540
+Watch how the curve flattens
+as the gap shrinks.
+
+00:01:26.960 --&gt; 00:01:28.572
+Look back at one millisecond.
+
+00:01:28.572 --&gt; 00:01:32.400
+Here t equals tau,
+so the exponent is minus one.
+
+00:01:32.920 --&gt; 00:01:36.920
+The gap has fallen to six
+divided by e volts,
+
+00:01:36.920 --&gt; 00:01:39.720
+about thirty-seven percent
+of its initial value.
+
+00:01:40.560 --&gt; 00:01:44.880
+The capacitor voltage at tau
+is eight minus six over e,
+
+00:01:44.880 --&gt; 00:01:47.760
+or about five point seven nine volts.
+
+00:01:51.040 --&gt; 00:01:55.567
+Now repeat the experiment with twice
+the resistance and the same capacitor.
+
+00:01:55.927 --&gt; 00:02:00.247
+Tau equals two kilohms
+times one microfarad,
+
+00:02:00.247 --&gt; 00:02:01.847
+or two milliseconds.
+
+00:02:02.697 --&gt; 00:02:05.577
+The new curve takes
+twice as long to reach
+
+00:02:05.577 --&gt; 00:02:08.297
+the same five point seven nine volts.
+
+00:02:09.597 --&gt; 00:02:11.901
+Both curves approach eight volts.
+
+00:02:11.901 --&gt; 00:02:14.957
+What happens to the resistor current
+as the gap closes?
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-end.webp" width="960" height="720" alt="Charging a capacitor" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>Charging a capacitor</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="21110">
+<button class="seek" type="button" aria-label="Seek to 0:00, Before the switch closes">0:00</button>
+<div><strong>Before the switch closes</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^-)=2\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>s</mi></msub><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_s=8\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>In the last circuit, five volts minus one volt left four volts across the resistor. This time the capacitor voltage at zero minus is two volts. The source voltage is eight volts. Where will the capacitor voltage start when we close the switch?</p></div></li>
+<li data-ms="21760" data-stop="40390">
+<button class="seek" type="button" aria-label="Seek to 0:21, At the instant of switching">0:21</button>
+<div><strong>At the instant of switching</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^+)=2\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The switch closes, but the resistor keeps the current finite. So the capacitor voltage at zero plus, just after switching, is still two volts. That leaves eight minus two, or six volts across the resistor.</p></div></li>
+<li data-ms="41040" data-stop="60790">
+<button class="seek" type="button" aria-label="Seek to 0:41, The charging time scale">0:41</button>
+<div><strong>The charging time scale</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=(1\,\mathrm{k}\Omega)(1\,\mu\mathrm{F})=1\,\mathrm{ms}</annotation></semantics></math></span></div>
+<p>As the capacitor charges toward eight volts, how quickly does that six volt gap close? The time constant, tau, is resistance times capacitance. Here tau equals one kilohm times one microfarad, or one millisecond.</p></div></li>
+<li data-ms="61440" data-stop="86150">
+<button class="seek" type="button" aria-label="Seek to 1:01, Gap to the final voltage">1:01</button>
+<div><strong>Gap to the final voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 8\,\mathrm V-v_C(t)=6e^{-t/\tau}\,\mathrm V</annotation></semantics></math></span></div>
+<p>The smaller the gap, the less current flows, so the capacitor charges more slowly. That gives us exponential decay of the gap. Eight volts minus the capacitor voltage at time t equals six volts times e to the power minus t over tau. Watch how the curve flattens as the gap shrinks.</p></div></li>
+<li data-ms="86800" data-stop="110390">
+<button class="seek" type="button" aria-label="Seek to 1:26, One time constant">1:26</button>
+<div><strong>One time constant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>6</mn><mi>e</mi></mfrac></mstyle><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>5.79</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(\tau)=(8-\tfrac6e)\,\mathrm{V}\approx5.79\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Look back at one millisecond. Here t equals tau, so the exponent is minus one. The gap has fallen to six divided by e volts, about thirty-seven percent of its initial value. The capacitor voltage at tau is eight minus six over e, or about five point seven nine volts.</p></div></li>
+<li data-ms="111040" data-stop="137510">
+<button class="seek" type="button" aria-label="Seek to 1:51, Double the resistance">1:51</button>
+<div><strong>Double the resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=(2\,\mathrm{k}\Omega)(1\,\mu\mathrm{F})=2\,\mathrm{ms}</annotation></semantics></math></span></div>
+<p>Now repeat the experiment with twice the resistance and the same capacitor. Tau equals two kilohms times one microfarad, or two milliseconds. The new curve takes twice as long to reach the same five point seven nine volts. Both curves approach eight volts. What happens to the resistor current as the gap closes?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-4">A capacitor charges through a resistor from 2 V toward 8 V. Which quantity falls to zero as charging finishes?</legend>
+<img class="figure" src="../assets/figures/u04-question-4.svg" alt="A 8 V source drives a series resistor and a capacitor initially at 2 V. The resistor voltage is measured positive at the source end." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>The capacitor voltage</span></label>
+<template data-error="0">The capacitor voltage rises toward 8 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The source voltage</span></label>
+<template data-error="1">The source stays at 8 V throughout charging.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The resistor current</span></label>
+<template data-error="2">The voltage difference across the resistor goes to zero, so the current does too.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Compare the voltages at the two ends of the resistor as the capacitor approaches its final voltage.<div class="reviews"><a href="u04.html?at=61.44#slide-3">1:01 · Gap to the final voltage</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>The resistor current</b>The voltage difference across the resistor goes to zero, so the current does too.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The resistor current</b> The voltage difference across the resistor goes to zero, so the current does too.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-equation">Next</a></nav></article>
+<article id="slide-equation" tabindex="-1" data-stage="prelecture" data-title="The RC differential equation">
+<h2><span>The RC differential equation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-equation.mp4" poster="../assets/boards/u04-equation-start.webp" aria-label="The RC differential equation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.887 --&gt; 00:00:02.893
+Why did the gap between the source
+
+00:00:02.893 --&gt; 00:00:05.401
+and the capacitor
+shrink exponentially?
+
+00:00:05.401 --&gt; 00:00:09.664
+Keep our eight volt source connected
+and call the capacitor voltage v.
+
+00:00:10.024 --&gt; 00:00:14.024
+Follow the loop in the direction
+of the current. Measured in volts,
+
+00:00:14.024 --&gt; 00:00:18.904
+the gap eight minus v
+equals the resistor drop, i times R.
+
+00:00:19.584 --&gt; 00:00:22.064
+That same current
+charges the capacitor.
+
+00:00:22.064 --&gt; 00:00:24.624
+Its current i equals C
+times the derivative
+
+00:00:24.624 --&gt; 00:00:26.384
+of v with respect to time.
+
+00:00:30.000 --&gt; 00:00:34.240
+Combining those equations
+tells us how fast v increases.
+
+00:00:34.240 --&gt; 00:00:36.800
+Divide the voltage gap by R times C.
+
+00:00:37.160 --&gt; 00:00:40.440
+But we want to know how
+fast the gap itself changes.
+
+00:00:40.440 --&gt; 00:00:42.600
+Call that gap g.
+
+00:00:42.600 --&gt; 00:00:44.600
+It equals eight minus v.
+
+00:00:45.144 --&gt; 00:00:47.534
+The source stays at eight volts.
+
+00:00:47.534 --&gt; 00:00:51.302
+Each volt the capacitor gains
+takes one volt away from the gap.
+
+00:00:51.822 --&gt; 00:00:54.062
+That accounts for the minus sign.
+
+00:00:54.062 --&gt; 00:00:56.622
+The derivative of g
+with respect to time
+
+00:00:56.622 --&gt; 00:01:00.062
+equals negative g
+divided by the product R C.
+
+00:01:04.160 --&gt; 00:01:07.653
+Which function has a slope
+proportional to its own value?
+
+00:01:10.640 --&gt; 00:01:12.120
+An exponential.
+
+00:01:12.520 --&gt; 00:01:14.760
+The capacitor starts at two volts.
+
+00:01:14.760 --&gt; 00:01:17.560
+So g of zero is eight minus two,
+
+00:01:17.560 --&gt; 00:01:19.400
+or six volts.
+
+00:01:20.133 --&gt; 00:01:23.395
+Try g of t equal to six
+times e to the power
+
+00:01:23.395 --&gt; 00:01:26.285
+negative t divided by R C.
+
+00:01:26.725 --&gt; 00:01:31.045
+Differentiating brings down
+a factor of negative one over R C.
+
+00:01:31.045 --&gt; 00:01:33.445
+That gives exactly the slope we need.
+
+00:01:37.541 --&gt; 00:01:40.148
+Subtract the gap
+from the source voltage.
+
+00:01:40.148 --&gt; 00:01:43.102
+For time t greater than
+or equal to zero,
+
+00:01:43.102 --&gt; 00:01:46.664
+v of t equals eight minus six
+times e to the power
+
+00:01:46.664 --&gt; 00:01:49.184
+negative t divided by R C.
+
+00:01:49.825 --&gt; 00:01:51.795
+At zero we get two volts.
+
+00:01:51.795 --&gt; 00:01:54.609
+Far to the right
+we approach eight volts.
+
+00:01:55.324 --&gt; 00:01:57.366
+And the shrinking gap on the graph
+
+00:01:57.366 --&gt; 00:02:00.119
+is just the voltage
+across the resistor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-equation-end.webp" width="960" height="720" alt="The RC differential equation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>The RC differential equation</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="29350">
+<button class="seek" type="button" aria-label="Seek to 0:00, One current, two descriptions">0:00</button>
+<div><strong>One current, two descriptions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>8</mn><mo>−</mo><mi>v</mi><mo>=</mo><mi>i</mi><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 8-v=iR</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mi>C</mi><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=C\frac{dv}{dt}</annotation></semantics></math></span></div>
+<p>Why did the gap between the source and the capacitor shrink exponentially? Keep our eight volt source connected and call the capacitor voltage v. Follow the loop in the direction of the current. Measured in volts, the gap eight minus v equals the resistor drop, i times R. That same current charges the capacitor. Its current i equals C times the derivative of v with respect to time.</p></div></li>
+<li data-ms="30000" data-stop="63350">
+<button class="seek" type="button" aria-label="Seek to 0:30, Write an equation for the gap">0:30</button>
+<div><strong>Write an equation for the gap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>g</mi><mo>=</mo><mn>8</mn><mo>−</mo><mi>v</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle g=8-v</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>d</mi><mi>g</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mi>g</mi><mrow><mi>R</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{dg}{dt}=-\frac{g}{RC}</annotation></semantics></math></span></div>
+<p>Combining those equations tells us how fast v increases. Divide the voltage gap by R times C. But we want to know how fast the gap itself changes. Call that gap g. It equals eight minus v. The source stays at eight volts. Each volt the capacitor gains takes one volt away from the gap. That accounts for the minus sign. The derivative of g with respect to time equals negative g divided by the product R C.</p></div></li>
+<li data-ms="64000" data-stop="96630">
+<button class="seek" type="button" aria-label="Seek to 1:04, Find a function with that slope">1:04</button>
+<div><strong>Find a function with that slope</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>g</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle g(0)=8-2=6\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle g(t)=6e^{-t/(RC)}</annotation></semantics></math></span></div>
+<p>Which function has a slope proportional to its own value? An exponential. The capacitor starts at two volts. So g of zero is eight minus two, or six volts. Try g of t equal to six times e to the power negative t divided by R C. Differentiating brings down a factor of negative one over R C. That gives exactly the slope we need.</p></div></li>
+<li data-ms="97280" data-stop="123270">
+<button class="seek" type="button" aria-label="Seek to 1:37, Recover the capacitor voltage">1:37</button>
+<div><strong>Recover the capacitor voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mo>−</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=8-6e^{-t/(RC)}</annotation></semantics></math></span></div>
+<p>Subtract the gap from the source voltage. For time t greater than or equal to zero, v of t equals eight minus six times e to the power negative t divided by R C. At zero we get two volts. Far to the right we approach eight volts. And the shrinking gap on the graph is just the voltage across the resistor.</p></div></li></ol></details></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="RC discharge time constant">
+<h2><span>RC discharge time constant</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-summary.mp4" poster="../assets/boards/u04-summary-start.webp" aria-label="RC discharge time constant"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:05.120
+As the voltage across the resistor
+approaches zero, so does the current.
+
+00:00:05.992 --&gt; 00:00:09.432
+What happens if we remove
+the source and let a charged
+
+00:00:09.432 --&gt; 00:00:11.798
+capacitor discharge
+through the resistor?
+
+00:00:14.322 --&gt; 00:00:16.402
+The capacitor starts at four volts
+
+00:00:16.402 --&gt; 00:00:19.700
+and approaches zero volts
+as charge leaves its plates.
+
+00:00:22.880 --&gt; 00:00:25.840
+The discharge time constant, tau,
+
+00:00:25.840 --&gt; 00:00:29.120
+still equals resistance
+times capacitance.
+
+00:00:29.120 --&gt; 00:00:31.120
+Here it&#39;s one millisecond.
+
+00:00:31.640 --&gt; 00:00:35.400
+Start again at four volts,
+this time with twice the resistance.
+
+00:00:35.760 --&gt; 00:00:37.600
+That halves the initial current
+
+00:00:37.600 --&gt; 00:00:40.716
+and doubles the time constant
+to two milliseconds.
+
+00:00:44.160 --&gt; 00:00:47.680
+After one time constant,
+the capacitor voltage is four
+
+00:00:47.680 --&gt; 00:00:50.320
+divided by e volts in either trial.
+
+00:00:51.000 --&gt; 00:00:54.360
+The first curve reaches
+this voltage at one millisecond.
+
+00:00:54.969 --&gt; 00:00:57.369
+The second reaches it
+at two milliseconds.
+
+00:00:57.369 --&gt; 00:01:01.683
+Doubling the resistance doubles
+the time to reach the same fraction.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-summary-end.webp" width="960" height="720" alt="RC discharge time constant" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>RC discharge time constant</b></span>
+<a class="prev" href="#slide-equation">Prev</a>
+<a class="next" href="#slide-network">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="21910">
+<button class="seek" type="button" aria-label="Seek to 0:00, Discharge through a resistor">0:00</button>
+<div><strong>Discharge through a resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^+)=4\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(\infty)=0\,\mathrm V</annotation></semantics></math></span></div>
+<p>As the voltage across the resistor approaches zero, so does the current. What happens if we remove the source and let a charged capacitor discharge through the resistor? The capacitor starts at four volts and approaches zero volts as charge leaves its plates.</p></div></li>
+<li data-ms="22560" data-stop="43110">
+<button class="seek" type="button" aria-label="Seek to 0:22, Double the resistance">0:22</button>
+<div><strong>Double the resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mi>R</mi><mi>C</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=RC</annotation></semantics></math></span></div>
+<p>The discharge time constant, tau, still equals resistance times capacitance. Here it&#39;s one millisecond. Start again at four volts, this time with twice the resistance. That halves the initial current and doubles the time constant to two milliseconds.</p></div></li>
+<li data-ms="43760" data-stop="64310">
+<button class="seek" type="button" aria-label="Seek to 0:43, Compare equal fractions">0:43</button>
+<div><strong>Compare equal fractions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>4</mn><mi>e</mi></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(\tau)=\frac4e\,\mathrm V</annotation></semantics></math></span></div>
+<p>After one time constant, the capacitor voltage is four divided by e volts in either trial. The first curve reaches this voltage at one millisecond. The second reaches it at two milliseconds. Doubling the resistance doubles the time to reach the same fraction.</p></div></li></ol></details></article>
+<article id="slide-network" tabindex="-1" data-stage="prelecture" data-title="RC time constant in a divider">
+<h2><span>RC time constant in a divider</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-network.mp4" poster="../assets/boards/u04-network-start.webp" aria-label="RC time constant in a divider"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.674
+Doubling the resistance
+doubled the discharge time.
+
+00:00:03.674 --&gt; 00:00:06.091
+What if the capacitor sees two paths?
+
+00:00:06.451 --&gt; 00:00:11.091
+Close the switch and add a second
+resistor from the capacitor to ground.
+
+00:00:11.611 --&gt; 00:00:13.371
+For this first order circuit,
+
+00:00:13.371 --&gt; 00:00:16.491
+the time constant tau
+equals the Thévenin resistance
+
+00:00:16.491 --&gt; 00:00:19.531
+seen by the capacitor,
+times its capacitance.
+
+00:00:22.560 --&gt; 00:00:24.880
+Keep the switch in its new position.
+
+00:00:24.880 --&gt; 00:00:29.200
+Take out the capacitor and set
+the ideal voltage source to zero.
+
+00:00:29.640 --&gt; 00:00:32.431
+Now trace both paths back to ground.
+
+00:00:32.431 --&gt; 00:00:35.320
+The Thévenin resistance
+is three kilohms in parallel
+
+00:00:35.320 --&gt; 00:00:37.000
+with six kilohms.
+
+00:00:37.536 --&gt; 00:00:40.353
+Can you see why they
+share both endpoints
+
+00:00:40.353 --&gt; 00:00:43.347
+after we replace
+the voltage source by a wire?
+
+00:00:47.160 --&gt; 00:00:51.800
+Taking the product over the sum gives
+a Thévenin resistance of two kilohms.
+
+00:00:52.160 --&gt; 00:00:54.880
+Put the source
+and the hundred microfarad
+
+00:00:54.880 --&gt; 00:00:56.480
+capacitor back.
+
+00:00:57.000 --&gt; 00:01:01.080
+Then tau is two kilohms
+times one hundred microfarads,
+
+00:01:01.080 --&gt; 00:01:02.840
+or two tenths of a second.
+
+00:01:06.120 --&gt; 00:01:09.880
+The extra resistor also changes
+where the voltage ends up.
+
+00:01:09.880 --&gt; 00:01:13.240
+Long after switching,
+the capacitor carries no current.
+
+00:01:13.600 --&gt; 00:01:16.480
+That leaves a divider
+driven by nine volts.
+
+00:01:16.480 --&gt; 00:01:19.120
+The final voltage
+is nine volts times six
+
+00:01:19.120 --&gt; 00:01:20.800
+ninths, or six volts.
+
+00:01:21.320 --&gt; 00:01:25.400
+Whatever the initial voltage,
+in two tenths of a second the gap
+
+00:01:25.400 --&gt; 00:01:29.560
+to six volts shrinks to about
+a third of its original size.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-network-end.webp" width="960" height="720" alt="RC time constant in a divider" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>RC time constant in a divider</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="21590">
+<button class="seek" type="button" aria-label="Seek to 0:00, A second path">0:00</button>
+<div><strong>A second path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>C</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=R_{\mathrm{Th}} C</annotation></semantics></math></span></div>
+<p>Doubling the resistance doubled the discharge time. What if the capacitor sees two paths? Close the switch and add a second resistor from the capacitor to ground. For this first order circuit, the time constant tau equals the Thévenin resistance seen by the capacitor, times its capacitance.</p></div></li>
+<li data-ms="22240" data-stop="46510">
+<button class="seek" type="button" aria-label="Seek to 0:22, Look into the new circuit">0:22</button>
+<div><strong>Look into the new circuit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>∥</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=3\,\mathrm{k}\Omega\parallel 6\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Keep the switch in its new position. Take out the capacitor and set the ideal voltage source to zero. Now trace both paths back to ground. The Thévenin resistance is three kilohms in parallel with six kilohms. Can you see why they share both endpoints after we replace the voltage source by a wire?</p></div></li>
+<li data-ms="47160" data-stop="65390">
+<button class="seek" type="button" aria-label="Seek to 0:47, Time constant with both paths">0:47</button>
+<div><strong>Time constant with both paths</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=2\,\mathrm{k}\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>×</mo><mn>100</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi><mo>=</mo><mn>0.2</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=2\,\mathrm{k}\Omega\times100\,\mu\mathrm{F}=0.2\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>Taking the product over the sum gives a Thévenin resistance of two kilohms. Put the source and the hundred microfarad capacitor back. Then tau is two kilohms times one hundred microfarads, or two tenths of a second.</p></div></li>
+<li data-ms="66040" data-stop="92510">
+<button class="seek" type="button" aria-label="Seek to 1:06, The final voltage">1:06</button>
+<div><strong>The final voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>6</mn><mn>9</mn></mfrac><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(\infty)=9\,\mathrm{V}\times\frac{6}{9}=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The extra resistor also changes where the voltage ends up. Long after switching, the capacitor carries no current. That leaves a divider driven by nine volts. The final voltage is nine volts times six ninths, or six volts. Whatever the initial voltage, in two tenths of a second the gap to six volts shrinks to about a third of its original size.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">An uncharged capacitor is connected to the midpoint of a divider with two equal resistors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>. What resistance sets the time constant if the supply is an ideal voltage source?</legend>
+<img class="figure" src="../assets/figures/u04-question-probe.svg" alt="An initially uncharged capacitor connects between the junction of the two series resistors and the lower end of the divider." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span></span></label>
+<template data-error="0">A series sum would require the same test current to flow through both resistors.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></span></label>
+<template data-error="1">The path through the supply side is still connected after the ideal source is set to zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span></span></label>
+<template data-error="2">Both resistors now connect the capacitor terminal to ground. Equal resistors in parallel give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span>.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Remove the capacitor and replace the ideal voltage source by a wire. Trace both paths to ground.<div class="reviews"><a href="u04.html?at=22.24#slide-network">0:22 · Look into the new circuit</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span></b>Both resistors now connect the capacitor terminal to ground. Equal resistors in parallel give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span></b> Both resistors now connect the capacitor terminal to ground. Equal resistors in parallel give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">R/2</annotation></semantics></math></span>.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-network">Prev</a>
+<a class="next" href="#slide-inductor">Next</a></nav></article>
+<article id="slide-inductor" tabindex="-1" data-stage="prelecture" data-title="Inductor current in an RL circuit">
+<h2><span>Inductor current in an RL circuit</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-inductor.mp4" poster="../assets/boards/u04-inductor-start.webp" aria-label="Inductor current in an RL circuit"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.720
+With an inductor, the quantity
+that carries over is current.
+
+00:00:04.720 --&gt; 00:00:09.040
+Suppose one ampere is already flowing
+when we connect this new source.
+
+00:00:09.560 --&gt; 00:00:11.560
+Since the voltage stays finite,
+
+00:00:11.560 --&gt; 00:00:15.880
+the inductor current just after
+switching equals the current just
+
+00:00:15.880 --&gt; 00:00:18.520
+before switching, one ampere.
+
+00:00:18.880 --&gt; 00:00:20.480
+That&#39;s our starting point.
+
+00:00:20.480 --&gt; 00:00:22.480
+Where will the current settle?
+
+00:00:26.520 --&gt; 00:00:31.480
+The six volt source drives a two ohm
+resistor in series with the inductor.
+
+00:00:32.160 --&gt; 00:00:35.200
+In DC steady state
+the current is constant,
+
+00:00:35.200 --&gt; 00:00:38.880
+so the ideal inductor
+has zero voltage across it.
+
+00:00:39.480 --&gt; 00:00:43.400
+That leaves a final current
+of six volts divided by two ohms,
+
+00:00:43.400 --&gt; 00:00:44.840
+or three amperes.
+
+00:00:48.360 --&gt; 00:00:52.520
+Here the inductance is one henry.
+For this series circuit,
+
+00:00:52.520 --&gt; 00:00:55.800
+tau equals the inductance
+divided by the resistance.
+
+00:00:56.240 --&gt; 00:01:00.160
+One henry divided by two ohms
+gives half a second.
+
+00:01:00.160 --&gt; 00:01:03.760
+Increasing the resistance makes
+this time constant smaller.
+
+00:01:07.040 --&gt; 00:01:09.207
+Let&#39;s separate
+the effect of the source
+
+00:01:09.207 --&gt; 00:01:11.200
+from the current already stored.
+
+00:01:11.200 --&gt; 00:01:12.880
+Measure time in seconds.
+
+00:01:13.240 --&gt; 00:01:15.880
+For time greater than
+or equal to zero,
+
+00:01:15.880 --&gt; 00:01:18.440
+the source alone gives three times one
+
+00:01:18.440 --&gt; 00:01:21.560
+minus e to the minus two t,
+in amperes.
+
+00:01:21.920 --&gt; 00:01:25.360
+To that we add the initial
+current&#39;s contribution,
+
+00:01:25.360 --&gt; 00:01:28.560
+one ampere times e to the minus two t.
+
+00:01:28.920 --&gt; 00:01:33.400
+These are called the zero state and
+zero input responses, respectively.
+
+00:01:37.040 --&gt; 00:01:39.224
+Combine the exponential terms.
+
+00:01:39.224 --&gt; 00:01:44.179
+The total current is three minus two
+times e to the minus two t amperes,
+
+00:01:44.179 --&gt; 00:01:46.279
+for t greater than or equal to zero.
+
+00:01:46.799 --&gt; 00:01:51.199
+At zero the exponential is one,
+so we start at one ampere.
+
+00:01:51.199 --&gt; 00:01:55.119
+As it dies away we approach
+three amperes, just as we expected.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-inductor-end.webp" width="960" height="720" alt="Inductor current in an RL circuit" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>Inductor current in an RL circuit</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="25470">
+<button class="seek" type="button" aria-label="Seek to 0:00, Switching an inductor">0:00</button>
+<div><strong>Switching an inductor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_L(0^+)=i_L(0^-)=1\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>With an inductor, the quantity that carries over is current. Suppose one ampere is already flowing when we connect this new source. Since the voltage stays finite, the inductor current just after switching equals the current just before switching, one ampere. That&#39;s our starting point. Where will the current settle?</p></div></li>
+<li data-ms="26120" data-stop="47550">
+<button class="seek" type="button" aria-label="Seek to 0:26, The final current">0:26</button>
+<div><strong>The final current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi mathvariant="normal">∞</mi></msub><mo>=</mo><mfrac><mrow><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_\infty=\frac{6\,\mathrm{V}}{2\,\Omega}=3\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>The six volt source drives a two ohm resistor in series with the inductor. In DC steady state the current is constant, so the ideal inductor has zero voltage across it. That leaves a final current of six volts divided by two ohms, or three amperes.</p></div></li>
+<li data-ms="48200" data-stop="66230">
+<button class="seek" type="button" aria-label="Seek to 0:48, The inductive time constant">0:48</button>
+<div><strong>The inductive time constant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mfrac><mi>L</mi><mi>R</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mtext> </mtext><mi mathvariant="normal">H</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>0.5</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=\frac{L}{R}=\frac{1\,\mathrm{H}}{2\,\Omega}=0.5\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>Here the inductance is one henry. For this series circuit, tau equals the inductance divided by the resistance. One henry divided by two ohms gives half a second. Increasing the resistance makes this time constant smaller.</p></div></li>
+<li data-ms="66880" data-stop="96390">
+<button class="seek" type="button" aria-label="Seek to 1:06, Add the two contributions">1:06</button>
+<div><strong>Add the two contributions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=3(1-e^{-2t})\,\mathrm{A}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +e^{-2t}\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>Let&#39;s separate the effect of the source from the current already stored. Measure time in seconds. For time greater than or equal to zero, the source alone gives three times one minus e to the minus two t, in amperes. To that we add the initial current&#39;s contribution, one ampere times e to the minus two t. These are called the zero state and zero input responses, respectively.</p></div></li>
+<li data-ms="97040" data-stop="118270">
+<button class="seek" type="button" aria-label="Seek to 1:37, Check both ends">1:37</button>
+<div><strong>Check both ends</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i(t)=(3-2e^{-2t})\,\mathrm{A}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 0</annotation></semantics></math></span></div>
+<p>Combine the exponential terms. The total current is three minus two times e to the minus two t amperes, for t greater than or equal to zero. At zero the exponential is one, so we start at one ampere. As it dies away we approach three amperes, just as we expected.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Start, finish and time constant">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-recap.mp4" poster="../assets/boards/u04-recap-start.webp" aria-label="Start, finish and time constant"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.055 --&gt; 00:00:05.495
+At a switch, ask what the old
+circuit hands to the new one.
+
+00:00:06.175 --&gt; 00:00:08.895
+With finite current,
+the capacitor voltage
+
+00:00:08.895 --&gt; 00:00:12.895
+just after switching
+equals its value just before.
+
+00:00:13.335 --&gt; 00:00:15.810
+For an inductor with finite voltage,
+
+00:00:15.810 --&gt; 00:00:19.255
+the current just after switching
+equals its value just before.
+
+00:00:22.480 --&gt; 00:00:26.320
+For a constant source
+in a stable first order circuit,
+
+00:00:26.320 --&gt; 00:00:29.440
+find the final value
+and follow the gap to it.
+
+00:00:30.040 --&gt; 00:00:33.880
+For a capacitor,
+tau equals the Thévenin resistance
+
+00:00:33.880 --&gt; 00:00:37.160
+times the capacitance.
+For an inductor,
+
+00:00:37.160 --&gt; 00:00:40.680
+tau equals the inductance
+divided by that resistance.
+
+00:00:41.373 --&gt; 00:00:43.950
+In either case,
+one time constant leaves
+
+00:00:43.950 --&gt; 00:00:46.694
+about thirty seven percent
+of the original gap.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-recap-end.webp" width="960" height="720" alt="Start, finish and time constant" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-inductor">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="21830">
+<button class="seek" type="button" aria-label="Seek to 0:00, At the switch">0:00</button>
+<div><strong>At the switch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^+)=v_C(0^-)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_L(0^+)=i_L(0^-)</annotation></semantics></math></span></div>
+<p>At a switch, ask what the old circuit hands to the new one. With finite current, the capacitor voltage just after switching equals its value just before. For an inductor with finite voltage, the current just after switching equals its value just before.</p></div></li>
+<li data-ms="22480" data-stop="49670">
+<button class="seek" type="button" aria-label="Seek to 0:22, The gap to steady state">0:22</button>
+<div><strong>The gap to steady state</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>C</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=R_{\mathrm{Th}}C</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mfrac><mi>L</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=\frac{L}{R_{\mathrm{Th}}}</annotation></semantics></math></span></div>
+<p>For a constant source in a stable first order circuit, find the final value and follow the gap to it. For a capacitor, tau equals the Thévenin resistance times the capacitance. For an inductor, tau equals the inductance divided by that resistance. In either case, one time constant leaves about thirty seven percent of the original gap.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Discharge time">
+<h2><span>Discharge time</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Two identical capacitors each start at 6 V. One discharges through a resistor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> and the other through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/cp04.svg" alt="Two separate discharge loops. Both capacitors C start with 6 V on the upper plate relative to the lower plate. The resistors are R and 2R." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-1">1) Which capacitor takes longer to reach 3 V?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>The one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span></span></label>
+<template data-error="0">At the same voltage, the smaller resistor lets charge leave faster.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span></span></label>
+<template data-error="1">Doubling the resistance doubles the time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span>, so reaching half the initial voltage takes twice as long.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>They reach 3 V together</span></label>
+<template data-error="2">The starting voltages match, but the two resistors allow different discharge currents.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Why does the same fractional change take different times?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Write the discharge time constant for each loop using the same capacitance.<div class="reviews"><a href="u04.html?at=0#slide-5">0:00 · RC discharge time constant</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>The one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span></b>Doubling the resistance doubles the time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span>, so reaching half the initial voltage takes twice as long.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The one with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span></b> Doubling the resistance doubles the time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">RC</annotation></semantics></math></span>, so reaching half the initial voltage takes twice as long.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) When the capacitor with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> reaches 3 V, what is the voltage on the capacitor with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">2R</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Above 3 V</span></label>
+<template data-error="0">The slower discharge has left more charge on the second capacitor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Exactly 3 V</span></label>
+<template data-error="1">Only the first capacitor has reached half its initial voltage at this instant.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Below 3 V</span></label>
+<template data-error="2">The larger resistance slows the discharge. That capacitor still holds more than half its initial charge.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Sketch the two discharge curves on one time axis and mark the instant specified.<div class="reviews"><a href="u04.html?at=43.76#slide-5">0:43 · Compare equal fractions</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>Above 3 V</b>The slower discharge has left more charge on the second capacitor.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Above 3 V</b> The slower discharge has left more charge on the second capacitor.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Discharge time</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Switching a charged capacitor">
+<h2><span>Switching a charged capacitor</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A 50 µF capacitor initially at 8 V is connected to a divider at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span>. A 2 kΩ resistor connects its top plate to a 6 V supply. Another 2 kΩ resistor connects that plate to ground. The bottom plate is grounded.</p><img class="figure" src="../assets/figures/cp04-2.svg" alt="6 V supply and two 2 kΩ resistors form a divider. The 50 µF capacitor from the junction to ground starts at 8 V." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-2-1">1) Which way does the voltage move just after switching?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Down from 8 V</span></label>
+<template data-error="0">The capacitor starts at 8 V and tends toward 3 V. Both resistor currents initially leave the upper plate.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Up from 8 V</span></label>
+<template data-error="1">Both other nodes start at a lower potential than the upper plate.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Immediately to 3 V</span></label>
+<template data-error="2">A finite charging or discharging current cannot make capacitor voltage jump.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How do the capacitor’s starting voltage and its new steady value fix the initial direction of current?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Find the divider’s long-time voltage and compare it with the charge already stored.<div class="reviews"><a href="u04.html?at=0#slide-network">0:00 · RC time constant in a divider</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>Down from 8 V</b>The capacitor starts at 8 V and tends toward 3 V. Both resistor currents initially leave the upper plate.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Down from 8 V</b> The capacitor starts at 8 V and tends toward 3 V. Both resistor currents initially leave the upper plate.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="50" data-tolerance="0.25">
+<fieldset><legend id="p-check-2-2">2) What time constant governs that change?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">ms</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Replace the ideal voltage supply by a wire and look into the two paths from the capacitor.<div class="reviews"><a href="u04.html?at=22.24#slide-network">0:22 · Look into the new circuit</a>
+<a href="u04.html#topic-2">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>50 ms</b>Two 2 kΩ resistors in parallel give 1 kΩ. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1000</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\tau=(1000)(50\times10^{-6})=0.05</annotation></semantics></math></span> s, or 50 ms.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>50 ms</b> Two 2 kΩ resistors in parallel give 1 kΩ. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1000</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>50</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup><mo stretchy="false">)</mo><mo>=</mo><mn>0.05</mn></mrow><annotation encoding="application/x-tex">\tau=(1000)(50\times10^{-6})=0.05</annotation></semantics></math></span> s, or 50 ms.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Switching a charged capacitor</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Current after a supply change">
+<h2><span>Current after a supply change</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A 2 H inductor in series with a 4 Ω resistor carries 3 A in steady state. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span> the supply falls from 12 V to 4 V with the same polarity. Reference inductor voltage positively where the current enters.</p><img class="figure" src="../assets/figures/cp04-3.svg" alt="Series 4 Ω resistor and 2 H inductor. Current enters the top of the inductor. Its upper terminal is marked positive." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) What is the inductor voltage just after the change?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>−8 V</span></label>
+<template data-error="0">The inductor current remains 3 A, giving a 12 V resistor drop. The remaining voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>12</mn><mo>=</mo><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4-12=-8</annotation></semantics></math></span> V. This negative value makes the current decrease.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>0 V</span></label>
+<template data-error="1">Zero inductor voltage holds in the initial and final steady states.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+4 V</span></label>
+<template data-error="2">The resistor still takes a voltage drop just after switching.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which variable must stay continuous? Which voltage drop does that fix at the switch?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Compute the resistor voltage using the current immediately before switching.<div class="reviews"><a href="u04.html?at=0#slide-inductor">0:00 · Inductor current in an RL circuit</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>−8 V</b>The inductor current remains 3 A, giving a 12 V resistor drop. The remaining voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>12</mn><mo>=</mo><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4-12=-8</annotation></semantics></math></span> V. This negative value makes the current decrease.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>−8 V</b> The inductor current remains 3 A, giving a 12 V resistor drop. The remaining voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>12</mn><mo>=</mo><mo>−</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">4-12=-8</annotation></semantics></math></span> V. This negative value makes the current decrease.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="1.7357588823428847" data-tolerance="0.008678794411714423">
+<fieldset><legend id="p-check-3-2">2) What is the current 0.5 s after switching?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">A</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Find the new steady current and the fraction of the original gap left after one time constant.<div class="reviews"><a href="u04.html?at=48.2#slide-inductor">0:48 · The inductive time constant</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>1.735759 A</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi mathvariant="normal">∞</mi></msub><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">I_\infty=4/4=1</annotation></semantics></math></span> A and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau=L/R=0.5</annotation></semantics></math></span> s. After one time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>1.736</mn></mrow><annotation encoding="application/x-tex">i=1+(3-1)e^{-1}\approx1.736</annotation></semantics></math></span> A.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1.735759 A</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi mathvariant="normal">∞</mi></msub><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">I_\infty=4/4=1</annotation></semantics></math></span> A and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau=L/R=0.5</annotation></semantics></math></span> s. After one time constant <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>≈</mo><mn>1.736</mn></mrow><annotation encoding="application/x-tex">i=1+(3-1)e^{-1}\approx1.736</annotation></semantics></math></span> A.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Current after a supply change</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="RC charging time to 4 V">
+<h2><span>RC charging time to 4 V</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-worked.mp4" poster="../assets/boards/u04-worked-start.webp" aria-label="RC charging time to 4 V"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.891 --&gt; 00:00:03.457
+A capacitor initially holds one volt.
+
+00:00:03.457 --&gt; 00:00:07.392
+We connect it to a nine volt source
+through a three kilohm resistor.
+
+00:00:07.992 --&gt; 00:00:12.152
+There&#39;s also a six kilohm path
+from the capacitor to ground.
+
+00:00:12.152 --&gt; 00:00:15.112
+The capacitance is fifty microfarads.
+
+00:00:15.665 --&gt; 00:00:18.110
+We&#39;d like to know when
+the capacitor voltage
+
+00:00:18.110 --&gt; 00:00:19.911
+will reach four volts.
+
+00:00:19.911 --&gt; 00:00:23.192
+How can we tell whether
+it ever gets that high?
+
+00:00:27.280 --&gt; 00:00:29.280
+Long after the switch closes,
+
+00:00:29.280 --&gt; 00:00:33.440
+no current flows into the capacitor.
+That leaves a voltage divider.
+
+00:00:33.960 --&gt; 00:00:37.080
+The final voltage
+equals nine volts times six
+
+00:00:37.080 --&gt; 00:00:39.640
+divided by the sum of three and six,
+
+00:00:39.640 --&gt; 00:00:41.290
+or six volts.
+
+00:00:41.600 --&gt; 00:00:45.600
+Four volts is between our starting
+value and our destination,
+
+00:00:45.600 --&gt; 00:00:47.200
+so the curve must cross it.
+
+00:00:50.520 --&gt; 00:00:54.747
+Take out the capacitor and replace
+the independent source with a wire.
+
+00:00:55.267 --&gt; 00:00:58.787
+Now the Thévenin resistance
+is three kilohms in parallel
+
+00:00:58.787 --&gt; 00:01:01.027
+with six kilohms, or two kilohms.
+
+00:01:01.707 --&gt; 00:01:05.547
+That gives tau equals two kilohms
+times fifty microfarads,
+
+00:01:05.547 --&gt; 00:01:07.227
+or one tenth of a second.
+
+00:01:10.800 --&gt; 00:01:15.280
+The initial gap between one volt
+and six volts is five volts.
+
+00:01:15.280 --&gt; 00:01:18.160
+It&#39;s that gap
+that decays exponentially.
+
+00:01:18.680 --&gt; 00:01:20.840
+Using seconds and volts,
+
+00:01:20.840 --&gt; 00:01:23.960
+six minus v of t equals five
+times e to the power
+
+00:01:23.960 --&gt; 00:01:26.200
+negative t divided by point one.
+
+00:01:26.560 --&gt; 00:01:31.280
+At our target of four volts,
+only two volts of the gap remain.
+
+00:01:34.760 --&gt; 00:01:36.680
+Divide by the original gap.
+
+00:01:36.680 --&gt; 00:01:38.600
+We get e to the power negative t
+
+00:01:38.600 --&gt; 00:01:41.560
+divided by point one
+equals two fifths.
+
+00:01:41.920 --&gt; 00:01:46.365
+Take a natural logarithm and use
+the minus sign to invert the ratio.
+
+00:01:46.885 --&gt; 00:01:50.325
+Then t equals point one
+times the natural logarithm
+
+00:01:50.325 --&gt; 00:01:53.925
+of five halves,
+or about point zero nine two seconds.
+
+00:01:57.560 --&gt; 00:02:01.238
+At the target we still
+have forty percent of the gap.
+
+00:02:01.238 --&gt; 00:02:05.092
+One full time constant would leave
+only about thirty seven percent.
+
+00:02:05.452 --&gt; 00:02:08.892
+That puts the crossing just
+before one time constant.
+
+00:02:08.892 --&gt; 00:02:11.372
+Our result, ninety two milliseconds,
+
+00:02:11.372 --&gt; 00:02:14.412
+is indeed a little less than
+one hundred milliseconds.
+</template>
+</div>
+<img class="board" src="../assets/boards/u04-worked-end.webp" width="960" height="720" alt="RC charging time to 4 V" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="26550">
+<button class="seek" type="button" aria-label="Seek to 0:00, A charged capacitor and a divider">0:00</button>
+<div><strong>A charged capacitor and a divider</strong><div class="math">When does the voltage cross 4 V?</div>
+<p>A capacitor initially holds one volt. We connect it to a nine volt source through a three kilohm resistor. There&#39;s also a six kilohm path from the capacitor to ground. The capacitance is fifty microfarads. We&#39;d like to know when the capacitor voltage will reach four volts. How can we tell whether it ever gets that high?</p></div></li>
+<li data-ms="27200" data-stop="49870">
+<button class="seek" type="button" aria-label="Seek to 0:27, Check the destination">0:27</button>
+<div><strong>Check the destination</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi mathvariant="normal">∞</mi></msub><mo>=</mo><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>6</mn><mrow><mn>3</mn><mo>+</mo><mn>6</mn></mrow></mfrac><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_\infty=9\,\mathrm{V}\times\frac{6}{3+6}=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Long after the switch closes, no current flows into the capacitor. That leaves a voltage divider. The final voltage equals nine volts times six divided by the sum of three and six, or six volts. Four volts is between our starting value and our destination, so the curve must cross it.</p></div></li>
+<li data-ms="50520" data-stop="69990">
+<button class="seek" type="button" aria-label="Seek to 0:50, Find the time scale">0:50</button>
+<div><strong>Find the time scale</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>∥</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=3\,\mathrm{k}\Omega\parallel6\,\mathrm{k}\Omega=2\,\mathrm{k}\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>×</mo><mn>50</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi><mo>=</mo><mn>0.1</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=2\,\mathrm{k}\Omega\times50\,\mu\mathrm{F}=0.1\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>Take out the capacitor and replace the independent source with a wire. Now the Thévenin resistance is three kilohms in parallel with six kilohms, or two kilohms. That gives tau equals two kilohms times fifty microfarads, or one tenth of a second.</p></div></li>
+<li data-ms="70640" data-stop="93950">
+<button class="seek" type="button" aria-label="Seek to 1:10, Measure the remaining gap">1:10</button>
+<div><strong>Measure the remaining gap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>6</mn><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mn>0.1</mn></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 6-v(t)=5e^{-t/0.1}</annotation></semantics></math></span></div>
+<p>The initial gap between one volt and six volts is five volts. It&#39;s that gap that decays exponentially. Using seconds and volts, six minus v of t equals five times e to the power negative t divided by point one. At our target of four volts, only two volts of the gap remain.</p></div></li>
+<li data-ms="94600" data-stop="116910">
+<button class="seek" type="button" aria-label="Seek to 1:34, Solve for time">1:34</button>
+<div><strong>Solve for time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mn>0.1</mn></mrow></msup><mo>=</mo><mfrac><mn>2</mn><mn>5</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle e^{-t/0.1}=\frac25</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>=</mo><mn>0.1</mn><mi>ln</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>5</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.092</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t=0.1\ln(5/2)\approx0.092\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>Divide by the original gap. We get e to the power negative t divided by point one equals two fifths. Take a natural logarithm and use the minus sign to invert the ratio. Then t equals point one times the natural logarithm of five halves, or about point zero nine two seconds.</p></div></li>
+<li data-ms="117560" data-stop="137590">
+<button class="seek" type="button" aria-label="Seek to 1:57, Check against one time constant">1:57</button>
+<div><strong>Check against one time constant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>92</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow><mo>&lt;</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 92\,\mathrm{ms}&lt;100\,\mathrm{ms}</annotation></semantics></math></span></div>
+<p>At the target we still have forty percent of the gap. One full time constant would leave only about thirty seven percent. That puts the crossing just before one time constant. Our result, ninety two milliseconds, is indeed a little less than one hundred milliseconds.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Separate stored current from source current">
+<h2><span>Separate stored current from source current</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A 3 H inductor carries 2 A just before switching. At time zero it is connected in series with a 6 Ω resistor and an 18 V source aiding the initial current. Time is in seconds.</p><img class="figure" src="../assets/figures/u04-question-guided.svg" alt="After switching, the 18 V source drives a clockwise loop with a 6 Ω resistor and 3 H inductor. The initial current is 2 A clockwise." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which pair gives the initial and final currents, in that order?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 A and 3 A</span></label>
+<template data-error="0">Zero is the starting value for the zero-state term alone.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2 A and 3 A</span></label>
+<template data-error="1">The current starts at 2 A and eventually reaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">18/6=3</annotation></semantics></math></span> A.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>2 A and 5 A</span></label>
+<template data-error="2">The initial energy decays. Its current does not add a permanent offset.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Use continuity at the switch and a short circuit for the ideal inductor in DC steady state.<div class="reviews"><a href="u04.html?at=0#slide-inductor">0:00 · Inductor current in an RL circuit</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>2 A and 3 A</b>The current starts at 2 A and eventually reaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">18/6=3</annotation></semantics></math></span> A.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 A and 3 A</b> The current starts at 2 A and eventually reaches <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">18/6=3</annotation></semantics></math></span> A.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="0.5" data-tolerance="0.0025">
+<fieldset><legend id="p-step-2">2) What is the time constant?</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Set the independent voltage source to zero to find the resistance seen by the inductor.<div class="reviews"><a href="u04.html?at=48.2#slide-inductor">0:48 · The inductive time constant</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>0.5 s</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau=L/R=3/6=0.5</annotation></semantics></math></span> s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.5 s</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi><mo>=</mo><mi>L</mi><mi mathvariant="normal">/</mi><mi>R</mi><mo>=</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\tau=L/R=3/6=0.5</annotation></semantics></math></span> s.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-3">3) Which term is the zero-input current?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3(1-e^{-2t})</annotation></semantics></math></span> A</span></label>
+<template data-error="0">This is the response from zero initial current with the source present.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">-e^{-2t}</annotation></semantics></math></span> A</span></label>
+<template data-error="1">This is the transient correction to the final value in the full response.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2e^{-2t}</annotation></semantics></math></span> A</span></label>
+<template data-error="2">The zero-input current starts at 2 A and decays with time constant 0.5 s.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Suppress the source while keeping the actual stored current at time zero.<div class="reviews"><a href="u04.html?at=66.88#slide-inductor">1:06 · Add the two contributions</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2e^{-2t}</annotation></semantics></math></span> A</b>The zero-input current starts at 2 A and decays with time constant 0.5 s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2e^{-2t}</annotation></semantics></math></span> A</b> The zero-input current starts at 2 A and decays with time constant 0.5 s.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="2.864664716763387" data-tolerance="0.014323323583816936">
+<fieldset><legend id="p-step-4">4) Add the zero-state and zero-input currents. What is the full current at one second?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">A</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Find the time in units of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span>. The total response must have the two endpoint currents you chose.<div class="reviews"><a href="u04.html?at=66.88#slide-inductor">1:06 · Add the two contributions</a>
+<a href="u04.html#topic-3">Unit 4 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>2.864665 A</b>Adding <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3(1-e^{-2t})</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2e^{-2t}</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">3-e^{-2t}</annotation></semantics></math></span>. At one second this is about 2.865 A, between the two endpoint values.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2.864665 A</b> Adding <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3(1-e^{-2t})</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2e^{-2t}</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">3-e^{-2t}</annotation></semantics></math></span>. At one second this is about 2.865 A, between the two endpoint values.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Heating during an RL discharge">
+<h2><span>Heating during an RL discharge</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="11.772142117486155" data-tolerance="0.005">
+<fieldset><legend id="p-try">A 0.40 H ideal inductor carrying 2 A is switched into a closed loop with an 8 Ω resistor and no source. How much power does the resistor absorb 25 ms after switching? Round to two decimal places.</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">W</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>The current decays with time constant L/R. Squaring that current doubles the decay rate in the power expression.</div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>11.77214 W</b>The time constant is 0.40/8 = 0.05 s. At 25 ms the current is 2 exp(−0.5) A, so the power is 8 × [2 exp(−0.5)]² = 32/e W ≈ 11.77 W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>11.77214 W</b> The time constant is 0.40/8 = 0.05 s. At 25 ms the current is 2 exp(−0.5) A, so the power is 8 × [2 exp(−0.5)]² = 32/e W ≈ 11.77 W.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Heating during an RL discharge</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u05.html">Unit 5</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="At the instant the switch moves">
+<h2><span>At the instant the switch moves</span></h2>
+<p>An ideal capacitor stores charge and an ideal inductor stores magnetic energy. A jump in capacitor voltage requires an impulse of current. A jump in inductor current requires an impulse of voltage. For an ordinary resistive switching path with finite signals, carry the stored state across the switch.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(0^+)=v_C(0^-)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_L(0^+)=i_L(0^-)</annotation></semantics></math></span></div>
+<p class="example">A capacitor charged to 2 V is connected to a 10 V source through a resistor. At the instant of connection the resistor takes the 8 V difference, which starts the charging current.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Watching a capacitor charge">
+<h2><span>Watching a capacitor charge</span></h2>
+<p>After the switch moves, reduce the resistive drive circuit seen by the capacitor to its Thévenin equivalent. With a constant drive and positive resistance, the remaining voltage difference decays exponentially.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mi mathvariant="normal">∞</mi></msub><mo>+</mo><mo stretchy="false">[</mo><msub><mi>v</mi><mi>C</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>−</mo><msub><mi>V</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_C(t)=V_\infty+[v_C(0^+)-V_\infty]e^{-t/\tau}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mi>C</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=R_{\mathrm{Th}}C</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\ge 0</annotation></semantics></math></span></div>
+<p class="example">A 2 kΩ resistor charges 100 µF from 2 V toward 10 V. The time constant is 0.20 s and the voltage is 10 − 8 exp(−t/0.20) volts with t in seconds. At 0.20 s, about 2.94 V of the original gap remains.</p>
+<div data-demonstration="u04"></div>
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Watching current build in an inductor">
+<h2><span>Watching current build in an inductor</span></h2>
+<p>Apply the same exponential law to inductor current. Use the resistance seen from the inductor terminals after switching, with independent sources set to zero. The time constant for a series RL circuit is L/R.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>I</mi><mi mathvariant="normal">∞</mi></msub><mo>+</mo><mo stretchy="false">[</mo><msub><mi>i</mi><mi>L</mi></msub><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>−</mo><msub><mi>I</mi><mi mathvariant="normal">∞</mi></msub><mo stretchy="false">]</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi><mi mathvariant="normal">/</mi><mi>τ</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_L(t)=I_\infty+[i_L(0^+)-I_\infty]e^{-t/\tau}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mfrac><mi>L</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=\frac{L}{R_{\mathrm{Th}}}</annotation></semantics></math></span></div>
+<p class="example">A 0.60 H coil starts at 1 A. A 12 V source and 3 Ω series resistance set I∞ = 4 A and τ = 0.20 s. The coil voltage is initially 12 V − (1 A)(3 Ω) = 9 V. It approaches zero as current approaches 4 A.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Separating source and stored energy">
+<h2><span>Separating source and stored energy</span></h2>
+<p>For a linear circuit, solve once with zero initial state and the input present. Solve again with independent input set to zero and the actual initial state. Add the two waveforms. Both solves use the post-switch circuit.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>state</mtext><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mtext>zero-state response</mtext><mo>+</mo><mtext>zero-input response</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{state}(t)=\text{zero-state response}+\text{zero-input response}</annotation></semantics></math></span></div>
+<p class="example">For the charging example, the source gives 10[1 − exp(−t/0.20)] V from zero initial charge. The original charge contributes 2 exp(−t/0.20) V. Together they give the complete capacitor voltage.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Use the pre-switch circuit to obtain the initial stored state and the post-switch circuit to find the steady DC endpoint and time constant. After one time constant, 1/e of the initial signed difference from that endpoint remains.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-overview-start.webp" alt=""></span><b>Capacitor voltage at switching</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-start.webp" alt=""></span><b>Charging a capacitor</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-equation"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-equation-start.webp" alt=""></span><b>The RC differential equation</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-summary-start.webp" alt=""></span><b>RC discharge time constant</b></a>
+<a href="#slide-network"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-network-start.webp" alt=""></span><b>RC time constant in a divider</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-inductor"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-inductor-start.webp" alt=""></span><b>Inductor current in an RL circuit</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Discharge time</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Switching a charged capacitor</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Current after a supply change</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>RC charging time to 4 V</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Separate stored current from source current</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Heating during an RL discharge</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

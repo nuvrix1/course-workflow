@@ -1,0 +1,108 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:03.839
+A linear time invariant
+system gives us a pulse
+
+00:00:03.839 --> 00:00:05.789
+when we apply a delayed step.
+
+00:00:06.484 --> 00:00:10.930
+The input x of t
+equals the unit step of t minus one.
+
+00:00:11.290 --> 00:00:14.090
+The output has height two from time
+
+00:00:14.090 --> 00:00:17.850
+three to time five
+and is zero elsewhere.
+
+00:00:18.370 --> 00:00:21.730
+What impulse response could
+have produced that output?
+
+00:00:25.560 --> 00:00:29.400
+Call the response
+to a step at zero s of t.
+
+00:00:29.400 --> 00:00:32.040
+Delaying the input by one second
+
+00:00:32.040 --> 00:00:34.680
+delays the entire
+output by one second.
+
+00:00:35.200 --> 00:00:38.400
+So y of t equals s of t minus one.
+
+00:00:38.400 --> 00:00:41.600
+To recover the step response,
+undo that delay.
+
+00:00:42.149 --> 00:00:45.931
+That gives s of t
+equals y of t plus one.
+
+00:00:45.931 --> 00:00:49.334
+The pulse moves left
+to run from two to four.
+
+00:00:53.113 --> 00:00:55.757
+The step response jumps up by two
+
+00:00:55.757 --> 00:00:58.930
+at time two and down
+by two at time four.
+
+00:00:59.553 --> 00:01:03.589
+Write s of t as twice
+the step of t minus two,
+
+00:01:03.589 --> 00:01:06.396
+minus twice the step of t minus four.
+
+00:01:07.076 --> 00:01:10.197
+Now we can differentiate
+the two terms separately.
+
+00:01:13.720 --> 00:01:18.760
+Each step gives an impulse at the same
+location with the same signed weight.
+
+00:01:19.450 --> 00:01:23.569
+We find h of t equals twice
+delta of t minus two,
+
+00:01:23.569 --> 00:01:25.958
+minus twice delta of t minus four.
+
+00:01:26.695 --> 00:01:31.500
+The signs tell us which jump opens
+the pulse and which one closes it.
+
+00:01:35.256 --> 00:01:37.778
+Let's check by convolving
+with the input.
+
+00:01:37.778 --> 00:01:40.048
+An impulse shifts a copy of x.
+
+00:01:40.568 --> 00:01:45.448
+So y of t equals twice
+x of t minus two,
+
+00:01:45.448 --> 00:01:48.008
+minus twice x of t minus four.
+
+00:01:48.608 --> 00:01:51.248
+Our original step
+already starts at one.
+
+00:01:51.248 --> 00:01:53.888
+Those copies turn on
+at three and five,
+
+00:01:53.888 --> 00:01:57.248
+giving exactly the pulse
+we were asked to reproduce.

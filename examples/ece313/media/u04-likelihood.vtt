@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.672
+The next three tiles have zero,
+one and eight flaws.
+
+00:00:04.672 --> 00:00:07.732
+Is it reasonable
+to ignore that clean tile
+
+00:00:07.732 --> 00:00:12.044
+when we estimate the mean
+number of flaws per tile?
+
+00:00:17.600 --> 00:00:19.754
+Every tile contributes evidence.
+
+00:00:19.754 --> 00:00:23.420
+Assume independent Poisson counts
+with the same mean.
+
+00:00:23.420 --> 00:00:27.071
+A larger mean makes eight
+more plausible at first,
+
+00:00:27.071 --> 00:00:29.342
+but makes zero less plausible.
+
+00:00:29.342 --> 00:00:33.204
+Multiply the three masses
+at each candidate mean.
+
+00:00:35.750 --> 00:00:37.985
+This product is a likelihood.
+
+00:00:37.985 --> 00:00:39.641
+The likelihood at lambda
+
+00:00:39.641 --> 00:00:41.999
+equals e raised to negative three
+
+00:00:41.999 --> 00:00:44.471
+lambda times lambda to the ninth,
+
+00:00:44.471 --> 00:00:47.420
+divided by the product
+of zero factorial,
+
+00:00:47.420 --> 00:00:50.175
+one factorial and eight factorial.
+
+00:00:52.750 --> 00:00:57.154
+Taking logs preserves the maximum
+and turns products into sums.
+
+00:00:57.154 --> 00:00:59.660
+The derivative of the log likelihood
+
+00:00:59.660 --> 00:01:02.629
+is negative three
+plus nine over lambda.
+
+00:01:02.629 --> 00:01:07.562
+At what positive rate does it
+change from positive to negative?
+
+00:01:13.100 --> 00:01:14.471
+The estimated rate
+
+00:01:14.471 --> 00:01:16.346
+is nine divided by three,
+
+00:01:16.346 --> 00:01:18.401
+or three flaws per tile.
+
+00:01:18.401 --> 00:01:20.636
+The slope changes sign there.
+
+00:01:20.636 --> 00:01:23.753
+The clean tile counted
+toward the exposure.
+
+00:01:23.753 --> 00:01:28.533
+For independent equal exposures
+the estimate is the sample mean.
+
+00:01:31.100 --> 00:01:34.838
+Now consider independent tests
+with pass probability p.
+
+00:01:34.838 --> 00:01:38.513
+Fix a sequence of two passes
+and three failures.
+
+00:01:38.513 --> 00:01:41.132
+The likelihood has two factors of p
+
+00:01:41.132 --> 00:01:45.470
+and three factors of the failure
+probability, one minus p.
+
+00:01:45.470 --> 00:01:49.932
+If we stopped on the second pass,
+what would change?
+
+00:01:55.500 --> 00:01:58.617
+Only the number
+of possible orders changes.
+
+00:01:58.617 --> 00:02:00.672
+Our last test must pass.
+
+00:02:00.672 --> 00:02:03.477
+The counting factor is constant in p,
+
+00:02:03.477 --> 00:02:05.097
+so the estimate remains
+
+00:02:05.097 --> 00:02:08.025
+two fifths.
+Check endpoints separately when
+
+00:02:08.025 --> 00:02:11.446
+every trial succeeds
+or every trial fails.

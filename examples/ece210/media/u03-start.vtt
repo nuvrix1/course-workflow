@@ -1,0 +1,53 @@
+WEBVTT
+
+00:00:00.968 --> 00:00:04.524
+Suppose a sensor has two terminals,
+and we want to measure
+
+00:00:04.524 --> 00:00:06.095
+the voltage between them.
+
+00:00:06.824 --> 00:00:09.594
+We connect a meter. What will it read?
+
+00:00:09.594 --> 00:00:12.641
+Even a good meter
+can draw a little current.
+
+00:00:13.357 --> 00:00:16.116
+That current has to come
+from the sensor,
+
+00:00:16.116 --> 00:00:19.854
+and it can change the very
+voltage we're trying to measure.
+
+00:00:23.120 --> 00:00:25.680
+We could analyze
+the whole circuit inside
+
+00:00:25.680 --> 00:00:28.240
+the sensor each time we change meters.
+
+00:00:28.600 --> 00:00:31.800
+Instead, we'll describe
+it by two quantities,
+
+00:00:31.800 --> 00:00:35.240
+the Thévenin voltage
+and the Thévenin resistance.
+
+00:00:35.600 --> 00:00:37.395
+Together they tell us how far
+
+00:00:37.395 --> 00:00:40.044
+the voltage falls
+when we draw current.
+
+00:00:40.868 --> 00:00:44.953
+Once we understand that drop,
+we'll see how a voltage follower
+
+00:00:44.953 --> 00:00:47.367
+can keep the meter
+from loading the sensor.

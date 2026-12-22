@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.118
+Take a standard normal reading X.
+
+00:00:03.118 --> 00:00:06.025
+An independent fair
+switch either copies it
+
+00:00:06.025 --> 00:00:08.710
+or reverses its sign to give Y.
+
+00:00:08.710 --> 00:00:11.341
+Both readings
+have normal distributions.
+
+00:00:11.341 --> 00:00:14.141
+Must their sum also be normal?
+
+00:00:19.700 --> 00:00:22.304
+Half the time they cancel exactly.
+
+00:00:22.304 --> 00:00:25.880
+The rest of the time
+the sum is twice X.
+
+00:00:25.880 --> 00:00:31.067
+A point mass mixed with a continuous
+spread rules out a Gaussian sum.
+
+00:00:31.067 --> 00:00:34.191
+The two marginal
+bells were misleading.
+
+00:00:36.750 --> 00:00:40.236
+A jointly Gaussian pair
+has a stronger property.
+
+00:00:40.236 --> 00:00:41.853
+Every linear combination,
+
+00:00:41.853 --> 00:00:43.522
+Z equals a times X
+
+00:00:43.522 --> 00:00:46.614
+plus b times Y plus c, is Gaussian.
+
+00:00:46.614 --> 00:00:50.368
+We include constants
+as a zero variance limit.
+
+00:00:52.900 --> 00:00:56.157
+Square the weights
+for the individual variances.
+
+00:00:56.157 --> 00:00:57.601
+The variance of Z
+
+00:00:57.601 --> 00:01:00.595
+is a squared times the variance of X,
+
+00:01:00.595 --> 00:01:03.661
+plus b squared
+times the variance of Y,
+
+00:01:03.661 --> 00:01:08.038
+plus twice the product of a and b
+times their covariance.
+
+00:01:08.038 --> 00:01:11.351
+A constant shift
+changes only the mean.
+
+00:01:13.900 --> 00:01:16.083
+For a jointly Gaussian pair,
+
+00:01:16.083 --> 00:01:18.265
+zero covariance means independence.
+
+00:01:18.265 --> 00:01:22.891
+To separate two linear combinations,
+set their covariance to zero.
+
+00:01:22.891 --> 00:01:26.260
+Check for a vanishing
+coefficient before dividing.
+
+00:01:26.260 --> 00:01:28.387
+Return to the fair switch.
+
+00:01:28.387 --> 00:01:32.501
+Does zero covariance force
+independence in that example?
+
+00:01:38.050 --> 00:01:41.434
+No. Both means are zero,
+so the covariance
+
+00:01:41.434 --> 00:01:43.340
+is the expected product.
+
+00:01:43.340 --> 00:01:46.858
+Copying contributes half
+the expected square of X.
+
+00:01:46.858 --> 00:01:49.027
+Reversing the sign subtracts half
+
+00:01:49.027 --> 00:01:52.036
+that same expected square.
+The two terms
+
+00:01:52.036 --> 00:01:56.936
+cancel. But what do we know
+about Y when we know X?
+
+00:02:02.500 --> 00:02:04.771
+We know its magnitude exactly.
+
+00:02:04.771 --> 00:02:07.945
+Given that the magnitude
+of X exceeds one,
+
+00:02:07.945 --> 00:02:11.518
+the probability that the magnitude
+of Y exceeds one
+
+00:02:11.518 --> 00:02:14.785
+is one. Before observing X,
+that probability
+
+00:02:14.785 --> 00:02:18.460
+was twice the standard normal
+upper tail at one.
+
+00:02:18.460 --> 00:02:21.251
+Learning X changes the probability.

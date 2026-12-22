@@ -1,0 +1,251 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.238
+A sensor reports
+a signed displacement,
+
+00:00:03.238 --> 00:00:06.361
+X, between minus one
+and one millimeter.
+
+00:00:06.361 --> 00:00:10.585
+A loose mounting can push
+the reading in either direction.
+
+00:00:10.585 --> 00:00:14.123
+We want to decide
+whether to inspect it.
+
+00:00:16.850 --> 00:00:20.715
+With a tight mounting,
+the density is a triangle.
+
+00:00:20.715 --> 00:00:24.170
+Its height
+is one minus the magnitude of x.
+
+00:00:24.170 --> 00:00:27.264
+With a loose mounting,
+the density is flat
+
+00:00:27.264 --> 00:00:28.669
+at one half.
+
+00:00:28.669 --> 00:00:30.209
+Both densities are zero
+
+00:00:30.209 --> 00:00:33.855
+outside the interval
+from minus one to one.
+
+00:00:36.600 --> 00:00:39.420
+We start
+with equal prior probabilities.
+
+00:00:39.420 --> 00:00:44.274
+Inspecting a tight mounting costs
+as much as missing a loose one.
+
+00:00:44.274 --> 00:00:47.578
+Which readings should
+trigger an inspection?
+
+00:00:53.650 --> 00:00:57.289
+At zero the tight model
+has the higher density.
+
+00:00:57.289 --> 00:01:01.555
+Near either end, the loose
+model has the higher density.
+
+00:01:01.555 --> 00:01:05.410
+Find the boundaries by setting
+the two heights equal.
+
+00:01:05.410 --> 00:01:07.588
+One minus the magnitude of x
+
+00:01:07.588 --> 00:01:09.317
+equals one half.
+
+00:01:12.050 --> 00:01:16.283
+The curves cross at minus one half
+and plus one half.
+
+00:01:16.283 --> 00:01:17.939
+Inspect if the magnitude
+
+00:01:17.939 --> 00:01:20.030
+is greater than one half.
+
+00:01:20.030 --> 00:01:22.871
+We'll skip inspection at an exact tie,
+
+00:01:22.871 --> 00:01:25.554
+which has probability zero here.
+
+00:01:28.300 --> 00:01:31.417
+Now suppose the mounting
+is actually tight.
+
+00:01:31.417 --> 00:01:33.508
+We inspect it by mistake.
+
+00:01:33.508 --> 00:01:38.036
+Which two areas give
+the probability of this false alarm?
+
+00:01:44.100 --> 00:01:47.550
+Use the triangle because
+the mounting is tight.
+
+00:01:47.550 --> 00:01:50.334
+Take both tails
+outside the boundaries.
+
+00:01:50.334 --> 00:01:52.179
+Each is a small triangle
+
+00:01:52.179 --> 00:01:53.587
+of base one half
+
+00:01:53.587 --> 00:01:56.520
+and height one half.
+Together they have
+
+00:01:56.520 --> 00:01:58.285
+area one quarter.
+
+00:02:01.050 --> 00:02:03.921
+For a miss, use the flat density.
+
+00:02:03.921 --> 00:02:07.356
+We failed to inspect,
+so we need the central
+
+00:02:07.356 --> 00:02:09.336
+interval, one unit wide.
+
+00:02:09.336 --> 00:02:11.435
+Its height is one half.
+
+00:02:11.435 --> 00:02:14.965
+That gives a miss
+probability of one half.
+
+00:02:17.700 --> 00:02:21.672
+Half of the mountings are tight
+and half are loose.
+
+00:02:21.672 --> 00:02:26.183
+Average those two conditional error
+probabilities with equal weights.
+
+00:02:26.183 --> 00:02:28.831
+Take half of the sum of one quarter
+
+00:02:28.831 --> 00:02:30.232
+and one half.
+
+00:02:30.232 --> 00:02:32.919
+The chance of an incorrect decision is
+
+00:02:32.919 --> 00:02:34.629
+three eighths.
+
+00:02:37.150 --> 00:02:39.241
+Now change just one fact.
+
+00:02:39.241 --> 00:02:42.142
+Two out of three mountings are tight.
+
+00:02:42.142 --> 00:02:47.006
+Should the inspection region grow,
+shrink, or stay the same?
+
+00:02:53.050 --> 00:02:56.029
+Multiply the triangular
+density by two thirds
+
+00:02:56.029 --> 00:02:58.822
+and the flat density by one third.
+
+00:02:58.822 --> 00:03:02.251
+The flat model now wins
+only where its original
+
+00:03:02.251 --> 00:03:06.032
+height exceeds twice
+the original triangular height.
+
+00:03:08.800 --> 00:03:13.690
+That requires one minus the magnitude
+to be less than one quarter.
+
+00:03:13.690 --> 00:03:15.859
+Inspect only for magnitudes above
+
+00:03:15.859 --> 00:03:17.223
+three quarters.
+
+00:03:17.223 --> 00:03:21.254
+The two inspection intervals
+have each shrunk by half.
+
+00:03:24.000 --> 00:03:28.922
+The new false alarm triangles
+each have base and height one quarter.
+
+00:03:28.922 --> 00:03:30.546
+Together their area is
+
+00:03:30.546 --> 00:03:33.888
+one sixteenth.
+The miss region now has width
+
+00:03:33.888 --> 00:03:36.396
+one and a half, giving probability
+
+00:03:36.396 --> 00:03:38.106
+three quarters.
+
+00:03:40.650 --> 00:03:43.371
+Keep the new mix for both rules.
+
+00:03:43.371 --> 00:03:45.298
+For the new rule, take
+
+00:03:45.298 --> 00:03:47.497
+two thirds of one sixteenth.
+
+00:03:47.497 --> 00:03:50.430
+Add one third
+of three quarters. That's
+
+00:03:50.430 --> 00:03:53.403
+seven errors
+in twenty four on average.
+
+00:03:53.403 --> 00:03:56.208
+With the old rule, weight one quarter
+
+00:03:56.208 --> 00:03:58.596
+and one half instead. We get
+
+00:03:58.596 --> 00:04:01.135
+eight errors in twenty four.
+
+00:04:03.900 --> 00:04:08.088
+The weighted heights told us
+where to put the boundaries.
+
+00:04:08.088 --> 00:04:10.896
+For each type of error we went back
+
+00:04:10.896 --> 00:04:14.274
+to the original density
+and measured an area.
+
+00:04:14.274 --> 00:04:17.812
+Only then did we average
+the two errors.

@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:05.040
+One point on the response curve tells
+us what happens to one sinusoid.
+
+00:00:05.040 --> 00:00:07.280
+Suppose our input contains two.
+
+00:00:07.800 --> 00:00:12.920
+Let x of t equal four cosine two
+t plus two cosine six t.
+
+00:00:13.440 --> 00:00:17.600
+In a linear time invariant system,
+we can find the steady response
+
+00:00:17.600 --> 00:00:20.640
+to each frequency separately
+and add the results.
+
+00:00:23.623 --> 00:00:25.462
+At two radians per second,
+
+00:00:25.462 --> 00:00:27.915
+suppose the magnitude of H is one half
+
+00:00:27.915 --> 00:00:30.805
+and its phase
+is negative pi over four.
+
+00:00:31.344 --> 00:00:33.584
+Multiply the input amplitude of four
+
+00:00:33.584 --> 00:00:36.810
+by a half and add
+the phase to the argument.
+
+00:00:37.250 --> 00:00:41.970
+That gives two cosine of the quantity
+two t minus pi over four.
+
+00:00:45.320 --> 00:00:49.240
+At six radians per second,
+suppose the magnitude is one quarter
+
+00:00:49.240 --> 00:00:51.720
+and the phase is negative pi over two.
+
+00:00:52.400 --> 00:00:55.360
+The faster tone starts
+with amplitude two,
+
+00:00:55.360 --> 00:00:59.600
+so it comes out with amplitude
+one half and a quarter cycle of lag.
+
+00:01:03.760 --> 00:01:05.200
+Add the two responses.
+
+00:01:05.200 --> 00:01:07.760
+The first part of y of t is two
+
+00:01:07.760 --> 00:01:11.920
+cosine of the quantity
+two t minus pi over four.
+
+00:01:12.440 --> 00:01:15.560
+To that we add one half
+cosine of the quantity
+
+00:01:15.560 --> 00:01:18.840
+six t minus pi over two.
+Here's the sum.
+
+00:01:19.360 --> 00:01:22.560
+The filter changed both
+amplitudes and phases.
+
+00:01:22.560 --> 00:01:27.040
+Each tone still completes exactly
+the same number of cycles per second.

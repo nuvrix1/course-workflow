@@ -1,0 +1,195 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.272
+Return to the motor.
+
+00:00:02.272 --> 00:00:06.313
+Its possible displacements
+are minus two, zero and two.
+
+00:00:06.313 --> 00:00:10.879
+Suppose we want an average
+step of one unit to the right.
+
+00:00:10.879 --> 00:00:13.382
+Could the variance be zero?
+
+00:00:19.450 --> 00:00:23.566
+Zero variance would put every
+step exactly at the mean.
+
+00:00:23.566 --> 00:00:25.990
+A step of one is unavailable.
+
+00:00:25.990 --> 00:00:30.302
+Let's work out just how
+small the variance can get.
+
+00:00:33.050 --> 00:00:36.653
+Call the right and left
+probabilities r and l.
+
+00:00:36.653 --> 00:00:38.396
+For a mean of one,
+
+00:00:38.396 --> 00:00:40.640
+r exceeds l by one half.
+
+00:00:40.640 --> 00:00:44.588
+The second moment is four
+times the chance of moving,
+
+00:00:44.588 --> 00:00:46.722
+whichever way we move.
+
+00:00:49.450 --> 00:00:53.536
+To minimize that chance,
+put no mass on left steps.
+
+00:00:53.536 --> 00:00:57.400
+Half the steps go right
+and the rest stay still.
+
+00:00:57.400 --> 00:00:59.491
+The second moment is two.
+
+00:00:59.491 --> 00:01:02.443
+Subtract the square of the mean
+and the
+
+00:01:02.443 --> 00:01:04.172
+variance is one.
+
+00:01:06.900 --> 00:01:09.618
+At the other extreme, always move.
+
+00:01:09.618 --> 00:01:14.145
+Three quarters of the steps go right,
+one quarter go left.
+
+00:01:14.145 --> 00:01:16.072
+We keep the same mean,
+
+00:01:16.072 --> 00:01:19.164
+while the second moment
+reaches four and the
+
+00:01:19.164 --> 00:01:21.145
+variance reaches three.
+
+00:01:23.900 --> 00:01:26.843
+Watch what happens
+when we shift probability
+
+00:01:26.843 --> 00:01:30.041
+from zero to both
+ends in equal amounts.
+
+00:01:30.041 --> 00:01:31.799
+The mean stays fixed.
+
+00:01:31.799 --> 00:01:35.733
+Every variance between one
+and three is attainable.
+
+00:01:38.500 --> 00:01:40.483
+Now let the mean vary.
+
+00:01:40.483 --> 00:01:43.108
+Each step to the right adds two,
+
+00:01:43.108 --> 00:01:46.346
+and each step to the left
+subtracts two.
+
+00:01:46.346 --> 00:01:50.747
+So the mean is twice the difference
+of the two probabilities.
+
+00:01:50.747 --> 00:01:52.122
+The second moment
+
+00:01:52.122 --> 00:01:54.097
+is four times their sum.
+
+00:01:54.097 --> 00:01:58.256
+Can the sum be smaller than
+the absolute difference?
+
+00:02:04.300 --> 00:02:07.105
+No. Both probabilities
+are nonnegative.
+
+00:02:07.105 --> 00:02:08.725
+Twice the absolute mean
+
+00:02:08.725 --> 00:02:11.473
+is four times the absolute difference.
+
+00:02:11.473 --> 00:02:14.170
+That's at most four times the sum,
+
+00:02:14.170 --> 00:02:16.333
+which is the second moment.
+
+00:02:16.333 --> 00:02:18.691
+Equality holds if the motor moves
+
+00:02:18.691 --> 00:02:21.860
+in only one direction or stays put.
+
+00:02:24.600 --> 00:02:27.627
+The lower edge,
+twice the absolute mean,
+
+00:02:27.627 --> 00:02:30.600
+comes from using
+at most one direction.
+
+00:02:30.600 --> 00:02:32.553
+The second moment can reach
+
+00:02:32.553 --> 00:02:34.680
+four by moving every time.
+
+00:02:34.680 --> 00:02:37.479
+Shifting mass equally
+to both ends fills
+
+00:02:37.479 --> 00:02:40.198
+the triangle between those edges.
+
+00:02:42.950 --> 00:02:45.638
+For variance,
+lower each vertical slice
+
+00:02:45.638 --> 00:02:47.712
+by the square of its own
+
+00:02:47.712 --> 00:02:51.332
+mean. Subtract
+that square from the lower edge.
+
+00:02:51.332 --> 00:02:55.448
+Subtract it from the second moment
+to get the variance.
+
+00:02:55.448 --> 00:02:58.682
+Subtract it from four
+for the upper edge.
+
+00:02:58.682 --> 00:03:03.702
+At the two extreme means,
+why do both edges meet at zero?
+
+00:03:09.750 --> 00:03:13.398
+A mean of two forces
+every step to be two.
+
+00:03:13.398 --> 00:03:17.856
+A mean of minus two forces
+every step to be minus two.
+
+00:03:17.856 --> 00:03:22.273
+With only one possible value left,
+there's no variation.

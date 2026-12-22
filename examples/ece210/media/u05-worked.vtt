@@ -1,0 +1,140 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:03.440
+This capacitor starts at two volts
+
+00:00:03.440 --> 00:00:06.800
+and has a time constant
+of one quarter of a second.
+
+00:00:07.244 --> 00:00:11.345
+For time greater than or equal to zero
+the source supplies six
+
+00:00:11.345 --> 00:00:15.112
+times e to the minus t volts,
+with time in seconds.
+
+00:00:16.089 --> 00:00:18.644
+We want the complete
+capacitor voltage.
+
+00:00:18.644 --> 00:00:20.837
+Even though the source is falling,
+
+00:00:20.837 --> 00:00:23.226
+which way should
+the voltage move at first?
+
+00:00:27.598 --> 00:00:30.554
+The source starts four volts
+above the capacitor,
+
+00:00:30.554 --> 00:00:32.794
+so the current initially charges it.
+
+00:00:33.154 --> 00:00:36.354
+Adding the resistor
+and capacitor drops in volts
+
+00:00:36.354 --> 00:00:39.154
+gives one quarter
+times the derivative of v,
+
+00:00:39.154 --> 00:00:42.914
+plus v, equals six
+times e to the minus t.
+
+00:00:43.594 --> 00:00:46.954
+The initial condition
+is v of zero equals two.
+
+00:00:50.600 --> 00:00:54.200
+Because differentiating
+an exponential preserves its shape,
+
+00:00:54.200 --> 00:00:58.760
+try a particular solution
+of A times e to the minus t.
+
+00:00:59.120 --> 00:01:02.960
+Its derivative is the same
+expression with a minus sign.
+
+00:01:02.960 --> 00:01:07.040
+Substitute both terms and divide
+out the common exponential.
+
+00:01:07.727 --> 00:01:11.650
+We're left with negative A over four
+plus A equals six.
+
+00:01:11.650 --> 00:01:14.919
+Three quarters of A is six,
+so A is eight.
+
+00:01:18.440 --> 00:01:21.456
+Eight times e to the minus t
+solves the equation
+
+00:01:21.456 --> 00:01:23.403
+but starts at eight volts.
+
+00:01:23.403 --> 00:01:25.446
+We need it to start at two.
+
+00:01:26.046 --> 00:01:29.566
+The natural response
+has a quarter second time constant,
+
+00:01:29.566 --> 00:01:32.046
+so its exponent is negative four t.
+
+00:01:32.406 --> 00:01:36.730
+That gives v of t equals eight
+times e to the minus t
+
+00:01:36.730 --> 00:01:39.930
+plus K times e to the minus four t.
+
+00:01:43.600 --> 00:01:47.040
+At time zero both
+exponentials are one.
+
+00:01:47.040 --> 00:01:50.400
+Our initial condition gives
+two equals eight plus K.
+
+00:01:51.000 --> 00:01:53.080
+So K is negative six.
+
+00:01:53.080 --> 00:01:56.120
+The natural term removes
+six volts at the start,
+
+00:01:56.120 --> 00:01:59.160
+then decays more
+quickly than the particular solution.
+
+00:02:02.280 --> 00:02:06.629
+Our capacitor voltage is eight
+times e to the minus t,
+
+00:02:06.629 --> 00:02:09.938
+minus six
+times e to the minus four t volts,
+
+00:02:09.938 --> 00:02:12.207
+for t greater than or equal to zero.
+
+00:02:12.647 --> 00:02:16.567
+It starts at two volts
+and initially rises, as predicted.
+
+00:02:16.567 --> 00:02:19.287
+Once it catches the source,
+the current reverses
+
+00:02:19.287 --> 00:02:21.927
+and both voltages
+eventually approach zero.

@@ -1,0 +1,62 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.688
+A transmitter sends
+two copies of a file,
+
+00:00:03.688 --> 00:00:06.589
+one on each of two independent links.
+
+00:00:06.589 --> 00:00:11.036
+Each link delivers its copy
+with probability three quarters.
+
+00:00:13.800 --> 00:00:18.807
+The receiver logs a file only
+if at least one copy gets through.
+
+00:00:18.807 --> 00:00:21.063
+For every file on the list,
+
+00:00:21.063 --> 00:00:24.079
+the log shows which links delivered.
+
+00:00:26.850 --> 00:00:29.130
+Pick a file from the log.
+
+00:00:29.130 --> 00:00:32.781
+If the first copy arrived,
+does that make delivery
+
+00:00:32.781 --> 00:00:35.181
+of the second copy more likely,
+
+00:00:35.181 --> 00:00:37.942
+less likely, or equally likely?
+
+00:00:44.000 --> 00:00:48.188
+Last time we grouped outcomes
+by the value they produced.
+
+00:00:48.188 --> 00:00:51.824
+Now we'll remove outcomes
+inconsistent with an observation
+
+00:00:51.824 --> 00:00:55.614
+and recompute the weights
+of those that remain.
+
+00:00:58.350 --> 00:01:01.575
+We'll test independence
+in that smaller space.
+
+00:01:01.575 --> 00:01:04.371
+Then we'll look
+at repeated transmissions,
+
+00:01:04.371 --> 00:01:08.094
+first counting successes
+in a fixed number of tries,
+
+00:01:08.094 --> 00:01:11.182
+and then counting tries until success.

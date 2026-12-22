@@ -1,0 +1,111 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.990
+Now the receiver reports attempts
+until a packet arrives intact.
+
+00:00:04.990 --> 00:00:08.662
+Each independent attempt succeeds
+with probability one half
+
+00:00:08.662 --> 00:00:12.712
+for the new source,
+one eighth for the old source.
+
+00:00:12.712 --> 00:00:15.917
+Which source does a long wait favor?
+
+00:00:21.450 --> 00:00:24.126
+Every failure favors the old source.
+
+00:00:24.126 --> 00:00:26.847
+Look at a wait of four attempts.
+
+00:00:26.847 --> 00:00:29.298
+Three failures precede one success.
+
+00:00:29.298 --> 00:00:30.984
+Compare new to old.
+
+00:00:30.984 --> 00:00:32.608
+For the success divide
+
+00:00:32.608 --> 00:00:35.217
+one half by one eighth. We get
+
+00:00:35.217 --> 00:00:37.492
+four. For each failure divide
+
+00:00:37.492 --> 00:00:40.209
+one half by seven eighths. We get
+
+00:00:40.209 --> 00:00:41.919
+four sevenths.
+
+00:00:44.250 --> 00:00:49.064
+Now let the first success come on
+any positive integer attempt y.
+
+00:00:49.064 --> 00:00:50.868
+The likelihood ratio starts
+
+00:00:50.868 --> 00:00:53.035
+with four for the success.
+
+00:00:53.035 --> 00:00:56.661
+Multiply by four sevenths
+for each preceding failure.
+
+00:00:56.661 --> 00:00:59.157
+There are y minus one failures.
+
+00:00:59.157 --> 00:01:03.730
+How many waits favor the new
+source over the old one?
+
+00:01:09.300 --> 00:01:11.499
+Compare each ratio with one.
+
+00:01:11.499 --> 00:01:14.292
+At the first attempt we have four.
+
+00:01:14.292 --> 00:01:17.307
+At the second, about two point three.
+
+00:01:17.307 --> 00:01:20.286
+At the third, about one point three.
+
+00:01:20.286 --> 00:01:23.157
+At the fourth, we drop below one.
+
+00:01:23.157 --> 00:01:26.310
+Each extra failure keeps
+reducing the ratio.
+
+00:01:26.310 --> 00:01:31.162
+Maximum likelihood chooses new
+for the first three possible waits.
+
+00:01:33.700 --> 00:01:36.562
+Suppose we repeat
+this experiment independently
+
+00:01:36.562 --> 00:01:39.751
+with the same source
+and success probability.
+
+00:01:39.751 --> 00:01:43.489
+Multiply the likelihood ratios
+for the different waits.
+
+00:01:43.489 --> 00:01:46.759
+Taking logs turns
+that product into a sum.
+
+00:01:46.759 --> 00:01:49.615
+Group identical readings
+by their counts.
+
+00:01:49.615 --> 00:01:53.477
+Changing the order alone
+cannot change the total.

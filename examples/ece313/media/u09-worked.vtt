@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.574
+A packet spends X
+milliseconds in a queue
+
+00:00:03.574 --> 00:00:06.178
+and Y milliseconds at a processor.
+
+00:00:06.178 --> 00:00:09.925
+It must finish within
+one and a half milliseconds.
+
+00:00:09.925 --> 00:00:13.166
+How often will it miss that deadline?
+
+00:00:19.200 --> 00:00:22.731
+We have a model for the two
+delays together.
+
+00:00:22.731 --> 00:00:24.300
+Both are nonnegative.
+
+00:00:24.300 --> 00:00:27.942
+Since processing uses twice
+the budget per millisecond,
+
+00:00:27.942 --> 00:00:31.120
+X plus twice Y is at most two.
+
+00:00:33.850 --> 00:00:36.787
+Take a uniform point in this triangle.
+
+00:00:36.787 --> 00:00:39.823
+Its base is two, its height is one,
+
+00:00:39.823 --> 00:00:41.698
+so its area is one.
+
+00:00:41.698 --> 00:00:45.899
+The joint density is one inside,
+and zero outside.
+
+00:00:48.650 --> 00:00:51.788
+The total delay, S, is X plus Y.
+
+00:00:51.788 --> 00:00:55.214
+The processor alone can use
+just one millisecond,
+
+00:00:55.214 --> 00:00:57.530
+but the queue can use two.
+
+00:00:57.530 --> 00:01:02.211
+Where would you expect
+the density of the total to peak?
+
+00:01:08.250 --> 00:01:12.294
+Slide the line of constant
+total out from the origin.
+
+00:01:12.294 --> 00:01:14.268
+Watch its horizontal width.
+
+00:01:14.268 --> 00:01:17.943
+It grows until the line
+passes the upper corner.
+
+00:01:17.943 --> 00:01:22.396
+After that, the sloping boundary
+starts cutting it short.
+
+00:01:25.150 --> 00:01:27.196
+Why measure horizontal width?
+
+00:01:27.196 --> 00:01:29.656
+Increase the total a tiny bit.
+
+00:01:29.656 --> 00:01:31.975
+At each fixed horizontal position,
+
+00:01:31.975 --> 00:01:36.127
+the thin band has that same
+increase in vertical height.
+
+00:01:36.127 --> 00:01:39.260
+So we integrate with respect to X.
+
+00:01:42.000 --> 00:01:44.199
+Let's find the exact limits.
+
+00:01:44.199 --> 00:01:46.239
+On a line of total s,
+
+00:01:46.239 --> 00:01:48.114
+y equals s minus x.
+
+00:01:48.114 --> 00:01:50.874
+Since neither coordinate
+can be negative,
+
+00:01:50.874 --> 00:01:54.052
+x runs from zero to at most s.
+
+00:01:56.800 --> 00:01:58.558
+Check the budget too.
+
+00:01:58.558 --> 00:02:00.023
+Substitute for y.
+
+00:02:00.023 --> 00:02:03.491
+We get x plus twice
+the quantity s minus x,
+
+00:02:03.491 --> 00:02:04.896
+at most two.
+
+00:02:04.896 --> 00:02:09.062
+This simplifies to two
+s minus x, at most two.
+
+00:02:11.800 --> 00:02:15.376
+Move x to the right
+and two to the left.
+
+00:02:15.376 --> 00:02:17.467
+That gives a lower bound.
+
+00:02:17.467 --> 00:02:19.096
+X must be at least
+
+00:02:19.096 --> 00:02:20.714
+two s minus two.
+
+00:02:20.714 --> 00:02:25.400
+Which lower bound wins
+at a total of one and a half?
+
+00:02:31.450 --> 00:02:35.098
+Two times one and a half
+minus two is one.
+
+00:02:35.098 --> 00:02:38.366
+So x runs from one to one and a half.
+
+00:02:38.366 --> 00:02:39.637
+That width of
+
+00:02:39.637 --> 00:02:42.097
+one half is the density there.
+
+00:02:42.097 --> 00:02:45.932
+We still need an area
+to get a probability.
+
+00:02:48.700 --> 00:02:50.566
+Build the whole density.
+
+00:02:50.566 --> 00:02:52.858
+For totals from zero to one,
+
+00:02:52.858 --> 00:02:55.570
+the extra lower bound is nonpositive.
+
+00:02:55.570 --> 00:02:58.528
+Integrate one from zero to s, and we
+
+00:02:58.528 --> 00:03:00.238
+get s.
+
+00:03:02.450 --> 00:03:04.706
+For totals from one to two,
+
+00:03:04.706 --> 00:03:07.531
+subtract the new lower limit from s.
+
+00:03:07.531 --> 00:03:08.939
+The density is s
+
+00:03:08.939 --> 00:03:11.672
+minus the quantity two s minus two,
+
+00:03:11.672 --> 00:03:13.214
+or two minus s.
+
+00:03:13.214 --> 00:03:16.041
+Outside these intervals it vanishes.
+
+00:03:18.800 --> 00:03:23.117
+The density makes a triangle
+with base two and height one,
+
+00:03:23.117 --> 00:03:25.208
+so its total area checks.
+
+00:03:25.208 --> 00:03:29.547
+Which part of this triangle
+represents a missed deadline?
+
+00:03:35.600 --> 00:03:38.654
+Take the tail beyond one and a half.
+
+00:03:38.654 --> 00:03:41.780
+Its base and height are each one half.
+
+00:03:41.780 --> 00:03:44.394
+The probability
+of missing the deadline
+
+00:03:44.394 --> 00:03:46.460
+is one half times one half
+
+00:03:46.460 --> 00:03:48.014
+times one half, or
+
+00:03:48.014 --> 00:03:49.724
+one eighth.
+
+00:03:52.100 --> 00:03:56.585
+Can we see that one eighth
+directly in the original picture?
+
+00:03:56.585 --> 00:04:00.665
+The late packets occupy
+a small triangle at the right.
+
+00:04:00.665 --> 00:04:04.181
+Its base runs
+from one and a half to two,
+
+00:04:04.181 --> 00:04:06.873
+and its height is one half.
+
+00:04:09.600 --> 00:04:12.321
+That area is one eighth as well.
+
+00:04:12.321 --> 00:04:16.869
+The geometric shortcut works
+because the joint density is constant.
+
+00:04:16.869 --> 00:04:20.079
+For a varying density,
+keep the same limits
+
+00:04:20.079 --> 00:04:23.572
+but integrate the actual
+weight inside them.

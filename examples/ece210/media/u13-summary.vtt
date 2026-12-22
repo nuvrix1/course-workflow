@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:05.600
+How do we choose the region
+of convergence if there are two poles?
+
+00:00:05.960 --> 00:00:08.760
+Take a strictly proper
+rational transfer function
+
+00:00:08.760 --> 00:00:11.320
+with poles at minus four and plus one.
+
+00:00:11.840 --> 00:00:14.560
+The vertical lines
+through those poles divide
+
+00:00:14.560 --> 00:00:17.120
+the plane into three possible regions.
+
+00:00:20.200 --> 00:00:24.120
+For stability we need the region
+containing the imaginary axis,
+
+00:00:24.120 --> 00:00:26.120
+where the real part is zero.
+
+00:00:26.480 --> 00:00:28.520
+Only the middle strip works.
+
+00:00:28.520 --> 00:00:30.240
+The real part of s must be
+
+00:00:30.240 --> 00:00:33.324
+greater than minus four
+and less than one.
+
+00:00:33.764 --> 00:00:36.724
+That strip corresponds
+to an impulse response
+
+00:00:36.724 --> 00:00:39.204
+extending in both directions in time.
+
+00:00:42.520 --> 00:00:46.440
+Suppose instead we require
+a causal response,
+
+00:00:46.440 --> 00:00:49.160
+one that vanishes before time zero.
+
+00:00:49.948 --> 00:00:53.788
+Its region of convergence lies
+to the right of both poles,
+
+00:00:53.788 --> 00:00:56.791
+so the real part of s must exceed one.
+
+00:00:57.151 --> 00:00:59.551
+That excludes the imaginary axis.
+
+00:00:59.551 --> 00:01:02.991
+With these poles,
+the causal system is unstable.
+
+00:01:06.736 --> 00:01:09.376
+So far we’ve checked
+both directions in time.
+
+00:01:09.376 --> 00:01:12.847
+For switching circuits we use
+the one-sided Laplace transform.
+
+00:01:13.447 --> 00:01:16.247
+We start the integral at zero minus,
+
+00:01:16.247 --> 00:01:20.247
+just before time zero,
+so an impulse at zero counts.
+
+00:01:20.687 --> 00:01:23.967
+For a causal response
+this keeps the whole signal,
+
+00:01:23.967 --> 00:01:25.887
+including that impulse.

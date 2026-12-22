@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.232
+Two independent delivery
+times are uniform
+
+00:00:03.232 --> 00:00:05.467
+between zero and six minutes.
+
+00:00:05.467 --> 00:00:09.697
+A display only tells you
+the earlier time, two minutes.
+
+00:00:09.697 --> 00:00:12.757
+What time should you
+predict for the later
+
+00:00:12.757 --> 00:00:16.025
+delivery to minimize
+average squared error?
+
+00:00:21.550 --> 00:00:25.270
+Call the earlier time X
+and the later one Y.
+
+00:00:25.270 --> 00:00:28.531
+Sorting gives constant
+density over a triangle.
+
+00:00:28.531 --> 00:00:31.837
+Keep the vertical slice
+where X equals two.
+
+00:00:31.837 --> 00:00:35.996
+The remaining times are uniform
+between two and six.
+
+00:00:38.550 --> 00:00:42.096
+The expected value of Y
+given X equals two is
+
+00:00:42.096 --> 00:00:45.474
+four minutes.
+Moving the guess away from four
+
+00:00:45.474 --> 00:00:47.688
+adds the square of that shift
+
+00:00:47.688 --> 00:00:50.821
+to the average loss in this slice.
+
+00:00:53.350 --> 00:00:57.205
+Repeat for each earlier time x
+with positive density.
+
+00:00:57.205 --> 00:00:59.158
+The optimal prediction at x
+
+00:00:59.158 --> 00:01:02.798
+is the expected value
+of Y given X equals x.
+
+00:01:02.798 --> 00:01:04.173
+Here the midpoint
+
+00:01:04.173 --> 00:01:06.390
+is the sum of x and six,
+
+00:01:06.390 --> 00:01:07.823
+divided by two.
+
+00:01:07.823 --> 00:01:11.726
+It moves halfway as fast
+as the observed time.
+
+00:01:14.300 --> 00:01:16.940
+Each slice leaves its own variance.
+
+00:01:16.940 --> 00:01:19.041
+The minimum mean squared error
+
+00:01:19.041 --> 00:01:22.892
+equals the expected
+conditional variance of Y given X.
+
+00:01:22.892 --> 00:01:26.261
+Average using the distribution
+of the observation.
+
+00:01:26.261 --> 00:01:29.196
+Narrower slices leave
+less uncertainty.
+
+00:01:31.750 --> 00:01:36.466
+If the display goes dark,
+all we can choose is a constant.
+
+00:01:36.466 --> 00:01:38.926
+Predict the overall mean of Y.
+
+00:01:38.926 --> 00:01:43.859
+The resulting mean squared error
+equals the full variance of Y.

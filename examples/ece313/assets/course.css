@@ -1,0 +1,230 @@
+@font-face {
+  font-family:Nunito;
+  font-weight:200 1000;
+  font-display:swap;
+  src:url("nunito.woff2") format("woff2");
+}
+:root {
+  --blue:#006fbe; --edge:#dce2e7; --bar:#f6f6f6; --tab:#1469ce;
+  --rail:150px; --paper:100%; --offset:0px;
+  font-size:16px;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p,ol {margin:0;padding:0}
+body {
+  color:#212529; background:white; font:14px/20px Nunito,Arial,sans-serif;
+  display:flex; flex-direction:column; min-height:100vh;
+}
+.wrap {width:100%;max-width:var(--paper);margin-inline:auto;padding-inline:12px}
+@media(min-width:576px) {:root {--paper:540px}}
+@media(min-width:768px) {:root {--paper:720px;--rail:200px;--offset:24px}}
+@media(min-width:992px) {:root {--paper:960px;--rail:260px}}
+@media(min-width:1200px) {:root {--paper:1140px;--rail:300px}}
+@media(min-width:1400px) {:root {--paper:1320px}}
+a {color:var(--blue);text-decoration:none}
+a:hover, .stages [aria-current] {text-decoration:underline}
+button, input, textarea, select {font:inherit;color:inherit}
+button {padding:0;border:0;background:transparent}
+button, summary {cursor:pointer}
+:focus-visible {outline:2px solid #0264ca;outline-offset:2px}
+[tabindex="-1"]:focus {outline:none}
+.skip {position:fixed;z-index:12;background:white;padding:10px;transform:translateY(-150%)}
+.skip:focus {transform:none}
+footer {margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;
+  color:#5a6976;font-size:12px;line-height:18px;gap:4px 18px;padding-block:40px 16px}
+footer a {color:#376888}
+
+/* Course outline */
+.home {padding-top:16px;padding-right:calc(12px + var(--offset))}
+.toolbar {display:flex;align-items:center;flex-wrap:wrap;min-height:29.5px}
+.toolbar button {font:13px/19.5px Verdana,sans-serif;color:var(--blue);padding:5px}
+.toolbar button:hover {text-decoration:underline}
+.toolbar button::before {
+  display:inline-grid;place-content:center;vertical-align:1px;
+  border-radius:50%;border:1px solid currentColor;width:11px;height:11px;
+  margin-right:4px;font:12px/11px Arial,sans-serif;content:"+"}
+#close::before {content:"−"}
+.toolbar h1 {margin-inline-start:auto;font:600 13px/20px Nunito,sans-serif;color:#486578}
+.continue {display:block;width:fit-content;padding:4px 5px 8px;font-size:13px}
+#catalog, #topics {border:1px solid var(--edge);border-radius:6px;box-shadow:0 2px 4px #0001;overflow:hidden}
+#catalog summary {list-style:none}
+#catalog summary::-webkit-details-marker {display:none}
+#catalog > details+details {border-top:1px solid var(--edge)}
+#catalog > details > summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:52px;padding:12px 20px;background:var(--bar);font-size:16px;font-weight:400;
+}
+#catalog > details > summary::after {
+  content:"";width:10px;height:10px;border:solid #444;border-width:0 1.4px 1.4px 0;
+  transform:translate(-4px,-2px) rotate(45deg);flex:none;
+}
+#catalog > details[open] > summary::after {transform:translate(-4px,3px) rotate(225deg)}
+#catalog > details[open] > summary {border-bottom:1px solid var(--edge)}
+#catalog > details > summary:hover {background:#eef1f3}
+#catalog > details > div {padding:10px 20px 4px;font-size:13px;line-height:19.5px}
+#catalog details[id] {margin-bottom:4px}
+#catalog details[id][open] {margin-bottom:6px}
+#catalog .unit {padding:6px 11px;display:flex;justify-content:space-between;border-radius:5px;gap:8px}
+#catalog .unit:hover {background:#eef2f5}
+#catalog details[open] > .unit {background:#566f80;color:white;border-radius:5px 5px 0 0}
+#catalog details[open] > .unit::after {content:"×";font:18px/19px Arial,sans-serif}
+#catalog nav {background:#f8f8f8;border:1px solid #ccc;border-top:0;border-radius:0 0 5px 5px;padding:7px 23px 9px}
+#catalog nav a {display:block;padding-block:4px}
+@media (max-width:767.98px) {
+  .toolbar h1 {display:none}
+}
+
+/* Unit navigation */
+.reader {display:grid;grid-template-columns:minmax(0,1fr) var(--rail);column-gap:24px;align-items:start}
+.reader main {min-width:0}
+.top {display:flex;align-items:start;justify-content:space-between;padding-top:4px;min-height:30.4px}
+.switch {display:flex;align-items:center;position:relative;padding-left:3px;font-size:12px;line-height:18px;min-height:26px}
+.switch:hover, .switch:focus-within {background:#f5f5f5;box-shadow:0 0 0 3px #f5f5f5,0 0 0 4px #aaa;border-radius:3px}
+.stages {color:var(--blue)}
+.stages a {white-space:nowrap}
+.outline {color:#171d22;font-weight:700}
+.outline::after {content:":"}
+.switch button {width:26px;flex:none;height:26px;margin-left:4px;border:1px solid transparent;border-radius:3px}
+.switch button::after {content:"";display:inline-block;border:3px solid transparent;border-top-color:currentColor}
+.switch button:hover, .switch button[aria-expanded=true] {border-color:#aaa;background:#ddd}
+#assignments {
+  position:absolute;z-index:6;right:0;top:calc(100% + 2px);width:258px;max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 64px);overflow:auto;overscroll-behavior:contain;
+  background:white;border:1px solid #ccc;border-radius:5px;padding:4px 9px;line-height:20px;
+}
+#assignments > a, #assignments h2 {display:block;padding:6px 11px;font-size:16px;color:inherit}
+#assignments h2 {font-size:14px;color:#505960}
+#assignments section div:hover {background:#f2f5f8}
+.menu,#topics .dismiss {display:none}
+.reader h1 {margin:12px 0 44px;font-size:20px;font-weight:400;line-height:30px}
+.badge {display:inline-block;vertical-align:2px;margin-right:7px;color:white;background:#007ac3;
+  border-radius:4px;font-size:14px;line-height:21px;padding:0 8px}
+[data-stage=checkpoint] .badge {background:#28843b}
+[data-stage=homework] .badge {background:#bf2626}
+[data-stage=notes] .badge {background:#566f80}
+#back,#review-return {display:block;width:fit-content;margin:-8px 0 28px;font-size:16px;line-height:24px}
+#review-return {margin:-30px 0 6px;font-size:14px}
+#back:not([hidden]) + #review-return {margin-top:-26px}
+article {overflow-wrap:anywhere;display:flow-root}
+.activity, article, .worksheet a {scroll-margin-top:20rem}
+article[data-stage=notes]:not(#topic-1) {scroll-margin-top:12px}
+article h2 {font-size:14px;line-height:20px;font-weight:750;border-bottom:1px solid var(--tab)}
+article h2 > span {
+  display:inline-block;vertical-align:bottom;background:#ddd;border:1px solid var(--tab);
+  border-bottom:0;border-radius:6px 6px 0 0;padding:6px 10px;color:black;
+}
+.film {margin:10px auto 0;max-width:max(480px,calc((100vh - 202px) * 4 / 3))}
+.step,.practice-links {display:flex;align-items:baseline;gap:4px;margin-top:15px}
+.film + .board + .step {margin-top:10px}
+.step {align-items:flex-start;background:#f1f1f1;border:1px solid #ccc;padding:10px}
+.step span:first-child {font-size:13px;line-height:19.5px;margin-right:auto}
+.step b {font-size:14px}
+.step b::before {content:":";margin-left:-.2em;margin-right:.25em;font-weight:400}
+.step .prev, .step .next, .practice-links a:last-child, #print, .seek {
+  border-radius:4px;border:1px solid #6c757d;background:#efefef;color:inherit;
+  padding:4px 8px;line-height:21px;white-space:nowrap;
+}
+.step .prev:disabled {color:#636b72;border-color:#838a90;cursor:default}
+.worksheet {margin-top:8px;font-size:13px}
+.step a:hover,.practice-links a:last-child:hover,#print:hover,.seek:not(:disabled):hover {
+  background:#6c757d;color:white;text-decoration:none;
+}
+.practice-links {justify-content:space-between;clear:both}
+.tools {float:right;font-size:13px;margin-top:8px}
+.tools label {display:flex;align-items:center;gap:6px;cursor:pointer}
+.tools input {margin:0}
+.transcript {margin-top:8px;font-size:13px}
+.transcript summary {color:var(--blue);width:fit-content}
+.transcript > a {display:inline-block;margin-top:8px}
+.transcript ol {list-style:none;clear:both;font-size:14px}
+.transcript li {display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;
+  padding:14px 6px;border-bottom:1px solid var(--edge)}
+.transcript li.current {background:#f1f6fb}
+.seek {font-variant-numeric:tabular-nums;font-size:13px}
+.math {overflow-x:auto;max-width:100%;display:flex;align-items:center;flex-wrap:wrap;gap:1.2em;
+  margin-block:9px;padding-block:5px;font-size:16px}
+math {font-family:"Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math}
+.katex {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+article[data-stage=notes] {font-size:16px;line-height:24px}
+article[data-stage=notes] p {margin-top:12px}
+.note {margin:18px 0 14px}
+article[data-stage=notes] + article {margin-top:28px}
+body:is([data-stage=notes],.printing) .reader {display:block}
+.figure {cursor:zoom-in}
+#zoom {border:0;border-radius:6px;padding:36px 18px 18px;width:min(94vw,1100px);max-width:none;max-height:95dvh}
+#zoom::backdrop {background:#0009}
+#zoom img {display:block;width:100%;max-height:calc(95dvh - 58px);object-fit:contain}
+.dismiss {color:#343a40;font-size:32px;line-height:32px;min-width:32px}
+#zoom .dismiss {position:absolute;right:3px;top:3px}
+body:has(#zoom[open]) {overflow:hidden}
+
+/* Slide and problem lists */
+#topics {margin-top:16px;background:white}
+#topics .heading {background:var(--bar);border-bottom:1px solid var(--edge);padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;min-height:57px}
+#topics h2 {font-size:16px;line-height:24px;font-weight:400}
+#topics .print-link {display:block;border-bottom:1px solid #ddd;margin:4px 4px 0;padding:6px 20px}
+.items {padding:5px 14px 20px}
+[data-list=prelecture] .items {padding-top:20px}
+.items a {
+  display:block;position:relative;color:inherit;overflow-wrap:anywhere;
+  padding:9px 10px;border:1px solid transparent;border-radius:5px;font-size:12px;line-height:15px;
+}
+.items a:hover {background:#f1f4f7;text-decoration:none}
+.items a b {display:block;color:#246998;font-size:14px;line-height:16.5px}
+.items a[aria-current] {background:#ddd;border-color:var(--tab)}
+.items a:not([aria-current]):not(:has(+ [aria-current]))::after {
+  content:"";position:absolute;height:1px;background:#ddd;inset:auto 10px -1px;
+}
+.items a.complete b::after {content:" ✓";color:#1c7335}
+[data-list=prelecture] .items a {display:flex;align-items:flex-start;gap:6px;padding-block:8px}
+[data-list=prelecture] .items b {font-size:13px;line-height:20px}
+.thumb {padding:4px;border:1px solid #ccc;background:white}
+.thumb img {display:block}
+.question-mark {display:grid;width:50px;height:38px;place-items:center;font-size:26px;color:white;
+  background:linear-gradient(24deg,#931b22 0 45%,#b8585a 46% 100%)}
+@media (min-width:576px) and (max-width:767.98px) {
+  [data-list=prelecture] .items a {flex-direction:column;gap:0}
+}
+@media (max-width:575.98px) {
+  .reader {display:block}
+  .menu {display:block;margin:6px 0 0 4px;transform:translateY(6px);color:var(--blue);padding:4px 1px;line-height:12px}
+  #topics {display:none;position:fixed;inset:0;z-index:10;overflow:auto;overscroll-behavior:contain;
+    margin:0;scroll-padding-top:57px}
+  #topics.open, #topics .dismiss {display:block}
+  #topics .heading {position:sticky;top:0;z-index:1;padding-right:16px}
+  body:has(#topics.open) {overflow:hidden}
+  #assignments {right:auto;left:0}
+}
+@media (max-width:375px) {
+  .switch {padding-block:4px}
+  .transcript li {padding-inline:0;gap:6px}
+}
+
+/* Printable assignments */
+#print-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:13px 0 16px;font-size:13px}
+#print {font-size:14px}
+.board {display:none;width:100%;max-width:600px;height:auto;margin:12px auto}
+.printing .board {display:block}
+.printing :is(.step,.worksheet,.practice-links,.tools,.seek,.film,.transcript summary,.transcript > a) {display:none}
+.printing .transcript ol {padding-left:32px;list-style:decimal;font-size:16px;line-height:24px}
+.printing .transcript li {display:list-item;padding:0;border:none;margin-top:16px;background:transparent;break-inside:avoid}
+.printing .transcript li strong {font-weight:400}
+.printing .transcript .math:empty {display:none}
+.printing article + article {margin-top:28px}
+@media print {
+  .top,#back,#review-return,#topics,.tools,.step,.worksheet,.practice-links,.film,.skip,#print-tools,.seek,.transcript summary,.transcript > a {display:none!important}
+  .wrap {max-width:none;padding:0}
+  body,.reader {display:block}
+  .board,.transcript li {display:block}
+  .board {max-height:55vh;object-fit:contain}
+  .badge {color:black;padding:0}
+  .reader h1 {margin:0 0 16px}
+  article h2 {break-after:avoid}
+  .math,.figure,.transcript li {break-inside:avoid}
+  footer {display:none}
+}
+.watch {margin-top:14px;font-size:14px}
+.practice-links {gap:16px;flex-wrap:wrap}
+@media print {.watch {display:none}}

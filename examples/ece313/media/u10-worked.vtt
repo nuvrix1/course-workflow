@@ -1,0 +1,262 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.063
+Two thermometers measure
+the same unknown temperature.
+
+00:00:04.063 --> 00:00:06.919
+The first reports
+twenty degrees Celsius.
+
+00:00:06.919 --> 00:00:10.630
+The second reports
+twenty six and a half degrees.
+
+00:00:10.630 --> 00:00:14.420
+Which number would you
+report as your estimate?
+
+00:00:20.450 --> 00:00:24.935
+Each reading is the true
+temperature plus a zero mean error.
+
+00:00:24.935 --> 00:00:26.909
+The errors are independent.
+
+00:00:26.909 --> 00:00:30.098
+The first has standard deviation
+two degrees.
+
+00:00:30.098 --> 00:00:33.735
+The second has standard deviation
+three degrees.
+
+00:00:36.500 --> 00:00:40.472
+We could keep the first
+reading or combine the two.
+
+00:00:40.472 --> 00:00:43.790
+In this case,
+would taking an ordinary average
+
+00:00:43.790 --> 00:00:46.950
+improve on the more
+precise thermometer?
+
+00:00:53.000 --> 00:00:54.624
+Give the first reading
+
+00:00:54.624 --> 00:00:58.229
+weight w, and the second
+weight one minus w.
+
+00:00:58.229 --> 00:01:00.557
+Since the weights add to one,
+
+00:01:00.557 --> 00:01:03.593
+the true temperature
+passes through unchanged.
+
+00:01:03.593 --> 00:01:06.537
+The remaining error has mean zero.
+
+00:01:09.300 --> 00:01:11.382
+Subtract the true temperature.
+
+00:01:11.382 --> 00:01:15.795
+The error is a weighted sum
+of the two measurement errors.
+
+00:01:15.795 --> 00:01:17.604
+Give the first weight w
+
+00:01:17.604 --> 00:01:20.397
+and the second weight one minus w.
+
+00:01:20.397 --> 00:01:23.238
+With zero bias, the mean squared error
+
+00:01:23.238 --> 00:01:25.966
+is the variance of this sum.
+
+00:01:28.700 --> 00:01:31.367
+Independence removes
+the covariance term.
+
+00:01:31.367 --> 00:01:35.546
+Square each weight and multiply
+by the corresponding variance.
+
+00:01:35.546 --> 00:01:38.479
+Two squared gives
+four times w squared.
+
+00:01:38.479 --> 00:01:39.886
+Three squared gives
+
+00:01:39.886 --> 00:01:44.082
+nine times the square of the quantity
+one minus w.
+
+00:01:46.850 --> 00:01:48.311
+Try equal weights.
+
+00:01:48.311 --> 00:01:50.879
+Four times one quarter gives one.
+
+00:01:50.879 --> 00:01:52.340
+Add nine quarters.
+
+00:01:52.340 --> 00:01:54.221
+The mean squared error is
+
+00:01:54.221 --> 00:01:56.897
+three and a quarter squared degrees.
+
+00:01:56.897 --> 00:02:01.379
+That beats using the first
+thermometer alone, with error four.
+
+00:02:01.379 --> 00:02:04.836
+Could adjusting
+the weights help even more?
+
+00:02:10.900 --> 00:02:14.021
+Differentiate the error
+with respect to w.
+
+00:02:14.021 --> 00:02:18.691
+We get eight w minus eighteen
+times the quantity one minus w.
+
+00:02:18.691 --> 00:02:21.050
+Set that equal to zero.
+
+00:02:23.800 --> 00:02:25.312
+Collect terms to get
+
+00:02:25.312 --> 00:02:27.808
+twenty six w equal to eighteen.
+
+00:02:27.808 --> 00:02:29.977
+The first thermometer gets weight
+
+00:02:29.977 --> 00:02:31.474
+nine over thirteen.
+
+00:02:31.474 --> 00:02:33.304
+The curve opens upward.
+
+00:02:33.304 --> 00:02:36.652
+Substituting both weights
+gives a minimum error of
+
+00:02:36.652 --> 00:02:38.863
+thirty six over thirteen, about
+
+00:02:38.863 --> 00:02:41.951
+two point seven seven squared degrees.
+
+00:02:44.700 --> 00:02:46.067
+Apply those weights
+
+00:02:46.067 --> 00:02:47.709
+to the two readings.
+
+00:02:47.709 --> 00:02:50.457
+Multiply twenty by nine over thirteen.
+
+00:02:50.457 --> 00:02:55.059
+Add four over thirteen
+times twenty six and a half. We get
+
+00:02:55.059 --> 00:02:56.556
+twenty two degrees.
+
+00:02:56.556 --> 00:03:00.679
+The estimate is closer
+to the more precise reading.
+
+00:03:03.450 --> 00:03:06.162
+Now change how the thermometers work.
+
+00:03:06.162 --> 00:03:08.592
+The second copies the first reading
+
+00:03:08.592 --> 00:03:11.655
+and adds an independent,
+zero mean error,
+
+00:03:11.655 --> 00:03:13.451
+D, of variance five.
+
+00:03:13.451 --> 00:03:14.867
+So its error V
+
+00:03:14.867 --> 00:03:17.148
+is the sum of U and D.
+
+00:03:17.148 --> 00:03:20.461
+Its total error
+variance is still nine.
+
+00:03:23.200 --> 00:03:27.973
+The two individual error variances
+are exactly what we started with.
+
+00:03:27.973 --> 00:03:33.050
+Should the second reading still
+get four thirteenths of the weight?
+
+00:03:39.100 --> 00:03:42.550
+Both readings now contain
+the same first error.
+
+00:03:42.550 --> 00:03:46.549
+Combining the readings leaves
+that entire error in place.
+
+00:03:46.549 --> 00:03:49.897
+The difference between the estimate
+and the target
+
+00:03:49.897 --> 00:03:54.071
+is U plus the quantity
+one minus w, times D.
+
+00:03:56.800 --> 00:03:59.018
+The mean square error is now
+
+00:03:59.018 --> 00:04:02.327
+four plus five
+times the square of the quantity
+
+00:04:02.327 --> 00:04:03.732
+one minus w.
+
+00:04:03.732 --> 00:04:08.623
+We minimize it by setting w
+equal to one and ignoring the copy.
+
+00:04:08.623 --> 00:04:11.683
+Even equal weights
+now do worse than using
+
+00:04:11.683 --> 00:04:13.889
+the first reading alone.
+
+00:04:16.650 --> 00:04:20.034
+Two readings can have the same
+individual precision
+
+00:04:20.034 --> 00:04:23.520
+as before yet give us
+less information together.
+
+00:04:23.520 --> 00:04:26.694
+To decide how much
+a second reading helps,
+
+00:04:26.694 --> 00:04:30.304
+ask which errors it
+shares with the first.

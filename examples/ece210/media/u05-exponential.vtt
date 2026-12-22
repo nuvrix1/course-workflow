@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.885 --> 00:00:03.608
+We saw that the capacitor
+starts discharging once
+
+00:00:03.608 --> 00:00:06.165
+its voltage rises above the source.
+
+00:00:06.165 --> 00:00:08.145
+Let's find exactly when they meet.
+
+00:00:08.665 --> 00:00:12.105
+The resistor current
+also charges the capacitor.
+
+00:00:12.105 --> 00:00:14.665
+Multiply that current
+by the resistance to get
+
+00:00:14.665 --> 00:00:16.665
+the voltage across the resistor.
+
+00:00:17.025 --> 00:00:21.105
+Adding the capacitor voltage gives
+us R C times the derivative of v
+
+00:00:21.105 --> 00:00:25.825
+with respect to time, plus v,
+equals the input f of t.
+
+00:00:29.160 --> 00:00:31.640
+Here R C is one second.
+
+00:00:31.640 --> 00:00:33.720
+Using seconds and volts,
+
+00:00:33.720 --> 00:00:38.040
+the derivative of v plus v
+equals four times e to the minus t.
+
+00:00:38.720 --> 00:00:40.640
+The capacitor starts uncharged,
+
+00:00:40.640 --> 00:00:43.120
+so v at zero equals zero.
+
+00:00:43.480 --> 00:00:47.411
+An ordinary multiple
+of that exponential won't work.
+
+00:00:47.411 --> 00:00:49.800
+Its derivative would
+cancel it on the left.
+
+00:00:53.440 --> 00:00:56.320
+Multiply both sides by e to the t.
+
+00:00:56.320 --> 00:01:00.000
+On the right,
+the exponentials cancel, leaving four.
+
+00:01:00.360 --> 00:01:03.778
+On the left we can use
+the product rule backwards.
+
+00:01:04.458 --> 00:01:07.978
+The equation becomes the derivative
+of e to the t times v,
+
+00:01:07.978 --> 00:01:10.538
+taken as a product, equals four.
+
+00:01:13.760 --> 00:01:15.691
+Integrate from zero to t.
+
+00:01:15.691 --> 00:01:17.886
+Since we started at zero volts,
+
+00:01:17.886 --> 00:01:20.608
+e to the t times v equals four t.
+
+00:01:21.063 --> 00:01:23.057
+Divide by e to the t.
+
+00:01:23.057 --> 00:01:27.900
+That gives v of t equals four
+t times e to the minus t.
+
+00:01:31.280 --> 00:01:34.240
+At the peak the capacitor
+current vanishes,
+
+00:01:34.240 --> 00:01:37.360
+so the capacitor voltage
+equals the source voltage.
+
+00:01:37.966 --> 00:01:41.167
+Set four t times e to the minus t
+
+00:01:41.167 --> 00:01:44.122
+equal to four times e to the minus t.
+
+00:01:44.482 --> 00:01:46.242
+Cancel the common factor.
+
+00:01:46.242 --> 00:01:50.002
+The curves meet at t
+equals one second,
+
+00:01:50.002 --> 00:01:52.002
+right where the slope changes sign.

@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.954
+Half our packets arrive uniformly
+between zero and two seconds.
+
+00:00:04.954 --> 00:00:07.189
+Half arrive at exactly three.
+
+00:00:07.189 --> 00:00:12.079
+A customer wants delays of at least
+three seconds counted as late.
+
+00:00:12.079 --> 00:00:16.904
+Can we just subtract the cumulative
+value at three from one?
+
+00:00:22.450 --> 00:00:24.649
+That would leave no packets.
+
+00:00:24.649 --> 00:00:29.278
+The solid dot at three includes
+the entire group arriving there.
+
+00:00:29.278 --> 00:00:31.867
+To keep them in the late group,
+
+00:00:31.867 --> 00:00:35.981
+remove only the packets
+finishing strictly before three.
+
+00:00:38.550 --> 00:00:41.169
+The probability of X at least three
+
+00:00:41.169 --> 00:00:46.221
+is one minus the left limit
+of F sub X at three. That leaves
+
+00:00:46.221 --> 00:00:48.753
+one half. Approach from the left
+
+00:00:48.753 --> 00:00:52.210
+to exclude equality
+from what you subtract.
+
+00:00:54.750 --> 00:00:56.196
+At any point x,
+
+00:00:56.196 --> 00:00:58.365
+the probability of exact equality
+
+00:00:58.365 --> 00:01:00.075
+is F sub X at x
+
+00:01:00.075 --> 00:01:01.833
+minus its left limit.
+
+00:01:01.833 --> 00:01:03.888
+This is the jump height.
+
+00:01:03.888 --> 00:01:07.606
+At a continuous point
+the difference is zero.
+
+00:01:10.150 --> 00:01:13.195
+Approach the jump
+from the right instead.
+
+00:01:13.195 --> 00:01:16.030
+The limiting height
+must equal the height
+
+00:01:16.030 --> 00:01:18.049
+of the solid dot there.
+
+00:01:18.049 --> 00:01:21.502
+A cumulative distribution function
+is right continuous,
+
+00:01:21.502 --> 00:01:24.853
+single valued, nondecreasing,
+and has limits zero
+
+00:01:24.853 --> 00:01:27.437
+and one at the two ends.

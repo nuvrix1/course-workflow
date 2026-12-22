@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:04.720
+Imagine cutting
+this input into very narrow strips.
+
+00:00:04.720 --> 00:00:07.120
+Pick one at a time we'll call tau.
+
+00:00:07.480 --> 00:00:11.160
+Its height is x of tau
+and its width is delta tau.
+
+00:00:11.160 --> 00:00:15.160
+Its area is approximately
+x of tau times delta tau.
+
+00:00:15.909 --> 00:00:18.829
+As we make the strip narrower,
+we can treat it
+
+00:00:18.829 --> 00:00:21.652
+as an impulse with that same area.
+
+00:00:25.080 --> 00:00:29.000
+Call the response
+to a unit impulse at zero, h of t.
+
+00:00:29.000 --> 00:00:31.160
+Here that response lasts one second.
+
+00:00:31.600 --> 00:00:34.080
+Our strip arrives at tau.
+
+00:00:34.080 --> 00:00:37.200
+Time invariance shifts
+the response by tau,
+
+00:00:37.200 --> 00:00:39.840
+and linearity scales it by the area.
+
+00:00:40.360 --> 00:00:43.000
+So this strip
+contributes approximately
+
+00:00:43.000 --> 00:00:45.960
+x of tau times h evaluated at t
+
+00:00:45.960 --> 00:00:48.520
+minus tau, times delta tau.
+
+00:00:52.280 --> 00:00:56.600
+Hold the observation time t fixed. Add
+the contributions from all the strips
+
+00:00:56.600 --> 00:00:59.080
+and let their widths approach zero.
+
+00:00:59.760 --> 00:01:01.440
+The sum becomes an integral.
+
+00:01:01.440 --> 00:01:05.600
+Y of t equals the integral
+from negative infinity
+
+00:01:05.600 --> 00:01:09.280
+to infinity of x of tau
+times h evaluated
+
+00:01:09.280 --> 00:01:11.600
+at t minus tau, d tau.
+
+00:01:12.120 --> 00:01:14.200
+This is the convolution integral.
+
+00:01:14.200 --> 00:01:17.126
+We're integrating
+over the input time tau.
+
+00:01:17.126 --> 00:01:19.960
+Which of those
+input times can actually contribute?
+
+00:01:24.240 --> 00:01:26.800
+Here h is one for the first second
+
+00:01:26.800 --> 00:01:29.600
+after an impulse and zero elsewhere.
+
+00:01:30.120 --> 00:01:34.040
+The time since our strip
+arrived is t minus tau.
+
+00:01:34.040 --> 00:01:37.000
+We need zero to be
+less than t minus tau,
+
+00:01:37.000 --> 00:01:39.880
+and t minus tau to be less than one.
+
+00:01:40.240 --> 00:01:41.770
+Solve for tau.
+
+00:01:41.770 --> 00:01:45.370
+It must be greater than t
+minus one and less than t.
+
+00:01:45.970 --> 00:01:48.210
+So our output is the signed area
+
+00:01:48.210 --> 00:01:51.090
+of the input over just
+the last second.
+
+00:01:51.090 --> 00:01:55.010
+Let's try a signal with both
+positive and negative parts.

@@ -1,0 +1,133 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.477
+Take two independent standard
+Gaussian signals A and B.
+
+00:00:04.477 --> 00:00:07.306
+One channel reports A plus twice B.
+
+00:00:07.306 --> 00:00:11.134
+A second reports three
+times A minus c times B.
+
+00:00:11.134 --> 00:00:15.626
+Can we choose c to make
+the channel outputs independent?
+
+00:00:21.700 --> 00:00:24.056
+Call the channels U and V.
+
+00:00:24.056 --> 00:00:26.340
+U equals A plus twice B.
+
+00:00:26.340 --> 00:00:29.206
+V equals three A minus c times B.
+
+00:00:29.206 --> 00:00:32.815
+Every linear combination
+of the two outputs is still
+
+00:00:32.815 --> 00:00:35.536
+a linear combination of A and B.
+
+00:00:35.536 --> 00:00:37.951
+The channels are jointly Gaussian.
+
+00:00:37.951 --> 00:00:41.372
+That's why zero
+covariance will be enough.
+
+00:00:44.100 --> 00:00:45.766
+Both means are zero,
+
+00:00:45.766 --> 00:00:48.069
+so compute the expected product.
+
+00:00:48.069 --> 00:00:50.094
+Multiplying the A terms gives
+
+00:00:50.094 --> 00:00:52.554
+three times the variance of A.
+
+00:00:52.554 --> 00:00:55.323
+The mixed products give six minus c,
+
+00:00:55.323 --> 00:00:58.152
+times the expectation of A times B.
+
+00:00:58.152 --> 00:00:59.560
+The B terms give
+
+00:00:59.560 --> 00:01:02.986
+minus twice c times the variance of B.
+
+00:01:05.750 --> 00:01:10.708
+The mixed term vanishes because
+A and B are independent and centered.
+
+00:01:10.708 --> 00:01:12.546
+Each variance is one.
+
+00:01:12.546 --> 00:01:15.085
+Setting three minus twice c to zero
+
+00:01:15.085 --> 00:01:16.493
+gives c equal to
+
+00:01:16.493 --> 00:01:18.203
+three halves.
+
+00:01:20.650 --> 00:01:25.207
+Suppose the second channel
+now reports the cube of its output.
+
+00:01:25.207 --> 00:01:27.928
+Does that value of c still work?
+
+00:01:27.928 --> 00:01:31.466
+And could some other
+value work as well?
+
+00:01:37.500 --> 00:01:42.156
+Independent inputs stay independent
+if we process each one separately.
+
+00:01:42.156 --> 00:01:44.925
+So whenever U and V are independent,
+
+00:01:44.925 --> 00:01:48.652
+U and the cube of V
+are independent too.
+
+00:01:51.400 --> 00:01:53.563
+Can we undo that operation?
+
+00:01:53.563 --> 00:01:57.652
+The cube function is one
+to one on the real line.
+
+00:01:57.652 --> 00:01:59.385
+We recover V by taking
+
+00:01:59.385 --> 00:02:00.782
+the cube root.
+
+00:02:00.782 --> 00:02:05.261
+Independence therefore also carries
+back to the original pair.
+
+00:02:08.000 --> 00:02:10.271
+That leaves only three halves.
+
+00:02:10.271 --> 00:02:14.090
+We used joint Gaussianity
+on the two linear outputs.
+
+00:02:14.090 --> 00:02:18.095
+After cubing, the second
+output is no longer Gaussian.
+
+00:02:18.095 --> 00:02:22.731
+A zero covariance test alone
+would need a new justification.

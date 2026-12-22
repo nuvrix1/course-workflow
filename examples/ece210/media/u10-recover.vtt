@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.894 --> 00:00:03.502
+We've seen how a mixer
+moves a message away
+
+00:00:03.502 --> 00:00:06.370
+from zero frequency.
+Let's bring it back.
+
+00:00:06.970 --> 00:00:09.450
+Our transmitted signal, m of t,
+
+00:00:09.450 --> 00:00:13.210
+equals the message x of t
+times cosine of two pi
+
+00:00:13.210 --> 00:00:15.770
+times the carrier frequency times t.
+
+00:00:16.290 --> 00:00:19.570
+At the receiver we multiply
+by the very same cosine,
+
+00:00:19.570 --> 00:00:22.290
+matched in both frequency and phase.
+
+00:00:25.800 --> 00:00:29.080
+Now the message multiplies
+a cosine squared.
+
+00:00:29.080 --> 00:00:30.840
+Use the double angle identity.
+
+00:00:31.360 --> 00:00:34.560
+The square of cosine theta
+equals one half
+
+00:00:34.560 --> 00:00:37.440
+plus one half cosine of twice theta.
+
+00:00:37.880 --> 00:00:41.080
+That first half gives us
+half the original message.
+
+00:00:41.080 --> 00:00:45.560
+The other half gives us copies
+around twice the carrier frequency.
+
+00:00:49.080 --> 00:00:52.520
+Suppose the message extends
+to B equals two kilohertz
+
+00:00:52.520 --> 00:00:55.720
+and the carrier frequency
+is ten kilohertz.
+
+00:00:56.080 --> 00:00:58.880
+The nearest edge
+of the high frequency copy
+
+00:00:58.880 --> 00:01:03.760
+is at twice the carrier frequency
+minus B, or eighteen kilohertz.
+
+00:01:04.360 --> 00:01:06.760
+So we have room to pass the message
+
+00:01:06.760 --> 00:01:09.480
+while rejecting
+the high frequency copies.
+
+00:01:12.760 --> 00:01:15.640
+Use an ideal low pass filter
+
+00:01:15.640 --> 00:01:19.560
+with its cutoff between two
+and eighteen kilohertz.
+
+00:01:20.080 --> 00:01:23.280
+To restore the amplitude,
+choose a passband gain of two
+
+00:01:23.280 --> 00:01:24.960
+and zero phase shift.
+
+00:01:25.480 --> 00:01:29.400
+Then y of t equals two
+times one half x of t,
+
+00:01:29.400 --> 00:01:31.640
+giving us x of t itself.

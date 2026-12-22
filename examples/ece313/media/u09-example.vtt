@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.411
+Three machines each produce
+two readings, X and Y.
+
+00:00:04.411 --> 00:00:06.145
+Within any one machine,
+
+00:00:06.145 --> 00:00:09.541
+a high X tends to go with a high Y.
+
+00:00:09.541 --> 00:00:14.071
+We add up the three X readings
+and the three Y readings.
+
+00:00:14.071 --> 00:00:17.267
+Must the totals be
+positively correlated?
+
+00:00:23.300 --> 00:00:26.729
+Machine i has a local signal, D sub i.
+
+00:00:26.729 --> 00:00:28.425
+Its first sensor reports
+
+00:00:28.425 --> 00:00:31.214
+that signal plus a common offset C.
+
+00:00:31.214 --> 00:00:32.870
+The other sensor reports
+
+00:00:32.870 --> 00:00:34.454
+three times the signal
+
+00:00:34.454 --> 00:00:36.588
+minus the same offset.
+
+00:00:39.350 --> 00:00:43.718
+The three signals and the one
+offset are mutually independent.
+
+00:00:43.718 --> 00:00:46.583
+Each has mean zero and variance one.
+
+00:00:46.583 --> 00:00:50.627
+The offset is the same random
+value at every machine.
+
+00:00:50.627 --> 00:00:53.643
+What happens when C alone increases?
+
+00:00:59.700 --> 00:01:02.565
+All three X readings go up together.
+
+00:01:02.565 --> 00:01:05.502
+All three Y readings go down together.
+
+00:01:05.502 --> 00:01:08.400
+That common response
+creates negative covariance
+
+00:01:08.400 --> 00:01:11.407
+between readings
+from different machines.
+
+00:01:14.150 --> 00:01:17.501
+First pair X and Y
+on the same machine.
+
+00:01:17.501 --> 00:01:19.371
+Only two terms survive.
+
+00:01:19.371 --> 00:01:22.492
+The signal gives three
+times its variance.
+
+00:01:22.492 --> 00:01:25.304
+The offset contributes
+minus its variance.
+
+00:01:25.304 --> 00:01:28.361
+That's three minus one,
+leaving a covariance
+
+00:01:28.361 --> 00:01:30.071
+of two.
+
+00:01:32.350 --> 00:01:36.547
+Now pair X from machine one
+with Y from machine two.
+
+00:01:36.547 --> 00:01:39.034
+Their local signals are independent.
+
+00:01:39.034 --> 00:01:42.932
+What input can still
+contribute to the covariance?
+
+00:01:49.000 --> 00:01:51.383
+Only the common offset survives.
+
+00:01:51.383 --> 00:01:53.731
+In X it has coefficient one.
+
+00:01:53.731 --> 00:01:55.420
+In Y it has coefficient
+
+00:01:55.420 --> 00:01:56.792
+negative one.
+
+00:01:56.792 --> 00:01:59.323
+Their product times the variance of C
+
+00:01:59.323 --> 00:02:01.160
+gives negative one.
+
+00:02:03.900 --> 00:02:08.430
+Make one row per X reading
+and one column per Y reading.
+
+00:02:08.430 --> 00:02:12.213
+The covariance of the two
+sums includes every cell.
+
+00:02:12.213 --> 00:02:14.673
+Put two in each matching cell.
+
+00:02:14.673 --> 00:02:17.689
+How many negative entries are there?
+
+00:02:23.750 --> 00:02:26.912
+Each of three rows
+has two other cells.
+
+00:02:26.912 --> 00:02:28.922
+That's six negative entries.
+
+00:02:28.922 --> 00:02:30.911
+The covariance of the totals
+
+00:02:30.911 --> 00:02:32.501
+is three times two,
+
+00:02:32.501 --> 00:02:35.033
+plus six times negative one. The
+
+00:02:35.033 --> 00:02:36.826
+result is zero.
+
+00:02:39.500 --> 00:02:41.699
+Let's check by adding first.
+
+00:02:41.699 --> 00:02:45.038
+Call the sum of the three
+local signals S.
+
+00:02:45.038 --> 00:02:46.421
+The first total
+
+00:02:46.421 --> 00:02:48.060
+is S plus three C.
+
+00:02:48.060 --> 00:02:49.439
+The second total
+
+00:02:49.439 --> 00:02:51.939
+is three S minus three C.
+
+00:02:54.700 --> 00:02:57.982
+Since S and C are independent,
+the covariance
+
+00:02:57.982 --> 00:03:00.673
+becomes three times the variance of S
+
+00:03:00.673 --> 00:03:03.542
+minus nine times the variance of C.
+
+00:03:03.542 --> 00:03:05.777
+The signal variance is three.
+
+00:03:05.777 --> 00:03:07.940
+The offset variance is one.
+
+00:03:07.940 --> 00:03:10.259
+We get nine minus nine.
+
+00:03:13.000 --> 00:03:15.451
+Both totals have positive variance.
+
+00:03:15.451 --> 00:03:17.389
+Their correlation is zero.
+
+00:03:17.389 --> 00:03:21.193
+Suppose we add a fourth
+machine of the same kind,
+
+00:03:21.193 --> 00:03:25.786
+with a new independent local signal
+but the same common offset.
+
+00:03:25.786 --> 00:03:28.802
+Which way does the correlation move?
+
+00:03:34.850 --> 00:03:36.572
+Keep the old square.
+
+00:03:36.572 --> 00:03:38.780
+Add a row and a column.
+
+00:03:38.780 --> 00:03:41.645
+We gain one matching cell worth two.
+
+00:03:41.645 --> 00:03:45.299
+We also gain three
+negative cells in the new row
+
+00:03:45.299 --> 00:03:48.096
+and three more in the new column.
+
+00:03:48.096 --> 00:03:50.645
+The change is two minus six, or
+
+00:03:50.645 --> 00:03:52.355
+negative four.
+
+00:03:54.850 --> 00:03:58.528
+The totals are now negatively
+correlated, although every
+
+00:03:58.528 --> 00:04:01.492
+matched pair is still
+positively correlated.
+
+00:04:01.492 --> 00:04:04.204
+The shared offset reaches every pair.
+
+00:04:04.204 --> 00:04:07.994
+Each local signal reaches
+only its own machine.

@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.558
+Plot a reading
+and its square for a symmetric input.
+
+00:00:04.558 --> 00:00:07.450
+Knowing the reading
+determines its square.
+
+00:00:07.450 --> 00:00:11.173
+Would a straight line
+through these points slope up,
+
+00:00:11.173 --> 00:00:13.718
+slope down, or stay flat?
+
+00:00:19.250 --> 00:00:22.751
+Covariance is the expectation
+of X minus its mean
+
+00:00:22.751 --> 00:00:26.756
+times Y minus its mean,
+with both differences grouped.
+
+00:00:26.756 --> 00:00:29.792
+Points above both means
+contribute positively.
+
+00:00:29.792 --> 00:00:34.572
+Points above one mean and below
+the other contribute negatively.
+
+00:00:37.100 --> 00:00:39.980
+Expand to get the mean of the product
+
+00:00:39.980 --> 00:00:42.476
+minus the product of the means.
+
+00:00:42.476 --> 00:00:45.866
+For this bounded symmetric
+input and its square,
+
+00:00:45.866 --> 00:00:48.713
+opposite inputs give
+cancelling contributions.
+
+00:00:48.713 --> 00:00:52.566
+The covariance is zero despite
+perfect predictability.
+
+00:00:55.100 --> 00:00:58.340
+The same cancellation
+works for a joint density
+
+00:00:58.340 --> 00:01:00.683
+mirrored across a vertical line.
+
+00:01:00.683 --> 00:01:04.148
+Hold y fixed and pair
+points at equal horizontal
+
+00:01:04.148 --> 00:01:06.158
+distances on opposite sides.
+
+00:01:06.158 --> 00:01:09.129
+Assume finite second
+moments throughout.
+
+00:01:11.700 --> 00:01:16.228
+Let W and Z be sums of the X
+terms and the Y terms.
+
+00:01:16.228 --> 00:01:17.578
+Their covariance
+
+00:01:17.578 --> 00:01:19.492
+is the double sum over i
+
+00:01:19.492 --> 00:01:23.883
+and j of the covariance
+of X sub i with Y sub j.
+
+00:01:23.883 --> 00:01:27.259
+Include off-diagonal
+pairs unless they vanish.

@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:03.040
+A plant with zero initial conditions
+
+00:00:03.040 --> 00:00:06.000
+has transfer function
+G of s equal to three
+
+00:00:06.000 --> 00:00:08.160
+over the quantity s plus two.
+
+00:00:08.862 --> 00:00:11.859
+We return twice
+its output to the negative input of
+
+00:00:11.859 --> 00:00:13.400
+the summing junction.
+
+00:00:13.400 --> 00:00:17.766
+That gives an error E
+equal to the reference R minus two Y.
+
+00:00:18.446 --> 00:00:21.086
+We want the output for a unit step.
+
+00:00:21.086 --> 00:00:24.846
+First let's find the transfer function
+of the whole loop.
+
+00:00:28.440 --> 00:00:30.600
+The plant acts on the error.
+
+00:00:30.600 --> 00:00:33.320
+Multiply its transfer function
+by the expression
+
+00:00:33.320 --> 00:00:35.800
+for E and clear the denominator.
+
+00:00:36.160 --> 00:00:39.040
+That gives s plus two, times Y,
+
+00:00:39.040 --> 00:00:42.480
+equals three times the quantity
+R minus two Y.
+
+00:00:43.160 --> 00:00:45.480
+Notice the product of three and two.
+
+00:00:45.480 --> 00:00:48.360
+The feedback contributes
+six copies of Y.
+
+00:00:52.000 --> 00:00:54.480
+Add six Y to both sides.
+
+00:00:54.480 --> 00:00:57.920
+The two copies of Y on
+the left become eight.
+
+00:00:58.520 --> 00:01:01.080
+So the output divided by the reference
+
+00:01:01.080 --> 00:01:04.600
+equals three over the quantity
+s plus eight.
+
+00:01:05.135 --> 00:01:08.366
+The closed loop pole
+is at negative eight.
+
+00:01:08.366 --> 00:01:10.550
+We expect the transient to die away
+
+00:01:10.550 --> 00:01:13.694
+with a time constant
+of one eighth of a second.
+
+00:01:16.920 --> 00:01:19.640
+Only now do we specify the reference.
+
+00:01:19.640 --> 00:01:23.480
+For a unit step,
+R of s equals one over s.
+
+00:01:24.160 --> 00:01:27.520
+Multiplying by the closed loop
+transfer function gives
+
+00:01:27.520 --> 00:01:29.840
+Y of s equals three
+
+00:01:29.840 --> 00:01:33.360
+divided by the product
+of s and s plus eight.
+
+00:01:36.720 --> 00:01:39.680
+The coefficient at zero
+is three eighths.
+
+00:01:39.680 --> 00:01:43.360
+The coefficient at negative eight
+is negative three eighths.
+
+00:01:43.720 --> 00:01:45.797
+Taking out the common factor gives
+
+00:01:45.797 --> 00:01:49.121
+Y of s equals three eighths
+times the difference
+
+00:01:49.121 --> 00:01:52.279
+between one over s
+and one over s plus eight.
+
+00:01:55.600 --> 00:01:58.734
+Inverting, we get y of t
+equals three eighths
+
+00:01:58.734 --> 00:02:02.790
+times the quantity one
+minus e to the minus eight t,
+
+00:02:02.790 --> 00:02:05.186
+for t greater than or equal to zero.
+
+00:02:05.720 --> 00:02:09.030
+It starts at zero
+and approaches three eighths.
+
+00:02:09.030 --> 00:02:12.252
+The final value agrees
+with the gain we get by setting s
+
+00:02:12.252 --> 00:02:15.649
+equal to zero in the closed loop
+transfer function.
+
+00:02:16.409 --> 00:02:19.369
+And the exponential
+has the one eighth second
+
+00:02:19.369 --> 00:02:23.049
+time constant we predicted
+before we applied the step.

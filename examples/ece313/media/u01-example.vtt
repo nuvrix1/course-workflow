@@ -1,0 +1,222 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.058
+A seed dispenser can release zero,
+
+00:00:03.058 --> 00:00:05.929
+two, or five seeds on each press.
+
+00:00:05.929 --> 00:00:09.973
+A gardener asks for three
+seeds per press on average.
+
+00:00:09.973 --> 00:00:14.177
+Can the machine keep
+the variance as low as one?
+
+00:00:20.250 --> 00:00:22.890
+No press can release exactly three.
+
+00:00:22.890 --> 00:00:26.565
+We need some presses above
+three and some below.
+
+00:00:26.565 --> 00:00:29.295
+Label the probabilities of zero, two,
+
+00:00:29.295 --> 00:00:32.701
+and five seeds by a, b, and r.
+
+00:00:35.450 --> 00:00:38.054
+The probabilities must add to one.
+
+00:00:38.054 --> 00:00:42.946
+To get the mean, multiply each count
+by its probability and add.
+
+00:00:42.946 --> 00:00:44.712
+The zero drops out.
+
+00:00:44.712 --> 00:00:46.337
+Twice b plus five r
+
+00:00:46.337 --> 00:00:48.094
+must be three.
+
+00:00:50.750 --> 00:00:53.282
+Use r as the adjustable setting.
+
+00:00:53.282 --> 00:00:54.944
+In the mean equation,
+
+00:00:54.944 --> 00:00:57.107
+subtract five r from three.
+
+00:00:57.107 --> 00:00:59.315
+Divide by two to get b.
+
+00:00:59.315 --> 00:01:02.556
+Which setting of r makes b disappear?
+
+00:01:08.600 --> 00:01:11.348
+Three fifths makes the numerator zero.
+
+00:01:11.348 --> 00:01:12.830
+If we go higher,
+
+00:01:12.830 --> 00:01:14.327
+b becomes negative.
+
+00:01:14.327 --> 00:01:16.181
+So r can be at most
+
+00:01:16.181 --> 00:01:19.262
+three fifths.
+At this endpoint every press
+
+00:01:19.262 --> 00:01:22.134
+gives either zero or five seeds.
+
+00:01:24.900 --> 00:01:26.446
+Now look at a.
+
+00:01:26.446 --> 00:01:29.091
+Start with one minus b minus r.
+
+00:01:29.091 --> 00:01:33.612
+Substitute our expression for b
+and collect the terms. We get
+
+00:01:33.612 --> 00:01:35.166
+three r minus one,
+
+00:01:35.166 --> 00:01:36.887
+all over two.
+
+00:01:39.550 --> 00:01:43.781
+To keep a nonnegative,
+three r must be at least one.
+
+00:01:43.781 --> 00:01:45.157
+So r starts at
+
+00:01:45.157 --> 00:01:47.104
+one third. It ends at
+
+00:01:47.104 --> 00:01:50.554
+three fifths.
+At the lower endpoint the machine
+
+00:01:50.554 --> 00:01:53.318
+gives only two or five seeds.
+
+00:01:56.050 --> 00:01:59.797
+Move from the lower endpoint
+toward the upper one.
+
+00:01:59.797 --> 00:02:04.438
+We use fewer two seed presses,
+more fives, and more zeros.
+
+00:02:04.438 --> 00:02:07.418
+What should happen to the variance?
+
+00:02:13.450 --> 00:02:16.090
+The counts move farther from three.
+
+00:02:16.090 --> 00:02:17.956
+Check the second moment.
+
+00:02:17.956 --> 00:02:22.075
+Squaring the counts gives zero,
+four, and twenty five.
+
+00:02:22.075 --> 00:02:24.068
+Weight those squares to get
+
+00:02:24.068 --> 00:02:26.684
+four b plus twenty five r.
+
+00:02:29.450 --> 00:02:33.356
+Replace b by three minus five r,
+all over two.
+
+00:02:33.356 --> 00:02:36.225
+The four divided by two leaves two.
+
+00:02:36.225 --> 00:02:38.738
+Expand to get six minus ten r,
+
+00:02:38.738 --> 00:02:41.459
+plus twenty five r. The total is
+
+00:02:41.459 --> 00:02:43.485
+six plus fifteen r.
+
+00:02:46.250 --> 00:02:49.778
+For variance,
+subtract the square of the mean.
+
+00:02:49.778 --> 00:02:52.238
+Start with six plus fifteen r.
+
+00:02:52.238 --> 00:02:54.176
+Subtract nine. That leaves
+
+00:02:54.176 --> 00:02:58.044
+fifteen r minus three,
+which increases with r.
+
+00:03:00.800 --> 00:03:03.557
+At one third the variance is two.
+
+00:03:03.557 --> 00:03:05.648
+At three fifths it's six.
+
+00:03:05.648 --> 00:03:10.457
+The gardener's request for variance
+one falls below the entire range.
+
+00:03:10.457 --> 00:03:13.581
+Can the machine
+deliver variance three?
+
+00:03:19.650 --> 00:03:21.491
+Set fifteen r minus three
+
+00:03:21.491 --> 00:03:22.924
+equal to three.
+
+00:03:22.924 --> 00:03:24.693
+Add three to both sides
+
+00:03:24.693 --> 00:03:27.117
+and divide by fifteen. We get
+
+00:03:27.117 --> 00:03:29.878
+two fifths, an allowed setting.
+
+00:03:32.650 --> 00:03:34.115
+With r equal to two
+
+00:03:34.115 --> 00:03:35.464
+fifths, b is
+
+00:03:35.464 --> 00:03:37.222
+one half. That leaves
+
+00:03:37.222 --> 00:03:38.760
+one tenth for a.
+
+00:03:38.760 --> 00:03:40.153
+Check the mean.
+
+00:03:40.153 --> 00:03:41.593
+Two times one half
+
+00:03:41.593 --> 00:03:43.510
+plus five times two fifths
+
+00:03:43.510 --> 00:03:47.537
+gives three. All three
+probabilities are nonnegative.

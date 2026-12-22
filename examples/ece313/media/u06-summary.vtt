@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.641
+Back to the two displays.
+
+00:00:02.641 --> 00:00:06.244
+Both started with a mean wait
+of five minutes.
+
+00:00:06.244 --> 00:00:09.049
+Given six minutes of silence on each,
+
+00:00:09.049 --> 00:00:13.253
+we want the chance
+of an update by minute eight.
+
+00:00:16.000 --> 00:00:19.450
+The regular sensor updates
+once in ten minutes.
+
+00:00:19.450 --> 00:00:23.053
+Your initial wait
+is uniform from zero to ten.
+
+00:00:23.053 --> 00:00:27.992
+Given no update by six,
+which part of that interval remains?
+
+00:00:34.050 --> 00:00:35.628
+From six to ten.
+
+00:00:35.628 --> 00:00:38.151
+Four minutes of possibilities remain.
+
+00:00:38.151 --> 00:00:42.051
+Two of those four give
+an update by minute eight.
+
+00:00:42.051 --> 00:00:43.923
+The conditional probability is
+
+00:00:43.923 --> 00:00:45.633
+one half.
+
+00:00:47.950 --> 00:00:51.625
+The random sensor has rate
+one fifth per minute.
+
+00:00:51.625 --> 00:00:55.645
+Given silence through minute six,
+the count in the next
+
+00:00:55.645 --> 00:00:58.582
+two minutes still has mean two fifths.
+
+00:00:58.582 --> 00:01:02.381
+What is the chance
+of at least one update?
+
+00:01:08.450 --> 00:01:09.917
+Subtract the probability
+
+00:01:09.917 --> 00:01:11.864
+of zero. We get about
+
+00:01:11.864 --> 00:01:13.433
+thirty three percent.
+
+00:01:13.433 --> 00:01:17.165
+For that sensor,
+the wait from now has the same
+
+00:01:17.165 --> 00:01:21.135
+exponential distribution
+as the wait from the start.
+
+00:01:23.900 --> 00:01:27.098
+Now put the clock
+back to the beginning.
+
+00:01:27.098 --> 00:01:30.188
+Each wait has a mean of five minutes.
+
+00:01:30.188 --> 00:01:33.326
+For each sensor,
+how long should we allow
+
+00:01:33.326 --> 00:01:37.341
+for a ninety percent
+chance of seeing an update?
+
+00:01:43.400 --> 00:01:47.408
+We can afford a ten percent
+chance of still waiting.
+
+00:01:47.408 --> 00:01:51.821
+Follow the line at one tenth
+across to the regular sensor.
+
+00:01:51.821 --> 00:01:53.583
+Its wait is uniform.
+
+00:01:53.583 --> 00:01:57.290
+We need ninety percent
+of the ten minute interval.
+
+00:01:57.290 --> 00:01:59.135
+That gives a deadline of
+
+00:01:59.135 --> 00:02:01.781
+nine minutes. At that same time,
+
+00:02:01.781 --> 00:02:05.688
+is the random sensor above
+or below our line?
+
+00:02:11.750 --> 00:02:13.877
+Above it. Follow the curve
+
+00:02:13.877 --> 00:02:16.967
+to the right until it meets the line.
+
+00:02:16.967 --> 00:02:18.853
+For the exponential wait,
+
+00:02:18.853 --> 00:02:21.305
+set survival equal to one tenth.
+
+00:02:21.305 --> 00:02:22.982
+Take natural logarithms.
+
+00:02:22.982 --> 00:02:24.534
+Negative t over five
+
+00:02:24.534 --> 00:02:27.206
+equals the negative logarithm of ten.
+
+00:02:27.206 --> 00:02:29.958
+Multiply both sides by negative five.
+
+00:02:29.958 --> 00:02:34.379
+The deadline is five times the natural
+logarithm of ten, about
+
+00:02:34.379 --> 00:02:36.990
+eleven point five one minutes.
+
+00:02:39.750 --> 00:02:42.390
+The first deadline is nine minutes.
+
+00:02:42.390 --> 00:02:44.517
+The second is over eleven.
+
+00:02:44.517 --> 00:02:48.096
+Even with identical means,
+the shapes of the two
+
+00:02:48.096 --> 00:02:52.318
+distributions tell very different
+stories about long waits.

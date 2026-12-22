@@ -1,0 +1,229 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.891
+A relay sends a report as soon
+as three requests arrive.
+
+00:00:04.891 --> 00:00:07.060
+Requests follow a Poisson process
+
+00:00:07.060 --> 00:00:10.591
+at an average rate
+of one every two seconds.
+
+00:00:10.591 --> 00:00:12.761
+The relay starts empty.
+
+00:00:15.500 --> 00:00:20.396
+Two seconds have gone by,
+and the relay hasn't sent its report.
+
+00:00:20.396 --> 00:00:23.336
+Given that information,
+what's the probability
+
+00:00:23.336 --> 00:00:26.613
+we'll still be waiting at six seconds?
+
+00:00:32.650 --> 00:00:36.172
+No report means the third
+request hasn't arrived.
+
+00:00:36.172 --> 00:00:39.406
+It doesn't tell us
+how many have arrived.
+
+00:00:39.406 --> 00:00:41.950
+We could already have two requests,
+
+00:00:41.950 --> 00:00:44.612
+or one, or none at all.
+
+00:00:47.350 --> 00:00:50.518
+For an exponential
+waiting time we can forget
+
+00:00:50.518 --> 00:00:53.086
+the elapsed time and start fresh.
+
+00:00:53.086 --> 00:00:57.695
+Can we start a brand new
+wait for three requests here?
+
+00:01:03.750 --> 00:01:07.281
+Only if we knew the counter
+was still empty.
+
+00:01:07.281 --> 00:01:10.776
+Let's call the time
+of the third request T.
+
+00:01:10.776 --> 00:01:13.030
+Still waiting at time t means
+
+00:01:13.030 --> 00:01:16.645
+that the count by then is at most two.
+
+00:01:19.400 --> 00:01:22.721
+The event that we wait
+past six is contained
+
+00:01:22.721 --> 00:01:25.739
+in the event that we wait past two.
+
+00:01:25.739 --> 00:01:27.611
+So the conditional probability
+
+00:01:27.611 --> 00:01:30.308
+is the chance of waiting past six,
+
+00:01:30.308 --> 00:01:33.918
+divided by the chance
+of waiting past two.
+
+00:01:36.650 --> 00:01:41.663
+For a window lasting t seconds,
+the mean count is t over two.
+
+00:01:41.663 --> 00:01:45.134
+To get the chance
+of waiting past the window,
+
+00:01:45.134 --> 00:01:49.155
+add the Poisson masses
+for zero, one and two.
+
+00:01:51.900 --> 00:01:54.585
+At two seconds the mean is one.
+
+00:01:54.585 --> 00:01:57.174
+Add one plus one plus one half,
+
+00:01:57.174 --> 00:02:00.228
+then multiply by e to the minus one.
+
+00:02:00.228 --> 00:02:02.109
+That gives a little under
+
+00:02:02.109 --> 00:02:03.946
+ninety two percent.
+
+00:02:06.700 --> 00:02:09.457
+At six seconds the mean is three.
+
+00:02:09.457 --> 00:02:12.445
+The sum in parentheses
+is one plus three
+
+00:02:12.445 --> 00:02:13.870
+plus nine halves.
+
+00:02:13.870 --> 00:02:17.473
+Multiply by e to the minus three.
+That's about
+
+00:02:17.473 --> 00:02:19.274
+forty two percent.
+
+00:02:22.000 --> 00:02:24.127
+Now divide. Use the chance
+
+00:02:24.127 --> 00:02:28.039
+of waiting past six as the numerator,
+and the chance
+
+00:02:28.039 --> 00:02:31.052
+of waiting past two
+as the denominator.
+
+00:02:31.052 --> 00:02:35.851
+This gives three point four
+times e to the minus two, or about
+
+00:02:35.851 --> 00:02:37.352
+forty six percent.
+
+00:02:37.352 --> 00:02:42.065
+It's a bit higher than our chance
+before seeing the relay.
+
+00:02:44.800 --> 00:02:47.086
+Suppose the relay also tells us
+
+00:02:47.086 --> 00:02:49.987
+the counter was empty at two seconds.
+
+00:02:49.987 --> 00:02:55.001
+Would that make a delay past
+six more likely or less likely?
+
+00:03:01.050 --> 00:03:04.602
+More likely.
+We now need three new requests.
+
+00:03:04.602 --> 00:03:06.402
+Counts on disjoint intervals
+
+00:03:06.402 --> 00:03:09.355
+are independent,
+so start fresh and look
+
+00:03:09.355 --> 00:03:11.775
+at just the next four seconds.
+
+00:03:11.775 --> 00:03:14.170
+Their mean count is two.
+
+00:03:16.900 --> 00:03:18.897
+The probability of at most
+
+00:03:18.897 --> 00:03:23.548
+two new requests is five
+times e to the minus two, or about
+
+00:03:23.548 --> 00:03:25.081
+sixty eight percent.
+
+00:03:25.081 --> 00:03:27.475
+That's exactly the number we would
+
+00:03:27.475 --> 00:03:30.491
+have gotten by restarting the clock.
+
+00:03:33.250 --> 00:03:35.746
+Here's a check on both results.
+
+00:03:35.746 --> 00:03:38.182
+If two requests were already in,
+
+00:03:38.182 --> 00:03:41.155
+just one more would
+trigger the report.
+
+00:03:41.155 --> 00:03:45.430
+To wait past six,
+we'd need no new requests at all.
+
+00:03:45.430 --> 00:03:48.352
+That's e to the minus two, or about
+
+00:03:48.352 --> 00:03:50.891
+thirteen and a half percent.
+
+00:03:53.650 --> 00:03:57.958
+Without the count, our answer
+must be between the probabilities
+
+00:03:57.958 --> 00:04:01.633
+for two requests already
+in and none already in.
+
+00:04:01.633 --> 00:04:03.463
+Forty six percent fits.
+
+00:04:03.463 --> 00:04:06.805
+The wait for one more
+request is memoryless.
+
+00:04:06.805 --> 00:04:09.488
+The number still needed matters.

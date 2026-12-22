@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.010
+Back to the twenty five tests.
+
+00:00:03.010 --> 00:00:07.492
+Each test has failure probability p,
+and no failures occurred.
+
+00:00:07.492 --> 00:00:11.245
+What's our maximum likelihood
+estimate if we allow every
+
+00:00:11.245 --> 00:00:13.820
+probability from zero to one?
+
+00:00:19.850 --> 00:00:23.726
+The probability of a perfect
+record is one minus p,
+
+00:00:23.726 --> 00:00:26.507
+all raised to the twenty fifth power.
+
+00:00:26.507 --> 00:00:27.878
+That likelihood is
+
+00:00:27.878 --> 00:00:29.307
+highest at zero.
+
+00:00:29.307 --> 00:00:33.237
+The observed failure fraction
+gives the same answer.
+
+00:00:36.000 --> 00:00:38.534
+Now assume the true
+failure probability
+
+00:00:38.534 --> 00:00:39.935
+is one tenth.
+
+00:00:39.935 --> 00:00:42.690
+We would see no failures
+with probability
+
+00:00:42.690 --> 00:00:45.936
+nine tenths to the twenty fifth
+power, about
+
+00:00:45.936 --> 00:00:47.646
+seven percent.
+
+00:00:50.150 --> 00:00:54.194
+Suppose we accept a design
+only if every test passes.
+
+00:00:54.194 --> 00:00:58.721
+We want the chance of accepting
+any design with failure probability
+
+00:00:58.721 --> 00:01:02.513
+at least one tenth to be
+at most five percent.
+
+00:01:02.513 --> 00:01:05.790
+Which such design is hardest to catch?
+
+00:01:11.850 --> 00:01:16.371
+Exactly one tenth gives the largest
+chance of a clean record.
+
+00:01:16.371 --> 00:01:19.903
+At any higher failure rate,
+the chance falls.
+
+00:01:19.903 --> 00:01:23.229
+So we need nine tenths
+raised to n to be
+
+00:01:23.229 --> 00:01:25.435
+at most five hundredths.
+
+00:01:28.200 --> 00:01:29.560
+Take logarithms.
+
+00:01:29.560 --> 00:01:32.349
+The logarithm
+of nine tenths is negative,
+
+00:01:32.349 --> 00:01:34.796
+so dividing reverses the inequality.
+
+00:01:34.796 --> 00:01:36.204
+We need at least
+
+00:01:36.204 --> 00:01:38.880
+twenty eight point four three tests.
+
+00:01:38.880 --> 00:01:41.419
+What whole number will work?
+
+00:01:47.450 --> 00:01:50.075
+Twenty nine. Check both neighbors.
+
+00:01:50.075 --> 00:01:53.762
+Twenty eight tests give
+a little over five percent,
+
+00:01:53.762 --> 00:01:56.627
+and twenty nine give a little under.
+
+00:01:56.627 --> 00:02:00.858
+The original twenty five
+weren't enough for this rule.
+
+00:02:03.600 --> 00:02:06.546
+There is a cost to a longer test.
+
+00:02:06.546 --> 00:02:09.591
+Even a good design
+can occasionally fail.
+
+00:02:09.591 --> 00:02:12.606
+Requiring a longer perfect
+run makes rejecting
+
+00:02:12.606 --> 00:02:15.406
+a good design more likely too.
+
+00:02:18.150 --> 00:02:21.651
+The guarantee we calculated
+was about a rule used
+
+00:02:21.651 --> 00:02:25.281
+repeatedly on designs
+with a specified failure rate.
+
+00:02:25.281 --> 00:02:29.367
+It does not give the probability
+that this particular design
+
+00:02:29.367 --> 00:02:32.608
+is bad after seeing a perfect record.

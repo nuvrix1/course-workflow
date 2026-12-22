@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.463
+Signals arrive
+at a steady average rate,
+
+00:00:03.463 --> 00:00:06.499
+with independent counts
+in disjoint intervals.
+
+00:00:06.499 --> 00:00:09.520
+In a Poisson process,
+what's the connection
+
+00:00:09.520 --> 00:00:14.120
+between waiting beyond time t
+and seeing an empty interval?
+
+00:00:19.650 --> 00:00:21.162
+No arrival yet means
+
+00:00:21.162 --> 00:00:22.848
+the wait exceeds t.
+
+00:00:22.848 --> 00:00:25.869
+For positive rate lambda
+and nonnegative t,
+
+00:00:25.869 --> 00:00:28.002
+the probability of zero arrivals
+
+00:00:28.002 --> 00:00:31.164
+is e raised to negative lambda
+times t.
+
+00:00:31.164 --> 00:00:34.063
+That's the exponential survival curve.
+
+00:00:36.600 --> 00:00:40.054
+The density is the negative slope
+of survival.
+
+00:00:40.054 --> 00:00:43.551
+It equals lambda
+times e raised to negative lambda
+
+00:00:43.551 --> 00:00:45.678
+times t for nonnegative t.
+
+00:00:45.678 --> 00:00:50.206
+The mean and standard deviation
+are both one over lambda.
+
+00:00:52.750 --> 00:00:54.652
+Already waited s seconds?
+
+00:00:54.652 --> 00:00:58.408
+Divide survival at s
+plus t by survival at s.
+
+00:00:58.408 --> 00:01:01.351
+The probability of waiting
+another t seconds
+
+00:01:01.351 --> 00:01:03.904
+is e to the negative lambda t,
+
+00:01:03.904 --> 00:01:06.740
+exactly as if you just started.
+
+00:01:09.300 --> 00:01:13.023
+Set survival equal to one half
+for the median.
+
+00:01:13.023 --> 00:01:16.440
+Taking logarithms gives m
+equal to the natural log
+
+00:01:16.440 --> 00:01:18.531
+of two divided by lambda.
+
+00:01:18.531 --> 00:01:21.511
+Doubling the rate halves that time.
+
+00:01:24.050 --> 00:01:27.557
+If we check once per second,
+each fresh second
+
+00:01:27.557 --> 00:01:29.028
+has success probability
+
+00:01:29.028 --> 00:01:34.028
+one minus e to the negative lambda,
+for lambda measured per second.
+
+00:01:34.028 --> 00:01:38.259
+The first nonempty second
+is a geometric waiting time.

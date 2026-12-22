@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:04.080
+We used a simple resistance
+to model the sensor.
+
+00:00:04.080 --> 00:00:08.480
+How can we find that resistance when
+there's a dependent source inside?
+
+00:00:08.840 --> 00:00:13.240
+Here a diamond copies the current
+in a two kilohm resistor.
+
+00:00:13.240 --> 00:00:17.800
+Which source must stay active while
+we measure the Thévenin resistance?
+
+00:00:22.200 --> 00:00:26.760
+Set the independent voltage source
+to zero, replacing it with a wire.
+
+00:00:26.760 --> 00:00:28.760
+Keep the dependent source connected.
+
+00:00:29.360 --> 00:00:33.360
+Across the terminals apply
+a test voltage of two volts.
+
+00:00:33.880 --> 00:00:36.200
+Then the resistor current,
+
+00:00:36.200 --> 00:00:39.960
+i sub x, equals two volts
+divided by two kilohms,
+
+00:00:39.960 --> 00:00:41.610
+or one milliamp.
+
+00:00:45.200 --> 00:00:48.240
+The diamond draws a second milliamp,
+
+00:00:48.240 --> 00:00:50.880
+because its current equals i sub x.
+
+00:00:51.400 --> 00:00:55.400
+The current entering the port
+must supply both paths.
+
+00:00:55.400 --> 00:00:59.400
+So the test current
+is one milliamp plus one milliamp,
+
+00:00:59.400 --> 00:01:00.840
+or two milliamps.
+
+00:01:04.200 --> 00:01:06.200
+Now the Thévenin resistance
+
+00:01:06.200 --> 00:01:09.320
+equals the test voltage
+divided by the test current.
+
+00:01:09.840 --> 00:01:12.400
+Two volts divided by two milliamps
+
+00:01:12.400 --> 00:01:13.840
+gives one kilohm.
+
+00:01:14.297 --> 00:01:17.321
+Leaving out the dependent source
+would have missed half
+
+00:01:17.321 --> 00:01:20.723
+the current and doubled
+the resistance we predicted.

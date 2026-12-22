@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.662
+A sensor reports a displacement X,
+uniform between minus two and two.
+
+00:00:05.662 --> 00:00:10.579
+Positive and negative displacements
+of the same size are equally likely.
+
+00:00:10.579 --> 00:00:13.450
+We want to predict its square, Y.
+
+00:00:13.450 --> 00:00:17.312
+Which way should a straight
+prediction line tilt?
+
+00:00:22.850 --> 00:00:27.083
+Either tilt helps on one side
+and hurts on the other.
+
+00:00:27.083 --> 00:00:29.066
+The best line is flat.
+
+00:00:29.066 --> 00:00:31.019
+A curved rule could instead
+
+00:00:31.019 --> 00:00:33.947
+square every reading
+and predict perfectly.
+
+00:00:33.947 --> 00:00:35.748
+The shape matters.
+
+00:00:38.300 --> 00:00:42.227
+Now consider a general pair
+with finite second moments.
+
+00:00:42.227 --> 00:00:45.208
+A best line passes through the means.
+
+00:00:45.208 --> 00:00:47.747
+Its prediction equals the mean of Y
+
+00:00:47.747 --> 00:00:52.464
+plus slope a times the difference
+between X and its mean.
+
+00:00:55.000 --> 00:00:58.753
+If residuals still trend
+with X, tilt the line.
+
+00:00:58.753 --> 00:01:00.473
+With positive input variance
+
+00:01:00.473 --> 00:01:01.848
+the optimal slope
+
+00:01:01.848 --> 00:01:04.319
+equals the covariance of Y and X
+
+00:01:04.319 --> 00:01:06.703
+divided by the variance of X.
+
+00:01:06.703 --> 00:01:10.421
+The residual then has zero
+covariance with X.
+
+00:01:12.950 --> 00:01:14.936
+With positive target variance,
+
+00:01:14.936 --> 00:01:18.032
+the linear mean squared error
+is a fraction
+
+00:01:18.032 --> 00:01:19.979
+of the variance of Y.
+
+00:01:19.979 --> 00:01:24.533
+To get that fraction, subtract
+the squared correlation from one.
+
+00:01:24.533 --> 00:01:28.719
+Perfect correlation in either
+direction leaves zero error.

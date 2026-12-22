@@ -58,6 +58,6 @@ The compact outline leads to Notes, Prelecture, Checkpoint and Homework. Optiona
 
 The site is designed for study and practice. All keys and solutions travel with the static files. Use a separate trusted assessment system for consequential scores. There is no server-side gradebook or account sync. Review rights, answer keys, spoken notation and accessibility before distribution.
 
-The [MIT license](LICENSE) covers the original code, examples and documentation. Course materials, public speech resources, fonts and optional dependencies keep their own terms.
+The [MIT license](LICENSE) covers the toolkit, fictional examples and documentation. The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for the bundled Nunito font. See [credits and reuse](docs/rights.md#engineering-courses) before adapting them.
 
 See [Contributing](CONTRIBUTING.md) for review, testing and packaging conventions.

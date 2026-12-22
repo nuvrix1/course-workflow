@@ -1,0 +1,1549 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltage, current and power · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u01">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u01">Unit 1</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Voltage, current and power</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What can a meter tell us?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-start.mp4" poster="../assets/boards/u01-start-start.webp" aria-label="What can a meter tell us?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.896 --&gt; 00:00:03.359
+A battery lights this lamp.
+
+00:00:03.359 --&gt; 00:00:07.053
+Suppose all you can see are the two
+wires going into the lamp.
+
+00:00:07.973 --&gt; 00:00:12.533
+How could you tell which way energy
+is flowing through those wires?
+
+00:00:14.359 --&gt; 00:00:17.436
+We&#39;ll start by measuring
+the voltage between them.
+
+00:00:17.436 --&gt; 00:00:20.513
+Then we&#39;ll use the direction
+of the current to decide
+
+00:00:20.513 --&gt; 00:00:22.098
+who supplies the power.
+
+00:00:25.120 --&gt; 00:00:26.941
+Both measurements have a sign,
+
+00:00:26.941 --&gt; 00:00:30.251
+and we get to choose
+the references for those signs.
+
+00:00:30.691 --&gt; 00:00:33.891
+Later we&#39;ll see how an angle
+can describe a voltage
+
+00:00:33.891 --&gt; 00:00:35.731
+that changes with time.
+
+00:00:36.286 --&gt; 00:00:39.207
+For now, keep your eye on the lamp.
+
+00:00:39.207 --&gt; 00:00:42.421
+What would change if we just
+swapped the meter leads?
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-start-end.webp" width="960" height="720" alt="What can a meter tell us?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="24470">
+<button class="seek" type="button" aria-label="Seek to 0:00, A lamp and a battery">0:00</button>
+<div><strong>A lamp and a battery</strong><div class="math">Which way does energy flow?</div>
+<p>A battery lights this lamp. Suppose all you can see are the two wires going into the lamp. How could you tell which way energy is flowing through those wires? We&#39;ll start by measuring the voltage between them. Then we&#39;ll use the direction of the current to decide who supplies the power.</p></div></li>
+<li data-ms="25120" data-stop="45590">
+<button class="seek" type="button" aria-label="Seek to 0:25, Choosing a reference">0:25</button>
+<div><strong>Choosing a reference</strong><div class="math">What changes when we swap the probes?</div>
+<p>Both measurements have a sign, and we get to choose the references for those signs. Later we&#39;ll see how an angle can describe a voltage that changes with time. For now, keep your eye on the lamp. What would change if we just swapped the meter leads?</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Voltage and the reference node">
+<h2><span>Voltage and the reference node</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-overview.mp4" poster="../assets/boards/u01-overview-start.webp" aria-label="Voltage and the reference node"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.983 --&gt; 00:00:03.703
+To measure the voltage
+across this lamp,
+
+00:00:03.703 --&gt; 00:00:07.480
+put the red probe
+at A and the black probe at B.
+
+00:00:07.927 --&gt; 00:00:11.047
+The meter reads the potential
+at the red probe
+
+00:00:11.047 --&gt; 00:00:13.395
+minus the potential
+at the black probe.
+
+00:00:16.851 --&gt; 00:00:18.771
+Let&#39;s call the bottom wire ground.
+
+00:00:18.771 --&gt; 00:00:21.976
+That gives us a common
+zero for both potentials.
+
+00:00:22.656 --&gt; 00:00:26.176
+Measured from that wire,
+A is at six volts.
+
+00:00:26.536 --&gt; 00:00:29.416
+B is at two volts,
+so the meter reads six
+
+00:00:29.416 --&gt; 00:00:31.656
+minus two, or four volts.
+
+00:00:34.520 --&gt; 00:00:39.309
+Now keep both probes on the lamp,
+but choose B as the new zero.
+
+00:00:40.069 --&gt; 00:00:42.949
+That lowers both node
+labels by two volts.
+
+00:00:42.949 --&gt; 00:00:44.469
+What will the meter read?
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-overview-end.webp" width="960" height="720" alt="Voltage and the reference node" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Voltage and the reference node</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="16030">
+<button class="seek" type="button" aria-label="Seek to 0:00, Voltage across a lamp">0:00</button>
+<div><strong>Voltage across a lamp</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mi>V</mi><mo stretchy="false">(</mo><mtext>red</mtext><mo stretchy="false">)</mo><mo>−</mo><mi>V</mi><mo stretchy="false">(</mo><mtext>black</mtext><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=V(\text{red})-V(\text{black})</annotation></semantics></math></span></div>
+<p>To measure the voltage across this lamp, put the red probe at A and the black probe at B. The meter reads the potential at the red probe minus the potential at the black probe.</p></div></li>
+<li data-ms="16680" data-stop="33870">
+<button class="seek" type="button" aria-label="Seek to 0:16, Choose a reference">0:16</button>
+<div><strong>Choose a reference</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>A</mi></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_A=6\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>B</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_B=2\,\mathrm V</annotation></semantics></math></span></div>
+<p>Let&#39;s call the bottom wire ground. That gives us a common zero for both potentials. Measured from that wire, A is at six volts. B is at two volts, so the meter reads six minus two, or four volts.</p></div></li>
+<li data-ms="34520" data-stop="47230">
+<button class="seek" type="button" aria-label="Seek to 0:34, Move the reference">0:34</button>
+<div><strong>Move the reference</strong><div class="math">Keep both probes on the lamp</div>
+<p>Now keep both probes on the lamp, but choose B as the new zero. That lowers both node labels by two volts. What will the meter read?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A meter’s red lead is at 6 V and its black lead is at 2 V. You relabel the black lead’s node as ground. What does the meter read now?</legend>
+<img class="figure" src="../assets/figures/u01-question-2.svg" alt="The red lead of the meter stays on the node marked 6 V. The black lead stays on the node marked 2 V. Both labels refer to the original ground." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 V</span></label>
+<template data-error="0">Only the black lead is at zero. The red lead is still at a higher potential.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>+4 V</span></label>
+<template data-error="1">Both node labels decrease by 2 V. Their difference stays at 4 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+6 V</span></label>
+<template data-error="2">The red lead was 6 V above the old ground. It is 4 V above the new one.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Write each lead’s potential relative to the new ground before taking the meter reading.<div class="reviews"><a href="u01.html?at=34.52#slide-1">0:34 · Move the reference</a>
+<a href="u01.html#topic-1">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>+4 V</b>Both node labels decrease by 2 V. Their difference stays at 4 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>+4 V</b> Both node labels decrease by 2 V. Their difference stays at 4 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Passive sign convention">
+<h2><span>Passive sign convention</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01.mp4" poster="../assets/boards/u01-start.webp" aria-label="Passive sign convention"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.760
+We can use that same difference
+to find the voltage across any device.
+
+00:00:06.462 --&gt; 00:00:08.622
+With the black probe at ground,
+
+00:00:08.622 --&gt; 00:00:10.912
+the meter reads nine volts at A.
+
+00:00:11.352 --&gt; 00:00:13.992
+Move just the red probe to B,
+
+00:00:13.992 --&gt; 00:00:15.672
+and it reads three volts.
+
+00:00:19.308 --&gt; 00:00:23.748
+To measure the difference directly,
+put red on A and black on B.
+
+00:00:24.450 --&gt; 00:00:27.810
+The voltage from A to B
+is nine minus three,
+
+00:00:27.810 --&gt; 00:00:29.211
+or six volts.
+
+00:00:29.411 --&gt; 00:00:32.851
+So A is the positive terminal
+of this load.
+
+00:00:36.436 --&gt; 00:00:39.845
+Suppose the current
+from A to B is two milliamps.
+
+00:00:40.365 --&gt; 00:00:43.325
+Since current enters
+at the higher potential,
+
+00:00:43.325 --&gt; 00:00:46.125
+does the load gain
+energy or supply it?
+
+00:00:49.760 --&gt; 00:00:52.400
+It gains energy. Each coulomb moving
+
+00:00:52.400 --&gt; 00:00:55.576
+from A to B gives up
+six joules to the load.
+
+00:00:55.936 --&gt; 00:00:59.696
+Current tells us how much charge
+passes through each second.
+
+00:01:00.376 --&gt; 00:01:03.976
+So the absorbed power
+is six volts times two milliamps,
+
+00:01:03.976 --&gt; 00:01:05.496
+or twelve milliwatts.
+
+00:01:09.589 --&gt; 00:01:14.252
+What if we swap the probes and point
+the reference arrow from B to A?
+
+00:01:17.572 --&gt; 00:01:19.652
+Now we measure minus six volts,
+
+00:01:19.652 --&gt; 00:01:22.772
+and the same current counts
+as minus two milliamps.
+
+00:01:23.702 --&gt; 00:01:26.902
+Minus six volts
+times minus two milliamps still
+
+00:01:26.902 --&gt; 00:01:29.142
+gives positive twelve milliwatts.
+
+00:01:30.402 --&gt; 00:01:32.082
+We changed both labels.
+
+00:01:32.082 --&gt; 00:01:36.322
+What if the current itself reversed
+while the voltage stayed the same?
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-end.webp" width="960" height="720" alt="Passive sign convention" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Passive sign convention</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="18310">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two measurements from ground">0:00</button>
+<div><strong>Two measurements from ground</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>a</mi></msub><mo>=</mo><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_a=9\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>b</mi></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_b=3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>We can use that same difference to find the voltage across any device. With the black probe at ground, the meter reads nine volts at A. Move just the red probe to B, and it reads three volts.</p></div></li>
+<li data-ms="18960" data-stop="35510">
+<button class="seek" type="button" aria-label="Seek to 0:18, Across the load">0:18</button>
+<div><strong>Across the load</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{ab}=(9-3)\,\mathrm{V}=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>To measure the difference directly, put red on A and black on B. The voltage from A to B is nine minus three, or six volts. So A is the positive terminal of this load.</p></div></li>
+<li data-ms="36160" data-stop="49110">
+<button class="seek" type="button" aria-label="Seek to 0:36, Current into the positive terminal">0:36</button>
+<div><strong>Current into the positive terminal</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mrow><mi>a</mi><mo>→</mo><mi>b</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_{a\to b}=2\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>Suppose the current from A to B is two milliamps. Since current enters at the higher potential, does the load gain energy or supply it?</p></div></li>
+<li data-ms="49760" data-stop="68550">
+<button class="seek" type="button" aria-label="Seek to 0:49, Absorbed power">0:49</button>
+<div><strong>Absorbed power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=(6\,\mathrm{V})(2\,\mathrm{mA})=12\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>It gains energy. Each coulomb moving from A to B gives up six joules to the load. Current tells us how much charge passes through each second. So the absorbed power is six volts times two milliamps, or twelve milliwatts.</p></div></li>
+<li data-ms="69200" data-stop="98990">
+<button class="seek" type="button" aria-label="Seek to 1:09, Reverse both references">1:09</button>
+<div><strong>Reverse both references</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mo>−</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (-6\,\mathrm{V})(-2\,\mathrm{mA})=12\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>What if we swap the probes and point the reference arrow from B to A? Now we measure minus six volts, and the same current counts as minus two milliamps. Minus six volts times minus two milliamps still gives positive twelve milliwatts. We changed both labels. What if the current itself reversed while the voltage stayed the same?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">A device has 6 V across it. A current of 2 mA now leaves its positive terminal. What is its absorbed power?</legend>
+<img class="figure" src="../assets/figures/u01-question-4.svg" alt="A two-terminal device with positive terminal at the left. The 2 mA arrow points out of the positive terminal." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>−12 mW</span></label>
+<template data-error="0">Current into the positive terminal is −2 mA. The device supplies 12 mW.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>0 mW</span></label>
+<template data-error="1">Reversing the current reverses the direction of energy transfer. Its magnitude stays the same.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+12 mW</span></label>
+<template data-error="2">Positive absorbed power would require current entering the positive terminal.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Draw the current reference arrow used for absorbed power beside the actual current arrow.<div class="reviews"><a href="u01.html?at=36.16#slide-3">0:36 · Current into the positive terminal</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>−12 mW</b>Current into the positive terminal is −2 mA. The device supplies 12 mW.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>−12 mW</b> Current into the positive terminal is −2 mA. The device supplies 12 mW.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Power at the battery terminals">
+<h2><span>Power at the battery terminals</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-summary.mp4" poster="../assets/boards/u01-summary-start.webp" aria-label="Power at the battery terminals"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.062 --&gt; 00:00:06.194
+A battery gives us a way to see what
+a real reversal of current means.
+
+00:00:06.889 --&gt; 00:00:10.994
+Choose the current arrow to point
+into the terminal marked positive.
+
+00:00:11.514 --&gt; 00:00:13.434
+With this passive sign convention,
+
+00:00:13.434 --&gt; 00:00:16.314
+absorbed power
+equals voltage times current.
+
+00:00:20.000 --&gt; 00:00:22.240
+A charger sends half an ampere
+
+00:00:22.240 --&gt; 00:00:25.280
+into the positive terminal
+of this four volt battery.
+
+00:00:26.120 --&gt; 00:00:28.680
+Four volts
+times positive half an ampere
+
+00:00:28.680 --&gt; 00:00:30.760
+gives positive two watts.
+
+00:00:31.520 --&gt; 00:00:35.040
+The battery absorbs two joules
+of energy every second.
+
+00:00:38.960 --&gt; 00:00:42.400
+Replace the charger with a lamp.
+Half an ampere now leaves
+
+00:00:42.400 --&gt; 00:00:45.200
+the positive terminal,
+against our arrow.
+
+00:00:45.880 --&gt; 00:00:48.120
+Four volts
+times negative half an ampere
+
+00:00:48.120 --&gt; 00:00:50.040
+gives negative two watts.
+
+00:00:50.720 --&gt; 00:00:55.360
+That minus sign tells us the battery
+now supplies two joules each second.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-summary-end.webp" width="960" height="720" alt="Power at the battery terminals" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Power at the battery terminals</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-loop">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="18950">
+<button class="seek" type="button" aria-label="Seek to 0:00, Power at a battery terminal">0:00</button>
+<div><strong>Power at a battery terminal</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><mi>v</mi><mi>i</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=vi</annotation></semantics></math></span></div>
+<p>A battery gives us a way to see what a real reversal of current means. Choose the current arrow to point into the terminal marked positive. With this passive sign convention, absorbed power equals voltage times current.</p></div></li>
+<li data-ms="19600" data-stop="37990">
+<button class="seek" type="button" aria-label="Seek to 0:19, While charging">0:19</button>
+<div><strong>While charging</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.50</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=(4\,\mathrm V)(0.50\,\mathrm A)=2\,\mathrm W</annotation></semantics></math></span></div>
+<p>A charger sends half an ampere into the positive terminal of this four volt battery. Four volts times positive half an ampere gives positive two watts. The battery absorbs two joules of energy every second.</p></div></li>
+<li data-ms="38640" data-stop="57990">
+<button class="seek" type="button" aria-label="Seek to 0:38, While powering a lamp">0:38</button>
+<div><strong>While powering a lamp</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.50</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=(4\,\mathrm V)(-0.50\,\mathrm A)=-2\,\mathrm W</annotation></semantics></math></span></div>
+<p>Replace the charger with a lamp. Half an ampere now leaves the positive terminal, against our arrow. Four volts times negative half an ampere gives negative two watts. That minus sign tells us the battery now supplies two joules each second.</p></div></li></ol></details></article>
+<article id="slide-loop" tabindex="-1" data-stage="prelecture" data-title="Kirchhoff’s current and voltage laws">
+<h2><span>Kirchhoff’s current and voltage laws</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-loop.mp4" poster="../assets/boards/u01-loop-start.webp" aria-label="Kirchhoff’s current and voltage laws"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.012 --&gt; 00:00:03.344
+We&#39;ve been given the current so far.
+
+00:00:03.344 --&gt; 00:00:05.677
+How would we find it from the circuit?
+
+00:00:06.197 --&gt; 00:00:10.357
+Here&#39;s a twelve volt source
+connected to two resistors in series.
+
+00:00:10.717 --&gt; 00:00:13.197
+Follow the current to their junction.
+
+00:00:13.197 --&gt; 00:00:15.597
+Since charge can&#39;t collect there,
+
+00:00:15.597 --&gt; 00:00:17.837
+current one equals current two.
+
+00:00:18.643 --&gt; 00:00:22.749
+That&#39;s Kirchhoff&#39;s current law
+at a node with only one way out.
+
+00:00:25.480 --&gt; 00:00:29.919
+Call that common current i, and walk
+around the loop in its direction.
+
+00:00:30.279 --&gt; 00:00:34.353
+Going up through the source
+gives us a rise of twelve volts.
+
+00:00:34.713 --&gt; 00:00:37.833
+By Ohm&#39;s law we lose
+i times two kilohms,
+
+00:00:37.833 --&gt; 00:00:39.753
+then i times four kilohms.
+
+00:00:40.433 --&gt; 00:00:44.513
+We&#39;re back where we started,
+so the sum of those changes is zero.
+
+00:00:44.513 --&gt; 00:00:46.353
+That&#39;s Kirchhoff&#39;s voltage law.
+
+00:00:49.760 --&gt; 00:00:53.120
+The resistances add to six kilohms.
+
+00:00:53.120 --&gt; 00:00:56.480
+So i equals twelve volts
+divided by six kilohms,
+
+00:00:56.480 --&gt; 00:00:58.080
+or two milliamps.
+
+00:00:58.680 --&gt; 00:01:00.920
+At that current we lose four volts
+
+00:01:00.920 --&gt; 00:01:04.120
+across the first resistor,
+and eight across the second.
+
+00:01:04.480 --&gt; 00:01:08.560
+Together those two drops account
+for the entire twelve volt rise.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-loop-end.webp" width="960" height="720" alt="Kirchhoff’s current and voltage laws" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Kirchhoff’s current and voltage laws</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="24830">
+<button class="seek" type="button" aria-label="Seek to 0:00, A single path">0:00</button>
+<div><strong>A single path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mn>1</mn></msub><mo>=</mo><msub><mi>i</mi><mn>2</mn></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_1=i_2</annotation></semantics></math></span></div>
+<p>We&#39;ve been given the current so far. How would we find it from the circuit? Here&#39;s a twelve volt source connected to two resistors in series. Follow the current to their junction. Since charge can&#39;t collect there, current one equals current two. That&#39;s Kirchhoff&#39;s current law at a node with only one way out.</p></div></li>
+<li data-ms="25480" data-stop="49110">
+<button class="seek" type="button" aria-label="Seek to 0:25, Once around the loop">0:25</button>
+<div><strong>Once around the loop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mtext>  </mtext><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 12\,\mathrm{V}\;-i(2\,\mathrm{k}\Omega)\;-i(4\,\mathrm{k}\Omega)=0</annotation></semantics></math></span></div>
+<p>Call that common current i, and walk around the loop in its direction. Going up through the source gives us a rise of twelve volts. By Ohm&#39;s law we lose i times two kilohms, then i times four kilohms. We&#39;re back where we started, so the sum of those changes is zero. That&#39;s Kirchhoff&#39;s voltage law.</p></div></li>
+<li data-ms="49760" data-stop="71110">
+<button class="seek" type="button" aria-label="Seek to 0:49, Check the voltage drops">0:49</button>
+<div><strong>Check the voltage drops</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{12\,\mathrm{V}}{6\,\mathrm{k}\Omega}=2\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The resistances add to six kilohms. So i equals twelve volts divided by six kilohms, or two milliamps. At that current we lose four volts across the first resistor, and eight across the second. Together those two drops account for the entire twelve volt rise.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-probe">A 9 V source drives two resistors in series. The potential falls by 5 V across the first resistor. How does it change as you follow the current through the second?</legend>
+<img class="figure" src="../assets/figures/u01-question-probe.svg" alt="A 9 V source drives two resistors in series. The arrow points clockwise through a 5 V drop at the upper resistor and an unknown change at the right resistor." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It rises by 4 V.</span></label>
+<template data-error="0">A second rise would leave you above your starting potential.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It falls by 4 V.</span></label>
+<template data-error="1">Crossing the source takes you up 9 V. The first resistor takes you down 5 V, leaving 4 V to drop across the second. The changes add to zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It falls by 14 V.</span></label>
+<template data-error="2">The first resistor has already canceled part of the source voltage.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Start at the negative terminal of the source. After one full trip, what must be the sum of the voltage changes?<div class="reviews"><a href="u01.html?at=25.48#slide-loop">0:25 · Once around the loop</a>
+<a href="u01.html#topic-2">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>It falls by 4 V.</b>Crossing the source takes you up 9 V. The first resistor takes you down 5 V, leaving 4 V to drop across the second. The changes add to zero.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It falls by 4 V.</b> Crossing the source takes you up 9 V. The first resistor takes you down 5 V, leaving 4 V to drop across the second. The changes add to zero.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-loop">Prev</a>
+<a class="next" href="#slide-sources">Next</a></nav></article>
+<article id="slide-sources" tabindex="-1" data-stage="prelecture" data-title="Ideal source constraints">
+<h2><span>Ideal source constraints</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-sources.mp4" poster="../assets/boards/u01-sources-start.webp" aria-label="Ideal source constraints"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.988 --&gt; 00:00:05.369
+In the last loop, we could choose
+a current that made all the voltage
+
+00:00:05.369 --&gt; 00:00:08.856
+changes add up to zero.
+Is that always possible?
+
+00:00:09.456 --&gt; 00:00:13.216
+Here&#39;s an ideal voltage source
+connected between A and B.
+
+00:00:13.216 --&gt; 00:00:16.656
+It requires the potential
+at A minus the potential
+
+00:00:16.656 --&gt; 00:00:18.336
+at B to be five volts.
+
+00:00:19.096 --&gt; 00:00:21.896
+What if we connect a second
+ideal voltage source
+
+00:00:21.896 --&gt; 00:00:23.976
+across those same two points?
+
+00:00:28.400 --&gt; 00:00:32.720
+Suppose the second source requires
+three volts, with the same polarity.
+
+00:00:33.168 --&gt; 00:00:37.325
+Go up through the first source
+and back down through the second.
+
+00:00:37.325 --&gt; 00:00:41.040
+We get five volts minus three volts,
+which is not zero.
+
+00:00:41.400 --&gt; 00:00:44.440
+No choice of current
+can change either voltage.
+
+00:00:44.440 --&gt; 00:00:47.960
+These two ideal sources
+make incompatible demands.
+
+00:00:51.480 --&gt; 00:00:54.040
+Change the second
+source to five volts.
+
+00:00:54.040 --&gt; 00:00:56.040
+Now five volts minus five volts
+
+00:00:56.040 --&gt; 00:00:57.560
+equals zero.
+
+00:00:57.760 --&gt; 00:00:59.920
+That satisfies the loop rule,
+
+00:00:59.920 --&gt; 00:01:03.040
+but we still don&#39;t know
+the current around the loop.
+
+00:01:03.040 --&gt; 00:01:06.160
+The model permits any
+circulating current.
+
+00:01:06.680 --&gt; 00:01:10.840
+So we can have a consistent circuit
+without having a unique solution.
+
+00:01:14.360 --&gt; 00:01:16.840
+The same problem can arise
+with current.
+
+00:01:16.840 --&gt; 00:01:19.800
+Consider a junction
+with just two branches.
+
+00:01:20.432 --&gt; 00:01:24.878
+At that junction the current coming
+in must equal the current going out.
+
+00:01:25.398 --&gt; 00:01:27.718
+If one ideal source
+sends two milliamps
+
+00:01:27.718 --&gt; 00:01:31.078
+in and the other takes
+only one milliamp out,
+
+00:01:31.078 --&gt; 00:01:33.798
+there&#39;s nowhere
+for the extra milliamp to go.
+
+00:01:34.509 --&gt; 00:01:36.349
+This time it&#39;s the current rule
+
+00:01:36.349 --&gt; 00:01:38.978
+that tells us the circuit
+is inconsistent.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-sources-end.webp" width="960" height="720" alt="Ideal source constraints" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Ideal source constraints</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-angle">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="27430">
+<button class="seek" type="button" aria-label="Seek to 0:00, One pair of nodes">0:00</button>
+<div><strong>One pair of nodes</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>A</mi></msub><mo>−</mo><msub><mi>v</mi><mi>B</mi></msub><mo>=</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_A-v_B=5\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>In the last loop, we could choose a current that made all the voltage changes add up to zero. Is that always possible? Here&#39;s an ideal voltage source connected between A and B. It requires the potential at A minus the potential at B to be five volts. What if we connect a second ideal voltage source across those same two points?</p></div></li>
+<li data-ms="28080" data-stop="50830">
+<button class="seek" type="button" aria-label="Seek to 0:28, Go around the loop">0:28</button>
+<div><strong>Go around the loop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 5\,\mathrm{V}-3\,\mathrm{V}\neq 0</annotation></semantics></math></span></div>
+<p>Suppose the second source requires three volts, with the same polarity. Go up through the first source and back down through the second. We get five volts minus three volts, which is not zero. No choice of current can change either voltage. These two ideal sources make incompatible demands.</p></div></li>
+<li data-ms="51480" data-stop="73390">
+<button class="seek" type="button" aria-label="Seek to 0:51, What if the sources agree?">0:51</button>
+<div><strong>What if the sources agree?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 5\,\mathrm V-5\,\mathrm V=0</annotation></semantics></math></span></div>
+<p>Change the second source to five volts. Now five volts minus five volts equals zero. That satisfies the loop rule, but we still don&#39;t know the current around the loop. The model permits any circulating current. So we can have a consistent circuit without having a unique solution.</p></div></li>
+<li data-ms="74040" data-stop="102030">
+<button class="seek" type="button" aria-label="Seek to 1:14, The current rule makes a second test">1:14</button>
+<div><strong>The current rule makes a second test</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><msub><mi>i</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_{\mathrm{in}}=i_{\mathrm{out}}</annotation></semantics></math></span></div>
+<p>The same problem can arise with current. Consider a junction with just two branches. At that junction the current coming in must equal the current going out. If one ideal source sends two milliamps in and the other takes only one milliamp out, there&#39;s nowhere for the extra milliamp to go. This time it&#39;s the current rule that tells us the circuit is inconsistent.</p></div></li></ol></details></article>
+<article id="slide-angle" tabindex="-1" data-stage="prelecture" data-title="Polar form of complex numbers">
+<h2><span>Polar form of complex numbers</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-angle.mp4" poster="../assets/boards/u01-angle-start.webp" aria-label="Polar form of complex numbers"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.887 --&gt; 00:00:03.892
+A sign gives us two
+directions on a line.
+
+00:00:03.892 --&gt; 00:00:07.731
+For a voltage that oscillates,
+we&#39;ll also need to describe timing.
+
+00:00:08.269 --&gt; 00:00:10.962
+We&#39;ll represent
+that timing by an angle,
+
+00:00:10.962 --&gt; 00:00:13.351
+so let&#39;s give ourselves
+a second direction.
+
+00:00:13.711 --&gt; 00:00:16.191
+Draw the imaginary axis straight up.
+
+00:00:16.191 --&gt; 00:00:18.991
+Its unit is j, defined by the relation
+
+00:00:18.991 --&gt; 00:00:21.471
+j squared equals negative one.
+
+00:00:24.840 --&gt; 00:00:29.080
+Take the complex number z
+equals three plus j four.
+
+00:00:29.080 --&gt; 00:00:31.960
+Go three units to the right,
+then four units up.
+
+00:00:32.583 --&gt; 00:00:34.690
+Draw an arrow to that point.
+
+00:00:34.690 --&gt; 00:00:36.973
+The two legs form a right triangle,
+
+00:00:36.973 --&gt; 00:00:39.431
+so the magnitude of z is five.
+
+00:00:42.960 --&gt; 00:00:46.480
+Measure the angle
+from the positive real axis.
+
+00:00:46.480 --&gt; 00:00:48.800
+Here both coordinates are positive.
+
+00:00:49.400 --&gt; 00:00:52.760
+So theta equals the inverse tangent
+of four thirds,
+
+00:00:52.760 --&gt; 00:00:54.680
+or about fifty three degrees.
+
+00:00:55.280 --&gt; 00:00:56.960
+In exponential form,
+
+00:00:56.960 --&gt; 00:01:01.840
+that same z is approximately five
+times e to the j fifty three degrees.
+
+00:01:05.240 --&gt; 00:01:09.338
+Now multiply the whole number by j.
+Where will the arrow point?
+
+00:01:13.009 --&gt; 00:01:16.717
+We get j times z equals three
+j plus four j squared,
+
+00:01:16.717 --&gt; 00:01:19.159
+or negative four plus j three.
+
+00:01:19.679 --&gt; 00:01:22.159
+That&#39;s four to the left and three up.
+
+00:01:22.159 --&gt; 00:01:24.959
+Multiplying by j turned
+the arrow a quarter turn
+
+00:01:24.959 --&gt; 00:01:27.919
+counterclockwise without
+changing its length.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-angle-end.webp" width="960" height="720" alt="Polar form of complex numbers" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>Polar form of complex numbers</b></span>
+<a class="prev" href="#slide-sources">Prev</a>
+<a class="next" href="#slide-product">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="24190">
+<button class="seek" type="button" aria-label="Seek to 0:00, Adding a second direction">0:00</button>
+<div><strong>Adding a second direction</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle j^2=-1</annotation></semantics></math></span></div>
+<p>A sign gives us two directions on a line. For a voltage that oscillates, we&#39;ll also need to describe timing. We&#39;ll represent that timing by an angle, so let&#39;s give ourselves a second direction. Draw the imaginary axis straight up. Its unit is j, defined by the relation j squared equals negative one.</p></div></li>
+<li data-ms="24840" data-stop="42150">
+<button class="seek" type="button" aria-label="Seek to 0:24, Reading the coordinates">0:24</button>
+<div><strong>Reading the coordinates</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi><mo>=</mo><mn>3</mn><mo>+</mo><mi>j</mi><mn>4</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle z=3+j4</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>z</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |z|=5</annotation></semantics></math></span></div>
+<p>Take the complex number z equals three plus j four. Go three units to the right, then four units up. Draw an arrow to that point. The two legs form a right triangle, so the magnitude of z is five.</p></div></li>
+<li data-ms="42800" data-stop="64590">
+<button class="seek" type="button" aria-label="Seek to 0:42, From coordinates to angle">0:42</button>
+<div><strong>From coordinates to angle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>θ</mi><mo>=</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>≈</mo><msup><mn>53</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \theta=\tan^{-1}(4/3)\approx 53^\circ</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi><mo>≈</mo><mn>5</mn><msup><mi>e</mi><mrow><mi>j</mi><msup><mn>53</mn><mo>∘</mo></msup></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle z\approx 5e^{j53^\circ}</annotation></semantics></math></span></div>
+<p>Measure the angle from the positive real axis. Here both coordinates are positive. So theta equals the inverse tangent of four thirds, or about fifty three degrees. In exponential form, that same z is approximately five times e to the j fifty three degrees.</p></div></li>
+<li data-ms="65240" data-stop="90670">
+<button class="seek" type="button" aria-label="Seek to 1:05, Multiply by j">1:05</button>
+<div><strong>Multiply by j</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>j</mi><mi>z</mi><mo>=</mo><mn>3</mn><mi>j</mi><mo>+</mo><mn>4</mn><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>4</mn><mo>+</mo><mi>j</mi><mn>3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle jz=3j+4j^2=-4+j3</annotation></semantics></math></span></div>
+<p>Now multiply the whole number by j. Where will the arrow point? We get j times z equals three j plus four j squared, or negative four plus j three. That&#39;s four to the left and three up. Multiplying by j turned the arrow a quarter turn counterclockwise without changing its length.</p></div></li></ol></details></article>
+<article id="slide-product" tabindex="-1" data-stage="prelecture" data-title="Complex products and quotients">
+<h2><span>Complex products and quotients</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-product.mp4" poster="../assets/boards/u01-product-start.webp" aria-label="Complex products and quotients"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.800 --&gt; 00:00:04.400
+Multiplying by j turned
+our arrow through ninety degrees.
+
+00:00:04.400 --&gt; 00:00:07.920
+What if we multiply by a number
+that also changes its length?
+
+00:00:08.619 --&gt; 00:00:12.430
+Start with z equal to two
+at an angle of thirty degrees.
+
+00:00:12.430 --&gt; 00:00:16.495
+Let&#39;s multiply it by w
+equal to three at sixty degrees.
+
+00:00:16.855 --&gt; 00:00:19.578
+To predict the result,
+think of the second number
+
+00:00:19.578 --&gt; 00:00:21.415
+as two instructions.
+
+00:00:25.320 --&gt; 00:00:28.520
+First stretch the arrow
+by a factor of three.
+
+00:00:28.520 --&gt; 00:00:30.680
+The magnitude of the product is two
+
+00:00:30.680 --&gt; 00:00:32.520
+times three, or six.
+
+00:00:33.560 --&gt; 00:00:37.080
+Then turn the arrow counterclockwise
+through sixty degrees.
+
+00:00:37.080 --&gt; 00:00:41.080
+The angle of the product
+is thirty degrees plus sixty degrees,
+
+00:00:41.080 --&gt; 00:00:42.730
+or ninety degrees.
+
+00:00:43.080 --&gt; 00:00:46.360
+The product points straight
+up the imaginary axis.
+
+00:00:46.360 --&gt; 00:00:49.000
+In rectangular form, that&#39;s j six.
+
+00:00:53.160 --&gt; 00:00:56.520
+We can check by dividing
+the product by the multiplier.
+
+00:00:56.880 --&gt; 00:01:01.280
+Take six at ninety degrees
+divided by three at sixty degrees.
+
+00:01:01.280 --&gt; 00:01:04.320
+Divide the lengths
+and subtract the angles.
+
+00:01:04.680 --&gt; 00:01:08.040
+That leaves two at thirty degrees,
+exactly where we started.
+
+00:01:08.040 --&gt; 00:01:11.640
+A quotient undoes both
+the stretch and the turn.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-product-end.webp" width="960" height="720" alt="Complex products and quotients" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>Complex products and quotients</b></span>
+<a class="prev" href="#slide-angle">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="24430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Turn and stretch">0:00</button>
+<div><strong>Turn and stretch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>z</mi><mo>=</mo><mn>2</mn><mi mathvariant="normal">∠</mi><msup><mn>30</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle z=2\angle 30^\circ</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>w</mi><mo>=</mo><mn>3</mn><mi mathvariant="normal">∠</mi><msup><mn>60</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle w=3\angle 60^\circ</annotation></semantics></math></span></div>
+<p>Multiplying by j turned our arrow through ninety degrees. What if we multiply by a number that also changes its length? Start with z equal to two at an angle of thirty degrees. Let&#39;s multiply it by w equal to three at sixty degrees. To predict the result, think of the second number as two instructions.</p></div></li>
+<li data-ms="25080" data-stop="52030">
+<button class="seek" type="button" aria-label="Seek to 0:25, Multiplication">0:25</button>
+<div><strong>Multiplication</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>z</mi><mi>w</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |zw|=2\times3=6</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mo stretchy="false">(</mo><mi>z</mi><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mn>30</mn><mo>∘</mo></msup><mo>+</mo><msup><mn>60</mn><mo>∘</mo></msup><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle(zw)=30^\circ+60^\circ=90^\circ</annotation></semantics></math></span></div>
+<p>First stretch the arrow by a factor of three. The magnitude of the product is two times three, or six. Then turn the arrow counterclockwise through sixty degrees. The angle of the product is thirty degrees plus sixty degrees, or ninety degrees. The product points straight up the imaginary axis. In rectangular form, that&#39;s j six.</p></div></li>
+<li data-ms="52680" data-stop="74510">
+<button class="seek" type="button" aria-label="Seek to 0:52, Undo the two operations">0:52</button>
+<div><strong>Undo the two operations</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>6</mn><mi mathvariant="normal">∠</mi><msup><mn>90</mn><mo>∘</mo></msup></mrow><mrow><mn>3</mn><mi mathvariant="normal">∠</mi><msup><mn>60</mn><mo>∘</mo></msup></mrow></mfrac><mo>=</mo><mn>2</mn><mi mathvariant="normal">∠</mi><msup><mn>30</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{6\angle 90^\circ}{3\angle 60^\circ}=2\angle 30^\circ</annotation></semantics></math></span></div>
+<p>We can check by dividing the product by the multiplier. Take six at ninety degrees divided by three at sixty degrees. Divide the lengths and subtract the angles. That leaves two at thirty degrees, exactly where we started. A quotient undoes both the stretch and the turn.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Keeping track of signs">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-recap.mp4" poster="../assets/boards/u01-recap-start.webp" aria-label="Keeping track of signs"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.992 --&gt; 00:00:02.626
+Let&#39;s return to the lamp.
+
+00:00:02.626 --&gt; 00:00:06.803
+Put the red probe
+at A and the black probe at B.
+
+00:00:07.483 --&gt; 00:00:10.843
+The voltage from A to B
+equals the potential
+
+00:00:10.843 --&gt; 00:00:13.643
+at A minus the potential at B.
+
+00:00:14.003 --&gt; 00:00:16.243
+If we reference current into A,
+
+00:00:16.243 --&gt; 00:00:20.003
+the absorbed power
+equals that voltage times the current.
+
+00:00:20.923 --&gt; 00:00:24.683
+A positive answer means
+the lamp takes in energy.
+
+00:00:24.683 --&gt; 00:00:27.803
+The battery supplying it
+has negative absorbed power.
+
+00:00:31.540 --&gt; 00:00:34.456
+To check a result,
+look first at a junction.
+
+00:00:34.456 --&gt; 00:00:38.039
+All the current that flows
+in must flow back out.
+
+00:00:38.568 --&gt; 00:00:41.268
+Then take a trip around a closed loop.
+
+00:00:41.268 --&gt; 00:00:45.066
+Every rise in potential must be
+accounted for by a drop.
+
+00:00:45.666 --&gt; 00:00:49.586
+We&#39;ll use those two checks
+to find unknown currents even
+
+00:00:49.586 --&gt; 00:00:52.066
+when there are several
+paths to choose from.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-recap-end.webp" width="960" height="720" alt="Keeping track of signs" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-product">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="30390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Voltage and power">0:00</button>
+<div><strong>Voltage and power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mo>−</mo><msub><mi>v</mi><mi>B</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{AB}=v_A-v_B</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><msub><mi>v</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mtext> </mtext><mi>i</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=v_{AB}\,i</annotation></semantics></math></span></div>
+<p>Let&#39;s return to the lamp. Put the red probe at A and the black probe at B. The voltage from A to B equals the potential at A minus the potential at B. If we reference current into A, the absorbed power equals that voltage times the current. A positive answer means the lamp takes in energy. The battery supplying it has negative absorbed power.</p></div></li>
+<li data-ms="31040" data-stop="54830">
+<button class="seek" type="button" aria-label="Seek to 0:31, Check the path">0:31</button>
+<div><strong>Check the path</strong><div class="math">What goes in must come out</div>
+<p>To check a result, look first at a junction. All the current that flows in must flow back out. Then take a trip around a closed loop. Every rise in potential must be accounted for by a drop. We&#39;ll use those two checks to find unknown currents even when there are several paths to choose from.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Battery power">
+<h2><span>Battery power</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A charger drives 1 A into the positive terminal of a 3 V battery.</p><img class="figure" src="../assets/figures/cp01.svg" alt="The charger and 3 V battery form a loop. The 1 A arrow points into the battery’s upper, positive terminal." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) How much power does the battery absorb?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span> W</span></label>
+<template data-error="0">Power is voltage times current. Here each coulomb carries 3 J.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>0 W</span></label>
+<template data-error="1">The battery voltage can stay constant while energy enters the battery.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>3 W</span></label>
+<template data-error="2">One coulomb enters each second and delivers 3 J to the battery.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>What does the sign of the battery’s absorbed power tell you about the direction of energy transfer?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>How much energy does each coulomb carry, and how many coulombs enter per second?<div class="reviews"><a href="u01.html?at=19.6#slide-5">0:19 · While charging</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>3 W</b>One coulomb enters each second and delivers 3 J to the battery.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3 W</b> One coulomb enters each second and delivers 3 J to the battery.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) A lamp replaces the charger. Now 1 A flows out of the same terminal. What changes in the battery’s absorbed power?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Only its sign</span></label>
+<template data-error="0">The current reverses while its magnitude and the voltage stay fixed. Absorbed power changes from +3 W to −3 W.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Only its magnitude</span></label>
+<template data-error="1">The voltage and current magnitudes still multiply to 3 W.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Neither</span></label>
+<template data-error="2">Energy now leaves the battery, so its absorbed power is negative.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Keep the battery polarity fixed and draw the current arrow for each connection.<div class="reviews"><a href="u01.html?at=38.64#slide-5">0:38 · While powering a lamp</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>Only its sign</b>The current reverses while its magnitude and the voltage stay fixed. Absorbed power changes from +3 W to −3 W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Only its sign</b> The current reverses while its magnitude and the voltage stay fixed. Absorbed power changes from +3 W to −3 W.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Battery power</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A junction in a series loop">
+<h2><span>A junction in a series loop</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An ideal 15 V source drives a 2 kΩ resistor from its positive terminal to junction A. A 3 kΩ resistor connects A to the negative terminal, which is ground.</p><img class="figure" src="../assets/figures/cp01-2.svg" alt="15 V source with a 2 kΩ upper resistor, junction A, and a 3 kΩ lower resistor to ground." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-2-1">1) Is the potential at A above or below half the supply voltage?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Below</span></label>
+<template data-error="0">The smaller drop occurs between the supply and A.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Exactly half</span></label>
+<template data-error="1">Exactly half requires equal resistances here.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Above</span></label>
+<template data-error="2">A is measured across the larger resistor, so it gets more than half the voltage. The current is 3 mA and A is at 9 V.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How do the two resistors divide the source voltage?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Which resistor has the larger drop when the same current flows through both?<div class="reviews"><a href="u01.html?at=0#slide-loop">0:00 · Kirchhoff’s current and voltage laws</a>
+<a href="u01.html#topic-2">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>Above</b>A is measured across the larger resistor, so it gets more than half the voltage. The current is 3 mA and A is at 9 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Above</b> A is measured across the larger resistor, so it gets more than half the voltage. The current is 3 mA and A is at 9 V.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="6" data-tolerance="0.03">
+<fieldset><legend id="p-check-2-2">2) Keep the source fixed and interchange the two resistors. What is the new potential at A?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>The total resistance stays at 5 kΩ. Find the drop from the new junction to ground.<div class="reviews"><a href="u01.html?at=49.76#slide-loop">0:49 · Check the voltage drops</a>
+<a href="u01.html#topic-2">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>6 V</b>The current stays at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">15/5=3</annotation></semantics></math></span> mA. The new lower resistance is 2 kΩ, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_A=3\times2=6</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 V</b> The current stays at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">15/5=3</annotation></semantics></math></span> mA. The new lower resistance is 2 kΩ, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>3</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_A=3\times2=6</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A junction in a series loop</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A quarter turn">
+<h2><span>A quarter turn</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">The arrow represents the complex number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mo>−</mo><mn>3</mn><mo>+</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">z=-3+j4</annotation></semantics></math></span>. Multiply it by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/cp01-3.svg" alt="Complex plane. The tip of the arrow from the origin lies three units left and four units above the origin." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-3-1">1) Which quadrant contains the new arrow?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Upper right</span></label>
+<template data-error="0">That direction follows a clockwise quarter turn.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Upper left</span></label>
+<template data-error="1">The original arrow already points into the upper left quadrant.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Lower left</span></label>
+<template data-error="2"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>z</mi><mo>=</mo><mo>−</mo><mn>4</mn><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">jz=-4-j3</annotation></semantics></math></span>, so both coordinates are negative.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Where do the real and imaginary components go during a quarter turn?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j^2=-1</annotation></semantics></math></span> on the imaginary part, or rotate the tip counterclockwise through 90°.<div class="reviews"><a href="u01.html?at=65.24#slide-angle">1:05 · Multiply by j</a>
+<a href="u01.html#topic-4">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>Lower left</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>z</mi><mo>=</mo><mo>−</mo><mn>4</mn><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">jz=-4-j3</annotation></semantics></math></span>, so both coordinates are negative.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Lower left</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>z</mi><mo>=</mo><mo>−</mo><mn>4</mn><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">jz=-4-j3</annotation></semantics></math></span>, so both coordinates are negative.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="5" data-tolerance="0.025">
+<fieldset><legend id="p-check-3-2">2) Multiply the new number by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> once more. What is the magnitude of the result?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>How long is the unit imaginary number?<div class="reviews"><a href="u01.html?at=65.24#slide-angle">1:05 · Multiply by j</a>
+<a href="u01.html#topic-4">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>5</b>Two factors of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> reverse the vector without changing its length. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mrow><mo>−</mo><mi>z</mi></mrow><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|{-z}|=\sqrt{3^2+4^2}=5</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>5</b> Two factors of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> reverse the vector without changing its length. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mrow><mo>−</mo><mi>z</mi></mrow><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>4</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|{-z}|=\sqrt{3^2+4^2}=5</annotation></semantics></math></span>.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A quarter turn</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Power balance in a two-source circuit">
+<h2><span>Power balance in a two-source circuit</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u01-worked.mp4" poster="../assets/boards/u01-worked-start.webp" aria-label="Power balance in a two-source circuit"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.972 --&gt; 00:00:05.253
+In this loop we have a twelve volt
+source and a four volt battery.
+
+00:00:05.253 --&gt; 00:00:08.527
+Their positive terminals
+are connected through a resistor.
+
+00:00:09.027 --&gt; 00:00:11.926
+We want the power
+absorbed by each element.
+
+00:00:11.926 --&gt; 00:00:13.659
+Before doing any arithmetic,
+
+00:00:13.659 --&gt; 00:00:16.104
+which source do you
+expect to supply energy?
+
+00:00:19.869 --&gt; 00:00:22.427
+The higher potential is on the left,
+
+00:00:22.427 --&gt; 00:00:26.219
+so conventional current should go
+through the resistor to the right.
+
+00:00:29.360 --&gt; 00:00:31.840
+Let&#39;s use a clockwise
+arrow for the current.
+
+00:00:31.840 --&gt; 00:00:34.000
+The resistor is four ohms.
+
+00:00:34.440 --&gt; 00:00:37.640
+Starting at the bottom,
+go up through the left source.
+
+00:00:37.640 --&gt; 00:00:39.240
+We gain twelve volts.
+
+00:00:39.777 --&gt; 00:00:42.524
+Then we lose four
+times the current across
+
+00:00:42.524 --&gt; 00:00:46.424
+the resistor and another four volts
+going down through the battery.
+
+00:00:47.024 --&gt; 00:00:51.984
+In volts, twelve minus four
+i minus four equals zero.
+
+00:00:55.520 --&gt; 00:01:00.000
+Rearranging gives i equals twelve
+minus four, divided by four,
+
+00:01:00.000 --&gt; 00:01:01.520
+or two amperes.
+
+00:01:02.200 --&gt; 00:01:05.080
+The answer is positive,
+so our clockwise arrow
+
+00:01:05.080 --&gt; 00:01:08.280
+agrees with the actual
+direction of the current.
+
+00:01:08.807 --&gt; 00:01:12.568
+Now look at which terminal
+the current enters on each element.
+
+00:01:15.762 --&gt; 00:01:20.052
+On the left, the two amperes leave
+the positive terminal. To use
+
+00:01:20.052 --&gt; 00:01:23.997
+the passive sign convention we need
+the current entering that terminal.
+
+00:01:24.597 --&gt; 00:01:29.397
+So the absorbed power is twelve volts
+times negative two amperes,
+
+00:01:29.397 --&gt; 00:01:31.397
+or negative twenty four watts.
+
+00:01:32.016 --&gt; 00:01:35.819
+The negative sign means this source
+delivers twenty four watts.
+
+00:01:39.040 --&gt; 00:01:42.338
+On the right the current
+enters the positive terminal.
+
+00:01:42.338 --&gt; 00:01:43.814
+The battery is charging.
+
+00:01:44.334 --&gt; 00:01:47.934
+Its absorbed power
+is four volts times two amperes,
+
+00:01:47.934 --&gt; 00:01:49.584
+or eight watts.
+
+00:01:49.894 --&gt; 00:01:52.934
+In the resistor,
+power is the square of two amperes
+
+00:01:52.934 --&gt; 00:01:55.414
+times four ohms, or sixteen watts.
+
+00:01:59.080 --&gt; 00:02:02.200
+Finally add the three absorbed powers,
+
+00:02:02.200 --&gt; 00:02:04.200
+including their signs.
+
+00:02:04.200 --&gt; 00:02:06.920
+Negative twenty four watts
+plus eight watts
+
+00:02:06.920 --&gt; 00:02:09.240
+plus sixteen watts gives zero.
+
+00:02:09.600 --&gt; 00:02:13.440
+Every second the source delivers
+twenty four joules. Eight
+
+00:02:13.440 --&gt; 00:02:17.680
+go into the battery and the remaining
+sixteen become heat in the resistor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u01-worked-end.webp" width="960" height="720" alt="Power balance in a two-source circuit" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="28390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two sources in one loop">0:00</button>
+<div><strong>Two sources in one loop</strong><div class="math">Which source supplies energy?</div>
+<p>In this loop we have a twelve volt source and a four volt battery. Their positive terminals are connected through a resistor. We want the power absorbed by each element. Before doing any arithmetic, which source do you expect to supply energy? The higher potential is on the left, so conventional current should go through the resistor to the right.</p></div></li>
+<li data-ms="29040" data-stop="54550">
+<button class="seek" type="button" aria-label="Seek to 0:29, Find the current">0:29</button>
+<div><strong>Find the current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>12</mn><mo>−</mo><mn>4</mn><mi>i</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 12-4i-4=0</annotation></semantics></math></span></div>
+<p>Let&#39;s use a clockwise arrow for the current. The resistor is four ohms. Starting at the bottom, go up through the left source. We gain twelve volts. Then we lose four times the current across the resistor and another four volts going down through the battery. In volts, twelve minus four i minus four equals zero.</p></div></li>
+<li data-ms="55200" data-stop="75030">
+<button class="seek" type="button" aria-label="Seek to 0:55, Interpret the sign">0:55</button>
+<div><strong>Interpret the sign</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mn>12</mn><mo>−</mo><mn>4</mn></mrow><mn>4</mn></mfrac><mtext> </mtext><mi mathvariant="normal">A</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{12-4}{4}\,\mathrm{A}=2\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>Rearranging gives i equals twelve minus four, divided by four, or two amperes. The answer is positive, so our clockwise arrow agrees with the actual direction of the current. Now look at which terminal the current enters on each element.</p></div></li>
+<li data-ms="75680" data-stop="98390">
+<button class="seek" type="button" aria-label="Seek to 1:15, The source on the left">1:15</button>
+<div><strong>The source on the left</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>p</mi><mn>12</mn></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>24</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p_{12}=12\,\mathrm{V}\times(-2\,\mathrm{A})=-24\,\mathrm{W}</annotation></semantics></math></span></div>
+<p>On the left, the two amperes leave the positive terminal. To use the passive sign convention we need the current entering that terminal. So the absorbed power is twelve volts times negative two amperes, or negative twenty four watts. The negative sign means this source delivers twenty four watts.</p></div></li>
+<li data-ms="99040" data-stop="118270">
+<button class="seek" type="button" aria-label="Seek to 1:39, The other two elements">1:39</button>
+<div><strong>The other two elements</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>p</mi><mn>4</mn></msub><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p_4=4\,\mathrm{V}\times2\,\mathrm{A}=8\,\mathrm{W}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>p</mi><mi>R</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>×</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>16</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p_R=(2\,\mathrm{A})^2\times4\,\Omega=16\,\mathrm{W}</annotation></semantics></math></span></div>
+<p>On the right the current enters the positive terminal. The battery is charging. Its absorbed power is four volts times two amperes, or eight watts. In the resistor, power is the square of two amperes times four ohms, or sixteen watts.</p></div></li>
+<li data-ms="118920" data-stop="140830">
+<button class="seek" type="button" aria-label="Seek to 1:58, Account for all the energy">1:58</button>
+<div><strong>Account for all the energy</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>24</mn><mtext> </mtext><mi mathvariant="normal">W</mi><mo>+</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">W</mi><mo>+</mo><mn>16</mn><mtext> </mtext><mi mathvariant="normal">W</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -24\,\mathrm{W}+8\,\mathrm{W}+16\,\mathrm{W}=0</annotation></semantics></math></span></div>
+<p>Finally add the three absorbed powers, including their signs. Negative twenty four watts plus eight watts plus sixteen watts gives zero. Every second the source delivers twenty four joules. Eight go into the battery and the remaining sixteen become heat in the resistor.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Check the meter and the power">
+<h2><span>Check the meter and the power</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A supply holds A at 11 V and B at 5 V relative to ground. A 3 kΩ resistor connects A to B. A voltmeter has its red lead at B and its black lead at A.</p><img class="figure" src="../assets/figures/u01-question-guided.svg" alt="The 3 kΩ resistor runs from A at 11 V to B at 5 V. A voltmeter has its black lead on A and red lead on B." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-1">1) Which way does conventional current flow through the resistor?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>From A to B</span></label>
+<template data-error="0">A passive resistor carries conventional current from 11 V toward 5 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>From B to A</span></label>
+<template data-error="1">The meter reports a signed voltage. Interchanging its leads cannot reverse the actual current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>No current flows.</span></label>
+<template data-error="2">Equal terminal potentials would be needed for zero current here.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Identify the higher potential independently of the meter lead colors.<div class="reviews"><a href="u01.html?at=0#slide-1">0:00 · Voltage and the reference node</a>
+<a href="u01.html#topic-1">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>From A to B</b>A passive resistor carries conventional current from 11 V toward 5 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>From A to B</b> A passive resistor carries conventional current from 11 V toward 5 V.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="-6" data-tolerance="0.03">
+<fieldset><legend id="p-step-2">2) What signed voltage does the meter report?</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>The instrument subtracts the potential at the black lead from that at the red lead.<div class="reviews"><a href="u01.html?at=18.96#slide-3">0:18 · Across the load</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>-6 V</b>The red lead is at B, so the reading is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>B</mi></msub><mo>−</mo><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>5</mn><mo>−</mo><mn>11</mn><mo>=</mo><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_B-v_A=5-11=-6</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-6 V</b> The red lead is at B, so the reading is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>B</mi></msub><mo>−</mo><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>5</mn><mo>−</mo><mn>11</mn><mo>=</mo><mo>−</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_B-v_A=5-11=-6</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="-2" data-tolerance="0.01">
+<fieldset><legend id="p-step-3">3) Reference current from B to A, into the terminal marked positive by the meter. Find that signed current.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3">mA</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Divide your signed voltage by 3 kΩ. A volt divided by a kilohm gives a milliamp.<div class="reviews"><a href="u01.html?at=36.16#slide-3">0:36 · Current into the positive terminal</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>-2 mA</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_{BA}=-6/3=-2</annotation></semantics></math></span> mA. The minus sign agrees with the initial prediction.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-2 mA</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mrow><mi>B</mi><mi>A</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_{BA}=-6/3=-2</annotation></semantics></math></span> mA. The minus sign agrees with the initial prediction.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="12" data-tolerance="0.06">
+<fieldset><legend id="p-step-4">4) Use these same references to find the resistor’s absorbed power.</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">mW</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>The current reference enters the positive voltage reference, so use the product of the signed quantities.<div class="reviews"><a href="u01.html?at=49.76#slide-3">0:49 · Absorbed power</a>
+<a href="u01.html#topic-3">Unit 1 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>12 mW</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>6</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">p=(-6)(-2)=12</annotation></semantics></math></span> mW. Checking independently, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">i^2R=(2\,\mathrm{mA})^2(3\,\mathrm{k}\Omega)=12</annotation></semantics></math></span> mW.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>12 mW</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>6</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">p=(-6)(-2)=12</annotation></semantics></math></span> mW. Checking independently, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>i</mi><mn>2</mn></msup><mi>R</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">i^2R=(2\,\mathrm{mA})^2(3\,\mathrm{k}\Omega)=12</annotation></semantics></math></span> mW.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Energy over a battery cycle">
+<h2><span>Energy over a battery cycle</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="-4.5" data-tolerance="0.01">
+<fieldset><legend id="p-try">A battery holds 5 V across its terminals. For 3 s, 0.40 A leaves the positive terminal. For the next 2 s, 0.15 A enters that terminal. What is the signed net energy absorbed by the battery over the full 5 s?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">J</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Take current into the positive terminal as positive. Multiply each signed power by the duration of that interval.</div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>-4.5 J</b>The battery delivers 5 × 0.40 × 3 = 6 J, then absorbs 5 × 0.15 × 2 = 1.5 J. The net absorbed energy is −6 + 1.5 = −4.5 J.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-4.5 J</b> The battery delivers 5 × 0.40 × 3 = 6 J, then absorbs 5 × 0.15 × 2 = 1.5 J. The net absorbed energy is −6 + 1.5 = −4.5 J.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Energy over a battery cycle</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u02.html">Unit 2</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Reading a voltmeter">
+<h2><span>Reading a voltmeter</span></h2>
+<p>A voltmeter reads the potential at its red lead relative to its black lead. Pick one node for zero volts, then assign a voltage to every other node. A continuous ideal wire has the same potential everywhere.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub><mo>=</mo><msub><mi>v</mi><mi>a</mi></msub><mo>−</mo><msub><mi>v</mi><mi>b</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{ab}=v_a-v_b</annotation></semantics></math></span></div>
+<p class="example">With A at 7 V and B at 2 V, a red lead on A and black lead on B gives +5 V. Making B the reference changes the node labels to 5 V and 0 V. The same meter still reads +5 V.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Following a branch current">
+<h2><span>Following a branch current</span></h2>
+<p>Kirchhoff’s current law balances the currents entering and leaving a node. Kirchhoff’s voltage law makes the signed voltage changes around a loop sum to zero. If two ideal sources set different voltages across the same nodes, no current can satisfy the loop rule. If they agree, the circulating current can still be undetermined.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mrow><mi>a</mi><mo>→</mo><mi>b</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mi>a</mi></msub><mo>−</mo><msub><mi>v</mi><mi>b</mi></msub></mrow><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_{a\to b}=\frac{v_a-v_b}{R}</annotation></semantics></math></span></div>
+<p class="example">A 12 V source drives 2 kΩ and 4 kΩ in series. Around the loop, 12 V − i(2 kΩ + 4 kΩ) = 0, so 2 mA flows through both resistors. With the 4 kΩ resistor connected to ground, the junction is at 8 V.</p>
+<div data-demonstration="u01"></div>
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Who supplies the power?">
+<h2><span>Who supplies the power?</span></h2>
+<p>Measure an element’s voltage positive at one terminal. Define its current into that same terminal to compute absorbed power. A negative result means the element supplies power to the rest of the circuit.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo>=</mo><mi>v</mi><mi>i</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p=vi</annotation></semantics></math></span></div>
+<p class="example">In the 12 V loop, the two resistors absorb 8 mW and 16 mW. Current exits the source’s positive terminal, so its absorbed power is (12 V)(−2 mA) = −24 mW.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Representing a complex quantity">
+<h2><span>Representing a complex quantity</span></h2>
+<p>The real and imaginary parts give horizontal and vertical coordinates. The distance to the origin gives the magnitude. Measure phase counterclockwise from the positive real axis. To multiply, multiply magnitudes and add phases. To divide by a nonzero number, divide magnitudes and subtract its phase.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>j</mi><mn>2</mn></msup><mo>=</mo><mo>−</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle j^2=-1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>a</mi><mo>+</mo><mi>j</mi><mi>b</mi><mi mathvariant="normal">∣</mi><mo>=</mo><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></msqrt></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |a+jb|=\sqrt{a^2+b^2}</annotation></semantics></math></span></div>
+<p class="example">In circuit work the imaginary unit is j. The point −3 + j4 has magnitude 5 and phase about 126.9°. Multiplication by j rotates it 90° counterclockwise to −4 − j3.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Start a circuit calculation by marking the reference node, branch current arrows and voltage polarities. Apply conservation at each junction or loop. With a complex result, use its coordinate quadrant to choose the phase angle.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-overview-start.webp" alt=""></span><b>Voltage and the reference node</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-start.webp" alt=""></span><b>Passive sign convention</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-summary-start.webp" alt=""></span><b>Power at the battery terminals</b></a>
+<a href="#slide-loop"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-loop-start.webp" alt=""></span><b>Kirchhoff’s current and voltage laws</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-sources"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-sources-start.webp" alt=""></span><b>Ideal source constraints</b></a>
+<a href="#slide-angle"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-angle-start.webp" alt=""></span><b>Polar form of complex numbers</b></a>
+<a href="#slide-product"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-product-start.webp" alt=""></span><b>Complex products and quotients</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u01-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Battery power</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A junction in a series loop</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A quarter turn</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Power balance in a two-source circuit</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Check the meter and the power</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Energy over a battery cycle</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

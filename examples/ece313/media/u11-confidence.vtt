@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.918
+A factory samples parts
+and reports the fraction with defects.
+
+00:00:04.918 --> 00:00:08.692
+Repeat that experiment
+with the same production process.
+
+00:00:08.692 --> 00:00:11.236
+Does the true fraction move around,
+
+00:00:11.236 --> 00:00:13.667
+or do the intervals move?
+
+00:00:19.200 --> 00:00:21.687
+The unknown probability stays fixed.
+
+00:00:21.687 --> 00:00:25.245
+Repeated samples move
+the center of each interval.
+
+00:00:25.245 --> 00:00:29.808
+A ninety five percent procedure
+aims to catch that fixed probability
+
+00:00:29.808 --> 00:00:33.409
+in ninety five percent
+of repeated experiments.
+
+00:00:35.950 --> 00:00:39.853
+For n independent parts
+with common defect probability p,
+
+00:00:39.853 --> 00:00:43.240
+the variance of p hat
+has a simple form.
+
+00:00:43.240 --> 00:00:47.697
+Multiply the probabilities
+of a good part and a defective part,
+
+00:00:47.697 --> 00:00:49.391
+then divide by n.
+
+00:00:49.391 --> 00:00:52.520
+The product is at most one quarter.
+
+00:00:55.050 --> 00:00:56.772
+Use that worst case.
+
+00:00:56.772 --> 00:00:58.513
+Set the half width h
+
+00:00:58.513 --> 00:01:02.562
+equal to a divided by twice
+the square root of n.
+
+00:01:02.562 --> 00:01:05.320
+Chebyshev bounds
+the probability of missing
+
+00:01:05.320 --> 00:01:08.221
+by the variance divided by h squared.
+
+00:01:08.221 --> 00:01:11.314
+That's at most one over a squared.
+
+00:01:13.850 --> 00:01:18.440
+For a normal approximation,
+split five percent between the tails.
+
+00:01:18.440 --> 00:01:20.906
+Twice the standard normal upper tail
+
+00:01:20.906 --> 00:01:23.294
+at a equals point zero five.
+
+00:01:23.294 --> 00:01:26.384
+Each tail has two and a half percent.
+
+00:01:26.384 --> 00:01:27.824
+This gives a about
+
+00:01:27.824 --> 00:01:29.850
+one point nine six.
+
+00:01:32.400 --> 00:01:36.921
+Solve the half width inequality
+and round the sample size up.
+
+00:01:36.921 --> 00:01:40.443
+Check that both expected
+counts are large enough.
+
+00:01:40.443 --> 00:01:43.878
+For a very rare defect,
+even a hundred parts
+
+00:01:43.878 --> 00:01:46.777
+could give a misleading approximation.

@@ -1,0 +1,321 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.379
+Two jobs start at the same instant.
+
+00:00:03.379 --> 00:00:07.423
+Each takes a random time
+between zero and one second.
+
+00:00:07.423 --> 00:00:10.813
+Their times, X and Y,
+are each uniform.
+
+00:00:10.813 --> 00:00:15.530
+What is the chance that both
+finish within half a second?
+
+00:00:21.600 --> 00:00:23.623
+We need one more fact.
+
+00:00:23.623 --> 00:00:28.551
+A fair coin selects the mode,
+independently of the times we draw.
+
+00:00:28.551 --> 00:00:32.262
+Heads means both jobs use
+the same uniform timer.
+
+00:00:32.262 --> 00:00:36.232
+Tails means they use two
+independent uniform timers.
+
+00:00:39.000 --> 00:00:41.475
+Plot the time for the first job
+
+00:00:41.475 --> 00:00:45.105
+horizontally and the time
+for the second vertically.
+
+00:00:45.105 --> 00:00:48.105
+Independent timers fill
+the square uniformly.
+
+00:00:48.105 --> 00:00:51.679
+Where do points
+from the shared timer go?
+
+00:00:57.750 --> 00:00:59.841
+They lie on the diagonal.
+
+00:00:59.841 --> 00:01:02.112
+The two coordinates are equal.
+
+00:01:02.112 --> 00:01:05.085
+Half the probability
+sits on that line.
+
+00:01:05.085 --> 00:01:08.058
+The other half spreads
+over the square.
+
+00:01:08.058 --> 00:01:11.191
+Each job still has a uniform time.
+
+00:01:13.950 --> 00:01:16.722
+Give the first job a deadline of u
+
+00:01:16.722 --> 00:01:19.407
+and the second a deadline of v.
+
+00:01:19.407 --> 00:01:22.416
+Both deadlines lie
+between zero and one.
+
+00:01:22.416 --> 00:01:24.324
+The joint distribution function
+
+00:01:24.324 --> 00:01:28.813
+counts points to the lower left,
+including the boundaries.
+
+00:01:31.550 --> 00:01:33.749
+Suppose the timer is shared.
+
+00:01:33.749 --> 00:01:35.483
+To meet both deadlines,
+
+00:01:35.483 --> 00:01:38.933
+the one time must satisfy
+the earlier deadline.
+
+00:01:38.933 --> 00:01:41.070
+Its conditional chance of doing
+
+00:01:41.070 --> 00:01:44.244
+that is the smaller of u and v.
+
+00:01:47.000 --> 00:01:51.635
+With separate timers, the rectangle
+has width u and height v.
+
+00:01:51.635 --> 00:01:54.200
+Independence gives
+a conditional probability
+
+00:01:54.200 --> 00:01:55.670
+of u times v.
+
+00:01:55.670 --> 00:01:58.731
+How do we combine the two modes?
+
+00:02:04.800 --> 00:02:09.051
+Average the two conditional
+probabilities with the coin weights.
+
+00:02:09.051 --> 00:02:11.039
+The joint distribution function
+
+00:02:11.039 --> 00:02:13.173
+is one half times the smaller
+
+00:02:13.173 --> 00:02:14.757
+deadline plus one half
+
+00:02:14.757 --> 00:02:17.737
+times the product of the deadlines.
+
+00:02:20.638 --> 00:02:24.506
+Set a quarter second
+deadline for the first
+
+00:02:24.506 --> 00:02:28.176
+job and three quarters for the second.
+
+00:02:28.176 --> 00:02:30.391
+Half of one quarter is
+
+00:02:30.391 --> 00:02:31.786
+one eighth.
+
+00:02:31.786 --> 00:02:35.621
+For separate timers,
+multiply the two deadlines
+
+00:02:35.621 --> 00:02:37.563
+and divide by two.
+
+00:02:37.563 --> 00:02:38.920
+This contributes
+
+00:02:38.920 --> 00:02:41.082
+three over thirty two.
+
+00:02:41.082 --> 00:02:42.455
+The total is
+
+00:02:42.455 --> 00:02:45.037
+seven over thirty two.
+
+00:02:47.800 --> 00:02:50.881
+Change the second
+deadline to two seconds.
+
+00:02:50.881 --> 00:02:53.741
+Every possible second
+job now qualifies.
+
+00:02:53.741 --> 00:02:56.422
+We may cap that deadline at one.
+
+00:02:56.422 --> 00:02:58.330
+The joint distribution function
+
+00:02:58.330 --> 00:02:59.878
+reduces to the chance
+
+00:02:59.878 --> 00:03:03.119
+the first job meets its own deadline.
+
+00:03:05.850 --> 00:03:09.489
+Return to two equal deadlines
+of half a second.
+
+00:03:09.489 --> 00:03:11.289
+The shared timer contributes
+
+00:03:11.289 --> 00:03:13.632
+one quarter. The separate timers
+
+00:03:13.632 --> 00:03:15.237
+contribute one eighth.
+
+00:03:15.237 --> 00:03:18.630
+So the probability both
+jobs finish on time is
+
+00:03:18.630 --> 00:03:23.683
+three eighths. Would multiplication
+of the marginal probabilities work?
+
+00:03:29.750 --> 00:03:33.974
+Each job meets its own deadline
+with probability one half.
+
+00:03:33.974 --> 00:03:36.113
+If the jobs were independent,
+
+00:03:36.113 --> 00:03:39.005
+we could multiply those
+two probabilities.
+
+00:03:39.005 --> 00:03:40.841
+Multiplication gives one half
+
+00:03:40.841 --> 00:03:42.395
+times one half, or
+
+00:03:42.395 --> 00:03:45.794
+one quarter.
+That differs from three eighths.
+
+00:03:45.794 --> 00:03:48.638
+Seeing a fast first job makes a fast
+
+00:03:48.638 --> 00:03:52.839
+second job more likely,
+so the jobs are dependent.
+
+00:03:55.600 --> 00:03:59.507
+What region gives just
+the first job on time?
+
+00:04:05.550 --> 00:04:08.082
+Start with the whole left strip.
+
+00:04:08.082 --> 00:04:10.317
+Remove the lower left square.
+
+00:04:10.317 --> 00:04:13.065
+The shared timer drops out completely.
+
+00:04:13.065 --> 00:04:14.505
+The left strip has
+
+00:04:14.505 --> 00:04:16.074
+probability one half.
+
+00:04:16.074 --> 00:04:18.525
+Subtract three eighths. That leaves
+
+00:04:18.525 --> 00:04:21.694
+one eighth for the first job alone.
+
+00:04:24.450 --> 00:04:26.248
+Now reverse the jobs.
+
+00:04:26.248 --> 00:04:28.146
+That gives another eighth.
+
+00:04:28.146 --> 00:04:30.309
+Add the two disjoint cases.
+
+00:04:30.309 --> 00:04:34.071
+The chance that exactly
+one job finishes on time is
+
+00:04:34.071 --> 00:04:35.781
+one quarter.
+
+00:04:38.200 --> 00:04:42.445
+To find the chance that the first
+completion is on time,
+
+00:04:42.445 --> 00:04:45.751
+allow either job
+to finish by the deadline.
+
+00:04:45.751 --> 00:04:47.284
+Include both strips.
+
+00:04:47.284 --> 00:04:49.262
+Subtract the overlap once.
+
+00:04:49.262 --> 00:04:50.995
+One half plus one half
+
+00:04:50.995 --> 00:04:52.687
+minus three eighths gives
+
+00:04:52.687 --> 00:04:54.397
+five eighths.
+
+00:04:56.850 --> 00:04:59.229
+Now remove the deadline entirely.
+
+00:04:59.229 --> 00:05:01.392
+The diagonal has zero area.
+
+00:05:01.392 --> 00:05:04.893
+Does that mean the two
+jobs have zero probability
+
+00:05:04.893 --> 00:05:08.170
+of finishing at exactly the same time?
+
+00:05:14.200 --> 00:05:18.460
+Only the independent timers
+give a tie probability of zero.
+
+00:05:18.460 --> 00:05:21.700
+With a shared timer, a tie is certain.
+
+00:05:21.700 --> 00:05:24.160
+Weight those by the fair coin.
+
+00:05:24.160 --> 00:05:26.302
+The probability of a tie is
+
+00:05:26.302 --> 00:05:30.908
+one half, even though each time
+by itself is continuous.

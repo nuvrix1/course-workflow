@@ -1,0 +1,138 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.298
+Here's our four lamp controller again.
+
+00:00:03.298 --> 00:00:05.947
+It lights a pair on each test.
+
+00:00:05.947 --> 00:00:09.469
+The first design makes
+every pair equally likely.
+
+00:00:09.469 --> 00:00:12.449
+How many different pairs are there?
+
+00:00:18.500 --> 00:00:22.487
+Four choices for a first lamp
+and three for a second
+
+00:00:22.487 --> 00:00:24.686
+would count each pair twice.
+
+00:00:24.686 --> 00:00:26.720
+Divide by two and we get
+
+00:00:26.720 --> 00:00:28.430
+six pairs.
+
+00:00:30.800 --> 00:00:32.429
+The left end is on
+
+00:00:32.429 --> 00:00:34.745
+in three of the six pairs.
+
+00:00:34.745 --> 00:00:37.574
+The right end also lights in three.
+
+00:00:37.574 --> 00:00:39.701
+Only one pair lights both.
+
+00:00:39.701 --> 00:00:43.592
+Add the two probabilities
+and remove the double count.
+
+00:00:43.592 --> 00:00:48.620
+Five of the six pairs light
+at least one end, so the chance is
+
+00:00:48.620 --> 00:00:50.330
+five sixths.
+
+00:00:52.750 --> 00:00:56.917
+Five sixths of the time,
+at least one end is on.
+
+00:00:56.917 --> 00:00:58.526
+Check the complement.
+
+00:00:58.526 --> 00:01:02.978
+Only the two middle lamps
+together leave both ends dark.
+
+00:01:05.750 --> 00:01:09.533
+The second design splits
+the lamps into two groups.
+
+00:01:09.533 --> 00:01:12.266
+It lights one lamp from each group,
+
+00:01:12.266 --> 00:01:15.383
+with all four allowed
+pairs equally likely.
+
+00:01:15.383 --> 00:01:19.722
+Does either end change
+its individual chance of lighting?
+
+00:01:25.750 --> 00:01:27.258
+Each end still lights
+
+00:01:27.258 --> 00:01:28.655
+half the time.
+
+00:01:28.655 --> 00:01:30.424
+But now both ends light
+
+00:01:30.424 --> 00:01:32.704
+in one out of four cases.
+
+00:01:32.704 --> 00:01:35.692
+The probability
+of at least one falls to
+
+00:01:35.692 --> 00:01:37.402
+three quarters.
+
+00:01:39.950 --> 00:01:43.343
+Let the engineer record
+plus one for the right
+
+00:01:43.343 --> 00:01:47.171
+end alone and minus one
+for the left end alone.
+
+00:01:47.171 --> 00:01:49.304
+For a tie, record zero.
+
+00:01:49.304 --> 00:01:52.428
+Which controller
+gives the larger mean?
+
+00:01:58.500 --> 00:02:02.970
+Neither one. Symmetry gives
+the same chance to either sign.
+
+00:02:02.970 --> 00:02:06.579
+But squaring the score turns
+every single end signal
+
+00:02:06.579 --> 00:02:10.270
+into a one and keeps
+every tie at zero.
+
+00:02:13.000 --> 00:02:14.806
+For the first controller,
+
+00:02:14.806 --> 00:02:18.931
+four of the six pairs give
+a squared score of one.
+
+00:02:18.931 --> 00:02:22.063
+For the second, two of the four do.
+
+00:02:22.063 --> 00:02:24.406
+The mean missed this difference.
+
+00:02:24.406 --> 00:02:26.945
+The second moment caught it.

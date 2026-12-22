@@ -1,0 +1,101 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.343
+A detector needs two hits to fire.
+
+00:00:03.343 --> 00:00:07.459
+Hits follow a Poisson process
+with rate one per second.
+
+00:00:07.459 --> 00:00:11.428
+Three seconds pass,
+and the detector is still silent.
+
+00:00:11.428 --> 00:00:14.669
+How many hits could it have received?
+
+00:00:20.200 --> 00:00:21.565
+Zero or one.
+
+00:00:21.565 --> 00:00:25.567
+The probability that the second
+hit comes after three seconds
+
+00:00:25.567 --> 00:00:30.016
+equals the probability of at most
+one hit in three seconds.
+
+00:00:30.016 --> 00:00:32.086
+Add the two masses to get
+
+00:00:32.086 --> 00:00:35.255
+four times e to the negative three.
+
+00:00:37.800 --> 00:00:40.014
+For arrival number r to occur
+
+00:00:40.014 --> 00:00:44.811
+later than time t,
+we need fewer than r hits by time t.
+
+00:00:44.811 --> 00:00:48.159
+Add the Poisson probabilities
+for counts from zero
+
+00:00:48.159 --> 00:00:52.216
+through r minus one,
+with mean lambda times t.
+
+00:00:54.750 --> 00:00:57.714
+Differentiate survival
+and reverse the sign.
+
+00:00:57.714 --> 00:01:00.352
+For positive t, most terms cancel.
+
+00:01:00.352 --> 00:01:01.723
+The Erlang density
+
+00:01:01.723 --> 00:01:03.163
+is the rate lambda
+
+00:01:03.163 --> 00:01:04.959
+times the Poisson probability
+
+00:01:04.959 --> 00:01:08.614
+of exactly r minus one hits by time t.
+
+00:01:11.150 --> 00:01:14.843
+Each arrival requires another
+independent exponential wait.
+
+00:01:14.843 --> 00:01:17.727
+Add their means to get r over lambda
+
+00:01:17.727 --> 00:01:21.398
+and their variances to get
+r over lambda squared.
+
+00:01:21.398 --> 00:01:24.275
+To find the peak,
+differentiate the log
+
+00:01:24.275 --> 00:01:26.958
+density and check the endpoints.
+
+00:01:29.500 --> 00:01:31.627
+Now fix the count instead.
+
+00:01:31.627 --> 00:01:34.216
+Given a total in a time window,
+
+00:01:34.216 --> 00:01:38.539
+the unordered hit locations behave
+like independent uniform times.
+
+00:01:38.539 --> 00:01:42.670
+The count in the first third
+is binomial with that total
+
+00:01:42.670 --> 00:01:45.425
+and success probability one third.

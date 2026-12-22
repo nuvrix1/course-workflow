@@ -1,0 +1,256 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.224
+A lab checks a meter using
+a standard that weighs ten grams.
+
+00:00:05.224 --> 00:00:09.670
+Each reading is either eight
+or twelve grams, equally likely.
+
+00:00:09.670 --> 00:00:12.706
+The technician takes two
+independent readings.
+
+00:00:12.706 --> 00:00:17.126
+Should we divide by two
+when we estimate the variance?
+
+00:00:23.200 --> 00:00:25.219
+The meter has mean ten.
+
+00:00:25.219 --> 00:00:29.191
+The two possible errors
+are minus two and plus two.
+
+00:00:29.191 --> 00:00:31.831
+Squaring gives four in either case.
+
+00:00:31.831 --> 00:00:33.640
+So the true variance is
+
+00:00:33.640 --> 00:00:35.477
+four grams squared.
+
+00:00:38.250 --> 00:00:40.822
+First suppose we know that mean.
+
+00:00:40.822 --> 00:00:42.981
+Take each reading minus ten.
+
+00:00:42.981 --> 00:00:46.647
+Square those differences
+and average the two squares.
+
+00:00:46.647 --> 00:00:48.538
+For a pair of eights,
+
+00:00:48.538 --> 00:00:51.738
+we get four plus four, divided by two.
+
+00:00:51.738 --> 00:00:56.512
+That's four. Would any other
+pair give a different answer?
+
+00:01:02.550 --> 00:01:04.384
+Every pair gives four.
+
+00:01:04.384 --> 00:01:09.162
+For this meter the estimate happens
+to be exact on every sample.
+
+00:01:09.162 --> 00:01:12.030
+For other distributions
+the estimate varies,
+
+00:01:12.030 --> 00:01:13.794
+but each squared difference
+
+00:01:13.794 --> 00:01:16.593
+from the true mean
+still has expectation
+
+00:01:16.593 --> 00:01:18.727
+equal to the variance.
+
+00:01:21.500 --> 00:01:23.960
+Now cover up the known center.
+
+00:01:23.960 --> 00:01:28.292
+The technician estimates the mean
+from the same two readings.
+
+00:01:28.292 --> 00:01:31.241
+If both read eight,
+what distances remain
+
+00:01:31.241 --> 00:01:33.735
+after subtracting their average?
+
+00:01:39.800 --> 00:01:41.963
+The average moves to eight.
+
+00:01:41.963 --> 00:01:43.793
+Both readings match it.
+
+00:01:43.793 --> 00:01:46.910
+Each reading
+minus that average gives zero.
+
+00:01:46.910 --> 00:01:49.049
+Both squares vanish, so their
+
+00:01:49.049 --> 00:01:50.414
+sum is zero.
+
+00:01:50.414 --> 00:01:54.489
+The same thing happens
+when both readings are twelve.
+
+00:01:57.250 --> 00:02:00.843
+For an eight and a twelve,
+in either order,
+
+00:02:00.843 --> 00:02:02.854
+the fitted center is ten.
+
+00:02:02.854 --> 00:02:05.386
+Eight minus ten gives minus two.
+
+00:02:05.386 --> 00:02:07.549
+Twelve minus ten gives two.
+
+00:02:07.549 --> 00:02:10.891
+Square each difference
+and add to get eight.
+
+00:02:10.891 --> 00:02:13.069
+Divide by two and the result
+
+00:02:13.069 --> 00:02:14.779
+is four.
+
+00:02:17.050 --> 00:02:19.249
+List all four ordered pairs.
+
+00:02:19.249 --> 00:02:22.711
+The equally likely samples
+give estimates of zero,
+
+00:02:22.711 --> 00:02:24.697
+four, four, and zero.
+
+00:02:24.697 --> 00:02:29.009
+What do we get if we average
+over repeated samples?
+
+00:02:35.050 --> 00:02:36.453
+The average estimate
+
+00:02:36.453 --> 00:02:39.403
+is zero plus four plus four plus zero,
+
+00:02:39.403 --> 00:02:41.494
+all divided by four. That
+
+00:02:41.494 --> 00:02:46.241
+gives two. We are short
+of the true variance by two.
+
+00:02:49.000 --> 00:02:51.877
+To double the estimate
+for each sample,
+
+00:02:51.877 --> 00:02:54.706
+change the divisor from two to one.
+
+00:02:54.706 --> 00:02:59.092
+Now the values are zero,
+eight, eight, and zero. They
+
+00:02:59.092 --> 00:03:00.521
+average to four.
+
+00:03:00.521 --> 00:03:03.092
+The new estimator is unbiased.
+
+00:03:05.850 --> 00:03:08.193
+Unbiased means right on average.
+
+00:03:08.193 --> 00:03:12.786
+Here the corrected estimate never
+equals four on a single pair.
+
+00:03:12.786 --> 00:03:16.936
+Does removing bias necessarily
+reduce mean squared error?
+
+00:03:23.000 --> 00:03:24.409
+With divisor one,
+
+00:03:24.409 --> 00:03:26.600
+every estimate misses by four.
+
+00:03:26.600 --> 00:03:28.112
+The squared error is
+
+00:03:28.112 --> 00:03:31.856
+always sixteen.
+With divisor two, half the estimates
+
+00:03:31.856 --> 00:03:34.577
+are exact and half miss by four.
+
+00:03:34.577 --> 00:03:36.161
+The mean squared error
+
+00:03:36.161 --> 00:03:37.871
+is eight.
+
+00:03:40.200 --> 00:03:43.539
+The smaller divisor restores
+unbiasedness and increases
+
+00:03:43.539 --> 00:03:47.025
+the mean squared error
+in this particular model.
+
+00:03:47.025 --> 00:03:50.466
+A different distribution
+can change that comparison.
+
+00:03:50.466 --> 00:03:54.544
+What conclusion about
+the divisor does apply generally?
+
+00:04:00.600 --> 00:04:02.364
+Take n independent readings
+
+00:04:02.364 --> 00:04:05.625
+with the same distribution
+and finite variance.
+
+00:04:05.625 --> 00:04:07.752
+Use at least two readings.
+
+00:04:07.752 --> 00:04:10.044
+When the true mean is known,
+
+00:04:10.044 --> 00:04:12.550
+divide the sum of squared deviations
+
+00:04:12.550 --> 00:04:14.421
+from that mean by n.
+
+00:04:14.421 --> 00:04:17.763
+Fitting the mean uses
+one degree of freedom.
+
+00:04:17.763 --> 00:04:20.082
+For an unbiased variance estimate,
+
+00:04:20.082 --> 00:04:22.368
+divide the sum about the fitted
+
+00:04:22.368 --> 00:04:24.619
+mean by n minus one.

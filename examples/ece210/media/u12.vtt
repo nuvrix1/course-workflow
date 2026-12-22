@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:03.680
+If we repeat
+our impulse at regular intervals,
+
+00:00:03.680 --> 00:00:06.480
+each weight records one
+sample of the signal.
+
+00:00:07.000 --> 00:00:11.560
+Let the sampling frequency,
+f sub s, be ten kilohertz.
+
+00:00:12.480 --> 00:00:14.960
+Our signal is a cosine with frequency
+
+00:00:14.960 --> 00:00:18.960
+f naught equal to seven kilohertz,
+starting at its peak.
+
+00:00:19.668 --> 00:00:24.110
+The dots mark the values we keep,
+one tenth of a millisecond apart.
+
+00:00:27.120 --> 00:00:30.720
+Dividing seven by ten tells
+us the cosine advances
+
+00:00:30.720 --> 00:00:33.440
+seven tenths of a cycle per sample.
+
+00:00:33.880 --> 00:00:37.960
+After n intervals,
+we’ve gone zero point seven n cycles.
+
+00:00:37.960 --> 00:00:40.440
+Each cycle is two pi radians.
+
+00:00:41.040 --> 00:00:45.040
+So sample x of n
+equals the cosine of two pi
+
+00:00:45.040 --> 00:00:47.120
+times zero point seven n.
+
+00:00:47.480 --> 00:00:51.560
+Could a slower cosine pass
+through every one of those same dots?
+
+00:00:54.800 --> 00:00:57.120
+Picture one turn around the circle.
+
+00:00:57.120 --> 00:01:00.800
+Going forward seven tenths
+leaves us three tenths short.
+
+00:01:01.400 --> 00:01:05.640
+So zero point seven n equals n
+minus zero point three n.
+
+00:01:06.240 --> 00:01:09.200
+Since n is an integer,
+we can drop those n
+
+00:01:09.200 --> 00:01:11.840
+whole cycles without
+changing the cosine.
+
+00:01:12.456 --> 00:01:16.551
+That leaves us going backward
+three tenths of a cycle per sample.
+
+00:01:19.600 --> 00:01:22.320
+Cosine measures
+the horizontal coordinate.
+
+00:01:22.320 --> 00:01:25.520
+Reversing the angle leaves
+that coordinate unchanged.
+
+00:01:26.040 --> 00:01:30.360
+The cosine of negative two pi
+times zero point three n therefore
+
+00:01:30.360 --> 00:01:34.360
+equals the cosine of positive two pi
+times zero point three n.
+
+00:01:35.040 --> 00:01:37.200
+That means a cosine advancing just
+
+00:01:37.200 --> 00:01:40.560
+three tenths of a cycle
+also fits every dot.
+
+00:01:43.760 --> 00:01:48.240
+The frequency of that slower
+cosine is the alias frequency.
+
+00:01:48.760 --> 00:01:52.360
+It equals zero point three
+times the sampling rate,
+
+00:01:52.360 --> 00:01:53.960
+or three kilohertz.
+
+00:01:54.480 --> 00:01:58.320
+An ideal low-pass reconstruction
+keeps frequencies below half
+
+00:01:58.320 --> 00:02:00.880
+the sampling rate,
+here five kilohertz.
+
+00:02:01.424 --> 00:02:03.344
+So we recover the three-kilohertz
+
+00:02:03.344 --> 00:02:06.014
+cosine, even though
+we started with seven.

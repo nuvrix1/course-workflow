@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:02.960
+When we use pole locations to test
+
+00:00:02.960 --> 00:00:05.600
+stability, which poles
+should we count?
+
+00:00:05.960 --> 00:00:10.040
+Consider a causal system
+with zero initial conditions.
+
+00:00:10.040 --> 00:00:14.200
+Its transfer function
+H of s equals s minus three
+
+00:00:14.200 --> 00:00:17.640
+divided by the product of s
+minus three and s plus two.
+
+00:00:18.160 --> 00:00:22.400
+The denominator vanishes
+at positive three and at negative two.
+
+00:00:22.400 --> 00:00:26.800
+Does that positive root make
+the input output response unstable?
+
+00:00:30.960 --> 00:00:34.320
+Look at the numerator.
+It also vanishes at three.
+
+00:00:34.320 --> 00:00:36.320
+With exact coefficients,
+
+00:00:36.320 --> 00:00:39.280
+the factor of s minus three cancels.
+
+00:00:39.960 --> 00:00:42.840
+The remaining transfer function H of s
+
+00:00:42.840 --> 00:00:45.880
+equals one over the quantity
+s plus two.
+
+00:00:46.720 --> 00:00:49.600
+At three
+we have a removable singularity.
+
+00:00:49.600 --> 00:00:53.360
+Only negative two is a pole
+of the simplified transfer function.
+
+00:00:56.960 --> 00:00:59.669
+Causality puts
+the region of convergence
+
+00:00:59.669 --> 00:01:01.615
+to the right of that pole.
+
+00:01:01.615 --> 00:01:04.832
+The real part of s must be
+greater than negative two.
+
+00:01:05.361 --> 00:01:08.827
+As we saw earlier,
+h of t equals e to the negative two
+
+00:01:08.827 --> 00:01:10.518
+t times the unit step.
+
+00:01:10.518 --> 00:01:12.547
+It's absolutely integrable.
+
+00:01:13.067 --> 00:01:17.067
+So the system is bounded input,
+bounded output stable.
+
+00:01:17.067 --> 00:01:20.587
+That conclusion concerns the response
+we can see at the output.
+
+00:01:24.820 --> 00:01:27.173
+What if the numerator
+changes slightly?
+
+00:01:27.693 --> 00:01:30.653
+Suppose H of s now equals s
+
+00:01:30.653 --> 00:01:34.413
+minus three point zero one
+divided by the same product,
+
+00:01:34.413 --> 00:01:38.813
+the quantity s minus three
+times the quantity s plus two.
+
+00:01:39.493 --> 00:01:42.293
+The zero moves away
+from the pole at three.
+
+00:01:42.293 --> 00:01:45.893
+Now the causal response
+contains a growing exponential.
+
+00:01:45.893 --> 00:01:48.693
+Even a small coefficient
+will eventually matter.
+
+00:01:49.135 --> 00:01:52.397
+Always check the factors
+before applying a pole test,
+
+00:01:52.397 --> 00:01:56.394
+and take care with an apparent
+cancellation in a physical circuit.

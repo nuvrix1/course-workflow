@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.954
+Two displays show the next update
+from two independent sensors.
+
+00:00:04.954 --> 00:00:08.971
+You walk in at a random
+time and start a clock.
+
+00:00:08.971 --> 00:00:12.950
+The mean wait for each display
+is five minutes.
+
+00:00:15.700 --> 00:00:19.294
+The first sensor updates
+exactly every ten minutes.
+
+00:00:19.294 --> 00:00:23.221
+You're equally likely to arrive
+anywhere in that cycle.
+
+00:00:23.221 --> 00:00:25.318
+The second sensor sends updates
+
+00:00:25.318 --> 00:00:28.559
+at random times in a Poisson process.
+
+00:00:31.300 --> 00:00:35.047
+Six minutes go by and neither
+display has changed.
+
+00:00:35.047 --> 00:00:37.783
+If you had to choose one to watch
+
+00:00:37.783 --> 00:00:41.876
+for the next two minutes,
+which would you pick?
+
+00:00:47.950 --> 00:00:52.069
+Last time we read probabilities
+from a cumulative distribution,
+
+00:00:52.069 --> 00:00:53.791
+including at a jump.
+
+00:00:53.791 --> 00:00:57.355
+With a density,
+we'll read probability as area.
+
+00:00:57.355 --> 00:00:59.974
+We'll see what happens to that area
+
+00:00:59.974 --> 00:01:03.764
+when we learn we've already
+waited six minutes.
+
+00:01:06.500 --> 00:01:09.971
+We'll also switch
+between a count and a wait,
+
+00:01:09.971 --> 00:01:12.479
+change the units of a measurement,
+
+00:01:12.479 --> 00:01:16.935
+and work backwards from a tail
+probability to a cutoff.

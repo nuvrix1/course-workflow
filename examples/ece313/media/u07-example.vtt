@@ -1,0 +1,286 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.907
+A shuttle leaves
+in twelve minutes or as soon
+
+00:00:03.907 --> 00:00:06.700
+as all thirty six seats are taken.
+
+00:00:06.700 --> 00:00:10.354
+Riders arrive one at a time
+in a Poisson process
+
+00:00:10.354 --> 00:00:12.481
+with rate four per minute.
+
+00:00:12.481 --> 00:00:14.948
+Each rider takes one seat.
+
+00:00:17.700 --> 00:00:22.518
+We want the probability of leaving
+with at least one empty seat.
+
+00:00:22.518 --> 00:00:27.593
+We could count riders or time
+the wait for rider number thirty six.
+
+00:00:27.593 --> 00:00:29.919
+Which side of the twelve minute
+
+00:00:29.919 --> 00:00:33.160
+deadline would give us an empty seat?
+
+00:00:39.200 --> 00:00:43.316
+The last rider we need
+must arrive after minute twelve.
+
+00:00:43.316 --> 00:00:45.447
+Call that arrival time T.
+
+00:00:45.447 --> 00:00:47.867
+We need T greater than twelve.
+
+00:00:47.867 --> 00:00:52.457
+Equivalently, at most thirty five
+riders arrive by minute twelve.
+
+00:00:52.457 --> 00:00:54.779
+The chance of an arrival exactly
+
+00:00:54.779 --> 00:00:57.912
+at the twelve minute mark is zero.
+
+00:01:00.650 --> 00:01:02.372
+First use the clock.
+
+00:01:02.372 --> 00:01:04.694
+The time until the shuttle fills
+
+00:01:04.694 --> 00:01:08.629
+is a sum of thirty six
+independent exponential waits.
+
+00:01:08.629 --> 00:01:11.838
+Each wait has mean
+one quarter of a minute
+
+00:01:11.838 --> 00:01:15.588
+and variance one sixteenth
+of a minute squared.
+
+00:01:18.350 --> 00:01:19.747
+Add the means.
+
+00:01:19.747 --> 00:01:21.989
+Thirty six divided by four gives
+
+00:01:21.989 --> 00:01:24.582
+nine minutes. Add the variances.
+
+00:01:24.582 --> 00:01:27.644
+We get thirty six
+divided by sixteen, or
+
+00:01:27.644 --> 00:01:29.330
+two point two five.
+
+00:01:29.330 --> 00:01:30.765
+The standard deviation
+
+00:01:30.765 --> 00:01:33.278
+is the square root of that, or
+
+00:01:33.278 --> 00:01:35.637
+one and a half minutes.
+
+00:01:38.400 --> 00:01:41.513
+The deadline is three minutes
+above average.
+
+00:01:41.513 --> 00:01:42.948
+In standard deviations
+
+00:01:42.948 --> 00:01:44.754
+that's twelve minus nine,
+
+00:01:44.754 --> 00:01:47.700
+divided by one and a half. We get
+
+00:01:47.700 --> 00:01:52.663
+two. Would you make a half
+unit correction to twelve here?
+
+00:01:58.700 --> 00:02:02.264
+The wait is continuous,
+so use twelve directly.
+
+00:02:02.264 --> 00:02:06.182
+The central limit theorem
+suggests a Gaussian approximation.
+
+00:02:06.182 --> 00:02:07.991
+For a late arrival take
+
+00:02:07.991 --> 00:02:10.820
+the right tail at two. That's about
+
+00:02:10.820 --> 00:02:13.620
+zero point zero two two eight.
+
+00:02:16.350 --> 00:02:18.549
+Now use the passenger count.
+
+00:02:18.549 --> 00:02:23.307
+At four arrivals per minute
+for twelve minutes, the mean count is
+
+00:02:23.307 --> 00:02:25.879
+forty eight. For a Poisson count
+
+00:02:25.879 --> 00:02:28.407
+the variance is also forty eight.
+
+00:02:28.407 --> 00:02:31.756
+Which tail measures
+the very same event?
+
+00:02:37.800 --> 00:02:40.521
+This time we need the left tail.
+
+00:02:40.521 --> 00:02:43.161
+Shade the bars through thirty five.
+
+00:02:43.161 --> 00:02:46.872
+The last included bar
+is centered at thirty five.
+
+00:02:46.872 --> 00:02:48.573
+Its right edge is at
+
+00:02:48.573 --> 00:02:50.932
+thirty five and a half.
+
+00:02:53.700 --> 00:02:57.744
+Fit a Gaussian curve
+with the same mean and variance.
+
+00:02:57.744 --> 00:03:00.036
+Take thirty five and a half,
+
+00:03:00.036 --> 00:03:01.509
+subtract forty eight,
+
+00:03:01.509 --> 00:03:04.916
+and divide
+by the square root of forty eight.
+
+00:03:04.916 --> 00:03:06.255
+That gives about
+
+00:03:06.255 --> 00:03:09.235
+negative one point eight zero four.
+
+00:03:12.000 --> 00:03:13.701
+The area to the left
+
+00:03:13.701 --> 00:03:15.474
+of that point is about
+
+00:03:15.474 --> 00:03:17.970
+zero point zero three five six.
+
+00:03:17.970 --> 00:03:21.573
+This is larger than the answer
+from the clock.
+
+00:03:21.573 --> 00:03:25.615
+Can two calculations of the same
+probability disagree?
+
+00:03:31.650 --> 00:03:34.020
+Both calculations used approximations.
+
+00:03:34.020 --> 00:03:35.532
+We can check against
+
+00:03:35.532 --> 00:03:37.326
+the exact Poisson sum.
+
+00:03:37.326 --> 00:03:41.361
+Add the probabilities for zero
+through thirty five riders.
+
+00:03:41.361 --> 00:03:44.610
+Each term
+is e to the negative forty eight
+
+00:03:44.610 --> 00:03:46.866
+times forty eight to the k,
+
+00:03:46.866 --> 00:03:49.036
+divided by k factorial.
+
+00:03:51.800 --> 00:03:55.034
+Here's a way to sum
+without large powers.
+
+00:03:55.034 --> 00:03:57.494
+Call each probability p sub k.
+
+00:03:57.494 --> 00:03:59.408
+To compare successive terms,
+
+00:03:59.408 --> 00:04:00.960
+divide the next term
+
+00:04:00.960 --> 00:04:02.642
+by the current term.
+
+00:04:02.642 --> 00:04:04.359
+The exponentials cancel.
+
+00:04:04.359 --> 00:04:08.995
+The power goes up by one,
+leaving a factor of forty eight.
+
+00:04:08.995 --> 00:04:10.538
+The factorial contributes
+
+00:04:10.538 --> 00:04:13.122
+a divisor of k plus one.
+
+00:04:15.850 --> 00:04:19.084
+Start with e
+to the negative forty eight.
+
+00:04:19.084 --> 00:04:21.514
+Generate the next thirty five terms
+
+00:04:21.514 --> 00:04:23.533
+and add all thirty six.
+
+00:04:23.533 --> 00:04:25.306
+The exact sum is about
+
+00:04:25.306 --> 00:04:28.178
+zero point zero three zero nine.
+
+00:04:30.950 --> 00:04:34.103
+The exact answer lies
+between our estimates.
+
+00:04:34.103 --> 00:04:36.410
+The two events agree perfectly.
+
+00:04:36.410 --> 00:04:39.947
+Fitting a symmetric curve
+to a skewed waiting time
+
+00:04:39.947 --> 00:04:44.351
+and fitting one to an integer
+count introduce different errors.
+
+00:04:44.351 --> 00:04:48.699
+In a small tail even a modest
+difference can matter.

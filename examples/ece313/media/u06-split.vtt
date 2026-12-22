@@ -1,0 +1,142 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.159
+A Poisson process of rate
+lambda per minute produces
+
+00:00:04.159 --> 00:00:07.609
+an unknown number
+of requests in three minutes.
+
+00:00:07.609 --> 00:00:10.987
+Separate the first minute
+from the other two.
+
+00:00:10.987 --> 00:00:13.904
+Call the two counts A and B.
+
+00:00:16.650 --> 00:00:20.199
+Without further information
+the counts are independent.
+
+00:00:20.199 --> 00:00:23.181
+Now I tell you the total was four.
+
+00:00:23.181 --> 00:00:25.900
+Are the counts still independent?
+
+00:00:31.950 --> 00:00:34.270
+Each choice of A fixes B.
+
+00:00:34.270 --> 00:00:37.296
+To get exactly one
+in the first minute,
+
+00:00:37.296 --> 00:00:41.754
+we need one in that minute
+and three in the other two.
+
+00:00:41.754 --> 00:00:43.590
+Divide this joint probability
+
+00:00:43.590 --> 00:00:46.462
+by the probability of the total.
+
+00:00:49.200 --> 00:00:51.534
+Use independence before conditioning.
+
+00:00:51.534 --> 00:00:54.804
+The two means are lambda
+and twice lambda.
+
+00:00:54.804 --> 00:00:58.927
+The total over three minutes
+has mean three lambda.
+
+00:01:01.700 --> 00:01:03.377
+The exponentials cancel.
+
+00:01:03.377 --> 00:01:05.801
+So do four factors of lambda.
+
+00:01:05.801 --> 00:01:08.818
+The factorials leave a factor of four.
+
+00:01:08.818 --> 00:01:10.880
+We get four times one third
+
+00:01:10.880 --> 00:01:13.151
+times two thirds cubed. That's
+
+00:01:13.151 --> 00:01:16.059
+thirty two divided by eighty one.
+
+00:01:18.800 --> 00:01:22.103
+Think of four unordered
+points scattered independently
+
+00:01:22.103 --> 00:01:24.815
+and uniformly across the full window.
+
+00:01:24.815 --> 00:01:28.643
+Any one could be the point
+in the first minute.
+
+00:01:28.643 --> 00:01:32.955
+Each of the others has to land
+outside that minute.
+
+00:01:35.700 --> 00:01:37.920
+For a total of n arrivals,
+
+00:01:37.920 --> 00:01:39.873
+the number in a subinterval
+
+00:01:39.873 --> 00:01:41.883
+has a binomial distribution.
+
+00:01:41.883 --> 00:01:44.457
+The success probability
+is the fraction
+
+00:01:44.457 --> 00:01:46.656
+of time in that subinterval.
+
+00:01:46.656 --> 00:01:49.564
+The unknown rate has dropped out.
+
+00:01:52.300 --> 00:01:54.017
+Reverse the information.
+
+00:01:54.017 --> 00:01:58.759
+Suppose we know only that one
+request came in the first minute.
+
+00:01:58.759 --> 00:02:02.035
+What distribution gives
+the number still to come
+
+00:02:02.035 --> 00:02:04.430
+in the next two minutes?
+
+00:02:10.500 --> 00:02:14.355
+It's the original Poisson law
+with mean twice lambda.
+
+00:02:14.355 --> 00:02:17.508
+The observed count
+covers a disjoint window.
+
+00:02:17.508 --> 00:02:19.953
+To get four in all, we need
+
+00:02:19.953 --> 00:02:21.450
+exactly three more.
+
+00:02:21.450 --> 00:02:25.017
+Use the mass at three
+for that second window.
+
+00:02:25.017 --> 00:02:28.699
+Only a fixed total ties
+the counts together.

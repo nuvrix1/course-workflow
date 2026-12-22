@@ -1,0 +1,75 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.749
+A system sends two messages.
+
+00:00:02.749 --> 00:00:06.256
+Each delay is uniform
+from zero to one second,
+
+00:00:06.256 --> 00:00:10.336
+whether the system is working
+properly or has a fault.
+
+00:00:10.336 --> 00:00:15.269
+Looking at either delay alone
+tells us nothing about the fault.
+
+00:00:18.000 --> 00:00:23.187
+A monitor flashes if both messages
+arrive within a fifth of a second.
+
+00:00:23.187 --> 00:00:26.529
+A colleague thinks
+a flash suggests a fault.
+
+00:00:26.529 --> 00:00:29.661
+Could that be right
+if the individual delays
+
+00:00:29.661 --> 00:00:33.262
+have exactly the same
+distributions either way?
+
+00:00:39.300 --> 00:00:42.822
+Think about the clocks
+that produce those delays.
+
+00:00:42.822 --> 00:00:45.693
+A problem with one
+setting might sometimes
+
+00:00:45.693 --> 00:00:48.594
+cause both messages to share a clock.
+
+00:00:48.594 --> 00:00:52.573
+That would change
+which pairs of delays we see.
+
+00:00:55.300 --> 00:00:59.515
+We'll compare densities to make
+decisions from one observation.
+
+00:00:59.515 --> 00:01:04.204
+We'll also see how the part
+of the line on which each density
+
+00:01:04.204 --> 00:01:07.697
+is positive can control
+the entire decision.
+
+00:01:10.450 --> 00:01:13.234
+Then we'll give
+probabilities to pairs.
+
+00:01:13.234 --> 00:01:16.546
+We'll use a joint
+cumulative distribution for two
+
+00:01:16.546 --> 00:01:20.731
+deadlines, and a table when
+both measurements are discrete.
+
+00:01:20.731 --> 00:01:24.521
+That's what we'll need
+to evaluate the monitor.

@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.964
+A packet arrives from one
+of two transmitters.
+
+00:00:03.964 --> 00:00:06.988
+The newer one sends
+a priority flag three
+
+00:00:06.988 --> 00:00:10.411
+times as often per packet
+as the old one.
+
+00:00:10.411 --> 00:00:12.061
+You see that flag.
+
+00:00:12.061 --> 00:00:15.005
+Should you guess the newer source?
+
+00:00:20.550 --> 00:00:22.272
+Now look at traffic.
+
+00:00:22.272 --> 00:00:26.046
+Picture one hundred packets
+in the expected proportions.
+
+00:00:26.046 --> 00:00:30.537
+Eighty come from the old source,
+twenty from the new one.
+
+00:00:30.537 --> 00:00:35.353
+Their flag rates are one quarter
+and three quarters respectively.
+
+00:00:37.900 --> 00:00:39.874
+Follow the flagged packets.
+
+00:00:39.874 --> 00:00:44.401
+Twenty come from the old source,
+fifteen from the new one.
+
+00:00:44.401 --> 00:00:46.729
+Even with a higher flag rate,
+
+00:00:46.729 --> 00:00:49.745
+the new source supplies fewer flags.
+
+00:00:52.300 --> 00:00:55.052
+Call the newer source hypothesis one.
+
+00:00:55.052 --> 00:00:58.375
+Given a flag,
+the odds of one against zero
+
+00:00:58.375 --> 00:01:02.257
+equal the prior odds,
+pi one divided by pi zero,
+
+00:01:02.257 --> 00:01:04.600
+times the flag likelihood ratio.
+
+00:01:04.600 --> 00:01:07.571
+The common evidence
+probability cancels.
+
+00:01:10.100 --> 00:01:12.125
+One quarter times three gives
+
+00:01:12.125 --> 00:01:16.154
+three quarters.
+The odds still favor the old source.
+
+00:01:16.154 --> 00:01:20.576
+Maximum likelihood picks the new one,
+but maximum a posteriori,
+
+00:01:20.576 --> 00:01:24.048
+or the map rule, picks the old one.

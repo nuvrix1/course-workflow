@@ -1,0 +1,170 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.160
+A device reports
+a quantity proportional
+
+00:00:03.160 --> 00:00:05.809
+to the cube of a noisy signal.
+
+00:00:05.809 --> 00:00:09.379
+After observing a sensor,
+the signal is conditionally
+
+00:00:09.379 --> 00:00:12.316
+normal with mean one and variance one.
+
+00:00:12.316 --> 00:00:16.187
+Is the best prediction
+of its cube just one?
+
+00:00:21.750 --> 00:00:25.020
+Compare equal steps
+on either side of one.
+
+00:00:25.020 --> 00:00:29.541
+The increase going up is larger than
+the decrease going down.
+
+00:00:29.541 --> 00:00:33.259
+The cube of the center
+misses this imbalance.
+
+00:00:35.800 --> 00:00:37.538
+Within a single slice,
+
+00:00:37.538 --> 00:00:39.337
+Y equals m plus W.
+
+00:00:39.337 --> 00:00:41.464
+The conditional mean is m.
+
+00:00:41.464 --> 00:00:46.354
+The noise W is Gaussian with mean
+zero and conditional variance v.
+
+00:00:46.354 --> 00:00:49.073
+Expand the cube before averaging.
+
+00:00:51.600 --> 00:00:53.731
+Write out all four terms.
+
+00:00:53.731 --> 00:00:55.614
+Y cubed equals m cubed,
+
+00:00:55.614 --> 00:00:57.942
+plus three m squared times W,
+
+00:00:57.942 --> 00:01:00.230
+plus three m times W squared,
+
+00:01:00.230 --> 00:01:01.631
+plus W cubed.
+
+00:01:01.631 --> 00:01:05.226
+In this slice the noise
+is symmetric about zero.
+
+00:01:05.226 --> 00:01:09.016
+Which terms disappear
+when we take the average?
+
+00:01:14.550 --> 00:01:16.524
+Keep the observation fixed.
+
+00:01:16.524 --> 00:01:19.617
+All these expectations
+are within that slice,
+
+00:01:19.617 --> 00:01:21.492
+so m is a constant.
+
+00:01:21.492 --> 00:01:23.150
+For the expected cube,
+
+00:01:23.150 --> 00:01:24.551
+keep m cubed.
+
+00:01:24.551 --> 00:01:27.762
+Add three m squared
+times the mean of W,
+
+00:01:27.762 --> 00:01:30.724
+three m times the mean square of W,
+
+00:01:30.724 --> 00:01:33.232
+and the mean cube of W.
+
+00:01:35.800 --> 00:01:38.485
+The term in W averages to zero.
+
+00:01:38.485 --> 00:01:42.022
+So does the term in W cubed,
+by symmetry.
+
+00:01:42.022 --> 00:01:44.446
+The squared noise has mean v.
+
+00:01:44.446 --> 00:01:47.627
+The expected cube
+of Y given X equals x
+
+00:01:47.627 --> 00:01:51.242
+is m cubed plus three times m times v.
+
+00:01:53.800 --> 00:01:56.276
+With mean and variance both one,
+
+00:01:56.276 --> 00:01:59.224
+one cubed plus three
+times one times one
+
+00:01:59.224 --> 00:02:02.008
+gives four.
+If the conditional variance
+
+00:02:02.008 --> 00:02:06.533
+shrinks to zero, cubing
+the conditional mean becomes exact.
+
+00:02:09.100 --> 00:02:11.767
+Try a different
+conditional distribution.
+
+00:02:11.767 --> 00:02:15.490
+The signal is one half
+with probability four fifths,
+
+00:02:15.490 --> 00:02:18.202
+and three with probability one fifth.
+
+00:02:18.202 --> 00:02:20.185
+Its mean is still one.
+
+00:02:20.185 --> 00:02:22.312
+Its variance is still one.
+
+00:02:22.312 --> 00:02:25.553
+Will the expected cube still be four?
+
+00:02:31.100 --> 00:02:33.591
+Compute the expected cube directly.
+
+00:02:33.591 --> 00:02:36.195
+Take four fifths times one eighth.
+
+00:02:36.195 --> 00:02:39.353
+Add one fifth
+times twenty seven. We get
+
+00:02:39.353 --> 00:02:40.931
+five and a half.
+
+00:02:40.931 --> 00:02:43.547
+Now the centered noise is asymmetric,
+
+00:02:43.547 --> 00:02:46.115
+and its third moment is positive.
+
+00:02:46.115 --> 00:02:48.582
+That was the missing term.

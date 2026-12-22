@@ -1,0 +1,4402 @@
+[
+  {
+    "number": 1,
+    "title": "Voltage, current and power",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "loop",
+      "probe",
+      "sources",
+      "angle",
+      "product",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Reading a voltmeter",
+        "body": "A voltmeter reads the potential at its red lead relative to its black lead. Pick one node for zero volts, then assign a voltage to every other node. A continuous ideal wire has the same potential everywhere.",
+        "formula": "vₐᵦ = vₐ − vᵦ",
+        "example": "With A at 7 V and B at 2 V, a red lead on A and black lead on B gives +5 V. Making B the reference changes the node labels to 5 V and 0 V. The same meter still reads +5 V."
+      },
+      {
+        "title": "Following a branch current",
+        "body": "Kirchhoff’s current law balances the currents entering and leaving a node. Kirchhoff’s voltage law makes the signed voltage changes around a loop sum to zero. If two ideal sources set different voltages across the same nodes, no current can satisfy the loop rule. If they agree, the circulating current can still be undetermined.",
+        "formula": "iₐ→ᵦ = (vₐ − vᵦ)/R",
+        "example": "A 12 V source drives 2 kΩ and 4 kΩ in series. Around the loop, 12 V − i(2 kΩ + 4 kΩ) = 0, so 2 mA flows through both resistors. With the 4 kΩ resistor connected to ground, the junction is at 8 V.",
+        "demo": "u01"
+      },
+      {
+        "title": "Who supplies the power?",
+        "body": "Measure an element’s voltage positive at one terminal. Define its current into that same terminal to compute absorbed power. A negative result means the element supplies power to the rest of the circuit.",
+        "formula": "p = vi",
+        "example": "In the 12 V loop, the two resistors absorb 8 mW and 16 mW. Current exits the source’s positive terminal, so its absorbed power is (12 V)(−2 mA) = −24 mW."
+      },
+      {
+        "title": "Representing a complex quantity",
+        "body": "The real and imaginary parts give horizontal and vertical coordinates. The distance to the origin gives the magnitude. Measure phase counterclockwise from the positive real axis. To multiply, multiply magnitudes and add phases. To divide by a nonzero number, divide magnitudes and subtract its phase.",
+        "formula": "j² = −1     |a + jb| = √(a² + b²)",
+        "example": "In circuit work the imaginary unit is j. The point −3 + j4 has magnitude 5 and phase about 126.9°. Multiplication by j rotates it 90° counterclockwise to −4 − j3."
+      },
+      {
+        "title": "Summary",
+        "body": "Start a circuit calculation by marking the reference node, branch current arrows and voltage polarities. Apply conservation at each junction or loop. With a complex result, use its coordinate quadrant to choose the phase angle."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 3,
+      "5": 3,
+      "loop": 2,
+      "angle": 4,
+      "recap": 5,
+      "sources": 2,
+      "product": 4
+    },
+    "questions": {
+      "2": {
+        "title": "Moving the reference",
+        "prompt": "A meter’s red lead is at 6 V and its black lead is at 2 V. You relabel the black lead’s node as ground. What does the meter read now?",
+        "choices": [
+          "0 V",
+          "+4 V",
+          "+6 V"
+        ],
+        "answer": 1,
+        "feedback": [
+          "Only the black lead is at zero. The red lead is still at a higher potential.",
+          "Both node labels decrease by 2 V. Their difference stays at 4 V.",
+          "The red lead was 6 V above the old ground. It is 4 V above the new one."
+        ],
+        "hint": "Write each lead’s potential relative to the new ground before taking the meter reading.",
+        "review": {
+          "slide": "1",
+          "cue": "Move the reference"
+        }
+      },
+      "4": {
+        "title": "Reversing the current",
+        "prompt": "A device has 6 V across it. A current of 2 mA now leaves its positive terminal. What is its absorbed power?",
+        "choices": [
+          "−12 mW",
+          "0 mW",
+          "+12 mW"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Current into the positive terminal is −2 mA. The device supplies 12 mW.",
+          "Reversing the current reverses the direction of energy transfer. Its magnitude stays the same.",
+          "Positive absorbed power would require current entering the positive terminal."
+        ],
+        "hint": "Draw the current reference arrow used for absorbed power beside the actual current arrow.",
+        "review": {
+          "slide": "3",
+          "cue": "Current into the positive terminal"
+        }
+      },
+      "probe": {
+        "prompt": "A 9 V source drives two resistors in series. The potential falls by 5 V across the first resistor. How does it change as you follow the current through the second?",
+        "choices": [
+          "It rises by 4 V.",
+          "It falls by 4 V.",
+          "It falls by 14 V."
+        ],
+        "answer": 1,
+        "hint": "Start at the negative terminal of the source. After one full trip, what must be the sum of the voltage changes?",
+        "feedback": [
+          "A second rise would leave you above your starting potential.",
+          "Crossing the source takes you up 9 V. The first resistor takes you down 5 V, leaving 4 V to drop across the second. The changes add to zero.",
+          "The first resistor has already canceled part of the source voltage."
+        ],
+        "review": {
+          "slide": "loop",
+          "cue": "Once around the loop"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Battery power",
+        "prompt": "A charger drives 1 A into the positive terminal of a 3 V battery.",
+        "parts": [
+          {
+            "title": "Battery power",
+            "prompt": "How much power does the battery absorb?",
+            "choices": [
+              "$1/3$ W",
+              "0 W",
+              "3 W"
+            ],
+            "answer": 2,
+            "feedback": [
+              "Power is voltage times current. Here each coulomb carries 3 J.",
+              "The battery voltage can stay constant while energy enters the battery.",
+              "One coulomb enters each second and delivers 3 J to the battery."
+            ],
+            "hint": "How much energy does each coulomb carry, and how many coulombs enter per second?"
+          },
+          {
+            "title": "Powering a lamp",
+            "prompt": "A lamp replaces the charger. Now 1 A flows out of the same terminal. What changes in the battery’s absorbed power?",
+            "choices": [
+              "Only its sign",
+              "Only its magnitude",
+              "Neither"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The current reverses while its magnitude and the voltage stay fixed. Absorbed power changes from +3 W to −3 W.",
+              "The voltage and current magnitudes still multiply to 3 W.",
+              "Energy now leaves the battery, so its absorbed power is negative."
+            ],
+            "hint": "Keep the battery polarity fixed and draw the current arrow for each connection."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "While charging"
+          },
+          {
+            "slide": "5",
+            "cue": "While powering a lamp"
+          }
+        ],
+        "reasoning": "What does the sign of the battery’s absorbed power tell you about the direction of energy transfer?"
+      },
+      {
+        "slide": [
+          "loop",
+          {
+            "slide": "loop",
+            "cue": "Check the voltage drops"
+          }
+        ],
+        "title": "A junction in a series loop",
+        "prompt": "An ideal 15 V source drives a 2 kΩ resistor from its positive terminal to junction A. A 3 kΩ resistor connects A to the negative terminal, which is ground.",
+        "reasoning": "How do the two resistors divide the source voltage?",
+        "parts": [
+          {
+            "prompt": "Is the potential at A above or below half the supply voltage?",
+            "choices": [
+              "Below",
+              "Exactly half",
+              "Above"
+            ],
+            "answer": 2,
+            "hint": "Which resistor has the larger drop when the same current flows through both?",
+            "feedback": [
+              "The smaller drop occurs between the supply and A.",
+              "Exactly half requires equal resistances here.",
+              "A is measured across the larger resistor, so it gets more than half the voltage. The current is 3 mA and A is at 9 V."
+            ]
+          },
+          {
+            "prompt": "Keep the source fixed and interchange the two resistors. What is the new potential at A?",
+            "unit": "V",
+            "answer": 6,
+            "hint": "The total resistance stays at 5 kΩ. Find the drop from the new junction to ground.",
+            "feedback": "The current stays at $15/5=3$ mA. The new lower resistance is 2 kΩ, so $v_A=3\\times2=6$ V."
+          }
+        ]
+      },
+      {
+        "slide": {
+          "slide": "angle",
+          "cue": "Multiply by j"
+        },
+        "title": "A quarter turn",
+        "prompt": "The arrow represents the complex number $z=-3+j4$. Multiply it by $j$.",
+        "reasoning": "Where do the real and imaginary components go during a quarter turn?",
+        "parts": [
+          {
+            "prompt": "Which quadrant contains the new arrow?",
+            "choices": [
+              "Upper right",
+              "Upper left",
+              "Lower left"
+            ],
+            "answer": 2,
+            "hint": "Use $j^2=-1$ on the imaginary part, or rotate the tip counterclockwise through 90°.",
+            "feedback": [
+              "That direction follows a clockwise quarter turn.",
+              "The original arrow already points into the upper left quadrant.",
+              "$jz=-4-j3$, so both coordinates are negative."
+            ]
+          },
+          {
+            "prompt": "Multiply the new number by $j$ once more. What is the magnitude of the result?",
+            "unit": "",
+            "answer": 5,
+            "hint": "How long is the unit imaginary number?",
+            "feedback": "Two factors of $j$ reverse the vector without changing its length. $|{-z}|=\\sqrt{3^2+4^2}=5$."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "1",
+        {
+          "slide": "3",
+          "cue": "Across the load"
+        },
+        {
+          "slide": "3",
+          "cue": "Current into the positive terminal"
+        },
+        {
+          "slide": "3",
+          "cue": "Absorbed power"
+        }
+      ],
+      "title": "Check the meter and the power",
+      "prompt": "A supply holds A at 11 V and B at 5 V relative to ground. A 3 kΩ resistor connects A to B. A voltmeter has its red lead at B and its black lead at A.",
+      "parts": [
+        {
+          "prompt": "Which way does conventional current flow through the resistor?",
+          "choices": [
+            "From A to B",
+            "From B to A",
+            "No current flows."
+          ],
+          "answer": 0,
+          "hint": "Identify the higher potential independently of the meter lead colors.",
+          "feedback": [
+            "A passive resistor carries conventional current from 11 V toward 5 V.",
+            "The meter reports a signed voltage. Interchanging its leads cannot reverse the actual current.",
+            "Equal terminal potentials would be needed for zero current here."
+          ]
+        },
+        {
+          "prompt": "What signed voltage does the meter report?",
+          "unit": "V",
+          "answer": -6,
+          "hint": "The instrument subtracts the potential at the black lead from that at the red lead.",
+          "feedback": "The red lead is at B, so the reading is $v_B-v_A=5-11=-6$ V."
+        },
+        {
+          "prompt": "Reference current from B to A, into the terminal marked positive by the meter. Find that signed current.",
+          "unit": "mA",
+          "answer": -2,
+          "hint": "Divide your signed voltage by 3 kΩ. A volt divided by a kilohm gives a milliamp.",
+          "feedback": "$i_{BA}=-6/3=-2$ mA. The minus sign agrees with the initial prediction."
+        },
+        {
+          "prompt": "Use these same references to find the resistor’s absorbed power.",
+          "unit": "mW",
+          "answer": 12,
+          "hint": "The current reference enters the positive voltage reference, so use the product of the signed quantities.",
+          "feedback": "$p=(-6)(-2)=12$ mW. Checking independently, $i^2R=(2\\,\\mathrm{mA})^2(3\\,\\mathrm{k}\\Omega)=12$ mW."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Energy over a battery cycle",
+      "prompt": "A battery holds 5 V across its terminals. For 3 s, 0.40 A leaves the positive terminal. For the next 2 s, 0.15 A enters that terminal. What is the signed net energy absorbed by the battery over the full 5 s?",
+      "unit": "J",
+      "answer": -4.5,
+      "tolerance": 0.01,
+      "hint": "Take current into the positive terminal as positive. Multiply each signed power by the duration of that interval.",
+      "feedback": "The battery delivers 5 × 0.40 × 3 = 6 J, then absorbs 5 × 0.15 × 2 = 1.5 J. The net absorbed energy is −6 + 1.5 = −4.5 J."
+    }
+  },
+  {
+    "number": 2,
+    "title": "Resistive network analysis",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "node",
+      "control",
+      "probe",
+      "5",
+      "transform",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Tracing the nodes",
+        "body": "Trace each continuous wire as one node. Parallel elements share both endpoint nodes. Series elements share the same current because their common node has no third branch.",
+        "formula": "R₁ ∥ R₂ = R₁R₂/(R₁ + R₂)",
+        "example": "A 3 kΩ resistor and a 6 kΩ resistor share both endpoints, so they reduce to 2 kΩ. Put a 1 kΩ resistor in their common feed and the source sees 3 kΩ."
+      },
+      {
+        "title": "Turning currents into a node equation",
+        "body": "Express each resistor current leaving the unknown node as its near-end voltage minus its far-end voltage, divided by resistance. An independent current source entering the node supplies the sum.",
+        "formula": "(v − v₁)/R₁ + (v − v₂)/R₂ = Iᵢₙ",
+        "example": "A node connects to 10 V through 2 kΩ and to ground through 3 kΩ. Another 1 mA enters from a source. The equation (v − 10)/2 + v/3 = 1, in volts, kilohms and milliamperes, gives v = 7.2 V.",
+        "demo": "u02"
+      },
+      {
+        "title": "Keeping a dependent source in the equation",
+        "body": "A dependent source has a specified relationship to a current or voltage elsewhere in the network. Write its controlling variable using the same reference directions as the node equation.",
+        "formula": "iₓ = (Vₛ − v)/R",
+        "example": "A node receives iₓ through R from Vₛ, and a dependent source supplies another iₓ from ground. If a second resistor R connects the node to ground, KCL gives v/R = 2iₓ. Thus v = 2Vₛ/3."
+      },
+      {
+        "title": "Two ways to simplify a network",
+        "body": "In a linear circuit, find one independent source’s contribution at a time. Set the other independent voltage sources to zero volts (shorts) and current sources to zero amperes (opens). Retain dependent-source relationships. A source transformation replaces a current source in parallel with R by a voltage source in series with R while preserving the terminal behavior.",
+        "formula": "Vₜₕ = IₙR",
+        "example": "For the 10 V and 1 mA example, the voltage source alone gives 6 V by division. With the 10 V source shorted, the current source sees 2 kΩ ∥ 3 kΩ = 1.2 kΩ and adds 1.2 V."
+      },
+      {
+        "title": "Summary",
+        "body": "Name the nodes before combining resistors. Choose node voltages or mesh currents, write the dependent-source constraint, and solve the resulting linear equations. Apply superposition to voltage or current before calculating power."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 2,
+      "node": 2,
+      "control": 3,
+      "5": 4,
+      "transform": 4,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "A wire across a resistor",
+        "prompt": "An ideal wire joins the ends of a 5 Ω resistor. How much current flows through the resistor?",
+        "choices": [
+          "All of the incoming current",
+          "Half of the incoming current",
+          "Zero"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The current can flow through the wire. The voltage across the resistor is zero.",
+          "Equal currents would require equal nonzero branch resistances.",
+          "The wire puts both ends at the same potential. With zero voltage across 5 Ω, the current is zero."
+        ],
+        "hint": "Trace the wire from one end of the resistor to the other before applying Ohm’s law.",
+        "review": {
+          "slide": "1",
+          "cue": "Bypass one resistor"
+        }
+      },
+      "4": {
+        "title": "Sharing a current",
+        "prompt": "A 3 kΩ and a 6 kΩ resistor are in parallel across a battery. Which carries more current?",
+        "choices": [
+          "The 3 kΩ resistor",
+          "The 6 kΩ resistor",
+          "They carry equal currents"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Both see the same voltage. Dividing by half the resistance gives twice the current.",
+          "The larger resistance limits the current more at the same voltage.",
+          "The branches share voltage. Their different resistances give different currents."
+        ],
+        "hint": "Call the battery voltage $V$ and write each branch current in terms of $V$.",
+        "review": {
+          "slide": "3",
+          "cue": "Parallel paths"
+        }
+      },
+      "probe": {
+        "prompt": "A dependent source supplies a current $i_s=2i_x$. You switch off one independent supply, and $i_x$ changes from 2 mA to −1 mA. What is the new value of $i_s$?",
+        "choices": [
+          "0 mA",
+          "4 mA",
+          "−2 mA"
+        ],
+        "answer": 2,
+        "hint": "Which current controls the dependent source after the supply changes?",
+        "feedback": [
+          "Switching off an independent supply does not open the controlled branch.",
+          "Four milliamps was the current before the change. The controlling current has changed direction.",
+          "The control law still holds. Twice −1 mA gives $i_s=-2$ mA. The controlled current has reversed."
+        ],
+        "review": {
+          "slide": "control",
+          "cue": "Keep the control law"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Branch current",
+        "prompt": "A 6 mA current source feeds two identical resistors in parallel. The resistors are the only return paths.",
+        "parts": [
+          {
+            "title": "Branch current",
+            "prompt": "How much current flows through each resistor?",
+            "choices": [
+              "1.5 mA",
+              "3 mA",
+              "6 mA"
+            ],
+            "answer": 1,
+            "feedback": [
+              "Two currents of 1.5 mA would account for only half the incoming current.",
+              "The two identical paths split the 6 mA equally.",
+              "Both branches together carry 6 mA. Each takes half."
+            ],
+            "hint": "Label both branch currents and balance the currents at the upper junction."
+          },
+          {
+            "title": "Opening one branch",
+            "prompt": "One resistor is disconnected. What happens to the current through the remaining resistor?",
+            "choices": [
+              "It falls to zero",
+              "It stays the same",
+              "It doubles"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The remaining resistor still provides a complete path for current.",
+              "The source maintains the same total current, which now has only one path.",
+              "All 6 mA must take the remaining path, up from 3 mA."
+            ],
+            "hint": "Redraw the junction with the disconnected path erased. What does the source control?"
+          }
+        ],
+        "slide": {
+          "slide": "3",
+          "cue": "Parallel paths"
+        },
+        "reasoning": "Which condition forces the currents in the two branches to be equal?"
+      },
+      {
+        "slide": [
+          "node",
+          {
+            "slide": "node",
+            "cue": "Balance at the junction"
+          }
+        ],
+        "title": "A resistor on each side of a node",
+        "prompt": "Two 2 kΩ resistors connect node X to fixed potentials of 8 V and 2 V. No other branch is connected at first.",
+        "reasoning": "At which value of $v_X$ are the currents on the two sides equal?",
+        "parts": [
+          {
+            "prompt": "What is the voltage at X?",
+            "choices": [
+              "3 V",
+              "5 V",
+              "6 V"
+            ],
+            "answer": 1,
+            "hint": "Only the difference between the two end potentials drives the current.",
+            "feedback": [
+              "Three volts is the drop across either resistor.",
+              "The equal resistors split the 6 V difference into two 3 V drops. Starting from 8 V gives 5 V.",
+              "Six volts is the difference between the two fixed potentials."
+            ]
+          },
+          {
+            "prompt": "Now a current source injects 1 mA into X. The end potentials stay fixed. What is the new $v_X$?",
+            "unit": "V",
+            "answer": 6,
+            "hint": "Express both currents out of X in terms of the new node voltage.",
+            "feedback": "In volts and milliamps, $(v_X-8)/2+(v_X-2)/2=1$. This gives $2v_X=12$, so $v_X=6$ V."
+          }
+        ]
+      },
+      {
+        "slide": [
+          "control",
+          {
+            "slide": "control",
+            "cue": "Keep the control law"
+          }
+        ],
+        "title": "A current source that copies a branch",
+        "prompt": "A 9 mA supply injects current into A. Two paths return to ground. One is a 1 kΩ resistor carrying $i_x$ down. A dependent source carries $2i_x$ down the other path.",
+        "reasoning": "What is the sum of the two currents leaving A in terms of $i_x$?",
+        "parts": [
+          {
+            "prompt": "What fraction of the supply current flows through the resistor?",
+            "choices": [
+              "One third",
+              "One half",
+              "Two thirds"
+            ],
+            "answer": 0,
+            "hint": "Both outgoing currents count in Kirchhoff’s current law.",
+            "feedback": [
+              "$9\\,\\mathrm{mA}=i_x+2i_x$. The resistor carries 3 mA and the controlled source carries 6 mA.",
+              "Parallel branches have the same voltage. Their currents need not be equal.",
+              "Two thirds flows through the controlled source."
+            ]
+          },
+          {
+            "prompt": "Change the controlled current to $5i_x$ while keeping the 9 mA supply. What is the new node voltage?",
+            "unit": "V",
+            "answer": 1.5,
+            "hint": "Update the current balance before applying Ohm’s law to the resistor.",
+            "feedback": "$6i_x=9$ mA, so $i_x=1.5$ mA and $v_A=(1.5\\,\\mathrm{mA})(1\\,\\mathrm{k}\\Omega)=1.5$ V."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "transform",
+        {
+          "slide": "transform",
+          "cue": "With the terminals open"
+        },
+        {
+          "slide": "node",
+          "cue": "Current from the left"
+        },
+        {
+          "slide": "node",
+          "cue": "Balance at the junction"
+        }
+      ],
+      "title": "Replace one source, retain the control",
+      "prompt": "An ideal 8 V source in series with 4 kΩ feeds node A. A 2 kΩ resistor carries $i_x$ from A to ground. A dependent current source also draws $i_x$ from A to ground.",
+      "parts": [
+        {
+          "prompt": "Replace the 8 V source and its series resistor by a current source in parallel with 4 kΩ. Which way must the new source point?",
+          "choices": [
+            "From A to ground",
+            "From ground to A",
+            "Either direction at the same positive value"
+          ],
+          "answer": 1,
+          "hint": "Temporarily disconnect the rest of the circuit. The open-circuit voltage at A must stay positive.",
+          "feedback": [
+            "A downward positive source would make the open-circuit voltage negative.",
+            "An upward current through the source returns through the parallel resistor and makes A positive.",
+            "Changing direction also requires changing the sign of the current value."
+          ]
+        },
+        {
+          "prompt": "What is the magnitude of the equivalent current source?",
+          "unit": "mA",
+          "answer": 2,
+          "hint": "Use the current the original source would deliver into a short.",
+          "feedback": "$I_N=8\\,\\mathrm V/(4\\,\\mathrm{k}\\Omega)=2$ mA."
+        },
+        {
+          "prompt": "After reconnecting both original branches, which equation gives the current balance in volts and milliamps?",
+          "choices": [
+            "$2=v_A/4+v_A/2$",
+            "$2=v_A/4+2(v_A/2)$",
+            "$2=v_A/4$"
+          ],
+          "answer": 1,
+          "hint": "Include the parallel resistor belonging to the source model and count both branches carrying $i_x$.",
+          "feedback": [
+            "One branch controlled by $i_x$ is missing.",
+            "The branch through 4 kΩ takes $v_A/4$ mA. The 2 kΩ resistor and the dependent source each take $v_A/2$ mA.",
+            "This treats the two additional branches as if they canceled. Both arrows point down."
+          ]
+        },
+        {
+          "prompt": "Find the voltage at A using your balance.",
+          "unit": "V",
+          "answer": 1.6,
+          "hint": "Collect the three terms proportional to the node voltage.",
+          "feedback": "$2=1.25v_A$, so $v_A=1.6$ V. In the original circuit $(8-1.6)/4=1.6$ mA splits into two currents of 0.8 mA."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "A bridge with an open output",
+      "prompt": "Two dividers span the same 12 V supply. Node A connects to +12 V through 2 kΩ and to ground through 1 kΩ. Node B connects to +12 V through 3 kΩ and to ground through 5 kΩ. An ideal voltmeter has its red lead on A and black lead on B. What does it read?",
+      "unit": "V",
+      "answer": -3.5,
+      "tolerance": 0.01,
+      "hint": "The meter draws no current. Use the resistor to ground in the numerator of each divider and check the order of subtraction.",
+      "feedback": "The node voltages are 12 × 1/(2 + 1) = 4 V at A and 12 × 5/(3 + 5) = 7.5 V at B. The meter reads 4 − 7.5 = −3.5 V."
+    }
+  },
+  {
+    "number": 3,
+    "title": "Equivalent sources and ideal op-amps",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "current",
+      "gain",
+      "probe",
+      "test",
+      "norton",
+      "match",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "What the load sees",
+        "body": "Disconnect the load from a linear two-terminal network. Measure the open-circuit voltage across the port. As the port delivers current, the loaded voltage changes with the slope of its current–voltage relation.",
+        "formula": "v = Vₜₕ − iₗRₜₕ",
+        "example": "A source reads 9 V open-circuit and 6 V while delivering 1 mA. The 3 V drop corresponds to Rₜₕ = 3 kΩ. The same two numbers predict its voltage for any resistive load."
+      },
+      {
+        "title": "Measuring the port resistance",
+        "body": "Set independent voltage sources to zero volts and independent current sources to zero amperes. Keep dependent sources active. Apply a test voltage and compute the current entering the port.",
+        "formula": "Rₜₕ = Vₜ/Iₜ",
+        "example": "A 1 V test drives 0.25 mA into a network, so Rₜₕ = 4 kΩ. With its sources restored, an 8 V open-circuit reading gives the equivalent Norton source current 8 V/4 kΩ = 2 mA."
+      },
+      {
+        "title": "Loading a divider",
+        "body": "A resistive load forms a divider with Rₜₕ. As its resistance falls, the load voltage falls and the current rises. For positive Rₜₕ, the load power peaks at half the open-circuit voltage. The two resistors then carry equal current and have equal voltage drops, so Rₗ = Rₜₕ.",
+        "formula": "Pₗ = Vₜₕ² Rₗ/(Rₜₕ + Rₗ)²",
+        "example": "A 12 V Thévenin source with 3 kΩ series resistance gives 6 V across a matched 3 kΩ load. The load power is (6 V)²/3 kΩ = 12 mW.",
+        "demo": "u03"
+      },
+      {
+        "title": "Isolating the source with an op-amp",
+        "body": "A meter takes current from the node it measures. With a voltage follower, the sensor feeds the plus input and the output connects directly to the minus input. The amplifier draws power from its supplies to drive the meter. An ideal input draws zero current. Negative feedback makes the input voltages equal while the amplifier operates in its linear range.",
+        "formula": "v₋ = v₊     i₋ = i₊ = 0",
+        "example": "A sensor has an open-circuit voltage of 2 V and a series resistance of 10 kΩ. A 10 kΩ meter reads 1 V directly. With a follower it reads 2 V if the output can supply 0.2 mA at 2 V. A current limit of 0.1 mA would hold the reading to 1 V."
+      },
+      {
+        "title": "Summary",
+        "body": "Find the port’s open-circuit voltage, then use its resistance to predict the loaded voltage. For a feedback amplifier, write KCL at the input node using zero input current and equal input voltages while the amplifier operates linearly."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 1,
+      "5": 4,
+      "current": 4,
+      "gain": 4,
+      "test": 2,
+      "norton": 3,
+      "recap": 5,
+      "match": 3
+    },
+    "questions": {
+      "2": {
+        "title": "Adding a load",
+        "prompt": "A source with 2 kΩ of internal resistance supplies a resistor. You connect a second resistor in parallel with the first. What happens to the terminal voltage?",
+        "choices": [
+          "It rises",
+          "It falls",
+          "It stays the same"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The new branch draws more current, increasing the voltage lost inside the source.",
+          "More current through the internal resistance leaves less voltage at the terminals.",
+          "A source with zero internal resistance could hold its voltage fixed. This one loses voltage as current increases."
+        ],
+        "hint": "Replace the two loads with their equivalent resistance and consider the voltage divider it forms.",
+        "review": {
+          "slide": "1",
+          "cue": "Drawing current"
+        }
+      },
+      "4": {
+        "title": "Measuring a divider",
+        "prompt": "A voltmeter measures the midpoint of a voltage divider. Which meter changes the midpoint voltage the least?",
+        "choices": [
+          "One with low input resistance",
+          "One with input resistance equal to the divider’s output resistance",
+          "One with high input resistance"
+        ],
+        "answer": 2,
+        "feedback": [
+          "A low input resistance draws a large current from the divider.",
+          "Matching the resistances cuts the open-circuit voltage in half.",
+          "A high input resistance draws very little current, so the reading stays close to the unloaded voltage."
+        ],
+        "hint": "Imagine connecting each meter across the same voltage. How much current would it draw?",
+        "review": {
+          "slide": "3",
+          "cue": "A lighter load"
+        }
+      },
+      "probe": {
+        "prompt": "A noninverting amplifier feeds half its output back to its minus input. Its plus input is at 3 V. The output cannot exceed 5 V. What happens?",
+        "choices": [
+          "The output stops at 5 V.",
+          "The output reaches 6 V.",
+          "The output follows the input to 3 V."
+        ],
+        "answer": 0,
+        "hint": "Find the output required to make the two inputs equal. Compare that value with the output limit.",
+        "feedback": [
+          "Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.",
+          "Six volts would be required for linear operation. The amplifier cannot reach it.",
+          "A follower returns the entire output. This divider returns only half."
+        ],
+        "review": {
+          "slide": "gain",
+          "cue": "How high must the output go?"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Meter reading",
+        "prompt": "A sensor acts like an ideal 4 V source in series with 1 kΩ. A 1 kΩ meter is connected across the sensor output.",
+        "parts": [
+          {
+            "title": "Meter reading",
+            "prompt": "What voltage does the meter read?",
+            "choices": [
+              "2 V",
+              "4 V",
+              "8 V"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The two equal resistances divide the 4 V equally.",
+              "Four volts is the open-circuit reading. This meter draws current.",
+              "The internal resistance takes part of the 4 V, leaving less for the meter."
+            ],
+            "hint": "Trace the current path through the sensor and meter. Which resistance is the measured voltage across?"
+          },
+          {
+            "title": "A voltage follower",
+            "prompt": "An ideal voltage follower operating in its linear range now sits between the sensor and meter. What does the meter read?",
+            "choices": [
+              "0 V",
+              "2 V",
+              "4 V"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The follower draws zero input current and supplies the meter from its output.",
+              "The meter now loads the follower. The sensor no longer drives the meter directly.",
+              "The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output."
+            ],
+            "hint": "How much input current does an ideal follower draw from the sensor?"
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "The meter loads the sensor"
+          },
+          {
+            "slide": "5",
+            "cue": "A voltage follower"
+          }
+        ],
+        "reasoning": "What does the meter change about the path the sensor current takes?"
+      },
+      {
+        "slide": [
+          "norton",
+          {
+            "slide": "norton",
+            "cue": "Where can a load absorb power?"
+          }
+        ],
+        "title": "The same source, two measurements",
+        "prompt": "A linear resistive network has an open-circuit voltage of 12 V. In its circuit model, a short across the output carries 4 mA from the upper terminal to the lower terminal.",
+        "reasoning": "Which two points do these measurements give you on the voltage versus current line?",
+        "parts": [
+          {
+            "prompt": "What is the Thévenin resistance?",
+            "choices": [
+              "⅓ kΩ",
+              "3 kΩ",
+              "48 kΩ"
+            ],
+            "answer": 1,
+            "hint": "The short puts the entire open-circuit voltage across the internal resistance.",
+            "feedback": [
+              "Current divided by voltage is a conductance.",
+              "Divide open-circuit voltage by short-circuit current. Here $R_{\\rm Th}=12\\,\\mathrm V/(4\\,\\mathrm{mA})$, which gives $3\\,\\mathrm{k}\\Omega$.",
+              "Multiplying voltage by current gives units of power."
+            ]
+          },
+          {
+            "prompt": "Choose a positive load resistance for maximum power. How much power does that load absorb?",
+            "unit": "mW",
+            "answer": 12,
+            "hint": "Match the source resistance. Find the load voltage before calculating power.",
+            "feedback": "The matched load is 3 kΩ. It takes 6 V at 2 mA, so $P_L=12$ mW. The internal resistance dissipates just as much."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "gain",
+            "cue": "Returning half the output"
+          },
+          {
+            "slide": "gain",
+            "cue": "Check the output limit"
+          }
+        ],
+        "title": "Changing the feedback divider",
+        "prompt": "An ideal op amp has a 1 V signal at its plus input. A 6 kΩ resistor runs from the output to the minus input. A 2 kΩ resistor runs from there to ground. Initially the amplifier operates in its linear range.",
+        "reasoning": "What sets the current in the lower resistor? Where does that current come from?",
+        "parts": [
+          {
+            "prompt": "What voltage must the output reach?",
+            "choices": [
+              "1 V",
+              "3 V",
+              "4 V"
+            ],
+            "answer": 2,
+            "hint": "Start at the minus input and use the condition for negative feedback in the linear range.",
+            "feedback": [
+              "A direct return wire would make this a follower. Here the feedback is divided.",
+              "Three volts is the drop across the upper resistor.",
+              "The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is $1+3=4$ V."
+            ]
+          },
+          {
+            "prompt": "Keep the same input and resistors. Suppose the output now clips at +3 V. What voltage actually appears at the minus input?",
+            "unit": "V",
+            "answer": 0.75,
+            "hint": "The divider still draws no current into the op amp input. Use its actual top voltage.",
+            "feedback": "At saturation the equal-input condition fails. The divider gives $3\\times2/(6+2)=0.75$ V, below the plus input."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "1",
+        {
+          "slide": "3",
+          "cue": "Thévenin voltage"
+        },
+        "test",
+        {
+          "slide": "test",
+          "cue": "Apply a test voltage"
+        }
+      ],
+      "title": "Measure a port with a dependent source",
+      "prompt": "A 6 mA source feeds terminal A from ground. A 3 kΩ resistor returns current $i_x$ from A to ground. A dependent source draws $2i_x$ in parallel. Treat A and ground as the output port.",
+      "parts": [
+        {
+          "prompt": "With the external port open, which quantity must vanish?",
+          "choices": [
+            "The resistor current",
+            "The dependent current",
+            "The external load current"
+          ],
+          "answer": 2,
+          "hint": "Trace the paths that are still closed inside the network.",
+          "feedback": [
+            "The resistor lies inside the network.",
+            "The controlling resistor current can still be nonzero.",
+            "Opening the external terminals removes only the load branch. The source still drives the internal branches."
+          ]
+        },
+        {
+          "prompt": "Find the Thévenin voltage at A with the port open.",
+          "unit": "V",
+          "answer": 6,
+          "hint": "The two internal branch currents sum to $3i_x$. Use that balance to find the drop across 3 kΩ.",
+          "feedback": "$6=3i_x$ in milliamps gives $i_x=2$ mA. The open-circuit voltage is $2\\times3=6$ V."
+        },
+        {
+          "prompt": "To measure resistance with a test source, which change is valid?",
+          "choices": [
+            "Open the independent source only.",
+            "Open both current sources.",
+            "Short the independent source only."
+          ],
+          "answer": 0,
+          "hint": "A current source set to zero carries zero current. The diamond still obeys its control law.",
+          "feedback": [
+            "Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.",
+            "Removing the diamond discards part of the test current.",
+            "A short would force zero voltage at A."
+          ]
+        },
+        {
+          "prompt": "With the independent source off, apply 3 V at A. What resistance does the test source see?",
+          "unit": "kΩ",
+          "answer": 1,
+          "hint": "Calculate both currents supplied by the test source, then use $V_t/I_t$.",
+          "feedback": "The resistor draws 1 mA and the diamond draws 2 mA. Thus $R_{\\rm Th}=3\\,\\mathrm V/(3\\,\\mathrm{mA})=1$ kΩ. A 1 kΩ load would halve the open-circuit voltage."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Setting the gain of a sensor amplifier",
+      "prompt": "A sensor drives the noninverting input of an ideal op-amp at 0.60 V. A 3 kΩ resistor connects the inverting input to ground. What feedback resistance between the output and the inverting input sets the output to 3.0 V in linear operation?",
+      "unit": "kΩ",
+      "answer": 12,
+      "tolerance": 0.01,
+      "hint": "The inverting input sits at the sensor voltage. Subtract that voltage from the output to find the drop across the feedback resistor.",
+      "feedback": "The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ."
+    }
+  },
+  {
+    "number": 4,
+    "title": "Switching in RC and RL circuits",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "equation",
+      "5",
+      "network",
+      "probe",
+      "inductor",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "At the instant the switch moves",
+        "body": "An ideal capacitor stores charge and an ideal inductor stores magnetic energy. A jump in capacitor voltage requires an impulse of current. A jump in inductor current requires an impulse of voltage. For an ordinary resistive switching path with finite signals, carry the stored state across the switch.",
+        "formula": "v_C(0⁺) = v_C(0⁻)     i_L(0⁺) = i_L(0⁻)",
+        "example": "A capacitor charged to 2 V is connected to a 10 V source through a resistor. At the instant of connection the resistor takes the 8 V difference, which starts the charging current."
+      },
+      {
+        "title": "Watching a capacitor charge",
+        "body": "After the switch moves, reduce the resistive drive circuit seen by the capacitor to its Thévenin equivalent. With a constant drive and positive resistance, the remaining voltage difference decays exponentially.",
+        "formula": "v_C(t) = V∞ + [v_C(0⁺) − V∞] exp(−t/τ),   τ = RₜₕC,   t ≥ 0",
+        "example": "A 2 kΩ resistor charges 100 µF from 2 V toward 10 V. The time constant is 0.20 s and the voltage is 10 − 8 exp(−t/0.20) volts with t in seconds. At 0.20 s, about 2.94 V of the original gap remains.",
+        "demo": "u04"
+      },
+      {
+        "title": "Watching current build in an inductor",
+        "body": "Apply the same exponential law to inductor current. Use the resistance seen from the inductor terminals after switching, with independent sources set to zero. The time constant for a series RL circuit is L/R.",
+        "formula": "i_L(t) = I∞ + [i_L(0⁺) − I∞] exp(−t/τ),   τ = L/Rₜₕ",
+        "example": "A 0.60 H coil starts at 1 A. A 12 V source and 3 Ω series resistance set I∞ = 4 A and τ = 0.20 s. The coil voltage is initially 12 V − (1 A)(3 Ω) = 9 V. It approaches zero as current approaches 4 A."
+      },
+      {
+        "title": "Separating source and stored energy",
+        "body": "For a linear circuit, solve once with zero initial state and the input present. Solve again with independent input set to zero and the actual initial state. Add the two waveforms. Both solves use the post-switch circuit.",
+        "formula": "state(t) = zero-state response + zero-input response",
+        "example": "For the charging example, the source gives 10[1 − exp(−t/0.20)] V from zero initial charge. The original charge contributes 2 exp(−t/0.20) V. Together they give the complete capacitor voltage."
+      },
+      {
+        "title": "Summary",
+        "body": "Use the pre-switch circuit to obtain the initial stored state and the post-switch circuit to find the steady DC endpoint and time constant. After one time constant, 1/e of the initial signed difference from that endpoint remains."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 2,
+      "equation": 2,
+      "5": 2,
+      "network": 2,
+      "inductor": 3,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "At the switch",
+        "prompt": "A 5 V source starts charging a capacitor through a resistor. The capacitor already holds 1 V. What is the initial voltage across the resistor?",
+        "choices": [
+          "1 V",
+          "4 V",
+          "5 V"
+        ],
+        "answer": 1,
+        "feedback": [
+          "One volt is across the capacitor. The rest of the source voltage is across the resistor.",
+          "The capacitor starts at 1 V, leaving $5-1=4$ V across the resistor.",
+          "The resistor would see all 5 V if the capacitor started uncharged."
+        ],
+        "hint": "Mark the capacitor’s polarity just before switching, then write the loop equation for the next instant.",
+        "review": {
+          "slide": "1",
+          "cue": "Voltage across the resistor"
+        }
+      },
+      "4": {
+        "title": "The shrinking gap",
+        "prompt": "A capacitor charges through a resistor from 2 V toward 8 V. Which quantity falls to zero as charging finishes?",
+        "choices": [
+          "The capacitor voltage",
+          "The source voltage",
+          "The resistor current"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The capacitor voltage rises toward 8 V.",
+          "The source stays at 8 V throughout charging.",
+          "The voltage difference across the resistor goes to zero, so the current does too."
+        ],
+        "hint": "Compare the voltages at the two ends of the resistor as the capacitor approaches its final voltage.",
+        "review": {
+          "slide": "3",
+          "cue": "Gap to the final voltage"
+        }
+      },
+      "probe": {
+        "prompt": "An uncharged capacitor is connected to the midpoint of a divider with two equal resistors $R$. What resistance sets the time constant if the supply is an ideal voltage source?",
+        "choices": [
+          "$2R$",
+          "$R$",
+          "$R/2$"
+        ],
+        "answer": 2,
+        "hint": "Remove the capacitor and replace the ideal voltage source by a wire. Trace both paths to ground.",
+        "feedback": [
+          "A series sum would require the same test current to flow through both resistors.",
+          "The path through the supply side is still connected after the ideal source is set to zero.",
+          "Both resistors now connect the capacitor terminal to ground. Equal resistors in parallel give $R/2$."
+        ],
+        "review": {
+          "slide": "network",
+          "cue": "Look into the new circuit"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Discharge time",
+        "prompt": "Two identical capacitors each start at 6 V. One discharges through a resistor $R$ and the other through $2R$.",
+        "parts": [
+          {
+            "title": "Discharge time",
+            "prompt": "Which capacitor takes longer to reach 3 V?",
+            "choices": [
+              "The one with $R$",
+              "The one with $2R$",
+              "They reach 3 V together"
+            ],
+            "answer": 1,
+            "feedback": [
+              "At the same voltage, the smaller resistor lets charge leave faster.",
+              "Doubling the resistance doubles the time constant $RC$, so reaching half the initial voltage takes twice as long.",
+              "The starting voltages match, but the two resistors allow different discharge currents."
+            ],
+            "hint": "Write the discharge time constant for each loop using the same capacitance."
+          },
+          {
+            "title": "Comparing the voltages",
+            "prompt": "When the capacitor with $R$ reaches 3 V, what is the voltage on the capacitor with $2R$?",
+            "choices": [
+              "Above 3 V",
+              "Exactly 3 V",
+              "Below 3 V"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The slower discharge has left more charge on the second capacitor.",
+              "Only the first capacitor has reached half its initial voltage at this instant.",
+              "The larger resistance slows the discharge. That capacitor still holds more than half its initial charge."
+            ],
+            "hint": "Sketch the two discharge curves on one time axis and mark the instant specified."
+          }
+        ],
+        "slide": [
+          "5",
+          {
+            "slide": "5",
+            "cue": "Compare equal fractions"
+          }
+        ],
+        "reasoning": "Why does the same fractional change take different times?"
+      },
+      {
+        "slide": [
+          "network",
+          {
+            "slide": "network",
+            "cue": "Look into the new circuit"
+          }
+        ],
+        "title": "Switching a charged capacitor",
+        "prompt": "A 50 µF capacitor initially at 8 V is connected to a divider at $t=0$. A 2 kΩ resistor connects its top plate to a 6 V supply. Another 2 kΩ resistor connects that plate to ground. The bottom plate is grounded.",
+        "reasoning": "How do the capacitor’s starting voltage and its new steady value fix the initial direction of current?",
+        "parts": [
+          {
+            "prompt": "Which way does the voltage move just after switching?",
+            "choices": [
+              "Down from 8 V",
+              "Up from 8 V",
+              "Immediately to 3 V"
+            ],
+            "answer": 0,
+            "hint": "Find the divider’s long-time voltage and compare it with the charge already stored.",
+            "feedback": [
+              "The capacitor starts at 8 V and tends toward 3 V. Both resistor currents initially leave the upper plate.",
+              "Both other nodes start at a lower potential than the upper plate.",
+              "A finite charging or discharging current cannot make capacitor voltage jump."
+            ]
+          },
+          {
+            "prompt": "What time constant governs that change?",
+            "unit": "ms",
+            "answer": 50,
+            "hint": "Replace the ideal voltage supply by a wire and look into the two paths from the capacitor.",
+            "feedback": "Two 2 kΩ resistors in parallel give 1 kΩ. Then $\\tau=(1000)(50\\times10^{-6})=0.05$ s, or 50 ms."
+          }
+        ]
+      },
+      {
+        "slide": [
+          "inductor",
+          {
+            "slide": "inductor",
+            "cue": "The inductive time constant"
+          }
+        ],
+        "title": "Current after a supply change",
+        "prompt": "A 2 H inductor in series with a 4 Ω resistor carries 3 A in steady state. At $t=0$ the supply falls from 12 V to 4 V with the same polarity. Reference inductor voltage positively where the current enters.",
+        "reasoning": "Which variable must stay continuous? Which voltage drop does that fix at the switch?",
+        "parts": [
+          {
+            "prompt": "What is the inductor voltage just after the change?",
+            "choices": [
+              "−8 V",
+              "0 V",
+              "+4 V"
+            ],
+            "answer": 0,
+            "hint": "Compute the resistor voltage using the current immediately before switching.",
+            "feedback": [
+              "The inductor current remains 3 A, giving a 12 V resistor drop. The remaining voltage is $4-12=-8$ V. This negative value makes the current decrease.",
+              "Zero inductor voltage holds in the initial and final steady states.",
+              "The resistor still takes a voltage drop just after switching."
+            ]
+          },
+          {
+            "prompt": "What is the current 0.5 s after switching?",
+            "unit": "A",
+            "answer": 1.7357588823428847,
+            "hint": "Find the new steady current and the fraction of the original gap left after one time constant.",
+            "feedback": "$I_\\infty=4/4=1$ A and $\\tau=L/R=0.5$ s. After one time constant $i=1+(3-1)e^{-1}\\approx1.736$ A."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "inductor",
+        {
+          "slide": "inductor",
+          "cue": "The inductive time constant"
+        },
+        {
+          "slide": "inductor",
+          "cue": "Add the two contributions"
+        },
+        {
+          "slide": "inductor",
+          "cue": "Add the two contributions"
+        }
+      ],
+      "title": "Separate stored current from source current",
+      "prompt": "A 3 H inductor carries 2 A just before switching. At time zero it is connected in series with a 6 Ω resistor and an 18 V source aiding the initial current. Time is in seconds.",
+      "parts": [
+        {
+          "prompt": "Which pair gives the initial and final currents, in that order?",
+          "choices": [
+            "0 A and 3 A",
+            "2 A and 3 A",
+            "2 A and 5 A"
+          ],
+          "answer": 1,
+          "hint": "Use continuity at the switch and a short circuit for the ideal inductor in DC steady state.",
+          "feedback": [
+            "Zero is the starting value for the zero-state term alone.",
+            "The current starts at 2 A and eventually reaches $18/6=3$ A.",
+            "The initial energy decays. Its current does not add a permanent offset."
+          ]
+        },
+        {
+          "prompt": "What is the time constant?",
+          "unit": "s",
+          "answer": 0.5,
+          "hint": "Set the independent voltage source to zero to find the resistance seen by the inductor.",
+          "feedback": "$\\tau=L/R=3/6=0.5$ s."
+        },
+        {
+          "prompt": "Which term is the zero-input current?",
+          "choices": [
+            "$3(1-e^{-2t})$ A",
+            "$-e^{-2t}$ A",
+            "$2e^{-2t}$ A"
+          ],
+          "answer": 2,
+          "hint": "Suppress the source while keeping the actual stored current at time zero.",
+          "feedback": [
+            "This is the response from zero initial current with the source present.",
+            "This is the transient correction to the final value in the full response.",
+            "The zero-input current starts at 2 A and decays with time constant 0.5 s."
+          ]
+        },
+        {
+          "prompt": "Add the zero-state and zero-input currents. What is the full current at one second?",
+          "unit": "A",
+          "answer": 2.864664716763387,
+          "hint": "Find the time in units of $\\tau$. The total response must have the two endpoint currents you chose.",
+          "feedback": "Adding $3(1-e^{-2t})$ and $2e^{-2t}$ gives $3-e^{-2t}$. At one second this is about 2.865 A, between the two endpoint values."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Heating during an RL discharge",
+      "prompt": "A 0.40 H ideal inductor carrying 2 A is switched into a closed loop with an 8 Ω resistor and no source. How much power does the resistor absorb 25 ms after switching? Round to two decimal places.",
+      "unit": "W",
+      "answer": 11.772142117486155,
+      "tolerance": 0.005,
+      "hint": "The current decays with time constant L/R. Squaring that current doubles the decay rate in the power expression.",
+      "feedback": "The time constant is 0.40/8 = 0.05 s. At 25 ms the current is 2 exp(−0.5) A, so the power is 8 × [2 exp(−0.5)]² = 32/e W ≈ 11.77 W."
+    }
+  },
+  {
+    "number": 5,
+    "title": "Sinusoidal signals and first-order response",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "exponential",
+      "probe",
+      "3",
+      "4",
+      "5",
+      "steady",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Driving an RC circuit with a decaying input",
+        "body": "For a series RC circuit with the capacitor voltage as output, KVL gives a first-order differential equation. For an exponential input, first try a particular solution with the same decay rate. Add the natural response to fit the actual initial voltage.",
+        "formula": "τ dv/dt + v = f(t),   τ = RC",
+        "example": "With τ = 0.5 s and f(t) = 3 exp(−t) V for t ≥ 0 in seconds, substitute vₚ = A exp(−t). Then (1 − 0.5)A = 3, so A = 6 V. With v(0) = 1 V the total is 6 exp(−t) − 5 exp(−2t) volts."
+      },
+      {
+        "title": "Fixing the sinusoidal convention",
+        "body": "Use the real part of a complex exponential to represent a sinusoid of angular frequency ω. A peak cosine phasor stores its amplitude and phase. Convert a sine to a cosine by subtracting 90° from its angle.",
+        "formula": "x(t) = Re{X exp(jωt)},   X = A exp(jφ)",
+        "example": "4 sin(ωt) V equals 4 cos(ωt − 90°) V. Its phasor is −j4 V. At t = 0 the real part is zero, and just afterward it increases."
+      },
+      {
+        "title": "Adding two sinusoids",
+        "body": "Sinusoids at a shared frequency rotate together, so their complex amplitudes add. Resolve each phasor into rectangular coordinates, add the real and imaginary parts, then recover the magnitude and quadrant of the sum.",
+        "formula": "X = 3 + 4 exp(jφ)",
+        "example": "For 3 cos(ωt) + 4 sin(ωt), set φ = −90°. The sum phasor is 3 − j4, with magnitude 5 and phase −53.1°. The waveform is 5 cos(ωt − 53.1°).",
+        "demo": "u05"
+      },
+      {
+        "title": "Reading a sinusoidal output",
+        "body": "For sinusoidal steady state, differentiating a complex exponential multiplies it by jω. The RC differential equation then becomes an algebraic ratio of output to input phasors.",
+        "formula": "V/F = 1/(1 + jωτ)",
+        "example": "With τ = 0.5 s and ω = 2 rad/s, the ratio is 1/(1 + j) = (1 − j)/2. A 2 V peak cosine produces a √2 V peak cosine lagging by 45°."
+      },
+      {
+        "title": "Summary",
+        "body": "The natural response supplies the initial-condition term in a first-order solution. For sinusoidal steady state, use a common cosine reference and add phasors only within a single frequency. Restore the frequency when returning to the time waveform."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "exponential": 1,
+      "3": 3,
+      "5": 3,
+      "steady": 4,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "After the peak",
+        "prompt": "A falling source voltage has just dropped below the voltage on a capacitor connected through a resistor. What happens to the capacitor voltage?",
+        "choices": [
+          "It rises",
+          "It stays constant",
+          "It falls"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Charging would require the source voltage to be higher than the capacitor voltage.",
+          "The voltage is momentarily flat when the two voltages are equal. The source has now fallen below that level.",
+          "Current now leaves the capacitor through the resistor, so the capacitor voltage falls."
+        ],
+        "hint": "Use the voltages at the ends of the resistor to determine which way charge is moving.",
+        "review": {
+          "slide": "1",
+          "cue": "Locate the turning point"
+        }
+      },
+      "4": {
+        "title": "Changing the sine term",
+        "prompt": "The peak of $3\\cos(\\omega t)+4\\sin(\\omega t)$ is 5 V. What is the peak if you reverse the sign of the sine term?",
+        "choices": [
+          "5 V",
+          "7 V",
+          "1 V"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Reflecting the phasor across the real axis changes its angle and leaves its length at 5 V.",
+          "Adding the two amplitudes would require their positive peaks to coincide.",
+          "The sine and cosine are a quarter cycle apart. Subtracting their lengths treats them as opposite arrows."
+        ],
+        "hint": "Draw the sine and cosine phasors with a common cosine reference, then redraw the sine phasor with the opposite sign.",
+        "review": {
+          "slide": "3",
+          "cue": "Length and direction"
+        }
+      },
+      "probe": {
+        "prompt": "An initially uncharged capacitor has $v(t)=4te^{-t}$ volts for $t\\ge0$, with $t$ in seconds. What is the sign of its current into the positive plate just after $t=1$ s?",
+        "choices": [
+          "Positive",
+          "Negative",
+          "Zero"
+        ],
+        "answer": 1,
+        "hint": "The sign of $i_C$ follows the slope of $v(t)$. Differentiate the product.",
+        "feedback": [
+          "A positive voltage can have a negative slope.",
+          "The derivative is $4(1-t)e^{-t}$. Just after one second it is negative, so current leaves the positive plate.",
+          "The slope is zero at exactly one second, when the curve reaches its maximum."
+        ],
+        "review": {
+          "slide": "exponential",
+          "cue": "When the curves meet"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Peak of the sum",
+        "prompt": "Two 1 V peak cosine waves have the same frequency. The second leads the first by a quarter cycle.",
+        "parts": [
+          {
+            "title": "Peak of the sum",
+            "prompt": "How does the peak of their sum compare with 2 V?",
+            "choices": [
+              "Greater than 2 V",
+              "Equal to 2 V",
+              "Less than 2 V"
+            ],
+            "answer": 2,
+            "feedback": [
+              "Even two perfectly aligned peaks would add to only 2 V.",
+              "The two waves reach their peaks at different times.",
+              "Their phasors meet at a right angle. The diagonal has length $\\sqrt{2}$ V."
+            ],
+            "hint": "Draw the two peak phasors tip to tail with their given phase separation."
+          },
+          {
+            "title": "Timing of the peak",
+            "prompt": "Relative to the first wave, where is the nearest peak of the sum?",
+            "choices": [
+              "An eighth of a cycle earlier",
+              "At the same time",
+              "An eighth of a cycle later"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The sum points halfway between the two equal phasors, giving a 45° lead.",
+              "The second phasor turns the sum toward its own 90° lead.",
+              "The second wave leads the first, so the sum reaches its peak earlier."
+            ],
+            "hint": "Use the first wave as the phase reference. What angle does the resultant make with it?"
+          }
+        ],
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "Add the two phasors"
+          },
+          {
+            "slide": "3",
+            "cue": "Length and direction"
+          }
+        ],
+        "reasoning": "How does the angle between the phasors affect the length of their sum?"
+      },
+      {
+        "slide": [
+          "exponential",
+          {
+            "slide": "exponential",
+            "cue": "When the curves meet"
+          }
+        ],
+        "title": "A changing source and a stationary point",
+        "prompt": "Time is in seconds. For $t\\ge0$, an RC circuit satisfies $dv/dt+v=6e^{-t}$. The capacitor voltage is $v(t)=(2+6t)e^{-t}$ in volts.",
+        "reasoning": "How does the sign of the resistor current follow from the voltage difference?",
+        "parts": [
+          {
+            "prompt": "What is the initial slope of the capacitor voltage?",
+            "choices": [
+              "−2 V/s",
+              "+4 V/s",
+              "+6 V/s"
+            ],
+            "answer": 1,
+            "hint": "Find $v(0)$ first, then isolate $dv/dt$.",
+            "feedback": [
+              "The natural decay alone would produce this slope. The source is still connected.",
+              "The source starts at 6 V and the capacitor at 2 V. The equation gives $dv/dt=6-2=4$ V/s.",
+              "Six volts per second would require a zero initial voltage."
+            ]
+          },
+          {
+            "prompt": "At what time does the capacitor voltage reach its maximum?",
+            "unit": "s",
+            "answer": 0.6666666666666666,
+            "hint": "Set the slope to zero and compare the two exponentials. The exponential factor is always positive.",
+            "feedback": "At the maximum, $(2+6t)e^{-t}=6e^{-t}$. Thus $t=4/6=2/3$ s. The sign of $4-6t$ changes from positive to negative there."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "A quarter-cycle lag"
+          },
+          {
+            "slide": "3",
+            "cue": "Add the two phasors"
+          }
+        ],
+        "title": "A cosine and a negative sine",
+        "prompt": "Add $6\\cos(\\omega t)$ V and $-8\\sin(\\omega t)$ V with $\\omega>0$. Use a cosine reference and peak phasors.",
+        "reasoning": "How can you check the phase sign by looking at what the waveform does just after zero?",
+        "parts": [
+          {
+            "prompt": "Where does the phasor of the second signal point?",
+            "choices": [
+              "Up",
+              "Down",
+              "Left"
+            ],
+            "answer": 0,
+            "hint": "Expand $\\cos(\\theta+90^\\circ)$.",
+            "feedback": [
+              "Negative sine equals cosine advanced by a quarter cycle. The second phasor is $+j8$ V.",
+              "A downward phasor would give positive sine.",
+              "Pointing left would make the signal negative at time zero."
+            ]
+          },
+          {
+            "prompt": "What is the peak amplitude of the sum?",
+            "unit": "V",
+            "answer": 10,
+            "hint": "The coordinates are perpendicular. Take the length after adding.",
+            "feedback": "The total phasor is $6+j8$ V, so the amplitude is $\\sqrt{6^2+8^2}=10$ V."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "steady",
+        {
+          "slide": "steady",
+          "cue": "At one particular frequency"
+        },
+        {
+          "slide": "steady",
+          "cue": "Differentiating a sinusoid"
+        },
+        {
+          "slide": "steady",
+          "cue": "At one particular frequency"
+        }
+      ],
+      "title": "From a sine input to a capacitor phasor",
+      "prompt": "An RC low-pass filter has $RC=0.02$ s and output across the capacitor. Its steady input is $4\\sin(50t)$ V. Use a cosine reference and peak phasors.",
+      "parts": [
+        {
+          "prompt": "Which input phasor represents this sine wave?",
+          "choices": [
+            "$4$ V",
+            "$-j4$ V",
+            "$j4$ V"
+          ],
+          "answer": 1,
+          "hint": "A positive sine wave is zero and rising at the origin.",
+          "feedback": [
+            "This cosine would start at positive four volts.",
+            "$4\\sin(50t)=4\\cos(50t-\\pi/2)$, giving a phasor of $-j4$ V.",
+            "This phasor starts at zero and gives a falling waveform."
+          ]
+        },
+        {
+          "prompt": "Evaluate the dimensionless product $\\omega RC$.",
+          "unit": "",
+          "answer": 1,
+          "hint": "Use the coefficient of time in the phase as the angular frequency.",
+          "feedback": "$50(0.02)=1$. This is the corner frequency."
+        },
+        {
+          "prompt": "The circuit equation is $RC\\,dv/dt+v=f(t)$. Which expression gives the output phasor?",
+          "choices": [
+            "$(-j4)(1+j)$",
+            "$(-j4)/(1-j)$",
+            "$(-j4)/(1+j)$"
+          ],
+          "answer": 2,
+          "hint": "The derivative contributes a factor of $j\\omega$. Collect the terms multiplying the output before dividing.",
+          "feedback": [
+            "The factor multiplying the output in the equation must be divided out.",
+            "With the positive complex exponential convention, the derivative contributes positive $j\\omega$.",
+            "At the corner, $(1+j)V=F$, so $V=(-j4)/(1+j)$."
+          ]
+        },
+        {
+          "prompt": "What is the steady-state output voltage at $t=0$?",
+          "unit": "V",
+          "answer": -2,
+          "hint": "Put the output phasor in rectangular form. What does taking the real part do at time zero?",
+          "feedback": "Multiplying numerator and denominator by $1-j$ gives $V=-2-j2$ V. The real part is −2 V. A separate turn-on transient would depend on the initial charge."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "The transient left after a sinusoid starts",
+      "prompt": "For t ≥ 0 in seconds, an RC output in volts obeys 0.25 dv/dt + v = 10 cos(8t), with v(0) = 5 V. Write the output as its sinusoidal steady response plus K exp(−4t). What is K?",
+      "unit": "V",
+      "answer": 3,
+      "tolerance": 0.01,
+      "hint": "At t = 0, the steady cosine response equals the real part of its peak phasor. The magnitude gives the peak over a full cycle.",
+      "feedback": "The steady phasor is 10/(1 + j8 × 0.25) = 2 − 4j V. Its real part contributes 2 V at t = 0, so 2 + K = 5 and K = 3 V."
+    }
+  },
+  {
+    "number": 6,
+    "title": "AC circuits and power transfer",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "impedance",
+      "3",
+      "4",
+      "5",
+      "phase",
+      "parallel",
+      "probe",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Replacing elements by impedances",
+        "body": "In sinusoidal steady state at angular frequency ω, write voltage and current as peak cosine phasors. KCL and KVL still apply. A capacitor contributes negative reactance and an inductor contributes positive reactance.",
+        "formula": "Z_R = R,   Z_L = jωL,   Z_C = 1/(jωC)",
+        "example": "At 1000 rad/s a 10 mH inductor has impedance j10 Ω. A 100 µF capacitor has impedance −j10 Ω. In series their reactive voltage drops have opposite phase."
+      },
+      {
+        "title": "Tuning a series RLC circuit",
+        "body": "A series branch has one current and its impedances add. At resonance the inductor and capacitor cancel in the total series impedance. Each can still have a large terminal voltage.",
+        "formula": "Z = R + j[ωL − 1/(ωC)],   ω₀ = 1/√(LC)",
+        "example": "For R = 4 Ω, L = 10 mH, C = 100 µF, and 8 V peak drive, resonance occurs at 1000 rad/s. Then I = 2 A peak, and each reactive element has 20 V peak across it. Their phasor voltages cancel.",
+        "demo": "u06"
+      },
+      {
+        "title": "Tuning a parallel LC branch",
+        "body": "Parallel elements share a voltage, so add their admittances to find the total current. At ideal parallel resonance the branch currents cancel. Current can circulate through L and C while the source current into the pair is zero.",
+        "formula": "Y_LC = j[ωC − 1/(ωL)]",
+        "example": "Connect the same 10 mH and 100 µF elements in parallel across an 8 V peak source at 1000 rad/s. The capacitor draws j0.8 A and the inductor draws −j0.8 A relative to the source voltage."
+      },
+      {
+        "title": "Choosing a load for maximum power",
+        "body": "For peak phasors with current into the positive voltage terminal, the average absorbed power is half the real part of V times the conjugate of I. For positive source resistance, an adjustable complex load maximizes average power by cancelling the source reactance and matching its resistance.",
+        "formula": "P = ½ Re{VI*},   Z_load = Z_Th*",
+        "example": "A 12 V peak open-circuit source with Zₜₕ = 3 + j4 Ω drives 3 − j4 Ω. The series sum is 6 Ω, giving 2 A peak. The load receives ½(2 A)²(3 Ω) = 6 W."
+      },
+      {
+        "title": "Using the phase difference to find average power",
+        "body": "For two sinusoids at the same frequency, take the current into the positive voltage terminal. The part of their product that oscillates at twice the frequency averages to zero over a cycle. The remaining term depends on the difference between the voltage and current phases.",
+        "formula": "P = Vᵣₘₛ Iᵣₘₛ cos(θᵥ − θᵢ)",
+        "example": "With 10 V RMS, 2 A RMS and a phase difference of 60°, the average absorbed power is 10 W. With a 90° difference the average is zero even though the current is still 2 A RMS."
+      },
+      {
+        "title": "Summary",
+        "body": "Compare reactances at the source frequency. Series resonance cancels reactive voltage drops and parallel resonance cancels reactive branch currents. When computing average power, use RMS phasors directly or include the factor of one-half for peak phasors."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 2,
+      "impedance": 1,
+      "3": 4,
+      "5": 4,
+      "phase": 5,
+      "parallel": 3,
+      "recap": 6
+    },
+    "questions": {
+      "2": {
+        "title": "Equal reactances",
+        "prompt": "An ideal inductor and capacitor in series carry a sinusoidal current in steady state. Their reactances have equal magnitudes. What is the total voltage across the pair?",
+        "choices": [
+          "Twice the inductor voltage",
+          "Zero",
+          "The inductor voltage alone"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The two voltages would add that way if their peaks occurred together.",
+          "The inductor voltage leads the current by 90° and the capacitor voltage lags by 90°. Equal, opposite voltages cancel.",
+          "The capacitor voltage has the same amplitude as the inductor voltage and points in the opposite direction."
+        ],
+        "hint": "Use the common current as the reference when drawing the two voltage phasors.",
+        "review": {
+          "slide": "1",
+          "cue": "The crossing"
+        }
+      },
+      "4": {
+        "title": "Matching a capacitive source",
+        "prompt": "A source has internal impedance $(5-j2)\\,\\Omega$. Which load receives the most average power?",
+        "choices": [
+          "$(5-j2)\\,\\Omega$",
+          "$5\\,\\Omega$",
+          "$(5+j2)\\,\\Omega$"
+        ],
+        "answer": 2,
+        "feedback": [
+          "Both reactances are negative, so they add instead of canceling.",
+          "The resistance matches, but the source still contributes a capacitive reactance.",
+          "The load cancels the source reactance and matches its resistance."
+        ],
+        "hint": "Express the RMS current using the total series impedance, then compare the power delivered to each load.",
+        "review": {
+          "slide": "3",
+          "cue": "Cancel the series reactance"
+        }
+      },
+      "probe": {
+        "prompt": "At resonance, the inductor and capacitor in this ideal parallel circuit each carry 4 mA RMS. You double the frequency while keeping the source voltage amplitude fixed. What RMS current does the source meter read in steady state?",
+        "choices": [
+          "6 mA",
+          "0 mA",
+          "10 mA"
+        ],
+        "answer": 0,
+        "hint": "At fixed voltage, the current in each branch varies inversely with its reactance magnitude. Which current grows when the frequency doubles?",
+        "feedback": [
+          "Doubling the frequency doubles the capacitor current to 8 mA and halves the inductor current to 2 mA. Their phasors point in opposite directions, so the meter reads the difference, 6 mA.",
+          "The two currents cancel only when their magnitudes match. Changing the frequency upsets that balance.",
+          "The branch currents are half a cycle apart. Adding their magnitudes would give the result for currents in phase."
+        ],
+        "review": {
+          "slide": "parallel",
+          "cue": "Compare the branch currents"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Resistor heating",
+        "prompt": "An ideal inductor and a 4 Ω resistor are in series in sinusoidal steady state. A meter reads 2 A RMS in the circuit.",
+        "parts": [
+          {
+            "title": "Resistor heating",
+            "prompt": "What average power does the resistor absorb?",
+            "choices": [
+              "16 W",
+              "8 W",
+              "0 W"
+            ],
+            "answer": 0,
+            "feedback": [
+              "Using the RMS reading gives $P=2^2\\times4=16$ W.",
+              "The meter already gives RMS current. The extra factor of one half applies when using peak sinusoidal current.",
+              "Both voltage and current reverse together in the resistor, so it heats during both half cycles."
+            ],
+            "hint": "Which form of the resistor heating formula uses the meter’s current reading directly?"
+          },
+          {
+            "title": "Inductor power",
+            "prompt": "What average power does the ideal inductor absorb over one cycle?",
+            "choices": [
+              "16 W",
+              "0 W",
+              "8 W"
+            ],
+            "answer": 1,
+            "feedback": [
+              "The same current flows in both elements. Only the resistance dissipates energy.",
+              "The inductor returns as much energy as it stores during each cycle.",
+              "An ideal inductor stores energy temporarily and returns it to the circuit."
+            ],
+            "hint": "If the current repeats after a period, has the inductor gained any net energy?"
+          }
+        ],
+        "slide": [
+          "5",
+          {
+            "slide": "phase",
+            "cue": "A quarter cycle apart"
+          }
+        ],
+        "reasoning": "Which element returns the energy that it stores during a cycle?"
+      },
+      {
+        "slide": [
+          "1",
+          {
+            "slide": "1",
+            "cue": "The crossing"
+          }
+        ],
+        "title": "Above a series resonance",
+        "prompt": "An ideal series circuit has $R=6\\,\\Omega$, $L=20$ mH and $C=50$ µF. A sinusoidal source drives it in steady state.",
+        "reasoning": "Which reactance grows and which shrinks as the frequency increases?",
+        "parts": [
+          {
+            "prompt": "At $\\omega=2000$ rad/s, how does current compare with the source voltage?",
+            "choices": [
+              "It leads.",
+              "It lags.",
+              "It is in phase."
+            ],
+            "answer": 1,
+            "hint": "Evaluate $\\omega L$ and $1/(\\omega C)$ using henries and farads.",
+            "feedback": [
+              "Leading current requires a negative net reactance in this convention.",
+              "The reactances are $+40$ Ω and $-10$ Ω. The net reactance is inductive, so the current lags.",
+              "The current is in phase only at cancellation."
+            ]
+          },
+          {
+            "prompt": "Change the frequency to resonance. For a fixed 12 V RMS source, what is the new RMS current?",
+            "unit": "A",
+            "answer": 2,
+            "hint": "At resonance add the two reactive voltages as phasors.",
+            "feedback": "At $\\omega_0=1/\\sqrt{LC}=1000$ rad/s, both reactance magnitudes are 20 Ω. They cancel, leaving $12/6=2$ A."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "Cancel the series reactance"
+          },
+          {
+            "slide": "3",
+            "cue": "Current at the peak"
+          }
+        ],
+        "title": "A capacitive source impedance",
+        "prompt": "At a fixed frequency a source has open-circuit voltage 24 V RMS and Thévenin impedance $(8-j6)\\,\\Omega$. Both parts of a passive load impedance can be adjusted.",
+        "reasoning": "How does cancellation of the reactive part affect the current for fixed resistances?",
+        "parts": [
+          {
+            "prompt": "Which load receives the greatest average power?",
+            "choices": [
+              "$(8-j6)\\,\\Omega$",
+              "$8\\,\\Omega$",
+              "$(8+j6)\\,\\Omega$"
+            ],
+            "answer": 2,
+            "hint": "Cancel total reactance first. Then match the positive resistance.",
+            "feedback": [
+              "This doubles the magnitude of the capacitive reactance.",
+              "The resistance is matched, but a remaining reactance limits current.",
+              "The complex conjugate is $8+j6$ Ω. It cancels the capacitive reactance and matches the 8 Ω resistance."
+            ]
+          },
+          {
+            "prompt": "How much average power reaches the matched load?",
+            "unit": "W",
+            "answer": 18,
+            "hint": "Use the RMS current through the two series resistances. Count only load heating.",
+            "feedback": "The current is $24/(8+8)=1.5$ A RMS, giving $(1.5)^2(8)=18$ W. The other 18 W heats the internal resistance."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "parallel",
+          "cue": "Compare the branch currents"
+        },
+        "parallel",
+        {
+          "slide": "parallel",
+          "cue": "What the source supplies"
+        },
+        "5"
+      ],
+      "title": "From branch currents to source power",
+      "prompt": "An ideal parallel branch has impedances $j6\\,\\Omega$ and $-j3\\,\\Omega$ at the drive frequency. It is in series with an 8 Ω resistor and a 20 V RMS sinusoidal source.",
+      "parts": [
+        {
+          "prompt": "Which branch carries more current in magnitude?",
+          "choices": [
+            "The inductive branch",
+            "The capacitive branch",
+            "They carry equal magnitudes."
+          ],
+          "answer": 1,
+          "hint": "The two branches share a voltage. Compare their impedance magnitudes.",
+          "feedback": [
+            "Larger impedance magnitude reduces current at fixed voltage.",
+            "The capacitor has half the impedance magnitude and carries twice as much current.",
+            "A common voltage does not force equal currents."
+          ]
+        },
+        {
+          "prompt": "What is the total admittance of the parallel pair?",
+          "choices": [
+            "$j/6$ S",
+            "$-j/6$ S",
+            "$j/2$ S"
+          ],
+          "answer": 0,
+          "hint": "Add the reciprocals. Use $1/j=-j$.",
+          "feedback": [
+            "The two admittances are $-j/6$ S and $j/3$ S. Adding them gives $j/6$ S.",
+            "The larger capacitive current makes the net admittance imaginary part positive.",
+            "The two branch currents have opposite phases. Subtract their magnitudes."
+          ]
+        },
+        {
+          "prompt": "Find the RMS source current magnitude.",
+          "unit": "A",
+          "answer": 2,
+          "hint": "Invert the combined admittance. Then add the series resistor and take the magnitude.",
+          "feedback": "The parallel impedance is $-j6$ Ω. The total magnitude is $|8-j6|=10$ Ω, giving $20/10=2$ A RMS."
+        },
+        {
+          "prompt": "How much average power is delivered to the entire load?",
+          "unit": "W",
+          "answer": 32,
+          "hint": "Which part of the total impedance produces heating?",
+          "feedback": "Only the 8 Ω resistor dissipates average power. Its current is already RMS, so $P=2^2(8)=32$ W."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Power away from resonance",
+      "prompt": "A 20 V peak sinusoid at 1000 rad/s drives a series circuit with R = 6 Ω, L = 10 mH and C = 500 µF. What average power does the resistor absorb in steady state?",
+      "unit": "W",
+      "answer": 12,
+      "tolerance": 0.01,
+      "hint": "Subtract the capacitive reactance magnitude from the inductive reactance. The current found from a peak voltage is also a peak value.",
+      "feedback": "The impedance is 6 + j(10 − 2) = 6 + j8 Ω, with magnitude 10 Ω. The peak current is 20/10 = 2 A. Average power is ½ × 2² × 6 = 12 W."
+    }
+  },
+  {
+    "number": 7,
+    "title": "Frequency response and periodicity",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "resonance",
+      "width",
+      "probe",
+      "3",
+      "4",
+      "tones",
+      "5",
+      "period",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Where does a series RLC circuit pass the most current?",
+        "body": "Apply a sinusoidal voltage and watch the current while sweeping the frequency. At low frequencies the capacitor limits the current. At high frequencies the inductor limits it. Between them, the two reactances cancel.",
+        "formula": "I/V = 1/[R + j(ωL − 1/(ωC))]",
+        "demo": "resonance"
+      },
+      {
+        "title": "Read one point on the response curve",
+        "body": "At resonance, impedance is purely resistive. Set L = 0.2 H and C = 0.05 F. At 10 rad/s both reactances have magnitude 2 Ω and cancel. Increase R and watch how the current peak falls as the two half-power points move apart.",
+        "formula": "ω₀ = 1/√(LC)     |I/V| at resonance = 1/R     Δω = R/L",
+        "example": "For R = 2 Ω, a 3 V peak sinusoid at resonance produces a current of 1.5 A peak."
+      },
+      {
+        "title": "Follow each sinusoid through the system",
+        "body": "In sinusoidal steady state, a real LTI system multiplies the amplitude by the gain and adds the response phase at the input frequency. For a sum of tones, transform each tone separately and add the outputs.",
+        "formula": "A cos(ωt + φ) → A|H(jω)| cos(ωt + φ + ∠H(jω))",
+        "example": "If H(j4) = −j/2, the input 6 cos(4t) gives 3 cos(4t − π/2). For two distinct positive frequencies that survive the filter, a common period must contain whole cycles of both tones. Their frequency ratio must be rational. For 2 Hz and 3 Hz the first common return is at 1 s. For 2 Hz and √2 Hz there is none."
+      },
+      {
+        "title": "Summary",
+        "body": "A resonance peak locates reactance cancellation. The output frequencies are the surviving input frequencies. A period must advance every surviving tone by a whole number of cycles.",
+        "example": "Angular frequencies 6 and 10 rad/s share fundamental angular frequency 2 rad/s. Their sum repeats after π s."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "resonance": 2,
+      "width": 2,
+      "3": 3,
+      "tones": 3,
+      "5": 3,
+      "recap": 4,
+      "period": 3
+    },
+    "questions": {
+      "2": {
+        "title": "Height of the resonance peak",
+        "prompt": "A series RLC circuit is driven at resonance with a fixed voltage amplitude. If the resistance doubles, what happens to the current amplitude?",
+        "choices": [
+          "It halves",
+          "It stays the same",
+          "It doubles"
+        ],
+        "answer": 0,
+        "feedback": [
+          "At resonance the reactances cancel. Dividing the same voltage by twice the resistance gives half the current.",
+          "The resonant frequency stays the same. The peak current depends on the resistance.",
+          "The current at resonance is inversely proportional to the resistance."
+        ],
+        "hint": "Write the impedance of the series circuit at resonance before changing the resistor.",
+        "review": {
+          "slide": "1",
+          "cue": "At the peak"
+        }
+      },
+      "4": {
+        "title": "Reading two crests",
+        "prompt": "At the corner frequency of an RC low-pass filter, the output crest arrives one eighth of a cycle after the input crest. What does this show?",
+        "choices": [
+          "The output frequency is lower",
+          "The output lags by 45°",
+          "The output leads by 45°"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The time between consecutive output crests is still one input period.",
+          "One eighth of 360° is 45°. Arriving later gives a lag.",
+          "A leading wave would reach its crest earlier."
+        ],
+        "hint": "Mark both crests on a time axis and use one full period as your phase scale.",
+        "review": {
+          "slide": "3",
+          "cue": "Read the delay"
+        }
+      },
+      "probe": {
+        "prompt": "You double the inductance of a series RLC circuit while keeping its resistance and capacitance fixed. What happens to the half-power bandwidth of the current response?",
+        "choices": [
+          "It doubles.",
+          "It stays fixed.",
+          "It halves."
+        ],
+        "answer": 2,
+        "hint": "Use the separation of the two half-power crossings. Which component appears in the denominator of the bandwidth formula?",
+        "feedback": [
+          "Doubling the resistance would double the bandwidth. Here the inductance changed.",
+          "The resistance stays fixed, but the inductance also sets the separation of the crossings.",
+          "The bandwidth in radians per second is $R/L$. Replacing $L$ with $2L$ gives $R/(2L)$, half the original width."
+        ],
+        "review": {
+          "slide": "width",
+          "cue": "What fixes the crossings?"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "A common period",
+        "prompt": "An ideal filter passes a 2 Hz tone and a 3 Hz tone. Both appear in its steady output.",
+        "parts": [
+          {
+            "title": "A common period",
+            "prompt": "After half a second, which tones have completed a whole number of cycles?",
+            "choices": [
+              "Both tones",
+              "Only the 3 Hz tone",
+              "Only the 2 Hz tone"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The 3 Hz tone has made one and a half cycles. It needs another half cycle to return to its starting phase.",
+              "The 3 Hz tone completes three cycles in one second, so half a second leaves it halfway through its second cycle.",
+              "The 2 Hz tone completes one cycle. The 3 Hz tone completes one and a half."
+            ],
+            "hint": "Express the number of cycles in a time interval in terms of the tone’s frequency and the elapsed time."
+          },
+          {
+            "title": "Removing one tone",
+            "prompt": "The filter now removes the 3 Hz tone. What is the shortest period of the remaining output?",
+            "choices": [
+              "Half a second",
+              "One second",
+              "Two seconds"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The remaining 2 Hz tone completes two cycles each second. Each cycle takes half a second.",
+              "The 2 Hz tone repeats twice in one second. Its first repeat comes sooner.",
+              "Two is the number of cycles per second. The time per cycle is its reciprocal."
+            ],
+            "hint": "Sketch a few cycles of the surviving tone and mark consecutive peaks."
+          }
+        ],
+        "slide": [
+          "5",
+          {
+            "slide": "5",
+            "cue": "Period of the sum"
+          }
+        ],
+        "reasoning": "How many cycles does each tone complete during the proposed period?"
+      },
+      {
+        "slide": [
+          {
+            "slide": "width",
+            "cue": "Increasing the resistance"
+          },
+          {
+            "slide": "width",
+            "cue": "The half power points"
+          }
+        ],
+        "title": "Two current response curves",
+        "prompt": "The same sinusoidal voltage drives two series RLC circuits. They have identical $L$ and $C$. The resistances are $R$ and $3R$. The graph uses one common vertical scale.",
+        "reasoning": "Why do both peaks occur at the same frequency?",
+        "parts": [
+          {
+            "prompt": "Which curve represents the circuit with $3R$?",
+            "choices": [
+              "The taller one",
+              "The shorter one",
+              "The heights coincide."
+            ],
+            "answer": 1,
+            "hint": "What limits the current at resonance?",
+            "feedback": [
+              "The taller peak belongs to the smaller resistance.",
+              "At cancellation the current amplitude is the voltage amplitude divided by the resistance. The larger resistor gives one third the peak.",
+              "Equal $L$ and $C$ fix the peak position, while $R$ fixes its height."
+            ]
+          },
+          {
+            "prompt": "For the circuit with $R$, the half-power bandwidth is 80 rad/s. What is it for the other circuit?",
+            "unit": "rad/s",
+            "answer": 240,
+            "hint": "Use the series current bandwidth and change just the resistance.",
+            "feedback": "Bandwidth is $R/L$. Tripling $R$ gives $3\\times80=240$ rad/s. The half-power level is taken relative to each curve’s own peak."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "tones",
+            "cue": "The faster tone"
+          },
+          {
+            "slide": "tones",
+            "cue": "Put the tones back together"
+          }
+        ],
+        "title": "Two frequencies, two gains",
+        "prompt": "A linear time-invariant filter receives $4\\cos(5t)+6\\cos(10t)$ in steady state. At 5 rad/s its gain is 0.5 and its phase is 0°. At 10 rad/s its gain is 0.25 and its phase is −90°.",
+        "reasoning": "Why can the two frequency components be treated separately?",
+        "parts": [
+          {
+            "prompt": "Which term comes from the 10 rad/s input?",
+            "choices": [
+              "$1.5\\sin(10t)$",
+              "$-1.5\\sin(10t)$",
+              "$3\\cos(10t)$"
+            ],
+            "answer": 0,
+            "hint": "Scale the peak at 10 rad/s, then write the phase-shifted cosine as a sine.",
+            "feedback": [
+              "The amplitude becomes $6(0.25)=1.5$. The phase shift gives $\\cos(10t-\\pi/2)=\\sin(10t)$, so the output is $1.5\\sin(10t)$.",
+              "A negative sine would correspond to a 90° lead.",
+              "The gain of 0.5 applies to the lower frequency."
+            ]
+          },
+          {
+            "prompt": "Now reject the 5 rad/s tone completely. What is the shortest positive output period?",
+            "unit": "s",
+            "answer": 0.6283185307179586,
+            "hint": "Only the higher tone survives. Check whether its frequency is given in hertz or radians per second.",
+            "feedback": "The surviving angular frequency is 10 rad/s, so $T=2\\pi/10=\\pi/5$ s. A constant phase shift does not change this interval."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "resonance",
+        {
+          "slide": "resonance",
+          "cue": "Solving for the frequency"
+        },
+        {
+          "slide": "6/impedance",
+          "cue": "The capacitive drop"
+        },
+        {
+          "slide": "6/impedance",
+          "cue": "The capacitive drop"
+        }
+      ],
+      "title": "Current or capacitor voltage?",
+      "prompt": "A 6 V peak sinusoid drives a series circuit with $R=3\\,\\Omega$, $L=0.3$ H and $C=1/30$ F. The output is the voltage across the capacitor. Evaluate it at the frequency of maximum current.",
+      "parts": [
+        {
+          "prompt": "Which condition determines the frequency of maximum current?",
+          "choices": [
+            "$\\omega L=R$",
+            "$\\omega L=1/(\\omega C)$",
+            "$1/(\\omega C)=0$"
+          ],
+          "answer": 1,
+          "hint": "For a fixed input voltage, minimize the magnitude of the total series impedance.",
+          "feedback": [
+            "Equality with $R$ alone leaves the capacitor unaccounted for.",
+            "Inductive and capacitive reactances cancel. The series impedance has its minimum magnitude, $R$.",
+            "As the capacitor reactance approaches zero the inductive reactance grows."
+          ]
+        },
+        {
+          "prompt": "Find the angular frequency at that condition.",
+          "unit": "rad/s",
+          "answer": 10,
+          "hint": "Use $LC$ in SI units.",
+          "feedback": "$LC=0.01$ s² gives $\\omega_0=1/\\sqrt{LC}=10$ rad/s."
+        },
+        {
+          "prompt": "What is the peak capacitor voltage at this drive frequency?",
+          "unit": "V",
+          "answer": 6,
+          "hint": "Use the peak current at resonance, then multiply by the magnitude of the capacitor impedance.",
+          "feedback": "The current amplitude is $6/3=2$ A. Since $1/(\\omega_0 C)=3$ Ω, the capacitor amplitude is 6 V."
+        },
+        {
+          "prompt": "Which phase does the capacitor voltage have relative to the input at this frequency?",
+          "choices": [
+            "A 90° lead",
+            "A 90° lag",
+            "Zero phase"
+          ],
+          "answer": 1,
+          "hint": "At resonance the series current aligns with the source. Multiply the current by the capacitor impedance.",
+          "feedback": [
+            "An ideal inductor voltage would lead the current by 90°.",
+            "The capacitor impedance is $-j3$ Ω. The voltage lags the source by 90°. Matching amplitudes alone does not imply matching waveforms.",
+            "The resistor voltage is in phase with the source at resonance."
+          ]
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Inferring inductance from a sweep",
+      "prompt": "A constant-amplitude voltage drives a series RLC circuit with total resistance 9 Ω. The resistor power reaches half its maximum at 200 rad/s and 500 rad/s. What is the inductance in millihenries?",
+      "unit": "mH",
+      "answer": 30,
+      "tolerance": 0.01,
+      "hint": "Use the separation of the two half-power frequencies. Both readings are already in radians per second.",
+      "feedback": "For a series RLC circuit the half-power bandwidth is R/L. Thus L = 9/(500 − 200) H = 0.030 H = 30 mH."
+    }
+  },
+  {
+    "number": 8,
+    "title": "Fourier series and periodic filtering",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "coeff",
+      "harmonics",
+      "pair",
+      "probe",
+      "5",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Build a periodic waveform one harmonic at a time",
+        "body": "The constant coefficient sets the mean. The first harmonic repeats once in each period and the second repeats twice. Increase the number of terms and compare the approximation near a jump and between jumps.",
+        "demo": "fourier",
+        "formula": "x(t) = a₀/2 + Σ (n = 1…∞) [aₙ cos(nω₀t) + bₙ sin(nω₀t)]"
+      },
+      {
+        "title": "Find the constant term from area",
+        "body": "A waveform that spends one quarter of each period at 4 V and the rest at 0 V has mean 1 V. In a trigonometric series with constant term a₀/2, this gives a₀ = 2 V. In the exponential series the constant coefficient is the mean itself.",
+        "formula": "c₀ = a₀/2 = (1/T) ∫₀ᵀ x(t) dt"
+      },
+      {
+        "title": "Filter the harmonics separately",
+        "body": "Each exponential coefficient is multiplied by the response at its own angular frequency. A real signal has conjugate coefficients at positive and negative frequencies. The pair recombines into a real sinusoid.",
+        "formula": "cₙ,out = H(jnω₀)cₙ,in",
+        "example": "An ideal unit-gain lowpass passing |ω| < 5 rad/s sends 1 + 2 cos(3t) + cos(6t) to 1 + 2 cos(3t)."
+      },
+      {
+        "title": "Summary",
+        "body": "Compute the mean from one period, locate the harmonics at multiples of ω₀, and apply the gain and phase to each surviving component. For average power, square the DC value. Each real sinusoid of peak amplitude A contributes A²/2 when the frequencies are distinct.",
+        "formula": "P = (1/T) ∫₀ᵀ |x(t)|² dt = Σₙ |cₙ|²"
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 2,
+      "3": 3,
+      "coeff": 1,
+      "harmonics": 1,
+      "pair": 1,
+      "5": 4,
+      "recap": 4
+    },
+    "questions": {
+      "2": {
+        "title": "A new average",
+        "prompt": "A switch spends half of each cycle at +3 V and the other half at −1 V. What is the constant Fourier term?",
+        "choices": [
+          "0 V",
+          "+1 V",
+          "+2 V"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The two intervals last equally long, but their signed areas have different magnitudes.",
+          "The mean is the signed average $(3-1)/2=1$ V.",
+          "Two volts is the average of the magnitudes. The negative interval subtracts from the signed area."
+        ],
+        "hint": "Sketch one cycle and keep track of the signs of the two rectangular areas.",
+        "review": {
+          "slide": "1",
+          "cue": "DC term"
+        }
+      },
+      "4": {
+        "title": "Passing a single harmonic",
+        "prompt": "A square wave has zero mean and only odd harmonics. A low-pass filter passes its fundamental and blocks the third harmonic and everything above it. What comes out?",
+        "choices": [
+          "A sinusoid",
+          "A smaller square wave",
+          "Zero"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Only the fundamental survives, so the output contains a single sinusoid.",
+          "A square wave needs higher harmonics to produce its sharp edges.",
+          "The mean is zero, but the fundamental passes through the filter."
+        ],
+        "hint": "Mark the square wave’s harmonics on a frequency axis and draw the filter cutoff.",
+        "review": {
+          "slide": "3",
+          "cue": "Choose the cutoff"
+        }
+      },
+      "probe": {
+        "prompt": "A real cosine has peak amplitude 6 and zero phase. What is the complex Fourier coefficient at its negative frequency?",
+        "choices": [
+          "0",
+          "3",
+          "6"
+        ],
+        "answer": 1,
+        "hint": "Write a cosine as the sum of two complex exponentials divided by two.",
+        "feedback": [
+          "A real cosine needs both signs of frequency.",
+          "Each exponential gets half the peak amplitude. With zero phase both coefficients are positive real numbers.",
+          "Six is the amplitude after the two rotating components combine."
+        ],
+        "review": {
+          "slide": "pair",
+          "cue": "The two directions"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Mean voltage",
+        "prompt": "A voltage consists of a constant 2 V plus a cosine with a peak amplitude of 2 V. A filter passes the constant unchanged and halves the cosine amplitude.",
+        "parts": [
+          {
+            "title": "Mean voltage",
+            "prompt": "What is the mean output voltage?",
+            "choices": [
+              "1 V",
+              "3 V",
+              "2 V"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The filter halves only the cosine amplitude.",
+              "Three volts is the new maximum. The cosine contributes zero to the mean.",
+              "The constant survives unchanged. The cosine averages to zero over a full cycle."
+            ],
+            "hint": "Average each filtered component over a full period of the cosine."
+          },
+          {
+            "title": "Mean square",
+            "prompt": "What fraction of the cosine’s original mean square remains?",
+            "choices": [
+              "One half",
+              "One quarter",
+              "All of it"
+            ],
+            "answer": 1,
+            "feedback": [
+              "Mean square depends on the square of the amplitude. What is half squared?",
+              "A cosine’s mean square is half its peak amplitude squared. Halving the peak leaves one quarter of the original mean square.",
+              "The cosine has zero mean, but its squared values have a positive average that depends on amplitude."
+            ],
+            "hint": "Write a sample of the original cosine as $x$ and track the filter gain through the squaring operation."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "Mean value"
+          },
+          {
+            "slide": "5",
+            "cue": "Change the filter"
+          }
+        ],
+        "reasoning": "Which products have a nonzero average when you square the voltage?"
+      },
+      {
+        "slide": {
+          "slide": "1",
+          "cue": "DC term"
+        },
+        "title": "A narrow positive pulse",
+        "prompt": "A periodic voltage is 4 V from 0 to 1 ms and zero from 1 to 4 ms. The same pattern repeats every 4 ms.",
+        "reasoning": "How much signed area is there in one period?",
+        "parts": [
+          {
+            "prompt": "What is the DC term of this waveform?",
+            "choices": [
+              "0 V",
+              "1 V",
+              "2 V"
+            ],
+            "answer": 1,
+            "hint": "Find the fraction of one period spent at the upper level.",
+            "feedback": [
+              "There is positive area and no negative area to cancel it.",
+              "One quarter of the cycle is at 4 V. The average is $4(1/4)=1$ V.",
+              "Two volts is the RMS value, found by averaging the square first."
+            ]
+          },
+          {
+            "prompt": "Shift the entire waveform to the right by 1 ms. What is its new mean square voltage?",
+            "unit": "V²",
+            "answer": 4,
+            "hint": "Find the area under the squared waveform over any complete period.",
+            "feedback": "A time shift preserves the duration at each level. The mean square is $4^2/4=4$ V²."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "pair",
+            "cue": "The two directions"
+          },
+          {
+            "slide": "pair",
+            "cue": "Power from the coefficients"
+          }
+        ],
+        "title": "A real signal through a filter",
+        "prompt": "The only nonzero complex Fourier coefficients are $c_0=1$ V, $c_1=2j$ V and $c_{-1}=-2j$ V. An ideal filter blocks DC and passes the other two coefficients unchanged.",
+        "reasoning": "How do the coefficients at opposite frequencies combine to give a real waveform?",
+        "parts": [
+          {
+            "prompt": "What is the peak amplitude of the output sinusoid?",
+            "choices": [
+              "1 V",
+              "2 V",
+              "4 V"
+            ],
+            "answer": 2,
+            "hint": "Combine a conjugate pair before reading off a sinusoidal amplitude.",
+            "feedback": [
+              "The 1 V coefficient is precisely the part rejected by the filter.",
+              "Two volts is the magnitude of one coefficient in the pair.",
+              "The sum is $2je^{j\\omega_0 t}-2je^{-j\\omega_0 t}=-4\\sin(\\omega_0t)$. The peak amplitude is 4 V."
+            ]
+          },
+          {
+            "prompt": "What is the average power dissipated by this output across 2 Ω?",
+            "unit": "W",
+            "answer": 4,
+            "hint": "Use Parseval’s relation for the mean square and divide by resistance.",
+            "feedback": "The surviving coefficients give $|2j|^2+|-2j|^2=8$ V². The power is $8/2=4$ W."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "1",
+          "cue": "DC term"
+        },
+        "harmonics",
+        {
+          "slide": "coeff",
+          "cue": "Pick out the fundamental"
+        },
+        {
+          "slide": "5",
+          "cue": "Mean square"
+        }
+      ],
+      "title": "What changes when a square wave moves up?",
+      "prompt": "A two-second periodic voltage is 5 V from $t=0$ to 1 s and −1 V from 1 to 2 s. An ideal low-pass filter passes DC and the fundamental unchanged and rejects all higher harmonics.",
+      "parts": [
+        {
+          "prompt": "What is the mean voltage?",
+          "unit": "V",
+          "answer": 2,
+          "hint": "Divide the signed area over the two intervals by the period.",
+          "feedback": "$[5(1)+(-1)(1)]/2=2$ V. This is the constant term $a_0/2$."
+        },
+        {
+          "prompt": "After subtracting the mean, which waveform remains?",
+          "choices": [
+            "$3\\,\\mathrm{sgn}(\\sin\\pi t)$",
+            "$3\\,\\mathrm{sgn}(\\cos\\pi t)$",
+            "$6\\,\\mathrm{sgn}(\\sin\\pi t)$"
+          ],
+          "answer": 0,
+          "hint": "Check both the level difference from the mean and the instants where the sign changes.",
+          "feedback": [
+            "The levels become +3 and −3. The sign of sine changes at each integer and is positive during the first second.",
+            "A cosine would switch sign halfway through the first second.",
+            "Six volts is the total swing. The amplitude is measured from the mean."
+          ]
+        },
+        {
+          "prompt": "What is the first sine coefficient of the centered waveform?",
+          "unit": "V",
+          "answer": 3.819718634205488,
+          "hint": "The integral of $\\sin(\\pi t)$ over the positive half-cycle is $2/\\pi$. Both halves contribute equally.",
+          "feedback": "The coefficient is $(2/T)\\,2\\,(3)(2/\\pi)=12/\\pi$ V. Adding the constant back leaves this coefficient unchanged."
+        },
+        {
+          "prompt": "After filtering, what is the mean square voltage?",
+          "unit": "V²",
+          "answer": 11.29512522224832,
+          "hint": "Square the DC term and add half the square of the remaining sinusoidal amplitude.",
+          "feedback": "The DC and sinusoidal cross term averages to zero. The mean square is $2^2+(12/\\pi)^2/2=4+72/\\pi^2$. This is below the input mean square of 13 V²."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Recombining a filtered harmonic pair",
+      "prompt": "A real periodic voltage has exponential Fourier coefficient c₂ = (−3 + 4j) V. A real LTI filter has H(j2ω₀) = −j/4. What is the peak amplitude of the second harmonic in the steady output?",
+      "unit": "V",
+      "answer": 2.5,
+      "tolerance": 0.01,
+      "hint": "Each exponential coefficient accounts for one side of the spectrum. Include its conjugate partner when finding the real sinusoid’s amplitude.",
+      "feedback": "The output coefficient has magnitude |−3 + 4j|/4 = 5/4 V. Combining the positive and negative harmonics gives a peak amplitude of 2 × 5/4 = 2.5 V."
+    }
+  },
+  {
+    "number": 9,
+    "title": "Fourier transforms and bandwidth",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "pulse",
+      "probe",
+      "inverse",
+      "duality",
+      "3",
+      "4",
+      "tails",
+      "5",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Move a pulse in time",
+        "body": "Stretch a pulse about the origin. Its spectral features move toward zero frequency. Delaying the stretched pulse changes the phase at each frequency by an amount proportional to that frequency.",
+        "formula": "x((t − d)/a) ↔ a e^(−jωd) X(aω),   a > 0",
+        "demo": "transformations"
+      },
+      {
+        "title": "Find the half-power crossing",
+        "body": "On a plot of |X(ω)|², find half the peak height and follow that level to the positive-frequency shoulder. For a lowpass spectrum, the distance from zero to the crossing is the one-sided 3-dB bandwidth.",
+        "demo": "bandwidth",
+        "example": "If |X|² = 1 up to |ω| = 2 rad/s and falls linearly to zero at 6 rad/s, the half-height crossing is 4 rad/s."
+      },
+      {
+        "title": "Measure the energy inside a window",
+        "body": "Slide the edges of a symmetric window to ±b. Integrate |X(ω)|² inside the window and divide by the full area. The 1/(2π) factor cancels. Energy beyond the cutoff is often simpler to compute from the tail geometry.",
+        "example": "The example trapezoid has area 8. At b = 4 rad/s each discarded triangle has base 2 and height 1/2, so the window retains (8 − 1)/8 = 87.5%."
+      },
+      {
+        "title": "Reconstruct the signal from its spectrum",
+        "body": "To undo a Fourier transform in angular frequency, change the sign in the exponential and divide the integral by 2π. Each positive frequency combines with its negative partner. If the spectrum is real and even, the sine terms cancel.",
+        "formula": "x(t) = (1/2π) ∫ X(ω)eʲωᵗ dω",
+        "example": "A spectrum of height one from −2 to 2 gives sin(2t)/(πt) away from zero. At zero use the area divided by 2π, which gives 2/π. Duality gives a second pair. If x(t) transforms to X(ω), then X(t) transforms to 2π x(−ω). A centered rectangle hides the reversal. A pulse to the right of zero moves to the left."
+      },
+      {
+        "title": "Summary",
+        "body": "Time stretch compresses the spectrum in frequency, and time delay rotates its phase. The 3-dB cutoff solves a height equation. The energy cutoff solves an area equation. For a translated bandpass lobe, measure bandwidth between its lower and upper edges."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "pulse": 1,
+      "inverse": 4,
+      "3": 3,
+      "tails": 3,
+      "5": 2,
+      "recap": 5,
+      "duality": 4
+    },
+    "questions": {
+      "2": {
+        "title": "Stretch and delay",
+        "prompt": "A pulse spectrum has a peak at 8 rad/s. You stretch the pulse to twice its duration and then delay it by 3 s. Where is that magnitude peak now?",
+        "choices": [
+          "4 rad/s",
+          "8 rad/s",
+          "16 rad/s"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Stretching time by two halves every frequency. The delay changes only phase.",
+          "A delay alone would leave the peak at 8 rad/s. The stretch moves it toward zero.",
+          "Compressing the pulse to half its duration would double the frequency."
+        ],
+        "hint": "Apply the Fourier time-scaling and time-shift rules separately to the magnitude spectrum.",
+        "review": {
+          "slide": "1",
+          "cue": "Where does the peak go?"
+        }
+      },
+      "4": {
+        "title": "A smaller window",
+        "prompt": "A signal’s squared spectral magnitude is constant from −4 to +4 Hz and zero elsewhere. What fraction of its energy lies between −2 and +2 Hz?",
+        "choices": [
+          "One quarter",
+          "One half",
+          "All of it"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The window includes both sides of zero. Its total width is 4 Hz.",
+          "The window covers 4 of the 8 Hz. Equal widths contain equal energy in this flat spectrum.",
+          "Two outer strips, each 2 Hz wide, lie outside the window."
+        ],
+        "hint": "Sketch the full energy rectangle and shade the requested frequency interval.",
+        "review": {
+          "slide": "3",
+          "cue": "A band centered on zero"
+        }
+      },
+      "probe": {
+        "prompt": "A unit-height pulse extends from −1 s to 1 s. Now double its duration without changing its height. With $X(\\omega)=\\int x(t)e^{-j\\omega t}dt$, what is the new $X(0)$?",
+        "choices": [
+          "1",
+          "2",
+          "4"
+        ],
+        "answer": 2,
+        "hint": "What is the exponential factor at zero angular frequency?",
+        "feedback": [
+          "Stretching narrows the spectrum, but the value at its center grows.",
+          "Two was the area before stretching.",
+          "At zero frequency the transform is the signed area. The pulse is now four seconds wide and one unit high."
+        ],
+        "review": {
+          "slide": "pulse",
+          "cue": "At zero frequency"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Half-power width",
+        "prompt": "A power spectrum has a single peak. Its half-power points are at 2 kHz and 6 kHz.",
+        "parts": [
+          {
+            "title": "Half-power width",
+            "prompt": "What is the 3 dB bandwidth?",
+            "choices": [
+              "2 kHz",
+              "6 kHz",
+              "4 kHz"
+            ],
+            "answer": 2,
+            "feedback": [
+              "Two kilohertz is the distance from the midpoint to just one edge.",
+              "Six kilohertz marks the upper edge. The lower edge lies at 2 kHz.",
+              "The width is the difference between the two crossing frequencies, $6-2=4$ kHz."
+            ],
+            "hint": "Mark both half-power crossings on the frequency axis. Which distance represents the bandwidth?"
+          },
+          {
+            "title": "Shifting the peak",
+            "prompt": "The entire spectrum shifts 1 kHz to the right. What happens to the 3 dB bandwidth?",
+            "choices": [
+              "It stays the same",
+              "It increases by 1 kHz",
+              "It decreases by 1 kHz"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The crossings move to 3 and 7 kHz. Their separation stays at 4 kHz.",
+              "The upper edge moves up by 1 kHz, and so does the lower edge.",
+              "Both edges shift together, so the distance between them cannot shrink."
+            ],
+            "hint": "Mark both crossings on a strip of paper and slide the strip along a frequency axis."
+          }
+        ],
+        "slide": [
+          "5",
+          {
+            "slide": "5",
+            "cue": "Two crossings"
+          }
+        ],
+        "reasoning": "How did you use the two crossings in your answer?"
+      },
+      {
+        "slide": [
+          {
+            "slide": "1",
+            "cue": "Delaying the stretched pulse"
+          },
+          "1"
+        ],
+        "title": "A pulse shifted to the right",
+        "prompt": "A pulse is 2 V for $-1<t<1$ s and zero elsewhere. Form $y(t)=x(t-3)$, using angular frequency for the Fourier transform.",
+        "reasoning": "What happens to the integration interval if you substitute $u=t-3$?",
+        "parts": [
+          {
+            "prompt": "What happens to the magnitude spectrum?",
+            "choices": [
+              "It is unchanged.",
+              "It shifts by 3 rad/s.",
+              "It becomes three times as high."
+            ],
+            "answer": 0,
+            "hint": "When the time origin changes, which factor appears in the transform?",
+            "feedback": [
+              "A delay multiplies the spectrum by $e^{-j3\\omega}$, whose magnitude is one.",
+              "A shift in frequency would require multiplication by a complex exponential in time.",
+              "The interval has moved. Its width and the pulse height are unchanged."
+            ]
+          },
+          {
+            "prompt": "Now double the duration of the delayed pulse, keeping its height. What is the value of the new transform at zero?",
+            "unit": "V·s",
+            "answer": 8,
+            "hint": "At zero frequency integrate the pulse itself.",
+            "feedback": "The new width is 4 s and the height is 2 V. Its area is 8 V·s, regardless of where the interval starts."
+          }
+        ]
+      },
+      {
+        "slide": [
+          "tails",
+          {
+            "slide": "tails",
+            "cue": "Leave five percent outside"
+          }
+        ],
+        "title": "Area of a triangular spectrum",
+        "prompt": "A squared magnitude spectrum $|X(f)|^2$ rises linearly from zero at −10 Hz to 1 at zero, then falls linearly to zero at 10 Hz. It vanishes elsewhere.",
+        "reasoning": "How do the widths and heights of the two excluded triangles compare with the original half-triangles?",
+        "parts": [
+          {
+            "prompt": "What fraction of the energy lies between the two half-power crossings?",
+            "choices": [
+              "50%",
+              "75%",
+              "95%"
+            ],
+            "answer": 1,
+            "hint": "Find the crossings first, then subtract the areas beyond them.",
+            "feedback": [
+              "Half height does not imply half area for a sloping spectrum.",
+              "At ±5 Hz the height is one half. Each excluded triangle has half the base and half the height of its original half-triangle. Together they remove one quarter of the energy.",
+              "Keeping 95% requires a wider band because the remaining tails still have appreciable area."
+            ]
+          },
+          {
+            "prompt": "What positive edge $B$ makes the symmetric band $[-B,B]$ contain 96% of the energy?",
+            "unit": "Hz",
+            "answer": 8,
+            "hint": "The fraction outside is the square of the remaining base fraction.",
+            "feedback": "The combined tail fraction is $(1-B/10)^2$. Set it to 0.04. The positive tail width fraction is 0.2, giving $B=8$ Hz."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "pulse",
+        {
+          "slide": "1",
+          "cue": "Delaying the stretched pulse"
+        },
+        {
+          "slide": "pulse",
+          "cue": "At zero frequency"
+        },
+        {
+          "slide": "pulse",
+          "cue": "Integrate the cosine"
+        }
+      ],
+      "title": "Build a signal from two shifted pulses",
+      "prompt": "Let $p(t)$ be one for $|t|<1$ and zero elsewhere. The signal is $x(t)=p(t-2)-p(t+2)$. Use the Fourier transform with kernel $e^{-j\\omega t}$.",
+      "parts": [
+        {
+          "prompt": "What kind of function is $x$?",
+          "choices": [
+            "Real and even",
+            "Real and odd",
+            "Neither even nor odd"
+          ],
+          "answer": 1,
+          "hint": "Compare the signs on the intervals around −2 and +2.",
+          "feedback": [
+            "The pulse shapes match but their signs differ.",
+            "The later pulse is positive and the earlier one is negative. Reflection interchanges them, giving $x(-t)=-x(t)$.",
+            "The location and magnitude of each pulse mirror the other."
+          ]
+        },
+        {
+          "prompt": "Which expression combines the two shifts correctly?",
+          "choices": [
+            "$P(\\omega)(e^{-j2\\omega}-e^{j2\\omega})$",
+            "$P(\\omega)(e^{j2\\omega}-e^{-j2\\omega})$",
+            "$P(\\omega)(e^{-j2\\omega}+e^{j2\\omega})$"
+          ],
+          "answer": 0,
+          "hint": "Associate the negative exponential with a positive delay.",
+          "feedback": [
+            "The delayed pulse gets the factor $e^{-j2\\omega}$. The advanced pulse gets $e^{j2\\omega}$ and is subtracted.",
+            "This reverses the order of subtraction.",
+            "The negative pulse must enter with a minus sign."
+          ]
+        },
+        {
+          "prompt": "Evaluate $X(0)$ directly from the time signal.",
+          "unit": "",
+          "answer": 0,
+          "hint": "What happens to the exponential kernel at zero?",
+          "feedback": "The two areas are +2 and −2. Their sum is zero, in agreement with the odd symmetry."
+        },
+        {
+          "prompt": "Using $P(\\omega)=2\\sin(\\omega)/\\omega$, find the imaginary part of $X(\\pi/4)$.",
+          "unit": "",
+          "answer": -3.6012652646284247,
+          "hint": "Simplify the difference of exponential factors to $-2j\\sin(2\\omega)$, then substitute the frequency.",
+          "feedback": "At $\\omega=\\pi/4$ the sine of twice the frequency is one. Multiplying $P(\\pi/4)=4\\sqrt{2}/\\pi$ by $-2j$ gives imaginary part $-8\\sqrt{2}/\\pi$."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Energy under a triangular magnitude spectrum",
+      "prompt": "The magnitude |X(ω)| is 1 − |ω|/6 for |ω| ≤ 6 rad/s and zero elsewhere. What percentage of the total signal energy lies between −3 and +3 rad/s?",
+      "unit": "%",
+      "answer": 87.5,
+      "tolerance": 0.01,
+      "hint": "Energy uses the square of the plotted magnitude. By symmetry you can compare the tail from 3 to 6 with the full positive half.",
+      "feedback": "On the positive half, integrating (1 − ω/6)² from b to 6 gives 2(1 − b/6)³. At b = 3 the tail is 1/8 of the area at b = 0. The retained fraction is 1 − 1/8 = 87.5%."
+    }
+  },
+  {
+    "number": 10,
+    "title": "Filtering and modulation",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "shift",
+      "recover",
+      "probe",
+      "delay",
+      "advance",
+      "5",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Move the spectrum with a carrier",
+        "body": "Suppose a baseband signal occupies −2 to 2 kHz. Multiply it by a 10 kHz cosine. Each input frequency travels along two paths as the cosine contributes one positive and one negative complex exponential.",
+        "formula": "x(t) cos(2π f₀ t) ↔ [X(f − f₀) + X(f + f₀)]/2",
+        "example": "The translated intervals are 8 to 12 kHz and −12 to −8 kHz. Each copy has half the original spectral height.",
+        "demo": "modulation"
+      },
+      {
+        "title": "Mix down and select the baseband copy",
+        "body": "Multiply the modulated waveform by the same carrier again. One copy from each band moves back to baseband. They add there. Other copies move out to twice the carrier frequency. A lowpass filter can isolate the baseband term.",
+        "formula": "cos² θ = [1 + cos(2θ)]/2",
+        "example": "With unit-amplitude mixers and a unity-gain lowpass that passes the full message and blocks the outer copies, the recovered voltage is x(t)/2."
+      },
+      {
+        "title": "Read phase as a delay",
+        "body": "A filter can translate an entire waveform in time even when every frequency has the same gain. A linear phase of −ωd gives a delay of d seconds. Read the phase slope using radians per second on the horizontal axis.",
+        "formula": "H(jω) = A e^(−jωd)  ⇒  y(t) = A x(t − d)",
+        "example": "A phase drop of π radians over 20π rad/s gives a delay of 0.05 s. An advance has the opposite sign. For y(t) = x(t + a), the phase shift is +ωa, or +2π f a when f is in hertz. A crest at zero moves to −a."
+      },
+      {
+        "title": "Summary",
+        "body": "Mark the supports of the two translated copies, add contributions where they overlap, then apply the filter at each frequency. A real mixer can also translate an unwanted station into the same intermediate-frequency band as the intended station."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 1,
+      "shift": 1,
+      "recover": 2,
+      "delay": 3,
+      "5": 1,
+      "recap": 4,
+      "advance": 3
+    },
+    "questions": {
+      "2": {
+        "title": "Moving both edges",
+        "prompt": "A signal occupies −300 to +300 Hz. You multiply it by a 2,000 Hz cosine. Where is the positive-frequency copy?",
+        "choices": [
+          "1,700 to 2,300 Hz",
+          "2,000 to 2,300 Hz",
+          "1,400 to 2,600 Hz"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Add 2,000 Hz to both edges. The copy keeps its original width of 600 Hz.",
+          "The negative edge moves too. It lands 300 Hz below the carrier.",
+          "The copy extends 300 Hz on each side of the carrier, for a total width of 600 Hz."
+        ],
+        "hint": "Mark the carrier on a frequency axis and measure the two baseband edge offsets from it.",
+        "review": {
+          "slide": "1",
+          "cue": "Mixing with a cosine"
+        }
+      },
+      "4": {
+        "title": "Selecting the upper tone",
+        "prompt": "A mixer multiplies a 3 kHz cosine by a 10 kHz cosine. A filter passes only frequencies with $12<|f|<14$ kHz. Which tone reaches the output?",
+        "choices": [
+          "7 kHz",
+          "10 kHz",
+          "13 kHz"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The 7 kHz difference tone lies below the passband.",
+          "Multiplying the cosines gives sum and difference tones. Neither is at the carrier frequency.",
+          "The sum tone is $10+3=13$ kHz, inside the passband."
+        ],
+        "hint": "Use the cosine product identity to locate the mixer’s output tones before applying the filter.",
+        "review": {
+          "slide": "3",
+          "cue": "The difference tone"
+        }
+      },
+      "probe": {
+        "prompt": "Both multipliers use the same carrier $2\\cos(\\omega_0t)$. An ideal low-pass filter passes only the baseband copy. Which passband gain restores the original message amplitude?",
+        "choices": [
+          "2",
+          "1",
+          "½"
+        ],
+        "answer": 2,
+        "hint": "Multiply the two carrier amplitudes first. Then use the constant term of the cosine squared identity.",
+        "feedback": [
+          "A gain of two would work with two unit-amplitude carriers. Here both carriers have amplitude two.",
+          "The baseband component already has twice the desired amplitude before filtering.",
+          "The two carriers give $4\\cos^2(\\omega_0t)$. The constant term is $4(1/2)=2$, so the low-pass filter must halve the baseband amplitude."
+        ],
+        "review": {
+          "slide": "recover",
+          "cue": "The square of the carrier"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Above the oscillator",
+        "prompt": "A receiver mixes an incoming station with a 900 kHz cosine. Its filter selects the 100 kHz difference tone.",
+        "parts": [
+          {
+            "title": "Above the oscillator",
+            "prompt": "Which station above 900 kHz gets through?",
+            "choices": [
+              "950 kHz",
+              "1,000 kHz",
+              "1,100 kHz"
+            ],
+            "answer": 1,
+            "feedback": [
+              "The difference is 50 kHz, below the selected frequency.",
+              "The difference between 1,000 and 900 kHz is exactly 100 kHz.",
+              "The difference is 200 kHz, twice the selected frequency."
+            ],
+            "hint": "Mark the oscillator on a frequency axis. How far above it should the station lie?"
+          },
+          {
+            "title": "Below the oscillator",
+            "prompt": "Which station below 900 kHz produces that same difference tone?",
+            "choices": [
+              "700 kHz",
+              "850 kHz",
+              "800 kHz"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The gap between 700 and 900 kHz is 200 kHz.",
+              "The gap between 850 and 900 kHz is only 50 kHz.",
+              "The difference is $900-800=100$ kHz. Both stations reach the same filter frequency."
+            ],
+            "hint": "Start at the oscillator and measure the required separation toward lower frequencies."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "The desired station"
+          },
+          {
+            "slide": "5",
+            "cue": "The image station"
+          }
+        ],
+        "reasoning": "Which two incoming frequencies are the same distance from the oscillator?"
+      },
+      {
+        "slide": [
+          "delay",
+          {
+            "slide": "delay",
+            "cue": "Use the axis units"
+          }
+        ],
+        "title": "The slope of a phase plot",
+        "prompt": "Across the message band the magnitude of a filter is 3. Its unwrapped phase is a straight line through the origin and the point $(4000\\ \\mathrm{rad/s},-6\\ \\mathrm{rad})$.",
+        "reasoning": "How do the slope and the magnitude affect different features of the output?",
+        "parts": [
+          {
+            "prompt": "Compared with the input, which way does a pulse move if its spectrum fits entirely in the band?",
+            "choices": [
+              "Earlier",
+              "Later",
+              "Its center stays fixed."
+            ],
+            "answer": 1,
+            "hint": "Compare the line with the phase of a delayed pulse, $-\\omega d$.",
+            "feedback": [
+              "An advance would give a positive phase slope.",
+              "The slope is negative, so the delay is positive. The pulse arrives later with three times the amplitude.",
+              "Constant magnitude preserves the relative sizes of components. Their phases also matter."
+            ]
+          },
+          {
+            "prompt": "What is the delay?",
+            "unit": "ms",
+            "answer": 1.5,
+            "hint": "The horizontal axis is already in radians per second. Convert your result to milliseconds.",
+            "feedback": "$d=-\\Delta\\phi/\\Delta\\omega=6/4000=0.0015$ s, or 1.5 ms."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "recover",
+            "cue": "Leave room for the filter"
+          },
+          {
+            "slide": "recover",
+            "cue": "Restore the amplitude"
+          }
+        ],
+        "title": "Recovering the original message",
+        "prompt": "A real message occupies −4 to 4 kHz. It is multiplied twice by the same unit-amplitude 30 kHz cosine. Both multipliers are synchronized.",
+        "reasoning": "Why are there copies at twice the carrier after the second multiplication?",
+        "parts": [
+          {
+            "prompt": "What is the lowest positive frequency in the high-frequency copy after both mixers?",
+            "choices": [
+              "26 kHz",
+              "34 kHz",
+              "56 kHz"
+            ],
+            "answer": 2,
+            "hint": "Use the double-angle identity before locating the edges.",
+            "feedback": [
+              "This is the lower edge after one multiplication.",
+              "This is the upper edge after one multiplication.",
+              "The high copy is centered at 60 kHz and extends down by 4 kHz. Its lower edge is 56 kHz."
+            ]
+          },
+          {
+            "prompt": "An ideal low-pass filter has a 5 kHz cutoff and gain 6 with zero phase shift. If the original message peaks at 1.5 V, what is the recovered peak?",
+            "unit": "V",
+            "answer": 4.5,
+            "hint": "How large is the baseband component just before the filter?",
+            "feedback": "The baseband term after the two multipliers is $x(t)/2$. Its filtered peak is $6\\times1.5/2=4.5$ V."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "3",
+          "cue": "The cosine product"
+        },
+        {
+          "slide": "3",
+          "cue": "The sum tone"
+        },
+        "recover",
+        {
+          "slide": "recover",
+          "cue": "Restore the amplitude"
+        }
+      ],
+      "title": "Select one sideband and mix it down",
+      "prompt": "The input is $2\\cos(2\\pi\\cdot1000t)$ V. Multiply it by a 9 kHz cosine of unit amplitude. Pass only the upper tone through a unity-gain bandpass filter with zero phase in its passband.",
+      "parts": [
+        {
+          "prompt": "Which pair appears at the first mixer output?",
+          "choices": [
+            "1 and 9 kHz",
+            "8 and 10 kHz",
+            "9 and 18 kHz"
+          ],
+          "answer": 1,
+          "hint": "A product of two cosines generates a difference and a sum.",
+          "feedback": [
+            "These are the frequencies before multiplication.",
+            "The two frequencies are $9-1=8$ and $9+1=10$ kHz.",
+            "Doubling the carrier would require another 9 kHz factor."
+          ]
+        },
+        {
+          "prompt": "What is the peak voltage after the bandpass filter?",
+          "unit": "V",
+          "answer": 1,
+          "hint": "Track the factor in the cosine product identity. The filter transmits one tone.",
+          "feedback": "The product is a sum of two cosines of amplitude $2/2=1$ V. The 10 kHz cosine survives unchanged."
+        },
+        {
+          "prompt": "Mix the surviving tone with another unit 9 kHz cosine. What frequency remains after a 2 kHz low-pass filter?",
+          "unit": "kHz",
+          "answer": 1,
+          "hint": "Apply the same identity to the second product and compare both frequencies with the cutoff.",
+          "feedback": "The mixer gives 1 and 19 kHz. Only the 1 kHz component falls in the passband."
+        },
+        {
+          "prompt": "What passband gain should the low-pass filter have to restore the original 2 V peak?",
+          "unit": "",
+          "answer": 4,
+          "hint": "Just before the final filter, what is the amplitude of the low tone? The other sideband was already removed.",
+          "feedback": "The second product gives a $1/2$ V low tone. A gain of $2/(1/2)=4$ restores 2 V. With both sidebands present, their low-frequency contributions would have added."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "A phase error in the receiver",
+      "prompt": "A 1 kHz message tone of peak amplitude 4 V is multiplied by cos(ω₀t), where the carrier frequency is 20 kHz. The receiver multiplies by 2 cos(ω₀t + 60°) and applies a unity-gain ideal lowpass with cutoff 2 kHz. What is the peak voltage of the recovered tone?",
+      "unit": "V",
+      "answer": 2,
+      "tolerance": 0.01,
+      "hint": "Use the cosine product identity with both carrier phases. The lowpass keeps the difference term, whose phase is the receiver error.",
+      "feedback": "The carrier product is cos(60°) + cos(2ω₀t + 60°). The lowpass removes the copies around 40 kHz. The remaining tone has peak voltage 4 cos(60°) = 2 V."
+    }
+  },
+  {
+    "number": 11,
+    "title": "Convolution and signed overlap",
+    "order": [
+      "start",
+      "tests",
+      "integral",
+      "1",
+      "2",
+      "3",
+      "4",
+      "pieces",
+      "probe",
+      "5",
+      "step",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Flip a pulse and slide it",
+        "body": "Hold f(τ) fixed. Let g be a unit-height pulse from 0 to 2 s. Reflecting and shifting g gives a moving window from t − 2 to t. Its right edge tracks t.",
+        "formula": "y(t) = ∫ f(τ) g(t − τ) dτ",
+        "demo": "convolution"
+      },
+      {
+        "title": "Let each overlap contribute its sign",
+        "body": "The fixed signal is +1 from 0 to 2 s, −1 from 2 to 4 s and zero elsewhere. At t = 2 s the window covers only the positive pulse. At t = 4 s it covers only the negative pulse.",
+        "example": "At t = 3 s the window covers 1 s of each sign. The two areas cancel, so y(3) = 0 even though the signals overlap."
+      },
+      {
+        "title": "Read the whole output from changes of slope",
+        "body": "At first contact the overlap has zero width. A new piece of the output begins whenever either edge of the window crosses a discontinuity in f. For piecewise-constant inputs the product has a fixed height on each overlap, so its area changes linearly between these events.",
+        "formula": "For a pulse of height A on (0,w),   y(t) = A ∫ (t − w to t) f(τ) dτ."
+      },
+      {
+        "title": "Check what the system can do",
+        "body": "Can you scale and add inputs and get the same combination of outputs? Can you shift an input and get exactly the same shift in the output? These two tests establish linearity and time invariance. Together they let you build an output from delayed and scaled impulse responses.",
+        "formula": "y(t) = 2x(t − 1), |x(t)| ≤ M ⇒ |y(t)| ≤ 2M",
+        "example": "A delay of one second followed by doubling passes both tests. It is causal because it uses only past input. The bound on its output gives bounded-input, bounded-output stability. An integrator can pass the first two tests yet fail this one. A unit step makes its output grow indefinitely."
+      },
+      {
+        "title": "Summary",
+        "body": "At each time, intersect the moving window with every signed part of the fixed signal. Multiply each overlap width by its product height and add the contributions. A window can straddle positive and negative pieces and yield zero while both pieces are present."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "tests": 4,
+      "integral": 1,
+      "1": 1,
+      "3": 2,
+      "pieces": 3,
+      "5": 2,
+      "step": 2,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "A moving window",
+        "prompt": "The signal is +1 on (0, 1), −1 on (2, 3) and zero elsewhere. A positive pulse spans (1.25, 2.25). What sign does the integral of their product have?",
+        "choices": [
+          "Positive",
+          "Zero",
+          "Negative"
+        ],
+        "answer": 2,
+        "feedback": [
+          "The left edge is already past 1, where the positive region ends.",
+          "Only part of the window falls in the gap. Look at its right edge.",
+          "The product is negative from 2 to 2.25 and zero everywhere else."
+        ],
+        "hint": "Draw the pulse boundaries on the fixed signal and inspect the overlap inside them.",
+        "review": {
+          "slide": "1",
+          "cue": "Predicting the sign"
+        }
+      },
+      "4": {
+        "title": "Crossing the sign change",
+        "prompt": "A signal is +1 from 0 to 1 and −1 from 1 to 2. A unit-height window covers 0.5 to 1.5. What is the signed area inside the window?",
+        "choices": [
+          "0",
+          "1",
+          "−1"
+        ],
+        "answer": 0,
+        "feedback": [
+          "The two halves contribute +0.5 and −0.5. Their sum is zero.",
+          "Adding the magnitudes gives 1. The part below the axis contributes a negative area.",
+          "Only the right half of the window lies below the axis."
+        ],
+        "hint": "Split the window at the sign change and write the area of each piece with its sign.",
+        "review": {
+          "slide": "3",
+          "cue": "Crossing the sign change"
+        }
+      },
+      "probe": {
+        "prompt": "A unit-height window straddles a jump from +1 to −1. Now slide it to the left at one unit per second. While the edges stay on opposite sides of the jump, how fast does the signed area inside the window change?",
+        "choices": [
+          "It increases by 2 units per second.",
+          "It increases by 1 unit per second.",
+          "It decreases by 2 units per second."
+        ],
+        "answer": 0,
+        "hint": "Which strip enters at the left edge? What happens to the total when a strip of negative area leaves at the right edge?",
+        "feedback": [
+          "The left edge adds positive area at one unit per second. Removing negative area on the right adds another unit per second. Together they increase the total by two units per second.",
+          "One edge accounts for this much. The strip leaving through the other edge changes the area too.",
+          "Sliding to the right would replace positive area with negative area. The arrow now points left."
+        ],
+        "review": {
+          "slide": "pieces",
+          "cue": "Trade positive area for negative"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Unequal heights",
+        "prompt": "A signal is +1 from 0 to 1, −2 from 1 to 2, and zero elsewhere. A unit-height window covers 0.5 to 1.5.",
+        "parts": [
+          {
+            "title": "Unequal heights",
+            "prompt": "What is the signed area inside the window?",
+            "choices": [
+              "0",
+              "−0.5",
+              "+0.5"
+            ],
+            "answer": 1,
+            "feedback": [
+              "The two patches have equal widths, but the negative patch is twice as tall.",
+              "The positive half contributes +0.5 and the negative half contributes −1.",
+              "The negative patch contributes more area in magnitude, so the sum lies below zero."
+            ],
+            "hint": "Label the width and height of each rectangle cut out by the window."
+          },
+          {
+            "title": "Finding cancellation",
+            "prompt": "Which small shift of the window brings the signed area closer to zero?",
+            "choices": [
+              "To the right",
+              "To the left"
+            ],
+            "answer": 1,
+            "feedback": [
+              "Moving right replaces some positive area with more negative area.",
+              "Moving left increases the positive overlap and reduces the negative overlap. Both changes raise the sum toward zero."
+            ],
+            "hint": "Imagine sliding the window a little. Compare the strip that enters with the strip that leaves."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "Convolution as signed area"
+          },
+          {
+            "slide": "3",
+            "cue": "Crossing the sign change"
+          }
+        ],
+        "reasoning": "Which pieces of the signed area enter your sum?"
+      },
+      {
+        "slide": [
+          {
+            "slide": "pieces",
+            "cue": "Trade positive area for negative"
+          },
+          {
+            "slide": "pieces",
+            "cue": "Leave the negative pulse"
+          }
+        ],
+        "title": "Two rectangles of unequal duration",
+        "prompt": "$x(t)$ has height 2 on $(0,3)$ and $h(t)$ has height 1 on $(0,1)$. Both are zero elsewhere. Let $y=x*h$ denote convolution.",
+        "reasoning": "How long can the short pulse fit completely inside the longer pulse?",
+        "parts": [
+          {
+            "prompt": "Which description fits the center of the output?",
+            "choices": [
+              "A single sharp peak",
+              "A flat top from 1 to 3",
+              "A flat top from 0 to 3"
+            ],
+            "answer": 1,
+            "hint": "Write the moving support of $h(t-\\tau)$ and compare it with $(0,3)$.",
+            "feedback": [
+              "A single peak occurs for two equal widths. The narrower interval can travel here without losing overlap.",
+              "The interval $(t-1,t)$ fits inside $(0,3)$ from $t=1$ through $t=3$. The overlap width remains one there.",
+              "It takes one time unit for the leading edge to bring the entire short interval inside."
+            ]
+          },
+          {
+            "prompt": "Evaluate $y(3.75)$ in the same time units.",
+            "unit": "",
+            "answer": 0.5,
+            "hint": "Intersect $(2.75,3.75)$ with the support of the input.",
+            "feedback": "Only $(2.75,3)$ contributes. The height product is 2, so $y=2(0.25)=0.5$."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "step",
+            "cue": "Collect everything so far"
+          },
+          {
+            "slide": "step",
+            "cue": "After the pulse"
+          }
+        ],
+        "title": "An integrator and a negative pulse",
+        "prompt": "A system has impulse response $u(t)$. Its input is +2 on $(0,1)$, zero on $(1,2)$, −1 on $(2,5)$, and zero otherwise.",
+        "reasoning": "Which property of the input tells you the slope of the output?",
+        "parts": [
+          {
+            "prompt": "What is happening to the output at $t=1.5$?",
+            "choices": [
+              "It is zero.",
+              "It is constant at 2.",
+              "It is decreasing."
+            ],
+            "answer": 1,
+            "hint": "Count all the signed area up to the observation time.",
+            "feedback": [
+              "The input is zero then, but the earlier positive area remains.",
+              "The positive pulse contributed area two. During the zero interval no further area is added, so the output stays there.",
+              "The decrease starts only when the input turns negative."
+            ]
+          },
+          {
+            "prompt": "What constant output remains after $t=5$?",
+            "unit": "",
+            "answer": -1,
+            "hint": "Compare the product of height and width for each nonzero piece.",
+            "feedback": "The two areas are $2(1)$ and $-1(3)$. Their sum is $-1$, which remains after the input stops."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "3",
+          "cue": "Convolution as signed area"
+        },
+        {
+          "slide": "pieces",
+          "cue": "Enter the positive pulse"
+        },
+        {
+          "slide": "pieces",
+          "cue": "Trade positive area for negative"
+        },
+        {
+          "slide": "pieces",
+          "cue": "Leave the negative pulse"
+        }
+      ],
+      "title": "Find overlap when the pulse covers a ramp",
+      "prompt": "The input is $x(t)=t$ for $0<t<2$ and zero elsewhere. The impulse response is one for $0<t<1$ and zero elsewhere. The output is $y=x*h$.",
+      "parts": [
+        {
+          "prompt": "Which interval supplies the nonzero integrand for a given $t$?",
+          "choices": [
+            "$(0,2)\\cap(t-1,t)$",
+            "$(0,2)\\cap(t,t+1)$",
+            "$(0,2)\\cap(0,1)$"
+          ],
+          "answer": 0,
+          "hint": "Solve $0<t-\\tau<1$ for the integration variable $\\tau$.",
+          "feedback": [
+            "Reflection and translation give $t-1<\\tau<t$. The input also requires $0<\\tau<2$.",
+            "The right endpoint of the reflected window is $t$, not $t+1$.",
+            "Both original supports alone omit the shift by the observation time."
+          ]
+        },
+        {
+          "prompt": "At $t=0.5$, calculate $y(t)$.",
+          "unit": "",
+          "answer": 0.125,
+          "hint": "Only the beginning of the ramp is covered. Use the triangular area.",
+          "feedback": "The interval is $(0,0.5)$ and $\\int_0^{0.5}\\tau\\,d\\tau=0.125$."
+        },
+        {
+          "prompt": "Now find $y(1.5)$.",
+          "unit": "",
+          "answer": 1,
+          "hint": "Both ends of the window now lie inside the ramp. Average the endpoint heights and multiply by the width.",
+          "feedback": "The width is one. The mean height of the straight segment is $(0.5+1.5)/2=1$, giving area one."
+        },
+        {
+          "prompt": "Find $y(2.5)$.",
+          "unit": "",
+          "answer": 0.875,
+          "hint": "The ramp stops before the window’s right edge. Use the earlier endpoint.",
+          "feedback": "Integrate from 1.5 to 2. The area is $(2^2-1.5^2)/2=0.875$. At time three the intervals cease to overlap."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "A delayed window on a ramp",
+      "prompt": "Let x(t) = t for 0 < t < 4 and zero elsewhere. Let h(t) = −2 for 1 < t < 3 and zero elsewhere. What is the convolution (x ∗ h)(5.5)?",
+      "unit": "",
+      "answer": -9.75,
+      "tolerance": 0.01,
+      "hint": "Solve 1 < 5.5 − τ < 3, then trim the window where the ramp ends. The overlap has a sloping top.",
+      "feedback": "The moving window covers 2.5 < τ < 4.5. The ramp ends at 4, so integrating −2τ from 2.5 to 4 gives 2.5² − 4² = −9.75."
+    }
+  },
+  {
+    "number": 12,
+    "title": "Impulses, step responses, and sampling",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "shift",
+      "derivative",
+      "probe",
+      "lines",
+      "3",
+      "4",
+      "5",
+      "boundary",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "An impulse can sample a value or shift a whole signal",
+        "body": "Multiply a continuous f by an impulse at t = a and its value f(a) becomes the impulse weight. In a convolution integral, the same impulse selects the value of the other signal at a displaced time. Compare the two operations below.",
+        "formula": "f(t)δ(t − a) = f(a)δ(t − a)     (f ∗ δ(· − a))(t) = f(t − a)",
+        "demo": "impulses"
+      },
+      {
+        "title": "Recover the impulse response from a step",
+        "body": "The derivative of the unit step is an impulse. For an LTI system at rest, differentiate its unit-step response to get the impulse response. A jump produces an impulse with the signed weight of the jump, and each smooth segment contributes its ordinary slope.",
+        "formula": "s(t) = (h ∗ u)(t)     h(t) = ds/dt",
+        "example": "If s(t) = u(t − 1) − 2u(t − 3), the impulse weights are +1 at 1 s and −2 at 3 s."
+      },
+      {
+        "title": "Space the spectral copies",
+        "body": "Ideal uniform impulse-train sampling creates copies of the continuous-time spectrum spaced by fₛ in hertz. If the original baseband spectrum extends to B Hz, the neighboring copy begins at fₛ − B. The bands first touch when fₛ − B = B.",
+        "formula": "fₛ,Nyquist = 2B      Ωₛ,Nyquist = 2Ωₘₐₓ",
+        "example": "For B = 1.5 kHz, the Nyquist rate is 3 kHz. At exactly 3 kHz a 1.5 kHz sine can be sampled at every zero crossing. The samples then look identical to silence. Sampling above 3 kHz leaves a gap and covers any phase at the band edge.",
+        "demo": "sampling"
+      },
+      {
+        "title": "From Fourier coefficients to impulse weights",
+        "body": "The inverse Fourier integral in angular frequency divides the spectrum by 2π. A complex exponential with coefficient c therefore needs an impulse of weight 2πc. A cosine contributes one exponential at each of two opposite frequencies.",
+        "formula": "A cos(ω₀t) ↔ πA [δ(ω − ω₀) + δ(ω + ω₀)]",
+        "example": "For 4 cos(3t), mark the two impulses at −3 and 3 radians per second. Each has weight 4π. To pass the waveform through an LTI system with a frequency response, multiply each weight by the response at its own frequency."
+      },
+      {
+        "title": "Summary",
+        "body": "Impulse multiplication reads a sample, impulse convolution shifts, and differentiation turns a jump into a weighted impulse. To select a sampling rate, first find the outer band edge after any scaling, multiplication, or frequency shift. Keep all frequencies in the same units."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "shift": 1,
+      "derivative": 2,
+      "lines": 4,
+      "3": 3,
+      "5": 3,
+      "recap": 5,
+      "boundary": 3
+    },
+    "questions": {
+      "2": {
+        "title": "A downward jump",
+        "prompt": "A step response jumps from 3 to 1. What is the weight of the impulse in its derivative at the jump?",
+        "choices": [
+          "+2",
+          "−2",
+          "+1"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The size of the jump is 2. Its downward direction gives a negative weight.",
+          "Subtract the old value from the new one. The jump is $1-3=-2$.",
+          "One is the new level. The impulse records the change in level."
+        ],
+        "hint": "Integrate the derivative over a tiny interval that straddles the jump.",
+        "review": {
+          "slide": "1",
+          "cue": "A jump in the step response"
+        }
+      },
+      "4": {
+        "title": "A slower cosine",
+        "prompt": "A zero-phase 8 kHz cosine is sampled at 10 kHz. Which slower cosine with the same amplitude and initial phase gives the same samples?",
+        "choices": [
+          "2 kHz",
+          "4 kHz",
+          "5 kHz"
+        ],
+        "answer": 0,
+        "feedback": [
+          "Advancing 0.8 cycle per sample gives the same cosine values as going back 0.2 cycle. That corresponds to 2 kHz.",
+          "Four kilohertz advances 0.4 cycle per sample. The original advances 0.8, equivalent to going back 0.2.",
+          "Five kilohertz is the baseband edge. At that frequency the samples alternate between opposite peaks."
+        ],
+        "hint": "Express the phase advance per sample in cycles and consider how a cosine behaves under phase reversal.",
+        "review": {
+          "slide": "3",
+          "cue": "Removing whole cycles"
+        }
+      },
+      "probe": {
+        "prompt": "A step response falls with slope −1 just before $t=2$ and is flat just afterward. The two pieces meet continuously. What impulse occurs at $t=2$ in the impulse response?",
+        "choices": [
+          "An impulse of weight −1",
+          "No impulse",
+          "An impulse of weight +1"
+        ],
+        "answer": 1,
+        "hint": "Measure the jump in the step response itself.",
+        "feedback": [
+          "The incoming slope determines the ordinary derivative on the left.",
+          "The impulse weight equals the jump in the step response. At a continuous corner the derivative changes value but contains no impulse.",
+          "The change in slope would matter for the second derivative."
+        ],
+        "review": {
+          "slide": "derivative",
+          "cue": "Account for the jump"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "The outer edge",
+        "prompt": "A signal with frequencies from −1 to +1 kHz is multiplied by a 5 kHz cosine. You want to reconstruct the full modulated waveform with an ordinary low-pass filter.",
+        "parts": [
+          {
+            "title": "The outer edge",
+            "prompt": "What is the highest positive frequency after modulation?",
+            "choices": [
+              "4 kHz",
+              "5 kHz",
+              "6 kHz"
+            ],
+            "answer": 2,
+            "feedback": [
+              "Four kilohertz is the lower edge of the positive copy.",
+              "Five kilohertz is the center of the copy. Its upper edge is 1 kHz higher.",
+              "The upper edge shifts from 1 to $5+1=6$ kHz."
+            ],
+            "hint": "Draw the original band around the positive carrier frequency and mark its two edges."
+          },
+          {
+            "title": "Choosing a sampling rate",
+            "prompt": "Which sampling rate is greater than twice the highest frequency?",
+            "choices": [
+              "10 kHz",
+              "12 kHz",
+              "14 kHz"
+            ],
+            "answer": 2,
+            "feedback": [
+              "Ten kilohertz is twice the carrier frequency. The upper edge lies above the carrier.",
+              "Twelve kilohertz is exactly twice 6 kHz. The question asks for a rate strictly above that value.",
+              "Twice 6 kHz is 12 kHz. Sampling at 14 kHz leaves a gap between spectral copies."
+            ],
+            "hint": "For each candidate rate, mark the edge of its Nyquist band on the same axis as the modulated signal."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "Shifting the band"
+          },
+          {
+            "slide": "5",
+            "cue": "Keeping the copies apart"
+          }
+        ],
+        "reasoning": "How did the carrier change the highest frequency you need to preserve?"
+      },
+      {
+        "slide": [
+          {
+            "slide": "derivative",
+            "cue": "Differentiate the smooth parts"
+          },
+          {
+            "slide": "derivative",
+            "cue": "Account for the jump"
+          }
+        ],
+        "title": "Differentiate a step response",
+        "prompt": "An LTI system’s step response jumps from zero to 3 at $t=0$, falls linearly to 1 at $t=2$, and remains at 1.",
+        "reasoning": "Which parts of the graph produce impulses and which produce ordinary derivatives?",
+        "parts": [
+          {
+            "prompt": "What impulses occur in the impulse response?",
+            "choices": [
+              "Only weight 3 at zero",
+              "Weight 3 at zero and weight 1 at two",
+              "Only weight −1 at two"
+            ],
+            "answer": 0,
+            "hint": "Look for jumps in the value of the step response.",
+            "feedback": [
+              "The jump at zero gives an impulse of weight 3. At two, the slope changes but the value stays continuous, so there is no impulse there.",
+              "The height one after the corner equals the height just before it. The jump is zero.",
+              "Negative one is the slope of the sloping segment, not an impulse weight."
+            ]
+          },
+          {
+            "prompt": "Include the impulse and the ordinary part. What is the total signed area under the impulse response?",
+            "unit": "",
+            "answer": 1,
+            "hint": "The derivative on the sloping segment is constant. Add its area to the impulse weight.",
+            "feedback": "The derivative is $-1$ over a width of two. Its area of $-2$ and the impulse weight 3 add to 1, the net change in step response."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "3",
+            "cue": "Phase per sample"
+          },
+          {
+            "slide": "3",
+            "cue": "Reversing the angle"
+          }
+        ],
+        "title": "Samples that coincide",
+        "prompt": "A cosine has frequency 11 kHz, amplitude 1 and zero phase. It is sampled at 12 kHz starting at $t=0$.",
+        "reasoning": "How many cycles does the input complete between samples? How far is that from one cycle?",
+        "parts": [
+          {
+            "prompt": "Which slower zero-phase cosine produces identical samples?",
+            "choices": [
+              "1 kHz",
+              "5 kHz",
+              "6 kHz"
+            ],
+            "answer": 0,
+            "hint": "Subtract a whole cycle per sample from $11/12$ cycles per sample.",
+            "feedback": [
+              "The remaining phase increment is $-1/12$ cycle per sample. Since cosine is even, the samples match a 1 kHz cosine.",
+              "Five kilohertz measures the excess above half the sampling frequency. Fold the tone back by that same distance.",
+              "Six kilohertz is half the sampling rate, which locates the fold."
+            ]
+          },
+          {
+            "prompt": "Keep the same 11 kHz tone but change the sampling rate to 16 kHz. What is its lowest nonnegative alias frequency?",
+            "unit": "kHz",
+            "answer": 5,
+            "hint": "Find the distance between the tone and the nearest multiple of the new sampling rate.",
+            "feedback": "$|11-16|=5$ kHz. This lies below the new 8 kHz folding frequency."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "shift",
+          "cue": "Convolving with an impulse"
+        },
+        {
+          "slide": "shift",
+          "cue": "Convolving with an impulse"
+        },
+        {
+          "slide": "derivative",
+          "cue": "Integrate to check"
+        },
+        {
+          "slide": "derivative",
+          "cue": "Integrate to check"
+        }
+      ],
+      "title": "A pair of delayed impulses",
+      "prompt": "An LTI system has impulse response $h(t)=\\delta(t-1)-\\delta(t-3)$. First consider a general input $x(t)$, then take $x(t)=u(t)$.",
+      "parts": [
+        {
+          "prompt": "Which expression gives the output for the general input?",
+          "choices": [
+            "$x(1)-x(3)$",
+            "$x(t-1)-x(t-3)$",
+            "$x(t+1)-x(t+3)$"
+          ],
+          "answer": 1,
+          "hint": "Convolution with a shifted unit impulse translates the entire input.",
+          "feedback": [
+            "These samples would come from integrating a product with the impulse pair.",
+            "Each term gives a delayed copy of the input. The sign of the second weight reverses the second copy.",
+            "The impulses lie at positive delays. Both copies use earlier values."
+          ]
+        },
+        {
+          "prompt": "Which description fits the system?",
+          "choices": [
+            "Causal and memoryless",
+            "Noncausal with memory",
+            "Causal with memory"
+          ],
+          "answer": 2,
+          "hint": "Identify which input times are required for an output now.",
+          "feedback": [
+            "A memoryless system uses the input at the observation time alone.",
+            "Neither delayed term needs a future input.",
+            "Both terms use earlier input values. No future value is needed, but the present input alone is insufficient."
+          ]
+        },
+        {
+          "prompt": "For the unit step input, what is the output at $t=2$?",
+          "unit": "",
+          "answer": 1,
+          "hint": "At this time evaluate both shifted unit steps.",
+          "feedback": "$y(2)=u(1)-u(-1)=1-0=1$."
+        },
+        {
+          "prompt": "What is the total area of that step response?",
+          "unit": "",
+          "answer": 2,
+          "hint": "Determine when the second delayed step cancels the first.",
+          "feedback": "The step response is a height-one pulse from one to three. Its area is two. Its jumps reproduce the original impulse weights."
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Two delayed copies from a step response",
+      "prompt": "An LTI system at rest has unit-step response s(t) = 3u(t − 1) − u(t − 4). Its input is x(t) = t(5 − t) for 0 < t < 5 and zero elsewhere. What is the output at t = 4.5?",
+      "unit": "",
+      "answer": 13.5,
+      "tolerance": 0.01,
+      "hint": "Differentiate the two steps to get weighted impulses. Convolution shifts the input by each impulse delay, preserving the sign of each jump.",
+      "feedback": "The impulse response is 3δ(t − 1) − δ(t − 4). Thus y(4.5) = 3x(3.5) − x(0.5) = 3 × 5.25 − 2.25 = 13.5."
+    }
+  },
+  {
+    "number": 13,
+    "title": "Laplace transforms and stability",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "stable",
+      "probe",
+      "cancel",
+      "5",
+      "sided",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Where does the transform converge?",
+        "body": "Write s = σ + jω in the bilateral Laplace integral. The factor e^(−σt) weights the two tails of x(t) in opposite directions. The Fourier factor rotates without changing magnitude. Look for every σ that makes the weighted tails absolutely integrable.",
+        "formula": "X(s) = ∫ (−∞ to ∞) x(t)e^(−st) dt",
+        "example": "For x(t) = e^(−2t)u(t), convergence of the positive-time tail requires σ > −2. In that half-plane X(s) = 1/(s+2)."
+      },
+      {
+        "title": "One expression can describe two time signals",
+        "body": "Integrating −e^(−2t)u(−t) over negative time also gives 1/(s+2), with σ < −2. The region of convergence (ROC) identifies which tail belongs to the signal. A strip between two poles can describe a two-sided signal."
+      },
+      {
+        "title": "Place the imaginary axis in the ROC",
+        "body": "For a strictly proper rational LTI transfer function, BIBO stability requires an absolutely integrable impulse response. Try the three possible ROCs for poles at −2 and +3. In the middle strip the −2 mode decays to the right and the +3 mode decays to the left.",
+        "formula": "H(s) = 1/[(s + 2)(s − 3)]",
+        "demo": "u13"
+      },
+      {
+        "title": "The one-sided Laplace transform",
+        "body": "For an initial-value problem, start the integral at zero from the left to include any impulse at the origin. Negative-time values of the ordinary signal make no contribution. A causal rational system has a right-sided impulse response, so its region of convergence lies to the right of its rightmost pole.",
+        "example": "Take a gate of height 3 open from −2 to 5 s. At s = 0 the bilateral transform counts all seven seconds and yields 21. The one-sided transform counts five seconds and yields 15."
+      },
+      {
+        "title": "Summary",
+        "body": "Find the poles after cancellation, then test each tail for convergence. Include the ROC when giving a bilateral transform or its inverse. A stable strictly proper rational realization has the entire imaginary axis in its ROC. Causality additionally requires a right-sided impulse response."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 2,
+      "stable": 3,
+      "cancel": 3,
+      "5": 3,
+      "sided": 4,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "A left-sided tail",
+        "prompt": "For $t<0$, a left-sided signal is $e^{3t}$. The Laplace weighting gives $e^{(3-\\sigma)t}$. Which values of $\\sigma$ make this decay as $t\\to-\\infty$?",
+        "choices": [
+          "$\\sigma<3$",
+          "$\\sigma=3$",
+          "$\\sigma>3$"
+        ],
+        "answer": 0,
+        "feedback": [
+          "With $3-\\sigma>0$, the exponent becomes increasingly negative as time goes into the past.",
+          "At $\\sigma=3$ the weighted signal stays at 1 for all negative time.",
+          "A negative coefficient times a negative time gives a positive exponent. The tail grows into the past."
+        ],
+        "hint": "Try writing negative time as $t=-T$ and let $T$ grow.",
+        "review": {
+          "slide": "1",
+          "cue": "A signal extending into the past"
+        }
+      },
+      "4": {
+        "title": "The imaginary axis",
+        "prompt": "A system has $H(s)=1/(s+2)$. Which region of convergence gives a stable system?",
+        "choices": [
+          "$\\operatorname{Re}(s)<-2$",
+          "$\\operatorname{Re}(s)>-2$"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The imaginary axis is at real part zero, outside the region to the left of −2.",
+          "The entire imaginary axis lies to the right of −2. The corresponding impulse response decays for positive time."
+        ],
+        "hint": "Locate the Fourier axis in the complex plane and recall what stability requires of the convergence region.",
+        "review": {
+          "slide": "3",
+          "cue": "Testing for stability"
+        }
+      },
+      "probe": {
+        "prompt": "For an LTI system the integral of $|h(t)|$ over all time is 2. Every input value has magnitude at most 3. Which bound on the magnitude of the output is guaranteed by these facts alone?",
+        "choices": [
+          "At most 2",
+          "At most 3",
+          "At most 6"
+        ],
+        "answer": 2,
+        "hint": "In the convolution integral, replace each input value by its largest possible magnitude.",
+        "feedback": [
+          "The integral accounts for the system alone. The input can be larger than one.",
+          "The system can amplify an input. Its absolute area exceeds one.",
+          "Bounding the magnitude of the integrand gives $|y(t)|\\le 3\\int|h(\\tau)|d\\tau=6$. An impulse response of one sign with a constant input can reach this bound."
+        ],
+        "review": {
+          "slide": "stable",
+          "cue": "Bound the convolution"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Choosing a stable region",
+        "prompt": "A strictly proper rational transfer function has poles at −3 and +2 only. Write $\\sigma=\\operatorname{Re}(s)$.",
+        "parts": [
+          {
+            "title": "Choosing a stable region",
+            "prompt": "Which region of convergence includes the entire imaginary axis?",
+            "choices": [
+              "$\\sigma<-3$",
+              "$\\sigma>2$",
+              "$-3<\\sigma<2$"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The region left of −3 excludes every point with real part zero.",
+              "The region right of +2 excludes the imaginary axis.",
+              "Every point on the imaginary axis has real part zero, between the two poles."
+            ],
+            "hint": "What real coordinate do all points on the imaginary axis share?"
+          },
+          {
+            "title": "Requiring causality",
+            "prompt": "A causal system with these poles has $\\sigma>2$ as its region of convergence. Is this system stable?",
+            "choices": [
+              "Yes",
+              "No"
+            ],
+            "answer": 1,
+            "feedback": [
+              "The causal region lies entirely to the right of +2, so it misses the imaginary axis.",
+              "The causal region excludes $\\sigma=0$. The positive pole gives a growing response."
+            ],
+            "hint": "Sketch the causal region and check its position relative to the Fourier axis."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "Requiring stability"
+          },
+          {
+            "slide": "5",
+            "cue": "Requiring causality"
+          }
+        ],
+        "reasoning": "Which side of each pole contains the imaginary axis?"
+      },
+      {
+        "slide": [
+          "sided",
+          {
+            "slide": "sided",
+            "cue": "When does the integrand turn on?"
+          }
+        ],
+        "title": "A pulse that turns off",
+        "prompt": "A signal equals 1 from $t=1$ to $t=4$ and is zero elsewhere. Use the one-sided Laplace transform.",
+        "reasoning": "How does the finite duration change the convergence test?",
+        "parts": [
+          {
+            "prompt": "Where does the transform integral converge?",
+            "choices": [
+              "Only for positive real part of $s$",
+              "Only for negative real part of $s$",
+              "For every finite complex $s$"
+            ],
+            "answer": 2,
+            "hint": "Write just the interval on which the integrand can be nonzero.",
+            "feedback": [
+              "A right-sided step that never turns off would need decay as time goes to infinity.",
+              "There is no tail extending into the distant past.",
+              "The integral runs over a bounded interval. For each finite $s$, $e^{-st}$ is bounded there."
+            ]
+          },
+          {
+            "prompt": "What is the transform at $s=0$?",
+            "unit": "",
+            "answer": 3,
+            "hint": "Evaluate the defining integral before dividing by $s$.",
+            "feedback": "The integrand is one from 1 to 4. Its area is 3. The apparent singularity in $(e^{-s}-e^{-4s})/s$ is removable."
+          }
+        ]
+      },
+      {
+        "slide": [
+          "stable",
+          {
+            "slide": "stable",
+            "cue": "Bound the convolution"
+          }
+        ],
+        "title": "A delayed decaying response",
+        "prompt": "The impulse response is $h(t)=4e^{-2(t-1)}u(t-1)$. An input obeys $|x(t)|\\le3$ at all times.",
+        "reasoning": "How does shifting the whole response by one second affect its absolute area?",
+        "parts": [
+          {
+            "prompt": "Which description applies to the system?",
+            "choices": [
+              "Causal and stable",
+              "Causal and unstable",
+              "Stable and noncausal"
+            ],
+            "answer": 0,
+            "hint": "Check the support first and the absolute integral second.",
+            "feedback": [
+              "The response vanishes before time one, including all negative times. Its decaying tail has finite area, so the system is causal and stable.",
+              "The delay leaves the integral of the magnitude finite.",
+              "A delay requires earlier input values. It does not require future input values."
+            ]
+          },
+          {
+            "prompt": "What is the smallest uniform upper bound on $|y(t)|$ that follows from the input bound?",
+            "unit": "",
+            "answer": 6,
+            "hint": "Substitute $u=t-1$ when integrating the magnitude. Can a constant input attain the bound?",
+            "feedback": "The absolute area is $4/2=2$. Thus $|y(t)|\\le3(2)=6$. A constant input of 3 attains it because the impulse response has one sign."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        "cancel",
+        {
+          "slide": "cancel",
+          "cue": "The causal response"
+        },
+        {
+          "slide": "stable",
+          "cue": "Measure the area"
+        },
+        {
+          "slide": "cancel",
+          "cue": "If the cancellation is imperfect"
+        }
+      ],
+      "title": "A pole and a removable factor",
+      "prompt": "A causal LTI system is specified by its zero-state transfer function $H(s)=(s-2)/[(s-2)(s+5)]$. Consider input-output stability. Assume exact coefficients.",
+      "parts": [
+        {
+          "prompt": "After simplification, which poles remain in the transfer function?",
+          "choices": [
+            "Only −5",
+            "Only +2",
+            "Both −5 and +2"
+          ],
+          "answer": 0,
+          "hint": "A zero can remove a factor from a rational expression when the entire numerator and denominator share it.",
+          "feedback": [
+            "Canceling the common factor leaves $1/(s+5)$. The apparent singularity at +2 is removable.",
+            "The positive root belongs to the common factor.",
+            "The roots of the original denominator are candidates. Check each for cancellation."
+          ]
+        },
+        {
+          "prompt": "For the causal response, which region of convergence applies?",
+          "choices": [
+            "$\\operatorname{Re}(s)<-5$",
+            "$\\operatorname{Re}(s)>-5$",
+            "$-5<\\operatorname{Re}(s)<2$"
+          ],
+          "answer": 1,
+          "hint": "The causal exponential extends to positive infinity. The canceled root does not bound its region.",
+          "feedback": [
+            "The left half-plane would describe a left-sided inverse.",
+            "The right-sided exponential converges to the right of −5. This includes the imaginary axis, so the system is BIBO stable.",
+            "There is no pole at +2 to bound the region on the right."
+          ]
+        },
+        {
+          "prompt": "Find the absolute area of the causal impulse response.",
+          "unit": "",
+          "answer": 0.2,
+          "hint": "Invert $1/(s+5)$ and integrate over the side of time where it is nonzero.",
+          "feedback": "$h(t)=e^{-5t}u(t)$ is nonnegative with integral $1/5=0.2$."
+        },
+        {
+          "prompt": "The numerator changes to $s-2.01$ with the original denominator unchanged. Is the new causal input-output system BIBO stable?",
+          "choices": [
+            "Yes, the change is small.",
+            "No, the positive pole remains.",
+            "Yes, the negative pole is farther from zero."
+          ],
+          "answer": 1,
+          "hint": "Evaluate the new numerator at $s=2$ before canceling anything.",
+          "feedback": [
+            "The size of the residue cannot make a growing exponential decay.",
+            "The numerator is nonzero at 2. A growing exponential now remains. Even a small coefficient on it prevents absolute integrability.",
+            "A decaying term cannot cancel the growing tail. These conclusions concern the transfer function and do not establish internal stability."
+          ]
+        }
+      ]
+    },
+    "challenge": {
+      "title": "The positive-time side of a stable response",
+      "prompt": "A BIBO-stable LTI system has bilateral transfer function H(s) = 14/[(s + 5)(s − 2)]. What value does the impulse response approach as t tends to zero from the positive side?",
+      "unit": "",
+      "answer": -2,
+      "tolerance": 0.01,
+      "hint": "Choose the region of convergence containing the imaginary axis. Only the right-sided mode contributes at positive times.",
+      "feedback": "Stability gives −5 < Re(s) < 2. In H(s) = −2/(s + 5) + 2/(s − 2), the pole at +2 gives a left-sided mode. For t > 0, h(t) = −2 exp(−5t), so h(0⁺) = −2."
+    }
+  },
+  {
+    "number": 14,
+    "title": "Switched circuits and feedback in the Laplace domain",
+    "order": [
+      "start",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "initial",
+      "probe",
+      "transfer",
+      "repeat",
+      "recap"
+    ],
+    "notes": [
+      {
+        "title": "Carry the stored energy across the switch",
+        "body": "A 250 μF capacitor starts at 3 V. At t = 0 a 9 V source drives it through 2 kΩ. Finite resistor current keeps the capacitor voltage continuous. The source sets the final voltage and RC sets the time scale.",
+        "formula": "0.5 dv/dt + v = 9    v(0⁺) = 3 V",
+        "example": "Immediately after switching, v′(0⁺) = (9 − 3)/0.5 = 12 V/s."
+      },
+      {
+        "title": "Recover the forced and natural terms",
+        "body": "Taking the unilateral transform of the derivative gives sV(s) − v(0⁻). Separate the transformed response into terms whose inverse transforms are familiar. A repeated pole creates a polynomial times an exponential.",
+        "formula": "V(s) = 9/s − 6/(s + 2)     v(t) = 9 − 6e^(−2t) V,  t ≥ 0",
+        "example": "The zero-state voltage is 9[1 − e^(−2t)] V. The initial 3 V contributes 3e^(−2t) V."
+      },
+      {
+        "title": "Move a pole with feedback",
+        "body": "Let the plant be G(s) = 2/(s+2). The summing element supplies r + Ky to its input. Solve for Y/R before deciding whether the step response grows or settles. Move K through 1 and watch the closed-loop pole cross the imaginary axis.",
+        "formula": "Y = G(R + KY)     Y/R = G/(1 − KG) = 2/(s + 2 − 2K)",
+        "demo": "u14"
+      },
+      {
+        "title": "Separate the input from the initial charge",
+        "body": "A transfer function gives the output-to-input ratio with zero initial conditions. For a charged capacitor, the derivative also contributes a term involving the voltage just before switching. Keep it until you decide which response you need.",
+        "formula": "H(s) = 2/(s + 2), V(s) = H(s)X(s) + v(0⁻)/(s + 2)",
+        "example": "For an RC time constant of half a second, the source produces the first term. The initial voltage produces the second. Set the input to zero to see the stored charge decay on its own. The pole at −2 gives the same time constant in both cases."
+      },
+      {
+        "title": "Summary",
+        "body": "Use initial capacitor voltage or inductor current in the transformed circuit equation. Invert each pole term with the causal convention for a switched circuit. For feedback, write the signed junction equation and use the poles of the resulting closed-loop transfer function to check stability."
+      }
+    ],
+    "topics": {
+      "start": 1,
+      "1": 1,
+      "3": 3,
+      "5": 3,
+      "initial": 1,
+      "transfer": 4,
+      "repeat": 2,
+      "recap": 5
+    },
+    "questions": {
+      "2": {
+        "title": "A discharge in two steps",
+        "prompt": "A capacitor discharges from 8 V through a fixed resistor. It reaches 4 V after 1 s. What voltage remains after 2 s?",
+        "choices": [
+          "0 V",
+          "2 V",
+          "4 V"
+        ],
+        "answer": 1,
+        "feedback": [
+          "The capacitor loses the same fraction each second. The second drop is smaller than the first.",
+          "The voltage halves every second, going from 8 V to 4 V to 2 V.",
+          "Four volts remains after one second. Discharge continues during the next second."
+        ],
+        "hint": "Compare the fraction of voltage retained over successive equal intervals of an exponential discharge.",
+        "review": {
+          "slide": "1",
+          "cue": "Discharging through a fixed resistor"
+        }
+      },
+      "4": {
+        "title": "Moving a pole",
+        "prompt": "Negative feedback moves a pole from −2 to −6 in a first-order system. How does the time constant change?",
+        "choices": [
+          "It becomes one third as long",
+          "It stays the same",
+          "It becomes three times as long"
+        ],
+        "answer": 0,
+        "feedback": [
+          "The decay changes from $e^{-2t}$ to $e^{-6t}$. The time constant drops from $1/2$ s to $1/6$ s.",
+          "The pole sets the decay rate. Moving it farther left makes the response faster.",
+          "The decay rate triples, so the time needed for the same fractional change decreases."
+        ],
+        "hint": "Write the natural response in terms of the pole and compare its exponent with $-t/\\tau$.",
+        "review": {
+          "slide": "3",
+          "cue": "The response to a unit step"
+        }
+      },
+      "probe": {
+        "prompt": "The voltage on a capacitor just before switching is 5 V. What is the one-sided Laplace transform of its voltage derivative?",
+        "choices": [
+          "$sV(s)$",
+          "$sV(s)-5$",
+          "$sV(s)+5$"
+        ],
+        "answer": 1,
+        "hint": "The lower boundary term from integration by parts carries the initial value.",
+        "feedback": [
+          "This expression assumes zero initial voltage.",
+          "For the one-sided transform starting at zero minus, the derivative transforms to $sV(s)-v(0^-)$. The stored voltage enters with a minus sign.",
+          "The initial value is the lower boundary term and is subtracted."
+        ],
+        "review": {
+          "slide": "initial",
+          "cue": "Transform the derivative"
+        }
+      }
+    },
+    "checks": [
+      {
+        "title": "Subtracting the feedback",
+        "prompt": "A first-order plant has $G(s)=1/(s+2)$. A feedback path returns three times the output to the input.",
+        "parts": [
+          {
+            "title": "Subtracting the feedback",
+            "prompt": "Subtracting the feedback gives $H(s)=1/(s+5)$. Compared with the original plant, how does a small disturbance behave?",
+            "choices": [
+              "It decays more slowly",
+              "It grows",
+              "It decays faster"
+            ],
+            "answer": 2,
+            "feedback": [
+              "The pole moved farther left from −2 to −5. The decay rate increased.",
+              "The closed-loop pole is negative, so the disturbance decays.",
+              "The disturbance now contains $e^{-5t}$, which dies away faster than $e^{-2t}$."
+            ],
+            "hint": "Write the natural mode for each denominator using the same initial disturbance."
+          },
+          {
+            "title": "Adding the feedback",
+            "prompt": "Adding the feedback instead gives $H(s)=1/(s-1)$. Where is the new pole?",
+            "choices": [
+              "At +1",
+              "At −1",
+              "At −5"
+            ],
+            "answer": 0,
+            "feedback": [
+              "The denominator vanishes at $s=1$. This positive pole makes the disturbance grow.",
+              "At $s=-1$ the denominator equals −2. The pole is where the denominator equals zero.",
+              "That was the pole for subtraction. With addition, the denominator is $s-1$."
+            ],
+            "hint": "Set the closed-loop denominator equal to zero before solving for $s$."
+          }
+        ],
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "Subtracting the feedback"
+          },
+          {
+            "slide": "5",
+            "cue": "Adding the feedback"
+          }
+        ],
+        "reasoning": "How does the feedback sign enter the denominator?"
+      },
+      {
+        "slide": [
+          {
+            "slide": "initial",
+            "cue": "Transform the derivative"
+          },
+          {
+            "slide": "initial",
+            "cue": "Return to time"
+          }
+        ],
+        "title": "Initial charge in the transform",
+        "prompt": "For $t>0$ a capacitor obeys $0.25\\,dv/dt+v=6$. Its starting voltage is 2 V, with finite current at switching. Time is in seconds.",
+        "reasoning": "Which voltage enters the derivative transform, and which factor multiplies that term?",
+        "parts": [
+          {
+            "prompt": "Which equation includes the initial voltage correctly?",
+            "choices": [
+              "$0.25sV+V=6/s$",
+              "$0.25(sV-2)+V=6/s$",
+              "$0.25(sV+2)+V=6/s$"
+            ],
+            "answer": 1,
+            "hint": "Use the one-sided derivative rule before multiplying by the time constant.",
+            "feedback": [
+              "This would set the initial voltage to zero.",
+              "The derivative transforms to $sV-2$. Both terms must be multiplied by 0.25.",
+              "Integration by parts subtracts the boundary value at zero minus."
+            ]
+          },
+          {
+            "prompt": "The solution for $t\\ge0$ is $6+K e^{-4t}$ V. What is $K$?",
+            "unit": "V",
+            "answer": -4,
+            "hint": "Evaluate the expression at zero plus and use capacitor-voltage continuity.",
+            "feedback": "$2=6+K$, so $K=-4$ V. The negative term decays as the voltage approaches 6 V from below."
+          }
+        ]
+      },
+      {
+        "slide": [
+          {
+            "slide": "5",
+            "cue": "Adding the feedback"
+          },
+          {
+            "slide": "3",
+            "cue": "Negative feedback"
+          }
+        ],
+        "title": "Choosing a feedback gain",
+        "prompt": "The plant is $G(s)=2/(s+4)$. The feedback signal is $Ky$ with $K\\ge0$. Initially it is added to the reference. Assume a causal closed loop.",
+        "reasoning": "How does the sign at the summing junction affect the coefficient of $Y$ after you collect terms?",
+        "parts": [
+          {
+            "prompt": "At what value of $K$ does the closed-loop pole first reach the imaginary axis?",
+            "choices": [
+              "1",
+              "2",
+              "4"
+            ],
+            "answer": 1,
+            "hint": "Start with $Y=G(R+KY)$ and set the constant term of the closed-loop denominator to zero.",
+            "feedback": [
+              "At unit gain the pole is still at −2.",
+              "The transfer function is $2/(s+4-2K)$. The pole reaches zero when $4-2K=0$, or $K=2$.",
+              "The plant numerator of two doubles the effect of the feedback gain."
+            ]
+          },
+          {
+            "prompt": "Now subtract the feedback and set $K=3$. What is the time constant?",
+            "unit": "s",
+            "answer": 0.1,
+            "hint": "Use $Y=G(R-KY)$ and find the pole of the new denominator.",
+            "feedback": "With subtraction the denominator is $s+4+2K=s+10$. The pole is −10, so the time constant is $1/10=0.1$ s."
+          }
+        ]
+      }
+    ],
+    "guided": {
+      "slide": [
+        {
+          "slide": "transfer",
+          "cue": "The zero state response"
+        },
+        "repeat",
+        {
+          "slide": "repeat",
+          "cue": "Match the numerator"
+        },
+        {
+          "slide": "repeat",
+          "cue": "The extra factor of time"
+        }
+      ],
+      "title": "A repeated pole in a step response",
+      "prompt": "A causal system with no stored energy has $H(s)=4/(s+2)^2$. Drive it with a unit step at $t=0$.",
+      "parts": [
+        {
+          "prompt": "Which expression is the transform of the output?",
+          "choices": [
+            "$4/(s+2)^2$",
+            "$4s/(s+2)^2$",
+            "$4/[s(s+2)^2]$"
+          ],
+          "answer": 2,
+          "hint": "Multiply the transfer function by the transform of the input.",
+          "feedback": [
+            "This is the transfer function and would give the impulse response.",
+            "Multiplication by $s$ differentiates a causal signal under zero initial conditions.",
+            "A unit step contributes $1/s$, giving $Y(s)=4/[s(s+2)^2]$."
+          ]
+        },
+        {
+          "prompt": "Write $Y=A/s+B/(s+2)+C/(s+2)^2$. Find $A$.",
+          "unit": "",
+          "answer": 1,
+          "hint": "Multiply by $s$ before taking the limit at the origin.",
+          "feedback": "$A=4/2^2=1$. This also gives the final step value because the remaining terms decay."
+        },
+        {
+          "prompt": "Find the coefficient $C$ of the highest repeated power.",
+          "unit": "",
+          "answer": -2,
+          "hint": "Cancel both factors of $s+2$ by multiplication, then substitute $s=-2$.",
+          "feedback": "At $s=-2$, only the $C$ term survives on the right. Thus $C=4/(-2)=-2$."
+        },
+        {
+          "prompt": "Matching the remaining coefficient gives $B=-1$. Which output follows for $t\\ge0$?",
+          "choices": [
+            "$1-e^{-2t}-2te^{-2t}$",
+            "$1-3e^{-2t}$",
+            "$1-e^{-2t}-2te^{2t}$"
+          ],
+          "answer": 0,
+          "hint": "The squared factor produces a factor of time. The sign of the exponent follows the pole location.",
+          "feedback": [
+            "The double pole gives $-2te^{-2t}$. The result starts at zero and approaches one, consistent with the DC gain.",
+            "The squared denominator contributes an extra factor of time.",
+            "Positive exponent would require a pole at +2."
+          ]
+        }
+      ]
+    },
+    "challenge": {
+      "title": "Peak response to a decaying drive",
+      "prompt": "A causal system at rest has transfer function H(s) = 8/(s + 4). The input is 6 exp(−4t)u(t) V with t in seconds. What is the maximum output voltage for t ≥ 0? Round to two decimal places.",
+      "unit": "V",
+      "answer": 4.414553294057308,
+      "tolerance": 0.005,
+      "hint": "The input and system share a pole. The inverse transform of the repeated pole includes a factor of t, so the peak occurs after switching.",
+      "feedback": "Y(s) = 48/(s + 4)² gives y(t) = 48t exp(−4t) V for t ≥ 0. The derivative has the sign of 1 − 4t, changing from positive to negative at 0.25 s. The maximum is 12/e V ≈ 4.41 V."
+    }
+  }
+]

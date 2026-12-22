@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:04.320
+Here the signal reaches
+the minus input of an op amp
+
+00:00:04.320 --> 00:00:07.360
+through a resistor.
+The plus input is grounded.
+
+00:00:07.720 --> 00:00:10.200
+The source supplies
+one point two volts
+
+00:00:10.200 --> 00:00:11.640
+through two kilohms.
+
+00:00:11.640 --> 00:00:15.960
+A six kilohm resistor connects
+the output back to the minus input.
+
+00:00:16.640 --> 00:00:18.640
+Let's find the output voltage.
+
+00:00:18.640 --> 00:00:20.880
+As current arrives from the source,
+
+00:00:20.880 --> 00:00:24.480
+which way must the output move
+to draw that current away?
+
+00:00:28.691 --> 00:00:32.026
+Assume an ideal op amp
+with negative feedback operating
+
+00:00:32.026 --> 00:00:35.874
+in its linear range. We'll check
+the output limits at the end.
+
+00:00:36.234 --> 00:00:39.674
+Under those conditions
+the minus input voltage
+
+00:00:39.674 --> 00:00:42.794
+equals the plus input voltage,
+which is zero.
+
+00:00:43.154 --> 00:00:46.527
+But there is no wire
+from the minus input to ground.
+
+00:00:46.527 --> 00:00:49.996
+In fact, the current
+entering the input is zero.
+
+00:00:53.840 --> 00:00:57.040
+That's why we call
+this point a virtual ground.
+
+00:00:57.040 --> 00:01:01.200
+Knowing its potential tells us
+the voltage across the first resistor.
+
+00:01:01.880 --> 00:01:05.160
+The current from the source
+equals one point two volts
+
+00:01:05.160 --> 00:01:07.960
+minus zero, divided by two kilohms,
+
+00:01:07.960 --> 00:01:09.720
+or point six milliamps.
+
+00:01:10.320 --> 00:01:14.880
+If none of that current enters
+the amplifier input, where does it go?
+
+00:01:19.040 --> 00:01:21.760
+The only other path
+from the junction goes
+
+00:01:21.760 --> 00:01:24.400
+through the feedback resistor
+to the output.
+
+00:01:25.000 --> 00:01:29.960
+In that direction the voltage drop
+is zero minus the output voltage.
+
+00:01:30.480 --> 00:01:33.120
+So zero minus the output voltage,
+
+00:01:33.120 --> 00:01:37.360
+divided by six kilohms,
+equals point six milliamps.
+
+00:01:40.680 --> 00:01:42.840
+Solving for the output voltage gives
+
+00:01:42.840 --> 00:01:46.360
+negative point six milliamps
+times six kilohms,
+
+00:01:46.360 --> 00:01:48.280
+or negative three point six volts.
+
+00:01:48.805 --> 00:01:50.868
+That sign makes physical sense.
+
+00:01:50.868 --> 00:01:53.261
+Current needs a lower
+potential to travel
+
+00:01:53.261 --> 00:01:56.067
+from the zero volt
+junction toward the output.
+
+00:01:59.480 --> 00:02:03.640
+Suppose the output can swing
+from minus five to plus five volts
+
+00:02:03.640 --> 00:02:05.720
+and can accept the required current.
+
+00:02:06.320 --> 00:02:08.765
+The predicted
+negative three point six volts
+
+00:02:08.765 --> 00:02:11.760
+lies between minus five
+and plus five volts.
+
+00:02:11.760 --> 00:02:13.840
+Our linear solution is consistent.
+
+00:02:14.456 --> 00:02:18.038
+If the amplifier could only
+produce positive voltages,
+
+00:02:18.038 --> 00:02:20.852
+we'd have to give up
+the virtual ground assumption
+
+00:02:20.852 --> 00:02:23.410
+and solve for the actual
+junction voltage.

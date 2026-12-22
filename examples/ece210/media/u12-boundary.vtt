@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:01.200 --> 00:00:04.400
+We chose a sampling rate
+strictly greater than twice
+
+00:00:04.400 --> 00:00:07.680
+the highest frequency.
+Why be careful about equality?
+
+00:00:08.040 --> 00:00:11.254
+Put a sinusoid right
+at the edge of the band.
+
+00:00:11.254 --> 00:00:14.273
+Let x of t equal the sine of two pi B
+
+00:00:14.273 --> 00:00:18.168
+t, where B is the highest
+frequency in hertz.
+
+00:00:18.688 --> 00:00:22.368
+Start at time zero and take
+two samples per cycle.
+
+00:00:22.368 --> 00:00:24.288
+What values do we record?
+
+00:00:28.600 --> 00:00:33.560
+With that rate, sample time
+n equals n divided by two B.
+
+00:00:34.080 --> 00:00:37.200
+Substituting in the sine,
+the two B cancels.
+
+00:00:37.200 --> 00:00:40.480
+The sample value
+is the sine of pi times n,
+
+00:00:40.480 --> 00:00:42.720
+which is zero for every integer n.
+
+00:00:43.320 --> 00:00:47.160
+The zero signal would give
+us exactly the same samples.
+
+00:00:47.160 --> 00:00:49.480
+We've completely missed a tone.
+
+00:00:53.520 --> 00:00:56.480
+If we sample faster,
+the samples no longer
+
+00:00:56.480 --> 00:00:58.720
+all land on zero crossings.
+
+00:00:59.320 --> 00:01:02.440
+So, to cover arbitrary
+phase at the band edge,
+
+00:01:02.440 --> 00:01:06.120
+use a sampling frequency
+strictly greater than twice B.
+
+00:01:06.480 --> 00:01:09.040
+Twice B is called the Nyquist rate.
+
+00:01:09.040 --> 00:01:12.400
+Going above it leaves room
+between the spectral copies.

@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:04.080
+We can solve a switched
+circuit in time by tracking
+
+00:00:04.080 --> 00:00:08.240
+the initial voltage, the final
+voltage and the time constant.
+
+00:00:08.600 --> 00:00:13.160
+Now we'll solve the very same problem
+with the one sided Laplace transform.
+
+00:00:13.767 --> 00:00:16.261
+If the capacitor is already charged,
+
+00:00:16.261 --> 00:00:19.206
+where does its initial voltage
+enter the calculation?
+
+00:00:23.280 --> 00:00:25.600
+We'll keep track
+of that initial voltage
+
+00:00:25.600 --> 00:00:27.920
+as we transform the derivative.
+
+00:00:27.920 --> 00:00:31.120
+Then we'll check the answer
+by going back to time zero.
+
+00:00:31.952 --> 00:00:33.934
+Once we have the transform,
+
+00:00:33.934 --> 00:00:37.427
+we can also ask what sets
+the speed of the response.
+
+00:00:38.147 --> 00:00:41.571
+That will help us predict
+how a system changes
+
+00:00:41.571 --> 00:00:44.995
+when we feed part
+of its output back to the input.

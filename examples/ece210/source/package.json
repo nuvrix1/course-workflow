@@ -1,0 +1,11 @@
+{
+  "name": "circuits-and-signals-build",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test_numbers.cjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1"
+  }
+}

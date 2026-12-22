@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00:01.202 --> 00:00:04.722
+Our last waveform had
+a mean of one volt.
+
+00:00:04.722 --> 00:00:08.050
+What if we move the upper
+level down to plus one?
+
+00:00:09.136 --> 00:00:11.576
+That gives a square wave.
+
+00:00:11.576 --> 00:00:16.627
+We can write x of t as the sign
+of the sine of omega naught times t.
+
+00:00:17.263 --> 00:00:21.343
+Here omega naught
+is the fundamental angular frequency.
+
+00:00:21.343 --> 00:00:23.583
+The signal is plus one
+for half a cycle
+
+00:00:23.583 --> 00:00:25.476
+and minus one for the other half.
+
+00:00:28.560 --> 00:00:32.160
+The two halves enclose equal areas
+with opposite signs.
+
+00:00:32.930 --> 00:00:35.730
+They cancel,
+so the constant Fourier term,
+
+00:00:35.730 --> 00:00:38.850
+a naught divided by two, equals zero.
+
+00:00:39.560 --> 00:00:42.680
+What remains is a sum of sine waves
+
+00:00:42.680 --> 00:00:45.720
+at odd multiples
+of the fundamental frequency.
+
+00:00:48.640 --> 00:00:52.800
+The first sine coefficient,
+b one, equals four over pi.
+
+00:00:53.450 --> 00:00:56.490
+The third harmonic runs
+three times as fast.
+
+00:00:56.490 --> 00:01:00.810
+Its coefficient, b three,
+is four divided by three pi.
+
+00:01:01.527 --> 00:01:04.567
+So the red wave completes
+three cycles in the time
+
+00:01:04.567 --> 00:01:09.064
+the blue wave completes one,
+with just a third of its amplitude.
+
+00:01:11.920 --> 00:01:15.600
+Each vertical line
+represents one harmonic.
+
+00:01:15.600 --> 00:01:20.400
+Let's use an ideal low-pass filter
+to separate the first from the rest.
+
+00:01:21.050 --> 00:01:25.450
+Choose a cutoff, omega c,
+greater than omega naught
+
+00:01:25.450 --> 00:01:28.650
+but less than three
+times omega naught.
+
+00:01:29.490 --> 00:01:32.370
+The filter passes
+everything below the cutoff
+
+00:01:32.370 --> 00:01:36.130
+with unit gain and zero phase,
+and blocks everything above it.
+
+00:01:36.930 --> 00:01:39.353
+What shape will we see at the output?
+
+00:01:42.880 --> 00:01:45.200
+Only the fundamental gets through,
+
+00:01:45.200 --> 00:01:48.560
+so the square wave becomes
+a single sine wave.
+
+00:01:49.380 --> 00:01:52.820
+The output y of t equals four over pi
+
+00:01:52.820 --> 00:01:56.020
+times the sine of omega naught
+times t.
+
+00:01:56.620 --> 00:01:59.420
+Four over pi is about
+one point two seven,
+
+00:01:59.420 --> 00:02:02.780
+so the crest actually rises
+above the original plateau.
+
+00:02:03.490 --> 00:02:06.290
+At that point,
+the harmonics we removed
+
+00:02:06.290 --> 00:02:08.530
+used to bring the sum down to one.

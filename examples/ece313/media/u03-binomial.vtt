@@ -1,0 +1,90 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.641
+A file uses four packets.
+
+00:00:02.641 --> 00:00:04.369
+Each is lost independently
+
+00:00:04.369 --> 00:00:07.267
+with the same probability,
+one quarter.
+
+00:00:07.267 --> 00:00:11.093
+How many ways can exactly
+two packets disappear?
+
+00:00:16.650 --> 00:00:19.218
+Choose two of the four positions.
+
+00:00:19.218 --> 00:00:20.658
+Four choose two is
+
+00:00:20.658 --> 00:00:23.370
+six. Every arrangement has two losses
+
+00:00:23.370 --> 00:00:26.817
+and two deliveries,
+so their probabilities agree.
+
+00:00:26.817 --> 00:00:31.231
+The five possible counts,
+however, have different weights.
+
+00:00:33.800 --> 00:00:37.775
+For n independent trials
+with common success probability p,
+
+00:00:37.775 --> 00:00:40.313
+the probability of exactly k successes
+
+00:00:40.313 --> 00:00:41.723
+is n choose k,
+
+00:00:41.723 --> 00:00:43.430
+times p to the k,
+
+00:00:43.430 --> 00:00:47.483
+times one minus p
+raised to the power n minus k.
+
+00:00:47.483 --> 00:00:50.652
+The count runs from zero through n.
+
+00:00:53.200 --> 00:00:55.159
+For at least two losses,
+
+00:00:55.159 --> 00:00:56.738
+subtract the probabilities
+
+00:00:56.738 --> 00:00:58.978
+of zero and one from one.
+
+00:00:58.978 --> 00:01:02.653
+Include two on the desired
+side of the boundary.
+
+00:01:02.653 --> 00:01:04.684
+To condition on this tail,
+
+00:01:04.684 --> 00:01:08.069
+divide the surviving
+masses by their sum.
+
+00:01:10.600 --> 00:01:15.307
+Given exactly two losses,
+how likely was the first packet lost?
+
+00:01:15.307 --> 00:01:18.901
+Three of the six arrangements
+include position one.
+
+00:01:18.901 --> 00:01:20.773
+The conditional probability is
+
+00:01:20.773 --> 00:01:25.081
+three sixths. In general,
+k of n positions are filled,
+
+00:01:25.081 --> 00:01:27.584
+and no position is special.

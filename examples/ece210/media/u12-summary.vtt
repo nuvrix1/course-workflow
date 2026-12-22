@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:04.320
+How fast should we sample
+to avoid that ambiguity?
+
+00:00:04.840 --> 00:00:07.400
+Here the original band extends
+
+00:00:07.400 --> 00:00:10.600
+from minus two to plus two kilohertz.
+
+00:00:11.315 --> 00:00:16.110
+Before we choose a rate, let’s see
+what happens if we shift that band.
+
+00:00:19.560 --> 00:00:22.360
+Multiplying by a cosine with
+a carrier frequency
+
+00:00:22.360 --> 00:00:25.880
+of eight kilohertz gives
+two shifted copies.
+
+00:00:26.400 --> 00:00:29.200
+On the positive side,
+eight plus two puts
+
+00:00:29.200 --> 00:00:31.600
+the outer edge at ten kilohertz.
+
+00:00:32.120 --> 00:00:36.040
+The other copy extends down
+to minus ten kilohertz.
+
+00:00:39.560 --> 00:00:42.200
+For ordinary low-pass reconstruction,
+
+00:00:42.200 --> 00:00:46.600
+choose a sampling rate greater than
+twice that highest frequency.
+
+00:00:47.280 --> 00:00:50.480
+Twice ten is twenty,
+so f sub s must be
+
+00:00:50.480 --> 00:00:53.360
+greater than twenty kilohertz
+to leave a gap.
+
+00:00:53.720 --> 00:00:57.000
+At twenty-four kilohertz,
+the edge at minus ten repeats
+
+00:00:57.000 --> 00:01:00.760
+at twenty-four minus ten,
+or fourteen kilohertz.
+
+00:01:01.520 --> 00:01:04.640
+That leaves four kilohertz
+between the original band
+
+00:01:04.640 --> 00:01:06.240
+and its nearest copy.

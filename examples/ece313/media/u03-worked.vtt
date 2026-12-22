@@ -1,0 +1,246 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.414
+A radio tries to deliver
+a message on channel A.
+
+00:00:04.414 --> 00:00:09.286
+If that fails, it tries channel B,
+then C, then A again.
+
+00:00:09.286 --> 00:00:13.292
+It keeps cycling until
+the first successful delivery.
+
+00:00:16.050 --> 00:00:19.287
+Every attempt succeeds
+with probability one half,
+
+00:00:19.287 --> 00:00:21.297
+independently of the others.
+
+00:00:21.297 --> 00:00:24.117
+All three channels
+are equally reliable.
+
+00:00:24.117 --> 00:00:27.402
+Does that mean each channel
+has a one third
+
+00:00:27.402 --> 00:00:30.121
+chance of delivering the message?
+
+00:00:36.150 --> 00:00:38.979
+Channel A gets a chance right away.
+
+00:00:38.979 --> 00:00:42.444
+To reach B,
+the radio has to fail once.
+
+00:00:42.444 --> 00:00:45.504
+To reach C, it has to fail twice.
+
+00:00:45.504 --> 00:00:48.484
+Let's make that head start precise.
+
+00:00:51.250 --> 00:00:55.150
+Let N be the attempt number
+of the first success.
+
+00:00:55.150 --> 00:00:57.221
+To finish on attempt four,
+
+00:00:57.221 --> 00:00:58.805
+we need three failures
+
+00:00:58.805 --> 00:01:00.451
+and then a success.
+
+00:01:00.451 --> 00:01:03.886
+Each factor is a half,
+so the probability is
+
+00:01:03.886 --> 00:01:05.596
+one sixteenth.
+
+00:01:08.100 --> 00:01:12.510
+In general, count one fewer
+failure than the attempt number.
+
+00:01:12.510 --> 00:01:15.960
+Then include the final success.
+Here that gives
+
+00:01:15.960 --> 00:01:19.237
+one half raised to the attempt number.
+
+00:01:22.000 --> 00:01:25.435
+A delivery on A could
+happen on attempt one,
+
+00:01:25.435 --> 00:01:29.671
+four, seven, or any later
+attempt at steps of three.
+
+00:01:29.671 --> 00:01:34.469
+Can two of these be the first
+success on a single run?
+
+00:01:40.500 --> 00:01:43.683
+No. The first success
+occurs only once.
+
+00:01:43.683 --> 00:01:45.990
+We can add these probabilities.
+
+00:01:45.990 --> 00:01:48.723
+Starting with a chance of one half,
+
+00:01:48.723 --> 00:01:50.561
+we add one sixteenth.
+
+00:01:50.561 --> 00:01:54.357
+The next term is one
+over one hundred twenty eight,
+
+00:01:54.357 --> 00:01:56.070
+and so on.
+
+00:01:58.600 --> 00:02:01.324
+Between consecutive
+turns for channel A,
+
+00:02:01.324 --> 00:02:04.589
+a later success requires
+three extra failures.
+
+00:02:04.589 --> 00:02:07.117
+Multiply by one eighth each time.
+
+00:02:07.117 --> 00:02:09.331
+The sum of a geometric series
+
+00:02:09.331 --> 00:02:10.775
+is its first term
+
+00:02:10.775 --> 00:02:13.231
+divided by one minus the ratio.
+
+00:02:13.231 --> 00:02:16.513
+Here, one half
+divided by seven eighths gives
+
+00:02:16.513 --> 00:02:18.223
+four sevenths.
+
+00:02:20.750 --> 00:02:25.316
+Every possible finish on B
+comes one try after an A slot.
+
+00:02:25.316 --> 00:02:28.613
+Each corresponding
+probability is half as large.
+
+00:02:28.613 --> 00:02:30.596
+Shift once more for C.
+
+00:02:30.596 --> 00:02:33.869
+The three channel probabilities
+are four sevenths,
+
+00:02:33.869 --> 00:02:36.444
+two sevenths and one seventh.
+
+00:02:39.200 --> 00:02:43.880
+They add to one, and the most
+likely channel really is A.
+
+00:02:43.880 --> 00:02:48.957
+Can we find its probability again
+without summing an infinite list?
+
+00:02:55.000 --> 00:02:57.271
+Consider just the first cycle.
+
+00:02:57.271 --> 00:03:00.649
+Success on the first
+try gives A immediately.
+
+00:03:00.649 --> 00:03:04.816
+If either B or C delivers
+the message, A is out.
+
+00:03:04.816 --> 00:03:08.057
+What happens if all three tries fail?
+
+00:03:14.100 --> 00:03:15.903
+We are back at A.
+
+00:03:15.903 --> 00:03:19.272
+Future attempts are independent
+of those failures.
+
+00:03:19.272 --> 00:03:23.061
+Call the chance of eventually
+finishing on A, q.
+
+00:03:23.061 --> 00:03:25.095
+We get q equals one half
+
+00:03:25.095 --> 00:03:27.490
+plus one eighth times q.
+
+00:03:30.250 --> 00:03:33.448
+Subtract one eighth
+of q from each side.
+
+00:03:33.448 --> 00:03:36.892
+Seven eighths of q
+is one half, so q is
+
+00:03:36.892 --> 00:03:40.190
+four sevenths. That's the same answer.
+
+00:03:42.950 --> 00:03:45.641
+Now suppose the delivery log tells us
+
+00:03:45.641 --> 00:03:48.731
+the message arrived on either A or C.
+
+00:03:48.731 --> 00:03:51.716
+Given that information,
+what is the chance
+
+00:03:51.716 --> 00:03:53.778
+that A delivered it?
+
+00:03:59.850 --> 00:04:02.940
+Keep just the probability on A and C.
+
+00:04:02.940 --> 00:04:06.831
+Together they have five sevenths
+of the original mass.
+
+00:04:06.831 --> 00:04:11.301
+A accounts for four of those
+five parts, so the answer is
+
+00:04:11.301 --> 00:04:13.011
+four fifths.
+
+00:04:15.450 --> 00:04:18.573
+The schedule gave three
+equally reliable channels
+
+00:04:18.573 --> 00:04:20.952
+very different chances to finish.
+
+00:04:20.952 --> 00:04:25.212
+The report changed the set
+of possible finishes once again.
+
+00:04:25.212 --> 00:04:27.984
+In both steps we had to keep track
+
+00:04:27.984 --> 00:04:30.964
+of which outcomes we were counting.

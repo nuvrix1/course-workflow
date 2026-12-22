@@ -1,0 +1,260 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.820
+A device tries to connect
+once per second.
+
+00:00:03.820 --> 00:00:08.308
+Each try succeeds independently
+with the same unknown probability p,
+
+00:00:08.308 --> 00:00:10.579
+strictly between zero and one.
+
+00:00:10.579 --> 00:00:14.558
+The device stops trying
+as soon as it connects.
+
+00:00:17.300 --> 00:00:19.094
+We record three tests.
+
+00:00:19.094 --> 00:00:21.590
+One connects on the second try.
+
+00:00:21.590 --> 00:00:23.717
+One connects on the third.
+
+00:00:23.717 --> 00:00:26.783
+In the last test,
+the operator has time
+
+00:00:26.783 --> 00:00:28.870
+to watch only three tries.
+
+00:00:28.870 --> 00:00:30.303
+All three fail.
+
+00:00:30.303 --> 00:00:34.206
+Can we use that unfinished
+test to estimate p?
+
+00:00:40.250 --> 00:00:42.737
+Write the observations as sequences.
+
+00:00:42.737 --> 00:00:45.122
+The first is failure, success.
+
+00:00:45.122 --> 00:00:48.608
+The second has two failures
+followed by success.
+
+00:00:48.608 --> 00:00:50.987
+The third records three failures.
+
+00:00:50.987 --> 00:00:54.597
+No success was observed
+in the third test.
+
+00:00:57.350 --> 00:01:00.845
+Call the number of tries
+to a connection T.
+
+00:01:00.845 --> 00:01:02.285
+For the final test
+
+00:01:02.285 --> 00:01:04.340
+we know T exceeds three.
+
+00:01:04.340 --> 00:01:07.520
+The probability
+of three failures in a row
+
+00:01:07.520 --> 00:01:09.497
+is one minus p, cubed.
+
+00:01:09.497 --> 00:01:12.558
+We make no claim about try four.
+
+00:01:15.300 --> 00:01:17.526
+Multiply across independent tests.
+
+00:01:17.526 --> 00:01:21.048
+The first contributes one
+failure factor times p.
+
+00:01:21.048 --> 00:01:24.642
+The second contributes two
+failure factors times p.
+
+00:01:24.642 --> 00:01:27.570
+The last contributes
+three failure factors.
+
+00:01:27.570 --> 00:01:30.541
+Count successes
+and failures separately.
+
+00:01:33.300 --> 00:01:36.417
+We observed two successes
+and six failures.
+
+00:01:36.417 --> 00:01:38.370
+The likelihood is p squared
+
+00:01:38.370 --> 00:01:41.460
+times one minus p to the sixth power.
+
+00:01:41.460 --> 00:01:43.818
+What would happen to the estimate
+
+00:01:43.818 --> 00:01:46.987
+if we simply dropped the last test?
+
+00:01:53.050 --> 00:01:57.157
+Dropping three failures would
+make success look more likely.
+
+00:01:57.157 --> 00:01:59.509
+Let's find out by how much.
+
+00:01:59.509 --> 00:02:01.307
+Take the natural log.
+
+00:02:01.307 --> 00:02:03.562
+We have twice the log of p
+
+00:02:03.562 --> 00:02:07.217
+plus six times the log of one minus p.
+
+00:02:09.950 --> 00:02:11.996
+Differentiate. The first term
+
+00:02:11.996 --> 00:02:13.610
+gives two over p.
+
+00:02:13.610 --> 00:02:16.154
+For the second term, the derivative
+
+00:02:16.154 --> 00:02:18.839
+of one minus p is negative one.
+
+00:02:18.839 --> 00:02:22.638
+So we subtract six
+divided by one minus p.
+
+00:02:25.400 --> 00:02:27.968
+Set the derivative equal to zero.
+
+00:02:27.968 --> 00:02:30.689
+Multiply by p times one minus p.
+
+00:02:30.689 --> 00:02:32.913
+We get twice one minus p,
+
+00:02:32.913 --> 00:02:35.339
+minus six p, equal to zero.
+
+00:02:35.339 --> 00:02:36.959
+Collect terms to obtain
+
+00:02:36.959 --> 00:02:38.513
+two minus eight p,
+
+00:02:38.513 --> 00:02:40.270
+equal to zero.
+
+00:02:42.900 --> 00:02:44.672
+Solve the linear equation
+
+00:02:44.672 --> 00:02:48.855
+for p. We have two divided by eight.
+The root is
+
+00:02:48.855 --> 00:02:51.567
+one quarter. The factor we multiplied
+
+00:02:51.567 --> 00:02:54.828
+by is positive throughout
+the allowed interval.
+
+00:02:54.828 --> 00:02:57.852
+To the left of one quarter
+the derivative
+
+00:02:57.852 --> 00:02:59.943
+is positive. To the right
+
+00:02:59.943 --> 00:03:01.336
+it is negative.
+
+00:03:01.336 --> 00:03:03.061
+That's a maximum.
+
+00:03:05.800 --> 00:03:08.143
+Count the completed tests alone.
+
+00:03:08.143 --> 00:03:10.870
+Two successes in five tries would give
+
+00:03:10.870 --> 00:03:13.951
+two fifths.
+Keeping all the observed tries
+
+00:03:13.951 --> 00:03:16.591
+lowers the estimate to one quarter.
+
+00:03:16.591 --> 00:03:21.155
+Which estimate should we use
+to predict two more failures?
+
+00:03:27.200 --> 00:03:29.303
+We observed all eight tries,
+
+00:03:29.303 --> 00:03:32.497
+so use the estimate
+from the full record.
+
+00:03:32.497 --> 00:03:33.906
+Under that model,
+
+00:03:33.906 --> 00:03:37.155
+the chance that both
+of the next two tries
+
+00:03:37.155 --> 00:03:39.863
+fail is three quarters squared. That's
+
+00:03:39.863 --> 00:03:41.729
+nine divided by sixteen.
+
+00:03:41.729 --> 00:03:45.510
+The unfinished record still
+gave useful information.
+
+00:03:48.250 --> 00:03:51.535
+Imagine that we see
+eight failures in a row
+
+00:03:51.535 --> 00:03:53.698
+and never see a connection.
+
+00:03:53.698 --> 00:03:57.263
+Would the likelihood
+have an interior maximum?
+
+00:04:03.300 --> 00:04:04.671
+Now the likelihood
+
+00:04:04.671 --> 00:04:07.609
+is one minus p to the eighth power.
+
+00:04:07.609 --> 00:04:10.029
+It grows as p approaches zero.
+
+00:04:10.029 --> 00:04:14.331
+Our model excludes zero,
+so there is no maximizing value.
+
+00:04:14.331 --> 00:04:18.526
+Allowing zero would put
+the maximum at that endpoint.

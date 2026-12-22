@@ -1,0 +1,11 @@
+{
+  "name": "engineering-probability-build",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test test_numbers.cjs test_experiments.cjs"
+  },
+  "dependencies": {
+    "katex": "0.19.1"
+  }
+}

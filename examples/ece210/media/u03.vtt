@@ -1,0 +1,156 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:03.840
+Adding a parallel branch
+draws more current.
+
+00:00:03.840 --> 00:00:06.720
+But what if the source
+itself is a voltage divider?
+
+00:00:07.320 --> 00:00:10.120
+Here the supply voltage
+is twelve volts.
+
+00:00:10.640 --> 00:00:13.920
+The two resistors in series
+are each two kilohms.
+
+00:00:14.616 --> 00:00:18.216
+We’ll look into the terminals
+between their junction and ground,
+
+00:00:18.216 --> 00:00:20.237
+first with no load attached.
+
+00:00:23.760 --> 00:00:27.840
+With the output open, the same
+current flows through both resistors.
+
+00:00:28.360 --> 00:00:33.320
+Since their resistances are equal,
+each takes half the supply voltage.
+
+00:00:33.920 --> 00:00:38.320
+So the Thévenin voltage
+is twelve volts times one half,
+
+00:00:38.320 --> 00:00:39.970
+or six volts.
+
+00:00:40.280 --> 00:00:42.280
+To predict what happens under load,
+
+00:00:42.280 --> 00:00:46.440
+we also need the resistance
+seen from those terminals.
+
+00:00:50.265 --> 00:00:54.025
+To find the Thévenin resistance,
+keep the load disconnected
+
+00:00:54.025 --> 00:00:56.736
+and set the independent voltage source
+to zero.
+
+00:00:57.096 --> 00:01:00.696
+A zero volt ideal source
+acts like a wire.
+
+00:01:00.696 --> 00:01:02.696
+Follow that wire down to ground.
+
+00:01:03.056 --> 00:01:06.256
+Now both resistors connect
+the junction to ground,
+
+00:01:06.256 --> 00:01:07.856
+so they’re in parallel.
+
+00:01:08.456 --> 00:01:13.016
+The Thévenin resistance is two kilohms
+in parallel with two kilohms,
+
+00:01:13.016 --> 00:01:14.626
+or one kilohm.
+
+00:01:17.873 --> 00:01:21.073
+Now restore the supply.
+From the load’s point of view,
+
+00:01:21.073 --> 00:01:24.376
+we can replace the whole
+divider with two elements.
+
+00:01:25.056 --> 00:01:26.816
+The first is an ideal source
+
+00:01:26.816 --> 00:01:29.696
+equal to the Thévenin voltage,
+six volts.
+
+00:01:30.056 --> 00:01:33.816
+In series with it goes
+the Thévenin resistance, one kilohm.
+
+00:01:34.370 --> 00:01:37.010
+If we connect a one kilohm load,
+
+00:01:37.010 --> 00:01:39.714
+how much of the six volts will it get?
+
+00:01:43.320 --> 00:01:47.160
+The load and the series resistance
+form a new voltage divider.
+
+00:01:47.942 --> 00:01:50.582
+To find the load’s share
+of the voltage, divide
+
+00:01:50.582 --> 00:01:53.928
+the load resistance
+by the total series resistance.
+
+00:01:54.455 --> 00:01:56.775
+So the load voltage equals six volts
+
+00:01:56.775 --> 00:01:59.895
+times one divided by the sum
+of one and one,
+
+00:01:59.895 --> 00:02:01.545
+or three volts.
+
+00:02:02.031 --> 00:02:05.789
+Just by connecting the load,
+we’ve cut the voltage in half.
+
+00:02:09.312 --> 00:02:12.512
+What if we increase
+the load resistance instead?
+
+00:02:12.512 --> 00:02:15.466
+Start at the point for one kilohm
+and three volts.
+
+00:02:16.004 --> 00:02:19.284
+As we move to the right,
+the load draws less current,
+
+00:02:19.284 --> 00:02:22.497
+so we lose less voltage
+inside the source.
+
+00:02:23.177 --> 00:02:25.455
+As the load resistance
+tends to infinity,
+
+00:02:25.455 --> 00:02:28.217
+the load voltage approaches six volts.
+
+00:02:28.831 --> 00:02:31.311
+Think of a voltmeter as the load.
+
+00:02:31.311 --> 00:02:35.678
+What kind of meter will give us
+the closest reading to six volts?

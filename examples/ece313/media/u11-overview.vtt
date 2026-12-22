@@ -1,0 +1,74 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.604
+A lab measures the length of a part.
+
+00:00:03.604 --> 00:00:05.881
+Every reading includes a calibration
+
+00:00:05.881 --> 00:00:09.547
+offset that stays the same
+throughout the experiment.
+
+00:00:09.547 --> 00:00:13.778
+Each reading also has its own
+fresh measurement noise.
+
+00:00:16.550 --> 00:00:20.954
+The offset has mean zero
+and standard deviation one millimeter.
+
+00:00:20.954 --> 00:00:23.204
+Each fresh error has mean zero
+
+00:00:23.204 --> 00:00:25.799
+and standard deviation
+two millimeters.
+
+00:00:25.799 --> 00:00:29.769
+These sources of error
+are independent and Gaussian.
+
+00:00:32.500 --> 00:00:35.890
+The lab promises
+that by taking enough readings,
+
+00:00:35.890 --> 00:00:39.841
+it can make the chance
+of an average error over two
+
+00:00:39.841 --> 00:00:43.219
+millimeters in magnitude
+as small as we like.
+
+00:00:43.219 --> 00:00:45.650
+Can it keep that promise?
+
+00:00:51.700 --> 00:00:54.283
+We'll plan a sample size and check
+
+00:00:54.283 --> 00:00:57.949
+how a normal approximation
+compares with a guarantee.
+
+00:00:57.949 --> 00:01:01.594
+Then we'll see what joint
+Gaussian assumptions let us
+
+00:01:01.594 --> 00:01:04.673
+conclude about independence
+and prediction.
+
+00:01:07.400 --> 00:01:10.418
+At the end we'll return to the lab.
+
+00:01:10.418 --> 00:01:14.177
+Think about which errors
+can be reduced by averaging,
+
+00:01:14.177 --> 00:01:16.931
+and whether a separate
+reference measurement
+
+00:01:16.931 --> 00:01:19.470
+could tell us something new.

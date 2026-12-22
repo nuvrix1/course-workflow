@@ -1,0 +1,242 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.329
+Two counters each read zero,
+one or two with equal probabilities.
+
+00:00:05.329 --> 00:00:07.447
+Their readings are independent.
+
+00:00:07.447 --> 00:00:10.186
+We'd like to display the sum, X,
+
+00:00:10.186 --> 00:00:13.580
+but the display only goes up to two.
+
+00:00:16.350 --> 00:00:18.144
+The display reports Y.
+
+00:00:18.144 --> 00:00:22.167
+If the sum is zero or one,
+it shows the sum.
+
+00:00:22.167 --> 00:00:25.299
+At two or above, it just shows two.
+
+00:00:25.299 --> 00:00:28.729
+What do you expect to see on average?
+
+00:00:34.800 --> 00:00:36.927
+Each counter has mean one.
+
+00:00:36.927 --> 00:00:39.171
+So the sum has mean two.
+
+00:00:39.171 --> 00:00:43.743
+If we apply the cap to that average,
+we still get two.
+
+00:00:43.743 --> 00:00:47.425
+Can the actual average
+display be that high?
+
+00:00:53.450 --> 00:00:57.941
+It can never read above two,
+and sometimes it reads less.
+
+00:00:57.941 --> 00:01:00.725
+Nothing can balance
+those low readings.
+
+00:01:00.725 --> 00:01:02.462
+The average has to be
+
+00:01:02.462 --> 00:01:04.219
+less than two.
+
+00:01:06.850 --> 00:01:08.896
+Let's build the distribution.
+
+00:01:08.896 --> 00:01:13.534
+Put one counter down the side
+and the other across the top.
+
+00:01:13.534 --> 00:01:16.990
+Independence gives
+each of the nine cells probability
+
+00:01:16.990 --> 00:01:18.700
+one ninth.
+
+00:01:21.050 --> 00:01:23.357
+Start with the uncapped totals.
+
+00:01:23.357 --> 00:01:27.401
+Notice that we have three
+different ways to make two.
+
+00:01:27.401 --> 00:01:30.431
+There are also two ways to make three,
+
+00:01:30.431 --> 00:01:33.051
+and one way to make four.
+
+00:01:35.800 --> 00:01:37.522
+Now run the display.
+
+00:01:37.522 --> 00:01:40.720
+Both threes and the four
+turn into twos.
+
+00:01:40.720 --> 00:01:45.437
+How much probability ends up
+on a displayed value of two?
+
+00:01:51.500 --> 00:01:53.519
+Six cells now show two.
+
+00:01:53.519 --> 00:01:56.055
+Let's read the masses in order.
+
+00:01:56.055 --> 00:01:58.362
+Zero has probability one ninth.
+
+00:01:58.362 --> 00:02:00.629
+One has probability two ninths.
+
+00:02:00.629 --> 00:02:02.726
+A displayed two has probability
+
+00:02:02.726 --> 00:02:05.660
+six ninths.
+Together that's nine ninths,
+
+00:02:05.660 --> 00:02:07.578
+as it should be.
+
+00:02:10.350 --> 00:02:13.539
+Weight each display
+value by its probability.
+
+00:02:13.539 --> 00:02:15.292
+Zero contributes nothing.
+
+00:02:15.292 --> 00:02:18.598
+A reading of one
+contributes two over nine.
+
+00:02:18.598 --> 00:02:23.007
+A reading of two contributes
+twelve over nine. Their sum is
+
+00:02:23.007 --> 00:02:27.397
+fourteen over nine,
+a little above one and a half.
+
+00:02:30.150 --> 00:02:31.923
+For the spread we need
+
+00:02:31.923 --> 00:02:33.384
+the second moment.
+
+00:02:33.384 --> 00:02:34.819
+Keep the probabilities
+
+00:02:34.819 --> 00:02:37.122
+and square each displayed value.
+
+00:02:37.122 --> 00:02:39.075
+The six twos now contribute
+
+00:02:39.075 --> 00:02:41.166
+six times four over nine.
+
+00:02:41.166 --> 00:02:44.523
+Add the contribution
+from the ones and we get
+
+00:02:44.523 --> 00:02:46.621
+twenty six over nine.
+
+00:02:49.350 --> 00:02:54.020
+Subtract the square of the mean
+from the mean of the squares.
+
+00:02:54.020 --> 00:02:55.716
+That's twenty six ninths
+
+00:02:55.716 --> 00:02:58.392
+minus the square of fourteen ninths.
+
+00:02:58.392 --> 00:03:01.377
+With a common denominator,
+we're left with
+
+00:03:01.377 --> 00:03:03.952
+thirty eight over eighty one.
+
+00:03:06.700 --> 00:03:09.304
+We measured the display in counts.
+
+00:03:09.304 --> 00:03:11.908
+The variance is in squared counts.
+
+00:03:11.908 --> 00:03:16.696
+To get back to counts,
+take the square root of the variance.
+
+00:03:16.696 --> 00:03:20.110
+The square root of thirty eight
+goes upstairs.
+
+00:03:20.110 --> 00:03:22.324
+The square root of eighty one
+
+00:03:22.324 --> 00:03:24.559
+is nine. Dividing gives about
+
+00:03:24.559 --> 00:03:27.467
+zero point six eight five counts.
+
+00:03:30.200 --> 00:03:33.101
+Let's check the mean a different way.
+
+00:03:33.101 --> 00:03:36.227
+Put the true sums back into the table.
+
+00:03:36.227 --> 00:03:39.806
+Looking only at cells above two,
+how many counts
+
+00:03:39.806 --> 00:03:43.488
+does the display lose
+across the nine cells?
+
+00:03:49.550 --> 00:03:53.231
+Each three loses one,
+and the four loses two.
+
+00:03:53.231 --> 00:03:57.230
+That's four counts lost
+across nine equally likely cells.
+
+00:03:57.230 --> 00:04:00.653
+We get an average loss
+of four over nine.
+
+00:04:00.653 --> 00:04:03.257
+Subtract that from two. We recover
+
+00:04:03.257 --> 00:04:05.094
+fourteen over nine.
+
+00:04:07.850 --> 00:04:12.443
+You can count output values
+or average over the original cells.
+
+00:04:12.443 --> 00:04:15.581
+Either way,
+apply the cap to each outcome
+
+00:04:15.581 --> 00:04:18.120
+before you take the average.

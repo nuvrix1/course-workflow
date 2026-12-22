@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.985 --> 00:00:03.727
+So far we've used phasors to add
+
+00:00:03.727 --> 00:00:06.380
+two signals at the same frequency.
+
+00:00:06.380 --> 00:00:08.857
+We can use them to solve
+a circuit as well.
+
+00:00:09.398 --> 00:00:11.655
+For a sinusoidal steady state,
+
+00:00:11.655 --> 00:00:14.724
+write v of t
+as the real part of the phasor
+
+00:00:14.724 --> 00:00:17.612
+V times e to the j omega t.
+
+00:00:18.212 --> 00:00:21.572
+The common exponential
+carries the time dependence,
+
+00:00:21.572 --> 00:00:25.732
+so the phasor only has to tell
+us amplitude and phase.
+
+00:00:28.440 --> 00:00:32.600
+Differentiate that exponential and you
+bring down a factor of j omega.
+
+00:00:33.120 --> 00:00:35.200
+So in our capacitor equation,
+
+00:00:35.200 --> 00:00:39.040
+replace the time derivative
+by multiplication by j omega.
+
+00:00:39.480 --> 00:00:41.320
+Collecting the two terms,
+
+00:00:41.320 --> 00:00:43.960
+one plus j omega R C,
+
+00:00:43.960 --> 00:00:48.120
+times the output phasor V,
+equals the input phasor F.
+
+00:00:51.640 --> 00:00:56.120
+Pick the frequency where omega
+times R C equals one.
+
+00:00:56.480 --> 00:00:58.960
+Then the ratio
+of output to input is one
+
+00:00:58.960 --> 00:01:00.480
+over one plus j.
+
+00:01:00.480 --> 00:01:04.240
+The denominator goes one
+unit right and one unit up.
+
+00:01:04.789 --> 00:01:07.337
+Its length is the square root of two,
+
+00:01:07.337 --> 00:01:10.262
+and its angle
+is positive forty five degrees.
+
+00:01:13.480 --> 00:01:17.320
+Taking the reciprocal inverts
+the length and reverses the angle.
+
+00:01:17.943 --> 00:01:22.232
+So the magnitude of the ratio
+is one over the square root of two,
+
+00:01:22.232 --> 00:01:25.470
+and its angle
+is negative forty five degrees.
+
+00:01:25.830 --> 00:01:29.590
+That puts the output peak
+an eighth of a cycle later.
+
+00:01:29.590 --> 00:01:32.070
+Any initial charge
+affects the transient,
+
+00:01:32.070 --> 00:01:34.310
+which we've allowed to die away.

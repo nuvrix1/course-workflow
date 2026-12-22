@@ -1,0 +1,177 @@
+.film .player {
+  position:relative;
+  container-type:inline-size;
+  font:normal 14px/1.15 Arial,sans-serif;
+  color:white;
+  background:white;
+  --panel:#161c18;
+  --choice:#eee;
+  --bar-height:30px;
+  --button-width:40px;
+}
+.film .picture {position:relative; container-type:inline-size}
+.film video {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  max-height:none;
+  cursor:pointer;
+  background:white;
+  -webkit-tap-highlight-color:transparent;
+}
+.film .player:fullscreen {
+  display:grid;
+  place-items:center;
+  background:black;
+}
+.film .player:fullscreen .picture {width:min(100vw,133.33vh)}
+.film .captions {
+  position:absolute;
+  bottom:9.5%;
+  inset-inline:2%;
+  text-align:center;
+  white-space:pre-line;
+  overflow-wrap:anywhere;
+  pointer-events:none;
+  font-size:max(14px,3.4cqw);
+}
+.film .captions span {background:black;color:white}
+.film .playbar {
+  display:flex;
+  align-items:center;
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:var(--bar-height);
+  background:#486d8b;
+}
+.film .playbar button {
+  display:grid;
+  place-items:center;
+  width:var(--button-width);
+  height:var(--bar-height);
+  padding:0;
+  color:white;
+  background:transparent;
+  border:none;
+  border-radius:0;
+  font:inherit;
+}
+.film .playbar button:hover {background:#315575}
+.film .playbar svg {width:17px;height:17px}
+.film .playbar .off svg {opacity:.6}
+.film .playbar .times {
+  display:flex;
+  margin-inline:clamp(2px,2cqw,16px) auto;
+  gap:clamp(4px,calc(4cqw - 10px),20px);
+  font-size:10px;
+  font-variant-numeric:tabular-nums;
+}
+.film .playbar input {
+  position:absolute;
+  z-index:1;
+  appearance:none;
+  inset:0 0 auto;
+  margin:0;
+  padding:0;
+  width:100%;
+  height:17px;
+  transform:translateY(-11px);
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(to right,#494f54 var(--played,0%),#839bb5 var(--played,0%)) center / 100% 5px no-repeat;
+}
+.film .playbar input::-webkit-slider-thumb {
+  appearance:none;
+  width:14px;
+  height:14px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 4px #354658;
+  opacity:var(--thumb,0);
+}
+.film .playbar input::-moz-range-thumb {
+  width:14px;
+  height:14px;
+  border:none;
+  background:white;
+  box-shadow:0 0 4px #354658;
+  opacity:var(--thumb,0);
+}
+.film .playbar input:is(:hover,:focus-visible,:active) {--thumb:1}
+.film .player :focus-visible {outline:2px solid white; outline-offset:-3px; box-shadow:inset 0 0 0 4px #213647}
+@container (width > 600px) {
+  .film .idle .playbar:not(:hover,:has(:focus-visible)) {background:transparent;pointer-events:none}
+  .film .idle .playbar:not(:hover,:has(:focus-visible)) > :not(input) {opacity:0}
+  .film .idle .playbar:not(:hover,:has(:focus-visible)) input {top:100%;pointer-events:auto}
+}
+
+.film .playbar :is(.rate,.cc) {position:relative}
+.film .rate > button {font-size:16px}
+.film .playbar :is(.rate,.cc) > div {
+  position:absolute;
+  z-index:2;
+  bottom:100%;
+  left:50%;
+  transform:translateX(-50%);
+  display:grid;
+  gap:3px;
+  max-height:min(50vh,65cqw);
+  padding-bottom:8px;
+  overflow:auto;
+  font-size:12px;
+}
+.film .playbar div > div button {
+  width:60px;
+  height:29px;
+  border-radius:3px;
+  background:var(--panel);
+}
+.film .playbar .cc div button {width:120px}
+.film .playbar .cc > div {left:auto;right:calc(-1 * var(--button-width));transform:none}
+.film .playbar:has(.pip[hidden],.expand[hidden]) .cc > div {right:0}
+.film .playbar div > div button:hover {background:#415564}
+.film .playbar button[aria-pressed=true] {background:var(--choice);color:#223447}
+.film .player dialog {
+  width:min(440px,100vw - 24px);
+  max-width:none;
+  max-height:calc(100dvh - 24px);
+  padding:18px;
+  margin:auto;
+  border:0;
+  border-radius:4px;
+  color:white;
+  background:var(--panel);
+}
+.film .player dialog[open] {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.film .player dialog::backdrop {background:#0007}
+.film .player dialog label:last-of-type,.film .player dialog div {grid-column:1/-1}
+.film .player dialog div {display:flex;justify-content:flex-end;gap:10px}
+.film .player dialog :is(button,select) {
+  font:inherit;
+  color:#223447;
+  background:var(--choice);
+  border:0;
+  border-radius:3px;
+  padding:8px 15px;
+}
+.film .player dialog select {display:block;width:100%;padding:6px;margin-top:5px}
+.film .player dialog button:hover {background:#c2daf0}
+.film .player dialog :focus-visible {outline-offset:2px;box-shadow:none}
+@media (max-width:360px) {
+  .film .player dialog[open] {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Put the controls below smaller boards so the animations stay unobstructed. */
+@container (max-width:700px) {
+  .film .player:not(:fullscreen) .playbar {position:relative;margin-top:5px}
+  .film .captions {bottom:7%}
+}
+@container (max-width:500px) {
+  .film .playbar {--bar-height:40px;--button-width:clamp(28px,11cqw,40px)}
+  .film .rate > button {font-size:13px}
+}
+@media print {
+  .film .player {display:none}
+}

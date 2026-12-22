@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.046
+Inspect tiles of the same size.
+
+00:00:03.046 --> 00:00:05.989
+On average, each has one tiny flaw.
+
+00:00:05.989 --> 00:00:09.439
+A technician objects
+to a perfectly clean tile.
+
+00:00:09.439 --> 00:00:13.198
+If the flaws land independently
+all over the surface,
+
+00:00:13.198 --> 00:00:16.034
+how surprising is a clean tile?
+
+00:00:21.600 --> 00:00:23.943
+Imagine a hundred small patches.
+
+00:00:23.943 --> 00:00:26.517
+Suppose each independently
+has one flaw
+
+00:00:26.517 --> 00:00:29.703
+with probability one hundredth,
+otherwise none.
+
+00:00:29.703 --> 00:00:34.795
+For a clean tile, every one
+of those patches has to escape.
+
+00:00:37.350 --> 00:00:39.195
+The chance of zero flaws
+
+00:00:39.195 --> 00:00:43.215
+is point nine nine
+raised to the hundredth power, about
+
+00:00:43.215 --> 00:00:44.937
+point three six six.
+
+00:00:44.937 --> 00:00:49.399
+Even with an average of one,
+plenty of tiles escape.
+
+00:00:51.950 --> 00:00:55.376
+Now shrink the patches
+and increase their number,
+
+00:00:55.376 --> 00:00:57.278
+keeping the same average.
+
+00:00:57.278 --> 00:01:00.755
+The binomial count approaches
+a Poisson distribution.
+
+00:01:00.755 --> 00:01:03.926
+Its parameter, lambda,
+is the expected count
+
+00:01:03.926 --> 00:01:06.465
+over the surface we inspect.
+
+00:01:09.000 --> 00:01:13.317
+For a positive mean lambda
+and integer k starting at zero,
+
+00:01:13.317 --> 00:01:15.234
+the probability of k flaws
+
+00:01:15.234 --> 00:01:17.520
+equals e to the negative lambda
+
+00:01:17.520 --> 00:01:19.257
+times lambda to the k
+
+00:01:19.257 --> 00:01:21.427
+divided by k factorial.
+
+00:01:24.000 --> 00:01:25.626
+For a Poisson count,
+
+00:01:25.626 --> 00:01:27.214
+the mean and variance
+
+00:01:27.214 --> 00:01:28.635
+both equal lambda.
+
+00:01:28.635 --> 00:01:31.941
+Double the inspected
+area at the same rate.
+
+00:01:31.941 --> 00:01:36.619
+Both double, while the chance
+of a clean inspection falls.

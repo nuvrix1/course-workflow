@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.983 --> 00:00:04.927
+We've simplified a calculation
+by considering one source at a time.
+
+00:00:04.927 --> 00:00:07.820
+Sometimes we can simplify
+the circuit itself.
+
+00:00:08.340 --> 00:00:10.100
+Suppose a current source sends
+
+00:00:10.100 --> 00:00:13.220
+two milliamps up into the top node.
+
+00:00:13.220 --> 00:00:16.260
+The resistor in parallel
+with it is three kilohms.
+
+00:00:16.789 --> 00:00:18.648
+Look into these two terminals.
+
+00:00:18.648 --> 00:00:22.534
+With nothing connected to them,
+where must the two milliamps go?
+
+00:00:26.560 --> 00:00:29.898
+There's only one way back.
+All the current goes down
+
+00:00:29.898 --> 00:00:33.060
+through the resistor,
+so its upper end is positive.
+
+00:00:33.580 --> 00:00:38.380
+By Ohm's law, the terminal voltage
+is two milliamps times three kilohms,
+
+00:00:38.380 --> 00:00:40.030
+or six volts.
+
+00:00:40.291 --> 00:00:43.009
+We could get that same
+open circuit voltage
+
+00:00:43.009 --> 00:00:47.130
+from a six volt source.
+But what happens when we draw current?
+
+00:00:51.200 --> 00:00:53.680
+Let a load draw one milliamp.
+
+00:00:53.680 --> 00:00:56.240
+That's one milliamp
+less for the resistor.
+
+00:00:56.760 --> 00:00:59.720
+So the resistor current
+is two milliamps
+
+00:00:59.720 --> 00:01:02.600
+minus one milliamp, or one milliamp.
+
+00:01:02.960 --> 00:01:05.760
+Passing that current
+through three kilohms leaves
+
+00:01:05.760 --> 00:01:07.997
+three volts at the terminals.
+
+00:01:07.997 --> 00:01:10.720
+How could a voltage source
+give us the same drop?
+
+00:01:15.049 --> 00:01:18.912
+Put a three kilohm resistor in series
+with the six volt source,
+
+00:01:18.912 --> 00:01:21.214
+with the positive terminal on top.
+
+00:01:21.734 --> 00:01:24.934
+For any load current i,
+the terminal voltage
+
+00:01:24.934 --> 00:01:28.774
+equals six volts minus i
+times three kilohms.
+
+00:01:29.614 --> 00:01:33.854
+With one milliamp flowing out,
+we again get three volts.
+
+00:01:33.854 --> 00:01:36.174
+With no current we get six.
+
+00:01:36.873 --> 00:01:38.735
+That's a source transformation.
+
+00:01:38.735 --> 00:01:42.289
+We keep the same resistance
+and move it from parallel
+
+00:01:42.289 --> 00:01:45.590
+with the current source to series
+with the voltage source.

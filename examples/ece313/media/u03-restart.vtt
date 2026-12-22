@@ -1,0 +1,179 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.120
+A single link succeeds
+independently on each attempt,
+
+00:00:04.120 --> 00:00:07.831
+with the same probability
+p between zero and one.
+
+00:00:07.831 --> 00:00:11.281
+Let T count attempts
+through the first success.
+
+00:00:11.281 --> 00:00:14.536
+If the first try fails,
+what do we know
+
+00:00:14.536 --> 00:00:17.228
+about the rest of the wait?
+
+00:00:23.300 --> 00:00:25.022
+We've spent one try.
+
+00:00:25.022 --> 00:00:29.201
+The number still needed has exactly
+the original distribution.
+
+00:00:29.201 --> 00:00:31.625
+We'll call that fresh wait U.
+
+00:00:31.625 --> 00:00:34.202
+On a success we stop at one.
+
+00:00:34.202 --> 00:00:37.749
+On a failure we stop at one plus U.
+
+00:00:40.500 --> 00:00:45.174
+Write m for the mean wait
+and q for the failure probability.
+
+00:00:45.174 --> 00:00:47.040
+Everyone spends one try.
+
+00:00:47.040 --> 00:00:49.731
+Only the fraction q that failed needs
+
+00:00:49.731 --> 00:00:52.351
+a fresh wait with mean m.
+
+00:00:55.100 --> 00:00:57.929
+Subtract q times m from both sides.
+
+00:00:57.929 --> 00:00:59.549
+The coefficient left on
+
+00:00:59.549 --> 00:01:01.256
+m is one minus q,
+
+00:01:01.256 --> 00:01:03.833
+which is p. The mean wait is
+
+00:01:03.833 --> 00:01:05.582
+one over p.
+
+00:01:08.150 --> 00:01:11.669
+To find the variance
+we need the second moment.
+
+00:01:11.669 --> 00:01:13.042
+Call it a.
+
+00:01:13.042 --> 00:01:15.422
+It's the average of T squared.
+
+00:01:15.422 --> 00:01:18.857
+On the failure branch,
+what terms do you get
+
+00:01:18.857 --> 00:01:22.467
+when you square the total
+number of tries?
+
+00:01:28.500 --> 00:01:30.258
+Square the whole sum.
+
+00:01:30.258 --> 00:01:32.371
+One plus U, all squared,
+
+00:01:32.371 --> 00:01:34.064
+gives one plus twice U
+
+00:01:34.064 --> 00:01:35.497
+plus U squared.
+
+00:01:35.497 --> 00:01:40.057
+The cross term matters because
+we've already spent one try.
+
+00:01:42.800 --> 00:01:46.367
+On the success branch
+the square is just one.
+
+00:01:46.367 --> 00:01:48.377
+So everyone contributes one.
+
+00:01:48.377 --> 00:01:51.125
+Only failures add the remaining terms.
+
+00:01:51.125 --> 00:01:55.694
+The fresh wait has the original
+distribution, so twice U averages
+
+00:01:55.694 --> 00:01:58.832
+to twice the mean,
+and U squared averages
+
+00:01:58.832 --> 00:02:01.299
+to the same second moment.
+
+00:02:04.050 --> 00:02:06.631
+Move q times a to the left.
+
+00:02:06.631 --> 00:02:08.574
+That leaves p times a.
+
+00:02:08.574 --> 00:02:12.150
+Replace m by one over p
+and divide by p.
+
+00:02:12.150 --> 00:02:16.657
+We get p plus twice q,
+all divided by p squared.
+
+00:02:19.400 --> 00:02:21.932
+Subtract the square of the mean.
+
+00:02:21.932 --> 00:02:25.724
+The numerator is now p
+plus twice q minus one.
+
+00:02:25.724 --> 00:02:27.800
+Since p plus q is one,
+
+00:02:27.800 --> 00:02:29.593
+only q remains.
+
+00:02:32.250 --> 00:02:34.758
+For a target of several successes,
+
+00:02:34.758 --> 00:02:37.623
+start a new wait after each success.
+
+00:02:37.623 --> 00:02:40.326
+Independent trials
+give independent waits.
+
+00:02:40.326 --> 00:02:43.002
+Add their means and their variances.
+
+00:02:43.002 --> 00:02:46.459
+Would you also add
+the standard deviations?
+
+00:02:52.500 --> 00:02:55.986
+Take the square root after
+adding the variances.
+
+00:02:55.986 --> 00:02:58.632
+For four successes
+the standard deviation
+
+00:02:58.632 --> 00:03:02.682
+doubles, while the mean
+grows by a factor of four.
+
+00:03:02.682 --> 00:03:07.036
+As p tends to one,
+the wait becomes nearly fixed.

@@ -1,0 +1,71 @@
+WEBVTT
+
+00:00:01.064 --> 00:00:04.176
+For switched circuits we'll
+often know the initial state
+
+00:00:04.176 --> 00:00:07.774
+and want to follow what
+happens from time zero onward.
+
+00:00:08.134 --> 00:00:10.134
+Use the one sided transform.
+
+00:00:10.134 --> 00:00:14.614
+X plus of s equals the integral
+from zero minus to infinity
+
+00:00:14.614 --> 00:00:18.934
+of x of t times e to the minus s t,
+d t.
+
+00:00:19.694 --> 00:00:23.774
+Starting just before zero includes
+any impulse right at the switch.
+
+00:00:27.200 --> 00:00:29.760
+Take a step delayed by two seconds.
+
+00:00:29.760 --> 00:00:34.560
+Our input x of t
+equals the unit step of t minus two.
+
+00:00:35.160 --> 00:00:38.920
+It contributes nothing before
+time two, then stays at one.
+
+00:00:39.600 --> 00:00:42.240
+That changes the lower limit.
+
+00:00:42.240 --> 00:00:45.600
+The transform is the integral
+from two to infinity
+
+00:00:45.600 --> 00:00:48.000
+of e to the minus s t, d t.
+
+00:00:51.485 --> 00:00:54.950
+To make the exponential
+die away at infinity,
+
+00:00:54.950 --> 00:00:58.324
+we need the real part
+of s to be greater than zero.
+
+00:00:58.924 --> 00:01:02.044
+The antiderivative
+is negative e to the minus s
+
+00:01:02.044 --> 00:01:04.124
+t divided by s.
+
+00:01:04.124 --> 00:01:06.764
+Subtract its value at two from zero.
+
+00:01:07.124 --> 00:01:11.524
+So X plus of s equals
+e to the minus two s divided by s.
+
+00:01:11.524 --> 00:01:14.724
+The delay gives us
+that exponential factor.

@@ -1,0 +1,1683 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convolution and signed overlap · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u11">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u11">Unit 11</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Convolution and signed overlap</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How does a system remember earlier inputs?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-start.mp4" poster="../assets/boards/u11-start-start.webp" aria-label="How does a system remember earlier inputs?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.067 --&gt; 00:00:04.881
+We just used a frequency response
+to find a filter&#39;s output.
+
+00:00:04.881 --&gt; 00:00:07.222
+Let&#39;s ask the same question in time.
+
+00:00:07.742 --&gt; 00:00:09.502
+Send in a short pulse.
+
+00:00:09.502 --&gt; 00:00:12.782
+What remains at the output after
+the pulse ends?
+
+00:00:15.382 --&gt; 00:00:20.102
+A capacitor can keep discharging long
+after the source has returned to zero.
+
+00:00:23.609 --&gt; 00:00:26.057
+For a linear time invariant system,
+
+00:00:26.057 --&gt; 00:00:30.110
+we can add the responses to all
+the little pieces of an input.
+
+00:00:30.630 --&gt; 00:00:34.310
+The operation that does
+that is called convolution.
+
+00:00:34.310 --&gt; 00:00:36.070
+At any particular instant,
+
+00:00:36.070 --&gt; 00:00:38.630
+which earlier
+times actually contribute?
+
+00:00:39.174 --&gt; 00:00:43.218
+We&#39;ll start with a response
+that lasts exactly one second.
+
+00:00:43.218 --&gt; 00:00:45.332
+That gives us a window we can follow.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-start-end.webp" width="960" height="720" alt="How does a system remember earlier inputs?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-tests">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22790">
+<button class="seek" type="button" aria-label="Seek to 0:00, A short pulse">0:00</button>
+<div><strong>A short pulse</strong><div class="math">What remains after the pulse ends?</div>
+<p>We just used a frequency response to find a filter&#39;s output. Let&#39;s ask the same question in time. Send in a short pulse. What remains at the output after the pulse ends? A capacitor can keep discharging long after the source has returned to zero.</p></div></li>
+<li data-ms="23440" data-stop="47910">
+<button class="seek" type="button" aria-label="Seek to 0:23, Adding contributions">0:23</button>
+<div><strong>Adding contributions</strong><div class="math">Which earlier times matter?</div>
+<p>For a linear time invariant system, we can add the responses to all the little pieces of an input. The operation that does that is called convolution. At any particular instant, which earlier times actually contribute? We&#39;ll start with a response that lasts exactly one second. That gives us a window we can follow.</p></div></li></ol></details></article>
+<article id="slide-tests" tabindex="-1" data-stage="prelecture" data-title="Linearity and time invariance">
+<h2><span>Linearity and time invariance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-tests.mp4" poster="../assets/boards/u11-tests-start.webp" aria-label="Linearity and time invariance"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.072 --&gt; 00:00:04.238
+Before we add up those
+little pieces of the input,
+
+00:00:04.238 --&gt; 00:00:07.229
+let&#39;s see what we&#39;re
+asking of the system.
+
+00:00:07.749 --&gt; 00:00:10.149
+Send this short pulse through a device
+
+00:00:10.149 --&gt; 00:00:12.869
+that waits one second
+and doubles the height.
+
+00:00:13.229 --&gt; 00:00:15.869
+Its output y of t is twice
+
+00:00:15.869 --&gt; 00:00:18.589
+x evaluated at t minus one.
+
+00:00:18.589 --&gt; 00:00:20.269
+Let&#39;s try two experiments.
+
+00:00:23.480 --&gt; 00:00:27.080
+First, scale the pulse
+by a factor of three.
+
+00:00:27.080 --&gt; 00:00:30.200
+The output also grows
+by a factor of three.
+
+00:00:30.650 --&gt; 00:00:33.360
+More generally, take any two inputs.
+
+00:00:33.360 --&gt; 00:00:37.154
+Multiply the first by a and the second
+by b, then add them.
+
+00:00:37.771 --&gt; 00:00:41.278
+The output is twice the sum
+of a times the first
+
+00:00:41.278 --&gt; 00:00:44.613
+delayed input and b
+times the second delayed input.
+
+00:00:44.973 --&gt; 00:00:49.165
+That&#39;s a times the first
+output plus b times the second output.
+
+00:00:49.165 --&gt; 00:00:51.137
+This is the test for linearity.
+
+00:00:54.960 --&gt; 00:00:57.200
+Next, go back to our original pulse.
+
+00:00:57.200 --&gt; 00:00:59.600
+Start it two seconds later.
+
+00:00:59.600 --&gt; 00:01:02.880
+The output starts
+two seconds later too.
+
+00:01:03.480 --&gt; 00:01:06.120
+For any delay d, the output becomes
+
+00:01:06.120 --&gt; 00:01:10.280
+twice x evaluated at t
+minus one minus d.
+
+00:01:10.280 --&gt; 00:01:13.160
+That&#39;s y evaluated at t minus d.
+
+00:01:13.520 --&gt; 00:01:18.080
+Delaying the input just delays
+the output by the same amount.
+
+00:01:18.080 --&gt; 00:01:20.320
+The system is time invariant.
+
+00:01:24.360 --&gt; 00:01:27.400
+Two other questions
+are worth keeping separate.
+
+00:01:27.400 --&gt; 00:01:29.240
+Do we need a future input?
+
+00:01:29.240 --&gt; 00:01:32.520
+And can a bounded input produce
+an unbounded output?
+
+00:01:35.440 --&gt; 00:01:38.713
+Here we need only
+an input from one second ago.
+
+00:01:38.713 --&gt; 00:01:40.224
+This system is causal.
+
+00:01:41.384 --&gt; 00:01:44.904
+If the absolute value
+of the input never exceeds M,
+
+00:01:44.904 --&gt; 00:01:48.584
+then the absolute value
+of the output never exceeds twice M.
+
+00:01:48.944 --&gt; 00:01:52.224
+That&#39;s bounded input,
+bounded output stability.
+
+00:01:52.224 --&gt; 00:01:55.264
+Now let&#39;s use linearity
+and time invariance
+
+00:01:55.264 --&gt; 00:01:57.424
+to build a response to any waveform.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-tests-end.webp" width="960" height="720" alt="Linearity and time invariance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Linearity and time invariance</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-integral">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="22830">
+<button class="seek" type="button" aria-label="Seek to 0:00, One input pulse">0:00</button>
+<div><strong>One input pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2x(t-1)</annotation></semantics></math></span></div>
+<p>Before we add up those little pieces of the input, let&#39;s see what we&#39;re asking of the system. Send this short pulse through a device that waits one second and doubles the height. Its output y of t is twice x evaluated at t minus one. Let&#39;s try two experiments.</p></div></li>
+<li data-ms="23480" data-stop="54310">
+<button class="seek" type="button" aria-label="Seek to 0:23, Scale and add">0:23</button>
+<div><strong>Scale and add</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mo stretchy="false">[</mo><mi>a</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mi>b</mi><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2[a x_1(t-1)+b x_2(t-1)]</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>=</mo><mi>a</mi><msub><mi>y</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mi>b</mi><msub><mi>y</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle =a y_1(t)+b y_2(t)</annotation></semantics></math></span></div>
+<p>First, scale the pulse by a factor of three. The output also grows by a factor of three. More generally, take any two inputs. Multiply the first by a and the second by b, then add them. The output is twice the sum of a times the first delayed input and b times the second delayed input. That&#39;s a times the first output plus b times the second output. This is the test for linearity.</p></div></li>
+<li data-ms="54960" data-stop="83310">
+<button class="seek" type="button" aria-label="Seek to 0:54, Delay the input">0:54</button>
+<div><strong>Delay the input</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo><mo>=</mo><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2x(t-1-d)=y(t-d)</annotation></semantics></math></span></div>
+<p>Next, go back to our original pulse. Start it two seconds later. The output starts two seconds later too. For any delay d, the output becomes twice x evaluated at t minus one minus d. That&#39;s y evaluated at t minus d. Delaying the input just delays the output by the same amount. The system is time invariant.</p></div></li>
+<li data-ms="83960" data-stop="120790">
+<button class="seek" type="button" aria-label="Seek to 1:23, What can affect the output?">1:23</button>
+<div><strong>What can affect the output?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>M</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |x(t)|\le M</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>2</mn><mi>M</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |y(t)|\le 2M</annotation></semantics></math></span></div>
+<p>Two other questions are worth keeping separate. Do we need a future input? And can a bounded input produce an unbounded output? Here we need only an input from one second ago. This system is causal. If the absolute value of the input never exceeds M, then the absolute value of the output never exceeds twice M. That&#39;s bounded input, bounded output stability. Now let&#39;s use linearity and time invariance to build a response to any waveform.</p></div></li></ol></details></article>
+<article id="slide-integral" tabindex="-1" data-stage="prelecture" data-title="The convolution integral">
+<h2><span>The convolution integral</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-integral.mp4" poster="../assets/boards/u11-integral-start.webp" aria-label="The convolution integral"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.720
+Imagine cutting
+this input into very narrow strips.
+
+00:00:04.720 --&gt; 00:00:07.120
+Pick one at a time we&#39;ll call tau.
+
+00:00:07.480 --&gt; 00:00:11.160
+Its height is x of tau
+and its width is delta tau.
+
+00:00:11.160 --&gt; 00:00:15.160
+Its area is approximately
+x of tau times delta tau.
+
+00:00:15.909 --&gt; 00:00:18.829
+As we make the strip narrower,
+we can treat it
+
+00:00:18.829 --&gt; 00:00:21.652
+as an impulse with that same area.
+
+00:00:25.080 --&gt; 00:00:29.000
+Call the response
+to a unit impulse at zero, h of t.
+
+00:00:29.000 --&gt; 00:00:31.160
+Here that response lasts one second.
+
+00:00:31.600 --&gt; 00:00:34.080
+Our strip arrives at tau.
+
+00:00:34.080 --&gt; 00:00:37.200
+Time invariance shifts
+the response by tau,
+
+00:00:37.200 --&gt; 00:00:39.840
+and linearity scales it by the area.
+
+00:00:40.360 --&gt; 00:00:43.000
+So this strip
+contributes approximately
+
+00:00:43.000 --&gt; 00:00:45.960
+x of tau times h evaluated at t
+
+00:00:45.960 --&gt; 00:00:48.520
+minus tau, times delta tau.
+
+00:00:52.280 --&gt; 00:00:56.600
+Hold the observation time t fixed. Add
+the contributions from all the strips
+
+00:00:56.600 --&gt; 00:00:59.080
+and let their widths approach zero.
+
+00:00:59.760 --&gt; 00:01:01.440
+The sum becomes an integral.
+
+00:01:01.440 --&gt; 00:01:05.600
+Y of t equals the integral
+from negative infinity
+
+00:01:05.600 --&gt; 00:01:09.280
+to infinity of x of tau
+times h evaluated
+
+00:01:09.280 --&gt; 00:01:11.600
+at t minus tau, d tau.
+
+00:01:12.120 --&gt; 00:01:14.200
+This is the convolution integral.
+
+00:01:14.200 --&gt; 00:01:17.126
+We&#39;re integrating
+over the input time tau.
+
+00:01:17.126 --&gt; 00:01:19.960
+Which of those
+input times can actually contribute?
+
+00:01:24.240 --&gt; 00:01:26.800
+Here h is one for the first second
+
+00:01:26.800 --&gt; 00:01:29.600
+after an impulse and zero elsewhere.
+
+00:01:30.120 --&gt; 00:01:34.040
+The time since our strip
+arrived is t minus tau.
+
+00:01:34.040 --&gt; 00:01:37.000
+We need zero to be
+less than t minus tau,
+
+00:01:37.000 --&gt; 00:01:39.880
+and t minus tau to be less than one.
+
+00:01:40.240 --&gt; 00:01:41.770
+Solve for tau.
+
+00:01:41.770 --&gt; 00:01:45.370
+It must be greater than t
+minus one and less than t.
+
+00:01:45.970 --&gt; 00:01:48.210
+So our output is the signed area
+
+00:01:48.210 --&gt; 00:01:51.090
+of the input over just
+the last second.
+
+00:01:51.090 --&gt; 00:01:55.010
+Let&#39;s try a signal with both
+positive and negative parts.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-integral-end.webp" width="960" height="720" alt="The convolution integral" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>The convolution integral</b></span>
+<a class="prev" href="#slide-tests">Prev</a>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="24430">
+<button class="seek" type="button" aria-label="Seek to 0:00, One short piece">0:00</button>
+<div><strong>One short piece</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi></mrow><mtext> </mtext><mo>≈</mo><mi>x</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathrm{area}\ \approx x(\tau)\,\Delta\tau</annotation></semantics></math></span></div>
+<p>Imagine cutting this input into very narrow strips. Pick one at a time we&#39;ll call tau. Its height is x of tau and its width is delta tau. Its area is approximately x of tau times delta tau. As we make the strip narrower, we can treat it as an impulse with that same area.</p></div></li>
+<li data-ms="25080" data-stop="51390">
+<button class="seek" type="button" aria-label="Seek to 0:25, Response to one strip">0:25</button>
+<div><strong>Response to one strip</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Δ</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(\tau)\,h(t-\tau)\,\Delta\tau</annotation></semantics></math></span></div>
+<p>Call the response to a unit impulse at zero, h of t. Here that response lasts one second. Our strip arrives at tau. Time invariance shifts the response by tau, and linearity scales it by the area. So this strip contributes approximately x of tau times h evaluated at t minus tau, times delta tau.</p></div></li>
+<li data-ms="52040" data-stop="83350">
+<button class="seek" type="button" aria-label="Seek to 0:52, Add the contributions">0:52</button>
+<div><strong>Add the contributions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_{-\infty}^{\infty}\;x(\tau)h(t-\tau)\,d\tau</annotation></semantics></math></span></div>
+<p>Hold the observation time t fixed. Add the contributions from all the strips and let their widths approach zero. The sum becomes an integral. Y of t equals the integral from negative infinity to infinity of x of tau times h evaluated at t minus tau, d tau. This is the convolution integral. We&#39;re integrating over the input time tau. Which of those input times can actually contribute?</p></div></li>
+<li data-ms="84000" data-stop="118390">
+<button class="seek" type="button" aria-label="Seek to 1:24, The last second of input">1:24</button>
+<div><strong>The last second of input</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0&lt;t-\tau&lt;1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t-1&lt;\tau&lt;t</annotation></semantics></math></span></div>
+<p>Here h is one for the first second after an impulse and zero elsewhere. The time since our strip arrived is t minus tau. We need zero to be less than t minus tau, and t minus tau to be less than one. Solve for tau. It must be greater than t minus one and less than t. So our output is the signed area of the input over just the last second. Let&#39;s try a signal with both positive and negative parts.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Integration limits for convolution">
+<h2><span>Integration limits for convolution</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-overview.mp4" poster="../assets/boards/u11-overview-start.webp" aria-label="Integration limits for convolution"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.083 --&gt; 00:00:04.123
+In convolution,
+we can often predict the sign
+
+00:00:04.123 --&gt; 00:00:06.898
+of an integral just
+by looking at the overlap.
+
+00:00:07.424 --&gt; 00:00:11.104
+Our signal, f,
+is plus one from zero to one,
+
+00:00:11.104 --&gt; 00:00:13.242
+then minus one from two to three.
+
+00:00:13.602 --&gt; 00:00:17.363
+It&#39;s zero everywhere else,
+including the gap from one to two.
+
+00:00:20.120 --&gt; 00:00:21.960
+Keep that signal fixed.
+
+00:00:21.960 --&gt; 00:00:25.240
+Flip a pulse that runs
+from zero to one second
+
+00:00:25.240 --&gt; 00:00:27.303
+so its right edge is at zero.
+
+00:00:27.823 --&gt; 00:00:30.543
+Now slide the pulse
+until its right edge
+
+00:00:30.543 --&gt; 00:00:32.703
+reaches the output time, t.
+
+00:00:33.303 --&gt; 00:00:36.103
+Inside this window,
+tau is greater than t
+
+00:00:36.103 --&gt; 00:00:38.423
+minus one and less than t.
+
+00:00:41.666 --&gt; 00:00:45.761
+Let&#39;s move the right edge
+to t equals two and a half.
+
+00:00:46.383 --&gt; 00:00:50.483
+The left edge is one second
+earlier, at one and a half.
+
+00:00:50.843 --&gt; 00:00:54.176
+The pulse is positive inside
+and zero outside.
+
+00:00:54.176 --&gt; 00:00:56.843
+What sign will the integral
+of the product have?
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-overview-end.webp" width="960" height="720" alt="Integration limits for convolution" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Integration limits for convolution</b></span>
+<a class="prev" href="#slide-integral">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="19470">
+<button class="seek" type="button" aria-label="Seek to 0:00, A signal with two signs">0:00</button>
+<div><strong>A signal with two signs</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>f</mi><mo>=</mo><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f=+1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>then </mtext><mi>f</mi><mo>=</mo><mo>−</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{then }f=-1</annotation></semantics></math></span></div>
+<p>In convolution, we can often predict the sign of an integral just by looking at the overlap. Our signal, f, is plus one from zero to one, then minus one from two to three. It&#39;s zero everywhere else, including the gap from one to two.</p></div></li>
+<li data-ms="20120" data-stop="40830">
+<button class="seek" type="button" aria-label="Seek to 0:20, A one-second window">0:20</button>
+<div><strong>A one-second window</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t-1&lt;\tau&lt;t</annotation></semantics></math></span></div>
+<p>Keep that signal fixed. Flip a pulse that runs from zero to one second so its right edge is at zero. Now slide the pulse until its right edge reaches the output time, t. Inside this window, tau is greater than t minus one and less than t.</p></div></li>
+<li data-ms="41480" data-stop="59830">
+<button class="seek" type="button" aria-label="Seek to 0:41, Predicting the sign">0:41</button>
+<div><strong>Predicting the sign</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>=</mo><mn>2.5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t=2.5</annotation></semantics></math></span></div>
+<p>Let&#39;s move the right edge to t equals two and a half. The left edge is one second earlier, at one and a half. The pulse is positive inside and zero outside. What sign will the integral of the product have?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-2">The signal is +1 on (0, 1), −1 on (2, 3) and zero elsewhere. A positive pulse spans (1.25, 2.25). What sign does the integral of their product have?</legend>
+<img class="figure" src="../assets/figures/u11-question-2.svg" alt="Signal of height +1 from 0 to 1 and −1 from 2 to 3. The highlighted window extends from 1.25 to 2.25." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>Positive</span></label>
+<template data-error="0">The left edge is already past 1, where the positive region ends.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Zero</span></label>
+<template data-error="1">Only part of the window falls in the gap. Look at its right edge.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Negative</span></label>
+<template data-error="2">The product is negative from 2 to 2.25 and zero everywhere else.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Draw the pulse boundaries on the fixed signal and inspect the overlap inside them.<div class="reviews"><a href="u11.html?at=41.48#slide-1">0:41 · Predicting the sign</a>
+<a href="u11.html#topic-1">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>Negative</b>The product is negative from 2 to 2.25 and zero everywhere else.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Negative</b> The product is negative from 2 to 2.25 and zero everywhere else.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Convolution as signed area">
+<h2><span>Convolution as signed area</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11.mp4" poster="../assets/boards/u11-start.webp" aria-label="Convolution as signed area"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.040
+What happens when the same
+window covers both signs at once?
+
+00:00:05.040 --&gt; 00:00:06.400
+Let&#39;s close the gap.
+
+00:00:06.920 --&gt; 00:00:10.360
+Now x is plus one from zero to one.
+
+00:00:11.005 --&gt; 00:00:14.422
+It drops straight
+to minus one from one to two.
+
+00:00:15.022 --&gt; 00:00:17.982
+Outside those two seconds, x is zero.
+
+00:00:21.680 --&gt; 00:00:23.600
+Our second signal, h,
+
+00:00:23.600 --&gt; 00:00:27.200
+is one from zero to one
+and zero everywhere else.
+
+00:00:27.880 --&gt; 00:00:31.640
+After flipping and shifting,
+the pulse is one where tau
+
+00:00:31.640 --&gt; 00:00:34.920
+is greater than t minus one
+and less than t.
+
+00:00:35.280 --&gt; 00:00:39.200
+Inside those limits we&#39;re
+multiplying x by one,
+
+00:00:39.200 --&gt; 00:00:43.200
+so the convolution is just
+the signed area inside the window.
+
+00:00:46.440 --&gt; 00:00:49.000
+Slide the right edge to half a second.
+
+00:00:49.000 --&gt; 00:00:52.200
+Only half a second
+of positive signal is inside.
+
+00:00:52.960 --&gt; 00:00:55.360
+So y at one half
+
+00:00:55.360 --&gt; 00:00:58.320
+equals positive one times one half,
+
+00:00:58.320 --&gt; 00:00:59.970
+or one half.
+
+00:01:00.802 --&gt; 00:01:05.250
+What will happen when the right edge
+reaches one and a half seconds?
+
+00:01:08.920 --&gt; 00:01:11.400
+As the window moves past one second,
+
+00:01:11.400 --&gt; 00:01:15.080
+each new strip of negative area
+replaces a positive strip.
+
+00:01:15.730 --&gt; 00:01:17.570
+At one and a half seconds,
+
+00:01:17.570 --&gt; 00:01:20.854
+the window covers half
+a second of each sign.
+
+00:01:21.214 --&gt; 00:01:25.934
+So y at one and a half
+equals one half minus one half,
+
+00:01:25.934 --&gt; 00:01:27.464
+which is zero.
+
+00:01:30.760 --&gt; 00:01:32.520
+Slide one more second.
+
+00:01:32.520 --&gt; 00:01:36.120
+Now only half a second
+of the negative pulse remains inside.
+
+00:01:36.640 --&gt; 00:01:40.880
+So y at two and a half
+equals minus one times one half,
+
+00:01:40.880 --&gt; 00:01:42.400
+or minus one half.
+
+00:01:42.930 --&gt; 00:01:45.170
+How much farther must the window move
+
+00:01:45.170 --&gt; 00:01:47.700
+before the overlap
+disappears altogether?
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-end.webp" width="960" height="720" alt="Convolution as signed area" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Convolution as signed area</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="20550">
+<button class="seek" type="button" aria-label="Seek to 0:00, Adjacent pulses">0:00</button>
+<div><strong>Adjacent pulses</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo>=</mo><mo>+</mo><mn>1</mn><mtext> on </mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x=+1\text{ on }(0,1)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo>=</mo><mo>−</mo><mn>1</mn><mtext> on </mtext><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x=-1\text{ on }(1,2)</annotation></semantics></math></span></div>
+<p>What happens when the same window covers both signs at once? Let&#39;s close the gap. Now x is plus one from zero to one. It drops straight to minus one from one to two. Outside those two seconds, x is zero.</p></div></li>
+<li data-ms="21200" data-stop="45630">
+<button class="seek" type="button" aria-label="Seek to 0:21, Convolution as signed area">0:21</button>
+<div><strong>Convolution as signed area</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo>=</mo><mn>1</mn><mtext> on </mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h=1\text{ on }(0,1)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t-1&lt;\tau&lt;t</annotation></semantics></math></span></div>
+<p>Our second signal, h, is one from zero to one and zero everywhere else. After flipping and shifting, the pulse is one where tau is greater than t minus one and less than t. Inside those limits we&#39;re multiplying x by one, so the convolution is just the signed area inside the window.</p></div></li>
+<li data-ms="46280" data-stop="68110">
+<button class="seek" type="button" aria-label="Seek to 0:46, The first half second">0:46</button>
+<div><strong>The first half second</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(0.5)=(+1)(0.5)=0.5</annotation></semantics></math></span></div>
+<p>Slide the right edge to half a second. Only half a second of positive signal is inside. So y at one half equals positive one times one half, or one half. What will happen when the right edge reaches one and a half seconds?</p></div></li>
+<li data-ms="68760" data-stop="89950">
+<button class="seek" type="button" aria-label="Seek to 1:08, Crossing the sign change">1:08</button>
+<div><strong>Crossing the sign change</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mn>1.5</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn><mo>−</mo><mn>0.5</mn><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(1.5)=0.5-0.5=0</annotation></semantics></math></span></div>
+<p>As the window moves past one second, each new strip of negative area replaces a positive strip. At one and a half seconds, the window covers half a second of each sign. So y at one and a half equals one half minus one half, which is zero.</p></div></li>
+<li data-ms="90600" data-stop="110150">
+<button class="seek" type="button" aria-label="Seek to 1:30, The last half second of overlap">1:30</button>
+<div><strong>The last half second of overlap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mn>2.5</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(2.5)=(-1)(0.5)=-0.5</annotation></semantics></math></span></div>
+<p>Slide one more second. Now only half a second of the negative pulse remains inside. So y at two and a half equals minus one times one half, or minus one half. How much farther must the window move before the overlap disappears altogether?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">A signal is +1 from 0 to 1 and −1 from 1 to 2. A unit-height window covers 0.5 to 1.5. What is the signed area inside the window?</legend>
+<img class="figure" src="../assets/figures/u11-question-4.svg" alt="Signal of height +1 until 1 and −1 after 1. The highlighted window extends from 0.5 to 1.5." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>0</span></label>
+<template data-error="0">The two halves contribute +0.5 and −0.5. Their sum is zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>1</span></label>
+<template data-error="1">Adding the magnitudes gives 1. The part below the axis contributes a negative area.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>−1</span></label>
+<template data-error="2">Only the right half of the window lies below the axis.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Split the window at the sign change and write the area of each piece with its sign.<div class="reviews"><a href="u11.html?at=68.76#slide-3">1:08 · Crossing the sign change</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>0</b>The two halves contribute +0.5 and −0.5. Their sum is zero.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0</b> The two halves contribute +0.5 and −0.5. Their sum is zero.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-pieces">Next</a></nav></article>
+<article id="slide-pieces" tabindex="-1" data-stage="prelecture" data-title="Piecewise convolution">
+<h2><span>Piecewise convolution</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-pieces.mp4" poster="../assets/boards/u11-pieces-start.webp" aria-label="Piecewise convolution"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.480
+We&#39;ve calculated individual
+samples of a convolution.
+
+00:00:04.480 --&gt; 00:00:08.800
+Let&#39;s connect them by finding where
+the rule for the overlap changes.
+
+00:00:09.328 --&gt; 00:00:11.939
+Our signal is positive one from zero
+
+00:00:11.939 --&gt; 00:00:14.802
+to one and negative one
+from one to two.
+
+00:00:15.322 --&gt; 00:00:18.442
+The unit height window
+covers tau greater than t
+
+00:00:18.442 --&gt; 00:00:20.842
+minus one and less than t.
+
+00:00:20.842 --&gt; 00:00:22.922
+Watch when an edge crosses a jump.
+
+00:00:25.640 --&gt; 00:00:28.440
+Before time zero there&#39;s no overlap.
+
+00:00:28.440 --&gt; 00:00:31.880
+For t between zero and one,
+including the endpoints,
+
+00:00:31.880 --&gt; 00:00:33.960
+only the positive pulse contributes.
+
+00:00:34.400 --&gt; 00:00:38.000
+Its covered width is t
+and its height is one.
+
+00:00:38.000 --&gt; 00:00:40.160
+So y of t equals t.
+
+00:00:43.606 --&gt; 00:00:46.458
+Now take t from one through two.
+
+00:00:46.458 --&gt; 00:00:49.223
+Every step to the right
+loses some positive area
+
+00:00:49.223 --&gt; 00:00:51.815
+and gains the same
+amount of negative area.
+
+00:00:52.815 --&gt; 00:00:55.375
+The positive width is two minus t.
+
+00:00:55.375 --&gt; 00:00:57.695
+The negative width is t minus one.
+
+00:00:58.215 --&gt; 00:01:03.015
+So y of t is two minus t,
+less the quantity t minus one.
+
+00:01:03.015 --&gt; 00:01:05.335
+That simplifies to three minus two t.
+
+00:01:09.080 --&gt; 00:01:13.160
+For t from two through three,
+only the negative pulse remains.
+
+00:01:13.160 --&gt; 00:01:15.640
+Its covered width is three minus t.
+
+00:01:16.160 --&gt; 00:01:18.000
+Multiply by negative one.
+
+00:01:18.000 --&gt; 00:01:21.920
+We get y of t
+equals the negative of three minus t,
+
+00:01:21.920 --&gt; 00:01:23.520
+or t minus three.
+
+00:01:23.880 --&gt; 00:01:28.040
+At three we&#39;re back to zero,
+and the pulses never overlap again.
+
+00:01:31.440 --&gt; 00:01:32.960
+Join the three pieces.
+
+00:01:32.960 --&gt; 00:01:36.560
+First the area grows
+by one unit per second.
+
+00:01:37.240 --&gt; 00:01:42.200
+Then it falls by two units per second
+because both edges work against us.
+
+00:01:42.642 --&gt; 00:01:45.350
+Finally it rises
+by one unit per second
+
+00:01:45.350 --&gt; 00:01:47.402
+as the negative area disappears.
+
+00:01:47.402 --&gt; 00:01:50.521
+That change of slope
+is a check on each formula.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-pieces-end.webp" width="960" height="720" alt="Piecewise convolution" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Piecewise convolution</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="24990">
+<button class="seek" type="button" aria-label="Seek to 0:00, Where does the formula change?">0:00</button>
+<div><strong>Where does the formula change?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t-1&lt;\tau&lt;t</annotation></semantics></math></span></div>
+<p>We&#39;ve calculated individual samples of a convolution. Let&#39;s connect them by finding where the rule for the overlap changes. Our signal is positive one from zero to one and negative one from one to two. The unit height window covers tau greater than t minus one and less than t. Watch when an edge crosses a jump.</p></div></li>
+<li data-ms="25640" data-stop="42870">
+<button class="seek" type="button" aria-label="Seek to 0:25, Enter the positive pulse">0:25</button>
+<div><strong>Enter the positive pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0\leq t\leq1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=t</annotation></semantics></math></span></div>
+<p>Before time zero there&#39;s no overlap. For t between zero and one, including the endpoints, only the positive pulse contributes. Its covered width is t and its height is one. So y of t equals t.</p></div></li>
+<li data-ms="43520" data-stop="68190">
+<button class="seek" type="button" aria-label="Seek to 0:43, Trade positive area for negative">0:43</button>
+<div><strong>Trade positive area for negative</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>1</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 1\leq t\leq 2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mo>−</mo><mn>2</mn><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=(2-t)-(t-1)=3-2t</annotation></semantics></math></span></div>
+<p>Now take t from one through two. Every step to the right loses some positive area and gains the same amount of negative area. The positive width is two minus t. The negative width is t minus one. So y of t is two minus t, less the quantity t minus one. That simplifies to three minus two t.</p></div></li>
+<li data-ms="68840" data-stop="90790">
+<button class="seek" type="button" aria-label="Seek to 1:08, Leave the negative pulse">1:08</button>
+<div><strong>Leave the negative pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\leq t\leq 3</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>t</mi><mo>−</mo><mn>3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=-(3-t)=t-3</annotation></semantics></math></span></div>
+<p>For t from two through three, only the negative pulse remains. Its covered width is three minus t. Multiply by negative one. We get y of t equals the negative of three minus t, or t minus three. At three we&#39;re back to zero, and the pulses never overlap again.</p></div></li>
+<li data-ms="91440" data-stop="113390">
+<button class="seek" type="button" aria-label="Seek to 1:31, Check the slopes">1:31</button>
+<div><strong>Check the slopes</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Slope</mtext><mspace width="1em"/><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Slope}\quad +1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to -2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to +1</annotation></semantics></math></span></div>
+<p>Join the three pieces. First the area grows by one unit per second. Then it falls by two units per second because both edges work against us. Finally it rises by one unit per second as the negative area disappears. That change of slope is a check on each formula.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-probe">A unit-height window straddles a jump from +1 to −1. Now slide it to the left at one unit per second. While the edges stay on opposite sides of the jump, how fast does the signed area inside the window change?</legend>
+<img class="figure" src="../assets/figures/u11-question-probe.svg" alt="Signal of height +1 until 1 and −1 after 1. The window moves left with one edge on each side of the jump." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It increases by 2 units per second.</span></label>
+<template data-error="0">The left edge adds positive area at one unit per second. Removing negative area on the right adds another unit per second. Together they increase the total by two units per second.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It increases by 1 unit per second.</span></label>
+<template data-error="1">One edge accounts for this much. The strip leaving through the other edge changes the area too.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It decreases by 2 units per second.</span></label>
+<template data-error="2">Sliding to the right would replace positive area with negative area. The arrow now points left.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Which strip enters at the left edge? What happens to the total when a strip of negative area leaves at the right edge?<div class="reviews"><a href="u11.html?at=43.52#slide-pieces">0:43 · Trade positive area for negative</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>It increases by 2 units per second.</b>The left edge adds positive area at one unit per second. Removing negative area on the right adds another unit per second. Together they increase the total by two units per second.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It increases by 2 units per second.</b> The left edge adds positive area at one unit per second. Removing negative area on the right adds another unit per second. Together they increase the total by two units per second.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-pieces">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Cancellation of signed areas">
+<h2><span>Cancellation of signed areas</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-summary.mp4" poster="../assets/boards/u11-summary-start.webp" aria-label="Cancellation of signed areas"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.360
+Equal lengths canceled
+because the two heights
+
+00:00:03.360 --&gt; 00:00:07.280
+had equal magnitudes.
+What if we double the negative height?
+
+00:00:07.834 --&gt; 00:00:11.434
+Keep the signal at plus one
+from zero to one,
+
+00:00:11.434 --&gt; 00:00:14.332
+then make it minus two
+from one to two.
+
+00:00:17.720 --&gt; 00:00:22.520
+Put the same unit-height window back
+over half a second of each pulse.
+
+00:00:23.280 --&gt; 00:00:26.240
+The signed area is one half times one,
+
+00:00:26.240 --&gt; 00:00:28.400
+plus one half times minus two,
+
+00:00:28.400 --&gt; 00:00:30.050
+or minus one half.
+
+00:00:30.940 --&gt; 00:00:35.621
+Which way should we slide the window
+to bring that sum back to zero?
+
+00:00:39.286 --&gt; 00:00:43.386
+We need more positive area,
+so slide the window to the left.
+
+00:00:44.259 --&gt; 00:00:47.059
+Since the negative pulse
+is twice as tall,
+
+00:00:47.059 --&gt; 00:00:49.382
+it needs only half as much width.
+
+00:00:50.502 --&gt; 00:00:54.262
+Two thirds times one,
+plus one third times minus two,
+
+00:00:54.262 --&gt; 00:00:55.912
+equals zero.
+
+00:00:56.262 --&gt; 00:00:58.647
+It&#39;s the areas that have to balance.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-summary-end.webp" width="960" height="720" alt="Cancellation of signed areas" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>Cancellation of signed areas</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-step">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="17070">
+<button class="seek" type="button" aria-label="Seek to 0:00, Changing one height">0:00</button>
+<div><strong>Changing one height</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mn>1</mn><mtext> on </mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +1\text{ on }(0,1)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>2</mn><mtext> on </mtext><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -2\text{ on }(1,2)</annotation></semantics></math></span></div>
+<p>Equal lengths canceled because the two heights had equal magnitudes. What if we double the negative height? Keep the signal at plus one from zero to one, then make it minus two from one to two.</p></div></li>
+<li data-ms="17720" data-stop="38190">
+<button class="seek" type="button" aria-label="Seek to 0:17, Equal widths">0:17</button>
+<div><strong>Equal widths</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tfrac12(1)+\tfrac12(-2)=-\tfrac12</annotation></semantics></math></span></div>
+<p>Put the same unit-height window back over half a second of each pulse. The signed area is one half times one, plus one half times minus two, or minus one half. Which way should we slide the window to bring that sum back to zero?</p></div></li>
+<li data-ms="38840" data-stop="61270">
+<button class="seek" type="button" aria-label="Seek to 0:38, Balancing the areas">0:38</button>
+<div><strong>Balancing the areas</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tfrac23(1)+\tfrac13(-2)=0</annotation></semantics></math></span></div>
+<p>We need more positive area, so slide the window to the left. Since the negative pulse is twice as tall, it needs only half as much width. Two thirds times one, plus one third times minus two, equals zero. It&#39;s the areas that have to balance.</p></div></li></ol></details></article>
+<article id="slide-step" tabindex="-1" data-stage="prelecture" data-title="Convolution with a unit step">
+<h2><span>Convolution with a unit step</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-step.mp4" poster="../assets/boards/u11-step-start.webp" aria-label="Convolution with a unit step"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.485
+A moving window forgets whatever
+leaves through the back edge.
+
+00:00:04.485 --&gt; 00:00:09.040
+What if the impulse response
+is a unit step that never turns off?
+
+00:00:09.560 --&gt; 00:00:12.760
+In the convolution,
+the step of t minus tau
+
+00:00:12.760 --&gt; 00:00:15.640
+equals one when tau is less than t.
+
+00:00:16.171 --&gt; 00:00:19.927
+Now the window reaches all
+the way back into the past.
+
+00:00:23.626 --&gt; 00:00:27.090
+So the output at time
+t is the integral
+
+00:00:27.090 --&gt; 00:00:30.468
+from minus infinity
+to t of x of tau, d tau.
+
+00:00:30.908 --&gt; 00:00:33.468
+Use a triangular
+input that starts at zero,
+
+00:00:33.468 --&gt; 00:00:38.268
+reaches height two at one second
+and returns to zero at two seconds.
+
+00:00:39.094 --&gt; 00:00:43.196
+How much area have we accumulated
+at the peak of the triangle?
+
+00:00:47.120 --&gt; 00:00:50.880
+By one second we&#39;ve collected
+the left half of the triangle.
+
+00:00:51.400 --&gt; 00:00:55.640
+The output at one equals one half
+times the base of one
+
+00:00:55.640 --&gt; 00:00:57.960
+times the height of two, or one.
+
+00:00:58.480 --&gt; 00:01:01.760
+The input starts falling,
+but it&#39;s still positive.
+
+00:01:01.760 --&gt; 00:01:04.640
+Does the accumulated
+area start falling too?
+
+00:01:08.560 --&gt; 00:01:10.080
+It keeps increasing.
+
+00:01:10.080 --&gt; 00:01:12.880
+The right half adds
+one more unit of area.
+
+00:01:13.492 --&gt; 00:01:15.591
+So y of t equals two
+
+00:01:15.591 --&gt; 00:01:18.277
+for t greater than or equal to two.
+
+00:01:18.877 --&gt; 00:01:22.157
+After that the input is zero,
+and the integral
+
+00:01:22.157 --&gt; 00:01:23.917
+holds the value it has reached.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-step-end.webp" width="960" height="720" alt="Convolution with a unit step" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>Convolution with a unit step</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="22630">
+<button class="seek" type="button" aria-label="Seek to 0:00, Remove the trailing edge">0:00</button>
+<div><strong>Remove the trailing edge</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle u(t-\tau)=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (\tau&lt;t)</annotation></semantics></math></span></div>
+<p>A moving window forgets whatever leaves through the back edge. What if the impulse response is a unit step that never turns off? In the convolution, the step of t minus tau equals one when tau is less than t. Now the window reaches all the way back into the past.</p></div></li>
+<li data-ms="23280" data-stop="46470">
+<button class="seek" type="button" aria-label="Seek to 0:23, Collect everything so far">0:23</button>
+<div><strong>Collect everything so far</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi>t</mi></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_{-\infty}^t\;x(\tau)\,d\tau</annotation></semantics></math></span></div>
+<p>So the output at time t is the integral from minus infinity to t of x of tau, d tau. Use a triangular input that starts at zero, reaches height two at one second and returns to zero at two seconds. How much area have we accumulated at the peak of the triangle?</p></div></li>
+<li data-ms="47120" data-stop="67910">
+<button class="seek" type="button" aria-label="Seek to 0:47, At the peak">0:47</button>
+<div><strong>At the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>1</mn><mo>×</mo><mn>2</mn><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(1)=\frac12\times1\times2=1</annotation></semantics></math></span></div>
+<p>By one second we&#39;ve collected the left half of the triangle. The output at one equals one half times the base of one times the height of two, or one. The input starts falling, but it&#39;s still positive. Does the accumulated area start falling too?</p></div></li>
+<li data-ms="68560" data-stop="86790">
+<button class="seek" type="button" aria-label="Seek to 1:08, After the pulse">1:08</button>
+<div><strong>After the pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (t\geq2)</annotation></semantics></math></span></div>
+<p>It keeps increasing. The right half adds one more unit of area. So y of t equals two for t greater than or equal to two. After that the input is zero, and the integral holds the value it has reached.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Overlap and signed area">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-recap.mp4" poster="../assets/boards/u11-recap-start.webp" aria-label="Overlap and signed area"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:02.420
+At a particular time t,
+
+00:00:02.420 --&gt; 00:00:05.920
+the convolution is the integral
+from minus infinity to infinity
+
+00:00:05.920 --&gt; 00:00:10.400
+of x of tau times h of t
+minus tau, d tau.
+
+00:00:11.000 --&gt; 00:00:14.120
+Reflect the impulse response,
+shift it to t,
+
+00:00:14.120 --&gt; 00:00:16.360
+and look where both
+factors are nonzero.
+
+00:00:17.120 --&gt; 00:00:20.000
+The output is the signed
+area of their product,
+
+00:00:20.000 --&gt; 00:00:22.880
+so the positive and negative pieces
+can cancel.
+
+00:00:26.427 --&gt; 00:00:28.162
+To get the entire graph,
+
+00:00:28.162 --&gt; 00:00:32.239
+mark the times when an edge
+reaches a corner or a jump.
+
+00:00:32.684 --&gt; 00:00:36.493
+Between those times use a single
+set of integration limits.
+
+00:00:36.493 --&gt; 00:00:39.455
+Check the neighboring answers
+where the pieces meet.
+
+00:00:40.055 --&gt; 00:00:43.975
+For the unit step the only
+moving limit is the upper one.
+
+00:00:43.975 --&gt; 00:00:46.855
+We keep all the area
+accumulated so far.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-recap-end.webp" width="960" height="720" alt="Overlap and signed area" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-step">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="25430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Convolution at one instant">0:00</button>
+<div><strong>Convolution at one instant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_{-\infty}^{\infty}\;x(\tau)h(t-\tau)\,d\tau</annotation></semantics></math></span></div>
+<p>At a particular time t, the convolution is the integral from minus infinity to infinity of x of tau times h of t minus tau, d tau. Reflect the impulse response, shift it to t, and look where both factors are nonzero. The output is the signed area of their product, so the positive and negative pieces can cancel.</p></div></li>
+<li data-ms="26080" data-stop="49830">
+<button class="seek" type="button" aria-label="Seek to 0:26, From samples to a graph">0:26</button>
+<div><strong>From samples to a graph</strong><div class="math">Mark each change of overlap</div>
+<p>To get the entire graph, mark the times when an edge reaches a corner or a jump. Between those times use a single set of integration limits. Check the neighboring answers where the pieces meet. For the unit step the only moving limit is the upper one. We keep all the area accumulated so far.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Unequal heights">
+<h2><span>Unequal heights</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A signal is +1 from 0 to 1, −2 from 1 to 2, and zero elsewhere. A unit-height window covers 0.5 to 1.5.</p><img class="figure" src="../assets/figures/cp11.svg" alt="The signal is +1 between 0 and 1, then −2 between 1 and 2. The unit-height window below spans 0.5 to 1.5 on the same horizontal scale." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-1">1) What is the signed area inside the window?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0</span></label>
+<template data-error="0">The two patches have equal widths, but the negative patch is twice as tall.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>−0.5</span></label>
+<template data-error="1">The positive half contributes +0.5 and the negative half contributes −1.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+0.5</span></label>
+<template data-error="2">The negative patch contributes more area in magnitude, so the sum lies below zero.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which pieces of the signed area enter your sum?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Label the width and height of each rectangle cut out by the window.<div class="reviews"><a href="u11.html?at=21.2#slide-3">0:21 · Convolution as signed area</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>−0.5</b>The positive half contributes +0.5 and the negative half contributes −1.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>−0.5</b> The positive half contributes +0.5 and the negative half contributes −1.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-2">2) Which small shift of the window brings the signed area closer to zero?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>To the right</span></label>
+<template data-error="0">Moving right replaces some positive area with more negative area.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>To the left</span></label>
+<template data-error="1">Moving left increases the positive overlap and reduces the negative overlap. Both changes raise the sum toward zero.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Imagine sliding the window a little. Compare the strip that enters with the strip that leaves.<div class="reviews"><a href="u11.html?at=68.76#slide-3">1:08 · Crossing the sign change</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>To the left</b>Moving left increases the positive overlap and reduces the negative overlap. Both changes raise the sum toward zero.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>To the left</b> Moving left increases the positive overlap and reduces the negative overlap. Both changes raise the sum toward zero.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Unequal heights</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Two rectangles of unequal duration">
+<h2><span>Two rectangles of unequal duration</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)</annotation></semantics></math></span> has height 2 on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t)</annotation></semantics></math></span> has height 1 on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math></span>. Both are zero elsewhere. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>∗</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">y=x*h</annotation></semantics></math></span> denote convolution.</p><img class="figure" src="../assets/figures/cp11-2.svg" alt="The input rectangle has height two and width three. The impulse response has height one and width one. Both start at zero." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) Which description fits the center of the output?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>A single sharp peak</span></label>
+<template data-error="0">A single peak occurs for two equal widths. The narrower interval can travel here without losing overlap.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>A flat top from 1 to 3</span></label>
+<template data-error="1">The interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t-1,t)</annotation></semantics></math></span> fits inside <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math></span> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math></span>. The overlap width remains one there.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>A flat top from 0 to 3</span></label>
+<template data-error="2">It takes one time unit for the leading edge to bring the entire short interval inside.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How long can the short pulse fit completely inside the longer pulse?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Write the moving support of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t-\tau)</annotation></semantics></math></span> and compare it with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span>.<div class="reviews"><a href="u11.html?at=43.52#slide-pieces">0:43 · Trade positive area for negative</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>A flat top from 1 to 3</b>The interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t-1,t)</annotation></semantics></math></span> fits inside <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math></span> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math></span>. The overlap width remains one there.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>A flat top from 1 to 3</b> The interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(t-1,t)</annotation></semantics></math></span> fits inside <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,3)</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math></span> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t=3</annotation></semantics></math></span>. The overlap width remains one there.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="0.5" data-tolerance="0.0025">
+<fieldset><legend id="p-check-2-2">2) Evaluate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>3.75</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(3.75)</annotation></semantics></math></span> in the same time units.</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Intersect <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2.75</mn><mo separator="true">,</mo><mn>3.75</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2.75,3.75)</annotation></semantics></math></span> with the support of the input.<div class="reviews"><a href="u11.html?at=68.84#slide-pieces">1:08 · Leave the negative pulse</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>0.5</b>Only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2.75</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2.75,3)</annotation></semantics></math></span> contributes. The height product is 2, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">y=2(0.25)=0.5</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.5</b> Only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2.75</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2.75,3)</annotation></semantics></math></span> contributes. The height product is 2, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">y=2(0.25)=0.5</annotation></semantics></math></span>.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Two rectangles of unequal duration</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="An integrator and a negative pulse">
+<h2><span>An integrator and a negative pulse</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A system has impulse response <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u(t)</annotation></semantics></math></span>. Its input is +2 on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1)</annotation></semantics></math></span>, zero on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math></span>, −1 on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(2,5)</annotation></semantics></math></span>, and zero otherwise.</p><img class="figure" src="../assets/figures/cp11-3.svg" alt="Input of height two from zero to one, then zero until time two, then negative one from two to five." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-3-1">1) What is happening to the output at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">t=1.5</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It is zero.</span></label>
+<template data-error="0">The input is zero then, but the earlier positive area remains.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It is constant at 2.</span></label>
+<template data-error="1">The positive pulse contributed area two. During the zero interval no further area is added, so the output stays there.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It is decreasing.</span></label>
+<template data-error="2">The decrease starts only when the input turns negative.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which property of the input tells you the slope of the output?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Count all the signed area up to the observation time.<div class="reviews"><a href="u11.html?at=23.28#slide-step">0:23 · Collect everything so far</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>It is constant at 2.</b>The positive pulse contributed area two. During the zero interval no further area is added, so the output stays there.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It is constant at 2.</b> The positive pulse contributed area two. During the zero interval no further area is added, so the output stays there.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="-1" data-tolerance="0.005">
+<fieldset><legend id="p-check-3-2">2) What constant output remains after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">t=5</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Compare the product of height and width for each nonzero piece.<div class="reviews"><a href="u11.html?at=68.56#slide-step">1:08 · After the pulse</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>-1</b>The two areas are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(1)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-1(3)</annotation></semantics></math></span>. Their sum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>, which remains after the input stops.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-1</b> The two areas are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(1)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-1(3)</annotation></semantics></math></span>. Their sum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>, which remains after the input stops.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>An integrator and a negative pulse</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Convolution of left-sided signals">
+<h2><span>Convolution of left-sided signals</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-worked.mp4" poster="../assets/boards/u11-worked-start.webp" aria-label="Convolution of left-sided signals"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.120 --&gt; 00:00:03.440
+Let&#39;s find the convolution
+of two signals
+
+00:00:03.440 --&gt; 00:00:06.000
+that extend indefinitely to the left.
+
+00:00:06.527 --&gt; 00:00:10.790
+The input x of t
+is the unit step of one minus t.
+
+00:00:10.790 --&gt; 00:00:13.715
+It&#39;s one before time one,
+and zero afterward.
+
+00:00:14.239 --&gt; 00:00:17.765
+The impulse response
+h of t is e to the t
+
+00:00:17.765 --&gt; 00:00:20.143
+times the unit step of negative t.
+
+00:00:20.143 --&gt; 00:00:22.111
+The exponential ends at zero.
+
+00:00:25.783 --&gt; 00:00:29.636
+The key is to look at both
+factors as functions of tau.
+
+00:00:29.636 --&gt; 00:00:32.964
+The input is already
+in the orientation we need.
+
+00:00:33.571 --&gt; 00:00:36.777
+Replace the argument
+of h by t minus tau.
+
+00:00:36.777 --&gt; 00:00:41.216
+Now h of t minus tau
+equals e to the power t minus tau,
+
+00:00:41.216 --&gt; 00:00:43.847
+times the step of tau minus t.
+
+00:00:44.447 --&gt; 00:00:47.327
+Which way does this new
+exponential extend?
+
+00:00:51.240 --&gt; 00:00:53.800
+The reflected step turns on when
+
+00:00:53.800 --&gt; 00:00:56.200
+tau is greater than or equal to t.
+
+00:00:56.200 --&gt; 00:00:58.920
+Now the exponential
+extends to the right.
+
+00:00:59.542 --&gt; 00:01:03.643
+The input is present for tau
+less than or equal to one.
+
+00:01:04.003 --&gt; 00:01:08.083
+Both factors survive only
+in the interval from t to one.
+
+00:01:08.083 --&gt; 00:01:10.963
+If t exceeds one,
+this interval is empty.
+
+00:01:14.584 --&gt; 00:01:16.608
+For t less than one,
+
+00:01:16.608 --&gt; 00:01:19.827
+y of t is the integral from t to one
+
+00:01:19.827 --&gt; 00:01:23.138
+of e to the power t minus tau, d tau.
+
+00:01:23.818 --&gt; 00:01:27.898
+The integration variable is tau,
+so t is a constant.
+
+00:01:27.898 --&gt; 00:01:31.818
+An antiderivative is negative e
+to the power t minus tau.
+
+00:01:35.599 --&gt; 00:01:38.855
+At the upper endpoint
+we have negative e to the power
+
+00:01:38.855 --&gt; 00:01:40.436
+t minus one.
+
+00:01:40.436 --&gt; 00:01:43.134
+At the lower endpoint
+we have negative one.
+
+00:01:43.814 --&gt; 00:01:46.054
+Subtracting that lower value gives
+
+00:01:46.054 --&gt; 00:01:50.934
+y of t equals one
+minus e to the power t minus one,
+
+00:01:50.934 --&gt; 00:01:52.614
+for t less than one.
+
+00:01:56.182 --&gt; 00:01:58.713
+At t equals one the endpoints meet.
+
+00:01:58.713 --&gt; 00:02:02.640
+From then on there&#39;s no area,
+so the output is zero
+
+00:02:02.640 --&gt; 00:02:05.083
+for t greater than or equal to one.
+
+00:02:05.763 --&gt; 00:02:09.463
+Check the other piece as t
+approaches one from the left.
+
+00:02:09.463 --&gt; 00:02:12.963
+The exponential approaches one
+and the difference goes to zero.
+
+00:02:13.486 --&gt; 00:02:16.741
+The two pieces meet just
+where the overlap disappears.
+</template>
+</div>
+<img class="board" src="../assets/boards/u11-worked-end.webp" width="960" height="720" alt="Convolution of left-sided signals" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="24870">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two signals with left tails">0:00</button>
+<div><strong>Two signals with left tails</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=u(1-t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mi>t</mi></msup><mi>u</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=e^t u(-t)</annotation></semantics></math></span></div>
+<p>Let&#39;s find the convolution of two signals that extend indefinitely to the left. The input x of t is the unit step of one minus t. It&#39;s one before time one, and zero afterward. The impulse response h of t is e to the t times the unit step of negative t. The exponential ends at zero.</p></div></li>
+<li data-ms="25520" data-stop="50590">
+<button class="seek" type="button" aria-label="Seek to 0:25, Reflect and shift">0:25</button>
+<div><strong>Reflect and shift</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mi>t</mi><mo>−</mo><mi>τ</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>τ</mi><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t-\tau)=e^{t-\tau}u(\tau-t)</annotation></semantics></math></span></div>
+<p>The key is to look at both factors as functions of tau. The input is already in the orientation we need. Replace the argument of h by t minus tau. Now h of t minus tau equals e to the power t minus tau, times the step of tau minus t. Which way does this new exponential extend?</p></div></li>
+<li data-ms="51240" data-stop="73750">
+<button class="seek" type="button" aria-label="Seek to 0:51, Locate the overlap">0:51</button>
+<div><strong>Locate the overlap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>≥</mo><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau\geq t</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>≤</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau\leq1</annotation></semantics></math></span></div>
+<p>The reflected step turns on when tau is greater than or equal to t. Now the exponential extends to the right. The input is present for tau less than or equal to one. Both factors survive only in the interval from t to one. If t exceeds one, this interval is empty.</p></div></li>
+<li data-ms="74400" data-stop="94670">
+<button class="seek" type="button" aria-label="Seek to 1:14, Evaluate within the overlap">1:14</button>
+<div><strong>Evaluate within the overlap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t&lt;1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mi>t</mi><mn>1</mn></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mi>t</mi><mo>−</mo><mi>τ</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_t^1\;e^{t-\tau}\,d\tau</annotation></semantics></math></span></div>
+<p>For t less than one, y of t is the integral from t to one of e to the power t minus tau, d tau. The integration variable is tau, so t is a constant. An antiderivative is negative e to the power t minus tau.</p></div></li>
+<li data-ms="95320" data-stop="115270">
+<button class="seek" type="button" aria-label="Seek to 1:35, Subtract the endpoint values">1:35</button>
+<div><strong>Subtract the endpoint values</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=1-e^{t-1}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t&lt;1</annotation></semantics></math></span></div>
+<p>At the upper endpoint we have negative e to the power t minus one. At the lower endpoint we have negative one. Subtracting that lower value gives y of t equals one minus e to the power t minus one, for t less than one.</p></div></li>
+<li data-ms="115920" data-stop="139830">
+<button class="seek" type="button" aria-label="Seek to 1:55, When the interval disappears">1:55</button>
+<div><strong>When the interval disappears</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 1</annotation></semantics></math></span></div>
+<p>At t equals one the endpoints meet. From then on there&#39;s no area, so the output is zero for t greater than or equal to one. Check the other piece as t approaches one from the left. The exponential approaches one and the difference goes to zero. The two pieces meet just where the overlap disappears.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Find overlap when the pulse covers a ramp">
+<h2><span>Find overlap when the pulse covers a ramp</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">The input is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x(t)=t</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;t&lt;2</annotation></semantics></math></span> and zero elsewhere. The impulse response is one for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;t&lt;1</annotation></semantics></math></span> and zero elsewhere. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>∗</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">y=x*h</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/u11-question-guided.svg" alt="The input rises linearly from zero to 2 in two seconds. The impulse response is a unit pulse from zero to one second." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-1">1) Which interval supplies the nonzero integrand for a given <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∩</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)\cap(t-1,t)</annotation></semantics></math></span></span></label>
+<template data-error="0">Reflection and translation give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t-1&lt;\tau&lt;t</annotation></semantics></math></span>. The input also requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\tau&lt;2</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∩</mo><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)\cap(t,t+1)</annotation></semantics></math></span></span></label>
+<template data-error="1">The right endpoint of the reflected window is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>, not <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t+1</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∩</mo><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)\cap(0,1)</annotation></semantics></math></span></span></label>
+<template data-error="2">Both original supports alone omit the shift by the observation time.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Solve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;t-\tau&lt;1</annotation></semantics></math></span> for the integration variable <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>τ</mi></mrow><annotation encoding="application/x-tex">\tau</annotation></semantics></math></span>.<div class="reviews"><a href="u11.html?at=21.2#slide-3">0:21 · Convolution as signed area</a>
+<a href="u11.html#topic-2">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∩</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)\cap(t-1,t)</annotation></semantics></math></span></b>Reflection and translation give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t-1&lt;\tau&lt;t</annotation></semantics></math></span>. The input also requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\tau&lt;2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mo>∩</mo><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,2)\cap(t-1,t)</annotation></semantics></math></span></b> Reflection and translation give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">t-1&lt;\tau&lt;t</annotation></semantics></math></span>. The input also requires <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>τ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\tau&lt;2</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="0.125" data-tolerance="0.001">
+<fieldset><legend id="p-step-2">2) At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">t=0.5</annotation></semantics></math></span>, calculate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(t)</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Only the beginning of the ramp is covered. Use the triangular area.<div class="reviews"><a href="u11.html?at=25.64#slide-pieces">0:25 · Enter the positive pulse</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>0.125</b>The interval is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0.5)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>0.5</mn></msubsup><mi>τ</mi><mtext> </mtext><mi>d</mi><mi>τ</mi><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">\int_0^{0.5}\tau\,d\tau=0.125</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.125</b> The interval is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0.5)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mn>0</mn><mn>0.5</mn></msubsup><mi>τ</mi><mtext> </mtext><mi>d</mi><mi>τ</mi><mo>=</mo><mn>0.125</mn></mrow><annotation encoding="application/x-tex">\int_0^{0.5}\tau\,d\tau=0.125</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-3">3) Now find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>1.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(1.5)</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Both ends of the window now lie inside the ramp. Average the endpoint heights and multiply by the width.<div class="reviews"><a href="u11.html?at=43.52#slide-pieces">0:43 · Trade positive area for negative</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>1</b>The width is one. The mean height of the straight segment is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(0.5+1.5)/2=1</annotation></semantics></math></span>, giving area one.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1</b> The width is one. The mean height of the straight segment is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0.5</mn><mo>+</mo><mn>1.5</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(0.5+1.5)/2=1</annotation></semantics></math></span>, giving area one.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="0.875" data-tolerance="0.004375">
+<fieldset><legend id="p-step-4">4) Find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mn>2.5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(2.5)</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>The ramp stops before the window’s right edge. Use the earlier endpoint.<div class="reviews"><a href="u11.html?at=68.84#slide-pieces">1:08 · Leave the negative pulse</a>
+<a href="u11.html#topic-3">Unit 11 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>0.875</b>Integrate from 1.5 to 2. The area is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mn>1.5</mn><mn>2</mn></msup><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0.875</mn></mrow><annotation encoding="application/x-tex">(2^2-1.5^2)/2=0.875</annotation></semantics></math></span>. At time three the intervals cease to overlap.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.875</b> Integrate from 1.5 to 2. The area is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><msup><mn>1.5</mn><mn>2</mn></msup><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>0.875</mn></mrow><annotation encoding="application/x-tex">(2^2-1.5^2)/2=0.875</annotation></semantics></math></span>. At time three the intervals cease to overlap.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="A delayed window on a ramp">
+<h2><span>A delayed window on a ramp</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="-9.75" data-tolerance="0.01">
+<fieldset><legend id="p-try">Let x(t) = t for 0 &lt; t &lt; 4 and zero elsewhere. Let h(t) = −2 for 1 &lt; t &lt; 3 and zero elsewhere. What is the convolution (x ∗ h)(5.5)?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Solve 1 &lt; 5.5 − τ &lt; 3, then trim the window where the ramp ends. The overlap has a sloping top.</div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>-9.75</b>The moving window covers 2.5 &lt; τ &lt; 4.5. The ramp ends at 4, so integrating −2τ from 2.5 to 4 gives 2.5² − 4² = −9.75.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-9.75</b> The moving window covers 2.5 &lt; τ &lt; 4.5. The ramp ends at 4, so integrating −2τ from 2.5 to 4 gives 2.5² − 4² = −9.75.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>A delayed window on a ramp</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u12.html">Unit 12</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Flip a pulse and slide it">
+<h2><span>Flip a pulse and slide it</span></h2>
+<p>Hold f(τ) fixed. Let g be a unit-height pulse from 0 to 2 s. Reflecting and shifting g gives a moving window from t − 2 to t. Its right edge tracks t.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_{-\infty}^\infty f(\tau)\,g(t-\tau)\,\mathrm{d}\tau</annotation></semantics></math></span></div>
+
+<div data-demonstration="convolution"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Let each overlap contribute its sign">
+<h2><span>Let each overlap contribute its sign</span></h2>
+<p>The fixed signal is +1 from 0 to 2 s, −1 from 2 to 4 s and zero elsewhere. At t = 2 s the window covers only the positive pulse. At t = 4 s it covers only the negative pulse.</p>
+
+<p class="example">At t = 3 s the window covers 1 s of each sign. The two areas cancel, so y(3) = 0 even though the signals overlap.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Read the whole output from changes of slope">
+<h2><span>Read the whole output from changes of slope</span></h2>
+<p>At first contact the overlap has zero width. A new piece of the output begins whenever either edge of the window crosses a discontinuity in f. For piecewise-constant inputs the product has a fixed height on each overlap, so its area changes linearly between these events.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mtext> on </mtext><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>w</mi><mo stretchy="false">)</mo><mtext> and </mtext><mn>0</mn><mtext> elsewhere</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle g(t)=A\ \text{on }(0,w)\text{ and }0\text{ elsewhere}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><msubsup><mo>∫</mo><mrow><mi>t</mi><mo>−</mo><mi>w</mi></mrow><mi>t</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=A\int_{t-w}^t f(\tau)\,\mathrm{d}\tau</annotation></semantics></math></span></div>
+
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Check what the system can do">
+<h2><span>Check what the system can do</span></h2>
+<p>Can you scale and add inputs and get the same combination of outputs? Can you shift an input and get exactly the same shift in the output? These two tests establish linearity and time invariance. Together they let you build an output from delayed and scaled impulse responses.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2x(t-1)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>M</mi><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>2</mn><mi>M</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |x(t)|\le M\ \Rightarrow\ |y(t)|\le 2M</annotation></semantics></math></span></div>
+<p class="example">A delay of one second followed by doubling passes both tests. It is causal because it uses only past input. The bound on its output gives bounded-input, bounded-output stability. An integrator can pass the first two tests yet fail this one. A unit step makes its output grow indefinitely.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>At each time, intersect the moving window with every signed part of the fixed signal. Multiply each overlap width by its product height and add the contributions. A window can straddle positive and negative pieces and yield zero while both pieces are present.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-tests"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-tests-start.webp" alt=""></span><b>Linearity and time invariance</b></a>
+<a href="#slide-integral"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-integral-start.webp" alt=""></span><b>The convolution integral</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-overview-start.webp" alt=""></span><b>Integration limits for convolution</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-start.webp" alt=""></span><b>Convolution as signed area</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-pieces"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-pieces-start.webp" alt=""></span><b>Piecewise convolution</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-summary-start.webp" alt=""></span><b>Cancellation of signed areas</b></a>
+<a href="#slide-step"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-step-start.webp" alt=""></span><b>Convolution with a unit step</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Unequal heights</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Two rectangles of unequal duration</b></a>
+<a href="#check-3"><span>Problem 3</span><b>An integrator and a negative pulse</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Convolution of left-sided signals</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Find overlap when the pulse covers a ramp</b></a>
+<a href="#challenge"><span>Problem 1</span><b>A delayed window on a ramp</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

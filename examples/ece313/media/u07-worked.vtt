@@ -1,0 +1,236 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.524
+A sensor voltage, X, is uniform
+from minus one to three volts.
+
+00:00:05.524 --> 00:00:09.235
+A meter ignores the first
+half volt of magnitude.
+
+00:00:09.235 --> 00:00:12.226
+Above that,
+it reports just the excess,
+
+00:00:12.226 --> 00:00:14.873
+whichever sign the voltage has.
+
+00:00:17.600 --> 00:00:21.095
+At minus one volt
+the meter reads one half.
+
+00:00:21.095 --> 00:00:24.374
+At two volts it reads one and a half.
+
+00:00:24.374 --> 00:00:28.823
+Anywhere between minus one half
+and one half it reads zero.
+
+00:00:28.823 --> 00:00:30.929
+So take the larger of zero
+
+00:00:30.929 --> 00:00:34.242
+and the input magnitude
+minus one half.
+
+00:00:37.000 --> 00:00:38.770
+The input is continuous,
+
+00:00:38.770 --> 00:00:42.067
+so each individual voltage
+has probability zero.
+
+00:00:42.067 --> 00:00:46.856
+Does that also make the probability
+of a zero reading zero?
+
+00:00:52.900 --> 00:00:56.494
+A whole interval of voltages
+produces that reading.
+
+00:00:56.494 --> 00:01:00.106
+Its length is one out
+of a total of four.
+
+00:01:00.106 --> 00:01:01.726
+That's a probability of
+
+00:01:01.726 --> 00:01:05.774
+one quarter, concentrated
+at just one output value.
+
+00:01:08.500 --> 00:01:13.570
+We'll use the cumulative distribution
+to keep track of that point mass.
+
+00:01:13.570 --> 00:01:16.102
+For a negative cutoff it's zero.
+
+00:01:16.102 --> 00:01:18.469
+At a cutoff of zero it jumps
+
+00:01:18.469 --> 00:01:20.459
+up to one quarter.
+
+00:01:23.200 --> 00:01:25.774
+Now take a positive cutoff, y.
+
+00:01:25.774 --> 00:01:27.517
+To read at most y,
+
+00:01:27.517 --> 00:01:30.321
+the input magnitude can be at most y
+
+00:01:30.321 --> 00:01:31.718
+plus one half.
+
+00:01:31.718 --> 00:01:35.612
+What interval of input voltages
+does that describe?
+
+00:01:41.650 --> 00:01:45.049
+Go from minus the quantity
+y plus one half,
+
+00:01:45.049 --> 00:01:47.140
+up to plus that quantity.
+
+00:01:47.140 --> 00:01:51.226
+As we increase y,
+the interval grows on both sides.
+
+00:01:51.226 --> 00:01:54.503
+Watch the left end approach minus one.
+
+00:01:57.250 --> 00:02:02.102
+Until y reaches one half,
+both ends stay inside the input range.
+
+00:02:02.102 --> 00:02:03.509
+The interval length
+
+00:02:03.509 --> 00:02:05.420
+is twice y plus one.
+
+00:02:05.420 --> 00:02:10.457
+Divide that whole length by four
+to get the cumulative probability.
+
+00:02:13.200 --> 00:02:15.075
+Try y equal to one.
+
+00:02:15.075 --> 00:02:19.452
+The proposed interval now starts
+at minus one and a half.
+
+00:02:19.452 --> 00:02:22.765
+Should we include
+that extra half volt?
+
+00:02:28.800 --> 00:02:32.172
+No. The input can't
+go below minus one.
+
+00:02:32.172 --> 00:02:35.715
+For cutoffs above one half,
+hold that end fixed
+
+00:02:35.715 --> 00:02:38.147
+and let the other end grow.
+
+00:02:38.147 --> 00:02:41.643
+The length is now y
+plus one and a half.
+
+00:02:41.643 --> 00:02:44.841
+Divide the entire sum
+by four as before.
+
+00:02:44.841 --> 00:02:48.640
+This works until y
+reaches two and a half.
+
+00:02:51.400 --> 00:02:53.607
+At the changeover, both formulas
+
+00:02:53.607 --> 00:02:55.004
+give one half.
+
+00:02:55.004 --> 00:02:57.475
+At two and a half the cumulative
+
+00:02:57.475 --> 00:02:59.152
+probability reaches one.
+
+00:02:59.152 --> 00:03:02.276
+The meter can't report
+anything larger.
+
+00:03:05.050 --> 00:03:06.479
+Read the slopes.
+
+00:03:06.479 --> 00:03:08.911
+Where both ends move, the density
+
+00:03:08.911 --> 00:03:11.740
+of the continuous part is one half.
+
+00:03:11.740 --> 00:03:15.790
+Where only one end moves,
+it drops to one quarter.
+
+00:03:15.790 --> 00:03:18.284
+Elsewhere that density vanishes.
+
+00:03:21.050 --> 00:03:24.095
+The first rectangle
+has area one quarter.
+
+00:03:24.095 --> 00:03:26.447
+The next has area one half.
+
+00:03:26.447 --> 00:03:29.015
+These add to just three quarters.
+
+00:03:29.015 --> 00:03:31.509
+Where's the missing probability?
+
+00:03:37.550 --> 00:03:39.533
+It's the jump at zero.
+
+00:03:39.533 --> 00:03:42.695
+Put the point mass
+of one quarter back.
+
+00:03:42.695 --> 00:03:45.950
+Add one half
+times a width of one half,
+
+00:03:45.950 --> 00:03:50.111
+then one quarter times a width of two.
+That gives a
+
+00:03:50.111 --> 00:03:51.832
+total of one.
+
+00:03:54.500 --> 00:03:56.094
+For a final check,
+
+00:03:56.094 --> 00:04:00.539
+a reading above one requires
+magnitude above one and a half.
+
+00:04:00.539 --> 00:04:03.588
+Only the positive side
+reaches that far.
+
+00:04:03.588 --> 00:04:07.280
+The probability
+is one and a half over four, or
+
+00:04:07.280 --> 00:04:12.038
+three eighths. Subtract the cumulative
+probability at one from one.
+
+00:04:12.038 --> 00:04:14.397
+We get the same answer.

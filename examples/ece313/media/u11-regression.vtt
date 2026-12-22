@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.694
+Two instruments report
+jointly Gaussian readings.
+
+00:00:03.694 --> 00:00:06.559
+The first reads well above its mean.
+
+00:00:06.559 --> 00:00:10.639
+A tilted cloud suggests
+the second will read high too.
+
+00:00:10.639 --> 00:00:13.916
+How far should we move our prediction?
+
+00:00:19.450 --> 00:00:24.151
+First subtract each mean and divide
+by its own standard deviation.
+
+00:00:24.151 --> 00:00:26.386
+Both spreads now measure one.
+
+00:00:26.386 --> 00:00:29.575
+Imagine a positive correlation
+of six tenths.
+
+00:00:29.575 --> 00:00:33.770
+Slice the cloud two
+standard deviations to the right.
+
+00:00:36.300 --> 00:00:38.310
+Work in standard deviations.
+
+00:00:38.310 --> 00:00:39.864
+When X equals two,
+
+00:00:39.864 --> 00:00:41.713
+the expected value of Y
+
+00:00:41.713 --> 00:00:43.908
+is the correlation times two.
+
+00:00:43.908 --> 00:00:46.788
+Multiply zero point six by two to get
+
+00:00:46.788 --> 00:00:48.185
+one point two.
+
+00:00:48.185 --> 00:00:51.886
+The prediction moves partway
+toward the observation.
+
+00:00:54.450 --> 00:00:55.855
+In original units,
+
+00:00:55.855 --> 00:00:59.064
+the conditional mean
+of Y given X equals x
+
+00:00:59.064 --> 00:01:00.661
+is the mean of Y
+
+00:01:00.661 --> 00:01:05.673
+plus the correlation times the ratio
+of standard deviations, Y over X,
+
+00:01:05.673 --> 00:01:09.175
+times the deviation
+of x from its mean.
+
+00:01:11.750 --> 00:01:15.785
+Both standard deviations must be
+positive in that formula.
+
+00:01:15.785 --> 00:01:20.666
+This best straight line now minimizes
+error among all prediction rules.
+
+00:01:20.666 --> 00:01:23.531
+Why should no curved rule do better?
+
+00:01:23.531 --> 00:01:27.357
+Look at what remains after
+subtracting the line.

@@ -1,0 +1,151 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.785
+Here's the lab density again.
+
+00:00:02.785 --> 00:00:07.159
+The first interval has length one,
+the second length three.
+
+00:00:07.159 --> 00:00:10.954
+With height one quarter,
+what fraction of the readings
+
+00:00:10.954 --> 00:00:13.457
+land in the first interval?
+
+00:00:19.500 --> 00:00:22.536
+One quarter.
+The cumulative distribution rises
+
+00:00:22.536 --> 00:00:26.526
+from zero to a quarter,
+stays there across the gap,
+
+00:00:26.526 --> 00:00:29.841
+and climbs the rest of the way to one.
+
+00:00:29.841 --> 00:00:33.523
+Report this cumulative
+value as the score U.
+
+00:00:36.250 --> 00:00:38.566
+Try a score of one eighth.
+
+00:00:38.566 --> 00:00:41.995
+On the first interval
+the score is the distance
+
+00:00:41.995 --> 00:00:44.491
+from minus two divided by four.
+
+00:00:44.491 --> 00:00:47.596
+So a score at or below an eighth means
+
+00:00:47.596 --> 00:00:51.280
+a reading at or below
+minus one and a half.
+
+00:00:51.280 --> 00:00:55.006
+Half a unit of length
+at density one quarter gives
+
+00:00:55.006 --> 00:00:56.987
+probability one eighth.
+
+00:00:59.750 --> 00:01:04.091
+A whole interval of inputs
+gives a score of one quarter.
+
+00:01:04.091 --> 00:01:07.818
+Does that put
+a point mass at a quarter?
+
+00:01:13.850 --> 00:01:15.716
+No. That entire interval
+
+00:01:15.716 --> 00:01:17.285
+has probability zero.
+
+00:01:17.285 --> 00:01:20.264
+A flat stretch
+in the cumulative distribution
+
+00:01:20.264 --> 00:01:21.797
+uses no probability.
+
+00:01:21.797 --> 00:01:24.200
+The chance of a score at most
+
+00:01:24.200 --> 00:01:27.477
+one quarter is still just one quarter.
+
+00:01:30.250 --> 00:01:32.582
+For inputs from one to four,
+
+00:01:32.582 --> 00:01:35.875
+start with the quarter
+we've already accumulated.
+
+00:01:35.875 --> 00:01:38.379
+Add the distance traveled past one,
+
+00:01:38.379 --> 00:01:39.808
+divided by four.
+
+00:01:39.808 --> 00:01:41.320
+The score reduces to
+
+00:01:41.320 --> 00:01:43.310
+X divided by four.
+
+00:01:46.050 --> 00:01:49.032
+Pick any score u from zero to one.
+
+00:01:49.032 --> 00:01:51.643
+The area accumulated up to that score
+
+00:01:51.643 --> 00:01:53.048
+is u itself.
+
+00:01:53.048 --> 00:01:56.682
+That's the cumulative distribution
+of a uniform variable,
+
+00:01:56.682 --> 00:01:59.743
+even though the input had a gap.
+
+00:02:02.500 --> 00:02:04.843
+We can reverse the construction.
+
+00:02:04.843 --> 00:02:06.970
+Start with a uniform draw.
+
+00:02:06.970 --> 00:02:10.717
+Below a quarter multiply
+by four and subtract two.
+
+00:02:10.717 --> 00:02:13.285
+Above a quarter multiply by four.
+
+00:02:13.285 --> 00:02:17.372
+Which input should we return
+at a quarter exactly?
+
+00:02:23.400 --> 00:02:24.707
+Take the first
+
+00:02:24.707 --> 00:02:28.353
+input where the cumulative
+probability reaches the target.
+
+00:02:28.353 --> 00:02:31.515
+At one quarter
+that input is minus one.
+
+00:02:31.515 --> 00:02:34.611
+The precise choice
+at a single uniform draw
+
+00:02:34.611 --> 00:02:37.474
+won't change the output distribution.

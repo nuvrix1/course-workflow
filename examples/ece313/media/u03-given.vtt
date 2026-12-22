@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.605
+A packet has three bits.
+
+00:00:02.605 --> 00:00:06.943
+Each bit is independently zero
+or one, with equal chances.
+
+00:00:06.943 --> 00:00:10.735
+A monitor tells you there
+is at least one one.
+
+00:00:10.735 --> 00:00:13.318
+Would you still give the first bit
+
+00:00:13.318 --> 00:00:16.046
+an even chance of being one?
+
+00:00:21.600 --> 00:00:24.753
+Start with all eight
+equally likely packets.
+
+00:00:24.753 --> 00:00:28.428
+Cross out the only packet
+the monitor rules out.
+
+00:00:28.428 --> 00:00:32.521
+Seven remain, and four
+of those begin with one.
+
+00:00:34.350 --> 00:00:38.184
+Call the event
+that the first bit is one, A.
+
+00:00:38.184 --> 00:00:40.311
+Call the monitor report B.
+
+00:00:40.311 --> 00:00:42.786
+The probability of A given B is
+
+00:00:42.786 --> 00:00:47.263
+four sevenths. Losing a single
+packet changed the odds.
+
+00:00:49.600 --> 00:00:51.985
+For unequal weights, use mass.
+
+00:00:51.985 --> 00:00:54.970
+Provided the probability
+of B is positive,
+
+00:00:54.970 --> 00:00:58.479
+the probability of A given
+B is the probability
+
+00:00:58.479 --> 00:01:02.630
+of their intersection
+divided by the probability of B.
+
+00:01:05.200 --> 00:01:09.352
+Suppose instead the monitor
+says exactly one bit is one.
+
+00:01:09.352 --> 00:01:11.630
+Which packets survive now?
+
+00:01:17.200 --> 00:01:21.310
+Only three. The lone one
+can sit in any position.
+
+00:01:21.310 --> 00:01:24.226
+The chance it sits first has fallen to
+
+00:01:24.226 --> 00:01:27.673
+one third. The bits were
+generated independently,
+
+00:01:27.673 --> 00:01:30.986
+but knowing a total
+ties them together.

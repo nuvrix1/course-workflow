@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.667
+A receiver must answer
+a deadline question.
+
+00:00:03.667 --> 00:00:08.230
+At time u, how likely is delivery
+to have occurred already?
+
+00:00:08.230 --> 00:00:10.726
+Move the deadline to the right.
+
+00:00:10.726 --> 00:00:14.597
+Could the chance
+of meeting it ever go down?
+
+00:00:20.150 --> 00:00:23.376
+No. Every early delivery
+still qualifies.
+
+00:00:23.376 --> 00:00:27.057
+The cumulative distribution function,
+F sub X at u,
+
+00:00:27.057 --> 00:00:31.439
+is the probability that X
+is less than or equal to u.
+
+00:00:31.439 --> 00:00:35.301
+That includes a delivery
+exactly at the deadline.
+
+00:00:37.850 --> 00:00:40.562
+Consider a delay measured in seconds.
+
+00:00:40.562 --> 00:00:44.822
+Half the packets are spread
+uniformly between zero and two.
+
+00:00:44.822 --> 00:00:47.390
+The rest finish exactly at three.
+
+00:00:47.390 --> 00:00:51.092
+The cumulative probability
+rises steadily to one half.
+
+00:00:51.092 --> 00:00:54.072
+What happens between two and three?
+
+00:00:59.600 --> 00:01:02.393
+No new packets finish in that gap.
+
+00:01:02.393 --> 00:01:05.642
+The graph stays flat
+until a jump at three
+
+00:01:05.642 --> 00:01:08.498
+brings the cumulative
+probability to one.
+
+00:01:08.498 --> 00:01:11.480
+Far to the left the limit is zero.
+
+00:01:11.480 --> 00:01:14.136
+Far to the right it's one.
+
+00:01:16.700 --> 00:01:18.443
+For a less than b,
+
+00:01:18.443 --> 00:01:22.322
+the probability that X
+exceeds a but is at most b
+
+00:01:22.322 --> 00:01:24.176
+equals F sub X at b
+
+00:01:24.176 --> 00:01:26.240
+minus F sub X at a.
+
+00:01:26.240 --> 00:01:30.426
+Subtracting the earlier deadline
+removes its endpoint too.
