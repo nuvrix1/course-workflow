@@ -2,11 +2,30 @@
 
 Build an offline web course from your teaching materials. Start with the problem a learner should solve independently. Work back to a decision they might get wrong and demonstrate how to make it. Write the reasoning once. The compiler produces the outline, narrated boards, captions, transcript links, exercises, submission panels and printable sheets.
 
-The fictional **Lantern Basin** course follows a ferry crew using a water clock. Predict a signal, adjust two valves, interpret a graph and decide whether a departure can be guaranteed. The final unit works through a measurement with incomplete evidence. It includes a counterexample, a second derivation and an interactive test stand.
+## Start with ECE 210
 
-## Try it
+A 2 V sensor reads just 1 V when you connect a meter. What changed? Open [the voltage follower lesson](examples/ece210/pages/u03.html#slide-5) in your local copy. Then [follow the authoring walkthrough](examples/README.md) to turn the circuit into a prediction, a checkpoint and a design decision.
 
-Use Python 3.10 or newer with its standard SQLite module from this directory. Keep output and work folders beside the checkout. No API account, Node build, browser extension or hosting service is needed.
+| Complete offline course | Example to study | Editable Course Workflow pilot |
+|---|---|---|
+| **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Measuring a sensor](examples/pilots/ece210/course.json) |
+| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) |
+
+Download and extract the repository or clone it. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Both complete editions include silent animations, transcripts, interactive diagrams, practice and their own build tools. The pilots adapt one lesson each to the toolkit's JSON format.
+
+To build the ECE 210 pilot, use Python 3.10 or newer with its standard SQLite module from the checkout root. Keep work and output folders beside the checkout.
+
+```sh
+python -B -m courseflow build examples/pilots/ece210 ../sensor --strict
+python -B -m courseflow check ../sensor
+python -B -m courseflow serve ../sensor
+```
+
+Open [the local pilot](http://127.0.0.1:8000/) or the generated `../sensor/index.html`. Try the homework with the follower's current limit. Stop the server with Ctrl+C. The silent build needs no external packages or accounts.
+
+## Try the narration demo
+
+The fictional **Lantern Basin** course follows a ferry crew using a water clock. Predict a signal, adjust two valves, interpret a graph and decide whether a departure can be guaranteed. Use this demo to try optional speech, a second derivation and an interactive test stand.
 
 ```sh
 python -B -m courseflow demo ../basin
@@ -14,7 +33,7 @@ python -B -m courseflow check ../basin
 python -B -m courseflow serve ../basin
 ```
 
-Open [the local course](http://127.0.0.1:8000/) or open the generated `index.html` directly. Use a consistent address for saved work. Stop the server with Ctrl+C. The command above makes a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition**, use one of these routes.
+The commands above make a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition** of Lantern Basin, use one of these routes.
 
 | What you have | How to play or build |
 |---|---|
@@ -40,7 +59,7 @@ python -B -m courseflow route ../workshop corners --details
 python -B -m courseflow build ../workshop ../site
 ```
 
-Edit [the starter](courseflow/examples/starter/course.json) in your new project. Replace its three activity files with your own pilot. Give the project a distinct course ID before using it with learners. For the full example, pass `--template demo` to init. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) needs only spoken ideas, visible lines and their trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multi-part tasks.
+Edit [the starter](courseflow/examples/starter/course.json) in your new project. Replace its three activity files with your own pilot. Give the project a distinct course ID before using it with learners. For Lantern Basin, pass `--template demo` to init. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) needs only spoken ideas, visible lines and their trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multi-part tasks.
 
 | Goal | Guide |
 |---|---|

@@ -1,0 +1,43 @@
+{
+  "title": "An alarm with two states",
+  "solve": 1,
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "switch",
+      "title": "An alarm for at least one light",
+      "parts": [
+        {
+          "id": "on",
+          "prompt": "The tester chooses uniformly from 00, 01, 10 and 11. A one means lit. An alarm switches on whenever at least one lamp is lit. What is the probability that the alarm switches on?",
+          "fields": [
+            {
+              "id": "chance",
+              "type": "choice",
+              "label": "Alarm probability",
+              "choices": {
+                "binary": "1/2",
+                "counts": "2/3",
+                "patterns": "3/4"
+              },
+              "key": "patterns",
+              "errors": {
+                "binary": "The alarm has two states. Do equal numbers of lamp patterns lead to each state?",
+                "counts": "The counts one and two both trigger the alarm. Do the counts zero, one and two carry equal probability?"
+              }
+            }
+          ],
+          "note": "Which patterns did you group together?",
+          "hint": "Make a row for each lamp pattern. Beside it, write whether the alarm switches on.",
+          "review": [
+            {
+              "label": "Trace the middle rows to the counter",
+              "target": "patterns/lamps/group"
+            }
+          ],
+          "solution": "The patterns 01, 10 and 11 all switch on the alarm. Each has probability \\(1/4\\), so their total is \\(3/4\\). Only 00 leaves the alarm off."
+        }
+      ]
+    }
+  ]
+}

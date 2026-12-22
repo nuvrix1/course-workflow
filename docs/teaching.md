@@ -2,6 +2,12 @@
 
 A learner should be able to solve a different problem after the lesson. Decide what would count as evidence before drawing the first slide.
 
+## Change the assumption that mattered
+
+In the [ECE 210 pilot](../examples/README.md), a voltage follower keeps a meter from loading a sensor. A learner could finish the demonstration with the rule “always use a follower.” The [last problem](../examples/pilots/ece210/activities/limits.json) gives the amplifier a current limit. Now the learner has to check whether the meter can draw enough current to hold the desired voltage. Ask for both readings and then a choice. This separates a calculation error from a mistaken design rule.
+
+Try the same move in [ECE 313](../examples/pilots/ece313/activities/packets.json). Keep the patterns that trigger a particular reading fixed and change how often the generator produces them. A learner who gets the first probability right by counting must decide whether counting alone still works.
+
 ## Plan the difficult case first
 
 In the final Lantern Basin assignment the learner has two observations, a known starting amount, a reporting rule and no flow meter. The learner must find a **range**, explain its endpoints and promise a departure time. The first temptation is to divide the gap by the time of the first successful check. This gives one rate consistent with the observations. The trap is treating it as the only one.

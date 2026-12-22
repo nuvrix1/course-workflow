@@ -1,0 +1,63 @@
+{
+  "title": "Packet diagnostics",
+  "solve": 3,
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "flags",
+      "title": "Two traffic models for a flag counter",
+      "body": [
+        "A packet carries three diagnostic flags in a fixed order. Each flag is either set (1) or clear (0). A log records only the number of set flags."
+      ],
+      "parts": [
+        {
+          "id": "uniform",
+          "prompt": "A test generator chooses every three-bit pattern with equal probability. What is the probability that the log records exactly two set flags?",
+          "fields": [
+            {
+              "id": "chance",
+              "type": "number",
+              "label": "Probability in test traffic",
+              "key": 0.375,
+              "abs": 0.0005,
+              "rel": 0,
+              "feedback": "Check how many patterns the generator can send, including the packet with all flags clear."
+            }
+          ],
+          "hint": "Try placing the single clear flag in each possible position.",
+          "review": [
+            {
+              "label": "Group patterns by their count",
+              "target": "patterns/lamps/group"
+            }
+          ],
+          "solution": "There are \\(2^3=8\\) equally likely patterns. Exactly two flags are set in 011, 101 and 110. Those three disjoint outcomes give probability \\(3/8\\)."
+        },
+        {
+          "id": "weighted",
+          "prompt": "In live traffic, the pattern 000 has probability one half. The other seven patterns share the remaining probability equally. What is the probability that the log records exactly two set flags now?",
+          "fields": [
+            {
+              "id": "chance",
+              "type": "number",
+              "label": "Probability in live traffic",
+              "key": 0.21428571428571427,
+              "abs": 0.0005,
+              "rel": 0,
+              "feedback": "Use your probability for one nonzero pattern to check that all eight pattern probabilities sum to one."
+            }
+          ],
+          "note": "What changed between the two traffic models?",
+          "hint": "Reserve the probability of 000 before you distribute the rest. Which patterns still produce a count of two?",
+          "review": [
+            {
+              "label": "Add the probabilities in one group",
+              "target": "patterns/lamps/probability"
+            }
+          ],
+          "solution": "Each nonzero pattern has probability \\((1/2)/7=1/14\\). The log still groups 011, 101 and 110 together. Their probabilities sum to \\(3/14\\). The count falls in frequency because each qualifying pattern now carries less weight."
+        }
+      ]
+    }
+  ]
+}

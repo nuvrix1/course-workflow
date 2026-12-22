@@ -1,0 +1,113 @@
+{
+  "title": "Measuring a two-volt sensor",
+  "solve": 1,
+  "slides": [
+    {
+      "kind": "film",
+      "id": "sensor",
+      "title": "From a voltage divider to a follower",
+      "scene": {
+        "alt": "A 2 V source has 10 kΩ in series. A 10 kΩ meter connects first to the sensor and then to a voltage follower.",
+        "start": ["source", "positive", "negative", "voltage", "series", "resistance", "terminal", "return", "ground"],
+        "items": {
+          "source": {"type": "circle", "at": [145, 230], "r": 50, "fill": "white"},
+          "positive": {"type": "text", "at": [145, 209], "text": "+"},
+          "negative": {"type": "text", "at": [145, 251], "text": "−"},
+          "voltage": {"type": "text", "at": [50, 230], "text": "2 V"},
+          "series": {"type": "path", "points": [[145, 180], [145, 120], [215, 120], [225, 100], [245, 140], [265, 100], [285, 140], [305, 100], [325, 140], [335, 120], [390, 120]]},
+          "resistance": {"type": "text", "at": [275, 60], "text": "10 kΩ"},
+          "terminal": {"type": "circle", "at": [390, 120]},
+          "return": {"type": "path", "points": [[145, 280], [145, 365], [760, 365]]},
+          "ground": {"type": "path", "points": [[145, 365], [145, 389], [120, 389], [145, 417], [170, 389], [145, 389]]},
+          "direct": {"type": "line", "at": [390, 120], "to": [705, 120], "color": "blue"},
+          "meter": {"type": "path", "points": [[705, 120], [760, 120], [760, 170], [780, 180], [740, 200], [780, 220], [740, 240], [780, 260], [740, 280], [760, 290], [760, 365]], "color": "blue"},
+          "name": {"type": "text", "at": [865, 182], "text": "Meter", "color": "blue"},
+          "load": {"type": "text", "at": [865, 230], "text": "10 kΩ", "color": "blue"},
+          "divider": {"type": "math", "at": [480, 463], "text": "V_m=2\\text{ V}\\times\\frac{10}{10+10}"},
+          "reading": {"type": "text", "at": [865, 287], "text": "1 V", "color": "blue", "bold": true},
+          "input": {"type": "line", "at": [390, 120], "to": [470, 120]},
+          "amp": {"type": "area", "points": [[470, 68], [670, 170], [470, 272]], "fill": "sky"},
+          "plus": {"type": "text", "at": [502, 120], "text": "+"},
+          "minus": {"type": "text", "at": [502, 220], "text": "−"},
+          "output": {"type": "path", "points": [[670, 170], [705, 170], [705, 120]], "color": "blue"},
+          "feedback": {"type": "path", "points": [[705, 170], [705, 314], [420, 314], [420, 220], [470, 220]], "color": "green"},
+          "junction": {"type": "circle", "at": [705, 170], "color": "green"},
+          "zero": {"type": "math", "at": [335, 432], "text": "I_+=0"},
+          "sense": {"type": "math", "at": [600, 432], "text": "V_+=2\\text{ V}"},
+          "buffered": {"type": "text", "at": [865, 287], "text": "2 V", "color": "blue", "bold": true},
+          "current": {"type": "math", "at": [450, 516], "anchor": "end", "text": "I_m=\\frac{2\\text{ V}}{10\\text{ kΩ}}", "size": 36},
+          "demand": {"type": "math", "at": [465, 516], "anchor": "start", "text": "=0.2\\text{ mA}", "size": 36}
+        }
+      },
+      "cues": [
+        {
+          "id": "connect",
+          "label": "Open and loaded terminals",
+          "say": "With the circuit open, this sensor gives two volts. Its internal resistance is ten kilohms. Connect a meter with the same resistance. What voltage will it read?",
+          "events": [{"at": "Connect", "show": ["direct","meter","name","load"]}],
+          "predict": true
+        },
+        {
+          "id": "divide",
+          "label": "Voltage across the meter",
+          "say": "The same current flows through both resistors. Multiply two volts by the meter resistance divided by the total resistance. One volt appears across the meter.",
+          "events": [
+            {"at": "Multiply", "show": ["divider"]},
+            {"at": "One volt", "show": ["reading"], "answer": true}
+          ]
+        },
+        {
+          "id": "isolate",
+          "label": "Sensor current",
+          "say": "Disconnect the meter from the sensor. Connect the sensor to the plus input of an ideal operational amplifier. This input draws zero current. With no voltage drop across the internal resistor, the plus input sees two volts.",
+          "events": [
+            {"at": "Disconnect", "hide": ["direct","divider","reading"]},
+            {"at": "Connect", "show": ["input","amp","plus","minus"]},
+            {"at": "zero", "show": ["zero"]},
+            {"at": "two volts", "show": ["sense"], "answer": true}
+          ]
+        },
+        {
+          "id": "follow",
+          "label": "Negative feedback",
+          "say": "Wire the output back to the minus input and connect the meter to the output. If the output falls below the plus input, the amplifier drives it up. This negative feedback keeps the two inputs at equal voltages during linear operation. Two volts now appear across the meter.",
+          "events": [
+            {"at": "Wire", "trace": ["feedback"], "show": ["junction"]},
+            {"at": "connect", "trace": ["output"], "ms": 500},
+            {"at": "Two volts", "show": ["buffered"], "answer": true}
+          ]
+        },
+        {
+          "id": "drive",
+          "label": "Output current",
+          "say": "The amplifier supplies the meter current from its power supply. Two volts divided by ten kilohms gives point two milliamps. If the output cannot deliver that much current, the meter voltage falls.",
+          "events": [
+            {"at": "Two volts", "show": ["current"]},
+            {"at": "point two", "show": ["demand"], "answer": true}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "demand",
+      "title": "A different meter",
+      "parts": [{
+        "id": "change",
+        "prompt": "Replace the 10 kΩ meter at the follower output with a 5 kΩ meter. The follower stays in its linear range. Which current increases?",
+        "fields": [{
+          "id": "path", "type": "choice", "label": "Current path",
+          "choices": {"source": "Only the sensor current", "meter": "Only the meter current", "both": "Both currents"},
+          "key": "meter",
+          "errors": {
+            "source": "The new resistance is on the output side. Which voltage appears across it?",
+            "both": "Trace the two paths. Does the meter current flow through the sensor resistor?"
+          }
+        }],
+        "hint": "Which component holds the meter voltage fixed?",
+        "review": [{"label": "Output current", "target": "meter/sensor/drive"}],
+        "solution": "The follower supplies 2 V across 5 kΩ, so the meter draws 0.4 mA. The ideal plus input still draws zero current from the sensor."
+      }]
+    }
+  ]
+}

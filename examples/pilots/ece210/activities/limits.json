@@ -1,0 +1,63 @@
+{
+  "title": "Choosing a connection",
+  "solve": 4,
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "compare",
+      "title": "A follower with a current limit",
+      "body": [
+        "A sensor gives 3 V open circuit and has 4 kΩ series resistance. You have an 8 kΩ meter and a voltage follower.",
+        "The follower can reach 3 V. Its input draws no current. If the load demands more than 0.2 mA, the output supplies exactly 0.2 mA."
+      ],
+      "parts": [
+        {
+          "id": "readings",
+          "prompt": "Predict the meter reading for each connection. Which comes closer to the open-circuit voltage?",
+          "fields": [
+            {
+              "id": "direct",
+              "type": "number",
+              "label": "Direct connection",
+              "unit": "V",
+              "key": 2,
+              "feedback": "Use the voltage across the meter’s 8 kΩ resistance."
+            },
+            {
+              "id": "buffered",
+              "type": "number",
+              "label": "Through the follower",
+              "unit": "V",
+              "key": 1.6,
+              "feedback": "Check the current your proposed voltage would draw through 8 kΩ."
+            },
+            {
+              "id": "closer",
+              "type": "choice",
+              "label": "Smaller absolute error",
+              "choices": {
+                "direct": "Direct connection",
+                "buffered": "Through the follower",
+                "tie": "Equal errors"
+              },
+              "key": "direct",
+              "errors": {
+                "buffered": "Check whether the output can keep the two input voltages equal.",
+                "tie": "Compare each voltage drop with the same 3 V target."
+              }
+            }
+          ],
+          "note": "How did you check the current limit?",
+          "hint": "Calculate the current needed to hold the meter at 3 V. If that exceeds the limit, use the actual available current in Ohm’s law.",
+          "review": [
+            {
+              "label": "Output current",
+              "target": "meter/sensor/drive"
+            }
+          ],
+          "solution": "Directly connected, the meter reads \\(3\\times8/(4+8)=2\\) V. Holding 3 V across 8 kΩ would require 0.375 mA. At the limit the reading is \\(0.2\\times8=1.6\\) V. The direct connection misses by 1 V and the follower by 1.4 V, so the direct connection is closer."
+        }
+      ]
+    }
+  ]
+}

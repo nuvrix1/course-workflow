@@ -9,7 +9,9 @@ Identify the task a learner should complete independently. Work backward to the 
 
 ## Work from a clean checkout
 
-The conversion toolkit ships with a local compiler and a fictional course. From the repository root run the following commands. In an installed environment the equivalent command is `courseflow`. If only this skill was copied, use the independent planning guide and inspection tools until the toolkit is available.
+The conversion toolkit ships with a local compiler and a fictional course. In the full checkout, use the [ECE 210 walkthrough](../examples/README.md) as the primary example of a prediction, targeted feedback and an independent decision. Compare ECE 313 for a different subject. The editable projects in `examples/pilots` use the compiler. The complete offline courses in `examples/ece210` and `examples/ece313` have their own generators.
+
+From the repository root run the following commands. In an installed environment the equivalent command is `courseflow`. If only this skill was copied, use the independent planning guide and inspection tools until the toolkit is available.
 
 ```sh
 python -B -m courseflow init ../project

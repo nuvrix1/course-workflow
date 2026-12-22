@@ -1,0 +1,77 @@
+{
+  "title": "Separating the current paths",
+  "solve": 2,
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "paths",
+      "title": "Unequal resistances",
+      "body": [
+        "A sensor has a 4 V open-circuit voltage and 3 kΩ series resistance. The meter has 1 kΩ input resistance."
+      ],
+      "parts": [
+        {
+          "id": "direct",
+          "prompt": "Connect the meter directly across the sensor terminals. What does it read?",
+          "fields": [
+            {
+              "id": "voltage",
+              "type": "choice",
+              "label": "Meter voltage",
+              "choices": {
+                "one": "1 V",
+                "two": "2 V",
+                "three": "3 V",
+                "four": "4 V"
+              },
+              "key": "one",
+              "errors": {
+                "two": "An equal split requires two equal resistances. Compare the two values here.",
+                "three": "That is the drop inside the sensor. Which resistor represents the meter?",
+                "four": "That was the voltage before the meter drew current. What changes when the loop closes?"
+              }
+            }
+          ],
+          "hint": "Sketch the two resistances in series. Which one belongs in the numerator of the divider ratio?",
+          "review": [
+            {
+              "label": "Voltage across the meter",
+              "target": "meter/sensor/divide"
+            }
+          ],
+          "solution": "The loop current is 4 V divided by 4 kΩ, or 1 mA. Across the 1 kΩ meter, that gives 1 V."
+        },
+        {
+          "id": "buffer",
+          "prompt": "Insert an ideal voltage follower operating in its linear range. Find the new reading and the current drawn from the sensor.",
+          "fields": [
+            {
+              "id": "reading",
+              "type": "number",
+              "label": "Meter voltage",
+              "unit": "V",
+              "key": 4,
+              "feedback": "Find the drop across the 3 kΩ resistor before applying the follower rule."
+            },
+            {
+              "id": "input",
+              "type": "number",
+              "label": "Sensor current",
+              "unit": "mA",
+              "key": 0,
+              "feedback": "Which input is connected to the sensor?"
+            }
+          ],
+          "hint": "Trace the meter current back to its source. Does that path include the 3 kΩ resistor?",
+          "review": [
+            {
+              "label": "Sensor current",
+              "target": "meter/sensor/isolate"
+            }
+          ],
+          "solution": "The plus input draws 0 mA, so the sensor loses no voltage internally. The output follows the full 4 V. The amplifier supplies the meter’s 4 mA."
+        }
+      ]
+    }
+  ]
+}

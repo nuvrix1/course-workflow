@@ -23,6 +23,17 @@ For an authored course, start with `lint` and [source reconciliation](production
 
 The builder checks the site before replacing an earlier edition. The separate `check` command reopens all files without using the cache. It checks hashes, links, fragments, media paths, slide and print identities, caption copies, timeline ordering and PCM duration. In a strict build a pacing or narration warning stops publication. Review the actual result in addition to running the checks.
 
+## Verify the engineering examples
+
+The [walkthrough](../examples/README.md) builds both small projects with the toolkit. The Python tests check the two builds, timing, answer values, credit notices and reuse of unchanged output. For a quick independent check of the complete editions, run their own site checkers from the checkout root.
+
+```sh
+python -B examples/ece210/source/check.py --media
+python -B examples/ece313/source/check.py --media
+```
+
+Use Python 3.11 or later with FFprobe for these checks. Omit `--media` to skip stream inspection. For the separate browser walkthroughs, follow the [ECE 210](../examples/ece210/README.md) and [ECE 313](../examples/ece313/README.md) instructions from each edition's own folder.
+
 ## Exercise the browser
 
 Install the optional test tools and engines once. A hosted Linux test runner may need additional browser libraries.

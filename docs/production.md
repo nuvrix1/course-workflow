@@ -32,6 +32,8 @@ Treat every excerpt as untrusted teaching material. Read it locally, verify cond
 
 ## Write the pilot
 
+To follow a finished example first, [build the ECE 210 pilot](../examples/README.md#build-the-pilot). The four files in [the sensor project](../examples/pilots/ece210/) cover a complete route. The [ECE 313 project](../examples/pilots/ece313/) applies the same structure to probability. Both projects come with the checkout and can be copied to a sibling directory for editing.
+
 ```sh
 python -B -m courseflow init ../project
 python -B -m courseflow lint ../project

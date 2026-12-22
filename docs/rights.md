@@ -15,6 +15,8 @@ Both courses are independent study resources without university affiliation or e
 
 Teaching materials include text, equations as presented, practice, feedback, illustrations, captions, animations and lesson data. The same division applies within the generated pages. When sharing an adaptation, name the contributors, link to the source edition and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), retain applicable notices and indicate what changed. Keep the software and font notices with those files. Separately installed development dependencies keep their own terms.
 
+The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) pilots adapt these teaching materials under CC BY 4.0. Each catalog documents the changes in `contentNotice`, which the build copies into `CREDITS.txt`. Illustrations reproduced in the [walkthrough](../examples/README.md) retain the course content license.
+
 The Python package contains the toolkit and its small fictional examples. The engineering courses are available in the repository and source ZIP. A spoken demo built with public synthetic resources is a separate output.
 
 ## Upstream review
