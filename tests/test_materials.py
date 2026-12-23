@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from courseflow import materials
 from courseflow.__main__ import run
 from courseflow.catalog import read_course
-from courseflow.common import PACKAGE, Problem, load, write_json
+from courseflow.common import PACKAGE, Problem, digest, load, write_json
 from courseflow.templates import board_lesson, import_table
 from courseflow.timeline import produce
 from courseflow.voice import Narrator
@@ -121,7 +121,7 @@ class Materials(unittest.TestCase):
         self.assertEqual((result["issues"], result["passages"]), (1, 1))
         self.assertEqual(next((self.cache / "chunks").glob("*.txt")).read_text(), "Count pieces.")
 
-    def test_coverage_invalidates(self):
+    def approve_starter(self):
         (self.raw / "work.md").write_text("Count a turn.")
         materials.index(self.raw, self.cache)
         materials.source_map(self.project, self.cache, start=True)
@@ -135,14 +135,96 @@ class Materials(unittest.TestCase):
             check["evidence"] = "Independent tile count."
         write_json(path, review)
         self.assertFalse(materials.source_map(self.project, self.cache)["issues"])
+        return review
+
+    def test_coverage_invalidates(self):
+        review = self.approve_starter()
         old = self.project / "activities" / "order.json"
         data = load(old)
+        # Existing approvals for records with no external figures still apply.
+        slide = data["slides"][0]
+        self.assertEqual(review["reviewed_slides"]["order/mirror"], digest(slide))
+        self.assertEqual(
+            review["checks"]["order/mirror/purchase"]["sha256"], digest(slide["parts"][0])
+        )
         data["slides"][0]["parts"][0]["fields"][0]["key"] = 33
         write_json(old, data)
         self.assertEqual(len(materials.source_map(self.project, self.cache)["issues"]), 2)
         (self.raw / "work.md").write_text("Change the run.")
         materials.index(self.raw, self.cache)
         self.assertGreater(len(materials.source_map(self.project, self.cache)["issues"]), 2)
+
+    def test_coverage_tracks_shared_and_part_figures(self):
+        catalog = self.project / "course.json"
+        course = load(catalog)
+        figures = course["figures"] = {}
+        for name in ("frame", "inset", "prompt", "answer", "sketch", "unused"):
+            # Coverage checks source bytes without decoding or rendering an image.
+            (self.project / f"{name}.png").write_bytes(b"original")
+            figures[name] = {
+                "file": f"{name}.png",
+                "alt": f"Tiles in the {name}",
+                "rights": "owned",
+                "credit": "Mosaic workshop",
+            }
+        write_json(catalog, course)
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        slide = activity["slides"][0]
+        slide["figure"] = "frame"
+        slide["scene"] = {
+            "alt": "A detail of one corner",
+            "items": {
+                "corner": {"type": "image", "at": [0, 0], "size": [120, 120], "figure": "inset"}
+            },
+        }
+        slide["parts"][0].update(figure="prompt", solutionFigure="answer")
+        slide["parts"][1]["figure"] = "sketch"
+        slide["parts"].append(
+            {
+                "id": "width",
+                "prompt": "How many tiles span the top edge?",
+                "fields": [{"id": "tiles", "label": "Tiles", "type": "number", "key": 8}],
+                "solution": "The width of the frame is eight tiles.",
+            }
+        )
+        write_json(path, activity)
+        self.approve_starter()
+
+        def issues():
+            return set(materials.source_map(self.project, self.cache)["issues"])
+
+        slide_only = {"Review edited slide order/mirror"}
+        purchase = slide_only | {"Check key and givens for order/mirror/purchase"}
+        both = purchase | {"Check key and givens for order/mirror/width"}
+        for name, expected in (
+            ("frame", both),
+            ("inset", both),
+            ("prompt", purchase),
+            ("answer", purchase),
+            ("sketch", slide_only),
+            ("unused", set()),
+        ):
+            with self.subTest(figure=name):
+                image = self.project / figures[name]["file"]
+                image.write_bytes(b"modified")
+                self.assertEqual(issues(), expected)
+                image.write_bytes(b"original")
+
+        for prop, value in (
+            ("alt", "A second arrangement"),
+            ("credit", "Tile designers"),
+            ("rights", "licensed"),
+            ("file", "unused.png"),
+        ):
+            with self.subTest(property=prop):
+                original = figures["answer"][prop]
+                figures["answer"][prop] = value
+                write_json(catalog, course)
+                self.assertEqual(issues(), purchase)
+                figures["answer"][prop] = original
+        write_json(catalog, course)
+        self.assertFalse(issues())
 
     def test_private_boundaries(self):
         (self.raw / "outside.md").symlink_to(self.project / "course.json")

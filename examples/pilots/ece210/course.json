@@ -3,8 +3,10 @@
   "id": "ece210-pilot",
   "edition": "first",
   "title": "ECE 210 · Measuring a sensor",
-  "contentNotice": "Adapted from ECE 210 Unit 3 in examples/ece210 by Circuits and Signals contributors. This pilot redraws the circuit, condenses the lesson and changes the practice problems. Source https://github.com/nuvrix1/course-workflow/tree/main/examples/ece210\nTeaching materials and adaptations licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "contentNotice": "Adapted from ECE 210 Unit 3 in examples/ece210 by Circuits and Signals contributors. This pilot redraws the circuits, adds a gain experiment and adapts the lessons and practice problems. Source https://github.com/nuvrix1/course-workflow/tree/main/examples/ece210\nTeaching materials and adaptations licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
   "pronounce": {
+    "kilohm": "/kˈɪlOˌOm",
+    "milliamp": "/mˈɪliˌæmp",
     "kilohms": "/kˈɪlOˌOmz",
     "milliamps": "/mˈɪliˌæmps"
   },
@@ -18,6 +20,15 @@
       "prelecture": "meter",
       "checkpoint": "check",
       "homework": "limits"
+    }, {
+      "id": "gain",
+      "title": "Non-inverting gain and output limits",
+      "goal": "Select a feedback network that delivers the requested gain without exceeding the amplifier’s current limit.",
+      "requires": ["loading"],
+      "notes": "gain-notes",
+      "prelecture": "gain",
+      "checkpoint": "gain-check",
+      "homework": "design"
     }]
   }]
 }

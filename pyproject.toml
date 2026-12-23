@@ -4,13 +4,17 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "courseflow-local"
-version = "1.0.0"
-description = "Author, check and publish local narrated web courses"
+version = "1.1.0rc1"
+description = "Build offline web courses with animated lessons, interactive practice and optional narration."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
+
+[project.urls]
+Repository = "https://github.com/nuvrix1/course-workflow"
+Documentation = "https://github.com/nuvrix1/course-workflow/tree/main/docs"
 
 [project.scripts]
 courseflow = "courseflow.__main__:main"

@@ -203,15 +203,17 @@ def compile_course(
         if folder is not None:
             separate(dest, cache, folder)
     separate(PACKAGE.parent, dest, cache)
+    course = read_course(source)
+    content_notice = course.data.get("contentNotice")
     take_code = None
     if takes and takes.is_file():
-        included = packs.open_pack(takes)
+        included = packs.open_pack(takes, content_notice)
         font = font or included or None
         take_code = file_hash(takes)
     elif takes:
         require(takes.is_dir() and (takes / "speech").is_dir(), "Choose an extracted take pack")
+        packs.check_extracted_notices(takes, content_notice)
         fresh = True
-    course = read_course(source)
     dest.parent.mkdir(parents=True, exist_ok=True)
     prepare_cache(cache)
     with (
@@ -350,5 +352,6 @@ def compile_course(
         out.publish()
         write_json(audit_file, {"code": code, "pages": pages, "digest": digest(pages)})
         write_json(graph_file, graph)
-        write_json(cache / "report.json", report)
+        # Keep pack attribution tied to the successful build, even after later catalog edits.
+        write_json(cache / "report.json", {**report, "contentNotice": content_notice})
         return report

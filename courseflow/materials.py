@@ -332,17 +332,49 @@ def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
     }
 
 
-def source_map(project, workspace, *, start=False):
-    course = read_course(project)
-    catalog = load(inside(workspace, "index.json"))
+def review_signatures(course):
+    """Bind each review to its own figures, reading each referenced file once per run."""
+    files = {}
+
+    def figures(item):
+        refs = {}
+        for key in ("figure", "solutionFigure"):
+            if key in item:
+                name = item[key]
+                figure = course.figures[name]
+                path = figure["file"]
+                if path not in files:
+                    files[path] = file_hash(inside(course.root, path))
+                refs[key] = [name, figure, files[path]]
+        return refs
+
     slides, checks = {}, {}
     for aid, activity in course.activities.items():
         for slide in activity["slides"]:
             dest = aid + "/" + slide["id"]
-            slides[dest] = digest(slide)
-            for p in slide.get("parts", []):
-                if any("key" in f for f in p["fields"]):
-                    checks[dest + "/" + p["id"]] = digest(p)
+            shared = figures(slide)
+            for name, item in slide.get("scene", {}).get("items", {}).items():
+                if item["type"] == "image":
+                    shared["scene/" + name] = figures(item)
+            refs = shared.copy()
+            for part in slide.get("parts", []):
+                own = figures(part)
+                if own:
+                    refs["part/" + part["id"]] = own
+                if any("key" in field for field in part["fields"]):
+                    # A sibling's illustration affects the slide review only.
+                    checks[dest + "/" + part["id"]] = (
+                        digest([part, shared, own]) if shared or own else digest(part)
+                    )
+            # Keep existing approvals for records with no external images.
+            slides[dest] = digest([slide, refs]) if refs else digest(slide)
+    return slides, checks
+
+
+def source_map(project, workspace, *, start=False):
+    course = read_course(project)
+    catalog = load(inside(workspace, "index.json"))
+    slides, checks = review_signatures(course)
     seed = {
         "materials": {
             name: {

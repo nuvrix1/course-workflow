@@ -6,7 +6,7 @@ The links below open HTML lessons from an extracted repository or local clone. O
 
 ## ECE 210 · When does a buffer help?
 
-Open [Circuits and Signals](ece210/index.html) and go to [Unit 3, Op-amp voltage follower](ece210/pages/u03.html#slide-5). Stop before the meter appears. What would a 10 kΩ meter read? Draw the return path for the current before playing the rest.
+Open [Circuits and Signals](ece210/index.html) and go to [Unit 3, Op-amp voltage follower](ece210/pages/u03.html#slide-5). Pause at 0:20, before the meter appears. The sensor has an open-circuit voltage of 2 V and a series resistance of 10 kΩ. What would a 10 kΩ meter read? Draw the return path for the current before playing the rest.
 
 | Open terminals | Meter connected through a follower |
 |---|---|
@@ -18,7 +18,7 @@ The meter alone forms a voltage divider. With equal resistances it reads 1 V. Th
 
 ### Build the pilot
 
-The [pilot catalog](pilots/ece210/course.json) names one unit and three activities. Inspect the route, build a silent site with Python 3.10 or later and open `../sensor/index.html`.
+The [pilot catalog](pilots/ece210/course.json) connects two units. Start with the three activities under `loading`. Inspect the route, build a silent site with Python 3.10 or later and open `../sensor/index.html`.
 
 ```sh
 python -B -m courseflow route examples/pilots/ece210 loading --details
@@ -35,10 +35,10 @@ python -B -m courseflow timeline ../sensor meter sensor
 
 ### Make one edit and check its effect
 
-Copy only the pilot to a new folder beside the checkout. Give the copy a new `id` in `course.json` so learners get separate saved work.
+From the checkout root, copy the pilot to a new folder. If you already created `../meter-lab` from the main README, use that copy. Give it a new `id` in `course.json` so learners get separate saved work.
 
 ```sh
-python -c "import shutil; shutil.copytree('examples/pilots/ece210', '../meter-lab')"
+python -B -m courseflow init ../meter-lab --template ece210
 ```
 
 In the copy of `activities/limits.json`, raise both occurrences of the current limit in the problem statement to **0.25 mA**. Work it out before editing the answer. The 8 kΩ meter now reads 2 V through the follower. It also reads 2 V directly. Set the key for `buffered` to `2` and the one for `closer` to `"tie"`. Move the feedback for `tie` to the newly incorrect `direct` choice, revise both distractor explanations and update the solution. Mark your changes in `contentNotice` and retain the credits.
@@ -49,6 +49,22 @@ python -B -m courseflow check ../meter-site
 ```
 
 Open `../meter-site/index.html`. Submit the old answer, review the feedback, then try the tie. The compiler checks the record structure and links. This boundary case checks the physics.
+
+### Extend the idea to a second unit
+
+In the second unit the meter still needs current. What else draws current once the feedback wire becomes a voltage divider?
+
+```sh
+python -B -m courseflow route ../meter-lab gain --details
+python -B -m courseflow timeline ../meter-site gain divider
+```
+
+1. In [course.json](pilots/ece210/course.json), find `gain` and its `requires` list. The prerequisite names the earlier unit, `loading`. Each unit has its own lesson and checkpoint.
+2. Watch [gain.json](pilots/ece210/activities/gain.json) return a quarter of the output to the amplifier. Holding the input at 0.5 V now calls for 2 V at the output. The 4 kΩ meter takes 0.5 mA and the feedback divider takes 0.25 mA.
+3. In [gain-check.json](pilots/ece210/activities/gain-check.json), try counting only the meter current. Follow the review link and trace both paths to ground.
+4. Experiment with the resistor values in [the notes](pilots/ece210/activities/gain-notes.json). Then compare two dividers with the same gain in [design.json](pilots/ece210/activities/design.json). Try the design problem first, then use the optional guided steps to check your method.
+
+To add a third unit, choose a new design decision, work out a boundary case and assign distinct activity IDs. Add the unit after `gain`, list `gain` in `requires` if you rely on the amplifier model, then inspect the new route before building. The [format guide](../docs/format.md) describes the activity records.
 
 ## ECE 313 · Which outcomes share a reading?
 

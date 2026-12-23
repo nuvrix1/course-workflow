@@ -1,0 +1,40 @@
+{
+  "title": "Gain and output current",
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "model",
+      "title": "Two checks for a non-inverting amplifier",
+      "body": [
+        "First find the requested voltage. Connect the sensor to the plus input. Let \\(R_f\\) connect the output to the minus input and \\(R_g\\) connect that input to ground. Assume zero input currents. In the linear range, negative feedback holds the minus input at the sensor voltage \\(V_s\\).",
+        "The current through both divider resistors is then \\(V_s/R_g\\). Add the two voltage drops to get \\(V_o=V_s(1+R_f/R_g)\\). The follower is the limiting case with a wire in place of \\(R_f\\).",
+        "Next check the required current. With a meter of resistance \\(R_m\\) from output to ground, the output supplies \\(I_o=V_o/R_m+V_o/(R_f+R_g)\\). Scaling both divider resistances together preserves the requested gain and changes the second term.",
+        "For a positive output with a hard current limit, the actual voltage can fall below the requested value. While the limit is active, use the available current and the parallel resistance of the two paths to ground. Check the resulting tap voltage against the sensor voltage."
+      ]
+    },
+    {
+      "kind": "lab",
+      "id": "range",
+      "title": "Sensor range at fixed gain",
+      "body": [
+        "Keep the meter at 4 kΩ and the output current limit at 0.75 mA. The feedback resistor tracks three times the ground resistor, so the requested gain stays at four. Assume the supply allows up to 4 V at the output.",
+        "Start at 2 kΩ. Read the sensor voltage where the required current reaches the limit. Double the ground resistance. Which branch now draws less current for the same sensor voltage?"
+      ],
+      "lab": {
+        "x": ["Sensor voltage (V)", 0, 1, 0.1],
+        "y": ["Output current (mA)", 0, 2, 0.25],
+        "controls": [
+          {"id": "r", "label": "Ground resistor", "unit": "kΩ", "min": 1, "max": 10, "step": 1, "value": 2}
+        ],
+        "curves": [
+          {"label": "Required current", "expr": "4*x/4+4*x/(4*r)"},
+          {"label": "Current limit", "expr": "0.75"}
+        ],
+        "readings": [
+          {"label": "Feedback resistor", "expr": "3*r", "unit": "kΩ"},
+          {"label": "Largest input for gain four", "expr": "0.75/(1+1/r)", "unit": "V"}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "title": "Selecting feedback resistors",
+  "solve": 5,
+  "slides": [
+    {
+      "id": "select",
+      "kind": "problem",
+      "title": "Two networks for a sensor interface",
+      "body": [
+        "A 0.75 V sensor drives the plus input. A 6 kΩ meter from output to ground must read 3 V. The minus input connects to the output through a feedback resistor and to ground through a second resistor.",
+        "Network A uses 3 kΩ for feedback and 1 kΩ to ground. Network B uses 30 kΩ for feedback and 10 kΩ to ground.",
+        "Both inputs draw zero current. The output can reach 3 V. If the required current exceeds 0.7 mA, the output supplies exactly 0.7 mA."
+      ],
+      "parts": [
+        {
+          "id": "scale",
+          "prompt": "Find the total current each network would require from the amplifier at the target voltage. Which choice meets the specification?",
+          "fields": [
+            {"id": "a", "type": "number", "label": "Network A with meter", "unit": "mA", "key": 1.25, "feedback": "Include the current through the 6 kΩ meter even when the divider alone exceeds the limit."},
+            {"id": "b", "type": "number", "label": "Network B with meter", "unit": "mA", "key": 0.575, "feedback": "Which branch resistance stays fixed when the two divider resistors increase together?"},
+            {
+              "id": "choice",
+              "type": "choice",
+              "label": "Usable network",
+              "choices": {"small": "A only", "large": "B only", "both": "Both", "neither": "Neither"},
+              "key": "large",
+              "errors": {
+                "small": "Compare the two divider currents at 3 V.",
+                "both": "The resistor ratios agree. Do the total currents also agree?",
+                "neither": "How much of the current limit remains after the meter takes its share?"
+              }
+            }
+          ],
+          "note": "How did you verify the gain and the current limit?",
+          "hint": "Calculate the requested gain for each pair, then trace every path from output to ground.",
+          "review": [
+            {"label": "Check the current paths", "target": "gain/divider/branches"},
+            {"label": "Try a simpler design", "target": "design/guide"}
+          ],
+          "solution": "Both pairs request gain four, giving 3 V. The meter needs 0.5 mA. The dividers require 3/4 = 0.75 mA and 3/40 = 0.075 mA respectively. A requires 1.25 mA, whereas B requires 0.575 mA. Only B stays within 0.7 mA."
+        },
+        {
+          "id": "actual",
+          "prompt": "Fit network A. What voltage does the meter actually display?",
+          "fields": [{
+            "id": "reading",
+            "type": "number",
+            "label": "Measured voltage",
+            "unit": "V",
+            "key": 1.68,
+            "feedback": "At your voltage, add the two branch currents. Does their sum equal the available current?"
+          }],
+          "hint": "The meter and divider share the same output voltage. Find their combined resistance.",
+          "review": [
+            {"label": "Revisit the follower’s output current", "target": "meter/sensor/drive"},
+            {"label": "Two operating checks", "target": "gain-notes/model"}
+          ],
+          "solution": "At the limit, 0.7 mA drives the parallel combination of 6 kΩ and 4 kΩ. Their equivalent resistance is 2.4 kΩ, so the meter displays 1.68 V. The tap sits at 0.42 V, below the 0.75 V sensor voltage, consistent with the amplifier trying to drive the output higher."
+        }
+      ]
+    },
+    {
+      "id": "guide",
+      "kind": "problem",
+      "optional": true,
+      "guided": true,
+      "title": "Guided practice with a different meter",
+      "body": ["A 0.5 V sensor drives the plus input. The minus input connects to the output through 4 kΩ and to ground through 2 kΩ. Both inputs draw zero current. A 3 kΩ meter connects the output to ground. Assume linear operation."],
+      "parts": [
+        {
+          "id": "tap",
+          "prompt": "What current flows through the 2 kΩ resistor?",
+          "fields": [{"id": "current", "type": "number", "label": "Divider current", "unit": "mA", "key": 0.25}],
+          "hint": "What voltage does feedback maintain at the minus input?",
+          "solution": "The minus input sits at 0.5 V, giving 0.5/2 = 0.25 mA."
+        },
+        {
+          "id": "voltage",
+          "prompt": "What output voltage does that divider current require?",
+          "fields": [{"id": "output", "type": "number", "label": "Output voltage", "unit": "V", "key": 1.5}],
+          "hint": "Both divider resistors carry the same current.",
+          "solution": "The output spans the whole divider. Its voltage is 0.25 times 6, or 1.5 V."
+        },
+        {
+          "id": "capacity",
+          "prompt": "How much current must the amplifier supply?",
+          "fields": [{"id": "required", "type": "number", "label": "Total current", "unit": "mA", "key": 0.75}],
+          "hint": "Include the current in the meter.",
+          "solution": "The meter takes 1.5/3 = 0.5 mA. Together with 0.25 mA in the divider this requires 0.75 mA."
+        }
+      ]
+    }
+  ]
+}

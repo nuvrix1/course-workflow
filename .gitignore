@@ -1,8 +1,13 @@
 *
 # Only reviewed files may be staged. The web editions have a separate list.
+!/.gitattributes
+!/.github/
+!/.github/workflows/
+!/.github/workflows/checks.yml
 !/.gitignore
 !/CONTRIBUTING.md
 !/LICENSE
+!/MANIFEST.in
 !/README.md
 !/convert-course/
 !/convert-course/SKILL.md
@@ -96,6 +101,10 @@
 !/examples/pilots/ece210/
 !/examples/pilots/ece210/activities/
 !/examples/pilots/ece210/activities/check.json
+!/examples/pilots/ece210/activities/design.json
+!/examples/pilots/ece210/activities/gain-check.json
+!/examples/pilots/ece210/activities/gain-notes.json
+!/examples/pilots/ece210/activities/gain.json
 !/examples/pilots/ece210/activities/limits.json
 !/examples/pilots/ece210/activities/meter.json
 !/examples/pilots/ece210/course.json

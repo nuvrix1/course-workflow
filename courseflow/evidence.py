@@ -11,6 +11,8 @@ def snapshot(course, *, include_text=False):
         slides = []
         for slide in activity["slides"]:
             row = {k: slide[k] for k in ("id", "title", "kind", "optional") if k in slide}
+            if include_text and "body" in slide:
+                row["body"] = slide["body"]
             if "cues" in slide:
                 row["ideas"] = [
                     {
@@ -21,15 +23,20 @@ def snapshot(course, *, include_text=False):
                     for cue in slide["cues"]
                 ]
             if "parts" in slide:
-                row["tasks"] = [
-                    {
+                row["tasks"] = []
+                for p in slide["parts"]:
+                    task = {
                         "id": p["id"],
                         "controls": [f["type"] for f in p["fields"]],
                         "review": [a["target"] for a in p.get("review", [])],
-                        **({"prompt": p["prompt"]} if include_text else {}),
                     }
-                    for p in slide["parts"]
-                ]
+                    if include_text:
+                        task["prompt"] = p["prompt"]
+                        task["fields"] = [
+                            {k: f[k] for k in ("label", "unit", "choices") if k in f}
+                            for f in p["fields"]
+                        ]
+                    row["tasks"].append(task)
             slides.append(row)
         result[key] = {"title": activity["title"], "activity": course.kinds[key], "slides": slides}
     return result
@@ -46,6 +53,7 @@ def route(project, unit, *, details=False):
     return {
         "goal": u["goal"],
         "requires": u.get("requires", []),
+        **({"notes": u["notes"]} if details and "notes" in u else {}),
         "required": [data[u[k]] for k in ("prelecture", "checkpoint", "homework")],
         "homework_shared_with": [
             owner["id"] for owner in course.owners[u["homework"]] if owner["id"] != unit

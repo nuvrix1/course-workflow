@@ -1,0 +1,78 @@
+name: Course checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install test and packaging tools
+        run: |
+          if ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python -m pip install --only-binary=:all: --no-deps Pillow==12.2.0 lxml==6.1.0 setuptools==80.10.2
+
+      - name: Check reviewed files, build the ZIP and reproduce a course offline
+        run: |
+          python tools/release.py --strict --source-zip "$RUNNER_TEMP/source.zip"
+          python tools/clean_course.py "$RUNNER_TEMP/source.zip"
+
+      - name: Run toolkit and engineering tests
+        run: |
+          python -m unittest discover -s tests
+          node --test tests/calculator.test.cjs examples/ece*/source/test_*.cjs
+          python examples/ece210/source/check.py --media
+          python examples/ece313/source/check.py --media
+
+      - name: Build and inspect both Python distributions outside the checkout
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m zipfile -e source.zip kit
+          cd kit
+          python - <<'PY'
+          import tarfile
+          import zipfile
+          from pathlib import Path, PurePosixPath
+          from setuptools import build_meta
+
+          dist = Path("../dist")
+          with tarfile.open(dist / build_meta.build_sdist(str(dist))) as source:
+              names = [PurePosixPath(p).parts[1:] for p in source.getnames()]
+          with zipfile.ZipFile(dist / build_meta.build_wheel(str(dist))) as wheel:
+              names.extend(PurePosixPath(p).parts for p in wheel.namelist())
+          if any(p and p[0] in ("examples", "tests") for p in names):
+              raise SystemExit("Checkout-only files in Python distribution")
+          PY
+
+      - name: Check the installed CLI with the demo and both pilots
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m pip install --no-index --no-deps dist/*.whl
+          courseflow demo basin --strict
+          courseflow check basin
+          for id in ece210 ece313; do
+            (cd kit && python -m courseflow init "../$id-project" --template "$id")
+            courseflow build "$id-project" "$id" --strict
+            courseflow check "$id"
+          done

@@ -8,10 +8,12 @@ A 2 V sensor reads just 1 V when you connect a meter. What changed? Open [the vo
 
 | Complete offline course | Example to study | Editable Course Workflow pilot |
 |---|---|---|
-| **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Measuring a sensor](examples/pilots/ece210/course.json) |
+| **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Sensor loading and amplifier design](examples/pilots/ece210/course.json) |
 | [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) |
 
-Download and extract the repository or clone it. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Both complete editions include silent animations, transcripts, interactive diagrams, practice and their own build tools. The pilots adapt one lesson each to the toolkit's JSON format.
+On GitHub, choose **Code → Download ZIP**, then extract the folder. You can also clone the repository. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Both complete editions include silent animations, transcripts, interactive diagrams, practice and their own build tools.
+
+The editable pilots use the toolkit's JSON format. ECE 210 starts with a voltage follower and adds a second unit on amplifier gain and current limits. ECE 313 shows how to group lamp patterns by a meter reading.
 
 To build the ECE 210 pilot, use Python 3.10 or newer with its standard SQLite module from the checkout root. Keep work and output folders beside the checkout.
 
@@ -21,7 +23,9 @@ python -B -m courseflow check ../sensor
 python -B -m courseflow serve ../sensor
 ```
 
-Open [the local pilot](http://127.0.0.1:8000/) or the generated `../sensor/index.html`. Try the homework with the follower's current limit. Stop the server with Ctrl+C. The silent build needs no external packages or accounts.
+Open [the local pilot](http://127.0.0.1:8000/) or the generated `../sensor/index.html`. For consistent saved progress, return to the same address in the same browser profile. Stop the server with Ctrl+C. The silent build needs no external packages or accounts.
+
+To [adapt both units](examples/README.md#make-one-edit-and-check-its-effect), run `python -B -m courseflow init ../meter-lab --template ece210` from this checkout. Use `--template ece313` with a different destination for the probability pilot. If you keep local work under `examples/` in an older checkout, move it outside the checkout before updating. Git can overwrite ignored files that now have tracked names.
 
 ## Try the narration demo
 
@@ -33,7 +37,7 @@ python -B -m courseflow check ../basin
 python -B -m courseflow serve ../basin
 ```
 
-The commands above make a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition** of Lantern Basin, use one of these routes.
+The commands above make a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition** of Lantern Basin, use one of these routes. The demo and reading ZIPs are separate build products. The repository contains the source.
 
 | What you have | How to play or build |
 |---|---|
