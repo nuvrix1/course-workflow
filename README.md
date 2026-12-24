@@ -2,6 +2,8 @@
 
 Build offline web courses with animated lessons, interactive practice and optional narration. Write a lesson once to produce a timed board, captions, a transcript and printable sheets.
 
+The two engineering courses are **independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC)**. They have no official university affiliation or endorsement.
+
 ## Start with ECE 210
 
 A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restores the reading. What happens if the amplifier cannot supply the meter current?

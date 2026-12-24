@@ -1,6 +1,8 @@
 # ECE 210 · Circuits and Signals
 
-An independent, offline course in analog signal processing. Follow a circuit from its terminal voltages to its frequency response, then use Fourier and Laplace transforms to predict what a system will do to an input.
+This is an independently authored study resource for ECE 210 at the University of Illinois Urbana-Champaign (UIUC). It has no official university affiliation or endorsement.
+
+Follow a circuit from its terminal voltages to its frequency response, then use Fourier and Laplace transforms to predict what a system will do to an input.
 
 **Download the ZIP, extract it, and open [index.html](index.html) in a browser.** No account or installation is needed to study. On a source hosting site, download the files first so that the browser can run the player.
 
@@ -12,7 +14,7 @@ An independent, offline course in analog signal processing. Follow a circuit fro
 
 The 14 units include 133 silent animations, 196 questions, 90 exercise diagrams and 16 interactive diagrams. The animations use H.264 video. Each has a transcript with time links and typeset equations. A browser without an H.264 decoder can use the transcripts.
 
-The course is an independent study resource. It has no university affiliation or endorsement. All answer checks run in the browser. Answers and explanations are readable in the source, so use the questions for practice.
+All answer checks run in the browser. Answers and explanations are readable in the source, so use the questions for practice.
 
 ## Navigate a unit
 

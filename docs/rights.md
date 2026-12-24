@@ -8,7 +8,7 @@ Treat every course notice and figure credit as public text. Site builds, site ch
 
 ## Engineering courses
 
-Both courses are independent study resources without university affiliation or endorsement. The full editions include their editable sources, pages, captions, silent animations, still images and a licensed font. Their practice keys are visible. They contain no course archives, official assignments or assessment banks, recordings, voice models, learner records or proprietary platform files.
+The two engineering courses are independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC). They have no official university affiliation or endorsement. The full editions include their editable sources, pages, captions, silent animations, still images and a licensed font. Their practice keys are visible. They contain no course archives, official assignments or assessment banks, recordings, voice models, learner records or proprietary platform files.
 
 | Course | Teaching material and required credit | Software | Bundled font |
 |---|---|---|---|

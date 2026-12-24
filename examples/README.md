@@ -1,5 +1,7 @@
 # From a working course to your first unit
 
+The two engineering courses are **independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC)**. They have no official university affiliation or endorsement.
+
 Start with **ECE 210**. Watch a meter change the circuit it measures, then build a short version that asks learners to choose a connection. Use **ECE 313** to try the same teaching technique with a probability model.
 
 The links below open HTML lessons from an extracted repository or local clone. On a code hosting site, download the files first. Run the commands from the top of the checkout.

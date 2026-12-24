@@ -1,6 +1,8 @@
 # ECE 313 · Probability with Engineering Applications
 
-**[Open the course](index.html)** after downloading and extracting the ZIP. The pages run offline in a modern browser with JavaScript enabled. The course is an independent study resource with no university affiliation or endorsement.
+This is an independently authored study resource for ECE 313 at the University of Illinois Urbana-Champaign (UIUC). It has no official university affiliation or endorsement.
+
+**[Open the course](index.html)** after downloading and extracting the ZIP. The pages run offline in a modern browser with JavaScript enabled.
 
 Predict what a sensor will report, test your reasoning against a diagram, and use the same probability model to make an engineering decision. The 11 units cover counting, conditioning, inference, continuous distributions, joint laws, estimation and large samples.
 
