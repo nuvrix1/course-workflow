@@ -269,7 +269,6 @@ function home() {
 <div class="toolbar"><button type="button" id="expand">Expand sections</button><button type="button" id="close">Close sections</button>
 <h1>ECE 313 · Probability with Engineering Applications</h1></div>
 <p class="study-notice">An independently authored study resource for ECE 313 at the University of Illinois Urbana-Champaign (UIUC).</p>
-<a class="continue" hidden></a>
 <div id="catalog">${contents}</div></main>`);
 }
 

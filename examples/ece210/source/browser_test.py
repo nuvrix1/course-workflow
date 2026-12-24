@@ -23,10 +23,15 @@ def loopback():
             server.terminate()
 
 
+def check_no_continue(page):
+    expect(page.locator(".continue, [data-continue]")).to_have_count(0)
+    expect(page.locator('a, button').filter(has_text="Continue")).to_have_count(0)
+
+
 def check_outline(page):
     expect(page.locator('input[type="search"], input[role="searchbox"]')).to_have_count(0)
     expect(page.locator(".unit")).to_have_count(14)
-    expect(page.locator(".continue")).to_be_hidden()
+    check_no_continue(page)
     expect(page.locator("#catalog > details[open]")).to_have_count(1)
     expect(page.locator("#u01 nav")).to_be_visible()
     expect(page.locator("#u01 nav a")).to_have_text(["Prelecture", "Checkpoint", "Homework"])
@@ -290,11 +295,13 @@ def walkthrough(browser, origin, fallback):
         check_practice(page, not fallback)
         check_checkpoint(page)
         check_phone(page)
+        page.locator("a.outline").click()
+        expect(page.locator("#u01 nav")).to_be_visible()
+        check_no_continue(page)
         if origin.startswith("http:"):  # Cross-file storage policies differ among browsers.
-            page.locator("a.outline").click()
-            expect(page.locator(".continue")).to_be_visible()
-            page.locator(".continue").click()
-            expect(page.locator("#topic-2")).to_be_visible()
+            assert page.evaluate("CourseStorage.read('last').slide") == "topic-1"
+        page.locator('#u01 nav a[data-to="homework"]').click()
+        expect(page.locator("#try .number input")).to_have_value("-9/2")
         check_sensor(page, origin, not fallback)
         assert not errors, errors
     finally:

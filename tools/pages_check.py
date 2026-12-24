@@ -1,6 +1,7 @@
 """Exercise the Pages build under its project URL in isolated browser contexts."""
 
 import argparse
+import re
 from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -149,6 +150,14 @@ def pilot_worksheet(page):
     pw(page.locator(".stages [aria-current]")).to_have_text("Checkpoint")
 
 
+def check_no_continue(page):
+    pw(page.locator(".continue, [data-continue]")).to_have_count(0)
+    label = re.compile(r"\b(?:Continue|Resume)\b", re.IGNORECASE)
+    pw(page.get_by_text(label)).to_have_count(0)
+    for role in ("button", "link"):
+        pw(page.get_by_role(role, name=label)).to_have_count(0)
+
+
 def outline(page, width, unit, pilot_title, measure):
     pilot = bool(pilot_title)
     notice = page.locator(".study-notice")
@@ -156,6 +165,7 @@ def outline(page, width, unit, pilot_title, measure):
     pw(notice).to_contain_text("University of Illinois Urbana-Champaign (UIUC)")
     pw(page.locator("footer:visible")).to_contain_text("No university affiliation or endorsement")
     pw(page.locator(".toolbar button")).to_have_text(["Expand sections", "Close sections"])
+    check_no_continue(page)
     title = pw(page.locator(".toolbar h1"))
     if pilot:
         title.to_have_text(pilot_title)
@@ -274,6 +284,10 @@ def compare_courses(page, base, course, width):
         page.locator(f'main .actions a[href="{href}"]').click()
         pw(page).to_have_url(base + href)
         layout = course_navigation(page, width, *args)
+        # Revisit with the position saved by the preceding lesson.
+        page.goto(base + href)
+        pw(page.locator("#catalog")).to_be_visible()
+        check_no_continue(page)
         page.goto(base)
         return layout
 
@@ -293,6 +307,7 @@ def walk(browser, base, size):
         page.goto(base)
         pw(page.locator(".intro")).to_contain_text("University of Illinois Urbana-Champaign (UIUC)")
         pw(page.locator(".intro")).to_contain_text("No university affiliation or endorsement")
+        check_no_continue(page)
         check_width(page)
         animation(page)
         for course in PILOTS:

@@ -47,7 +47,7 @@ Browser rules for local files differ. For consistent progress between pages, run
 python3 -B serve.py
 ```
 
-Open the address it prints. The server listens on loopback and uses port 8776 when available. Return to the same address, port and browser profile to continue. Stop the server with Ctrl+C.
+Open the address it prints. The server listens on loopback and uses port 8776 when available. Return to the same address, port and browser profile to access your saved work. Stop the server with Ctrl+C.
 
 ## Adapt the course
 

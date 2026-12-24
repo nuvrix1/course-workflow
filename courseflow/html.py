@@ -73,7 +73,6 @@ def outline(course, times, font):
         '<main class="outline" id="main"><div class="displaybar">',
         '<button class="link" data-expand>Expand sections</button>',
         '<button class="link" data-collapse>Close sections</button>',
-        "<a data-continue hidden>Continue</a>",
         f"<h1>{escape(course.data['title'])}</h1></div>",
     ]
     n = 0

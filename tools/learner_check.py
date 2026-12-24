@@ -114,10 +114,9 @@ def motion(page, base, voiced):
     until(lambda: abs(ms(page.locator("#slide-slope")) - 3500) < 10, "time link")
     page.locator("#slide-slope .speed").click()
     visit(page, base, "index.html")
-    link = page.locator("[data-continue]")
-    pw(link).to_be_visible()
-    link.click()
-    until(lambda: abs(ms(page.locator("#slide-slope")) - 3500) < 10, "resume")
+    pw(page.locator("[data-continue]")).to_have_count(0)
+    page.locator('#unit-flow a[href="pages/flow.html"]').click()
+    pw(page.locator("#slide-basin")).to_be_visible()
 
 
 def exercises(page, ctx, base):
@@ -358,9 +357,8 @@ def returning(page, ctx, base):
     pw(page.locator(".back")).to_have_attribute("href", "gauges.html#part-fill")
     visit(page, base, "pages/flow-notes.html")
     visit(page, base, "index.html")
-    link = page.locator("[data-continue]")
-    pw(link).to_have_attribute("href", "pages/gauges.html#part-fill")
-    link.click()
+    pw(page.locator("[data-continue]")).to_have_count(0)
+    page.locator('#unit-flow a[href="pages/gauges.html"]').click()
     pw(form.locator("input").first).to_have_value("4")
     # Recreate the storage boundary of a change from a written to a numeric response.
     form.evaluate("""node=>{

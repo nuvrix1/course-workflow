@@ -98,22 +98,8 @@
       unit.open = true;
       unit.scrollIntoView({block:'nearest'});
     };
-    const index = CourseUnits.resume;
-    const link = q('[data-continue]');
-    function resume() {
-      const pos = read('position', {});
-      const entry = index[pos.activity]?.[pos.anchor];
-      link.hidden = !Array.isArray(entry);
-      if (link.hidden) return;
-      const ms = Number.isFinite(pos.ms) ? Math.max(0,pos.ms) : 0;
-      link.href = 'pages/'+pos.activity+'.html'+(ms ? '?at='+ms/1000 : '')+'#'+pos.anchor;
-      link.textContent = 'Continue · '+entry[0];
-    }
     openUnit();
-    resume();
     addEventListener('hashchange',openUnit);
-    addEventListener('storage',resume);
-    addEventListener('pageshow',resume);
     return;
   }
 

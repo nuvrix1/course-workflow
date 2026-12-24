@@ -48,19 +48,6 @@
     }
     expandTarget();
     window.addEventListener('hashchange',expandTarget);
-
-    const resume = $('.continue');
-    function lastTopic() {
-      resume.hidden = true;
-      const place = read('last');
-      if (!place || !/^u(0[1-9]|1[01])$/.test(place.unit) || !/^[a-z0-9-]+$/.test(place.slide)) return;
-      const seconds = read(place.unit+'.'+place.slide+'.seconds');
-      const at = Number.isFinite(seconds) ? '?at='+seconds : '';
-      resume.textContent = 'Continue · ' + place.unit.slice(1) + ' · ' + place.title;
-      resume.href = 'pages/'+place.unit+'.html'+at+'#'+place.slide;
-      resume.hidden = false;
-    }
-    window.addEventListener('pageshow', lastTopic);
   }
 
   function assignments() {

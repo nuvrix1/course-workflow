@@ -68,22 +68,7 @@ def static_files(output, course, font, voiced):
             rows.writerow((u["id"], label, stage, f"pages/{key}.html", f"print/{key}.html"))
     output.put("outline.csv", outline.getvalue())
     units = [[u["id"], u["title"]] for u in course.units]
-    resume = {}
-    for aid, data in course.activities.items():
-        rows = {}
-        for slide in data["slides"]:
-            for sid in [slide["id"], *slide.get("aliases", [])]:
-                rows["slide-" + sid] = [slide["title"]]
-            for i, part in enumerate(slide.get("parts", []), 1):
-                for pid in [part["id"], *part.get("aliases", [])]:
-                    rows["part-" + pid] = [
-                        slide["title"] + (" · " + str(i) if len(slide["parts"]) > 1 else "")
-                    ]
-        resume[aid] = rows
-    output.put(
-        "assets/units.js",
-        "const CourseUnits = " + serial({"units": units, "resume": resume}) + ";\n",
-    )
+    output.put("assets/units.js", "const CourseUnits = " + serial({"units": units}) + ";\n")
     for name in STATIC + (engineering.STYLES if course.engineering else ()):
         output.put("assets/" + name, (WEB / name).read_bytes())
     output.put("LICENSE.txt", license_text())

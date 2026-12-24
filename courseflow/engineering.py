@@ -33,7 +33,7 @@ def outline(course):
     ]
     if "studyNotice" in course.data:
         rows.append(f'<p class="study-notice">{escape(course.data["studyNotice"])}</p>')
-    rows.append('<a class="continue" data-continue hidden></a><div id="catalog">')
+    rows.append('<div id="catalog">')
     for i, section in enumerate(course.data["sections"]):
         rows.append(
             f'<details class="section" id="section-{section["id"]}"{" open" if i == 0 else ""}>'
