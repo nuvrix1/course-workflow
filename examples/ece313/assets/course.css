@@ -39,7 +39,7 @@ footer a {color:#376888}
 
 /* Course outline */
 .home {padding-top:16px;padding-right:calc(12px + var(--offset))}
-.toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:0 6px;margin-bottom:7px}
+.toolbar {display:flex;align-items:center;flex-wrap:wrap;min-height:29.5px}
 .toolbar button {font:13px/19.5px Verdana,sans-serif;color:var(--blue);padding:5px}
 .toolbar button:hover {text-decoration:underline}
 .toolbar button::before {
@@ -47,9 +47,9 @@ footer a {color:#376888}
   border-radius:50%;border:1px solid currentColor;width:11px;height:11px;
   margin-right:4px;font:12px/11px Arial,sans-serif;content:"+"}
 #close::before {content:"−"}
-.home h1 {margin:4px 5px 8px;font-size:clamp(20px,3vw,26px);line-height:1.25;color:#142139;text-wrap:balance}
+.toolbar h1 {margin-inline-start:auto;font:600 13px/20px Nunito,sans-serif;color:#486578}
 .study-notice {margin:4px 5px 12px;text-wrap:balance}
-.continue {margin-left:auto;padding:5px;font-weight:700}
+.continue {display:block;width:fit-content;padding:4px 5px 8px;font-size:13px}
 #catalog, #topics {border:1px solid var(--edge);border-radius:6px;box-shadow:0 2px 4px #0001;overflow:hidden}
 #catalog summary {list-style:none}
 #catalog summary::-webkit-details-marker {display:none}
@@ -72,15 +72,10 @@ footer a {color:#376888}
 #catalog .unit:hover {background:#eef2f5}
 #catalog details[open] > .unit {background:#566f80;color:white;border-radius:5px 5px 0 0}
 #catalog details[open] > .unit::after {content:"×";font:18px/19px Arial,sans-serif}
-#catalog nav {background:#f8f8f8;border:1px solid #ccc;border-top:0;border-radius:0 0 5px 5px;padding:4px}
-#catalog nav a {display:grid;grid-template-columns:7em 1fr;gap:8px;padding:9px 12px;font-size:14px}
-#catalog nav a:hover {background:#eef2f5;text-decoration:none}
-#catalog nav a:hover strong {text-decoration:underline}
-#catalog nav span {color:#455464}
-@media (max-width:575.98px) {
-  .continue {width:100%}
-  #catalog > details > div {padding:8px 8px 4px}
-  #catalog nav a {grid-template-columns:1fr;gap:1px;padding:7px}
+#catalog nav {background:#f8f8f8;border:1px solid #ccc;border-top:0;border-radius:0 0 5px 5px;padding:7px 23px 9px}
+#catalog nav a {display:block;padding-block:4px}
+@media (max-width:767.98px) {
+  .toolbar h1 {display:none}
 }
 
 /* Unit navigation */

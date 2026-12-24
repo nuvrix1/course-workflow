@@ -93,6 +93,35 @@ def experiments(page, base):
         page.goto(base)
 
 
+def course_navigation(page, width):
+    """Keep the compact outline and the separate activity bar inside each lesson."""
+    pw(page.locator(".toolbar button")).to_have_text(["Expand sections", "Close sections"])
+    title = pw(page.locator(".toolbar h1"))
+    if width < 768:
+        title.to_be_hidden()
+    else:
+        title.to_be_visible()
+    activities = ["Prelecture", "Checkpoint", "Homework"]
+    pw(page.locator("#u01 nav a")).to_have_text(activities)
+    page.locator('#u01 nav a[data-to="prelecture"]').click()
+    pw(page.locator(".stages a[data-to]")).to_have_text(["Notes", *activities])
+    topics = page.locator("#topics")
+    if width < 576:
+        pw(topics).to_be_hidden()
+        page.locator(".menu").click()
+        pw(topics).to_be_visible()
+        page.keyboard.press("Escape")
+        pw(topics).to_be_hidden()
+    elif 1200 <= width < 1400:
+        pw(page.locator(".reader")).to_have_css("width", "1140px")
+        pw(page.locator(".reader main")).to_have_css("width", "792px")
+        pw(topics).to_have_css("width", "300px")
+        pw(topics.locator(".thumb").first).to_have_css("width", "60px")
+        pw(topics.locator(".thumb").first).to_have_css("height", "48px")
+    page.locator('.stages a[data-to="notes"]').click()
+    pw(page.locator("#topic-1")).to_be_visible()
+
+
 def walk(browser, base, size):
     with session(browser, base, size=size) as context:
         page = context.new_page()
@@ -113,12 +142,10 @@ def walk(browser, base, size):
                 pw(page.locator("h1")).to_contain_text("Independent study for UIUC")
                 pw(page.locator('a[href="CREDITS.txt"]')).to_be_visible()
             else:
-                pw(page.locator(".home h1")).to_be_visible()
                 pw(page.locator(".study-notice")).to_contain_text("independently authored")
                 pw(page.locator("footer")).to_contain_text("No university affiliation or endorsement")
                 check_width(page)
-                page.locator('#u01 nav a[data-to="notes"]').click()
-                pw(page.locator("#topic-1")).to_be_visible()
+                course_navigation(page, size[0])
             check_width(page)
             page.goto(base)
         page.locator("#follower a").click()

@@ -158,7 +158,7 @@ function sequence(n, stage, slides, i) {
     if (stage === 'homework' && !challenge) {
         const prev = slides[i-1], next = slides[i+1];
         return `<nav class="practice-links" aria-label="Practice">
-${prev ? `<a href="#${prev.id}">${prev.tag}</a>` : '<a href="#challenge">Challenge</a>'}
+${prev ? `<a href="#${prev.id}">${prev.tag}</a>` : '<a href="#challenge">Problem 1</a>'}
 <a href="#${next.id}">${next.tag}</a></nav>`;
     }
     const lesson = stage==='prelecture';
@@ -169,9 +169,8 @@ ${prev ? `<a href="#${prev.id}">${prev.tag}</a>` : '<a href="#challenge">Challen
         href = n<units.length ? uid(n+1)+'.html' : '../index.html';
         text = n<units.length ? 'Unit '+(n+1) : 'Home';
     }
-    const position = challenge ? 'Challenge' : (lesson ? 'Slide ' : 'Problem ') + (i+1);
     return `<nav class="step" aria-label="Sequence">
-<span>${position} <b>${escape(slides[i].name)}</b></span>
+<span>${lesson ? 'Slide' : 'Problem'} ${challenge ? 1 : i+1} of ${challenge ? 1 : slides.length} <b>${escape(slides[i].name)}</b></span>
 ${i && !challenge ? `<a class="prev" href="#${slides[i-1].id}">Prev</a>` : '<button type="button" class="prev" disabled>Prev</button>'}
 <a class="next" href="${href}">${text}</a></nav>` + (challenge ?
         `<nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav>` : '');
@@ -217,7 +216,7 @@ function unitPage(u) {
         ...u.guided.map((s,i) => ({
             id:'guided-'+(i+1), tag:'Guided Practice '+(i+1), title:s.title, body:scenario(s,'step-'+(i+1))
         })),
-        {id:'challenge',tag:'Challenge',title:u.challenge.title,body:scenario(u.challenge,'try')}
+        {id:'challenge',tag:'Problem 1',title:u.challenge.title,body:scenario(u.challenge,'try')}
     ];
     const notes = u.notes.map((s,i) => ({
         id:'topic-'+(i+1),title:s.title,body:`<p>${rich(s.body)}</p>
@@ -257,28 +256,20 @@ ${nav}</nav></div>
 }
 
 function home() {
-    const descriptions = {
-        prelecture: 'Watch the animations and make predictions',
-        checkpoint: 'Test your reasoning and review feedback',
-        homework: 'Solve a challenge with optional hints',
-        notes: 'Review formulas and examples'
-    };
     const contents = groups.map(([name,first,last]) => {
         const rows = units.slice(first-1,last).map(u => {
             const id=uid(u.number), link='pages/'+id+'.html';
-            const choices = Object.entries(descriptions).map(([key, text]) =>
-                `<a data-to="${key}" href="${link}#${stages[key]}"><strong>${label(key)}</strong> <span>${text}</span></a>`);
             return `<details id="${id}"${u.number===1?' open':''}>
 <summary class="unit">${u.number}. ${escape(u.title)}</summary>
-<nav aria-label="Unit ${u.number}">${choices.join('\n')}</nav></details>`;
+<nav aria-label="Unit ${u.number}">${stageLinks(link,activities).join('\n')}</nav></details>`;
         }).join('\n');
         return `<details${first===1?' open':''}><summary>${name}</summary><div>${rows}</div></details>`;
     }).join('\n');
     return page(null,`<main class="wrap home" id="main" tabindex="-1">
-<h1>ECE 313 · Probability with Engineering Applications</h1>
+<div class="toolbar"><button type="button" id="expand">Expand sections</button><button type="button" id="close">Close sections</button>
+<h1>ECE 313 · Probability with Engineering Applications</h1></div>
 <p class="study-notice">An independently authored study resource for ECE 313 at the University of Illinois Urbana-Champaign (UIUC).</p>
-<div class="toolbar"><button type="button" id="expand">Expand sections</button><button type="button" id="close">Collapse sections</button>
-<a class="continue" hidden></a></div>
+<a class="continue" hidden></a>
 <div id="catalog">${contents}</div></main>`);
 }
 

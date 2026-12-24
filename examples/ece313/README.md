@@ -19,7 +19,7 @@ These links open the study site. In the offline edition, choose a unit and use t
 
 ## Study a unit
 
-Expand a section, select a unit and choose an activity. Use the links above the lesson to switch activities or the arrow beside them to jump to another unit. On small screens, **Menu** opens the current list of slides or problems.
+Expand a section, select a unit and choose **Prelecture**, **Checkpoint** or **Homework**. Open **Notes** from the top of any activity. Use the links above the lesson to switch activities or the arrow beside them to jump to another unit. On small screens, **Menu** opens the current list of slides or problems.
 
 | Activity | What you can do |
 | --- | --- |
