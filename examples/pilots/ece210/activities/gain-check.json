@@ -1,0 +1,52 @@
+{
+  "title": "Testing the linear assumption",
+  "solve": 3,
+  "slides": [{
+    "kind": "problem",
+    "id": "budget",
+    "title": "An amplifier at its limit",
+    "body": [
+      "A 0.6 V sensor drives the plus input of a non-inverting amplifier. The minus input connects to the output through 9 kΩ and to ground through 3 kΩ. Neither input draws current.",
+      "A 6 kΩ meter connects the output to ground. The amplifier can supply at most 0.5 mA. The supply voltage allows the full requested output."
+    ],
+    "parts": [
+      {
+        "id": "target",
+        "prompt": "What voltage would equal input voltages require at the output?",
+        "fields": [{
+          "id": "voltage",
+          "label": "Requested voltage",
+          "type": "number",
+          "unit": "V",
+          "key": 2.4,
+          "feedback": "Which resistor carries the 0.6 V drop? Use its current to find the drop across the other resistor."
+        }],
+        "hint": "Work from the minus input back to the output.",
+        "review": [{"label": "Matching the input voltages", "target": "gain/divider/balance"}],
+        "solution": "The lower resistor carries 0.6/3 = 0.2 mA. That current also passes through 9 kΩ, so the output would need to be 0.6 + 1.8 = 2.4 V."
+      },
+      {
+        "id": "supply",
+        "prompt": "Which comparison determines whether this operating point is possible?",
+        "fields": [{
+          "id": "decision",
+          "type": "choice",
+          "label": "Current check",
+          "choices": {
+            "meter": "0.4 mA fits below the limit.",
+            "divider": "0.2 mA fits below the limit.",
+            "total": "0.6 mA exceeds the limit."
+          },
+          "key": "total",
+          "errors": {
+            "meter": "That current reaches the meter. What sustains the voltage at the divider tap?",
+            "divider": "The divider carries that current. Which other component connects the output to ground?"
+          }
+        }],
+        "hint": "Imagine disconnecting the meter. Would any current still leave the amplifier?",
+        "review": [{"label": "Adding the branch currents", "target": "gain/divider/total"}],
+        "solution": "At 2.4 V the meter would draw 0.4 mA and the divider 0.2 mA. Their sum exceeds 0.5 mA, so the assumed linear operating point is impossible."
+      }
+    ]
+  }]
+}

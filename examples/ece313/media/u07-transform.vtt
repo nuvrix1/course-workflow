@@ -1,0 +1,164 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.292
+A meter squares an input X
+that's uniform between zero and two.
+
+00:00:05.292 --> 00:00:06.982
+Call the output Y.
+
+00:00:06.982 --> 00:00:10.303
+A uniform output from zero
+to four would put
+
+00:00:10.303 --> 00:00:13.168
+a quarter of the readings below one.
+
+00:00:13.168 --> 00:00:15.959
+What fraction actually lands there?
+
+00:00:21.500 --> 00:00:23.975
+Start at one on the output axis
+
+00:00:23.975 --> 00:00:26.949
+and follow the line up to the input.
+
+00:00:26.949 --> 00:00:28.350
+We reach one.
+
+00:00:28.350 --> 00:00:30.044
+Since X is nonnegative,
+
+00:00:30.044 --> 00:00:33.401
+the probability
+that X squared is at most one
+
+00:00:33.401 --> 00:00:37.409
+equals the probability
+that X is at most one. That's
+
+00:00:37.409 --> 00:00:39.275
+half the input interval.
+
+00:00:39.275 --> 00:00:41.814
+The output can't be uniform.
+
+00:00:44.350 --> 00:00:47.251
+Slide the output cutoff to the right.
+
+00:00:47.251 --> 00:00:48.865
+Call it little y.
+
+00:00:48.865 --> 00:00:51.157
+For y between zero and four,
+
+00:00:51.157 --> 00:00:52.696
+the cumulative probability
+
+00:00:52.696 --> 00:00:54.316
+counts inputs from zero
+
+00:00:54.316 --> 00:00:56.560
+to the square root of y.
+
+00:00:56.560 --> 00:01:00.385
+Divide that length by two,
+the full input length.
+
+00:01:00.385 --> 00:01:03.835
+Below the output range
+the probability is zero.
+
+00:01:03.835 --> 00:01:06.367
+Above it the probability is one.
+
+00:01:06.367 --> 00:01:10.310
+Where do you expect
+the density to be highest?
+
+00:01:15.850 --> 00:01:19.874
+Near zero. Squaring compresses
+the smallest inputs most.
+
+00:01:19.874 --> 00:01:24.058
+To find the density, differentiate
+the cumulative probability.
+
+00:01:24.058 --> 00:01:27.444
+Keep the factor of one half.
+The derivative
+
+00:01:27.444 --> 00:01:31.835
+of the square root is one
+over twice the square root of y.
+
+00:01:31.835 --> 00:01:33.178
+Together we get
+
+00:01:33.178 --> 00:01:37.351
+one over the quantity four
+times the square root of y,
+
+00:01:37.351 --> 00:01:40.252
+for y strictly between zero and four.
+
+00:01:40.252 --> 00:01:42.760
+Only one input gives exactly zero,
+
+00:01:42.760 --> 00:01:45.596
+so there's no point mass there.
+
+00:01:48.150 --> 00:01:50.985
+What if the meter
+reports the accumulated
+
+00:01:50.985 --> 00:01:53.139
+probability at each observation?
+
+00:01:53.139 --> 00:01:55.125
+For a continuous distribution,
+
+00:01:55.125 --> 00:01:57.051
+F of X evaluated at X
+
+00:01:57.051 --> 00:01:59.367
+is uniform on zero to one.
+
+00:01:59.367 --> 00:02:01.059
+The lowest thirty percent
+
+00:02:01.059 --> 00:02:04.183
+of observations land
+below point three.
+
+00:02:06.750 --> 00:02:08.671
+Try this with the squared
+
+00:02:08.671 --> 00:02:11.839
+readings. Evaluate
+the output cumulative distribution
+
+00:02:11.839 --> 00:02:13.244
+at Y itself.
+
+00:02:13.244 --> 00:02:15.327
+Substitute X squared for Y.
+
+00:02:15.327 --> 00:02:16.989
+Take the square root,
+
+00:02:16.989 --> 00:02:18.675
+then divide by two.
+
+00:02:18.675 --> 00:02:21.480
+Since X is nonnegative, the result is
+
+00:02:21.480 --> 00:02:22.849
+X over two.
+
+00:02:22.849 --> 00:02:25.488
+Dividing our original
+input by two gives
+
+00:02:25.488 --> 00:02:28.729
+a uniform score between zero and one.

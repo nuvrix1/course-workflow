@@ -1,0 +1,415 @@
+{
+  "u01": {
+    "title": "Choosing a pilot fiber",
+    "prompt": "A switch has ten distinct fibers. Four have optical amplifiers and six are passive. The controller selects a group of four fibers uniformly at random, then picks one of those four uniformly to carry a pilot signal.",
+    "parts": [
+      {
+        "prompt": "How many different groups of four can the switch select before it picks a pilot?",
+        "answer": 210,
+        "feedback": "The same four fibers give the same group in any order. Divide the ordered count by the $4!$ orders of each group to get $\\binom{10}{4}=210$.",
+        "hint": "Would swapping the first two fibers change the group?",
+        "review": "01.choose",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the probability of selecting at least one amplified fiber?",
+        "answer": 0.9285714285714286,
+        "feedback": "All-passive groups number $\\binom{6}{4}=15$. They are the only groups to exclude, so the probability is $1-15/210=13/14$.",
+        "hint": "Count the groups that miss every amplifier.",
+        "review": "01.events",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the probability that exactly two fibers in the group are amplified and that the pilot uses one of them?",
+        "answer": 0.21428571428571427,
+        "feedback": "Choose two fibers of each kind. This gives $\\binom{4}{2}\\binom{6}{2}=90$ groups. Each allows two amplified pilot choices, so $90\\cdot2$ of the $210\\cdot4$ equally likely outcomes qualify. Their fraction is $3/14$.",
+        "hint": "Count outcomes consisting of a group and a marked member of the group.",
+        "review": "01.count",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u02": {
+    "title": "Energy cost of a compressor",
+    "prompt": "A telemetry compressor runs $X$ refinement passes per block. Its mass function is $p_X(k)=c(k+1)$ for $k=0,1,2,3$ and zero elsewhere. Each block consumes $E=2+X^2$ millijoules.",
+    "parts": [
+      {
+        "prompt": "What value of $c$ gives a valid mass function?",
+        "answer": 0.1,
+        "feedback": "Adding the four masses gives $c(1+2+3+4)=10c$. The total must be one, so $c=0.1$.",
+        "hint": "Each possible pass count contributes one term to the total mass.",
+        "review": "02.pmf",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the expected number of passes per block?",
+        "answer": 2,
+        "feedback": "Weight each pass count by its probability. This gives $\\mathbb E[X]=(0+2+6+12)/10=2$.",
+        "hint": "Multiply the pass count by its mass, including the possibility of zero passes.",
+        "review": "02.mean",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the expected energy per block?",
+        "answer": 7,
+        "feedback": "The four energy values are 2, 3, 6 and 11 mJ. Their weighted average is $(2+6+18+44)/10=7$ mJ.",
+        "hint": "Evaluate the energy at each pass count before averaging.",
+        "review": "02.lotus",
+        "tolerance": 0.0005,
+        "unit": "mJ"
+      },
+      {
+        "prompt": "What is the variance of the energy per block?",
+        "answer": 12.4,
+        "feedback": "Measure each energy relative to the mean of 7 mJ. The deviations are $-5,-4,-1,4$ mJ. The weighted mean of their squares is $(25+32+3+64)/10=12.4$ square millijoules.",
+        "hint": "Square each individual deviation from the mean energy.",
+        "review": "02.variance",
+        "tolerance": 0.0005,
+        "unit": "mJ²"
+      }
+    ]
+  },
+  "u03": {
+    "title": "Burst losses on a radio link",
+    "prompt": "A radio sends four packets in a frame. With probability 0.25 a truck blocks the path for the entire frame. Conditional on the path state, packet losses are independent. Each packet has loss probability 0.70 when blocked and 0.10 when clear.",
+    "parts": [
+      {
+        "prompt": "What is the probability of losing the first packet?",
+        "answer": 0.25,
+        "feedback": "The blocked path contributes $0.25(0.70)=0.175$ and the clear path contributes $0.75(0.10)=0.075$. Their sum is $0.25$.",
+        "hint": "Split the event by the state of the path.",
+        "review": "03.tree",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Given that the first packet was lost, what is the probability that the path is blocked?",
+        "answer": 0.7,
+        "feedback": "Both a blocked path and a first loss occur with probability $0.25(0.70)=0.175$. The total probability of a first loss is $0.175+0.75(0.10)=0.25$. Dividing gives $0.70$.",
+        "hint": "Among all first losses, what fraction occurred on the blocked path?",
+        "review": "03.given",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Given that the first packet was lost, what is the probability of losing the second packet?",
+        "answer": 0.52,
+        "feedback": "A first loss raises the probability of blockage to $0.175/0.25=0.70$. Average the two loss rates using these updated weights. The result is $0.70(0.70)+0.30(0.10)=0.52$. The common path state links the losses.",
+        "hint": "The first loss changes how likely each path state is, even though the loss rate within a state stays fixed.",
+        "review": "03.pairs",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "For a fresh frame with no observations, what is the probability of exactly two packet losses?",
+        "answer": 0.1026,
+        "feedback": "At fixed loss rate $p$, the probability is $\\binom{4}{2}p^2(1-p)^2$. Apply this formula separately to each path. Averaging gives $6[0.25(0.7)^2(0.3)^2+0.75(0.1)^2(0.9)^2]=0.1026$.",
+        "hint": "Draw the path state once for the whole frame. Compute the count probability within each branch.",
+        "review": "03.binomial",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u04": {
+    "title": "Dark counts in a photon sensor",
+    "prompt": "A covered detector produces independent Poisson counts over disjoint windows with mean $\\lambda t$ for a window of duration $t$ milliseconds. Six successive half-millisecond windows give counts $0,1,0,2,0,1$. The normal mode has $\\lambda=1$ and the hot mode has $\\lambda=2$, both in pulses per millisecond.",
+    "parts": [
+      {
+        "prompt": "If the rate can be any positive value, which rate maximizes the likelihood of these data?",
+        "answer": 1.3333333333333333,
+        "feedback": "The detector records four pulses in three milliseconds. The log likelihood is $4\\log\\lambda-3\\lambda$ plus a constant. Its derivative $4/\\lambda-3$ changes from positive to negative at $4/3$ pulses per millisecond.",
+        "hint": "Collect the total time and total count before differentiating the log likelihood.",
+        "review": "04.likelihood",
+        "tolerance": 0.0005,
+        "unit": "pulses/ms"
+      },
+      {
+        "prompt": "For these data, what is the likelihood of the hot mode divided by the likelihood of the normal mode?",
+        "answer": 0.7965930938858231,
+        "feedback": "The factors from the window lengths and factorials cancel. The count factor is $2^4$ and the exponential factor is $e^{-3(2-1)}$. Their product is $16e^{-3}\\approx0.79659$.",
+        "hint": "Use the ratio in the requested order. A value below one favors the normal mode.",
+        "review": "04.likelihood",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Using maximum likelihood, what is the smallest total count in three milliseconds that selects the hot mode?",
+        "answer": 5,
+        "feedback": "For a total count $k$, select the hot mode if $2^ke^{-3}>1$. Equivalently, $k>3/\\log 2\\approx4.328$. The first qualifying integer is 5.",
+        "hint": "Solve for the count where the likelihood ratio crosses one.",
+        "review": "04.testing",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the probability that this rule selects the hot mode during a normal three-millisecond observation?",
+        "answer": 0.18473675547622792,
+        "feedback": "The normal total count has a Poisson distribution with mean 3. Counts of five and above trigger a false alarm. The tail probability is $1-e^{-3}\\sum_{k=0}^{4}3^k/k!\\approx0.18474$.",
+        "hint": "Compute the complement of the probability of observing at most four pulses under normal operation.",
+        "review": "04.poisson",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u05": {
+    "title": "A vibration monitor at its voltage limit",
+    "prompt": "A bearing is damaged with probability 0.20. Its vibration voltage $X$ is uniform on $[0.5,1.5]$ V if damaged and uniform on $[0,1.25]$ V if healthy. The converter reports $Y=\\min(X,1)$ V. Each false alarm costs one point and each missed fault costs two. Correct decisions cost zero.",
+    "parts": [
+      {
+        "prompt": "What is the jump in the unconditional CDF of $Y$ at 1 V?",
+        "answer": 0.26,
+        "feedback": "All voltages at or above 1 V produce the same reading. The healthy tail has probability $0.25/1.25=0.2$ and the damaged tail has probability $0.5/1=0.5$. The jump is $0.8(0.2)+0.2(0.5)=0.26$.",
+        "hint": "Find the probability that the converter saturates in each state.",
+        "review": "05.jumps",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Given a reading of exactly 1 V, what is the probability of damage?",
+        "answer": 0.38461538461538464,
+        "feedback": "Damage and clipping together have probability $0.2(0.5)=0.10$. Including healthy clipping gives total probability $0.10+0.8(0.2)=0.26$. Bayes’ rule gives $0.10/0.26=5/13$.",
+        "hint": "Use the probability mass at the voltage limit. Readings above the limit all contribute.",
+        "review": "05.bayes",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Above what posterior probability of damage is raising an alarm strictly cheaper than staying silent? Enter the boundary value.",
+        "answer": 0.3333333333333333,
+        "feedback": "Let $p$ be the posterior probability of damage. An alarm costs $1-p$ on average. Silence costs $2p$. An alarm is cheaper when $1-p<2p$, or $p>1/3$.",
+        "hint": "Express each conditional expected cost in terms of the same posterior probability.",
+        "review": "05.decide",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the minimum expected cost per reading, in points?",
+        "answer": 0.36,
+        "feedback": "Below 0.5 V only healthy readings occur. Between 0.5 and 1 V the cost densities are $0.8/1.25=0.64$ for an alarm and $2(0.2)/1=0.4$ for silence. At the atom, the respective costs are $0.8(0.2)=0.16$ and $2(0.2)(0.5)=0.20$. Alarm only at the limit. The minimum cost is $0.4(0.5)+0.16=0.36$.",
+        "hint": "Compare the risks per volt on the continuous part, then compare the two probability masses at the voltage limit.",
+        "review": "05.risk",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u06": {
+    "title": "Three impacts on a micromirror",
+    "prompt": "A mirror coating fails at its third dust impact. The successive waiting times between impacts, including the wait for the first, are independent exponentials of rate 2 per hour. Let $T$ be the time to failure.",
+    "parts": [
+      {
+        "prompt": "What is the expected lifetime of the coating?",
+        "answer": 1.5,
+        "feedback": "Each impact takes $1/2$ hour on average. The lifetime is the sum of three waits, so its mean is $3/2$ hours.",
+        "hint": "Add the mean durations of the three waits.",
+        "review": "06.exponential",
+        "tolerance": 0.0005,
+        "unit": "h"
+      },
+      {
+        "prompt": "What is the probability that the coating lasts longer than one hour?",
+        "answer": 0.6766764161830635,
+        "feedback": "The sum of three independent rate-2 exponential waits is Erlang with survival function $S(t)=e^{-2t}[1+2t+(2t)^2/2]$. Substituting $t=1$ gives $5e^{-2}\\approx0.67668$.",
+        "hint": "The coating survives if at most two impacts have occurred by the observation time.",
+        "review": "06.erlang",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "The coating is still intact after one hour. Without observing the impact count, what is the probability it lasts at least one more hour?",
+        "answer": 0.35187173641519304,
+        "feedback": "Survival for two hours implies survival for one. Divide $S(2)=13e^{-4}$ by $S(1)=5e^{-2}$ to get $(13/5)e^{-2}\\approx0.35187$. A surviving coating may already have taken one or two hits.",
+        "hint": "A single exponential wait is memoryless. Check whether that property applies to a sum of three waits.",
+        "review": "06.erlang",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u07": {
+    "title": "A square-law power meter",
+    "prompt": "The signed output $X$ of a sensor is uniform on $[-1,2]$ V. A power meter computes $Y=X^2$ and a digital register stores $D=\\lfloor Y\\rfloor$ using the numerical value of $Y$ in square volts.",
+    "parts": [
+      {
+        "prompt": "What is the probability that $Y$ is less than $0.25$ square volts?",
+        "answer": 0.3333333333333333,
+        "feedback": "The condition $X^2<0.25$ gives $-0.5<X<0.5$. The accepted interval has length 1 out of the full length 3, so the probability is $1/3$.",
+        "hint": "Consider both signs of the voltage.",
+        "review": "07.transform",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the value of the density $f_Y(0.25)$ in inverse square volts?",
+        "answer": 0.6666666666666666,
+        "feedback": "For $0<y<1$, both roots lie in the sensor range. The CDF is $2\\sqrt y/3$. Differentiating gives $1/(3\\sqrt y)$, which equals $2/3$ at $y=0.25$.",
+        "hint": "Write the length between the negative and positive square roots as a function of the threshold.",
+        "review": "07.branches",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the value of $f_Y(2.25)$ in inverse square volts?",
+        "answer": 0.1111111111111111,
+        "feedback": "For $1<y<4$, the negative root falls below the support. The CDF becomes $(1+\\sqrt y)/3$, so the density is $1/(6\\sqrt y)$. At $2.25$ the result is $1/9$.",
+        "hint": "Which of the two square roots is a possible sensor voltage?",
+        "review": "07.branches",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the probability that the register stores 2?",
+        "answer": 0.105945748398594,
+        "feedback": "The register bin covers $2\\le X^2<3$. Only the positive branch fits, giving $\\sqrt 2\\le X<\\sqrt 3$. Its length divided by 3 is $(\\sqrt 3-\\sqrt 2)/3\\approx0.10595$.",
+        "hint": "Map the entire quantizer bin back to the allowed input range.",
+        "review": "07.quantize",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u08": {
+    "title": "Two flags for one failing disk",
+    "prompt": "A disk fails within a day with probability $0.1$. Two binary diagnostic flags are $A$ and $B$. For the ordered outcomes $(0,0),(0,1),(1,0),(1,1)$, the conditional probabilities given failure are $(0.10,0.15,0.25,0.50)$. Given survival they are $(0.80,0.10,0.08,0.02)$. Missed failures and false alarms carry equal cost.",
+    "parts": [
+      {
+        "prompt": "What is $P(A=1)$ over the whole fleet?",
+        "answer": 0.165,
+        "feedback": "Add the last two cells in each row. The marginal probabilities of the first flag are $0.75$ given failure and $0.10$ given survival. The weighted sum is $0.1(0.75)+0.9(0.10)=0.165$.",
+        "hint": "First remove the distinction between the two possible values of the second flag.",
+        "review": "08.marginal",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the probability of failure given $A=B=1$?",
+        "answer": 0.7352941176470589,
+        "feedback": "The two weighted masses at $(1,1)$ are $0.1(0.50)=0.05$ and $0.9(0.02)=0.018$. Failures account for $0.05/(0.05+0.018)=25/34$ of these disks.",
+        "hint": "Normalize the failure and survival masses in the double-flag cell.",
+        "review": "08.table",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "How many of the four flag patterns should trigger an alarm under the minimum-error rule?",
+        "answer": 1,
+        "feedback": "Compare each pair of prior-weighted entries. Failure contributes $(0.010,0.015,0.025,0.050)$ and survival contributes $(0.720,0.090,0.072,0.018)$. Only the last cell favors a failure, giving one alarm pattern.",
+        "hint": "Equal costs make the more probable state the best decision in each cell.",
+        "review": "08.regions",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the resulting probability of an incorrect decision?",
+        "answer": 0.068,
+        "feedback": "An alarm on the double flag causes false alarms with probability $0.9(0.02)=0.018$. The other cells miss failures with probability $0.1(1-0.5)=0.05$. These events are disjoint, so the total is $0.068$.",
+        "hint": "Sum the smaller prior-weighted mass in each cell.",
+        "review": "08.detect",
+        "tolerance": 0.0005
+      }
+    ]
+  },
+  "u09": {
+    "title": "Sharing a transmit window",
+    "prompt": "Two transmitters share a one-second window. Their durations $X$ and $Y$ in seconds are uniformly distributed over the triangle $x\\ge0,\\ y\\ge0,\\ x+y\\le1$. Let $S=X+Y$ be the occupied time.",
+    "parts": [
+      {
+        "prompt": "What constant joint density applies inside the triangle, in inverse square seconds?",
+        "answer": 2,
+        "feedback": "The triangle has area $1\\cdot1/2=1/2$. Multiplying its area by the constant density must give one, so the density is 2.",
+        "hint": "Integrate the constant over the feasible region.",
+        "review": "09.support",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "Given $X=0.4$ seconds, what is the conditional mean of $Y$?",
+        "answer": 0.3,
+        "feedback": "The vertical slice at $x=0.4$ extends from $y=0$ to $0.6$. Since the joint density is constant, the conditional density is uniform on this interval. Its midpoint is $0.3$ seconds.",
+        "hint": "After fixing the first duration, find the largest possible second duration.",
+        "review": "09.conditional",
+        "tolerance": 0.0005,
+        "unit": "s"
+      },
+      {
+        "prompt": "What is the probability that $S$ exceeds 0.8 seconds?",
+        "answer": 0.36,
+        "feedback": "The region $S\\le0.8$ is a similar triangle with side lengths scaled by 0.8. Its probability equals the area ratio $0.8^2=0.64$. The complement has probability $0.36$.",
+        "hint": "Draw the line of constant occupied time within the triangle.",
+        "review": "09.sums",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the covariance of $X$ and $Y$?",
+        "answer": -0.027777777777777776,
+        "feedback": "Symmetry gives $\\mathbb E[X]=\\mathbb E[Y]=\\int_0^1 2x(1-x)\\,dx=1/3$. Integrating over the triangle gives $\\mathbb E[XY]=\\int_0^1 x(1-x)^2\\,dx=1/12$. Subtract the product of the means to get $1/12-1/9=-1/36$.",
+        "hint": "At fixed first duration, average the product over the available second durations, then average over the first duration.",
+        "review": "09.covariance",
+        "tolerance": 0.0005,
+        "unit": "s²"
+      }
+    ]
+  },
+  "u10": {
+    "title": "Reconstructing a clipped current",
+    "prompt": "A load draws current $X$ equal to 0, 1 or 4 A with probabilities $1/2,1/4,1/4$. A meter clips its reading at 2 A, so $Y=\\min(X,2)$. Compare estimators of the original current using that reading.",
+    "parts": [
+      {
+        "prompt": "What is the signed bias $\\mathbb E[Y-X]$ when the reading itself is the estimate?",
+        "answer": -0.5,
+        "feedback": "Only the 4 A state produces an error. It contributes $(2-4)(1/4)=-0.5$ A to the mean error.",
+        "hint": "Give negative errors their sign when averaging.",
+        "review": "10.bias",
+        "tolerance": 0.0005,
+        "unit": "A"
+      },
+      {
+        "prompt": "What is the mean square error of the estimate $Y$?",
+        "answer": 1,
+        "feedback": "The squared errors are 0, 0 and 4 square amperes. The last state occurs with probability $1/4$, giving $\\mathbb E[(Y-X)^2]=1$.",
+        "hint": "Average the squares of the individual errors.",
+        "review": "10.mse",
+        "tolerance": 0.0005,
+        "unit": "A²"
+      },
+      {
+        "prompt": "What slope $a$ minimizes mean square error among estimates of the form $aY+b$ with a freely chosen intercept?",
+        "answer": 1.9090909090909092,
+        "feedback": "The moments are $\\mathbb E[X]=5/4$, $\\mathbb E[Y]=3/4$, $\\mathbb E[XY]=9/4$ and $\\mathbb E[Y^2]=5/4$. Thus $\\operatorname{Cov}(X,Y)=21/16$ and $\\operatorname{Var}(Y)=11/16$. Their ratio is $21/11$.",
+        "hint": "For an affine fit with an intercept, divide the centered cross moment by the reading variance.",
+        "review": "10.linear",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the smallest mean square error achievable by any function of $Y$?",
+        "answer": 0,
+        "feedback": "The readings 0, 1 and 2 uniquely identify the currents 0, 1 and 4. The conditional mean maps each reading to that current exactly. Every squared error is zero, so the minimum is zero.",
+        "hint": "Check whether any two possible input levels actually collapse to the same clipped reading.",
+        "review": "10.mmse",
+        "tolerance": 0.0005,
+        "unit": "A²"
+      }
+    ]
+  },
+  "u11": {
+    "title": "Correcting a shared timing error",
+    "prompt": "Two clock errors $X$ and $Y$ in nanoseconds are jointly Gaussian with zero means, variances 9 and 4, and covariance 3. A monitor observes $Y$. Define $R=X-aY$ and choose $a$ so that $R$ is independent of $Y$.",
+    "parts": [
+      {
+        "prompt": "What value of $a$ makes the residual independent of the monitor reading?",
+        "answer": 0.75,
+        "feedback": "Linear combinations preserve joint Gaussianity, so zero covariance is sufficient for independence. Set $\\operatorname{Cov}(R,Y)=3-4a=0$, which gives $a=3/4$.",
+        "hint": "Express the covariance of the residual and the observation as a linear function of the coefficient.",
+        "review": "11.residual",
+        "tolerance": 0.0005
+      },
+      {
+        "prompt": "What is the variance of the corrected clock error $R$?",
+        "answer": 6.75,
+        "feedback": "The independent decomposition is $X=(3/4)Y+R$. The monitor term contributes $(3/4)^2(4)=9/4$ to the variance of $X$. Subtract this from 9 to obtain $27/4$ square nanoseconds.",
+        "hint": "The fitted component and the residual contribute separate variance terms.",
+        "review": "11.regression",
+        "tolerance": 0.0005,
+        "unit": "ns²"
+      },
+      {
+        "prompt": "Given $Y=2$ nanoseconds, what is $\\mathbb E[X^2\\mid Y=2]$?",
+        "answer": 9,
+        "feedback": "The conditional mean is $(3/4)2=1.5$ nanoseconds. The residual variance stays at $27/4$ since the residual is independent of $Y$. Add the squared conditional mean to obtain $27/4+1.5^2=9$ square nanoseconds.",
+        "hint": "Use the conditional second moment identity. The uncertainty in the residual still contributes after observing the monitor.",
+        "review": "11.nonlinear",
+        "tolerance": 0.0005,
+        "unit": "ns²"
+      },
+      {
+        "prompt": "A calibration run averages 27 independent copies of the corrected error. What is the probability that this average lies between −1 and 1 nanoseconds?",
+        "answer": 0.9544997361036416,
+        "feedback": "The sample mean is exactly Gaussian with mean zero and variance $(27/4)/27=1/4$. The endpoints lie two standard deviations on either side of zero, so the probability is $\\Phi(2)-\\Phi(-2)\\approx0.95450$.",
+        "hint": "Find the standard deviation of the average before converting the endpoints to standard normal units.",
+        "review": "11.confidence",
+        "tolerance": 0.0005
+      }
+    ]
+  }
+}

@@ -1,0 +1,104 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.964
+A machine selects one
+of four cards uniformly.
+
+00:00:03.964 --> 00:00:06.235
+Each card carries three lamps.
+
+00:00:06.235 --> 00:00:09.736
+They are all off,
+or exactly two are on.
+
+00:00:09.736 --> 00:00:11.791
+Look at any two columns.
+
+00:00:11.791 --> 00:00:16.631
+If the first lamp is on,
+how often is the second on?
+
+00:00:22.200 --> 00:00:24.696
+Once in the two surviving rows.
+
+00:00:24.696 --> 00:00:27.345
+Each lamp is on half the time.
+
+00:00:27.345 --> 00:00:29.748
+The probability of A and B is
+
+00:00:29.748 --> 00:00:33.159
+one quarter, the product
+of their probabilities.
+
+00:00:33.159 --> 00:00:34.584
+Swap the columns.
+
+00:00:34.584 --> 00:00:38.302
+The same argument checks
+the other two pairs.
+
+00:00:40.850 --> 00:00:43.409
+These events are pairwise independent.
+
+00:00:43.409 --> 00:00:47.438
+But given that both
+of the first two lamps are on,
+
+00:00:47.438 --> 00:00:51.858
+would you still give the third
+a fifty percent chance?
+
+00:00:57.400 --> 00:00:59.932
+There is only one surviving row.
+
+00:00:59.932 --> 00:01:01.915
+Its third lamp is off.
+
+00:01:01.915 --> 00:01:04.678
+The probability
+that all three light is
+
+00:01:04.678 --> 00:01:08.098
+zero, whereas one half cubed
+is one eighth.
+
+00:01:08.098 --> 00:01:10.232
+This extra test fails.
+
+00:01:12.800 --> 00:01:14.897
+For mutual independence we need
+
+00:01:14.897 --> 00:01:18.131
+all three pair tests
+and the triple test.
+
+00:01:18.131 --> 00:01:20.813
+The probability
+of the triple intersection
+
+00:01:20.813 --> 00:01:24.371
+must equal the product
+of all three probabilities.
+
+00:01:24.371 --> 00:01:29.310
+With more events, check every
+subset of size two or greater.
+
+00:01:31.850 --> 00:01:36.587
+Now let the machine pick uniformly
+from all eight patterns instead.
+
+00:01:36.587 --> 00:01:39.155
+Each pair still shares a quarter.
+
+00:01:39.155 --> 00:01:42.605
+Exactly one of eight
+patterns lights all three.
+
+00:01:42.605 --> 00:01:44.804
+This time every test passes.
+
+00:01:44.804 --> 00:01:49.215
+The pair readings alone could
+not distinguish the machines.

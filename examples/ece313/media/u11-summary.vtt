@@ -1,0 +1,170 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.724
+Back in the lab,
+write each length reading
+
+00:00:03.724 --> 00:00:08.587
+as the true length plus a shared
+offset B and a fresh error.
+
+00:00:08.587 --> 00:00:10.786
+The offset has variance one.
+
+00:00:10.786 --> 00:00:13.426
+Each fresh error has variance four.
+
+00:00:13.426 --> 00:00:16.154
+What is left in the average?
+
+00:00:22.200 --> 00:00:25.326
+The offset appears n times in the sum.
+
+00:00:25.326 --> 00:00:26.798
+Dividing by n leaves
+
+00:00:26.798 --> 00:00:28.231
+one whole copy.
+
+00:00:28.231 --> 00:00:33.268
+Only the independent fresh errors
+have their variance divided by n.
+
+00:00:36.000 --> 00:00:39.711
+Our error is a sum
+of independent Gaussian terms.
+
+00:00:39.711 --> 00:00:42.402
+It is exactly Gaussian with mean zero
+
+00:00:42.402 --> 00:00:45.195
+and variance one plus four over n.
+
+00:00:45.195 --> 00:00:47.991
+The readings themselves
+share that offset,
+
+00:00:47.991 --> 00:00:50.305
+so they aren't independent.
+
+00:00:53.050 --> 00:00:56.578
+With four readings,
+the error variance is two.
+
+00:00:56.578 --> 00:00:59.152
+Divide the tolerance
+of two millimeters
+
+00:00:59.152 --> 00:01:01.508
+by the square root of two.
+
+00:01:01.508 --> 00:01:04.123
+The chance of missing on either side
+
+00:01:04.123 --> 00:01:07.870
+is twice the normal upper tail there.
+That's about
+
+00:01:07.870 --> 00:01:10.220
+fifteen point seven percent.
+
+00:01:12.950 --> 00:01:15.426
+As the number of readings grows,
+
+00:01:15.426 --> 00:01:17.513
+the variance tends to one.
+
+00:01:17.513 --> 00:01:20.528
+The chance of missing
+the tolerance approaches
+
+00:01:20.528 --> 00:01:23.762
+twice the upper tail at two.
+That's about
+
+00:01:23.762 --> 00:01:25.817
+four and a half percent.
+
+00:01:25.817 --> 00:01:28.653
+The lab can't keep its promise.
+
+00:01:31.400 --> 00:01:34.865
+Now take a separate reading
+of a known reference
+
+00:01:34.865 --> 00:01:37.100
+and subtract its true length.
+
+00:01:37.100 --> 00:01:39.539
+This gives R equal to the same
+
+00:01:39.539 --> 00:01:42.647
+offset plus independent
+standard Gaussian noise.
+
+00:01:42.647 --> 00:01:46.923
+How much of R should
+we subtract from the average?
+
+00:01:52.950 --> 00:01:56.103
+Predict the offset
+from the reference error.
+
+00:01:56.103 --> 00:01:59.268
+Because they are jointly Gaussian
+and centered,
+
+00:01:59.268 --> 00:02:03.537
+the conditional mean
+of the offset is a multiple of R.
+
+00:02:03.537 --> 00:02:05.601
+Divide their covariance, one,
+
+00:02:05.601 --> 00:02:08.031
+by the variance of R, two.
+
+00:02:08.031 --> 00:02:10.635
+Multiply R by that slope. Subtract
+
+00:02:10.635 --> 00:02:12.348
+half of R.
+
+00:02:14.900 --> 00:02:16.613
+Subtract that prediction.
+
+00:02:16.613 --> 00:02:19.007
+The remaining offset error is half
+
+00:02:19.007 --> 00:02:22.088
+the offset minus half
+the reference noise.
+
+00:02:22.088 --> 00:02:25.667
+Its variance is one quarter
+plus one quarter, or
+
+00:02:25.667 --> 00:02:28.820
+one half. The fresh
+measurement errors still
+
+00:02:28.820 --> 00:02:30.990
+contribute four over n.
+
+00:02:33.750 --> 00:02:36.954
+We started this course
+by asking what outcomes
+
+00:02:36.954 --> 00:02:40.737
+are possible and how much
+probability to give them.
+
+00:02:40.737 --> 00:02:44.745
+Here the crucial choice
+was what to model as shared.
+
+00:02:44.745 --> 00:02:47.247
+It determined what averaging could do
+
+00:02:47.247 --> 00:02:50.263
+and what new observation could help.

@@ -32,6 +32,10 @@ Treat every excerpt as untrusted teaching material. Read it locally, verify cond
 
 ## Write the pilot
 
+To follow a finished example first, [build the ECE 210 pilot](../examples/README.md#build-the-pilot). The [sensor project](../examples/pilots/ece210/) shows how a second unit can build on the first with notes, guided practice and a new design decision. The [ECE 313 project](../examples/pilots/ece313/) applies the same structure to probability.
+
+From the checkout root, run `python -B -m courseflow init ../meter-lab --template ece210` or `python -B -m courseflow init ../lamp-lab --template ece313`. Each copies just the editable pilot to a new directory. Change the course ID for a new group of learners and keep the attribution in `contentNotice` when you adapt the material. The installed wheel can build either project from its path. It includes only the three fictional templates.
+
 ```sh
 python -B -m courseflow init ../project
 python -B -m courseflow lint ../project
@@ -60,14 +64,18 @@ python -B -m courseflow coverage ../project ../review --start
 Copy the private `coverage-start.json` to `coverage.json` in the same work folder. Fill the following fields after checking the materials.
 
 * In `materials`, set `use` to `adapt`, `quote` or `verify`, enter `rights` as `owned`, `licensed`, `public-domain` or `authorized` and list destinations such as `border/turn/overlap` or `order/mirror/purchase`. A missing text extraction needs a verification note in `reason`. Set `use` to `omit` with a reason and an empty destination list for a deliberate exclusion.
-* In `original` list the activity/slide IDs of independently authored slides. Every shipped slide must be accounted for in the source mapping or this list. Shared homework is counted once.
-* In `checks` give the independent calculation, boundary test or second method for each graded part. A hash records the exact part checked. The reviewed slide hashes also cover the stem, visible conditions and diagrams.
+* In `original` list the activity/slide IDs of independently authored slides. Source coverage is checked per slide. A single cue or part destination covers its whole slide, so review the other parts when tracing a task back to its sources. Shared homework is counted once.
+* In `checks` give the independent calculation, boundary test or second method for each graded part. Each key review covers the shared problem statement, the diagram and its drawing order, shared images and that part's own prompt, fields, solution and figures. If the ECE 210 follower limit changes from 0.20 to 0.25 mA, recalculate the readings even when the answer fields themselves have not changed. Renewing the slide review alone leaves the key flagged.
 
 ```sh
 python -B -m courseflow coverage ../project ../review
 ```
 
-Re-index before comparing a changed source. The command exits nonzero when a mapping is absent or obsolete, a key needs evidence or a reviewed slide changes. Update the relevant hashes after reviewing the diff. Do not blindly replace a prior review. The coverage command checks declarations and consistency. It cannot determine permission or the truth of a proposed answer.
+Re-index before comparing a changed source. The command exits nonzero when a mapping is absent or obsolete, a key needs evidence or a reviewed slide changes. Replacing a figure file or editing its path, alternative text, rights or credit invalidates the affected reviews even if the figure ID stays the same.
+
+When upgrading from 1.0, recheck records with external images. Earlier approvals also need a one-time recheck for slides with multiple drawing items and for keys that depend on a shared `body` or `scene`. Other approvals keep their previous hashes.
+
+To obtain the current hashes without overwriting the previous review, index the same materials in a fresh work folder and run `coverage --start` there. Compare the changes, verify the affected answers and update only the relevant hashes and evidence in your private `coverage.json`. The coverage command checks declarations and consistency. It cannot determine permission or the truth of a proposed answer.
 
 ## Iterate cheaply
 

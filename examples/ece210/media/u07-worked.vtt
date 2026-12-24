@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:03.652
+Suppose a system is described
+by this equation.
+
+00:00:03.652 --> 00:00:06.240
+The derivative of y
+with respect to time,
+
+00:00:06.240 --> 00:00:09.040
+plus three y, equals six x.
+
+00:00:09.560 --> 00:00:13.480
+The input x of t
+is five cosine four t.
+
+00:00:13.480 --> 00:00:17.000
+We want the steady output after
+the transient has died away.
+
+00:00:17.695 --> 00:00:20.036
+What can we say about
+the output before
+
+00:00:20.036 --> 00:00:21.792
+solving for its size?
+
+00:00:25.600 --> 00:00:28.400
+Because the system is linear
+and time invariant,
+
+00:00:28.400 --> 00:00:31.520
+the steady sinusoid keeps
+the input frequency.
+
+00:00:31.520 --> 00:00:34.000
+We need only its amplitude and phase.
+
+00:00:34.360 --> 00:00:37.000
+Differentiation of a complex sinusoid
+
+00:00:37.000 --> 00:00:39.640
+multiplies it by j omega.
+
+00:00:40.320 --> 00:00:42.480
+So the phasor equation becomes
+
+00:00:42.480 --> 00:00:44.800
+the quantity j omega plus three,
+
+00:00:44.800 --> 00:00:47.680
+times Y, equals six X.
+
+00:00:51.174 --> 00:00:54.398
+We can solve for the ratio
+before choosing a frequency.
+
+00:00:54.398 --> 00:00:57.027
+H of j omega equals Y over X,
+
+00:00:57.027 --> 00:01:00.760
+which is six over the quantity
+three plus j omega.
+
+00:01:01.200 --> 00:01:04.640
+For very slow inputs
+this ratio approaches two.
+
+00:01:04.640 --> 00:01:09.520
+At high frequencies the denominator
+keeps growing, so the gain falls.
+
+00:01:13.320 --> 00:01:17.800
+Our input has an angular frequency
+of four radians per second.
+
+00:01:17.800 --> 00:01:20.040
+So H of j four is six
+
+00:01:20.040 --> 00:01:23.160
+over three plus j four.
+
+00:01:23.680 --> 00:01:26.240
+The denominator
+has a real part of three
+
+00:01:26.240 --> 00:01:30.480
+and an imaginary part of four,
+giving it a magnitude of five.
+
+00:01:31.000 --> 00:01:34.600
+The gain at this frequency
+is therefore six fifths.
+
+00:01:38.080 --> 00:01:42.000
+The numerator is real and positive,
+so its phase is zero.
+
+00:01:42.000 --> 00:01:44.320
+Subtract the angle of the denominator.
+
+00:01:45.160 --> 00:01:48.040
+That gives the phase
+of H at this frequency
+
+00:01:48.040 --> 00:01:50.760
+as negative inverse tangent
+of four thirds,
+
+00:01:50.760 --> 00:01:53.560
+about negative
+fifty three point one degrees.
+
+00:01:57.120 --> 00:02:01.440
+Multiplying the input amplitude
+of five by six fifths gives six.
+
+00:02:01.440 --> 00:02:04.400
+Then add the phase shift
+to the input angle.
+
+00:02:05.080 --> 00:02:09.800
+The steady output is approximately
+six cosine of the quantity four
+
+00:02:09.800 --> 00:02:12.680
+t minus fifty three point one degrees.
+
+00:02:13.204 --> 00:02:16.296
+Its peak is a little higher
+and arrives later.
+
+00:02:16.296 --> 00:02:19.019
+Both features agree
+with the ratio we calculated.

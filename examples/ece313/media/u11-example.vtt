@@ -1,0 +1,306 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.117
+A scanner measures
+the length of a steel rod.
+
+00:00:04.117 --> 00:00:07.090
+We report the average
+of several scans.
+
+00:00:07.090 --> 00:00:10.591
+We want the average to be
+within four millimeters
+
+00:00:10.591 --> 00:00:15.605
+of the true length at least
+ninety five percent of the time.
+
+00:00:18.350 --> 00:00:20.873
+Suppose the readings are independent.
+
+00:00:20.873 --> 00:00:23.939
+Each has mean
+equal to the true length,
+
+00:00:23.939 --> 00:00:26.981
+mu, and standard deviation
+six millimeters.
+
+00:00:26.981 --> 00:00:29.076
+Our average has mean mu.
+
+00:00:29.076 --> 00:00:30.953
+Its variance is thirty six
+
+00:00:30.953 --> 00:00:34.200
+divided by the number of scans, n.
+
+00:00:36.950 --> 00:00:39.446
+Let D be the measurement error.
+
+00:00:39.446 --> 00:00:42.527
+Subtract the true
+length from the average.
+
+00:00:42.527 --> 00:00:46.715
+Errors above four or below
+negative four miss the target.
+
+00:00:46.715 --> 00:00:51.207
+What total probability
+can we afford in those two tails?
+
+00:00:57.250 --> 00:00:58.542
+Five percent.
+
+00:00:58.542 --> 00:01:02.617
+We want the probability
+that the magnitude of D exceeds four
+
+00:01:02.617 --> 00:01:05.266
+to be at most point zero five.
+
+00:01:05.266 --> 00:01:07.588
+We have no information yet about
+
+00:01:07.588 --> 00:01:10.604
+the shape of the error distribution.
+
+00:01:13.350 --> 00:01:15.135
+Use Chebyshev's inequality.
+
+00:01:15.135 --> 00:01:17.016
+The probability of a miss
+
+00:01:17.016 --> 00:01:20.040
+is bounded by the variance
+of the average
+
+00:01:20.040 --> 00:01:21.906
+divided by four squared.
+
+00:01:21.906 --> 00:01:25.761
+Substitute thirty six over n
+and simplify. This gives
+
+00:01:25.761 --> 00:01:29.560
+nine divided by the product
+of four and n.
+
+00:01:32.300 --> 00:01:34.535
+Make this bound small enough.
+
+00:01:34.535 --> 00:01:37.383
+Nine over the product of four and n
+
+00:01:37.383 --> 00:01:39.803
+must be at most one twentieth.
+
+00:01:39.803 --> 00:01:43.637
+Multiplying both sides
+by twenty n gives a minimum of
+
+00:01:43.637 --> 00:01:46.169
+forty five scans for this bound.
+
+00:01:46.169 --> 00:01:49.077
+A smaller count might still work.
+
+00:01:51.850 --> 00:01:56.182
+Now the manufacturer confirms
+a Gaussian model for each scan.
+
+00:01:56.182 --> 00:01:58.156
+We still have independence.
+
+00:01:58.156 --> 00:02:00.041
+The error of the average
+
+00:02:00.041 --> 00:02:02.395
+is exactly Gaussian with mean zero
+
+00:02:02.395 --> 00:02:04.891
+and variance thirty six over n.
+
+00:02:04.891 --> 00:02:09.158
+How do we express the tolerance
+in standard deviations?
+
+00:02:15.200 --> 00:02:19.541
+The standard deviation is six
+over the square root of n.
+
+00:02:19.541 --> 00:02:21.776
+Divide four by that quantity.
+
+00:02:21.776 --> 00:02:25.127
+We get four
+times the square root of n.
+
+00:02:25.127 --> 00:02:27.594
+Divide the product by six.
+
+00:02:30.350 --> 00:02:31.753
+The miss probability
+
+00:02:31.753 --> 00:02:35.276
+is twice the normal
+upper tail at that cutoff.
+
+00:02:35.276 --> 00:02:40.142
+To keep the two equal tails within
+point zero five altogether, allow
+
+00:02:40.142 --> 00:02:42.530
+point zero two five in each.
+
+00:02:42.530 --> 00:02:45.699
+Find that area in the normal table.
+
+00:02:48.450 --> 00:02:53.204
+The normal table gives a cutoff
+of about one point nine six.
+
+00:02:53.204 --> 00:02:56.385
+Our standardized margin
+must reach that cutoff.
+
+00:02:56.385 --> 00:02:59.286
+Multiply the cutoff by six over four.
+
+00:02:59.286 --> 00:03:01.152
+Then square the product.
+
+00:03:01.152 --> 00:03:03.438
+This gives a threshold of about
+
+00:03:03.438 --> 00:03:05.941
+eight point six four scans.
+
+00:03:08.700 --> 00:03:12.159
+Round up to the next
+whole number. We need
+
+00:03:12.159 --> 00:03:14.913
+nine scans. For the standard error,
+
+00:03:14.913 --> 00:03:18.039
+divide six by the square root of nine.
+
+00:03:18.039 --> 00:03:19.720
+That's two millimeters.
+
+00:03:19.720 --> 00:03:21.987
+Our margin is four millimeters.
+
+00:03:21.987 --> 00:03:23.688
+Divide by two to get
+
+00:03:23.688 --> 00:03:25.221
+two standard errors.
+
+00:03:25.221 --> 00:03:28.795
+What is the actual
+probability of a miss?
+
+00:03:34.850 --> 00:03:36.795
+Two tails beyond two standard
+
+00:03:36.795 --> 00:03:38.170
+errors give twice
+
+00:03:38.170 --> 00:03:41.396
+point zero two two seven five.
+That's about
+
+00:03:41.396 --> 00:03:43.631
+four point five five percent.
+
+00:03:43.631 --> 00:03:45.215
+Eight scans give about
+
+00:03:45.215 --> 00:03:48.815
+five point nine three percent,
+just over budget.
+
+00:03:48.815 --> 00:03:52.092
+Nine is the smallest count that works.
+
+00:03:54.850 --> 00:03:56.756
+Keep the same tolerance.
+
+00:03:56.756 --> 00:04:01.567
+As the number of scans grows,
+the error distribution gets narrower.
+
+00:04:01.567 --> 00:04:05.225
+Four millimeters becomes more
+and more standard errors.
+
+00:04:05.225 --> 00:04:06.628
+The miss probability
+
+00:04:06.628 --> 00:04:08.089
+drops toward zero.
+
+00:04:08.089 --> 00:04:11.186
+This is the law of large numbers.
+
+00:04:13.950 --> 00:04:16.995
+A customer now wants
+twice the precision.
+
+00:04:16.995 --> 00:04:20.169
+We increase from nine
+scans to thirty six,
+
+00:04:20.169 --> 00:04:24.249
+but we cut the tolerance
+from four millimeters to two.
+
+00:04:24.249 --> 00:04:27.679
+What happens to the chance of a miss?
+
+00:04:33.750 --> 00:04:35.440
+It stays the same.
+
+00:04:35.440 --> 00:04:37.353
+The standard error falls to
+
+00:04:37.353 --> 00:04:39.732
+one millimeter. The new tolerance
+
+00:04:39.732 --> 00:04:42.090
+divided by that standard error is
+
+00:04:42.090 --> 00:04:44.991
+still two. The two tails have exactly
+
+00:04:44.991 --> 00:04:47.386
+the same area as before.
+
+00:04:50.150 --> 00:04:54.251
+For a tolerance of twelve
+over the square root of n,
+
+00:04:54.251 --> 00:04:57.638
+divide by six
+over the square root of n.
+
+00:04:57.638 --> 00:05:00.611
+The two square roots
+cancel. The cutoff
+
+00:05:00.611 --> 00:05:03.440
+stays at two for every sample size.
+
+00:05:03.440 --> 00:05:05.240
+The miss probability remains
+
+00:05:05.240 --> 00:05:07.628
+twice the upper tail at two.
+
+00:05:07.628 --> 00:05:11.751
+The law of large numbers
+assumes a fixed tolerance.

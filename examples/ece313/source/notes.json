@@ -1,0 +1,897 @@
+{
+  "u01": {
+    "title": "Outcomes, events and counting",
+    "notes": [
+      {
+        "title": "Outcomes and reported values",
+        "body": "A sample space $\\Omega$ lists the possible outcomes of one trial. An event is a subset of that space. A display can combine several outcomes into one reading, so even equally likely outcomes can give readings with very different chances.",
+        "formula": "P(X=x)=\\sum_{\\omega:\\, X(\\omega)=x}P(\\{\\omega\\})",
+        "example": "Roll a fair die and display its remainder after division by four. A reading of $1$ comes from $1$ or $5$, so its chance is $2/6$. Only $4$ produces a reading of $0$.",
+        "clips": [
+          "overview",
+          "spaces"
+        ]
+      },
+      {
+        "title": "Counting a shared outcome once",
+        "body": "Adding the probabilities of two events counts their intersection twice. Subtract it once for “at least one” or twice for “exactly one.” For “neither,” take the complement of the union.",
+        "formula": "P(A\\cup B)=P(A)+P(B)-P(A\\cap B)",
+        "example": "On a fair six-sided die let $A$ mean even and $B$ mean greater than three. Both include $4$ and $6$. The union has probability $(3+3-2)/6=2/3$. Exactly one occurs on $2$ or $5$.",
+        "clips": [
+          "events"
+        ],
+        "experiments": [
+          "events"
+        ]
+      },
+      {
+        "title": "Probability on an infinite list",
+        "body": "Disjoint events have additive probabilities, including for a countably infinite list. Every weight must be nonnegative and the total over all possible outcomes must equal one. Assigning the same weight to each positive integer cannot meet both requirements.",
+        "formula": "\\sum_{k=1}^{\\infty}(1-r)r^{k-1}=1,\\quad 0<r<1",
+        "example": "If the chance of stopping at step $k$ is $(2/3)(1/3)^{k-1}$, the first three steps take up $1-1/27$ of the mass. The probability of needing more than three steps is $1/27$.",
+        "clips": [
+          "unbounded"
+        ]
+      },
+      {
+        "title": "Ordered choices and subsets",
+        "body": "For $k$ distinct objects selected from $n$, multiply the number of choices left at each position. If only membership matters, every subset appears in $k!$ different orders. With no restriction on subset size, each object can be in or out, giving $2^n$ possibilities.",
+        "formula": "\\binom nk=\\frac{n!}{k!(n-k)!}",
+        "example": "A team of three from eight people can be chosen in $8\\cdot7\\cdot6/6=56$ ways. Giving the three people distinct roles raises this to $336$.",
+        "clips": [
+          "count"
+        ]
+      },
+      {
+        "title": "Counting equally likely configurations",
+        "body": "Look for a description that identifies each configuration exactly once. Multiply counts for successive choices with fixed numbers of options and add counts for disjoint cases. Dividing favorable by total counts requires equally likely configurations.",
+        "formula": "P(A)=\\frac{|A|}{|\\Omega|}",
+        "example": "Choose three of seven sites uniformly, four indoors and three outdoors. Exactly two indoor sites occur in $\\binom42\\binom31=18$ of the $\\binom73=35$ selections.",
+        "clips": [
+          "choose"
+        ]
+      },
+      {
+        "title": "Averages and squared magnitudes",
+        "body": "The first moment preserves the signs of measurements. The second moment weights large magnitudes heavily and cannot lose them to cancellation. Variance removes the part of the second moment due to the mean.",
+        "formula": "\\operatorname{Var}(X)=E[X^2]-E[X]^2",
+        "example": "A voltage is $-3$ V with probability $1/4$, zero with probability $1/2$, and $3$ V otherwise. Its mean is zero and its mean square is $9/2$ V$^2$. A wire held at zero has the same mean but zero variance.",
+        "clips": [
+          "moments"
+        ]
+      },
+      {
+        "title": "Feasible moments from a small support",
+        "body": "For $X$ restricted to $-a,0,a$ with $a>0$, let $p_+$ and $p_-$ denote the two endpoint probabilities. The mean is $a(p_+-p_-)$ and the second moment is $a^2(p_++p_-)$. The sum of the endpoint probabilities lies between their absolute difference and one.",
+        "formula": "a|E[X]|\\le E[X^2]\\le a^2",
+        "example": "With $a=3$ and mean $1$, the variance must be between $2$ and $8$. The minimum puts probability $1/3$ at $3$ and the rest at zero. The maximum puts $2/3$ at $3$ and $1/3$ at $-3$.",
+        "clips": [
+          "feasible",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u02": {
+    "title": "Discrete probability and expectation",
+    "notes": [
+      {
+        "title": "Normalizing a probability mass function",
+        "body": "A discrete random variable assigns a number to each outcome. Collect all outcomes giving the same number before assigning its probability mass. If only relative weights are known, divide each by their total.",
+        "formula": "p_X(x)=P(X=x),\\quad \\sum_x p_X(x)=1",
+        "example": "A batch has $0,1,2$ defects with respective weights $6,3,1$. The probability of at least one defect is $(3+1)/10=0.4$.",
+        "clips": [
+          "overview",
+          "pmf"
+        ]
+      },
+      {
+        "title": "Reconstructing probabilities",
+        "body": "Write one unknown per possible value and one equation per reported event. Include the total mass equation. A solution with a negative component signals incompatible data, and different valid solutions mean that the reports leave some probabilities undetermined.",
+        "formula": "P(a<X\\le b)=P(X\\le b)-P(X\\le a)",
+        "example": "If $X$ takes values $0,1,2$ and the cumulative probabilities through $0$ and $1$ are $0.35$ and $0.85$, then $p_X(1)=0.50$ and $p_X(2)=0.15$.",
+        "clips": [
+          "recover"
+        ]
+      },
+      {
+        "title": "The mean as a balance point",
+        "body": "Weight each possible value by its mass. Moving probability $\\delta$ from $a$ to $b$ changes the mean by $\\delta(b-a)$. The mean can fall between possible values, and for infinite support a finite mean requires absolute summability.",
+        "formula": "E[X]=\\sum_x x\\,p_X(x)",
+        "example": "A queue has two jobs with probability $0.8$ and seven otherwise. Its mean is $3$. Moving $0.1$ of the mass from two jobs to seven raises the mean to $3.5$.",
+        "clips": [
+          "mean"
+        ]
+      },
+      {
+        "title": "Expected cost after a transformation",
+        "body": "To find the expectation of $g(X)$, apply $g$ at each input and keep its original probability weight. This is the law of the unconscious statistician. To find the full distribution instead, combine the weights of inputs with the same output.",
+        "formula": "E[g(X)]=\\sum_x g(x)p_X(x)",
+        "example": "A meter reads $-1$, $0$ or $2$ with equal chances. With a floor at zero its expected output is $(0+0+2)/3=2/3$. Applying the floor to the original mean would give only $1/3$.",
+        "clips": [
+          "lotus"
+        ]
+      },
+      {
+        "title": "Spread under a change of scale",
+        "body": "Variance measures the mean squared distance from the mean. Adding a constant moves both the readings and their mean together. Multiplication by $a$ scales each distance by $|a|$, so the standard deviation scales by $|a|$ as well.",
+        "formula": "\\operatorname{Var}(aX+b)=a^2\\operatorname{Var}(X)",
+        "example": "A sensor with standard deviation $0.4$ is calibrated by $Y=5-3X$. The new standard deviation is $1.2$ and the variance is $1.44$.",
+        "clips": [
+          "variance"
+        ],
+        "experiments": [
+          "variance"
+        ]
+      },
+      {
+        "title": "Choosing a constant prediction",
+        "body": "Expand $X-b=(X-\\mu)+(\\mu-b)$ with $\\mu=E[X]$. The cross term averages to zero because $E[X-\\mu]=0$. The best fixed prediction under squared loss is therefore the mean, and its remaining error is the variance.",
+        "formula": "E[(X-b)^2]=\\operatorname{Var}(X)+(\\mu-b)^2",
+        "example": "A process has mean $8$ and standard deviation $3$. Predicting $10$ costs $9+4=13$ in average squared error. Using $8$ brings the error down to $9$.",
+        "clips": [
+          "shift"
+        ]
+      },
+      {
+        "title": "Break-even prices and contingent payments",
+        "body": "The expected net gain is the expected payout minus the expected fee. An unconditional fee is paid in every outcome. A fee charged only on event $A$ contributes its amount times $P(A)$ to the expected cost.",
+        "formula": "E[Y-c\\,\\mathbf 1_A]=E[Y]-cP(A)",
+        "example": "A game pays $12$ on one face of a fair die and zero otherwise. A flat fee of $2$ breaks even. If the fee applies only on the five losing faces, solve $(5/6)c=2$ to get $c=2.40$.",
+        "clips": [
+          "games",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u03": {
+    "title": "Conditioning and independence",
+    "notes": [
+      {
+        "title": "Restricting the sample space",
+        "body": "A condition $B$ with positive probability removes outcomes outside $B$. Divide the remaining weights by $P(B)$ so they add to one. When the original outcomes have equal weights, count the surviving outcomes and use that smaller denominator.",
+        "formula": "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}",
+        "example": "Three independent fair bits contain exactly two ones. The surviving strings are $110,101,011$. The probability that the first bit is one rises from $1/2$ to $2/3$.",
+        "clips": [
+          "overview",
+          "given"
+        ],
+        "experiments": [
+          "given"
+        ]
+      },
+      {
+        "title": "Total probability and Bayes’ rule",
+        "body": "Multiply conditional probabilities along a branch to get a joint probability. Add the branches ending in the same observation to get its total probability. To find which cause produced the observation, divide the corresponding branch weight by that total.",
+        "formula": "P(H_i\\mid B)=\\frac{P(H_i)P(B\\mid H_i)}{\\sum_j P(H_j)P(B\\mid H_j)}",
+        "example": "Two lines make $60\\%$ and $40\\%$ of the parts, with defect rates $1\\%$ and $3\\%$. Among defective parts the second line supplies $0.012/(0.006+0.012)=2/3$.",
+        "clips": [
+          "tree"
+        ],
+        "experiments": [
+          "tree"
+        ]
+      },
+      {
+        "title": "Independence of two events",
+        "body": "Check independence by comparing joint probability with the product of the two marginal probabilities. For positive $P(B)$ this is equivalent to $P(A\\mid B)=P(A)$. Disjoint positive-probability events fail the test because their intersection is empty.",
+        "formula": "P(A\\cap B)=P(A)P(B)",
+        "example": "Choose a number uniformly from $1$ through $12$. Being even and being divisible by three occur together on $6$ and $12$. Their joint probability $2/12$ equals $(1/2)(1/3)$.",
+        "clips": [
+          "pairs"
+        ]
+      },
+      {
+        "title": "Independence of an entire family",
+        "body": "Mutual independence requires the product rule for every subfamily of two or more events. Pairwise tests can miss a constraint that appears only when several events are observed together.",
+        "formula": "P\\left(\\bigcap_{i\\in I}A_i\\right)=\\prod_{i\\in I}P(A_i)",
+        "example": "Take two independent fair bits. Let $A$ and $B$ indicate a one in each position, and $C$ indicate equal bits. Each pair intersects with probability $1/4$, yet the triple intersection is $11$, with probability $1/4$ instead of $1/8$.",
+        "clips": [
+          "mutual"
+        ],
+        "experiments": [
+          "mutual"
+        ]
+      },
+      {
+        "title": "Successes in a fixed number of trials",
+        "body": "In $n$ independent trials with the same success probability $p$, every pattern with $k$ successes has probability $p^k(1-p)^{n-k}$. Choose the success positions to obtain the binomial law. Its mean is $np$ and variance is $np(1-p)$.",
+        "formula": "P(K=k)=\\binom nk p^k(1-p)^{n-k}",
+        "example": "In five attempts with $p=0.2$, the chance of exactly two successes is $10(0.2)^2(0.8)^3=0.2048$. Given exactly two, the chance the last attempt succeeds is $2/5$ by symmetry.",
+        "clips": [
+          "binomial"
+        ]
+      },
+      {
+        "title": "Trials through the next success",
+        "body": "For independent Bernoulli trials with $0<p<1$, the first success at trial $k$ requires $k-1$ failures followed by one success. To stop at the $r$th success, place $r-1$ earlier successes among the first $k-1$ trials. The last position is fixed.",
+        "formula": "P(T_r=k)=\\binom{k-1}{r-1}p^r(1-p)^{k-r},\\quad k\\ge r",
+        "example": "With $p=1/2$, the third success arrives on trial five with probability $\\binom42/2^5=3/16$. The probability of still waiting for the first success after five trials is $1/32$.",
+        "clips": [
+          "waiting"
+        ]
+      },
+      {
+        "title": "Restarting after a failure",
+        "body": "Let $T$ count trials through the first success and $q=1-p$. A failed attempt consumes one trial and leaves an independent copy of the original wait. Thus $m=E[T]$ satisfies $m=1+qm$. Squaring the same recursion gives $E[T^2]=1+q(2m+E[T^2])$.",
+        "formula": "E[T_r]=\\frac{r}{p},\\qquad \\operatorname{Var}(T_r)=\\frac{rq}{p^2}",
+        "example": "At $p=1/4$, one wait has mean $4$ and variance $12$. Three successive waits are independent, so the total has mean $12$ and standard deviation $\\sqrt{36}=6$.",
+        "clips": [
+          "restart",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u04": {
+    "title": "Inference from counts",
+    "notes": [
+      {
+        "title": "Counts in a fixed exposure",
+        "body": "The Poisson parameter $\\lambda$ is the expected number of occurrences in the observed interval. It also equals the variance. A binomial count with many independent opportunities and small success probability often admits a Poisson approximation with $\\lambda=np$.",
+        "formula": "P(X=k)=e^{-\\lambda}\\frac{\\lambda^k}{k!},\\quad k=0,1,\\ldots",
+        "example": "For $200$ independent sites with flaw probability $0.01$, the expected count is $2$. The exact chance of no flaws is $0.99^{200}\\approx0.134$. The Poisson estimate is $e^{-2}\\approx0.135$.",
+        "clips": [
+          "overview",
+          "poisson"
+        ]
+      },
+      {
+        "title": "Estimating a count parameter",
+        "body": "Fix the observations and vary the parameter in their joint probability. For independent Poisson counts with the same mean, the log likelihood apart from a constant is $(\\sum_i x_i)\\log\\lambda-n\\lambda$. Its maximum occurs at the sample average. Check the endpoint separately if all counts are zero.",
+        "formula": "\\widehat{\\lambda}=\\frac{\\sum_i x_i}{n}",
+        "example": "Four equal runs with counts $2,1,0,5$ give $\\widehat{\\lambda}=2$. If each record instead marks only whether the count was positive, the Bernoulli maximum likelihood estimate of a positive run is $3/4$.",
+        "clips": [
+          "likelihood"
+        ],
+        "experiments": [
+          "likelihood"
+        ]
+      },
+      {
+        "title": "Rates for unequal observation times",
+        "body": "For independent counts with means $rt_i$ over known positive durations $t_i$, the rate-dependent factors in the likelihood are $r^{\\sum_i x_i}\\exp(-r\\sum_i t_i)$. A quiet interval still contributes exposure. The fitted rate is in events per unit time.",
+        "formula": "\\widehat r=\\frac{\\sum_i x_i}{\\sum_i t_i}",
+        "example": "A monitor logs six hits in two hours and none in the next three. The estimated rate is $6/5$ per hour. Using that rate, the estimated probability of no hits in half an hour is $e^{-0.6}\\approx0.549$.",
+        "clips": [
+          "exposure"
+        ]
+      },
+      {
+        "title": "Tail probabilities from moments",
+        "body": "Markov’s inequality gives $P(W\\ge a)\\le E[W]/a$ for nonnegative $W$ and $a>0$. Apply it to $W=(X-\\mu)^2$ at $a=d^2$ to obtain Chebyshev’s inequality for $d>0$. These are upper bounds and can be loose.",
+        "formula": "P(|X-\\mu|\\ge d)\\le\\frac{\\sigma^2}{d^2}",
+        "example": "A nonnegative load has mean $12$ and variance $4$. For a load of at least $18$, Markov gives $12/18$. That event also requires a deviation of at least $6$, so Chebyshev gives the tighter bound $4/36$.",
+        "clips": [
+          "bounds"
+        ]
+      },
+      {
+        "title": "Why averages stabilize",
+        "body": "For independent observations with common mean $\\mu$ and finite variance $\\sigma^2$, adding $n$ terms adds their variances. Dividing the sum by $n$ then divides its variance by $n^2$. At each fixed tolerance $\\epsilon>0$ the resulting error bound tends to zero.",
+        "formula": "P(|\\bar X-\\mu|\\ge\\epsilon)\\le\\frac{\\sigma^2}{n\\epsilon^2}",
+        "example": "With standard deviation $2$ and tolerance $0.5$, the bound is $16/n$. At $n=320$ the probability of missing the target by at least $0.5$ is at most $0.05$.",
+        "clips": [
+          "lln"
+        ]
+      },
+      {
+        "title": "Comparing two Poisson hypotheses",
+        "body": "For two positive candidate means $\\lambda_0$ and $\\lambda_1$, divide their probabilities for the observed count. The factorial cancels. A ratio above one favors the second model by maximum likelihood. If $\\lambda_1>\\lambda_0$, each additional event increases the ratio.",
+        "formula": "\\Lambda(k)=e^{\\lambda_0-\\lambda_1}\\left(\\frac{\\lambda_1}{\\lambda_0}\\right)^k",
+        "example": "For means $2$ and $6$ the ratio is $e^{-4}3^k$. At $k=3$ it is about $0.49$, and at $k=4$ it is about $1.48$. The maximum likelihood rule chooses the larger mean starting at four.",
+        "clips": [
+          "testing"
+        ]
+      },
+      {
+        "title": "A conservative confidence interval",
+        "body": "For the proportion $\\hat p$ in $n$ independent Bernoulli trials, $p(1-p)\\le1/4$. Chebyshev’s inequality gives a half-width $h$ that covers the fixed parameter in at least $1-\\alpha$ of repeated samples. Intersecting the interval with $[0,1]$ preserves coverage.",
+        "formula": "h=\\frac{1}{2\\sqrt{n\\alpha}}",
+        "example": "With $n=400$ and $\\alpha=0.04$, the half-width is $1/8$. An observed proportion of $0.30$ yields the interval $[0.175,0.425]$.",
+        "clips": [
+          "interval"
+        ]
+      },
+      {
+        "title": "Evidence from zero failures",
+        "body": "Zero observed failures gives a fitted Bernoulli failure rate of zero. A positive rate can still produce that result. To test an unacceptable rate $p_0$, compute the chance of all passes under that rate. Higher failure rates make the same observation even less likely.",
+        "formula": "P_{p_0}(K=0)=(1-p_0)^n",
+        "example": "At $p_0=0.2$, thirteen passes have probability $0.8^{13}\\approx0.055$. Fourteen have probability about $0.044$. The first sample size bringing the all-pass probability below $5\\%$ is fourteen.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u05": {
+    "title": "Decisions and distribution functions",
+    "notes": [
+      {
+        "title": "Prior odds and posterior odds",
+        "body": "A likelihood ratio measures how much an observation changes the odds. For two hypotheses with positive prior probabilities $\\pi_0,\\pi_1$, maximum likelihood selects the larger likelihood. Maximum a posteriori probability (MAP) also accounts for how common each hypothesis was before observing the data.",
+        "formula": "\\frac{P(H_1\\mid B)}{P(H_0\\mid B)}=\\frac{\\pi_1}{\\pi_0}\\frac{P(B\\mid H_1)}{P(B\\mid H_0)}",
+        "example": "If a fault starts with odds $1$ to $9$ and a warning is six times likelier during a fault, the new odds are $2$ to $3$. The posterior probability of a fault is $2/5$.",
+        "clips": [
+          "overview",
+          "bayes"
+        ]
+      },
+      {
+        "title": "Waiting time as evidence",
+        "body": "A geometric observation $T=t$ contains one success and $t-1$ failures. If successes are more frequent under $H_1$, each extra failure weakens the evidence for $H_1$. Compare the likelihood ratio with $\\pi_0/\\pi_1$ for MAP decisions.",
+        "formula": "\\Lambda(t)=\\frac{p_1}{p_0}\\left(\\frac{1-p_1}{1-p_0}\\right)^{t-1}",
+        "example": "For $p_1=0.6$ and $p_0=0.2$, the ratio is $3(1/2)^{t-1}$. With equal priors, $t=1$ and $t=2$ favor $H_1$. At $t=3$ the ratio falls to $3/4$.",
+        "clips": [
+          "decide"
+        ]
+      },
+      {
+        "title": "Combining independent reports",
+        "body": "Suppose the reports are independent and identically distributed under each hypothesis. With positive category probabilities, the log likelihood ratio is a sum of log ratios. Only the count $n_k$ of each category matters because the number of orders is the same under either model.",
+        "formula": "\\log\\Lambda=\\sum_k n_k\\log\\frac{p_1(k)}{p_0(k)}",
+        "example": "A positive reading has probabilities $2/3$ and $1/3$ under $H_1$ and $H_0$. Three positives and one negative give a likelihood ratio of $2^3(1/2)=4$, in any order.",
+        "clips": [
+          "compress"
+        ]
+      },
+      {
+        "title": "False alarms and misses",
+        "body": "A false alarm selects $H_1$ when $H_0$ holds. A miss selects $H_0$ when $H_1$ holds. Weight these conditional error rates by the priors to get the overall error probability. To compute expected loss with zero cost for correct decisions, also multiply each term by the corresponding error cost.",
+        "formula": "P_e=\\pi_0P_{\\rm FA}+\\pi_1P_{\\rm M}",
+        "example": "A detector has false alarm probability $0.04$ and miss probability $0.20$. With fault prior $0.10$, its error probability is $0.9(0.04)+0.1(0.20)=0.056$.",
+        "clips": [
+          "risk"
+        ]
+      },
+      {
+        "title": "Reading cumulative probabilities",
+        "body": "The cumulative distribution function $F(x)=P(X\\le x)$ is nondecreasing and right-continuous. Its limits at negative and positive infinity are zero and one. Subtracting two readings removes everything up to and including the lower endpoint.",
+        "formula": "P(a<X\\le b)=F(b)-F(a),\\quad a<b",
+        "example": "If $65\\%$ of jobs finish by noon and $90\\%$ by 2 p.m., then $25\\%$ finish after noon and by 2 p.m. The remaining $10\\%$ finish after 2 p.m.",
+        "clips": [
+          "cdf"
+        ]
+      },
+      {
+        "title": "Point mass at a threshold",
+        "body": "The left limit $F(c^-)$ counts only values strictly below $c$. Subtract it from $F(c)$ to isolate the probability at $c$. A flat stretch of a CDF contains no additional mass.",
+        "formula": "P(X=c)=F(c)-F(c^-)",
+        "example": "If masses at $0,1,2$ are $0.2,0.5,0.3$, then $F(1^-)=0.2$ and $F(1)=0.7$. The chances of $X>1$ and $X\\ge1$ are $0.3$ and $0.8$ respectively.",
+        "clips": [
+          "jumps"
+        ],
+        "experiments": [
+          "jumps"
+        ]
+      },
+      {
+        "title": "Choosing the endpoints of a decision region",
+        "body": "Write the event as intervals of the original reading. A closed lower endpoint requires a left limit when subtracting the mass below the interval. For a two-sided alarm, sum the two disjoint tails. Whether equality triggers the alarm can change both error rates.",
+        "formula": "P(|X|\\le c)=F(c)-F((-c)^-),\\quad c>0",
+        "example": "If $P(X=-2)=0.1$ and $P(X=2)=0.2$, changing the alarm from $|X|>2$ to $|X|\\ge2$ raises its probability by $0.3$, regardless of the remaining distribution.",
+        "clips": [
+          "window",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u06": {
+    "title": "Continuous distributions",
+    "notes": [
+      {
+        "title": "Density and accumulated area",
+        "body": "For a variable with a density, probability is the area under a nonnegative curve with total area one. Density has units reciprocal to the measurement units. Its height may exceed one, and a single point has zero probability.",
+        "formula": "F_X(t)=\\int_{-\\infty}^{t} f_X(x)\\,dx",
+        "example": "A pulse starts uniformly during a quarter second. The density is $4$ per second on that interval. A window of length $0.03$ seconds inside the interval contains probability $4(0.03)=0.12$.",
+        "clips": [
+          "overview",
+          "density"
+        ]
+      },
+      {
+        "title": "Uniform waiting times",
+        "body": "A uniform law on $[a,b]$ assigns probability by length. Its mean is the midpoint and its variance is $(b-a)^2/12$. Given that a reading lies in a shorter interval, divide by the length of that remaining interval.",
+        "formula": "P(X>t\\mid X>s)=\\frac{b-t}{b-s},\\quad a\\le s<t\\le b",
+        "example": "A delivery is uniform between 1 p.m. and 5 p.m. After 3 p.m. without a delivery, half of the remaining two hours lie after 4 p.m. The conditional probability of arrival after 4 p.m. is $1/2$.",
+        "clips": [
+          "uniform"
+        ]
+      },
+      {
+        "title": "A constant arrival rate",
+        "body": "In a Poisson process of rate $\\lambda>0$, waiting longer than $t$ means observing zero arrivals by $t$. The exponential survival function $e^{-\\lambda t}$ gives density $\\lambda e^{-\\lambda t}$ on $t\\ge0$. Dividing survival probabilities cancels the elapsed time $s$.",
+        "formula": "P(T>s+t\\mid T>s)=e^{-\\lambda t},\\quad s,t\\ge0",
+        "example": "At three arrivals per hour the mean wait is $1/3$ hour. The median solves $e^{-3m}=1/2$, giving $m=(\\log 2)/3$ hour, about $13.9$ minutes.",
+        "clips": [
+          "exponential"
+        ]
+      },
+      {
+        "title": "The time of the rth arrival",
+        "body": "The time $T_r$ of arrival $r$ in a Poisson process is a sum of $r$ independent exponential waits, an Erlang variable. Its mean and variance are $r/\\lambda$ and $r/\\lambda^2$. If the arrival has yet to occur at time $t$, at most $r-1$ events have occurred.",
+        "formula": "P(T_r>t)=e^{-\\lambda t}\\sum_{k=0}^{r-1}\\frac{(\\lambda t)^k}{k!}",
+        "example": "At two arrivals per minute, the chance of waiting more than one minute for the third arrival is $e^{-2}(1+2+2)=5e^{-2}$.",
+        "clips": [
+          "erlang"
+        ]
+      },
+      {
+        "title": "Allocating a known total",
+        "body": "Counts in disjoint time intervals of a homogeneous Poisson process are independent. Once the total is given, every event has a chance proportional to interval length of being in the first interval. The conditional count is binomial.",
+        "formula": "N_s\\mid N_t=n\\ \\sim\\ \\operatorname{Bin}(n,s/t),\\quad 0<s<t",
+        "example": "Given six arrivals in an hour, the chance of exactly two in the first twenty minutes is $\\binom62(1/3)^2(2/3)^4=80/243$.",
+        "clips": [
+          "split"
+        ]
+      },
+      {
+        "title": "Changing units and direction",
+        "body": "Under $Y=aX+b$ with $a\\ne0$, widths grow by $|a|$ and the density height shrinks by the same factor. A negative scale reverses the endpoints of the support. The new mean is $aE[X]+b$ and the new variance is $a^2\\operatorname{Var}(X)$.",
+        "formula": "f_Y(y)=\\frac{1}{|a|}f_X\\left(\\frac{y-b}{a}\\right)",
+        "example": "If $X$ is uniform on $[1,3]$ and $Y=10-2X$, then $Y$ ranges from $4$ to $8$. Its density on that interval is $(1/2)/2=1/4$.",
+        "clips": [
+          "scale"
+        ]
+      },
+      {
+        "title": "Standardizing a Gaussian measurement",
+        "body": "For $X\\sim N(\\mu,\\sigma^2)$ with $\\sigma>0$, subtract the mean and divide by the standard deviation. The result is standard normal. Write $\\Phi$ for its CDF and $Q(z)=1-\\Phi(z)=\\Phi(-z)$ for its upper tail.",
+        "formula": "P(X>c)=Q\\left(\\frac{c-\\mu}{\\sigma}\\right)",
+        "example": "A sensor reads $N(50,16)$. The cutoff $56$ is $1.5$ standard deviations above its mean. About $6.68\\%$ of readings exceed it and about $13.36\\%$ fall outside $[44,56]$.",
+        "clips": [
+          "normal"
+        ],
+        "experiments": [
+          "normal"
+        ]
+      },
+      {
+        "title": "One-sided and central coverage",
+        "body": "A quantile is the smallest threshold where the CDF reaches a requested probability. For a central Gaussian interval with total excluded probability $\\alpha$, put $\\alpha/2$ in each tail. A one-sided upper cutoff puts the entire excluded probability on the right.",
+        "formula": "P(|X-\\mu|\\le \\sigma z)=1-\\alpha,\\quad z=\\Phi^{-1}(1-\\alpha/2)",
+        "example": "For $N(20,4)$, the upper $95\\%$ cutoff is $20+2(1.645)\\approx23.29$. Central $95\\%$ coverage instead uses $20\\pm2(1.96)$, or $[16.08,23.92]$.",
+        "clips": [
+          "quantile",
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u07": {
+    "title": "Processes, approximations and transformations",
+    "notes": [
+      {
+        "title": "Counts in overlapping intervals",
+        "body": "Split the time axis at every window boundary. A Poisson process gives independent counts on the resulting disjoint pieces. If two windows share a piece, its count enters both totals. Sum the probabilities of all feasible assignments to the disjoint pieces.",
+        "formula": "\\operatorname{Cov}(A+B,B+C)=\\operatorname{Var}(B)",
+        "example": "At rate $2$ per minute, counts in minutes $0$ to $3$ and $2$ to $5$ each have variance $6$. Their shared minute contributes covariance $2$, so the correlation is $1/3$.",
+        "clips": [
+          "overview",
+          "process"
+        ]
+      },
+      {
+        "title": "Standardizing sums",
+        "body": "For independent, identically distributed terms with finite mean $\\mu$ and positive finite variance $\\sigma^2$, the central limit theorem gives a standard normal limit for the centered and scaled sum. The sum has standard deviation $\\sigma\\sqrt n$, while the average has standard deviation $\\sigma/\\sqrt n$.",
+        "formula": "\\frac{S_n-n\\mu}{\\sigma\\sqrt n}\\ \\xrightarrow{d}\\ N(0,1)",
+        "example": "A hundred independent measurement errors have the same distribution with mean zero and standard deviation $0.3$. Their sum has standard deviation $3$. The normal approximation puts about $95\\%$ of totals within $5.88$ of zero.",
+        "clips": [
+          "clt"
+        ],
+        "experiments": [
+          "clt"
+        ]
+      },
+      {
+        "title": "Approximating an integer count",
+        "body": "Assign each integer its unit-width cell centered on that value. A normal approximation to the probability of an inclusive tail starts at the outside edge of the first cell. Check the approximation with an exact calculation when most mass is near a boundary or the tail is very small.",
+        "formula": "P(K\\ge k)\\approx Q\\left(\\frac{k-1/2-\\mu_K}{\\sigma_K}\\right)",
+        "example": "Among $144$ independent fair tosses, the head count has mean $72$ and standard deviation $6$. For at least $82$ heads, start at $81.5$. The estimated probability is $Q(9.5/6)\\approx0.057$.",
+        "clips": [
+          "cells"
+        ]
+      },
+      {
+        "title": "Fitting a Gaussian model",
+        "body": "For independent observations from one normal law, fixing the variance makes likelihood largest at the sample mean. With known mean $\\mu$, the fitted variance is the average squared distance to that mean. With both parameters unknown use the sample mean in its place. A zero squared residual sum leaves no maximizer over strictly positive variances.",
+        "formula": "\\widehat{\\sigma}^2=\\frac{1}{n}\\sum_i(x_i-\\mu)^2",
+        "example": "For observations $3,5,7$ and known mean $4$, the fitted variance is $(1+1+9)/3=11/3$. If the mean can vary, the fit moves to $5$ and the fitted variance falls to $8/3$.",
+        "clips": [
+          "fit"
+        ]
+      },
+      {
+        "title": "When the parameter limits the support",
+        "body": "Before differentiating a likelihood, identify which parameter values allow every observation. For independent uniform readings on $[0,b]$ with the endpoint included, likelihood decreases as $b$ grows above the largest reading. Excluding that endpoint leaves only a supremum for a positive sample maximum.",
+        "formula": "L(b)=b^{-n}\\mathbf 1_{\\{b\\ge\\max_i x_i\\}},\\quad b>0",
+        "example": "With readings $1,3,5$ the uniform endpoint estimate is $5$. Modeling these same readings as independent exponential waits gives a different likelihood, $\\lambda^3 e^{-9\\lambda}$, maximized at rate $1/3$.",
+        "clips": [
+          "endpoint"
+        ]
+      },
+      {
+        "title": "Moving a threshold to the input",
+        "body": "To find the law of $Y=g(X)$, solve $g(x)\\le y$ on the support of $X$ and add the probabilities of the resulting intervals. In particular, a continuous CDF sends its own input to a uniform percentile. A flat stretch of the CDF has zero probability and creates no jump in the percentile distribution.",
+        "formula": "F_Y(y)=P(g(X)\\le y)",
+        "example": "If $X$ is uniform on $[0,3]$ and $Y=X^2$, then $F_Y(y)=\\sqrt y/3$ on $[0,9]$. Thus $F_Y(Y)=X/3$ is uniform on $[0,1]$. This percentile property can fail for an input with point masses.",
+        "clips": [
+          "transform",
+          "rank"
+        ]
+      },
+      {
+        "title": "Quantization and squared error",
+        "body": "A quantizer maps every input in one cell to a single level. Each level carries the probability of its cell. For fixed cells and finite second moments, the level minimizing squared error in a cell of positive probability is the conditional mean of the input in that cell.",
+        "formula": "a^*=E[X\\mid X\\in C]",
+        "example": "A uniform input on $[-4,4]$ is split at zero. The cell means are $-2$ and $2$. Both cells have conditional variance $4^2/12=4/3$, so the overall mean squared error is $4/3$.",
+        "clips": [
+          "quantize"
+        ]
+      },
+      {
+        "title": "Combining inverse branches",
+        "body": "Several input values can map to the same output. For a differentiable, piecewise monotone transformation, each regular inverse branch contributes the input density divided by the absolute slope. Check the support of every root. For a mean alone, one may integrate $g(x)f_X(x)$ directly.",
+        "formula": "f_{|X|}(y)=f_X(y)+f_X(-y),\\quad y>0",
+        "example": "Let $X$ be uniform on $[-1,3]$. For $0<y<1$ both roots contribute and the density of $|X|$ is $1/2$. For $1<y<3$ only the positive root remains and the density is $1/4$.",
+        "clips": [
+          "branches"
+        ]
+      },
+      {
+        "title": "Counting transformed readings",
+        "body": "Find the flag probability for one reading before modeling the total. If the inputs are independent and identically distributed and the same fixed flag rule applies to each, the flags are independent Bernoulli variables. Their sum has a binomial distribution.",
+        "formula": "P(K=k)=\\binom nk p^k(1-p)^{n-k}",
+        "example": "Flag a uniform input on $[-1,3]$ if its magnitude exceeds $2$. Only the interval $(2,3]$ triggers, so $p=1/4$. Among $80$ such readings the expected count is $20$ and its variance is $15$.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u08": {
+    "title": "Detection and joint laws",
+    "notes": [
+      {
+        "title": "Detection with continuous measurements",
+        "body": "At a given reading, compare the two densities weighted by their prior probabilities. Under equal error costs, choose the hypothesis with the larger weighted density. The set where the second model wins can be bounded or split into several intervals.",
+        "formula": "D_1=\\{x:\\pi_1 f_1(x)>\\pi_0 f_0(x)\\}",
+        "example": "With equal priors, compare a uniform density on $[0,1]$ with $f_1(x)=3x^2$ there. The second density wins when $x>1/\\sqrt3$. Either decision gives the same risk at a tie.",
+        "clips": [
+          "overview",
+          "detect"
+        ]
+      },
+      {
+        "title": "Integrating over the decision region",
+        "body": "Integrate the density under $H_0$ across the alarm region to get the false alarm probability. Integrate the density under $H_1$ over its complement to get the miss probability. For a specified false alarm budget, first find the thresholds that satisfy the constraint.",
+        "formula": "P_{\\rm FA}=\\int_{D_1}f_0(x)\\,dx,\\quad P_{\\rm M}=\\int_{D_1^c}f_1(x)\\,dx",
+        "example": "For a uniform null on $[0,1]$ and alternative density $3x^2$ there, alarming above $0.9$ gives false alarm probability $0.1$. The miss probability is $0.9^3=0.729$.",
+        "clips": [
+          "regions"
+        ]
+      },
+      {
+        "title": "Evidence outside the common support",
+        "body": "A reading possible under just one model decides between positive-prior hypotheses directly. Where both densities vanish the choice has no effect on risk. Under equal error costs the minimum overall error is the area under the smaller weighted density.",
+        "formula": "P_e^*=\\int\\min\\{\\pi_0f_0(x),\\pi_1f_1(x)\\}\\,dx",
+        "example": "For equally likely uniform laws on $[0,4]$ and $[3,5]$, only $[3,4]$ overlaps. Its length is one and the smaller weighted density is $1/8$, so the lowest error probability is $1/8$.",
+        "clips": [
+          "overlap"
+        ]
+      },
+      {
+        "title": "Rectangles from a joint CDF",
+        "body": "The joint CDF $F(x,y)=P(X\\le x,Y\\le y)$ accumulates probability below both thresholds. To measure $(a,b]\\times(c,d]$, start from the upper corner, remove the two lower strips and add their overlap back. Every such result must be nonnegative.",
+        "formula": "F(b,d)-F(a,d)-F(b,c)+F(a,c)",
+        "example": "For two independent fair four-sided dice numbered one to four, the rectangle $1<X\\le3$, $2<Y\\le4$ contains four pairs. The four CDF terms give $(12-4-6+2)/16=1/4$.",
+        "clips": [
+          "jointcdf"
+        ],
+        "experiments": [
+          "jointcdf"
+        ]
+      },
+      {
+        "title": "One deadline or two",
+        "body": "Sending the second threshold above the entire support recovers $F_X$ from the joint CDF. The maximum is at most $t$ when both readings meet the deadline, giving $F_{\\max}(t)=F(t,t)$. For the minimum only one must qualify, so use the union rule.",
+        "formula": "F_{\\min}(t)=F_X(t)+F_Y(t)-F(t,t)",
+        "example": "For independent uniform readings on $[0,1]$, the chance both finish by $0.4$ is $0.16$. The chance at least one finishes by then is $0.4+0.4-0.16=0.64$.",
+        "clips": [
+          "edges"
+        ]
+      },
+      {
+        "title": "Normalizing a joint mass table",
+        "body": "Mark which pairs are possible before assigning masses. For each fixed row, add only the entries permitted by its support. Then sum the row totals and set the result equal to one. Longer rows can have larger total probability even when individual entries are smaller.",
+        "formula": "p_I(i)=\\sum_{j:\\,(i,j)\\text{ feasible}}p_{I,J}(i,j)",
+        "example": "For $i\\ge1$ and $1\\le j\\le i$, assign each entry $c\\,2^{-i}$. The row total is $ci\\,2^{-i}$. Since $\\sum_{i=1}^\\infty i\\,2^{-i}=2$, normalization gives $c=1/2$.",
+        "clips": [
+          "table"
+        ]
+      },
+      {
+        "title": "Reading down a column",
+        "body": "For a fixed observed value $j$, solve the support conditions for the remaining index $i$. Add that column to get $P(J=j)$, then divide each entry by its column total if positive. The resulting conditional masses must sum to one.",
+        "formula": "P(I=i\\mid J=j)=\\frac{p_{I,J}(i,j)}{\\sum_k p_{I,J}(k,j)}",
+        "example": "For masses $2^{-i-1}$ on $1\\le j\\le i$, column $j=3$ starts at $i=3$. Its first mass is $1/16$ and its total is $1/8$. Hence $P(I=3\\mid J=3)=1/2$.",
+        "clips": [
+          "marginal"
+        ]
+      },
+      {
+        "title": "Detecting dependence with a joint event",
+        "body": "Two models can agree on the distribution of each measurement and disagree on how often the measurements are small together. A mixture of independent readings and a shared reading can even place probability on a line while both marginals remain continuous.",
+        "formula": "P(X\\le t,Y\\le t)=F(t,t)",
+        "example": "Two independent uniform readings on $[0,1]$ are both below $1/4$ with probability $1/16$. If a fault makes them identical, that probability rises to $1/4$. Observing both below threshold multiplies the fault odds by four.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u09": {
+    "title": "Joint densities, sums and dependence",
+    "notes": [
+      {
+        "title": "Integrating over feasible pairs",
+        "body": "Sketch the support of the joint density and intersect it with the event of interest. For each fixed outer variable, read off the feasible range of the inner variable. A constant density is the reciprocal of the support area.",
+        "formula": "P((X,Y)\\in A)=\\iint_A f_{X,Y}(x,y)\\,dx\\,dy",
+        "example": "Choose a point uniformly from $x>0$, $y>0$, $x+y<2$. This triangle has area $2$, so the density is $1/2$ inside. The smaller triangle $x+y<1$ has area $1/2$ and probability $1/4$.",
+        "clips": [
+          "overview",
+          "support"
+        ]
+      },
+      {
+        "title": "Normalizing a slice",
+        "body": "Integrate the joint density over $x$ to get the marginal $f_Y(y)$. At a value with positive marginal density, divide the full slice by this marginal. The operation gives a conditional density even though a single value of a continuous measurement has zero probability.",
+        "formula": "f_{X\\mid Y}(x\\mid y)=\\frac{f_{X,Y}(x,y)}{f_Y(y)}",
+        "example": "In the uniform triangle $x,y>0$, $x+y<2$, the slice has length $2-y$. Given $Y=0.5$, the conditional distribution of $X$ is uniform on $(0,1.5)$, with mean $0.75$.",
+        "clips": [
+          "conditional"
+        ]
+      },
+      {
+        "title": "Slices with changing height",
+        "body": "When a slice crosses a density boundary, integrate each part at its own height. Normalization uses the full area of the slice. Conditional interval probabilities depend on both the widths and the heights.",
+        "formula": "P(X\\in B\\mid Y=y)=\\frac{\\int_B f_{X,Y}(x,y)\\,dx}{f_Y(y)}",
+        "example": "On the unit square let the density be $1/2$ where $x<y$ and $3/2$ elsewhere. Each triangle has area $1/2$. At $y=1/4$, the left and right slice areas are $1/8$ and $9/8$, giving $P(X<1/4\\mid Y=1/4)=1/10$.",
+        "clips": [
+          "split"
+        ]
+      },
+      {
+        "title": "Adding discrete variables",
+        "body": "To form a sum $s$, every possible first value $k$ dictates the partner $s-k$. Sum the joint mass of these pairs. Independence lets you replace each joint mass by the product of the two marginal masses.",
+        "formula": "p_{X+Y}(s)=\\sum_k p_{X,Y}(k,s-k)",
+        "example": "For two independent geometric waits with success probability $1/2$ and support starting at one, the sum $6$ allows five splits. Each split has probability $2^{-6}$, giving $5/64$.",
+        "clips": [
+          "convolve"
+        ]
+      },
+      {
+        "title": "Continuous sums along a diagonal",
+        "body": "Write $y=s-x$ and impose both support conditions on $x$. Use the joint density along this diagonal. If the variables are independent, this becomes the convolution of their densities.",
+        "formula": "f_{X+Y}(s)=\\int_{-\\infty}^{\\infty}f_{X,Y}(x,s-x)\\,dx",
+        "example": "For independent uniforms on $[0,1]$, the bounds are $\\max(0,s-1)$ and $\\min(1,s)$ for $0<s<2$. At $s=1.3$, $x$ ranges from $0.3$ to $1$, so the density is $0.7$.",
+        "clips": [
+          "sums"
+        ],
+        "experiments": [
+          "sums"
+        ]
+      },
+      {
+        "title": "Transforming a pair of measurements",
+        "body": "For an invertible linear transformation $U=AX$, write the original coordinates in terms of the new ones. Translate the support inequalities too. A small region has its area multiplied by $|\\det A|$, so its density is divided by that factor.",
+        "formula": "f_U(u)=\\frac{f_X(A^{-1}u)}{|\\det A|}",
+        "example": "Let $(X,Y)$ be uniform in the unit square and set $U=2X$, $V=X+Y$. Then $0<U<2$ and $U/2<V<U/2+1$. The resulting parallelogram has density $1/2$.",
+        "clips": [
+          "mapping"
+        ]
+      },
+      {
+        "title": "Covariance and shared terms",
+        "body": "Covariance averages the product of the two centered variables. It is linear in each argument, so covariance of two sums expands into all cross pairs. Independence gives zero covariance for finite second moments. A curved dependence can give zero covariance too.",
+        "formula": "\\operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]",
+        "example": "For independent $A,B,C$ with finite variances, the covariance of $A+B$ and $B+C$ is $\\operatorname{Var}(B)$. The shared term survives because it is paired with itself.",
+        "clips": [
+          "covariance"
+        ]
+      },
+      {
+        "title": "Correlation and the variance of a sum",
+        "body": "Dividing covariance by $\\sigma_X\\sigma_Y$ gives correlation $\\rho$ when both standard deviations are positive. It lies between $-1$ and $1$. A change of scale by a positive factor leaves it unchanged. Reversing the sign of just one measurement reverses the sign of the correlation.",
+        "formula": "\\operatorname{Var}(X+Y)=\\sigma_X^2+\\sigma_Y^2+2\\rho\\sigma_X\\sigma_Y",
+        "example": "With standard deviations $2$ and $3$ and correlation $-1/2$, covariance is $-3$. The sum has variance $4+9-6=7$, while the difference has variance $4+9+6=19$.",
+        "clips": [
+          "correlation"
+        ]
+      },
+      {
+        "title": "Dependence after ordering two times",
+        "body": "For two independent uniform arrival times on $[0,1]$, let $S$ be their sum and $G$ their absolute difference. A large gap forces the sum toward one. Reflecting both times about the midpoint preserves the gap while sending $S$ to $2-S$, so $E[S\\mid G]=1$ and covariance is zero.",
+        "formula": "0\\le G\\le1,\\qquad G\\le S\\le 2-G",
+        "example": "A gap above $0.8$ forces $0.8<S<1.2$. The two corner triangles in the unit square have combined area $(1-0.8)^2=0.04$. This restriction shows dependence despite zero covariance.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u10": {
+    "title": "Estimating from measurements",
+    "notes": [
+      {
+        "title": "Precision of a sample average",
+        "body": "For independent and identically distributed readings with finite variance, the sample mean has the population mean as its expectation. Each of the $n$ independent readings carries weight $1/n$. The resulting standard deviation of the estimate is its standard error.",
+        "formula": "\\operatorname{Var}(\\bar X)=\\frac{\\sigma^2}{n},\\qquad \\operatorname{SE}(\\bar X)=\\frac{\\sigma}{\\sqrt n}",
+        "example": "With individual standard deviation $6$, nine readings give standard error $2$. Reaching standard error $1$ takes $36$ readings. A common calibration offset survives the averaging.",
+        "clips": [
+          "overview",
+          "sample"
+        ]
+      },
+      {
+        "title": "Why sample variance divides by n minus one",
+        "body": "Fitting the sample mean makes the residuals sum to zero. The sum of squared deviations around the true mean exceeds the fitted sum by $n(\\bar X-\\mu)^2$. For independent identically distributed readings this difference has expectation $\\sigma^2$, leaving $(n-1)\\sigma^2$ for the fitted sum.",
+        "formula": "S^2=\\frac{1}{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2,\\quad n>1",
+        "example": "For $2,4,6$ the mean is $4$ and the squared deviations sum to $8$. The unbiased sample variance estimate is $8/2=4$.",
+        "clips": [
+          "bias"
+        ]
+      },
+      {
+        "title": "Bias and variance of an estimator",
+        "body": "Bias is the difference between the average estimate and the fixed target $\\theta$. Mean squared error adds the estimator’s variance to its squared bias. Accepting a little bias can improve precision enough to reduce total error.",
+        "formula": "E[(T-\\theta)^2]=\\operatorname{Var}(T)+(E[T]-\\theta)^2",
+        "example": "An unbiased rule with variance $9$ has MSE $9$. Another rule with bias $1$ and variance $5$ has MSE $6$. Even for an unbiased $T$, its square overestimates $\\theta^2$ on average by $\\operatorname{Var}(T)$.",
+        "clips": [
+          "mse"
+        ]
+      },
+      {
+        "title": "Predicting a random quantity",
+        "body": "Given an observation $X=x$, the best squared-error prediction of $Y$ is its conditional mean $m(x)$. Moving the prediction by $d$ increases conditional mean squared error by $d^2$. Choosing the minimizer at each observation gives the overall minimum.",
+        "formula": "m(x)=E[Y\\mid X=x]",
+        "example": "A reading leaves two possibilities for a delay, $2$ minutes with probability $3/4$ or $10$ minutes with probability $1/4$. Predicting $4$ minutes gives conditional MSE $(3/4)4+(1/4)36=12$.",
+        "clips": [
+          "mmse"
+        ]
+      },
+      {
+        "title": "Average uncertainty after observation",
+        "body": "Average the conditional variances using the probabilities of the observations to get the minimum mean squared error. The variability of the conditional means measures how much variance the observation explains. Together the two components recover the original variance.",
+        "formula": "\\operatorname{Var}(Y)=E[\\operatorname{Var}(Y\\mid X)]+\\operatorname{Var}(m(X))",
+        "example": "Two equally likely groups have means $2$ and $8$ and variances $1$ and $5$. The minimum error using group membership is $3$. Predicting the overall mean $5$ adds $9$ for a total of $12$.",
+        "clips": [
+          "average"
+        ]
+      },
+      {
+        "title": "The best affine predictor",
+        "body": "For a fixed slope $a$, the best intercept sets the mean error to zero, so the fitted line passes through $(\\mu_X,\\mu_Y)$. At the minimizing slope, the remaining error has zero covariance with the input. The minimum affine MSE is $\\sigma_Y^2(1-\\rho^2)$ when both variances are positive.",
+        "formula": "L(x)=\\mu_Y+\\frac{\\operatorname{Cov}(X,Y)}{\\operatorname{Var}(X)}(x-\\mu_X)",
+        "example": "Suppose $X=Y+N$ with zero-mean independent signal and noise, each of variance one. Then $\\operatorname{Var}(X)=2$ and $\\operatorname{Cov}(X,Y)=1$. The best line estimates $Y$ by $X/2$ and has MSE $1/2$.",
+        "clips": [
+          "linear",
+          "slope"
+        ],
+        "experiments": [
+          "linear"
+        ]
+      },
+      {
+        "title": "Combining two sensors",
+        "body": "For independent unbiased measurements of one fixed parameter, a weighted average with weights summing to one remains unbiased. With positive noise variances $v_1,v_2$, minimize $w^2v_1+(1-w)^2v_2$ to give greater weight to the more precise reading.",
+        "formula": "T=wX_1+(1-w)X_2,\\quad w=\\frac{v_2}{v_1+v_2}",
+        "example": "For variances $1$ and $4$, the weights are $0.8$ and $0.2$. The combined variance is $0.64+0.16=0.8$, below either individual variance.",
+        "clips": [
+          "fusion"
+        ]
+      },
+      {
+        "title": "Comparing prediction rules",
+        "body": "The best constant uses the overall mean. The best line uses covariance as well. The conditional mean can exploit curved relationships that no line can follow. If the conditional mean already lies on a line, the two measurement-based rules tie.",
+        "formula": "\\operatorname{MMSE}\\le\\operatorname{MSE}(L)\\le\\operatorname{Var}(Y)",
+        "example": "Let $X$ be equally likely to be $-1,0,1$ and let $Y=X^2$. Covariance vanishes because the two nonzero inputs cancel. The best line is constant at $2/3$, with MSE $2/9$. The predictor $X^2$ has zero error.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  },
+  "u11": {
+    "title": "Joint Gaussians and large samples",
+    "notes": [
+      {
+        "title": "What interval coverage measures",
+        "body": "A confidence procedure produces an interval from each random sample. Its coverage is the probability that this interval contains the fixed parameter over repetitions of the sampling scheme. For a Bernoulli proportion the worst-case variance is $1/(4n)$, giving a distribution-free Chebyshev bound for $h>0$.",
+        "formula": "P(|\\hat p-p|>h)\\le\\frac{1}{4nh^2}",
+        "example": "With $n=625$ and half-width $0.1$, this bound is $0.04$. Thus the interval procedure covers the unknown proportion at least $96\\%$ of the time for independent trials at a common rate.",
+        "clips": [
+          "overview",
+          "confidence"
+        ]
+      },
+      {
+        "title": "Designing a sample size",
+        "body": "A normal approximation uses a critical value $z$ with $2Q(z)=\\alpha$. Combining it with the largest Bernoulli standard error gives a planning value for the sample size. Round up, then check exact binomial coverage at rates of interest. The actual count moves in whole numbers.",
+        "formula": "n_{\\rm plan}=\\left\\lceil\\frac{z^2}{4h^2}\\right\\rceil",
+        "example": "For nominal $95\\%$ coverage and half-width $0.04$, using $z=1.96$ gives $601$ trials after rounding up. At $p=0.5$ the coverage event is $277\\le K\\le324$ for $K\\sim\\operatorname{Bin}(601,0.5)$.",
+        "clips": [
+          "design"
+        ]
+      },
+      {
+        "title": "Joint Gaussianity",
+        "body": "A pair is jointly Gaussian when every linear combination is Gaussian, allowing a constant as a zero-variance case. Gaussian marginal distributions alone leave the dependence unspecified. Within a jointly Gaussian pair, zero covariance implies independence.",
+        "formula": "aX+bY\\text{ is Gaussian for every }a,b\\in\\mathbb R",
+        "example": "For $X$ standard normal and an independent fair sign $S$, let $Y=SX$. Both marginals are standard normal and covariance is zero. Yet $|Y|=|X|$, and $X+Y$ equals zero with probability $1/2$. The pair fails the joint test.",
+        "clips": [
+          "joint"
+        ]
+      },
+      {
+        "title": "Independent Gaussian combinations",
+        "body": "Linear combinations of independent Gaussian inputs are jointly Gaussian. To make two outputs independent, expand their covariance and set it to zero. Separate functions of independent outputs remain independent.",
+        "formula": "\\operatorname{Cov}(aX+bY,cX+dY)=ac\\sigma_X^2+bd\\sigma_Y^2",
+        "example": "For independent standard normals $X,Y$, take $U=2X+Y$ and $V=X-2Y$. Their covariance is $2-2=0$. Thus $U$ and $V$ are independent, as are $|U|$ and $V^2$.",
+        "clips": [
+          "separate"
+        ]
+      },
+      {
+        "title": "Gaussian regression",
+        "body": "For a jointly Gaussian pair with positive standard deviations, the conditional mean is exactly the best affine predictor. In standardized units, a reading $z$ standard deviations above the input mean predicts an output $\\rho z$ standard deviations above its mean.",
+        "formula": "E[Y\\mid X=x]=\\mu_Y+\\rho\\frac{\\sigma_Y}{\\sigma_X}(x-\\mu_X)",
+        "example": "If $\\mu_X=10$, $\\sigma_X=2$, $\\mu_Y=50$, $\\sigma_Y=6$ and $\\rho=-0.5$, then $X=14$ is two standard deviations above its mean. The predicted output is $50-6=44$.",
+        "clips": [
+          "regression"
+        ],
+        "experiments": [
+          "regression"
+        ]
+      },
+      {
+        "title": "Conditional spread",
+        "body": "Subtract the regression line from the target to obtain the residual. It has zero mean and zero covariance with the input. For a jointly Gaussian pair this makes the residual independent of the input, so every conditional Gaussian law has the same variance.",
+        "formula": "\\operatorname{Var}(Y\\mid X=x)=\\sigma_Y^2(1-\\rho^2)",
+        "example": "For standard normal marginals with joint Gaussianity and $\\rho=0.8$, the conditional standard deviation is $\\sqrt{1-0.64}=0.6$. At $X=1$ the conditional law is $N(0.8,0.36)$.",
+        "clips": [
+          "residual"
+        ]
+      },
+      {
+        "title": "Predicting a nonlinear output",
+        "body": "For squared loss on $g(Y)$, average $g(Y)$ under the conditional law of $Y$. If that law is $N(m,v)$, write $Y=m+W$ with centered Gaussian residual $W$. In the cube expansion both odd powers of $W$ have zero conditional mean.",
+        "formula": "E[Y^3\\mid X=x]=m^3+3mv",
+        "example": "With conditional mean $2$ and conditional variance $0.5$, the best cubic-output prediction is $8+3=11$. Cubing the predicted mean alone omits the contribution from spread.",
+        "clips": [
+          "nonlinear"
+        ]
+      },
+      {
+        "title": "Concentration of Gaussian averages",
+        "body": "An average of $n$ independent $N(\\mu,\\sigma^2)$ readings is exactly Gaussian with variance $\\sigma^2/n$. For $\\sigma>0$ and any fixed positive tolerance, the standard-normal cutoff grows like $\\sqrt n$. A tolerance proportional to $1/\\sqrt n$ instead keeps the tail probability fixed.",
+        "formula": "P(|\\bar X-\\mu|>\\epsilon)=2Q\\left(\\frac{\\epsilon\\sqrt n}{\\sigma}\\right)",
+        "example": "For $\\sigma=5$ and $n=100$, the sample mean has standard deviation $0.5$. The chance of an error exceeding one is $2Q(2)\\approx0.0455$.",
+        "clips": [
+          "limits"
+        ]
+      },
+      {
+        "title": "A shared error that survives averaging",
+        "body": "Write each reading as $X_i=\\theta+B+E_i$. Suppose the common offset $B$ and the individual errors $E_i$ are mutually independent and centered with variances $v_B$ and $v_E$ respectively. Every reading carries the same offset, so only the individual errors average down.",
+        "formula": "\\operatorname{Var}(\\bar X-\\theta)=v_B+\\frac{v_E}{n}",
+        "example": "With $v_B=4$ and $v_E=9$, nine readings leave variance $5$ and infinitely many approach $4$. A reference measurement $R=B+N$ with independent centered noise of variance $4$ allows the linear correction $R/2$, reducing the shared contribution to $2$.",
+        "clips": [
+          "summary"
+        ]
+      }
+    ]
+  }
+}

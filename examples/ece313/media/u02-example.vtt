@@ -1,0 +1,280 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.342
+Each ticket in a game
+has one of four letters.
+
+00:00:04.342 --> 00:00:06.100
+A loses three points.
+
+00:00:06.100 --> 00:00:08.554
+B loses one. C wins one.
+
+00:00:08.554 --> 00:00:11.203
+We can choose the score for D.
+
+00:00:11.203 --> 00:00:13.750
+Could we make the mean score zero
+
+00:00:13.750 --> 00:00:17.099
+and still have more
+winners than losers?
+
+00:00:23.150 --> 00:00:25.799
+A appears twice as often as B.
+
+00:00:25.799 --> 00:00:28.853
+C appears three times as often as B.
+
+00:00:28.853 --> 00:00:33.266
+A and D together account
+for sixty percent of the tickets.
+
+00:00:33.266 --> 00:00:37.164
+Which letters make up
+the remaining forty percent?
+
+00:00:43.200 --> 00:00:45.849
+The other letters are B and C.
+
+00:00:45.849 --> 00:00:48.606
+Write b for the probability of B.
+
+00:00:48.606 --> 00:00:51.327
+The probability of C is three b.
+
+00:00:51.327 --> 00:00:53.238
+Their sum is four b.
+
+00:00:53.238 --> 00:00:55.662
+Set that equal to point four.
+
+00:00:55.662 --> 00:00:57.841
+So b is point one.
+
+00:01:00.600 --> 00:01:02.328
+That makes the probability
+
+00:01:02.328 --> 00:01:04.179
+of A twice point one,
+
+00:01:04.179 --> 00:01:05.540
+or point two.
+
+00:01:05.540 --> 00:01:08.382
+For C we get three times point one,
+
+00:01:08.382 --> 00:01:09.775
+or point three.
+
+00:01:09.775 --> 00:01:12.904
+How much probability is left for D?
+
+00:01:18.950 --> 00:01:20.502
+The probability of D
+
+00:01:20.502 --> 00:01:23.744
+equals point six minus point two,
+which gives
+
+00:01:23.744 --> 00:01:26.153
+point four. Check the total.
+
+00:01:26.153 --> 00:01:29.177
+Point two plus point one
+plus point three
+
+00:01:29.177 --> 00:01:31.536
+plus point four is one.
+
+00:01:34.300 --> 00:01:38.731
+Let X be the score
+and let m be the score for D.
+
+00:01:38.731 --> 00:01:42.802
+In ten tickets we expect
+two copies of A, one B,
+
+00:01:42.802 --> 00:01:46.153
+three copies of C
+and four copies of D.
+
+00:01:46.153 --> 00:01:50.942
+What total score do we expect
+from the first three letters?
+
+00:01:57.000 --> 00:01:59.568
+Each A ticket loses three points.
+
+00:01:59.568 --> 00:02:02.100
+Two A tickets give negative six.
+
+00:02:02.100 --> 00:02:04.710
+For B, subtract one more point.
+
+00:02:04.710 --> 00:02:09.057
+For C, three tickets each gain
+one point. We expect a
+
+00:02:09.057 --> 00:02:12.595
+net loss of four points
+per ten tickets.
+
+00:02:15.350 --> 00:02:16.964
+Add four times m.
+
+00:02:16.964 --> 00:02:19.002
+For a zero mean we need
+
+00:02:19.002 --> 00:02:20.622
+negative four plus four
+
+00:02:20.622 --> 00:02:22.565
+times m to equal zero.
+
+00:02:22.565 --> 00:02:24.077
+The missing score is
+
+00:02:24.077 --> 00:02:26.414
+one point. Check the sign.
+
+00:02:26.414 --> 00:02:29.363
+The other letters lost
+points on average,
+
+00:02:29.363 --> 00:02:31.542
+so D must pay out.
+
+00:02:34.300 --> 00:02:37.174
+Both C and D now pay one point.
+
+00:02:37.174 --> 00:02:38.932
+We have four letters.
+
+00:02:38.932 --> 00:02:41.029
+How many distinct scores belong
+
+00:02:41.029 --> 00:02:44.306
+in the probability mass function of X?
+
+00:02:50.350 --> 00:02:53.719
+Three scores.
+Keep negative three with probability
+
+00:02:53.719 --> 00:02:57.650
+point two and negative one
+with probability point one.
+
+00:02:57.650 --> 00:03:01.480
+At positive one,
+add the masses from C and D.
+
+00:03:01.480 --> 00:03:03.433
+Point three plus point four
+
+00:03:03.433 --> 00:03:05.234
+gives point seven.
+
+00:03:08.000 --> 00:03:10.790
+Yes, seventy percent of tickets win.
+
+00:03:10.790 --> 00:03:13.763
+The winners earn just
+one point apiece.
+
+00:03:13.763 --> 00:03:17.145
+The larger losses
+are enough to offset them.
+
+00:03:17.145 --> 00:03:20.151
+Look at the mean from the score table.
+
+00:03:20.151 --> 00:03:21.562
+Negative point six
+
+00:03:21.562 --> 00:03:23.804
+minus point one plus point seven
+
+00:03:23.804 --> 00:03:25.514
+gives zero.
+
+00:03:27.900 --> 00:03:29.514
+The mean is zero.
+
+00:03:29.514 --> 00:03:33.711
+Does that tell us the score
+is always close to zero?
+
+00:03:33.711 --> 00:03:35.577
+Let's find the variance.
+
+00:03:35.577 --> 00:03:40.177
+Which score contributes most
+to the average of the squares?
+
+00:03:46.250 --> 00:03:49.286
+Negative three makes
+the largest contribution.
+
+00:03:49.286 --> 00:03:51.249
+Since the mean is zero,
+
+00:03:51.249 --> 00:03:53.917
+the variance equals the second moment.
+
+00:03:53.917 --> 00:03:55.358
+For negative three,
+
+00:03:55.358 --> 00:03:57.521
+multiply nine by point two.
+
+00:03:57.521 --> 00:03:59.720
+Add the two remaining terms.
+
+00:03:59.720 --> 00:04:01.967
+Each score has square one.
+
+00:04:01.967 --> 00:04:04.016
+Their probabilities are point one
+
+00:04:04.016 --> 00:04:06.035
+and point seven. We get
+
+00:04:06.035 --> 00:04:08.610
+two point six squared points.
+
+00:04:11.350 --> 00:04:15.511
+Now increase the prize
+for D from one point to two.
+
+00:04:15.511 --> 00:04:20.111
+What happens to the winning
+probability and the mean score?
+
+00:04:26.150 --> 00:04:29.753
+Move the contribution
+from D to its new score.
+
+00:04:29.753 --> 00:04:32.105
+One bar has split into two.
+
+00:04:32.105 --> 00:04:33.767
+The same letters win,
+
+00:04:33.767 --> 00:04:36.314
+so the chance of winning stays at
+
+00:04:36.314 --> 00:04:38.848
+point seven. For the new mean,
+
+00:04:38.848 --> 00:04:40.245
+start at zero.
+
+00:04:40.245 --> 00:04:42.419
+Add point four times the gain
+
+00:04:42.419 --> 00:04:44.033
+of two minus one.
+
+00:04:44.033 --> 00:04:46.167
+That gives point four.

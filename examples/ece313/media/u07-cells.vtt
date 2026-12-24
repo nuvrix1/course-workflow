@@ -1,0 +1,152 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.268
+One hundred independent
+customers each pick
+
+00:00:03.268 --> 00:00:06.421
+either of two colors
+with equal probability.
+
+00:00:06.421 --> 00:00:09.691
+We have fifty seven
+green covers in stock.
+
+00:00:09.691 --> 00:00:13.598
+What is the first count
+that leaves us short?
+
+00:00:19.650 --> 00:00:23.541
+A shortage starts
+with fifty eight requests for green.
+
+00:00:23.541 --> 00:00:26.124
+The chance of at least fifty eight
+
+00:00:26.124 --> 00:00:29.952
+is one minus the chance
+of at most fifty seven.
+
+00:00:29.952 --> 00:00:34.200
+A bar for fifty eight runs
+from fifty seven and a half
+
+00:00:34.200 --> 00:00:36.856
+to fifty eight and a half.
+
+00:00:39.600 --> 00:00:41.118
+To find the mean,
+
+00:00:41.118 --> 00:00:43.614
+multiply a hundred by one half.
+
+00:00:43.614 --> 00:00:45.171
+We get a mean of
+
+00:00:45.171 --> 00:00:48.549
+fifty. Multiply
+that by one minus the success
+
+00:00:48.549 --> 00:00:50.892
+probability to get the variance.
+
+00:00:50.892 --> 00:00:54.687
+The variance is twenty five,
+so the standard deviation
+
+00:00:54.687 --> 00:00:58.074
+is five. Start the tail
+at the left edge
+
+00:00:58.074 --> 00:01:00.541
+of the first included bar.
+
+00:01:03.300 --> 00:01:06.606
+Subtract fifty
+from fifty seven and a half.
+
+00:01:06.606 --> 00:01:08.039
+Divide by five.
+
+00:01:08.039 --> 00:01:11.583
+The upper tail
+is Q of one point five, about
+
+00:01:11.583 --> 00:01:14.122
+six point six eight percent.
+
+00:01:16.850 --> 00:01:21.254
+Sum the binomial probabilities
+from fifty eight to one hundred.
+
+00:01:21.254 --> 00:01:25.274
+Each term counts the ways
+to choose the green requests,
+
+00:01:25.274 --> 00:01:28.949
+times two to the minus one hundred.
+That's about
+
+00:01:28.949 --> 00:01:31.076
+six point six six percent.
+
+00:01:31.076 --> 00:01:34.793
+Starting the Gaussian tail
+at fifty eight instead gives
+
+00:01:34.793 --> 00:01:37.773
+only five point four eight percent.
+
+00:01:40.500 --> 00:01:43.104
+Is a hundred trials always enough?
+
+00:01:43.104 --> 00:01:45.642
+Suppose instead that only one customer
+
+00:01:45.642 --> 00:01:48.579
+in a hundred chooses green on average.
+
+00:01:48.579 --> 00:01:52.261
+What chance is there
+that nobody chooses it?
+
+00:01:58.300 --> 00:01:59.699
+The exact probability
+
+00:01:59.699 --> 00:02:03.499
+is point nine nine
+to the power one hundred, about
+
+00:02:03.499 --> 00:02:05.108
+thirty seven percent.
+
+00:02:05.108 --> 00:02:08.821
+Using a Gaussian,
+take the area below one half.
+
+00:02:08.821 --> 00:02:11.626
+Subtract the mean of one, then divide
+
+00:02:11.626 --> 00:02:14.712
+by the square root of point nine nine.
+
+00:02:14.712 --> 00:02:16.156
+We get only about
+
+00:02:16.156 --> 00:02:17.993
+thirty one percent.
+
+00:02:20.750 --> 00:02:25.235
+With only one expected success
+the count piles up near zero.
+
+00:02:25.235 --> 00:02:29.378
+The Gaussian even assigns area
+to impossible negative counts.
+
+00:02:29.378 --> 00:02:32.258
+Check the shape and the tail you care
+
+00:02:32.258 --> 00:02:35.193
+about before trusting
+an approximation.

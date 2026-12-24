@@ -1,0 +1,1585 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filtering and modulation · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u10">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u10">Unit 10</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Filtering and modulation</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How can a receiver select one station?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-start.mp4" poster="../assets/boards/u10-start-start.webp" aria-label="How can a receiver select one station?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:05.280
+Think of two radio stations
+broadcasting speech at the same time.
+
+00:00:05.280 --&gt; 00:00:09.680
+The voices can contain exactly
+the same audio frequencies.
+
+00:00:10.040 --&gt; 00:00:12.381
+If we just add the two signals,
+
+00:00:12.381 --&gt; 00:00:15.172
+how could a receiver
+keep the messages apart?
+
+00:00:17.452 --&gt; 00:00:22.492
+Each station first moves its message
+to a different band of frequencies.
+
+00:00:26.076 --&gt; 00:00:29.898
+We&#39;ll see how multiplying
+by a cosine moves a band,
+
+00:00:29.898 --&gt; 00:00:32.920
+and how a filter can select
+one of the copies.
+
+00:00:33.570 --&gt; 00:00:35.694
+Once we&#39;ve selected a station,
+
+00:00:35.694 --&gt; 00:00:38.881
+can we bring the message back
+without changing its shape?
+
+00:00:39.425 --&gt; 00:00:42.099
+For that we&#39;ll have to watch the phase
+
+00:00:42.099 --&gt; 00:00:45.233
+as well as the size
+of the frequency response.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-start-end.webp" width="960" height="720" alt="How can a receiver select one station?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="25070">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two messages at once">0:00</button>
+<div><strong>Two messages at once</strong><div class="math">How do we keep the messages apart?</div>
+<p>Think of two radio stations broadcasting speech at the same time. The voices can contain exactly the same audio frequencies. If we just add the two signals, how could a receiver keep the messages apart? Each station first moves its message to a different band of frequencies.</p></div></li>
+<li data-ms="25720" data-stop="47990">
+<button class="seek" type="button" aria-label="Seek to 0:25, Moving a band">0:25</button>
+<div><strong>Moving a band</strong><div class="math">Can we bring one message back?</div>
+<p>We&#39;ll see how multiplying by a cosine moves a band, and how a filter can select one of the copies. Once we&#39;ve selected a station, can we bring the message back without changing its shape? For that we&#39;ll have to watch the phase as well as the size of the frequency response.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Band edges after modulation">
+<h2><span>Band edges after modulation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-overview.mp4" poster="../assets/boards/u10-overview-start.webp" aria-label="Band edges after modulation"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.090 --&gt; 00:00:05.531
+How can we move a whole band
+of frequencies to a new location?
+
+00:00:06.131 --&gt; 00:00:08.291
+Let&#39;s start with a spectrum extending
+
+00:00:08.291 --&gt; 00:00:11.011
+from minus two to plus two kilohertz.
+
+00:00:11.371 --&gt; 00:00:14.011
+Each edge is two kilohertz
+from the center,
+
+00:00:14.011 --&gt; 00:00:16.891
+so the full width is four kilohertz.
+
+00:00:20.960 --&gt; 00:00:24.400
+Multiplying by a ten-kilohertz
+cosine centers
+
+00:00:24.400 --&gt; 00:00:27.120
+a copy of the band at ten kilohertz.
+
+00:00:27.800 --&gt; 00:00:30.440
+The lower edge is ten minus two,
+
+00:00:30.440 --&gt; 00:00:31.880
+or eight kilohertz.
+
+00:00:32.480 --&gt; 00:00:34.880
+The upper edge is ten plus two,
+
+00:00:34.880 --&gt; 00:00:36.640
+or twelve kilohertz.
+
+00:00:37.240 --&gt; 00:00:40.760
+There&#39;s a second copy centered
+at minus ten kilohertz.
+
+00:00:41.360 --&gt; 00:00:44.960
+A unit cosine splits the spectrum
+into these two copies,
+
+00:00:44.960 --&gt; 00:00:46.800
+each half the original height.
+
+00:00:49.960 --&gt; 00:00:51.880
+Now take a signal that extends
+
+00:00:51.880 --&gt; 00:00:55.000
+from minus three hundred
+to plus three hundred hertz.
+
+00:00:55.520 --&gt; 00:00:59.120
+This time the carrier frequency
+is two thousand hertz.
+
+00:00:59.480 --&gt; 00:01:02.418
+If the offsets
+from the center stay the same,
+
+00:01:02.418 --&gt; 00:01:04.918
+where are the two edges
+of the positive copy?
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-overview-end.webp" width="960" height="720" alt="Band edges after modulation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Band edges after modulation</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="19990">
+<button class="seek" type="button" aria-label="Seek to 0:00, The original band">0:00</button>
+<div><strong>The original band</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mtext> to </mtext><mo>+</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -2\,\mathrm{kHz}\text{ to }+2\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>How can we move a whole band of frequencies to a new location? Let&#39;s start with a spectrum extending from minus two to plus two kilohertz. Each edge is two kilohertz from the center, so the full width is four kilohertz.</p></div></li>
+<li data-ms="20640" data-stop="49310">
+<button class="seek" type="button" aria-label="Seek to 0:20, Mixing with a cosine">0:20</button>
+<div><strong>Mixing with a cosine</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>10</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>8</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 10-2=8</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>10</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>12</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 10+2=12</annotation></semantics></math></span></div>
+<p>Multiplying by a ten-kilohertz cosine centers a copy of the band at ten kilohertz. The lower edge is ten minus two, or eight kilohertz. The upper edge is ten plus two, or twelve kilohertz. There&#39;s a second copy centered at minus ten kilohertz. A unit cosine splits the spectrum into these two copies, each half the original height.</p></div></li>
+<li data-ms="49960" data-stop="67670">
+<button class="seek" type="button" aria-label="Seek to 0:49, A different carrier">0:49</button>
+<div><strong>A different carrier</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Carrier</mtext><mo>=</mo><mn>2,000</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Carrier}=2{,}000\,\mathrm{Hz}</annotation></semantics></math></span></div>
+<p>Now take a signal that extends from minus three hundred to plus three hundred hertz. This time the carrier frequency is two thousand hertz. If the offsets from the center stay the same, where are the two edges of the positive copy?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-2">A signal occupies −300 to +300 Hz. You multiply it by a 2,000 Hz cosine. Where is the positive-frequency copy?</legend>
+<img class="figure" src="../assets/figures/u10-question-2.svg" alt="The original input occupies a band from −300 Hz to +300 Hz, centered at zero." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>1,700 to 2,300 Hz</span></label>
+<template data-error="0">Add 2,000 Hz to both edges. The copy keeps its original width of 600 Hz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2,000 to 2,300 Hz</span></label>
+<template data-error="1">The negative edge moves too. It lands 300 Hz below the carrier.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>1,400 to 2,600 Hz</span></label>
+<template data-error="2">The copy extends 300 Hz on each side of the carrier, for a total width of 600 Hz.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Mark the carrier on a frequency axis and measure the two baseband edge offsets from it.<div class="reviews"><a href="u10.html?at=20.64#slide-1">0:20 · Mixing with a cosine</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>1,700 to 2,300 Hz</b>Add 2,000 Hz to both edges. The copy keeps its original width of 600 Hz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1,700 to 2,300 Hz</b> Add 2,000 Hz to both edges. The copy keeps its original width of 600 Hz.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Sum and difference frequencies">
+<h2><span>Sum and difference frequencies</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10.mp4" poster="../assets/boards/u10-start.webp" aria-label="Sum and difference frequencies"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.120
+To see why mixing gives two copies,
+
+00:00:03.120 --&gt; 00:00:07.040
+let&#39;s multiply just two cosines,
+each with amplitude one.
+
+00:00:07.400 --&gt; 00:00:11.880
+The message frequency,
+f sub m, is three kilohertz.
+
+00:00:12.560 --&gt; 00:00:16.000
+We multiply that by a cosine at
+the carrier frequency,
+
+00:00:16.000 --&gt; 00:00:18.720
+f sub c, of ten kilohertz.
+
+00:00:21.920 --&gt; 00:00:25.520
+Call the carrier phase
+A and the message phase B.
+
+00:00:25.520 --&gt; 00:00:28.000
+We can use
+the cosine product identity.
+
+00:00:28.400 --&gt; 00:00:31.440
+Cosine A times cosine B equals half
+
+00:00:31.440 --&gt; 00:00:34.720
+the cosine of the difference,
+A minus B,
+
+00:00:34.720 --&gt; 00:00:38.000
+plus half the cosine of the sum,
+A plus B.
+
+00:00:39.447 --&gt; 00:00:41.447
+That gives us two tones,
+
+00:00:41.447 --&gt; 00:00:44.917
+each with amplitude one half.
+Where does the lower one fall?
+
+00:00:48.603 --&gt; 00:00:51.563
+The first cosine follows
+the difference in phase,
+
+00:00:51.563 --&gt; 00:00:53.504
+so we subtract the frequencies.
+
+00:00:54.024 --&gt; 00:00:57.064
+The difference frequency
+is ten minus three,
+
+00:00:57.064 --&gt; 00:00:58.504
+or seven kilohertz.
+
+00:01:02.687 --&gt; 00:01:05.487
+The other cosine follows
+the sum of the phases,
+
+00:01:05.487 --&gt; 00:01:07.471
+so we add the frequencies.
+
+00:01:07.991 --&gt; 00:01:10.471
+The sum frequency is ten plus three,
+
+00:01:10.471 --&gt; 00:01:12.231
+or thirteen kilohertz.
+
+00:01:12.591 --&gt; 00:01:17.151
+Both tones are three kilohertz
+from the carrier, one on either side.
+
+00:01:21.102 --&gt; 00:01:23.835
+How could we keep just the lower tone?
+
+00:01:26.835 --&gt; 00:01:30.675
+Let the filter pass only
+frequencies whose absolute value
+
+00:01:30.675 --&gt; 00:01:34.115
+is greater than six
+and less than eight kilohertz.
+
+00:01:35.305 --&gt; 00:01:39.785
+Seven lies inside that band
+and thirteen lies outside.
+
+00:01:39.785 --&gt; 00:01:42.425
+Only the seven-kilohertz
+cosine gets through.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-end.webp" width="960" height="720" alt="Sum and difference frequencies" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Sum and difference frequencies</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="21270">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two cosine inputs">0:00</button>
+<div><strong>Two cosine inputs</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>m</mi></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_m=3\,\mathrm{kHz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>c</mi></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_c=10\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>To see why mixing gives two copies, let&#39;s multiply just two cosines, each with amplitude one. The message frequency, f sub m, is three kilohertz. We multiply that by a cosine at the carrier frequency, f sub c, of ten kilohertz.</p></div></li>
+<li data-ms="21920" data-stop="47790">
+<button class="seek" type="button" aria-label="Seek to 0:21, The cosine product">0:21</button>
+<div><strong>The cosine product</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mi>A</mi><mi>cos</mi><mo>⁡</mo><mi>B</mi><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo stretchy="false">)</mo><mo>+</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \cos A\cos B=\tfrac12\cos(A-B)+\tfrac12\cos(A+B)</annotation></semantics></math></span></div>
+<p>Call the carrier phase A and the message phase B. We can use the cosine product identity. Cosine A times cosine B equals half the cosine of the difference, A minus B, plus half the cosine of the sum, A plus B. That gives us two tones, each with amplitude one half. Where does the lower one fall?</p></div></li>
+<li data-ms="48440" data-stop="61790">
+<button class="seek" type="button" aria-label="Seek to 0:48, The difference tone">0:48</button>
+<div><strong>The difference tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mo>−</mo></msub><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>7</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_-=(10-3)\,\mathrm{kHz}=7\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>The first cosine follows the difference in phase, so we subtract the frequencies. The difference frequency is ten minus three, or seven kilohertz.</p></div></li>
+<li data-ms="62440" data-stop="80110">
+<button class="seek" type="button" aria-label="Seek to 1:02, The sum tone">1:02</button>
+<div><strong>The sum tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mo>+</mo></msub><mo>=</mo><mo stretchy="false">(</mo><mn>10</mn><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>13</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_+=(10+3)\,\mathrm{kHz}=13\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>The other cosine follows the sum of the phases, so we add the frequencies. The sum frequency is ten plus three, or thirteen kilohertz. Both tones are three kilohertz from the carrier, one on either side.</p></div></li>
+<li data-ms="80760" data-stop="105030">
+<button class="seek" type="button" aria-label="Seek to 1:20, Selecting one tone">1:20</button>
+<div><strong>Selecting one tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>&lt;</mo><mi mathvariant="normal">∣</mi><mi>f</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 6\,\mathrm{kHz}&lt;|f|&lt;8\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>How could we keep just the lower tone? Let the filter pass only frequencies whose absolute value is greater than six and less than eight kilohertz. Seven lies inside that band and thirteen lies outside. Only the seven-kilohertz cosine gets through.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-4">A mixer multiplies a 3 kHz cosine by a 10 kHz cosine. A filter passes only frequencies with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>&lt;</mo><mi mathvariant="normal">∣</mi><mi>f</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">12&lt;|f|&lt;14</annotation></semantics></math></span> kHz. Which tone reaches the output?</legend>
+<img class="figure" src="../assets/figures/u10-question-4.svg" alt="A 3 kHz cosine enters a mixer driven by a 10 kHz cosine. The result passes through a bandpass filter between 12 and 14 kHz." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>7 kHz</span></label>
+<template data-error="0">The 7 kHz difference tone lies below the passband.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>10 kHz</span></label>
+<template data-error="1">Multiplying the cosines gives sum and difference tones. Neither is at the carrier frequency.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>13 kHz</span></label>
+<template data-error="2">The sum tone is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">10+3=13</annotation></semantics></math></span> kHz, inside the passband.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Use the cosine product identity to locate the mixer’s output tones before applying the filter.<div class="reviews"><a href="u10.html?at=48.44#slide-3">0:48 · The difference tone</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>13 kHz</b>The sum tone is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">10+3=13</annotation></semantics></math></span> kHz, inside the passband.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>13 kHz</b> The sum tone is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">10+3=13</annotation></semantics></math></span> kHz, inside the passband.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-shift">Next</a></nav></article>
+<article id="slide-shift" tabindex="-1" data-stage="prelecture" data-title="Spectral shifts in modulation">
+<h2><span>Spectral shifts in modulation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-shift.mp4" poster="../assets/boards/u10-shift-start.webp" aria-label="Spectral shifts in modulation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.720
+Multiplying by one
+cosine produced two tones.
+
+00:00:04.720 --&gt; 00:00:07.280
+To see why that happens
+for a whole band,
+
+00:00:07.280 --&gt; 00:00:09.840
+write the carrier as two exponentials.
+
+00:00:10.287 --&gt; 00:00:14.031
+By Euler&#39;s formula,
+cosine of omega c times t
+
+00:00:14.031 --&gt; 00:00:17.427
+equals one half e to the j omega c t,
+
+00:00:17.427 --&gt; 00:00:20.561
+plus one half
+e to the negative j omega c t.
+
+00:00:21.095 --&gt; 00:00:24.049
+Let&#39;s follow the copy
+from the first exponential.
+
+00:00:27.520 --&gt; 00:00:30.000
+The original spectrum
+is centered at zero.
+
+00:00:30.000 --&gt; 00:00:34.080
+Pick a frequency in it. Multiplying
+by the positive exponential adds
+
+00:00:34.080 --&gt; 00:00:36.640
+the carrier frequency
+to that frequency.
+
+00:00:37.240 --&gt; 00:00:41.240
+So x of t times e to the j omega c t
+
+00:00:41.240 --&gt; 00:00:44.760
+transforms to capital
+X of omega minus omega c.
+
+00:00:45.360 --&gt; 00:00:50.640
+That minus sign means the peak
+now occurs at positive omega c.
+
+00:00:50.640 --&gt; 00:00:55.520
+Set omega equal to omega c
+and the argument of X becomes zero.
+
+00:00:59.280 --&gt; 00:01:02.960
+The negative exponential shifts
+the other copy to the left.
+
+00:01:02.960 --&gt; 00:01:06.480
+The cosine gives each copy
+a factor of one half.
+
+00:01:06.840 --&gt; 00:01:10.200
+Put them together.
+Y of omega equals one half
+
+00:01:10.200 --&gt; 00:01:12.920
+X of omega minus omega c,
+
+00:01:12.920 --&gt; 00:01:16.360
+plus one half X of omega plus omega c.
+
+00:01:16.720 --&gt; 00:01:19.828
+Each of those shifts
+is inside the argument of X.
+
+00:01:19.828 --&gt; 00:01:22.850
+The two copies shown here
+are separated because
+
+00:01:22.850 --&gt; 00:01:26.217
+the carrier frequency exceeds
+the bandwidth of the message.
+
+00:01:30.412 --&gt; 00:01:34.402
+If we use a sine carrier,
+the same two exponentials appear.
+
+00:01:34.402 --&gt; 00:01:37.516
+But now we subtract them
+and divide by two j.
+
+00:01:38.196 --&gt; 00:01:43.156
+The sine output spectrum
+equals X of omega minus omega c,
+
+00:01:43.156 --&gt; 00:01:47.556
+minus X of omega plus omega c,
+all divided by two j.
+
+00:01:48.111 --&gt; 00:01:50.935
+The copies stay in the same places.
+
+00:01:50.935 --&gt; 00:01:55.416
+The copy on the right
+now has a phase of minus pi over two,
+
+00:01:55.416 --&gt; 00:01:58.727
+and the one on the left
+has a phase of plus pi over two.
+
+00:01:59.247 --&gt; 00:02:02.688
+When we recover the message,
+that phase will matter.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-shift-end.webp" width="960" height="720" alt="Spectral shifts in modulation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Spectral shifts in modulation</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-recover">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="26630">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two directions">0:00</button>
+<div><strong>Two directions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mi>j</mi><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi></mrow></msup><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \cos(\omega_c t)=\frac{1}{2}e^{j\omega_c t}+\frac{1}{2}e^{-j\omega_c t}</annotation></semantics></math></span></div>
+<p>Multiplying by one cosine produced two tones. To see why that happens for a whole band, write the carrier as two exponentials. By Euler&#39;s formula, cosine of omega c times t equals one half e to the j omega c t, plus one half e to the negative j omega c t. Let&#39;s follow the copy from the first exponential.</p></div></li>
+<li data-ms="27280" data-stop="58470">
+<button class="seek" type="button" aria-label="Seek to 0:27, A shift to the right">0:27</button>
+<div><strong>A shift to the right</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mi>j</mi><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi></mrow></msup><mtext> </mtext><mo>⟷</mo><mtext> </mtext><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>−</mo><msub><mi>ω</mi><mi>c</mi></msub><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)e^{j\omega_c t}\ \longleftrightarrow\ X(\omega-\omega_c)</annotation></semantics></math></span></div>
+<p>The original spectrum is centered at zero. Pick a frequency in it. Multiplying by the positive exponential adds the carrier frequency to that frequency. So x of t times e to the j omega c t transforms to capital X of omega minus omega c. That minus sign means the peak now occurs at positive omega c. Set omega equal to omega c and the argument of X becomes zero.</p></div></li>
+<li data-ms="59120" data-stop="89470">
+<button class="seek" type="button" aria-label="Seek to 0:59, Adding the two copies">0:59</button>
+<div><strong>Adding the two copies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>−</mo><msub><mi>ω</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>+</mo><msub><mi>ω</mi><mi>c</mi></msub><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y(\omega)=\frac{1}{2}X(\omega-\omega_c)+\frac{1}{2}X(\omega+\omega_c)</annotation></semantics></math></span></div>
+<p>The negative exponential shifts the other copy to the left. The cosine gives each copy a factor of one half. Put them together. Y of omega equals one half X of omega minus omega c, plus one half X of omega plus omega c. Each of those shifts is inside the argument of X. The two copies shown here are separated because the carrier frequency exceeds the bandwidth of the message.</p></div></li>
+<li data-ms="90120" data-stop="126070">
+<button class="seek" type="button" aria-label="Seek to 1:30, What changes for a sine?">1:30</button>
+<div><strong>What changes for a sine?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Y</mi><mi mathvariant="normal">s</mi></msub><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>−</mo><msub><mi>ω</mi><mi>c</mi></msub><mo stretchy="false">)</mo><mo>−</mo><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo>+</mo><msub><mi>ω</mi><mi>c</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn><mi>j</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y_{\mathrm{s}}(\omega)=\frac{X(\omega-\omega_c)-X(\omega+\omega_c)}{2j}</annotation></semantics></math></span></div>
+<p>If we use a sine carrier, the same two exponentials appear. But now we subtract them and divide by two j. The sine output spectrum equals X of omega minus omega c, minus X of omega plus omega c, all divided by two j. The copies stay in the same places. The copy on the right now has a phase of minus pi over two, and the one on the left has a phase of plus pi over two. When we recover the message, that phase will matter.</p></div></li></ol></details></article>
+<article id="slide-recover" tabindex="-1" data-stage="prelecture" data-title="Coherent demodulation">
+<h2><span>Coherent demodulation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-recover.mp4" poster="../assets/boards/u10-recover-start.webp" aria-label="Coherent demodulation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.894 --&gt; 00:00:03.502
+We&#39;ve seen how a mixer
+moves a message away
+
+00:00:03.502 --&gt; 00:00:06.370
+from zero frequency.
+Let&#39;s bring it back.
+
+00:00:06.970 --&gt; 00:00:09.450
+Our transmitted signal, m of t,
+
+00:00:09.450 --&gt; 00:00:13.210
+equals the message x of t
+times cosine of two pi
+
+00:00:13.210 --&gt; 00:00:15.770
+times the carrier frequency times t.
+
+00:00:16.290 --&gt; 00:00:19.570
+At the receiver we multiply
+by the very same cosine,
+
+00:00:19.570 --&gt; 00:00:22.290
+matched in both frequency and phase.
+
+00:00:25.800 --&gt; 00:00:29.080
+Now the message multiplies
+a cosine squared.
+
+00:00:29.080 --&gt; 00:00:30.840
+Use the double angle identity.
+
+00:00:31.360 --&gt; 00:00:34.560
+The square of cosine theta
+equals one half
+
+00:00:34.560 --&gt; 00:00:37.440
+plus one half cosine of twice theta.
+
+00:00:37.880 --&gt; 00:00:41.080
+That first half gives us
+half the original message.
+
+00:00:41.080 --&gt; 00:00:45.560
+The other half gives us copies
+around twice the carrier frequency.
+
+00:00:49.080 --&gt; 00:00:52.520
+Suppose the message extends
+to B equals two kilohertz
+
+00:00:52.520 --&gt; 00:00:55.720
+and the carrier frequency
+is ten kilohertz.
+
+00:00:56.080 --&gt; 00:00:58.880
+The nearest edge
+of the high frequency copy
+
+00:00:58.880 --&gt; 00:01:03.760
+is at twice the carrier frequency
+minus B, or eighteen kilohertz.
+
+00:01:04.360 --&gt; 00:01:06.760
+So we have room to pass the message
+
+00:01:06.760 --&gt; 00:01:09.480
+while rejecting
+the high frequency copies.
+
+00:01:12.760 --&gt; 00:01:15.640
+Use an ideal low pass filter
+
+00:01:15.640 --&gt; 00:01:19.560
+with its cutoff between two
+and eighteen kilohertz.
+
+00:01:20.080 --&gt; 00:01:23.280
+To restore the amplitude,
+choose a passband gain of two
+
+00:01:23.280 --&gt; 00:01:24.960
+and zero phase shift.
+
+00:01:25.480 --&gt; 00:01:29.400
+Then y of t equals two
+times one half x of t,
+
+00:01:29.400 --&gt; 00:01:31.640
+giving us x of t itself.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-recover-end.webp" width="960" height="720" alt="Coherent demodulation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Coherent demodulation</b></span>
+<a class="prev" href="#slide-shift">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="24990">
+<button class="seek" type="button" aria-label="Seek to 0:00, A second multiplication">0:00</button>
+<div><strong>A second multiplication</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle m(t)=x(t)\cos(2\pi f_c t)</annotation></semantics></math></span></div>
+<p>We&#39;ve seen how a mixer moves a message away from zero frequency. Let&#39;s bring it back. Our transmitted signal, m of t, equals the message x of t times cosine of two pi times the carrier frequency times t. At the receiver we multiply by the very same cosine, matched in both frequency and phase.</p></div></li>
+<li data-ms="25640" data-stop="48110">
+<button class="seek" type="button" aria-label="Seek to 0:25, The square of the carrier">0:25</button>
+<div><strong>The square of the carrier</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \cos^2\theta=\frac12+\frac12\cos(2\theta)</annotation></semantics></math></span></div>
+<p>Now the message multiplies a cosine squared. Use the double angle identity. The square of cosine theta equals one half plus one half cosine of twice theta. That first half gives us half the original message. The other half gives us copies around twice the carrier frequency.</p></div></li>
+<li data-ms="48760" data-stop="71950">
+<button class="seek" type="button" aria-label="Seek to 0:48, Leave room for the filter">0:48</button>
+<div><strong>Leave room for the filter</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>B</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle B=2\,\mathrm{kHz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><msub><mi>f</mi><mi>c</mi></msub><mo>−</mo><mi>B</mi><mo>=</mo><mn>18</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2f_c-B=18\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>Suppose the message extends to B equals two kilohertz and the carrier frequency is ten kilohertz. The nearest edge of the high frequency copy is at twice the carrier frequency minus B, or eighteen kilohertz. So we have room to pass the message while rejecting the high frequency copies.</p></div></li>
+<li data-ms="72600" data-stop="94510">
+<button class="seek" type="button" aria-label="Seek to 1:12, Restore the amplitude">1:12</button>
+<div><strong>Restore the amplitude</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2\times\frac12 x(t)=x(t)</annotation></semantics></math></span></div>
+<p>Use an ideal low pass filter with its cutoff between two and eighteen kilohertz. To restore the amplitude, choose a passband gain of two and zero phase shift. Then y of t equals two times one half x of t, giving us x of t itself.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">Both multipliers use the same carrier <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\cos(\omega_0t)</annotation></semantics></math></span>. An ideal low-pass filter passes only the baseband copy. Which passband gain restores the original message amplitude?</legend>
+<img class="figure" src="../assets/figures/u10-question-probe.svg" alt="The same cosine of amplitude two feeds both multipliers. A low-pass filter follows the second multiplier." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>2</span></label>
+<template data-error="0">A gain of two would work with two unit-amplitude carriers. Here both carriers have amplitude two.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>1</span></label>
+<template data-error="1">The baseband component already has twice the desired amplitude before filtering.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>½</span></label>
+<template data-error="2">The two carriers give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\cos^2(\omega_0t)</annotation></semantics></math></span>. The constant term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4(1/2)=2</annotation></semantics></math></span>, so the low-pass filter must halve the baseband amplitude.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Multiply the two carrier amplitudes first. Then use the constant term of the cosine squared identity.<div class="reviews"><a href="u10.html?at=25.64#slide-recover">0:25 · The square of the carrier</a>
+<a href="u10.html#topic-2">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>½</b>The two carriers give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\cos^2(\omega_0t)</annotation></semantics></math></span>. The constant term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4(1/2)=2</annotation></semantics></math></span>, so the low-pass filter must halve the baseband amplitude.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>½</b> The two carriers give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\cos^2(\omega_0t)</annotation></semantics></math></span>. The constant term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4(1/2)=2</annotation></semantics></math></span>, so the low-pass filter must halve the baseband amplitude.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-recover">Prev</a>
+<a class="next" href="#slide-delay">Next</a></nav></article>
+<article id="slide-delay" tabindex="-1" data-stage="prelecture" data-title="Time delay from a phase plot">
+<h2><span>Time delay from a phase plot</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-delay.mp4" poster="../assets/boards/u10-delay-start.webp" aria-label="Time delay from a phase plot"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:03.200
+What if the filter delays the message?
+
+00:00:03.200 --&gt; 00:00:07.360
+A common delay for every component
+preserves the shape of the pulse.
+
+00:00:07.960 --&gt; 00:00:11.560
+We want
+y of t to equal a positive gain
+
+00:00:11.560 --&gt; 00:00:15.400
+A times x of t minus a delay d.
+
+00:00:15.840 --&gt; 00:00:20.320
+For that to happen, what must
+the phase do across the message band?
+
+00:00:24.480 --&gt; 00:00:27.520
+Replace t by t minus d in a cosine.
+
+00:00:27.520 --&gt; 00:00:30.880
+The extra angle
+is minus omega times d.
+
+00:00:31.400 --&gt; 00:00:33.640
+So with constant gain,
+
+00:00:33.640 --&gt; 00:00:36.040
+the phase at angular frequency omega
+
+00:00:36.040 --&gt; 00:00:38.760
+must equal negative omega
+times the delay.
+
+00:00:39.120 --&gt; 00:00:43.332
+On an unwrapped phase plot that&#39;s
+a straight line through the origin.
+
+00:00:43.332 --&gt; 00:00:46.558
+The steeper the downward slope,
+the longer the delay.
+
+00:00:49.680 --&gt; 00:00:51.920
+At two thousand radians per second
+
+00:00:51.920 --&gt; 00:00:54.960
+the phase on this line
+is negative four radians.
+
+00:00:55.320 --&gt; 00:00:57.240
+Take the negative of the slope.
+
+00:00:57.240 --&gt; 00:01:00.840
+The delay equals four
+divided by two thousand seconds,
+
+00:01:00.840 --&gt; 00:01:02.280
+or two milliseconds.
+
+00:01:02.960 --&gt; 00:01:06.720
+The horizontal axis here
+uses radians per second.
+
+00:01:06.720 --&gt; 00:01:09.760
+If it shows hertz,
+convert to angular frequency
+
+00:01:09.760 --&gt; 00:01:11.520
+before taking that ratio.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-delay-end.webp" width="960" height="720" alt="Time delay from a phase plot" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Time delay from a phase plot</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-advance">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="23590">
+<button class="seek" type="button" aria-label="Seek to 0:00, Keep the shape of a pulse">0:00</button>
+<div><strong>Keep the shape of a pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mtext> </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=A\,x(t-d)</annotation></semantics></math></span></div>
+<p>What if the filter delays the message? A common delay for every component preserves the shape of the pulse. We want y of t to equal a positive gain A times x of t minus a delay d. For that to happen, what must the phase do across the message band?</p></div></li>
+<li data-ms="24240" data-stop="49030">
+<button class="seek" type="button" aria-label="Seek to 0:24, One delay for every frequency">0:24</button>
+<div><strong>One delay for every frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>ω</mi><mi>d</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi(\omega)=-\omega d</annotation></semantics></math></span></div>
+<p>Replace t by t minus d in a cosine. The extra angle is minus omega times d. So with constant gain, the phase at angular frequency omega must equal negative omega times the delay. On an unwrapped phase plot that&#39;s a straight line through the origin. The steeper the downward slope, the longer the delay.</p></div></li>
+<li data-ms="49680" data-stop="74270">
+<button class="seek" type="button" aria-label="Seek to 0:49, Use the axis units">0:49</button>
+<div><strong>Use the axis units</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo stretchy="false">(</mo><mn>2000</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi(2000)=-4\,\mathrm{rad}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>d</mi><mo>=</mo><mfrac><mn>4</mn><mn>2000</mn></mfrac><mtext> </mtext><mi mathvariant="normal">s</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle d=\frac{4}{2000}\,\mathrm{s}=2\,\mathrm{ms}</annotation></semantics></math></span></div>
+<p>At two thousand radians per second the phase on this line is negative four radians. Take the negative of the slope. The delay equals four divided by two thousand seconds, or two milliseconds. The horizontal axis here uses radians per second. If it shows hertz, convert to angular frequency before taking that ratio.</p></div></li></ol></details></article>
+<article id="slide-advance" tabindex="-1" data-stage="prelecture" data-title="Time advance and phase lead">
+<h2><span>Time advance and phase lead</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-advance.mp4" poster="../assets/boards/u10-advance-start.webp" aria-label="Time advance and phase lead"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.047 --&gt; 00:00:04.731
+We just saw that a delay
+gives a negative phase slope.
+
+00:00:04.731 --&gt; 00:00:06.860
+What if the output arrives early?
+
+00:00:07.220 --&gt; 00:00:11.929
+Start with x of t
+equal to the cosine of two pi f t.
+
+00:00:11.929 --&gt; 00:00:14.754
+The crest we&#39;re watching
+is at time zero.
+
+00:00:15.274 --&gt; 00:00:19.994
+An advance of a seconds moves
+that crest to time minus a.
+
+00:00:19.994 --&gt; 00:00:21.914
+Which sign goes inside the cosine?
+
+00:00:25.920 --&gt; 00:00:30.080
+At time minus a,
+the argument of x has to vanish.
+
+00:00:30.080 --&gt; 00:00:33.440
+That&#39;s why y of t
+equals x of t plus a.
+
+00:00:33.880 --&gt; 00:00:36.760
+Substitute t plus a into the cosine.
+
+00:00:36.760 --&gt; 00:00:41.320
+The angle now contains two pi f t,
+plus an extra two pi f a.
+
+00:00:41.920 --&gt; 00:00:46.000
+So the phase shift
+is positive two pi f a.
+
+00:00:46.000 --&gt; 00:00:47.840
+It increases with frequency.
+
+00:00:51.480 --&gt; 00:00:55.080
+For example,
+set the frequency to one kilohertz.
+
+00:00:55.080 --&gt; 00:00:56.920
+The period is one millisecond.
+
+00:00:57.448 --&gt; 00:01:00.649
+An advance of a quarter
+of a millisecond moves
+
+00:01:00.649 --&gt; 00:01:02.923
+the wave left by a quarter cycle.
+
+00:01:03.603 --&gt; 00:01:07.603
+That&#39;s a positive phase shift
+of pi over two radians.
+
+00:01:07.603 --&gt; 00:01:10.163
+And the crest is right
+where we predicted.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-advance-end.webp" width="960" height="720" alt="Time advance and phase lead" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>Time advance and phase lead</b></span>
+<a class="prev" href="#slide-delay">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="25270">
+<button class="seek" type="button" aria-label="Seek to 0:00, A crest that comes early">0:00</button>
+<div><strong>A crest that comes early</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\cos(2\pi f t)</annotation></semantics></math></span></div>
+<p>We just saw that a delay gives a negative phase slope. What if the output arrives early? Start with x of t equal to the cosine of two pi f t. The crest we&#39;re watching is at time zero. An advance of a seconds moves that crest to time minus a. Which sign goes inside the cosine?</p></div></li>
+<li data-ms="25920" data-stop="50670">
+<button class="seek" type="button" aria-label="Seek to 0:25, Check the argument at the crest">0:25</button>
+<div><strong>Check the argument at the crest</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mi>a</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=x(t+a)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>a</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=2\pi f a</annotation></semantics></math></span></div>
+<p>At time minus a, the argument of x has to vanish. That&#39;s why y of t equals x of t plus a. Substitute t plus a into the cosine. The angle now contains two pi f t, plus an extra two pi f a. So the phase shift is positive two pi f a. It increases with frequency.</p></div></li>
+<li data-ms="51320" data-stop="73150">
+<button class="seek" type="button" aria-label="Seek to 0:51, A quarter cycle">0:51</button>
+<div><strong>A quarter cycle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>f</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f=1\,\mathrm{kHz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>a</mi><mo>=</mo><mn>0.25</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a=0.25\,\mathrm{ms}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=\pi/2</annotation></semantics></math></span></div>
+<p>For example, set the frequency to one kilohertz. The period is one millisecond. An advance of a quarter of a millisecond moves the wave left by a quarter cycle. That&#39;s a positive phase shift of pi over two radians. And the crest is right where we predicted.</p></div></li></ol></details></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Image frequency in a receiver">
+<h2><span>Image frequency in a receiver</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-summary.mp4" poster="../assets/boards/u10-summary-start.webp" aria-label="Image frequency in a receiver"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.200 --&gt; 00:00:05.440
+A radio receiver uses the difference
+tone to select a station.
+
+00:00:06.120 --&gt; 00:00:09.880
+Suppose the local oscillator
+runs at nine hundred kilohertz.
+
+00:00:10.240 --&gt; 00:00:15.200
+After mixing, a filter selects
+a difference of one hundred kilohertz.
+
+00:00:18.640 --&gt; 00:00:22.080
+The station we want transmits
+at one thousand kilohertz.
+
+00:00:22.520 --&gt; 00:00:24.760
+One thousand minus nine hundred
+
+00:00:24.760 --&gt; 00:00:28.680
+equals one hundred kilohertz,
+so the filter passes that tone.
+
+00:00:29.280 --&gt; 00:00:33.280
+Can a station below the oscillator
+produce the same difference?
+
+00:00:37.052 --&gt; 00:00:39.212
+Look the same distance to the left.
+
+00:00:39.212 --&gt; 00:00:42.300
+There&#39;s another station
+at eight hundred kilohertz.
+
+00:00:42.820 --&gt; 00:00:45.060
+Nine hundred minus eight hundred also
+
+00:00:45.060 --&gt; 00:00:47.140
+equals one hundred kilohertz.
+
+00:00:47.820 --&gt; 00:00:52.220
+After mixing, the filter can&#39;t
+tell the two stations apart.
+
+00:00:52.836 --&gt; 00:00:55.556
+That&#39;s why we filter out
+the unwanted station,
+
+00:00:55.556 --&gt; 00:00:58.465
+called the image,
+before it reaches the mixer.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-summary-end.webp" width="960" height="720" alt="Image frequency in a receiver" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>Image frequency in a receiver</b></span>
+<a class="prev" href="#slide-advance">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="17830">
+<button class="seek" type="button" aria-label="Seek to 0:00, Tuning a receiver">0:00</button>
+<div><strong>Tuning a receiver</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Oscillator</mtext><mo>=</mo><mn>900</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Oscillator}=900\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>A radio receiver uses the difference tone to select a station. Suppose the local oscillator runs at nine hundred kilohertz. After mixing, a filter selects a difference of one hundred kilohertz.</p></div></li>
+<li data-ms="18480" data-stop="36110">
+<button class="seek" type="button" aria-label="Seek to 0:18, The desired station">0:18</button>
+<div><strong>The desired station</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>1,000</mn><mo>−</mo><mn>900</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (1{,}000-900)\,\mathrm{kHz}=100\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>The station we want transmits at one thousand kilohertz. One thousand minus nine hundred equals one hundred kilohertz, so the filter passes that tone. Can a station below the oscillator produce the same difference?</p></div></li>
+<li data-ms="36760" data-stop="61070">
+<button class="seek" type="button" aria-label="Seek to 0:36, The image station">0:36</button>
+<div><strong>The image station</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>900</mn><mo>−</mo><mn>800</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (900-800)\,\mathrm{kHz}=100\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>Look the same distance to the left. There&#39;s another station at eight hundred kilohertz. Nine hundred minus eight hundred also equals one hundred kilohertz. After mixing, the filter can&#39;t tell the two stations apart. That&#39;s why we filter out the unwanted station, called the image, before it reaches the mixer.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Shifting and selecting a band">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-recap.mp4" poster="../assets/boards/u10-recap-start.webp" aria-label="Shifting and selecting a band"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.240
+When a cosine multiplies
+a message centered at zero,
+
+00:00:04.240 --&gt; 00:00:07.760
+it produces two shifted copies,
+each at half amplitude.
+
+00:00:08.280 --&gt; 00:00:12.200
+If the message extends to B,
+the copy around the positive carrier
+
+00:00:12.200 --&gt; 00:00:14.280
+extends from the carrier frequency
+
+00:00:14.280 --&gt; 00:00:19.080
+minus B to the carrier frequency
+plus B, including both edges.
+
+00:00:19.680 --&gt; 00:00:22.720
+A receiver has to reject
+any image station before
+
+00:00:22.720 --&gt; 00:00:25.360
+two messages land in the same band.
+
+00:00:28.240 --&gt; 00:00:30.640
+A second synchronized multiplication
+
+00:00:30.640 --&gt; 00:00:33.360
+can bring the message
+back to zero frequency.
+
+00:00:33.360 --&gt; 00:00:35.120
+A low pass filter selects it.
+
+00:00:35.653 --&gt; 00:00:39.809
+For the message to come through with
+only a positive gain and a delay,
+
+00:00:39.809 --&gt; 00:00:42.839
+keep the magnitude
+constant across its band.
+
+00:00:43.519 --&gt; 00:00:47.519
+The phase must equal minus omega
+times the delay.
+
+00:00:47.519 --&gt; 00:00:50.719
+That gives every component
+the same shift in time.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-recap-end.webp" width="960" height="720" alt="Shifting and selecting a band" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="27430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Where the copies land">0:00</button>
+<div><strong>Where the copies land</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>c</mi></msub><mo>−</mo><mi>B</mi><mo>≤</mo><mi>f</mi><mtext> </mtext><mo>≤</mo><msub><mi>f</mi><mi>c</mi></msub><mo>+</mo><mi>B</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_c-B\leq f\,\leq f_c+B</annotation></semantics></math></span></div>
+<p>When a cosine multiplies a message centered at zero, it produces two shifted copies, each at half amplitude. If the message extends to B, the copy around the positive carrier extends from the carrier frequency minus B to the carrier frequency plus B, including both edges. A receiver has to reject any image station before two messages land in the same band.</p></div></li>
+<li data-ms="28080" data-stop="53790">
+<button class="seek" type="button" aria-label="Seek to 0:28, Preserving the message">0:28</button>
+<div><strong>Preserving the message</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>ω</mi><mi>d</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi(\omega)=-\omega d</annotation></semantics></math></span></div>
+<p>A second synchronized multiplication can bring the message back to zero frequency. A low pass filter selects it. For the message to come through with only a positive gain and a delay, keep the magnitude constant across its band. The phase must equal minus omega times the delay. That gives every component the same shift in time.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Above the oscillator">
+<h2><span>Above the oscillator</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A receiver mixes an incoming station with a 900 kHz cosine. Its filter selects the 100 kHz difference tone.</p><img class="figure" src="../assets/figures/cp10.svg" alt="The incoming station and a 900 kHz cosine feed a multiplier. Its output enters a filter tuned to 100 kHz." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-1">1) Which station above 900 kHz gets through?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>950 kHz</span></label>
+<template data-error="0">The difference is 50 kHz, below the selected frequency.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>1,000 kHz</span></label>
+<template data-error="1">The difference between 1,000 and 900 kHz is exactly 100 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>1,100 kHz</span></label>
+<template data-error="2">The difference is 200 kHz, twice the selected frequency.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which two incoming frequencies are the same distance from the oscillator?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Mark the oscillator on a frequency axis. How far above it should the station lie?<div class="reviews"><a href="u10.html?at=18.48#slide-5">0:18 · The desired station</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>1,000 kHz</b>The difference between 1,000 and 900 kHz is exactly 100 kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1,000 kHz</b> The difference between 1,000 and 900 kHz is exactly 100 kHz.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-2">2) Which station below 900 kHz produces that same difference tone?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>700 kHz</span></label>
+<template data-error="0">The gap between 700 and 900 kHz is 200 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>850 kHz</span></label>
+<template data-error="1">The gap between 850 and 900 kHz is only 50 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>800 kHz</span></label>
+<template data-error="2">The difference is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>900</mn><mo>−</mo><mn>800</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">900-800=100</annotation></semantics></math></span> kHz. Both stations reach the same filter frequency.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Start at the oscillator and measure the required separation toward lower frequencies.<div class="reviews"><a href="u10.html?at=36.76#slide-5">0:36 · The image station</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>800 kHz</b>The difference is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>900</mn><mo>−</mo><mn>800</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">900-800=100</annotation></semantics></math></span> kHz. Both stations reach the same filter frequency.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>800 kHz</b> The difference is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>900</mn><mo>−</mo><mn>800</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">900-800=100</annotation></semantics></math></span> kHz. Both stations reach the same filter frequency.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Above the oscillator</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="The slope of a phase plot">
+<h2><span>The slope of a phase plot</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Across the message band the magnitude of a filter is 3. Its unwrapped phase is a straight line through the origin and the point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>4000</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow><mo separator="true">,</mo><mo>−</mo><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(4000\ \mathrm{rad/s},-6\ \mathrm{rad})</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/cp10-2.svg" alt="The unwrapped phase decreases along a straight line from the origin to negative 6 radians at 4000 radians per second." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) Compared with the input, which way does a pulse move if its spectrum fits entirely in the band?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Earlier</span></label>
+<template data-error="0">An advance would give a positive phase slope.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Later</span></label>
+<template data-error="1">The slope is negative, so the delay is positive. The pulse arrives later with three times the amplitude.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Its center stays fixed.</span></label>
+<template data-error="2">Constant magnitude preserves the relative sizes of components. Their phases also matter.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How do the slope and the magnitude affect different features of the output?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Compare the line with the phase of a delayed pulse, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ω</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">-\omega d</annotation></semantics></math></span>.<div class="reviews"><a href="u10.html?at=0#slide-delay">0:00 · Time delay from a phase plot</a>
+<a href="u10.html#topic-3">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>Later</b>The slope is negative, so the delay is positive. The pulse arrives later with three times the amplitude.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Later</b> The slope is negative, so the delay is positive. The pulse arrives later with three times the amplitude.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="1.5" data-tolerance="0.0075">
+<fieldset><legend id="p-check-2-2">2) What is the delay?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">ms</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>The horizontal axis is already in radians per second. Convert your result to milliseconds.<div class="reviews"><a href="u10.html?at=49.68#slide-delay">0:49 · Use the axis units</a>
+<a href="u10.html#topic-3">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>1.5 ms</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>ω</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>4000</mn><mo>=</mo><mn>0.0015</mn></mrow><annotation encoding="application/x-tex">d=-\Delta\phi/\Delta\omega=6/4000=0.0015</annotation></semantics></math></span> s, or 1.5 ms.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1.5 ms</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">Δ</mi><mi>ϕ</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">Δ</mi><mi>ω</mi><mo>=</mo><mn>6</mn><mi mathvariant="normal">/</mi><mn>4000</mn><mo>=</mo><mn>0.0015</mn></mrow><annotation encoding="application/x-tex">d=-\Delta\phi/\Delta\omega=6/4000=0.0015</annotation></semantics></math></span> s, or 1.5 ms.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>The slope of a phase plot</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Recovering the original message">
+<h2><span>Recovering the original message</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A real message occupies −4 to 4 kHz. It is multiplied twice by the same unit-amplitude 30 kHz cosine. Both multipliers are synchronized.</p><img class="figure" src="../assets/figures/cp10-3.svg" alt="The message passes through two multipliers driven by the same 30 kHz cosine, followed by a low-pass filter." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-3-1">1) What is the lowest positive frequency in the high-frequency copy after both mixers?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>26 kHz</span></label>
+<template data-error="0">This is the lower edge after one multiplication.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>34 kHz</span></label>
+<template data-error="1">This is the upper edge after one multiplication.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>56 kHz</span></label>
+<template data-error="2">The high copy is centered at 60 kHz and extends down by 4 kHz. Its lower edge is 56 kHz.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Why are there copies at twice the carrier after the second multiplication?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Use the double-angle identity before locating the edges.<div class="reviews"><a href="u10.html?at=48.76#slide-recover">0:48 · Leave room for the filter</a>
+<a href="u10.html#topic-2">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>56 kHz</b>The high copy is centered at 60 kHz and extends down by 4 kHz. Its lower edge is 56 kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>56 kHz</b> The high copy is centered at 60 kHz and extends down by 4 kHz. Its lower edge is 56 kHz.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="4.5" data-tolerance="0.0225">
+<fieldset><legend id="p-check-3-2">2) An ideal low-pass filter has a 5 kHz cutoff and gain 6 with zero phase shift. If the original message peaks at 1.5 V, what is the recovered peak?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>How large is the baseband component just before the filter?<div class="reviews"><a href="u10.html?at=72.6#slide-recover">1:12 · Restore the amplitude</a>
+<a href="u10.html#topic-2">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>4.5 V</b>The baseband term after the two multipliers is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x(t)/2</annotation></semantics></math></span>. Its filtered peak is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1.5</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">6\times1.5/2=4.5</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4.5 V</b> The baseband term after the two multipliers is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x(t)/2</annotation></semantics></math></span>. Its filtered peak is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>×</mo><mn>1.5</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4.5</mn></mrow><annotation encoding="application/x-tex">6\times1.5/2=4.5</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Recovering the original message</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Phase error in coherent demodulation">
+<h2><span>Phase error in coherent demodulation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-worked.mp4" poster="../assets/boards/u10-worked-start.webp" aria-label="Phase error in coherent demodulation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.800 --&gt; 00:00:03.040
+Suppose we tune a receiver to exactly
+
+00:00:03.040 --&gt; 00:00:06.000
+the right frequency,
+yet we hear nothing.
+
+00:00:06.000 --&gt; 00:00:08.080
+Can a phase error explain that?
+
+00:00:08.600 --&gt; 00:00:11.960
+The transmitted signal
+m of t equals the message
+
+00:00:11.960 --&gt; 00:00:15.240
+x of t times cosine omega c t.
+
+00:00:15.920 --&gt; 00:00:19.680
+We&#39;ll assume the carrier frequency
+is well above the message band
+
+00:00:19.680 --&gt; 00:00:23.120
+so a low pass filter
+can separate the copies.
+
+00:00:26.640 --&gt; 00:00:29.600
+The receiver multiplies
+by a local oscillator
+
+00:00:29.600 --&gt; 00:00:32.560
+with the same frequency
+and an adjustable phase.
+
+00:00:33.160 --&gt; 00:00:35.880
+Its signal r of t equals twice
+
+00:00:35.880 --&gt; 00:00:39.080
+the cosine of omega c t plus phi.
+
+00:00:39.606 --&gt; 00:00:42.840
+That factor of two compensates
+for the factor of one half
+
+00:00:42.840 --&gt; 00:00:45.079
+when we multiply two cosines.
+
+00:00:48.160 --&gt; 00:00:51.440
+Use the identity twice
+cosine A times cosine B
+
+00:00:51.440 --&gt; 00:00:53.600
+equals cosine of A minus B,
+
+00:00:53.600 --&gt; 00:00:55.440
+plus cosine of A plus B.
+
+00:00:55.972 --&gt; 00:00:59.672
+When we subtract the two angles,
+the time dependence cancels,
+
+00:00:59.672 --&gt; 00:01:01.823
+leaving just the phase difference.
+
+00:01:01.823 --&gt; 00:01:04.748
+When we add them,
+the carrier frequency doubles.
+
+00:01:08.400 --&gt; 00:01:10.240
+Restoring the message factor,
+
+00:01:10.240 --&gt; 00:01:13.760
+m times r equals x times cosine phi,
+
+00:01:13.760 --&gt; 00:01:18.240
+plus x times the cosine of twice
+omega c t plus phi.
+
+00:01:18.840 --&gt; 00:01:22.760
+The first part is the message
+multiplied by a constant.
+
+00:01:22.760 --&gt; 00:01:25.640
+The second is centered
+around twice the carrier.
+
+00:01:26.240 --&gt; 00:01:28.960
+Our ideal low pass filter passes
+
+00:01:28.960 --&gt; 00:01:31.920
+the first part unchanged
+and removes the second.
+
+00:01:35.360 --&gt; 00:01:39.040
+We&#39;re left with y
+equals x times cosine phi.
+
+00:01:39.040 --&gt; 00:01:42.800
+With zero phase error, the message
+comes through at full strength.
+
+00:01:43.160 --&gt; 00:01:47.560
+But when phi equals ninety degrees,
+cosine phi is zero,
+
+00:01:47.560 --&gt; 00:01:49.320
+so y is zero.
+
+00:01:50.000 --&gt; 00:01:53.920
+A quarter cycle of phase error
+can silence the receiver even
+
+00:01:53.920 --&gt; 00:01:57.040
+when both oscillators
+have exactly the same frequency.
+
+00:02:01.082 --&gt; 00:02:03.467
+What if we go another quarter turn?
+
+00:02:07.007 --&gt; 00:02:11.247
+At a hundred and eighty degrees,
+cosine phi is negative one.
+
+00:02:11.247 --&gt; 00:02:13.807
+The output equals negative x.
+
+00:02:14.547 --&gt; 00:02:19.347
+The message has come back at full
+amplitude, with its sign reversed.
+</template>
+</div>
+<img class="board" src="../assets/boards/u10-worked-end.webp" width="960" height="720" alt="Phase error in coherent demodulation" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="25670">
+<button class="seek" type="button" aria-label="Seek to 0:00, A receiver with a phase error">0:00</button>
+<div><strong>A receiver with a phase error</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>m</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle m(t)=x(t)\cos(\omega_c t)</annotation></semantics></math></span></div>
+<p>Suppose we tune a receiver to exactly the right frequency, yet we hear nothing. Can a phase error explain that? The transmitted signal m of t equals the message x of t times cosine omega c t. We&#39;ll assume the carrier frequency is well above the message band so a low pass filter can separate the copies.</p></div></li>
+<li data-ms="26320" data-stop="47430">
+<button class="seek" type="button" aria-label="Seek to 0:26, The local oscillator">0:26</button>
+<div><strong>The local oscillator</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>r</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle r(t)=2\cos(\omega_c t+\phi)</annotation></semantics></math></span></div>
+<p>The receiver multiplies by a local oscillator with the same frequency and an adjustable phase. Its signal r of t equals twice the cosine of omega c t plus phi. That factor of two compensates for the factor of one half when we multiply two cosines.</p></div></li>
+<li data-ms="48080" data-stop="67430">
+<button class="seek" type="button" aria-label="Seek to 0:48, Use the sum and difference">0:48</button>
+<div><strong>Use the sum and difference</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>cos</mi><mo>⁡</mo><mi>A</mi><mi>cos</mi><mo>⁡</mo><mi>B</mi><mo>=</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>−</mo><mi>B</mi><mo stretchy="false">)</mo><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\cos A\cos B=\cos(A-B)+\cos(A+B)</annotation></semantics></math></span></div>
+<p>Use the identity twice cosine A times cosine B equals cosine of A minus B, plus cosine of A plus B. When we subtract the two angles, the time dependence cancels, leaving just the phase difference. When we add them, the carrier frequency doubles.</p></div></li>
+<li data-ms="68080" data-stop="94710">
+<button class="seek" type="button" aria-label="Seek to 1:08, Select the low frequencies">1:08</button>
+<div><strong>Select the low frequencies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>m</mi><mi>r</mi><mo>=</mo><mi>x</mi><mi>cos</mi><mo>⁡</mo><mi>ϕ</mi><mo>+</mo><mi>x</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><msub><mi>ω</mi><mi>c</mi></msub><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle mr=x\cos\phi+x\cos(2\omega_c t+\phi)</annotation></semantics></math></span></div>
+<p>Restoring the message factor, m times r equals x times cosine phi, plus x times the cosine of twice omega c t plus phi. The first part is the message multiplied by a constant. The second is centered around twice the carrier. Our ideal low pass filter passes the first part unchanged and removes the second.</p></div></li>
+<li data-ms="95360" data-stop="119990">
+<button class="seek" type="button" aria-label="Seek to 1:35, Vary the phase">1:35</button>
+<div><strong>Vary the phase</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo>=</mo><mi>x</mi><mi>cos</mi><mo>⁡</mo><mi>ϕ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y=x\cos\phi</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><msup><mn>90</mn><mo>∘</mo></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>y</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=90^\circ\ \Rightarrow\ y=0</annotation></semantics></math></span></div>
+<p>We&#39;re left with y equals x times cosine phi. With zero phase error, the message comes through at full strength. But when phi equals ninety degrees, cosine phi is zero, so y is zero. A quarter cycle of phase error can silence the receiver even when both oscillators have exactly the same frequency.</p></div></li>
+<li data-ms="120640" data-stop="142510">
+<button class="seek" type="button" aria-label="Seek to 2:00, A half cycle instead">2:00</button>
+<div><strong>A half cycle instead</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><msup><mn>180</mn><mo>∘</mo></msup><mtext> </mtext><mo>⇒</mo><mtext> </mtext><mi>y</mi><mo>=</mo><mo>−</mo><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=180^\circ\ \Rightarrow\ y=-x</annotation></semantics></math></span></div>
+<p>What if we go another quarter turn? At a hundred and eighty degrees, cosine phi is negative one. The output equals negative x. The message has come back at full amplitude, with its sign reversed.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Select one sideband and mix it down">
+<h2><span>Select one sideband and mix it down</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">The input is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mo>⋅</mo><mn>1000</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\cos(2\pi\cdot1000t)</annotation></semantics></math></span> V. Multiply it by a 9 kHz cosine of unit amplitude. Pass only the upper tone through a unity-gain bandpass filter with zero phase in its passband.</p><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which pair appears at the first mixer output?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 and 9 kHz</span></label>
+<template data-error="0">These are the frequencies before multiplication.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>8 and 10 kHz</span></label>
+<template data-error="1">The two frequencies are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">9-1=8</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9+1=10</annotation></semantics></math></span> kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>9 and 18 kHz</span></label>
+<template data-error="2">Doubling the carrier would require another 9 kHz factor.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>A product of two cosines generates a difference and a sum.<div class="reviews"><a href="u10.html?at=21.92#slide-3">0:21 · The cosine product</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>8 and 10 kHz</b>The two frequencies are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">9-1=8</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9+1=10</annotation></semantics></math></span> kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>8 and 10 kHz</b> The two frequencies are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">9-1=8</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">9+1=10</annotation></semantics></math></span> kHz.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-2">2) What is the peak voltage after the bandpass filter?</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Track the factor in the cosine product identity. The filter transmits one tone.<div class="reviews"><a href="u10.html?at=62.44#slide-3">1:02 · The sum tone</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>1 V</b>The product is a sum of two cosines of amplitude <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2/2=1</annotation></semantics></math></span> V. The 10 kHz cosine survives unchanged.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1 V</b> The product is a sum of two cosines of amplitude <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2/2=1</annotation></semantics></math></span> V. The 10 kHz cosine survives unchanged.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-3">3) Mix the surviving tone with another unit 9 kHz cosine. What frequency remains after a 2 kHz low-pass filter?</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3">kHz</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Apply the same identity to the second product and compare both frequencies with the cutoff.<div class="reviews"><a href="u10.html?at=0#slide-recover">0:00 · Coherent demodulation</a>
+<a href="u10.html#topic-2">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>1 kHz</b>The mixer gives 1 and 19 kHz. Only the 1 kHz component falls in the passband.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1 kHz</b> The mixer gives 1 and 19 kHz. Only the 1 kHz component falls in the passband.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="4" data-tolerance="0.02">
+<fieldset><legend id="p-step-4">4) What passband gain should the low-pass filter have to restore the original 2 V peak?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Just before the final filter, what is the amplitude of the low tone? The other sideband was already removed.<div class="reviews"><a href="u10.html?at=72.6#slide-recover">1:12 · Restore the amplitude</a>
+<a href="u10.html#topic-2">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>4</b>The second product gives a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> V low tone. A gain of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2/(1/2)=4</annotation></semantics></math></span> restores 2 V. With both sidebands present, their low-frequency contributions would have added.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4</b> The second product gives a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> V low tone. A gain of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2/(1/2)=4</annotation></semantics></math></span> restores 2 V. With both sidebands present, their low-frequency contributions would have added.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="A phase error in the receiver">
+<h2><span>A phase error in the receiver</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-try">A 1 kHz message tone of peak amplitude 4 V is multiplied by cos(ω₀t), where the carrier frequency is 20 kHz. The receiver multiplies by 2 cos(ω₀t + 60°) and applies a unity-gain ideal lowpass with cutoff 2 kHz. What is the peak voltage of the recovered tone?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Use the cosine product identity with both carrier phases. The lowpass keeps the difference term, whose phase is the receiver error.<div class="reviews"><a href="u10.html?at=21.92#slide-3">0:21 · The cosine product</a>
+<a href="u10.html#topic-1">Unit 10 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">After the second multiplication, which term is slow enough to pass the filter? Keep its phase factor. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>2 V</b>The carrier product is cos(60°) + cos(2ω₀t + 60°). The lowpass removes the copies around 40 kHz. The remaining tone has peak voltage 4 cos(60°) = 2 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 V</b> The carrier product is cos(60°) + cos(2ω₀t + 60°). The lowpass removes the copies around 40 kHz. The remaining tone has peak voltage 4 cos(60°) = 2 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>A phase error in the receiver</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u11.html">Unit 11</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Move the spectrum with a carrier">
+<h2><span>Move the spectrum with a carrier</span></h2>
+<p>Suppose a baseband signal occupies −2 to 2 kHz. Multiply it by a 10 kHz cosine. Each input frequency travels along two paths as the cosine contributes one positive and one negative complex exponential.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo>↔</mo><mfrac><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)\cos(2\pi f_0 t)\leftrightarrow\frac{X(f-f_0)+X(f+f_0)}{2}</annotation></semantics></math></span></div>
+<p class="example">The translated intervals are 8 to 12 kHz and −12 to −8 kHz. Each copy has half the original spectral height.</p>
+<div data-demonstration="modulation"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Mix down and select the baseband copy">
+<h2><span>Mix down and select the baseband copy</span></h2>
+<p>Multiply the modulated waveform by the same carrier again. One copy from each band moves back to baseband. They add there. Other copies move out to twice the carrier frequency. A lowpass filter can isolate the baseband term.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mi>θ</mi><mo>=</mo><mfrac><mrow><mn>1</mn><mo>+</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \cos^2\theta=\frac{1+\cos(2\theta)}{2}</annotation></semantics></math></span></div>
+<p class="example">With unit-amplitude mixers and a unity-gain lowpass that passes the full message and blocks the outer copies, the recovered voltage is x(t)/2.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Read phase as a delay">
+<h2><span>Read phase as a delay</span></h2>
+<p>A filter can translate an entire waveform in time even when every frequency has the same gain. A linear phase of −ωd gives a delay of d seconds. Read the phase slope using radians per second on the horizontal axis.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>d</mi></mrow></msup><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>A</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(j\omega)=Ae^{-j\omega d}\implies y(t)=Ax(t-d)</annotation></semantics></math></span></div>
+<p class="example">A phase drop of π radians over 20π rad/s gives a delay of 0.05 s. An advance has the opposite sign. For y(t) = x(t + a), the phase shift is +ωa, or +2π f a when f is in hertz. A crest at zero moves to −a.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Mark the supports of the two translated copies, add contributions where they overlap, then apply the filter at each frequency. A real mixer can also translate an unwanted station into the same intermediate-frequency band as the intended station.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-overview-start.webp" alt=""></span><b>Band edges after modulation</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-start.webp" alt=""></span><b>Sum and difference frequencies</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-shift"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-shift-start.webp" alt=""></span><b>Spectral shifts in modulation</b></a>
+<a href="#slide-recover"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-recover-start.webp" alt=""></span><b>Coherent demodulation</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-delay"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-delay-start.webp" alt=""></span><b>Time delay from a phase plot</b></a>
+<a href="#slide-advance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-advance-start.webp" alt=""></span><b>Time advance and phase lead</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-summary-start.webp" alt=""></span><b>Image frequency in a receiver</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Above the oscillator</b></a>
+<a href="#check-2"><span>Problem 2</span><b>The slope of a phase plot</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Recovering the original message</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Phase error in coherent demodulation</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Select one sideband and mix it down</b></a>
+<a href="#challenge"><span>Problem 1</span><b>A phase error in the receiver</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.574
+Suppose all we know
+is that a nonnegative
+
+00:00:03.574 --> 00:00:05.183
+count averages three.
+
+00:00:05.183 --> 00:00:10.060
+Imagine twelve equally likely cases
+with thirty six flaws to distribute.
+
+00:00:10.060 --> 00:00:14.408
+How many cases could carry
+at least nine flaws each?
+
+00:00:19.950 --> 00:00:24.108
+You can fill four such cases,
+leaving the rest empty.
+
+00:00:24.108 --> 00:00:27.594
+Every qualifying case
+costs at least nine flaws.
+
+00:00:27.594 --> 00:00:30.312
+Concentrating them
+exactly at the threshold
+
+00:00:30.312 --> 00:00:32.662
+makes this bound attainable.
+
+00:00:35.200 --> 00:00:37.210
+That is Markov's inequality.
+
+00:00:37.210 --> 00:00:39.682
+For nonnegative X and positive a,
+
+00:00:39.682 --> 00:00:42.265
+the probability that X is at least
+
+00:00:42.265 --> 00:00:44.191
+a is at most the mean
+
+00:00:44.191 --> 00:00:46.030
+of X divided by a.
+
+00:00:46.030 --> 00:00:49.226
+Negative values would
+spoil the argument.
+
+00:00:51.800 --> 00:00:54.404
+Now suppose the variance is three.
+
+00:00:54.404 --> 00:00:58.565
+A tile with nine flaws lies
+six away from the mean.
+
+00:00:58.565 --> 00:01:01.907
+Its squared distance
+is at least thirty six.
+
+00:01:01.907 --> 00:01:05.886
+Can we apply the same
+idea to squared distance?
+
+00:01:11.450 --> 00:01:16.361
+Yes. Squared distance is nonnegative
+and its mean is the variance.
+
+00:01:16.361 --> 00:01:19.265
+For positive d,
+Chebyshev's inequality bounds
+
+00:01:19.265 --> 00:01:23.135
+the probability of an absolute
+deviation of at least d
+
+00:01:23.135 --> 00:01:26.412
+by sigma squared divided by d squared.
+
+00:01:28.950 --> 00:01:32.328
+A count of at least nine
+certainly qualifies.
+
+00:01:32.328 --> 00:01:34.281
+That probability is at most
+
+00:01:34.281 --> 00:01:36.276
+three over thirty six, or
+
+00:01:36.276 --> 00:01:39.285
+one twelfth.
+The bound used the variance
+
+00:01:39.285 --> 00:01:42.040
+without requiring a Poisson model.

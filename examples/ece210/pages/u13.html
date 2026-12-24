@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laplace transforms and stability · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u13">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u13">Unit 13</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Laplace transforms and stability</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="When the Fourier integral fails">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-start.mp4" poster="../assets/boards/u13-start-start.webp" aria-label="When the Fourier integral fails"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:02.985
+To find a frequency response, we&#39;ve
+
+00:00:02.985 --&gt; 00:00:06.640
+been taking the Fourier transform
+of the impulse response.
+
+00:00:07.160 --&gt; 00:00:10.440
+What if that response
+grows as time goes on?
+
+00:00:10.440 --&gt; 00:00:13.800
+The ordinary Fourier integral
+can fail to converge.
+
+00:00:14.160 --&gt; 00:00:17.264
+Could we weight the signal
+so the tail dies away?
+
+00:00:21.560 --&gt; 00:00:25.320
+We&#39;ll multiply by a decaying
+exponential before we integrate.
+
+00:00:25.320 --&gt; 00:00:28.440
+That gives us the idea
+behind the Laplace transform.
+
+00:00:29.057 --&gt; 00:00:33.080
+We&#39;ll have to say which weights
+actually work. That information
+
+00:00:33.080 --&gt; 00:00:36.675
+tells us whether a signal extends
+into the future or the past.
+
+00:00:37.355 --&gt; 00:00:40.795
+It also helps us decide
+whether a system is stable.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-start-end.webp" width="960" height="720" alt="When the Fourier integral fails" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20430">
+<button class="seek" type="button" aria-label="Seek to 0:00, A growing response">0:00</button>
+<div><strong>A growing response</strong><div class="math">Can we make the integral converge?</div>
+<p>To find a frequency response, we&#39;ve been taking the Fourier transform of the impulse response. What if that response grows as time goes on? The ordinary Fourier integral can fail to converge. Could we weight the signal so the tail dies away?</p></div></li>
+<li data-ms="21080" data-stop="43470">
+<button class="seek" type="button" aria-label="Seek to 0:21, Exponential weighting">0:21</button>
+<div><strong>Exponential weighting</strong><div class="math">Which weights work?</div>
+<p>We&#39;ll multiply by a decaying exponential before we integrate. That gives us the idea behind the Laplace transform. We&#39;ll have to say which weights actually work. That information tells us whether a signal extends into the future or the past. It also helps us decide whether a system is stable.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Region of convergence (ROC)">
+<h2><span>Region of convergence (ROC)</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-overview.mp4" poster="../assets/boards/u13-overview-start.webp" aria-label="Region of convergence (ROC)"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.200
+When does the integral for a bilateral
+Laplace transform converge?
+
+00:00:05.560 --&gt; 00:00:09.000
+Consider x of t
+equal to e to the minus two
+
+00:00:09.000 --&gt; 00:00:12.058
+t times the unit step, u of t.
+
+00:00:12.578 --&gt; 00:00:15.778
+The step makes the signal
+zero before time zero.
+
+00:00:15.778 --&gt; 00:00:17.938
+From then on, the signal decays.
+
+00:00:21.440 --&gt; 00:00:24.560
+The transform changes
+the size of that tail.
+
+00:00:24.560 --&gt; 00:00:27.040
+Let sigma be the real part of s.
+
+00:00:27.886 --&gt; 00:00:32.945
+We multiply the magnitude of x of t
+by e to the minus sigma t.
+
+00:00:33.305 --&gt; 00:00:35.705
+For t greater than or equal to zero,
+
+00:00:35.705 --&gt; 00:00:40.665
+we get e raised to minus the quantity
+two plus sigma, times t.
+
+00:00:41.265 --&gt; 00:00:45.905
+For that exponential to decay,
+two plus sigma must be positive.
+
+00:00:49.080 --&gt; 00:00:53.240
+What happens right at the boundary,
+where sigma equals minus two?
+
+00:00:56.320 --&gt; 00:00:58.560
+The exponent becomes zero,
+
+00:00:58.560 --&gt; 00:01:01.120
+so the weighted tail
+stays at one forever.
+
+00:01:01.800 --&gt; 00:01:04.360
+That constant tail has infinite area.
+
+00:01:04.360 --&gt; 00:01:07.240
+We need sigma strictly
+greater than minus two.
+
+00:01:10.960 --&gt; 00:01:14.720
+For a left-sided signal,
+the tail extends into the past.
+
+00:01:15.400 --&gt; 00:01:19.480
+Now we check for decay as t
+approaches negative infinity.
+
+00:01:20.160 --&gt; 00:01:23.680
+With t negative,
+what sign must the coefficient of t
+
+00:01:23.680 --&gt; 00:01:26.800
+have to make the exponent
+increasingly negative?
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-overview-end.webp" width="960" height="720" alt="Region of convergence (ROC)" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Region of convergence (ROC)</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20470">
+<button class="seek" type="button" aria-label="Seek to 0:00, A signal that starts at zero time">0:00</button>
+<div><strong>A signal that starts at zero time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=e^{-2t}u(t)</annotation></semantics></math></span></div>
+<p>When does the integral for a bilateral Laplace transform converge? Consider x of t equal to e to the minus two t times the unit step, u of t. The step makes the signal zero before time zero. From then on, the signal decays.</p></div></li>
+<li data-ms="21120" data-stop="48430">
+<button class="seek" type="button" aria-label="Seek to 0:21, Exponential weighting">0:21</button>
+<div><strong>Exponential weighting</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>σ</mi><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |x(t)|e^{-\sigma t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo><mover><mo><mo>=</mo></mo><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></mover></mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \overset{t\geq 0}{=}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>σ</mi><mo stretchy="false">)</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle e^{-(2+\sigma)t}</annotation></semantics></math></span></div>
+<p>The transform changes the size of that tail. Let sigma be the real part of s. We multiply the magnitude of x of t by e to the minus sigma t. For t greater than or equal to zero, we get e raised to minus the quantity two plus sigma, times t. For that exponential to decay, two plus sigma must be positive.</p></div></li>
+<li data-ms="49080" data-stop="70070">
+<button class="seek" type="button" aria-label="Seek to 0:49, The boundary of convergence">0:49</button>
+<div><strong>The boundary of convergence</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>σ</mi><mo>=</mo><mo>−</mo><mn>2</mn><mtext>  </mtext><mtext>gives a constant tail</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \sigma=-2\;\text{gives a constant tail}</annotation></semantics></math></span></div>
+<p>What happens right at the boundary, where sigma equals minus two? The exponent becomes zero, so the weighted tail stays at one forever. That constant tail has infinite area. We need sigma strictly greater than minus two.</p></div></li>
+<li data-ms="70720" data-stop="89670">
+<button class="seek" type="button" aria-label="Seek to 1:10, A signal extending into the past">1:10</button>
+<div><strong>A signal extending into the past</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Check the tail as </mtext><mi>t</mi><mo>→</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Check the tail as }t\to-\infty</annotation></semantics></math></span></div>
+<p>For a left-sided signal, the tail extends into the past. Now we check for decay as t approaches negative infinity. With t negative, what sign must the coefficient of t have to make the exponent increasingly negative?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-2">For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&lt;0</annotation></semantics></math></span>, a left-sided signal is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>3</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{3t}</annotation></semantics></math></span>. The Laplace weighting gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mi>σ</mi><mo stretchy="false">)</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{(3-\sigma)t}</annotation></semantics></math></span>. Which values of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span> make this decay as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">t\to-\infty</annotation></semantics></math></span>?</legend>
+<img class="figure" src="../assets/figures/u13-question-2.svg" alt="The original signal rises toward 1 as time approaches zero from the left. The arrow points in the opposite direction, toward the distant past." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;3</annotation></semantics></math></span></span></label>
+<template data-error="0">With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3-\sigma&gt;0</annotation></semantics></math></span>, the exponent becomes increasingly negative as time goes into the past.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma=3</annotation></semantics></math></span></span></label>
+<template data-error="1">At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma=3</annotation></semantics></math></span> the weighted signal stays at 1 for all negative time.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;3</annotation></semantics></math></span></span></label>
+<template data-error="2">A negative coefficient times a negative time gives a positive exponent. The tail grows into the past.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Try writing negative time as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo>−</mo><mi>T</mi></mrow><annotation encoding="application/x-tex">t=-T</annotation></semantics></math></span> and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> grow.<div class="reviews"><a href="u13.html?at=70.72#slide-1">1:10 · A signal extending into the past</a>
+<a href="u13.html#topic-1">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;3</annotation></semantics></math></span></b>With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3-\sigma&gt;0</annotation></semantics></math></span>, the exponent becomes increasingly negative as time goes into the past.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;3</annotation></semantics></math></span></b> With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3-\sigma&gt;0</annotation></semantics></math></span>, the exponent becomes increasingly negative as time goes into the past.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="One pole, two impulse responses">
+<h2><span>One pole, two impulse responses</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13.mp4" poster="../assets/boards/u13-start.webp" aria-label="One pole, two impulse responses"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.981 --&gt; 00:00:04.021
+Whether a tail extends
+into the past or the future
+
+00:00:04.021 --&gt; 00:00:06.456
+matters when we invert a transform.
+
+00:00:07.179 --&gt; 00:00:11.629
+Suppose H of s equals one
+divided by the quantity s plus two.
+
+00:00:12.309 --&gt; 00:00:17.269
+The denominator vanishes at minus two,
+so that’s where we mark the pole.
+
+00:00:18.116 --&gt; 00:00:21.038
+Which side of the pole
+is the region of convergence?
+
+00:00:24.400 --&gt; 00:00:28.640
+First suppose the real part
+of s is greater than minus two.
+
+00:00:29.000 --&gt; 00:00:32.569
+That’s the condition we found
+for the decaying exponential.
+
+00:00:33.089 --&gt; 00:00:36.209
+So the impulse response h of t
+
+00:00:36.209 --&gt; 00:00:39.569
+equals e to the minus two
+t times u of t.
+
+00:00:39.929 --&gt; 00:00:44.729
+It starts at time zero and decays,
+giving a finite area under the curve.
+
+00:00:47.840 --&gt; 00:00:50.560
+For stability,
+the region of convergence
+
+00:00:50.560 --&gt; 00:00:53.200
+must include the entire
+imaginary axis.
+
+00:00:53.560 --&gt; 00:00:58.200
+Every point on that axis
+has the form j omega.
+
+00:00:58.200 --&gt; 00:01:00.840
+The real part of j omega is zero.
+
+00:01:01.280 --&gt; 00:01:03.760
+Zero is greater than minus two,
+
+00:01:03.760 --&gt; 00:01:06.960
+so the axis is inside
+and the system is stable.
+
+00:01:07.611 --&gt; 00:01:11.201
+What if we keep the same pole
+but choose the other side?
+
+00:01:15.040 --&gt; 00:01:18.640
+Now the real part of s
+is less than minus two.
+
+00:01:18.640 --&gt; 00:01:21.440
+The imaginary axis lies outside.
+
+00:01:21.986 --&gt; 00:01:25.586
+This time, h of t
+equals negative e to the minus two
+
+00:01:25.586 --&gt; 00:01:28.139
+t times u of negative t.
+
+00:01:28.899 --&gt; 00:01:31.939
+That reversed step
+selects negative times,
+
+00:01:31.939 --&gt; 00:01:35.459
+and the leading minus sign
+puts the curve below zero.
+
+00:01:38.600 --&gt; 00:01:42.840
+As we move into the past,
+the magnitude grows without bound.
+
+00:01:43.440 --&gt; 00:01:47.600
+So the integral from minus infinity
+to infinity of the absolute value
+
+00:01:47.600 --&gt; 00:01:50.160
+of h of t, d t, is infinite.
+
+00:01:50.840 --&gt; 00:01:53.320
+That confirms the system is unstable.
+
+00:01:53.320 --&gt; 00:01:57.480
+The same pole gave us two different
+answers because the regions differed.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-end.webp" width="960" height="720" alt="One pole, two impulse responses" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>One pole, two impulse responses</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="23750">
+<button class="seek" type="button" aria-label="Seek to 0:00, A bilateral Laplace transform">0:00</button>
+<div><strong>A bilateral Laplace transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac1{s+2}</annotation></semantics></math></span></div>
+<p>Whether a tail extends into the past or the future matters when we invert a transform. Suppose H of s equals one divided by the quantity s plus two. The denominator vanishes at minus two, so that’s where we mark the pole. Which side of the pole is the region of convergence?</p></div></li>
+<li data-ms="24400" data-stop="47030">
+<button class="seek" type="button" aria-label="Seek to 0:24, Convergence to the right">0:24</button>
+<div><strong>Convergence to the right</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \operatorname{Re}(s)&gt;-2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>⇒</mo><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Rightarrow h(t)=e^{-2t}u(t)</annotation></semantics></math></span></div>
+<p>First suppose the real part of s is greater than minus two. That’s the condition we found for the decaying exponential. So the impulse response h of t equals e to the minus two t times u of t. It starts at time zero and decays, giving a finite area under the curve.</p></div></li>
+<li data-ms="47680" data-stop="74070">
+<button class="seek" type="button" aria-label="Seek to 0:47, Testing for stability">0:47</button>
+<div><strong>Testing for stability</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \operatorname{Re}(j\omega)=0</annotation></semantics></math></span></div>
+<p>For stability, the region of convergence must include the entire imaginary axis. Every point on that axis has the form j omega. The real part of j omega is zero. Zero is greater than minus two, so the axis is inside and the system is stable. What if we keep the same pole but choose the other side?</p></div></li>
+<li data-ms="74720" data-stop="97870">
+<button class="seek" type="button" aria-label="Seek to 1:14, Convergence to the left">1:14</button>
+<div><strong>Convergence to the left</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \operatorname{Re}(s)&lt;-2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>⇒</mo><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Rightarrow h(t)=-e^{-2t}u(-t)</annotation></semantics></math></span></div>
+<p>Now the real part of s is less than minus two. The imaginary axis lies outside. This time, h of t equals negative e to the minus two t times u of negative t. That reversed step selects negative times, and the leading minus sign puts the curve below zero.</p></div></li>
+<li data-ms="98520" data-stop="120070">
+<button class="seek" type="button" aria-label="Seek to 1:38, Checking the magnitude">1:38</button>
+<div><strong>Checking the magnitude</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_{-\infty}^\infty |h(t)|\,\mathrm{d}t=\infty</annotation></semantics></math></span></div>
+<p>As we move into the past, the magnitude grows without bound. So the integral from minus infinity to infinity of the absolute value of h of t, d t, is infinite. That confirms the system is unstable. The same pole gave us two different answers because the regions differed.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-4">A system has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(s)=1/(s+2)</annotation></semantics></math></span>. Which region of convergence gives a stable system?</legend>
+<img class="figure" src="../assets/figures/u13-question-4.svg" alt="Complex s plane with the pole at −2 on the real axis." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&lt;-2</annotation></semantics></math></span></span></label>
+<template data-error="0">The imaginary axis is at real part zero, outside the region to the left of −2.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-2</annotation></semantics></math></span></span></label>
+<template data-error="1">The entire imaginary axis lies to the right of −2. The corresponding impulse response decays for positive time.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Locate the Fourier axis in the complex plane and recall what stability requires of the convergence region.<div class="reviews"><a href="u13.html?at=47.68#slide-3">0:47 · Testing for stability</a>
+<a href="u13.html#topic-2">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-2</annotation></semantics></math></span></b>The entire imaginary axis lies to the right of −2. The corresponding impulse response decays for positive time.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-2</annotation></semantics></math></span></b> The entire imaginary axis lies to the right of −2. The corresponding impulse response decays for positive time.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-stable">Next</a></nav></article>
+<article id="slide-stable" tabindex="-1" data-stage="prelecture" data-title="BIBO stability test">
+<h2><span>BIBO stability test</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-stable.mp4" poster="../assets/boards/u13-stable-start.webp" aria-label="BIBO stability test"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.229
+A stable system must give
+a bounded output for every bounded
+
+00:00:04.229 --&gt; 00:00:07.493
+input. How can the impulse response
+guarantee that?
+
+00:00:08.013 --&gt; 00:00:11.853
+For an ordinary impulse response
+of a linear time invariant system
+
+00:00:11.853 --&gt; 00:00:16.093
+the test is a finite integral
+of the absolute value of h of t,
+
+00:00:16.093 --&gt; 00:00:18.093
+from minus infinity to infinity.
+
+00:00:18.453 --&gt; 00:00:20.693
+Taking the absolute value prevents
+
+00:00:20.693 --&gt; 00:00:24.933
+positive and negative pieces
+from hiding a large response.
+
+00:00:28.409 --&gt; 00:00:31.067
+For example, let h of t
+
+00:00:31.067 --&gt; 00:00:34.223
+equal e to the minus two
+t times the unit step.
+
+00:00:34.583 --&gt; 00:00:37.223
+It&#39;s nonnegative, so the area is just
+
+00:00:37.223 --&gt; 00:00:41.143
+the integral from zero to infinity
+of e to the minus two t,
+
+00:00:41.143 --&gt; 00:00:43.383
+d t. That equals one half.
+
+00:00:46.840 --&gt; 00:00:50.920
+Suppose the absolute value
+of the input never exceeds six.
+
+00:00:50.920 --&gt; 00:00:54.040
+In the convolution,
+every piece of the impulse response
+
+00:00:54.040 --&gt; 00:00:57.720
+gets multiplied by at most
+six in magnitude.
+
+00:00:58.320 --&gt; 00:01:01.920
+So the absolute value
+of the output is at most six
+
+00:01:01.920 --&gt; 00:01:04.320
+times one half, or three.
+
+00:01:05.000 --&gt; 00:01:09.320
+We can guarantee that bound without
+knowing the shape of the input.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-stable-end.webp" width="960" height="720" alt="BIBO stability test" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>BIBO stability test</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="27510">
+<button class="seek" type="button" aria-label="Seek to 0:00, A test for stability">0:00</button>
+<div><strong>A test for stability</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mtext> </mtext><mi>d</mi><mi>t</mi><mo>&lt;</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_{-\infty}^{\infty}|h(t)|\,dt&lt;\infty</annotation></semantics></math></span></div>
+<p>A stable system must give a bounded output for every bounded input. How can the impulse response guarantee that? For an ordinary impulse response of a linear time invariant system the test is a finite integral of the absolute value of h of t, from minus infinity to infinity. Taking the absolute value prevents positive and negative pieces from hiding a large response.</p></div></li>
+<li data-ms="28160" data-stop="45870">
+<button class="seek" type="button" aria-label="Seek to 0:28, Measure the area">0:28</button>
+<div><strong>Measure the area</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=e^{-2t}u(t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_0^\infty e^{-2t}\,dt=\frac12</annotation></semantics></math></span></div>
+<p>For example, let h of t equal e to the minus two t times the unit step. It&#39;s nonnegative, so the area is just the integral from zero to infinity of e to the minus two t, d t. That equals one half.</p></div></li>
+<li data-ms="46520" data-stop="72190">
+<button class="seek" type="button" aria-label="Seek to 0:46, Bound the convolution">0:46</button>
+<div><strong>Bound the convolution</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |x(t)|\leq6</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>6</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |y(t)|\leq6\times\frac12=3</annotation></semantics></math></span></div>
+<p>Suppose the absolute value of the input never exceeds six. In the convolution, every piece of the impulse response gets multiplied by at most six in magnitude. So the absolute value of the output is at most six times one half, or three. We can guarantee that bound without knowing the shape of the input.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">For an LTI system the integral of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|h(t)|</annotation></semantics></math></span> over all time is 2. Every input value has magnitude at most 3. Which bound on the magnitude of the output is guaranteed by these facts alone?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>At most 2</span></label>
+<template data-error="0">The integral accounts for the system alone. The input can be larger than one.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>At most 3</span></label>
+<template data-error="1">The system can amplify an input. Its absolute area exceeds one.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>At most 6</span></label>
+<template data-error="2">Bounding the magnitude of the integrand gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le 3\int|h(\tau)|d\tau=6</annotation></semantics></math></span>. An impulse response of one sign with a constant input can reach this bound.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>In the convolution integral, replace each input value by its largest possible magnitude.<div class="reviews"><a href="u13.html?at=46.52#slide-stable">0:46 · Bound the convolution</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>At most 6</b>Bounding the magnitude of the integrand gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le 3\int|h(\tau)|d\tau=6</annotation></semantics></math></span>. An impulse response of one sign with a constant input can reach this bound.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>At most 6</b> Bounding the magnitude of the integrand gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le 3\int|h(\tau)|d\tau=6</annotation></semantics></math></span>. An impulse response of one sign with a constant input can reach this bound.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-stable">Prev</a>
+<a class="next" href="#slide-cancel">Next</a></nav></article>
+<article id="slide-cancel" tabindex="-1" data-stage="prelecture" data-title="Pole-zero cancellation and stability">
+<h2><span>Pole-zero cancellation and stability</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-cancel.mp4" poster="../assets/boards/u13-cancel-start.webp" aria-label="Pole-zero cancellation and stability"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:02.960
+When we use pole locations to test
+
+00:00:02.960 --&gt; 00:00:05.600
+stability, which poles
+should we count?
+
+00:00:05.960 --&gt; 00:00:10.040
+Consider a causal system
+with zero initial conditions.
+
+00:00:10.040 --&gt; 00:00:14.200
+Its transfer function
+H of s equals s minus three
+
+00:00:14.200 --&gt; 00:00:17.640
+divided by the product of s
+minus three and s plus two.
+
+00:00:18.160 --&gt; 00:00:22.400
+The denominator vanishes
+at positive three and at negative two.
+
+00:00:22.400 --&gt; 00:00:26.800
+Does that positive root make
+the input output response unstable?
+
+00:00:30.960 --&gt; 00:00:34.320
+Look at the numerator.
+It also vanishes at three.
+
+00:00:34.320 --&gt; 00:00:36.320
+With exact coefficients,
+
+00:00:36.320 --&gt; 00:00:39.280
+the factor of s minus three cancels.
+
+00:00:39.960 --&gt; 00:00:42.840
+The remaining transfer function H of s
+
+00:00:42.840 --&gt; 00:00:45.880
+equals one over the quantity
+s plus two.
+
+00:00:46.720 --&gt; 00:00:49.600
+At three
+we have a removable singularity.
+
+00:00:49.600 --&gt; 00:00:53.360
+Only negative two is a pole
+of the simplified transfer function.
+
+00:00:56.960 --&gt; 00:00:59.669
+Causality puts
+the region of convergence
+
+00:00:59.669 --&gt; 00:01:01.615
+to the right of that pole.
+
+00:01:01.615 --&gt; 00:01:04.832
+The real part of s must be
+greater than negative two.
+
+00:01:05.361 --&gt; 00:01:08.827
+As we saw earlier,
+h of t equals e to the negative two
+
+00:01:08.827 --&gt; 00:01:10.518
+t times the unit step.
+
+00:01:10.518 --&gt; 00:01:12.547
+It&#39;s absolutely integrable.
+
+00:01:13.067 --&gt; 00:01:17.067
+So the system is bounded input,
+bounded output stable.
+
+00:01:17.067 --&gt; 00:01:20.587
+That conclusion concerns the response
+we can see at the output.
+
+00:01:24.820 --&gt; 00:01:27.173
+What if the numerator
+changes slightly?
+
+00:01:27.693 --&gt; 00:01:30.653
+Suppose H of s now equals s
+
+00:01:30.653 --&gt; 00:01:34.413
+minus three point zero one
+divided by the same product,
+
+00:01:34.413 --&gt; 00:01:38.813
+the quantity s minus three
+times the quantity s plus two.
+
+00:01:39.493 --&gt; 00:01:42.293
+The zero moves away
+from the pole at three.
+
+00:01:42.293 --&gt; 00:01:45.893
+Now the causal response
+contains a growing exponential.
+
+00:01:45.893 --&gt; 00:01:48.693
+Even a small coefficient
+will eventually matter.
+
+00:01:49.135 --&gt; 00:01:52.397
+Always check the factors
+before applying a pole test,
+
+00:01:52.397 --&gt; 00:01:56.394
+and take care with an apparent
+cancellation in a physical circuit.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-cancel-end.webp" width="960" height="720" alt="Pole-zero cancellation and stability" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>Pole-zero cancellation and stability</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="30150">
+<button class="seek" type="button" aria-label="Seek to 0:00, Before testing stability">0:00</button>
+<div><strong>Before testing stability</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mo>−</mo><mn>3</mn></mrow><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{s-3}{(s-3)(s+2)}</annotation></semantics></math></span></div>
+<p>When we use pole locations to test stability, which poles should we count? Consider a causal system with zero initial conditions. Its transfer function H of s equals s minus three divided by the product of s minus three and s plus two. The denominator vanishes at positive three and at negative two. Does that positive root make the input output response unstable?</p></div></li>
+<li data-ms="30800" data-stop="56310">
+<button class="seek" type="button" aria-label="Seek to 0:30, A removable factor">0:30</button>
+<div><strong>A removable factor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac1{s+2}</annotation></semantics></math></span></div>
+<p>Look at the numerator. It also vanishes at three. With exact coefficients, the factor of s minus three cancels. The remaining transfer function H of s equals one over the quantity s plus two. At three we have a removable singularity. Only negative two is a pole of the simplified transfer function.</p></div></li>
+<li data-ms="56960" data-stop="83750">
+<button class="seek" type="button" aria-label="Seek to 0:56, The causal response">0:56</button>
+<div><strong>The causal response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathrm{Re}(s)&gt;-2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h(t)=e^{-2t}u(t)</annotation></semantics></math></span></div>
+<p>Causality puts the region of convergence to the right of that pole. The real part of s must be greater than negative two. As we saw earlier, h of t equals e to the negative two t times the unit step. It&#39;s absolutely integrable. So the system is bounded input, bounded output stable. That conclusion concerns the response we can see at the output.</p></div></li>
+<li data-ms="84400" data-stop="119750">
+<button class="seek" type="button" aria-label="Seek to 1:24, If the cancellation is imperfect">1:24</button>
+<div><strong>If the cancellation is imperfect</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>s</mi><mo>−</mo><mn>3.01</mn></mrow><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{s-3.01}{(s-3)(s+2)}</annotation></semantics></math></span></div>
+<p>What if the numerator changes slightly? Suppose H of s now equals s minus three point zero one divided by the same product, the quantity s minus three times the quantity s plus two. The zero moves away from the pole at three. Now the causal response contains a growing exponential. Even a small coefficient will eventually matter. Always check the factors before applying a pole test, and take care with an apparent cancellation in a physical circuit.</p></div></li></ol></details></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Causality, stability and the ROC">
+<h2><span>Causality, stability and the ROC</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-summary.mp4" poster="../assets/boards/u13-summary-start.webp" aria-label="Causality, stability and the ROC"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.600
+How do we choose the region
+of convergence if there are two poles?
+
+00:00:05.960 --&gt; 00:00:08.760
+Take a strictly proper
+rational transfer function
+
+00:00:08.760 --&gt; 00:00:11.320
+with poles at minus four and plus one.
+
+00:00:11.840 --&gt; 00:00:14.560
+The vertical lines
+through those poles divide
+
+00:00:14.560 --&gt; 00:00:17.120
+the plane into three possible regions.
+
+00:00:20.200 --&gt; 00:00:24.120
+For stability we need the region
+containing the imaginary axis,
+
+00:00:24.120 --&gt; 00:00:26.120
+where the real part is zero.
+
+00:00:26.480 --&gt; 00:00:28.520
+Only the middle strip works.
+
+00:00:28.520 --&gt; 00:00:30.240
+The real part of s must be
+
+00:00:30.240 --&gt; 00:00:33.324
+greater than minus four
+and less than one.
+
+00:00:33.764 --&gt; 00:00:36.724
+That strip corresponds
+to an impulse response
+
+00:00:36.724 --&gt; 00:00:39.204
+extending in both directions in time.
+
+00:00:42.520 --&gt; 00:00:46.440
+Suppose instead we require
+a causal response,
+
+00:00:46.440 --&gt; 00:00:49.160
+one that vanishes before time zero.
+
+00:00:49.948 --&gt; 00:00:53.788
+Its region of convergence lies
+to the right of both poles,
+
+00:00:53.788 --&gt; 00:00:56.791
+so the real part of s must exceed one.
+
+00:00:57.151 --&gt; 00:00:59.551
+That excludes the imaginary axis.
+
+00:00:59.551 --&gt; 00:01:02.991
+With these poles,
+the causal system is unstable.
+
+00:01:06.736 --&gt; 00:01:09.376
+So far we’ve checked
+both directions in time.
+
+00:01:09.376 --&gt; 00:01:12.847
+For switching circuits we use
+the one-sided Laplace transform.
+
+00:01:13.447 --&gt; 00:01:16.247
+We start the integral at zero minus,
+
+00:01:16.247 --&gt; 00:01:20.247
+just before time zero,
+so an impulse at zero counts.
+
+00:01:20.687 --&gt; 00:01:23.967
+For a causal response
+this keeps the whole signal,
+
+00:01:23.967 --&gt; 00:01:25.887
+including that impulse.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-summary-end.webp" width="960" height="720" alt="Causality, stability and the ROC" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>Causality, stability and the ROC</b></span>
+<a class="prev" href="#slide-cancel">Prev</a>
+<a class="next" href="#slide-sided">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="19230">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two poles">0:00</button>
+<div><strong>Two poles</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Poles at </mtext><mo>−</mo><mn>4</mn><mtext> and </mtext><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Poles at }-4\text{ and }+1</annotation></semantics></math></span></div>
+<p>How do we choose the region of convergence if there are two poles? Take a strictly proper rational transfer function with poles at minus four and plus one. The vertical lines through those poles divide the plane into three possible regions.</p></div></li>
+<li data-ms="19880" data-stop="41710">
+<button class="seek" type="button" aria-label="Seek to 0:19, Requiring stability">0:19</button>
+<div><strong>Requiring stability</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>4</mn><mo>&lt;</mo><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -4&lt;\operatorname{Re}(s)&lt;1</annotation></semantics></math></span></div>
+<p>For stability we need the region containing the imaginary axis, where the real part is zero. Only the middle strip works. The real part of s must be greater than minus four and less than one. That strip corresponds to an impulse response extending in both directions in time.</p></div></li>
+<li data-ms="42360" data-stop="65590">
+<button class="seek" type="button" aria-label="Seek to 0:42, Requiring causality">0:42</button>
+<div><strong>Requiring causality</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Right-sided ROC</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Right-sided ROC}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \operatorname{Re}(s)&gt;1</annotation></semantics></math></span></div>
+<p>Suppose instead we require a causal response, one that vanishes before time zero. Its region of convergence lies to the right of both poles, so the real part of s must exceed one. That excludes the imaginary axis. With these poles, the causal system is unstable.</p></div></li>
+<li data-ms="66240" data-stop="88190">
+<button class="seek" type="button" aria-label="Seek to 1:06, The one-sided transform">1:06</button>
+<div><strong>The one-sided transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Lower limit of integration</mtext><mspace width="1em"/><msup><mn>0</mn><mo>−</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Lower limit of integration}\quad 0^-</annotation></semantics></math></span></div>
+<p>So far we’ve checked both directions in time. For switching circuits we use the one-sided Laplace transform. We start the integral at zero minus, just before time zero, so an impulse at zero counts. For a causal response this keeps the whole signal, including that impulse.</p></div></li></ol></details></article>
+<article id="slide-sided" tabindex="-1" data-stage="prelecture" data-title="One-sided Laplace transform">
+<h2><span>One-sided Laplace transform</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-sided.mp4" poster="../assets/boards/u13-sided-start.webp" aria-label="One-sided Laplace transform"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.064 --&gt; 00:00:04.176
+For switched circuits we&#39;ll
+often know the initial state
+
+00:00:04.176 --&gt; 00:00:07.774
+and want to follow what
+happens from time zero onward.
+
+00:00:08.134 --&gt; 00:00:10.134
+Use the one sided transform.
+
+00:00:10.134 --&gt; 00:00:14.614
+X plus of s equals the integral
+from zero minus to infinity
+
+00:00:14.614 --&gt; 00:00:18.934
+of x of t times e to the minus s t,
+d t.
+
+00:00:19.694 --&gt; 00:00:23.774
+Starting just before zero includes
+any impulse right at the switch.
+
+00:00:27.200 --&gt; 00:00:29.760
+Take a step delayed by two seconds.
+
+00:00:29.760 --&gt; 00:00:34.560
+Our input x of t
+equals the unit step of t minus two.
+
+00:00:35.160 --&gt; 00:00:38.920
+It contributes nothing before
+time two, then stays at one.
+
+00:00:39.600 --&gt; 00:00:42.240
+That changes the lower limit.
+
+00:00:42.240 --&gt; 00:00:45.600
+The transform is the integral
+from two to infinity
+
+00:00:45.600 --&gt; 00:00:48.000
+of e to the minus s t, d t.
+
+00:00:51.485 --&gt; 00:00:54.950
+To make the exponential
+die away at infinity,
+
+00:00:54.950 --&gt; 00:00:58.324
+we need the real part
+of s to be greater than zero.
+
+00:00:58.924 --&gt; 00:01:02.044
+The antiderivative
+is negative e to the minus s
+
+00:01:02.044 --&gt; 00:01:04.124
+t divided by s.
+
+00:01:04.124 --&gt; 00:01:06.764
+Subtract its value at two from zero.
+
+00:01:07.124 --&gt; 00:01:11.524
+So X plus of s equals
+e to the minus two s divided by s.
+
+00:01:11.524 --&gt; 00:01:14.724
+The delay gives us
+that exponential factor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-sided-end.webp" width="960" height="720" alt="One-sided Laplace transform" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>One-sided Laplace transform</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="26550">
+<button class="seek" type="button" aria-label="Seek to 0:00, Choose the lower limit">0:00</button>
+<div><strong>Choose the lower limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>X</mi><mo>+</mo></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><msup><mn>0</mn><mo>−</mo></msup><mi mathvariant="normal">∞</mi></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X_+(s)=\int_{0^-}^{\infty}\;x(t)e^{-st}\,dt</annotation></semantics></math></span></div>
+<p>For switched circuits we&#39;ll often know the initial state and want to follow what happens from time zero onward. Use the one sided transform. X plus of s equals the integral from zero minus to infinity of x of t times e to the minus s t, d t. Starting just before zero includes any impulse right at the switch.</p></div></li>
+<li data-ms="27200" data-stop="50470">
+<button class="seek" type="button" aria-label="Seek to 0:27, When does the integrand turn on?">0:27</button>
+<div><strong>When does the integrand turn on?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=u(t-2)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>X</mi><mo>+</mo></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>2</mn><mi mathvariant="normal">∞</mi></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X_+(s)=\int_2^\infty\;e^{-st}\,dt</annotation></semantics></math></span></div>
+<p>Take a step delayed by two seconds. Our input x of t equals the unit step of t minus two. It contributes nothing before time two, then stays at one. That changes the lower limit. The transform is the integral from two to infinity of e to the minus s t, d t.</p></div></li>
+<li data-ms="51120" data-stop="77710">
+<button class="seek" type="button" aria-label="Seek to 0:51, Check the upper limit">0:51</button>
+<div><strong>Check the upper limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathrm{Re}(s)&gt;0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>X</mi><mo>+</mo></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msup><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X_+(s)=\frac{e^{-2s}}{s}</annotation></semantics></math></span></div>
+<p>To make the exponential die away at infinity, we need the real part of s to be greater than zero. The antiderivative is negative e to the minus s t divided by s. Subtract its value at two from zero. So X plus of s equals e to the minus two s divided by s. The delay gives us that exponential factor.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Which transform are we using?">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-recap.mp4" poster="../assets/boards/u13-recap-start.webp" aria-label="Which transform are we using?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.120 --&gt; 00:00:03.600
+In the bilateral Laplace transform,
+
+00:00:03.600 --&gt; 00:00:06.000
+s equals sigma plus j omega.
+
+00:00:06.000 --&gt; 00:00:08.400
+Sigma sets the exponential weight,
+
+00:00:08.400 --&gt; 00:00:11.040
+and omega sets
+the oscillation frequency.
+
+00:00:11.800 --&gt; 00:00:13.720
+The values for which the integral
+
+00:00:13.720 --&gt; 00:00:16.920
+converges form the region
+of convergence.
+
+00:00:16.920 --&gt; 00:00:19.880
+Always give that region
+along with the expression.
+
+00:00:20.560 --&gt; 00:00:24.000
+For a right sided signal
+with a rational transform,
+
+00:00:24.000 --&gt; 00:00:27.200
+the region lies to the right
+of the rightmost pole.
+
+00:00:30.840 --&gt; 00:00:33.960
+To test stability,
+look for the imaginary axis.
+
+00:00:33.960 --&gt; 00:00:38.440
+There sigma equals zero,
+so there is no exponential weight.
+
+00:00:38.960 --&gt; 00:00:42.720
+If the whole axis is inside
+the region of absolute convergence,
+
+00:00:42.720 --&gt; 00:00:47.200
+the impulse response is absolutely
+integrable and the system is stable.
+
+00:00:47.800 --&gt; 00:00:51.400
+For initial value problems
+we&#39;ll use the one sided
+
+00:00:51.400 --&gt; 00:00:55.080
+integral instead,
+beginning just before zero.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-recap-end.webp" width="960" height="720" alt="Which transform are we using?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-sided">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="29870">
+<button class="seek" type="button" aria-label="Seek to 0:00, The region of convergence">0:00</button>
+<div><strong>The region of convergence</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>s</mi><mo>=</mo><mi>σ</mi><mo>+</mo><mi>j</mi><mi>ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle s=\sigma+j\omega</annotation></semantics></math></span></div>
+<p>In the bilateral Laplace transform, s equals sigma plus j omega. Sigma sets the exponential weight, and omega sets the oscillation frequency. The values for which the integral converges form the region of convergence. Always give that region along with the expression. For a right sided signal with a rational transform, the region lies to the right of the rightmost pole.</p></div></li>
+<li data-ms="30520" data-stop="58070">
+<button class="seek" type="button" aria-label="Seek to 0:30, Find the Fourier axis">0:30</button>
+<div><strong>Find the Fourier axis</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>σ</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \sigma=0</annotation></semantics></math></span></div>
+<p>To test stability, look for the imaginary axis. There sigma equals zero, so there is no exponential weight. If the whole axis is inside the region of absolute convergence, the impulse response is absolutely integrable and the system is stable. For initial value problems we&#39;ll use the one sided integral instead, beginning just before zero.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Choosing a stable region">
+<h2><span>Choosing a stable region</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A strictly proper rational transfer function has poles at −3 and +2 only. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sigma=\operatorname{Re}(s)</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/cp13.svg" alt="The horizontal axis is the real part of s. Poles marked by crosses sit on it at −3 and +2. The vertical axis is the imaginary axis." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) Which region of convergence includes the entire imaginary axis?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;-3</annotation></semantics></math></span></span></label>
+<template data-error="0">The region left of −3 excludes every point with real part zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;2</annotation></semantics></math></span></span></label>
+<template data-error="1">The region right of +2 excludes the imaginary axis.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>σ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-3&lt;\sigma&lt;2</annotation></semantics></math></span></span></label>
+<template data-error="2">Every point on the imaginary axis has real part zero, between the two poles.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which side of each pole contains the imaginary axis?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>What real coordinate do all points on the imaginary axis share?<div class="reviews"><a href="u13.html?at=19.88#slide-5">0:19 · Requiring stability</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>σ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-3&lt;\sigma&lt;2</annotation></semantics></math></span></b>Every point on the imaginary axis has real part zero, between the two poles.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>3</mn><mo>&lt;</mo><mi>σ</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-3&lt;\sigma&lt;2</annotation></semantics></math></span></b> Every point on the imaginary axis has real part zero, between the two poles.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-2">2) A causal system with these poles has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sigma&gt;2</annotation></semantics></math></span> as its region of convergence. Is this system stable?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Yes</span></label>
+<template data-error="0">The causal region lies entirely to the right of +2, so it misses the imaginary axis.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>No</span></label>
+<template data-error="1">The causal region excludes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma=0</annotation></semantics></math></span>. The positive pole gives a growing response.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Sketch the causal region and check its position relative to the Fourier axis.<div class="reviews"><a href="u13.html?at=42.36#slide-5">0:42 · Requiring causality</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>No</b>The causal region excludes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma=0</annotation></semantics></math></span>. The positive pole gives a growing response.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>No</b> The causal region excludes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sigma=0</annotation></semantics></math></span>. The positive pole gives a growing response.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Choosing a stable region</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A pulse that turns off">
+<h2><span>A pulse that turns off</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A signal equals 1 from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">t=4</annotation></semantics></math></span> and is zero elsewhere. Use the one-sided Laplace transform.</p><img class="figure" src="../assets/figures/cp13-2.svg" alt="A unit-height pulse is zero except between times one and four." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-2-1">1) Where does the transform integral converge?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Only for positive real part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></span></label>
+<template data-error="0">A right-sided step that never turns off would need decay as time goes to infinity.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Only for negative real part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></span></label>
+<template data-error="1">There is no tail extending into the distant past.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>For every finite complex <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></span></label>
+<template data-error="2">The integral runs over a bounded interval. For each finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-st}</annotation></semantics></math></span> is bounded there.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does the finite duration change the convergence test?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Write just the interval on which the integrand can be nonzero.<div class="reviews"><a href="u13.html?at=0#slide-sided">0:00 · One-sided Laplace transform</a>
+<a href="u13.html#topic-4">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>For every finite complex <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></b>The integral runs over a bounded interval. For each finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-st}</annotation></semantics></math></span> is bounded there.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>For every finite complex <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></b> The integral runs over a bounded interval. For each finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-st}</annotation></semantics></math></span> is bounded there.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="3" data-tolerance="0.015">
+<fieldset><legend id="p-check-2-2">2) What is the transform at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Evaluate the defining integral before dividing by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>.<div class="reviews"><a href="u13.html?at=27.2#slide-sided">0:27 · When does the integrand turn on?</a>
+<a href="u13.html#topic-4">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>3</b>The integrand is one from 1 to 4. Its area is 3. The apparent singularity in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">(e^{-s}-e^{-4s})/s</annotation></semantics></math></span> is removable.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3</b> The integrand is one from 1 to 4. Its area is 3. The apparent singularity in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn><mi>s</mi></mrow></msup><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>s</mi></mrow><annotation encoding="application/x-tex">(e^{-s}-e^{-4s})/s</annotation></semantics></math></span> is removable.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A pulse that turns off</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A delayed decaying response">
+<h2><span>A delayed decaying response</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">The impulse response is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t)=4e^{-2(t-1)}u(t-1)</annotation></semantics></math></span>. An input obeys <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|x(t)|\le3</annotation></semantics></math></span> at all times.</p><img class="figure" src="../assets/figures/cp13-3.svg" alt="The impulse response is zero until time one. There it jumps to 4 and decays exponentially." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) Which description applies to the system?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Causal and stable</span></label>
+<template data-error="0">The response vanishes before time one, including all negative times. Its decaying tail has finite area, so the system is causal and stable.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Causal and unstable</span></label>
+<template data-error="1">The delay leaves the integral of the magnitude finite.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Stable and noncausal</span></label>
+<template data-error="2">A delay requires earlier input values. It does not require future input values.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does shifting the whole response by one second affect its absolute area?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Check the support first and the absolute integral second.<div class="reviews"><a href="u13.html?at=0#slide-stable">0:00 · BIBO stability test</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>Causal and stable</b>The response vanishes before time one, including all negative times. Its decaying tail has finite area, so the system is causal and stable.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Causal and stable</b> The response vanishes before time one, including all negative times. Its decaying tail has finite area, so the system is causal and stable.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="6" data-tolerance="0.03">
+<fieldset><legend id="p-check-3-2">2) What is the smallest uniform upper bound on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|y(t)|</annotation></semantics></math></span> that follows from the input bound?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Substitute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">u=t-1</annotation></semantics></math></span> when integrating the magnitude. Can a constant input attain the bound?<div class="reviews"><a href="u13.html?at=46.52#slide-stable">0:46 · Bound the convolution</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>6</b>The absolute area is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4/2=2</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le3(2)=6</annotation></semantics></math></span>. A constant input of 3 attains it because the impulse response has one sign.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6</b> The absolute area is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4/2=2</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le3(2)=6</annotation></semantics></math></span>. A constant input of 3 attains it because the impulse response has one sign.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A delayed decaying response</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Stability with a right-half-plane pole">
+<h2><span>Stability with a right-half-plane pole</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-worked.mp4" poster="../assets/boards/u13-worked-start.webp" aria-label="Stability with a right-half-plane pole"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.880
+Here the bilateral transform
+of an impulse response
+
+00:00:04.880 --&gt; 00:00:09.280
+is one over the product of s
+plus two and s minus one.
+
+00:00:10.093 --&gt; 00:00:14.351
+There&#39;s a pole at negative two
+and another at positive one.
+
+00:00:14.351 --&gt; 00:00:16.254
+We want the system to be stable.
+
+00:00:16.614 --&gt; 00:00:19.825
+Can we do that with a pole
+in the right half plane?
+
+00:00:19.825 --&gt; 00:00:22.647
+We haven&#39;t said
+that the system is causal.
+
+00:00:26.920 --&gt; 00:00:29.800
+Stability requires
+the region of convergence
+
+00:00:29.800 --&gt; 00:00:32.600
+to contain the entire imaginary axis.
+
+00:00:33.233 --&gt; 00:00:37.144
+The only choice is the strip
+where the real part of s
+
+00:00:37.144 --&gt; 00:00:40.419
+is greater than negative two
+and less than one.
+
+00:00:41.071 --&gt; 00:00:46.228
+That puts us to the right of the first
+pole but to the left of the second.
+
+00:00:46.228 --&gt; 00:00:48.758
+We&#39;ll need two different
+time directions.
+
+00:00:52.600 --&gt; 00:00:56.600
+At the first pole the other
+factor has value negative three,
+
+00:00:56.600 --&gt; 00:00:59.480
+giving a coefficient
+of negative one third.
+
+00:01:00.160 --&gt; 00:01:04.000
+At the second pole the remaining
+factor is positive three,
+
+00:01:04.000 --&gt; 00:01:05.840
+giving positive one third.
+
+00:01:06.440 --&gt; 00:01:11.480
+So H of s is negative one third
+over s plus two,
+
+00:01:11.480 --&gt; 00:01:14.040
+plus one third over s minus one.
+
+00:01:17.720 --&gt; 00:01:21.240
+For the pole at negative two,
+our region extends to its right.
+
+00:01:21.240 --&gt; 00:01:24.040
+That gives a right sided exponential.
+
+00:01:24.400 --&gt; 00:01:26.889
+The first term is negative one third
+
+00:01:26.889 --&gt; 00:01:31.244
+times e to the minus two t,
+times the unit step of t.
+
+00:01:31.604 --&gt; 00:01:34.616
+It approaches zero
+as we go into the future.
+
+00:01:38.062 --&gt; 00:01:41.739
+For the pole at positive one
+we need the region on its left.
+
+00:01:41.739 --&gt; 00:01:45.588
+A left sided inverse
+contributes an extra minus sign.
+
+00:01:46.138 --&gt; 00:01:48.607
+So the second term
+is negative one third
+
+00:01:48.607 --&gt; 00:01:52.975
+times e to the t,
+times the unit step of negative t.
+
+00:01:53.335 --&gt; 00:01:56.535
+It approaches zero
+as we go into the past.
+
+00:01:59.880 --&gt; 00:02:03.320
+The right tail has absolute
+area one sixth.
+
+00:02:03.320 --&gt; 00:02:05.640
+The left tail contributes one third.
+
+00:02:06.240 --&gt; 00:02:08.400
+The integral of the absolute value
+
+00:02:08.400 --&gt; 00:02:12.080
+of h over all time
+is one sixth plus one third,
+
+00:02:12.080 --&gt; 00:02:13.730
+or one half.
+
+00:02:13.960 --&gt; 00:02:17.240
+The system is stable.
+It is also noncausal,
+
+00:02:17.240 --&gt; 00:02:20.920
+because part of the response
+comes before time zero.
+</template>
+</div>
+<img class="board" src="../assets/boards/u13-worked-end.webp" width="960" height="720" alt="Stability with a right-half-plane pole" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="26030">
+<button class="seek" type="button" aria-label="Seek to 0:00, A bilateral transform">0:00</button>
+<div><strong>A bilateral transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{1}{(s+2)(s-1)}</annotation></semantics></math></span></div>
+<p>Here the bilateral transform of an impulse response is one over the product of s plus two and s minus one. There&#39;s a pole at negative two and another at positive one. We want the system to be stable. Can we do that with a pole in the right half plane? We haven&#39;t said that the system is causal.</p></div></li>
+<li data-ms="26680" data-stop="51710">
+<button class="seek" type="button" aria-label="Seek to 0:26, Choose the region first">0:26</button>
+<div><strong>Choose the region first</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>2</mn><mo>&lt;</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -2&lt;\mathrm{Re}(s)&lt;1</annotation></semantics></math></span></div>
+<p>Stability requires the region of convergence to contain the entire imaginary axis. The only choice is the strip where the real part of s is greater than negative two and less than one. That puts us to the right of the first pole but to the left of the second. We&#39;ll need two different time directions.</p></div></li>
+<li data-ms="52360" data-stop="76990">
+<button class="seek" type="button" aria-label="Seek to 0:52, Separate the fractions">0:52</button>
+<div><strong>Separate the fractions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mn>3</mn><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=-\frac{1}{3(s+2)}+\frac{1}{3(s-1)}</annotation></semantics></math></span></div>
+<p>At the first pole the other factor has value negative three, giving a coefficient of negative one third. At the second pole the remaining factor is positive three, giving positive one third. So H of s is negative one third over s plus two, plus one third over s minus one.</p></div></li>
+<li data-ms="77640" data-stop="97070">
+<button class="seek" type="button" aria-label="Seek to 1:17, The pole at negative two">1:17</button>
+<div><strong>The pole at negative two</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>h</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h_1(t)=-\frac13e^{-2t}u(t)</annotation></semantics></math></span></div>
+<p>For the pole at negative two, our region extends to its right. That gives a right sided exponential. The first term is negative one third times e to the minus two t, times the unit step of t. It approaches zero as we go into the future.</p></div></li>
+<li data-ms="97720" data-stop="118990">
+<button class="seek" type="button" aria-label="Seek to 1:37, The pole at positive one">1:37</button>
+<div><strong>The pole at positive one</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>h</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><msup><mi>e</mi><mi>t</mi></msup><mi>u</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h_2(t)=-\frac13 e^t u(-t)</annotation></semantics></math></span></div>
+<p>For the pole at positive one we need the region on its left. A left sided inverse contributes an extra minus sign. So the second term is negative one third times e to the t, times the unit step of negative t. It approaches zero as we go into the past.</p></div></li>
+<li data-ms="119640" data-stop="144190">
+<button class="seek" type="button" aria-label="Seek to 1:59, Check the absolute area">1:59</button>
+<div><strong>Check the absolute area</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mtext> </mtext><mi>d</mi><mi>t</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_{-\infty}^\infty |h(t)|\,dt=\frac16+\frac13=\frac12</annotation></semantics></math></span></div>
+<p>The right tail has absolute area one sixth. The left tail contributes one third. The integral of the absolute value of h over all time is one sixth plus one third, or one half. The system is stable. It is also noncausal, because part of the response comes before time zero.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="A pole and a removable factor">
+<h2><span>A pole and a removable factor</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A causal LTI system is specified by its zero-state transfer function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">[</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">H(s)=(s-2)/[(s-2)(s+5)]</annotation></semantics></math></span>. Consider input-output stability. Assume exact coefficients.</p><form class="exercise part" id="step-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-1">1) After simplification, which poles remain in the transfer function?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Only −5</span></label>
+<template data-error="0">Canceling the common factor leaves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(s+5)</annotation></semantics></math></span>. The apparent singularity at +2 is removable.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Only +2</span></label>
+<template data-error="1">The positive root belongs to the common factor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Both −5 and +2</span></label>
+<template data-error="2">The roots of the original denominator are candidates. Check each for cancellation.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>A zero can remove a factor from a rational expression when the entire numerator and denominator share it.<div class="reviews"><a href="u13.html?at=0#slide-cancel">0:00 · Pole-zero cancellation and stability</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>Only −5</b>Canceling the common factor leaves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(s+5)</annotation></semantics></math></span>. The apparent singularity at +2 is removable.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Only −5</b> Canceling the common factor leaves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(s+5)</annotation></semantics></math></span>. The apparent singularity at +2 is removable.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-2">2) For the causal response, which region of convergence applies?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&lt;-5</annotation></semantics></math></span></span></label>
+<template data-error="0">The left half-plane would describe a left-sided inverse.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-5</annotation></semantics></math></span></span></label>
+<template data-error="1">The right-sided exponential converges to the right of −5. This includes the imaginary axis, so the system is BIBO stable.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>5</mn><mo>&lt;</mo><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-5&lt;\operatorname{Re}(s)&lt;2</annotation></semantics></math></span></span></label>
+<template data-error="2">There is no pole at +2 to bound the region on the right.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>The causal exponential extends to positive infinity. The canceled root does not bound its region.<div class="reviews"><a href="u13.html?at=56.96#slide-cancel">0:56 · The causal response</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-5</annotation></semantics></math></span></b>The right-sided exponential converges to the right of −5. This includes the imaginary axis, so the system is BIBO stable.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-5</annotation></semantics></math></span></b> The right-sided exponential converges to the right of −5. This includes the imaginary axis, so the system is BIBO stable.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="0.2" data-tolerance="0.001">
+<fieldset><legend id="p-step-3">3) Find the absolute area of the causal impulse response.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Invert <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(s+5)</annotation></semantics></math></span> and integrate over the side of time where it is nonzero.<div class="reviews"><a href="u13.html?at=28.16#slide-stable">0:28 · Measure the area</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>0.2</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t)=e^{-5t}u(t)</annotation></semantics></math></span> is nonnegative with integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">1/5=0.2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.2</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>5</mn><mi>t</mi></mrow></msup><mi>u</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">h(t)=e^{-5t}u(t)</annotation></semantics></math></span> is nonnegative with integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>5</mn><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">1/5=0.2</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-4">4) The numerator changes to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>−</mo><mn>2.01</mn></mrow><annotation encoding="application/x-tex">s-2.01</annotation></semantics></math></span> with the original denominator unchanged. Is the new causal input-output system BIBO stable?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Yes, the change is small.</span></label>
+<template data-error="0">The size of the residue cannot make a growing exponential decay.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>No, the positive pole remains.</span></label>
+<template data-error="1">The numerator is nonzero at 2. A growing exponential now remains. Even a small coefficient on it prevents absolute integrability.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Yes, the negative pole is farther from zero.</span></label>
+<template data-error="2">A decaying term cannot cancel the growing tail. These conclusions concern the transfer function and do not establish internal stability.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Evaluate the new numerator at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=2</annotation></semantics></math></span> before canceling anything.<div class="reviews"><a href="u13.html?at=84.4#slide-cancel">1:24 · If the cancellation is imperfect</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>No, the positive pole remains.</b>The numerator is nonzero at 2. A growing exponential now remains. Even a small coefficient on it prevents absolute integrability.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>No, the positive pole remains.</b> The numerator is nonzero at 2. A growing exponential now remains. Even a small coefficient on it prevents absolute integrability.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="The positive-time side of a stable response">
+<h2><span>The positive-time side of a stable response</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="-2" data-tolerance="0.01">
+<fieldset><legend id="p-try">A BIBO-stable LTI system has bilateral transfer function H(s) = 14/[(s + 5)(s − 2)]. What value does the impulse response approach as t tends to zero from the positive side?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Choose the region of convergence containing the imaginary axis. Only the right-sided mode contributes at positive times.<div class="reviews"><a href="u13.html?at=19.88#slide-5">0:19 · Requiring stability</a>
+<a href="u13.html#topic-3">Unit 13 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Which pole gives a decaying mode for positive time? Check the sign of its partial fraction coefficient. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>-2</b>Stability gives −5 &lt; Re(s) &lt; 2. In H(s) = −2/(s + 5) + 2/(s − 2), the pole at +2 gives a left-sided mode. For t &gt; 0, h(t) = −2 exp(−5t), so h(0⁺) = −2.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-2</b> Stability gives −5 &lt; Re(s) &lt; 2. In H(s) = −2/(s + 5) + 2/(s − 2), the pole at +2 gives a left-sided mode. For t &gt; 0, h(t) = −2 exp(−5t), so h(0⁺) = −2.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>The positive-time side of a stable response</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u14.html">Unit 14</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Where does the transform converge?">
+<h2><span>Where does the transform converge?</span></h2>
+<p>Write s = σ + jω in the bilateral Laplace integral. The factor e^(−σt) weights the two tails of x(t) in opposite directions. The Fourier factor rotates without changing magnitude. Look for every σ that makes the weighted tails absolutely integrable.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(s)=\int_{-\infty}^\infty x(t)e^{-st}\,\mathrm{d}t</annotation></semantics></math></span></div>
+<p class="example">For x(t) = e^(−2t)u(t), convergence of the positive-time tail requires σ &gt; −2. In that half-plane X(s) = 1/(s+2).</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="One expression can describe two time signals">
+<h2><span>One expression can describe two time signals</span></h2>
+<p>Integrating −e^(−2t)u(−t) over negative time also gives 1/(s+2), with σ &lt; −2. The region of convergence (ROC) identifies which tail belongs to the signal. A strip between two poles can describe a two-sided signal.</p>
+
+
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Place the imaginary axis in the ROC">
+<h2><span>Place the imaginary axis in the ROC</span></h2>
+<p>For a strictly proper rational LTI transfer function, BIBO stability requires an absolutely integrable impulse response. Try the three possible ROCs for poles at −2 and +3. In the middle strip the −2 mode decays to the right and the +3 mode decays to the left.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(s)=\frac{1}{(s+2)(s-3)}</annotation></semantics></math></span></div>
+
+<div data-demonstration="u13"></div>
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="The one-sided Laplace transform">
+<h2><span>The one-sided Laplace transform</span></h2>
+<p>For an initial-value problem, start the integral at zero from the left to include any impulse at the origin. Negative-time values of the ordinary signal make no contribution. A causal rational system has a right-sided impulse response, so its region of convergence lies to the right of its rightmost pole.</p>
+
+<p class="example">Take a gate of height 3 open from −2 to 5 s. At s = 0 the bilateral transform counts all seven seconds and yields 21. The one-sided transform counts five seconds and yields 15.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Find the poles after cancellation, then test each tail for convergence. Include the ROC when giving a bilateral transform or its inverse. A stable strictly proper rational realization has the entire imaginary axis in its ROC. Causality additionally requires a right-sided impulse response.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-overview-start.webp" alt=""></span><b>Region of convergence (ROC)</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-start.webp" alt=""></span><b>One pole, two impulse responses</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-stable"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-stable-start.webp" alt=""></span><b>BIBO stability test</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-cancel"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-cancel-start.webp" alt=""></span><b>Pole-zero cancellation and stability</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-summary-start.webp" alt=""></span><b>Causality, stability and the ROC</b></a>
+<a href="#slide-sided"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-sided-start.webp" alt=""></span><b>One-sided Laplace transform</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Choosing a stable region</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A pulse that turns off</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A delayed decaying response</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Stability with a right-half-plane pole</b></a>
+<a href="#guided"><span>Guided Practice</span><b>A pole and a removable factor</b></a>
+<a href="#challenge"><span>Problem 1</span><b>The positive-time side of a stable response</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

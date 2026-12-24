@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:04.400
+Return to the capacitor
+charging toward nine volts,
+
+00:00:04.400 --> 00:00:06.560
+with a time constant of half a second.
+
+00:00:07.320 --> 00:00:10.760
+Using seconds and volts,
+our equation after switching
+
+00:00:10.760 --> 00:00:15.240
+is one half times the derivative
+of v plus v equals nine.
+
+00:00:15.760 --> 00:00:19.600
+The capacitor voltage just
+before switching is three volts.
+
+00:00:23.200 --> 00:00:26.880
+The one sided transform
+of a derivative has two terms.
+
+00:00:26.880 --> 00:00:29.600
+The second term carries
+the initial voltage.
+
+00:00:30.307 --> 00:00:33.167
+The transform
+of the derivative of v equals s
+
+00:00:33.167 --> 00:00:36.461
+times V of s minus v at zero minus.
+
+00:00:37.221 --> 00:00:39.861
+So in this circuit we subtract three,
+
+00:00:39.861 --> 00:00:42.181
+before multiplying
+by the time constant.
+
+00:00:45.960 --> 00:00:50.440
+The constant source gives nine over s.
+Let's put both sides together.
+
+00:00:51.200 --> 00:00:55.920
+We have one half times the quantity
+s V of s minus three,
+
+00:00:55.920 --> 00:00:59.280
+plus V of s, equals nine over s.
+
+00:00:59.960 --> 00:01:03.320
+Multiply through by two
+and collect the voltage terms.
+
+00:01:04.080 --> 00:01:07.520
+That gives V of s
+equals three s plus eighteen,
+
+00:01:07.520 --> 00:01:10.880
+all divided by s
+times the quantity s plus two.
+
+00:01:15.000 --> 00:01:17.480
+Multiply by s and set s to zero.
+
+00:01:17.480 --> 00:01:19.640
+That gives the coefficient nine.
+
+00:01:20.160 --> 00:01:23.360
+Multiply the original
+fraction by s plus two
+
+00:01:23.360 --> 00:01:25.520
+and set s to negative two.
+
+00:01:25.520 --> 00:01:28.160
+The other coefficient is negative six.
+
+00:01:28.680 --> 00:01:31.400
+So V of s equals nine over s
+
+00:01:31.400 --> 00:01:34.360
+minus six over the quantity
+s plus two.
+
+00:01:38.270 --> 00:01:41.094
+So v of t equals nine minus six
+
+00:01:41.094 --> 00:01:43.626
+times e to the minus two t volts
+
+00:01:43.626 --> 00:01:46.061
+for t greater than or equal to zero.
+
+00:01:46.741 --> 00:01:48.181
+Now check the curve.
+
+00:01:48.181 --> 00:01:51.461
+At zero we recover
+the original three volts.
+
+00:01:51.461 --> 00:01:54.741
+Long after switching
+we approach nine volts.
+
+00:01:55.101 --> 00:01:59.269
+Both checks work because we kept
+the initial value in the derivative.

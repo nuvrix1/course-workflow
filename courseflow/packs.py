@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
 from .assets import typeface
+from .checks import check_public_credit
 from .common import Problem, digest, inside, license_text, load, pairs, require, save
 from .output import archive
 from .voice import Take, valid_take, wav
@@ -19,20 +20,54 @@ FONT_FILES = {
     "assets/nunito.woff2": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793",
     "assets/OFL.txt": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015",
 }
+# Preserve the original demo pack byte for byte. An edited notice uses the new format.
+DEMO_NOTICE = (
+    "The original Lantern Basin text, illustrations and synthetic readings are offered under "
+    "the MIT License in LICENSE.txt to the extent rights apply. Third-party resources keep "
+    "their own terms."
+)
 
 
-def notices():
-    return {
-        "LICENSE.txt": license_text(),
-        "CREDITS.txt": (
+def notices(content_notice=None):
+    if content_notice is None or content_notice == DEMO_NOTICE:
+        terms = (
             b"The original Course Workflow example readings are offered under the MIT License "
             b"in LICENSE.txt to the extent rights apply. Other authors retain rights to their "
-            b"own readings. Check the course credits for terms before sharing.\n\n"
-            b"Narration uses Kokoro-82M v1.0 (hexgrad, ONNX Community, Apache-2.0). "
-            b"See https://huggingface.co/hexgrad/Kokoro-82M for the original model card "
-            b"and credits. No model or training audio is included.\n"
-        ),
+            b"own readings. Check the course credits for terms before sharing."
+        )
+    else:
+        # Only the public course notice may accompany the fixed toolkit and model credits.
+        check_public_credit(content_notice, "contentNotice")
+        terms = content_notice.encode("utf-8")
+    credits = (
+        terms + b"\n\nNarration uses Kokoro-82M v1.0 (hexgrad, ONNX Community, Apache-2.0). "
+        b"See https://huggingface.co/hexgrad/Kokoro-82M for the original model card "
+        b"and credits. No model or training audio is included.\n"
+    )
+    require(len(credits) < 200_000, "Shorten contentNotice for the readings pack")
+    return {
+        "LICENSE.txt": license_text(),
+        "CREDITS.txt": credits,
     }
+
+
+def check_notices(actual, content_notice):
+    # Legacy packs may omit both notices or include the original fixed pair.
+    require(
+        not actual or actual == notices() or actual == notices(content_notice),
+        "Check the readings notices against contentNotice in course.json",
+    )
+
+
+def check_extracted_notices(folder, content_notice):
+    actual = {}
+    for name in notices():
+        path = folder / name
+        if path.exists() or path.is_symlink():
+            path = inside(folder, name)
+            require(path.stat().st_size < 200_000, "Oversized readings notices")
+            actual[name] = path.read_bytes()
+    check_notices(actual, content_notice)
 
 
 def validate(key, info, data):
@@ -74,7 +109,7 @@ def export(cache, output, font=None):
     )
     with TemporaryDirectory() as directory:
         folder = Path(directory)
-        for name, data in notices().items():
+        for name, data in notices(report.get("contentNotice")).items():
             save(folder / name, data)
         for key in sorted(set(keys)):
             audio = inside(cache, f"speech/{key}.wav").read_bytes()
@@ -97,7 +132,7 @@ def export(cache, output, font=None):
     return {"archive": str(output), "takes": len(keys)}
 
 
-def open_pack(path):
+def open_pack(path, content_notice=None):
     try:
         with ZipFile(path) as bundle:
             seen = set()
@@ -111,11 +146,8 @@ def open_pack(path):
                     "Unexpected speech pack member",
                 )
                 seen.add(name)
-            if set(terms) & seen:
-                for name, content in terms.items():
-                    require(
-                        name in seen and bundle.read(name) == content, "Check the readings notices"
-                    )
+            actual = {name: bundle.read(name) for name in terms if name in seen}
+            check_notices(actual, content_notice)
             keys = {MEMBER.fullmatch(s)[1] for s in seen if s.endswith(".wav")}
             require(
                 keys and len(seen - set(FONT_FILES) - set(terms)) == len(keys) * 2,

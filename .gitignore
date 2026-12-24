@@ -1,8 +1,13 @@
 *
-# Only reviewed source files may be staged.
+# Only reviewed files may be staged. The web editions have a separate list.
+!/.gitattributes
+!/.github/
+!/.github/workflows/
+!/.github/workflows/checks.yml
 !/.gitignore
 !/CONTRIBUTING.md
 !/LICENSE
+!/MANIFEST.in
 !/README.md
 !/convert-course/
 !/convert-course/SKILL.md
@@ -88,6 +93,27 @@
 !/docs/spreadsheets.md
 !/docs/teaching.md
 !/docs/verification.md
+!/examples/
+!/examples/.gitattributes
+!/examples/.gitignore
+!/examples/README.md
+!/examples/pilots/
+!/examples/pilots/ece210/
+!/examples/pilots/ece210/activities/
+!/examples/pilots/ece210/activities/check.json
+!/examples/pilots/ece210/activities/design.json
+!/examples/pilots/ece210/activities/gain-check.json
+!/examples/pilots/ece210/activities/gain-notes.json
+!/examples/pilots/ece210/activities/gain.json
+!/examples/pilots/ece210/activities/limits.json
+!/examples/pilots/ece210/activities/meter.json
+!/examples/pilots/ece210/course.json
+!/examples/pilots/ece313/
+!/examples/pilots/ece313/activities/
+!/examples/pilots/ece313/activities/alarm.json
+!/examples/pilots/ece313/activities/packets.json
+!/examples/pilots/ece313/activities/patterns.json
+!/examples/pilots/ece313/course.json
 !/pyproject.toml
 !/requirements-voice.txt
 !/requirements.txt
@@ -96,8 +122,10 @@
 !/templates/exercises.csv
 !/tests/
 !/tests/calculator.test.cjs
+!/tests/test_challenges.py
 !/tests/test_core.py
 !/tests/test_demo.py
+!/tests/test_engineering.py
 !/tests/test_materials.py
 !/tests/test_privacy.py
 !/tests/test_toolkit.py
@@ -107,6 +135,7 @@
 !/tools/browser_check.py
 !/tools/clean_course.py
 !/tools/learner_check.py
+!/tools/pilot_check.py
 !/tools/release.py
 !/tools/scale.py
 !/tools/source_scale.py

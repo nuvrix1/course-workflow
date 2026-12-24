@@ -1,0 +1,134 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.107
+Keep the same receiver and call
+the new source hypothesis one.
+
+00:00:05.107 --> 00:00:09.421
+A guess of one for an old
+packet is a false alarm.
+
+00:00:09.421 --> 00:00:13.634
+A guess of zero for a new
+packet is a miss.
+
+00:00:16.200 --> 00:00:21.045
+Our maximum likelihood rule guesses
+new on attempts one through three.
+
+00:00:21.045 --> 00:00:25.386
+A false alarm can happen on
+any of those three attempts.
+
+00:00:25.386 --> 00:00:30.064
+Under the old source,
+what event would avoid this mistake?
+
+00:00:35.600 --> 00:00:38.906
+The packet must fail
+on all three attempts.
+
+00:00:38.906 --> 00:00:43.496
+Under the old source, each failure
+has probability seven eighths.
+
+00:00:43.496 --> 00:00:46.076
+To find the false alarm probability,
+
+00:00:46.076 --> 00:00:50.235
+cube that fraction
+and subtract the result from one.
+
+00:00:52.800 --> 00:00:57.470
+For a miss we need those
+three failures under the new source.
+
+00:00:57.470 --> 00:00:58.873
+The miss probability
+
+00:00:58.873 --> 00:01:00.523
+is one half cubed.
+
+00:01:00.523 --> 00:01:04.930
+The event changed sides because
+the true hypothesis changed.
+
+00:01:07.500 --> 00:01:12.054
+With equal cost per mistake,
+average the two conditional errors.
+
+00:01:12.054 --> 00:01:13.890
+The overall error probability
+
+00:01:13.890 --> 00:01:17.166
+equals pi zero
+times the false alarm probability
+
+00:01:17.166 --> 00:01:20.479
+plus pi one
+times the miss probability.
+
+00:01:23.050 --> 00:01:24.880
+Change the traffic mix.
+
+00:01:24.880 --> 00:01:28.960
+Suppose old packets now outnumber
+new ones two to one.
+
+00:01:28.960 --> 00:01:32.770
+A likelihood ratio above two
+overcomes that disadvantage.
+
+00:01:32.770 --> 00:01:36.011
+Which waits now favor the new source?
+
+00:01:41.550 --> 00:01:45.225
+Inspect the ratios on
+either side of the cutoff.
+
+00:01:45.225 --> 00:01:46.962
+At wait two the ratio
+
+00:01:46.962 --> 00:01:48.399
+is sixteen sevenths,
+
+00:01:48.399 --> 00:01:49.788
+still above two.
+
+00:01:49.788 --> 00:01:51.196
+At wait three it
+
+00:01:51.196 --> 00:01:53.520
+is sixty four over forty nine,
+
+00:01:53.520 --> 00:01:57.333
+below two. Choose new
+for one or two attempts.
+
+00:01:57.333 --> 00:02:02.230
+What happens to the old packets
+that succeed on attempt three?
+
+00:02:07.800 --> 00:02:10.953
+We now classify those
+old packets correctly.
+
+00:02:10.953 --> 00:02:15.033
+But new packets with that same
+wait now become misses.
+
+00:02:15.033 --> 00:02:17.202
+The false alarm probability drops
+
+00:02:17.202 --> 00:02:19.842
+to one minus seven eighths squared.
+
+00:02:19.842 --> 00:02:21.570
+The miss probability rises
+
+00:02:21.570 --> 00:02:23.292
+to one half squared.
+
+00:02:23.292 --> 00:02:27.784
+The exponent counts the attempts
+we give the new source.

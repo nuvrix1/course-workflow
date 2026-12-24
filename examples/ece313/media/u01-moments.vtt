@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.391
+A tracking motor steps two units left,
+
+00:00:03.391 --> 00:00:06.442
+stays still, or steps two units right.
+
+00:00:06.442 --> 00:00:08.866
+Half the time it stays still.
+
+00:00:08.866 --> 00:00:11.281
+The directions are equally likely.
+
+00:00:11.281 --> 00:00:13.660
+Its average displacement is zero.
+
+00:00:13.660 --> 00:00:15.686
+Is it always still?
+
+00:00:21.250 --> 00:00:23.589
+Let X record signed displacement.
+
+00:00:23.589 --> 00:00:24.969
+The mean of X
+
+00:00:24.969 --> 00:00:27.437
+is negative two times one quarter,
+
+00:00:27.437 --> 00:00:30.448
+plus zero, plus two times one quarter.
+
+00:00:30.448 --> 00:00:32.254
+The two movements cancel,
+
+00:00:32.254 --> 00:00:33.964
+giving zero.
+
+00:00:36.200 --> 00:00:38.759
+Square each movement before averaging.
+
+00:00:38.759 --> 00:00:42.011
+The second moment,
+the mean of X squared,
+
+00:00:42.011 --> 00:00:46.613
+is four times the sum of one quarter
+and one quarter. That
+
+00:00:46.613 --> 00:00:50.055
+gives two. Both
+directions now contribute.
+
+00:00:52.600 --> 00:00:56.203
+Call the right and left
+probabilities r and l.
+
+00:00:56.203 --> 00:00:59.344
+The mean, mu,
+is twice their difference,
+
+00:00:59.344 --> 00:01:00.769
+right minus left.
+
+00:01:00.769 --> 00:01:04.933
+The second moment, m two,
+is four times their sum.
+
+00:01:04.933 --> 00:01:08.165
+The remaining probability
+belongs to rest.
+
+00:01:10.700 --> 00:01:15.365
+The sum must cover the absolute
+difference and cannot exceed one.
+
+00:01:15.365 --> 00:01:18.317
+Thus twice the absolute
+mean is at most
+
+00:01:18.317 --> 00:01:19.722
+the second moment,
+
+00:01:19.722 --> 00:01:21.665
+which is at most four.
+
+00:01:21.665 --> 00:01:25.860
+The sloping edges allow
+motion in only one direction.
+
+00:01:28.538 --> 00:01:33.299
+Variance measures average
+squared distance from the mean.
+
+00:01:33.299 --> 00:01:35.739
+It equals the second moment
+
+00:01:35.739 --> 00:01:38.026
+minus the mean squared.
+
+00:01:38.026 --> 00:01:40.463
+To sketch feasible variances,
+
+00:01:40.463 --> 00:01:44.774
+lower each vertical slice
+by that squared mean.
+
+00:01:44.774 --> 00:01:47.765
+At either extreme the motor always
+
+00:01:47.765 --> 00:01:50.257
+takes the same step.

@@ -1,0 +1,148 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.349
+Suppose we're choosing
+a line with slope
+
+00:00:03.349 --> 00:00:06.664
+a and intercept b to predict Y from X.
+
+00:00:06.664 --> 00:00:11.545
+Assume both variables have finite
+variance and X has positive variance.
+
+00:00:11.545 --> 00:00:15.530
+For a fixed slope,
+where should the line go?
+
+00:00:21.600 --> 00:00:24.954
+With the slope fixed,
+we're choosing a constant
+
+00:00:24.954 --> 00:00:27.647
+to predict Y minus a times X.
+
+00:00:27.647 --> 00:00:30.027
+The best constant is its mean.
+
+00:00:30.027 --> 00:00:31.764
+So the line must pass
+
+00:00:31.764 --> 00:00:35.374
+through the point
+formed by the two means.
+
+00:00:38.100 --> 00:00:39.633
+Subtract both means.
+
+00:00:39.633 --> 00:00:41.514
+Call the centered input U
+
+00:00:41.514 --> 00:00:43.641
+and the centered target V.
+
+00:00:43.641 --> 00:00:48.366
+Our remaining choice is the slope
+that makes V minus a times U
+
+00:00:48.366 --> 00:00:51.571
+as small as possible in mean square.
+
+00:00:54.300 --> 00:00:55.761
+Expand the square.
+
+00:00:55.761 --> 00:00:58.815
+The first term is the variance of Y.
+
+00:00:58.815 --> 00:01:02.751
+The coefficient of a squared
+is the variance of X.
+
+00:01:02.751 --> 00:01:05.551
+What goes into the cross term?
+
+00:01:11.600 --> 00:01:16.148
+The expected product of the centered
+variables is their covariance.
+
+00:01:16.148 --> 00:01:18.183
+In the mean square, start
+
+00:01:18.183 --> 00:01:20.242
+with the variance of Y.
+
+00:01:20.242 --> 00:01:24.827
+The cross term is negative twice
+the slope times that covariance.
+
+00:01:24.827 --> 00:01:29.397
+Finally, add the squared
+slope times the variance of X.
+
+00:01:32.150 --> 00:01:34.970
+Differentiate with respect
+to the slope.
+
+00:01:34.970 --> 00:01:37.436
+We get negative twice the covariance
+
+00:01:37.436 --> 00:01:41.003
+plus twice the slope
+times the variance of X.
+
+00:01:41.003 --> 00:01:43.022
+Set this equal to zero.
+
+00:01:43.022 --> 00:01:45.893
+Move the covariance
+term across and divide
+
+00:01:45.893 --> 00:01:48.165
+by twice the variance of X.
+
+00:01:48.165 --> 00:01:49.540
+The optimal slope
+
+00:01:49.540 --> 00:01:51.810
+is covariance over variance.
+
+00:01:54.550 --> 00:01:58.506
+At the minimum the residual
+has zero covariance with X.
+
+00:01:58.506 --> 00:01:59.893
+A useful check
+
+00:01:59.893 --> 00:02:02.869
+is to multiply the residual
+by the centered
+
+00:02:02.869 --> 00:02:05.176
+input and take its expectation.
+
+00:02:05.176 --> 00:02:06.724
+We get the covariance
+
+00:02:06.724 --> 00:02:10.399
+minus the optimal slope
+times the variance of X.
+
+00:02:10.399 --> 00:02:12.886
+Substitute the slope. The difference
+
+00:02:12.886 --> 00:02:14.596
+is zero.
+
+00:02:16.900 --> 00:02:20.431
+Changing the slope by d
+adds a squared cost.
+
+00:02:20.431 --> 00:02:23.525
+The cross term is zero by our check.
+
+00:02:23.525 --> 00:02:26.689
+Every change adds d squared
+times the variance
+
+00:02:26.689 --> 00:02:29.237
+of X to the best error.

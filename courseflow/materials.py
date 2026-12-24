@@ -18,6 +18,7 @@ from .common import (
     plain,
     require,
     save,
+    scene_for_digest,
     separate,
     serial,
     write_json,
@@ -332,17 +333,55 @@ def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
     }
 
 
-def source_map(project, workspace, *, start=False):
-    course = read_course(project)
-    catalog = load(inside(workspace, "index.json"))
+def review_signatures(course):
+    """Bind reviews to their givens and drawings, reading each figure file once per run."""
+    files = {}
+
+    def figures(item):
+        refs = {}
+        for key in ("figure", "solutionFigure"):
+            if key in item:
+                name = item[key]
+                figure = course.figures[name]
+                path = figure["file"]
+                if path not in files:
+                    files[path] = file_hash(inside(course.root, path))
+                refs[key] = [name, figure, files[path]]
+        return refs
+
     slides, checks = {}, {}
     for aid, activity in course.activities.items():
         for slide in activity["slides"]:
             dest = aid + "/" + slide["id"]
-            slides[dest] = digest(slide)
-            for p in slide.get("parts", []):
-                if any("key" in f for f in p["fields"]):
-                    checks[dest + "/" + p["id"]] = digest(p)
+            shared = figures(slide)
+            for name, item in slide.get("scene", {}).get("items", {}).items():
+                if item["type"] == "image":
+                    shared["scene/" + name] = figures(item)
+            refs = shared.copy()
+            # The slide already contains its givens. Each key needs them independently.
+            reviewed = slide
+            if "scene" in slide:
+                shared["scene"] = scene_for_digest(slide["scene"])
+                reviewed = {**slide, "scene": shared["scene"]}
+            if "body" in slide:
+                shared["body"] = slide["body"]
+            for part in slide.get("parts", []):
+                own = figures(part)
+                if own:
+                    refs["part/" + part["id"]] = own
+                if any("key" in field for field in part["fields"]):
+                    # A sibling's illustration affects the slide review only.
+                    checks[dest + "/" + part["id"]] = (
+                        digest([part, shared, own]) if shared or own else digest(part)
+                    )
+            slides[dest] = digest([reviewed, refs]) if refs else digest(reviewed)
+    return slides, checks
+
+
+def source_map(project, workspace, *, start=False):
+    course = read_course(project)
+    catalog = load(inside(workspace, "index.json"))
+    slides, checks = review_signatures(course)
     seed = {
         "materials": {
             name: {

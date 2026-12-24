@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:04.485
+A moving window forgets whatever
+leaves through the back edge.
+
+00:00:04.485 --> 00:00:09.040
+What if the impulse response
+is a unit step that never turns off?
+
+00:00:09.560 --> 00:00:12.760
+In the convolution,
+the step of t minus tau
+
+00:00:12.760 --> 00:00:15.640
+equals one when tau is less than t.
+
+00:00:16.171 --> 00:00:19.927
+Now the window reaches all
+the way back into the past.
+
+00:00:23.626 --> 00:00:27.090
+So the output at time
+t is the integral
+
+00:00:27.090 --> 00:00:30.468
+from minus infinity
+to t of x of tau, d tau.
+
+00:00:30.908 --> 00:00:33.468
+Use a triangular
+input that starts at zero,
+
+00:00:33.468 --> 00:00:38.268
+reaches height two at one second
+and returns to zero at two seconds.
+
+00:00:39.094 --> 00:00:43.196
+How much area have we accumulated
+at the peak of the triangle?
+
+00:00:47.120 --> 00:00:50.880
+By one second we've collected
+the left half of the triangle.
+
+00:00:51.400 --> 00:00:55.640
+The output at one equals one half
+times the base of one
+
+00:00:55.640 --> 00:00:57.960
+times the height of two, or one.
+
+00:00:58.480 --> 00:01:01.760
+The input starts falling,
+but it's still positive.
+
+00:01:01.760 --> 00:01:04.640
+Does the accumulated
+area start falling too?
+
+00:01:08.560 --> 00:01:10.080
+It keeps increasing.
+
+00:01:10.080 --> 00:01:12.880
+The right half adds
+one more unit of area.
+
+00:01:13.492 --> 00:01:15.591
+So y of t equals two
+
+00:01:15.591 --> 00:01:18.277
+for t greater than or equal to two.
+
+00:01:18.877 --> 00:01:22.157
+After that the input is zero,
+and the integral
+
+00:01:22.157 --> 00:01:23.917
+holds the value it has reached.

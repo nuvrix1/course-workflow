@@ -1,0 +1,184 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.463
+Instead of fixing
+the number of packets,
+
+00:00:03.463 --> 00:00:05.734
+send until the first delivery.
+
+00:00:05.734 --> 00:00:08.113
+Count the successful attempt too.
+
+00:00:08.113 --> 00:00:12.304
+Suppose independent attempts succeed
+with the same probability p,
+
+00:00:12.304 --> 00:00:14.575
+strictly between zero and one.
+
+00:00:14.575 --> 00:00:16.862
+Can the wait be zero?
+
+00:00:22.400 --> 00:00:24.491
+The shortest wait is one.
+
+00:00:24.491 --> 00:00:25.905
+To stop at k,
+
+00:00:25.905 --> 00:00:28.781
+fail on the first k minus one attempts
+
+00:00:28.781 --> 00:00:30.206
+and then succeed.
+
+00:00:30.206 --> 00:00:34.118
+The probability has one
+factor of p for the success,
+
+00:00:34.118 --> 00:00:38.855
+and one factor of the failure
+probability for each earlier attempt.
+
+00:00:38.855 --> 00:00:41.322
+This is the geometric law.
+
+00:00:43.850 --> 00:00:46.679
+A counter reports only odd or even.
+
+00:00:46.679 --> 00:00:48.954
+Group the odd stopping times.
+
+00:00:48.954 --> 00:00:53.819
+Their probability is p times the sum
+from j equals zero to infinity
+
+00:00:53.819 --> 00:00:56.001
+of the quantity one minus p
+
+00:00:56.001 --> 00:00:57.611
+raised to twice j.
+
+00:00:57.611 --> 00:01:01.331
+Compare a stop at three
+with a stop at five.
+
+00:01:01.331 --> 00:01:05.832
+What factor takes us from one
+odd term to the next?
+
+00:01:11.400 --> 00:01:14.337
+Each new term needs two more failures.
+
+00:01:14.337 --> 00:01:17.768
+The ratio
+is the square of one minus p.
+
+00:01:17.768 --> 00:01:19.866
+Sum the series by dividing p
+
+00:01:19.866 --> 00:01:21.921
+by one minus that ratio.
+
+00:01:21.921 --> 00:01:23.502
+Expand the square.
+
+00:01:23.502 --> 00:01:26.868
+The denominator becomes
+twice p minus p squared.
+
+00:01:26.868 --> 00:01:28.533
+Factor out p to get
+
+00:01:28.533 --> 00:01:31.290
+p times the quantity two minus p.
+
+00:01:31.290 --> 00:01:33.192
+Cancel the common factor.
+
+00:01:33.192 --> 00:01:35.559
+The chance of an odd stop is
+
+00:01:35.559 --> 00:01:38.352
+one over the quantity two minus p.
+
+00:01:38.352 --> 00:01:41.739
+For very small p
+that's close to a half.
+
+00:01:41.739 --> 00:01:46.453
+As p approaches one,
+the first attempt almost always works.
+
+00:01:49.000 --> 00:01:51.496
+Now stop on the third delivery.
+
+00:01:51.496 --> 00:01:55.654
+To stop at seven,
+the seventh attempt has to succeed.
+
+00:01:55.654 --> 00:01:59.545
+Place two earlier successes
+among the first six tries.
+
+00:01:59.545 --> 00:02:03.832
+In general, to stop on
+delivery number r at attempt k,
+
+00:02:03.832 --> 00:02:05.734
+reserve the last success.
+
+00:02:05.734 --> 00:02:10.363
+Choose r minus one earlier successes
+from k minus one positions.
+
+00:02:10.363 --> 00:02:12.838
+Each pattern has r factors of p
+
+00:02:12.838 --> 00:02:16.549
+and k minus r factors
+of the failure probability.
+
+00:02:16.549 --> 00:02:19.522
+This negative binomial
+law starts at r.
+
+00:02:19.522 --> 00:02:24.050
+How many patterns give a third
+delivery on attempt seven?
+
+00:02:29.600 --> 00:02:32.348
+Six choose two gives fifteen patterns.
+
+00:02:32.348 --> 00:02:34.403
+Take the one shown here.
+
+00:02:34.403 --> 00:02:37.859
+The successive waits are two,
+two and three.
+
+00:02:37.859 --> 00:02:41.894
+Each delivery starts a fresh
+wait with independent trials.
+
+00:02:41.894 --> 00:02:44.309
+Add r independent geometric waits.
+
+00:02:44.309 --> 00:02:46.938
+Since each has mean one over p,
+
+00:02:46.938 --> 00:02:49.214
+the mean becomes r over p.
+
+00:02:49.214 --> 00:02:53.582
+Each variance is the failure
+probability divided by p squared.
+
+00:02:53.582 --> 00:02:55.781
+Multiply that variance by r.
+
+00:02:55.781 --> 00:02:58.175
+To get the standard deviation take
+
+00:02:58.175 --> 00:03:01.452
+the square root of the total variance.

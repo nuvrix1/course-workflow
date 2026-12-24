@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.500
+Take two independent reports,
+
+00:00:02.500 --> 00:00:06.436
+each with a delay uniform
+from zero to one second.
+
+00:00:06.436 --> 00:00:09.671
+Their joint cumulative distribution
+inside the unit
+
+00:00:09.671 --> 00:00:13.277
+square is the product
+of the two deadlines.
+
+00:00:16.050 --> 00:00:21.048
+Suppose the deadlines are two seconds
+and three quarters of a second.
+
+00:00:21.048 --> 00:00:23.616
+Multiplying gives one and a half.
+
+00:00:23.616 --> 00:00:25.939
+Where did we go wrong?
+
+00:00:32.000 --> 00:00:34.901
+The formula only works in the square.
+
+00:00:34.901 --> 00:00:37.505
+The first delay never exceeds one.
+
+00:00:37.505 --> 00:00:41.144
+A deadline of two imposes
+no restriction on it.
+
+00:00:41.144 --> 00:00:43.676
+Slide that deadline back to one.
+
+00:00:43.676 --> 00:00:45.935
+Only the second deadline matters.
+
+00:00:45.935 --> 00:00:47.306
+The probability is
+
+00:00:47.306 --> 00:00:49.016
+three quarters.
+
+00:00:51.550 --> 00:00:54.391
+For any pair supported on this square,
+
+00:00:54.391 --> 00:00:57.355
+a negative deadline
+forces probability zero.
+
+00:00:57.355 --> 00:01:00.886
+A deadline above one
+can be replaced by one.
+
+00:01:00.886 --> 00:01:05.171
+Put both at one
+and the answer has to be one.
+
+00:01:07.900 --> 00:01:09.766
+Now change the question.
+
+00:01:09.766 --> 00:01:12.118
+When is the last report in?
+
+00:01:12.118 --> 00:01:16.582
+To finish by time c,
+both delays must be at most c.
+
+00:01:16.582 --> 00:01:19.940
+What part of the square do we want?
+
+00:01:26.000 --> 00:01:28.793
+A square in the lower left corner.
+
+00:01:28.793 --> 00:01:30.848
+Set both deadlines to c.
+
+00:01:30.848 --> 00:01:33.905
+For our independent
+uniform pair, this gives
+
+00:01:33.905 --> 00:01:36.741
+c squared between zero and one.
+
+00:01:39.500 --> 00:01:41.162
+For the first report,
+
+00:01:41.162 --> 00:01:43.104
+either delay can qualify.
+
+00:01:43.104 --> 00:01:44.750
+Use the two strips.
+
+00:01:44.750 --> 00:01:46.328
+Each has area c.
+
+00:01:46.328 --> 00:01:48.857
+Subtract their overlap, c squared.
+
+00:01:48.857 --> 00:01:51.554
+At a half second, the first report
+
+00:01:51.554 --> 00:01:54.206
+is in with probability three quarters,
+
+00:01:54.206 --> 00:01:57.294
+the last with probability one quarter.
+
+00:02:00.050 --> 00:02:03.716
+The event descriptions work
+for dependent delays too.
+
+00:02:03.716 --> 00:02:07.700
+For those, we have to use
+the actual joint probability
+
+00:02:07.700 --> 00:02:12.327
+of the overlap instead of multiplying
+the marginal probabilities.

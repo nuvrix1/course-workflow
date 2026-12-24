@@ -61,6 +61,13 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def scene_for_digest(scene):
+    """Keep SVG paint order when digest sorts object keys."""
+    if not scene or len(scene["items"]) == 1:
+        return scene
+    return {**scene, "items": list(scene["items"].items())}
+
+
 def file_hash(path):
     h = hashlib.sha256()
     with path.open("rb") as f:

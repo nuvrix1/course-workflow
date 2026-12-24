@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:02.985
+To find a frequency response, we've
+
+00:00:02.985 --> 00:00:06.640
+been taking the Fourier transform
+of the impulse response.
+
+00:00:07.160 --> 00:00:10.440
+What if that response
+grows as time goes on?
+
+00:00:10.440 --> 00:00:13.800
+The ordinary Fourier integral
+can fail to converge.
+
+00:00:14.160 --> 00:00:17.264
+Could we weight the signal
+so the tail dies away?
+
+00:00:21.560 --> 00:00:25.320
+We'll multiply by a decaying
+exponential before we integrate.
+
+00:00:25.320 --> 00:00:28.440
+That gives us the idea
+behind the Laplace transform.
+
+00:00:29.057 --> 00:00:33.080
+We'll have to say which weights
+actually work. That information
+
+00:00:33.080 --> 00:00:36.675
+tells us whether a signal extends
+into the future or the past.
+
+00:00:37.355 --> 00:00:40.795
+It also helps us decide
+whether a system is stable.

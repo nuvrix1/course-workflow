@@ -1,0 +1,102 @@
+{
+  "title": "Two lamps and one counter",
+  "slides": [
+    {
+      "id": "lamps",
+      "title": "From a light pattern to a count",
+      "kind": "film",
+      "scene": {
+        "alt": "Each row shows a pair of lamps and its two digits, left lamp first. A filled circle and the digit one both mean lit. The four patterns are 00, 01, 10 and 11. The counter reports how many lamps are lit.",
+        "start": [
+          "lamps", "digits", "counter",
+          "dark-left", "dark-right", "dark",
+          "right-off", "right-on", "right",
+          "left-on", "left-off", "left",
+          "both-left", "both-right", "both"
+        ],
+        "items": {
+          "lamps": {"type": "text", "at": [152, 48], "text": "Lamps", "bold": true},
+          "digits": {"type": "text", "at": [360, 48], "text": "Pattern", "bold": true},
+          "counter": {"type": "text", "at": [758, 48], "text": "Count", "bold": true},
+          "dark-left": {"type": "circle", "at": [108, 132], "r": 26, "fill": "white"},
+          "dark-right": {"type": "circle", "at": [196, 132], "r": 26, "fill": "white"},
+          "dark": {"type": "text", "at": [360, 132], "text": "00", "size": 44},
+          "right-off": {"type": "circle", "at": [108, 228], "r": 26, "fill": "white"},
+          "right-on": {"type": "circle", "at": [196, 228], "r": 26, "fill": "blue"},
+          "right": {"type": "text", "at": [360, 228], "text": "01", "size": 44},
+          "left-on": {"type": "circle", "at": [108, 324], "r": 26, "fill": "blue"},
+          "left-off": {"type": "circle", "at": [196, 324], "r": 26, "fill": "white"},
+          "left": {"type": "text", "at": [360, 324], "text": "10", "size": 44},
+          "both-left": {"type": "circle", "at": [108, 420], "r": 26, "fill": "blue"},
+          "both-right": {"type": "circle", "at": [196, 420], "r": 26, "fill": "blue"},
+          "both": {"type": "text", "at": [360, 420], "text": "11", "size": 44},
+          "to-zero": {"type": "arrow", "at": [430, 132], "to": [706, 132], "color": "gray"},
+          "to-two": {"type": "arrow", "at": [430, 420], "to": [706, 420], "color": "gray"},
+          "from-right": {"type": "arrow", "at": [430, 228], "to": [706, 268], "color": "blue"},
+          "from-left": {"type": "arrow", "at": [430, 324], "to": [706, 284], "color": "blue"},
+          "zero": {"type": "text", "at": [758, 132], "text": "0", "size": 48},
+          "one": {"type": "text", "at": [758, 276], "text": "1", "size": 48, "color": "blue", "bold": true},
+          "two": {"type": "text", "at": [758, 420], "text": "2", "size": 48},
+          "chance": {"type": "math", "at": [480, 515], "text": "P(X=1)=\\frac{2}{4}=\\frac{1}{2}", "size": 36}
+        }
+      },
+      "cues": [
+        {
+          "id": "predict",
+          "label": "The counter reading",
+          "say": "A tester chooses one of these four lamp patterns with equal probability. Read the left lamp first. A one means lit, and a zero means dark. The counter only tells us how many lamps are lit. Are its three readings equally likely?",
+          "predict": true
+        },
+        {
+          "id": "ends",
+          "label": "The two extreme counts",
+          "say": "Both lamps are dark in the top row. That gives zero on the counter. Both lamps are lit in the bottom row. Only that row gives two.",
+          "events": [
+            {"at": "zero", "show": ["to-zero", "zero"]},
+            {"at": "two", "show": ["to-two", "two"]}
+          ]
+        },
+        {
+          "id": "group",
+          "label": "Grouping the middle rows",
+          "say": "Now look at the middle rows. When the right lamp alone is lit, the counter shows one. Switch the light to the left lamp. The pattern changes, but the counter still shows one.",
+          "events": [
+            {"at": "right lamp", "show": ["from-right"]},
+            {"at": ["one", 1], "show": ["one"]},
+            {"at": "left lamp", "show": ["from-left"]}
+          ]
+        },
+        {
+          "id": "probability",
+          "label": "Adding the pattern probabilities",
+          "say": "Call the count X. Two of the four equally likely patterns give a count of one. So the probability that X equals one is one half. Each other reading has probability one quarter.",
+          "events": [{"at": "one half", "show": ["chance"], "answer": true}]
+        }
+      ]
+    },
+    {
+      "id": "dark",
+      "title": "Counting dark lamps",
+      "kind": "problem",
+      "parts": [{
+        "id": "both",
+        "prompt": "The counter now reports how many lamps are dark. A digit of one still means lit. Which pattern produces a reading of zero?",
+        "fields": [{
+          "id": "pattern",
+          "label": "Lamp pattern",
+          "type": "choice",
+          "choices": {"neither": "00", "right": "01", "left": "10", "both": "11"},
+          "key": "both",
+          "errors": {
+            "neither": "Read each zero as a dark lamp. What quantity does the new counter measure?",
+            "right": "Check whether the left lamp contributes to the dark count.",
+            "left": "Check whether the right lamp contributes to the dark count."
+          }
+        }],
+        "hint": "Describe a reading of zero in words before you write the lamp digits.",
+        "review": [{"label": "Read the two extreme patterns", "target": "patterns/lamps/ends"}],
+        "solution": "Zero dark lamps means both lamps are lit. Each lit lamp has digit one, giving the pattern 11."
+      }]
+    }
+  ]
+}

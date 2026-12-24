@@ -1,0 +1,247 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.207
+Two thermometers measure one
+unknown constant temperature.
+
+00:00:04.207 --> 00:00:07.027
+Their independent
+errors have mean zero.
+
+00:00:07.027 --> 00:00:11.071
+The second has three
+times the variance of the first.
+
+00:00:11.071 --> 00:00:14.816
+Should we ignore the second
+thermometer altogether?
+
+00:00:20.350 --> 00:00:21.955
+Use both thermometers.
+
+00:00:21.955 --> 00:00:25.999
+For an unbiased estimate
+the weights must sum to one.
+
+00:00:25.999 --> 00:00:29.269
+T equals the sum of two
+weighted readings.
+
+00:00:29.269 --> 00:00:31.078
+Give the first weight w
+
+00:00:31.078 --> 00:00:35.243
+and the second the remaining weight,
+one minus w.
+
+00:00:37.800 --> 00:00:40.296
+Take the first variance as one.
+
+00:00:40.296 --> 00:00:42.783
+Independence removes the cross term.
+
+00:00:42.783 --> 00:00:44.515
+Mean squared error equals
+
+00:00:44.515 --> 00:00:48.708
+w squared plus three
+times the square of one minus w.
+
+00:00:48.708 --> 00:00:52.426
+A small second weight
+adds very little noise.
+
+00:00:55.000 --> 00:00:57.648
+Set the derivative equal to zero.
+
+00:00:57.648 --> 00:01:01.837
+Twice w must equal six
+times the quantity one minus w.
+
+00:01:01.837 --> 00:01:03.313
+That gives w equals
+
+00:01:03.313 --> 00:01:04.677
+three quarters.
+
+00:01:04.677 --> 00:01:07.441
+The quieter thermometer
+carries more weight.
+
+00:01:07.441 --> 00:01:12.371
+With equal variances, symmetry
+puts the minimum at equal weights.
+
+00:01:14.900 --> 00:01:19.867
+Now use three independent sensors
+with the same error variance, one.
+
+00:01:19.867 --> 00:01:22.187
+Start each weight at one third,
+
+00:01:22.187 --> 00:01:24.017
+then add an adjustment.
+
+00:01:24.017 --> 00:01:27.051
+To keep the weights adding up to one,
+
+00:01:27.051 --> 00:01:29.579
+the adjustments must sum to zero.
+
+00:01:29.579 --> 00:01:32.820
+Can any such change reduce the error?
+
+00:01:38.350 --> 00:01:40.144
+No. The error variance
+
+00:01:40.144 --> 00:01:42.937
+is the sum of the squared weights.
+
+00:01:42.937 --> 00:01:44.593
+The three squared thirds
+
+00:01:44.593 --> 00:01:46.066
+give one third.
+
+00:01:46.066 --> 00:01:50.692
+The cross term is two thirds
+times the sum of the adjustments.
+
+00:01:50.692 --> 00:01:53.485
+Then add the sum of their squares.
+
+00:01:53.485 --> 00:01:55.351
+The cross term vanishes.
+
+00:01:55.351 --> 00:01:58.034
+Any nonzero adjustment costs us.
+
+00:02:00.600 --> 00:02:03.316
+Now let the temperature itself vary.
+
+00:02:03.316 --> 00:02:07.293
+A reading X adds zero
+mean noise N to signal Y.
+
+00:02:07.293 --> 00:02:11.694
+Assume they are uncorrelated
+and have positive, finite variances.
+
+00:02:11.694 --> 00:02:14.206
+For the best linear slope, divide
+
+00:02:14.206 --> 00:02:17.058
+signal variance by total
+reading variance.
+
+00:02:17.058 --> 00:02:21.073
+Why does only the signal
+variance appear on top?
+
+00:02:26.600 --> 00:02:30.131
+The numerator
+is the covariance of X with Y.
+
+00:02:30.131 --> 00:02:32.590
+Substitute the signal plus noise.
+
+00:02:32.590 --> 00:02:34.985
+The result is the variance of Y
+
+00:02:34.985 --> 00:02:37.706
+plus the covariance of N with Y.
+
+00:02:37.706 --> 00:02:39.953
+That covariance is zero, leaving
+
+00:02:39.953 --> 00:02:42.195
+just the signal variance.
+
+00:02:44.750 --> 00:02:48.312
+Suppose the signal
+and noise have equal variance.
+
+00:02:48.312 --> 00:02:51.362
+One reading gets a slope of one half.
+
+00:02:51.362 --> 00:02:54.278
+If we average two readings of the same
+
+00:02:54.278 --> 00:02:58.619
+signal with independent noises,
+each uncorrelated with the signal,
+
+00:02:58.619 --> 00:03:02.718
+does the slope rise,
+fall, or stay the same?
+
+00:03:08.250 --> 00:03:09.679
+The slope rises.
+
+00:03:09.679 --> 00:03:11.766
+Take each variance as one.
+
+00:03:11.766 --> 00:03:15.063
+The signal passes
+through the average unchanged.
+
+00:03:15.063 --> 00:03:17.964
+The noise variance falls to one half.
+
+00:03:17.964 --> 00:03:19.552
+The slope becomes one
+
+00:03:19.552 --> 00:03:23.304
+divided by the sum of one
+and one half. That's
+
+00:03:23.304 --> 00:03:25.014
+two thirds.
+
+00:03:27.200 --> 00:03:30.146
+A slope is only part of the rule.
+
+00:03:30.146 --> 00:03:33.311
+Suppose the mean temperature
+is twelve degrees,
+
+00:03:33.311 --> 00:03:35.947
+and the average reading is eighteen.
+
+00:03:35.947 --> 00:03:37.376
+Start at twelve.
+
+00:03:37.376 --> 00:03:39.482
+Move two thirds of the way
+
+00:03:39.482 --> 00:03:41.645
+from twelve to the reading.
+
+00:03:41.645 --> 00:03:45.984
+Should the estimate be
+twelve degrees or sixteen degrees?
+
+00:03:51.550 --> 00:03:52.910
+Sixteen degrees.
+
+00:03:52.910 --> 00:03:56.686
+We apply the slope
+to the deviation from the mean.
+
+00:03:56.686 --> 00:03:58.115
+Start at twelve.
+
+00:03:58.115 --> 00:04:00.397
+Add two thirds of the difference
+
+00:04:00.397 --> 00:04:03.181
+between eighteen
+and twelve. The result
+
+00:04:03.181 --> 00:04:05.848
+is sixteen.
+Multiplying eighteen directly
+
+00:04:05.848 --> 00:04:09.899
+by the slope would pull
+the estimate toward zero.

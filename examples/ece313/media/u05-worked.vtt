@@ -1,0 +1,264 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.000
+A factory tests each circuit
+board three times.
+
+00:00:04.000 --> 00:00:06.424
+A red light suggests a fault.
+
+00:00:06.424 --> 00:00:09.991
+This board gave two red
+lights and one green.
+
+00:00:09.991 --> 00:00:13.124
+Should we send it back for repair?
+
+00:00:19.150 --> 00:00:22.144
+For a good board, each test shows red
+
+00:00:22.144 --> 00:00:24.190
+with probability one quarter.
+
+00:00:24.190 --> 00:00:26.590
+For a faulty board, that chance
+
+00:00:26.590 --> 00:00:28.051
+is three quarters.
+
+00:00:28.051 --> 00:00:30.778
+The tests are independent once we know
+
+00:00:30.778 --> 00:00:33.281
+the condition of the board.
+
+00:00:36.050 --> 00:00:38.402
+Let X count the red lights.
+
+00:00:38.402 --> 00:00:42.218
+Under either condition,
+X has a binomial distribution.
+
+00:00:42.218 --> 00:00:43.808
+For two reds, there
+
+00:00:43.808 --> 00:00:46.637
+are three places for the one green.
+
+00:00:46.637 --> 00:00:50.166
+Which condition makes
+that count more likely?
+
+00:00:56.200 --> 00:00:57.758
+For a good board,
+
+00:00:57.758 --> 00:01:00.220
+multiply three by one quarter squared
+
+00:01:00.220 --> 00:01:02.230
+times three quarters. That's
+
+00:01:02.230 --> 00:01:03.988
+nine over sixty four.
+
+00:01:03.988 --> 00:01:05.578
+For a faulty board,
+
+00:01:05.578 --> 00:01:08.254
+switch the two probabilities. We get
+
+00:01:08.254 --> 00:01:10.829
+twenty seven over sixty four.
+
+00:01:13.600 --> 00:01:17.833
+Two reds are three
+times as likely on a faulty board.
+
+00:01:17.833 --> 00:01:19.663
+Check all four columns.
+
+00:01:19.663 --> 00:01:22.498
+Maximum likelihood
+sends a board back for
+
+00:01:22.498 --> 00:01:24.488
+two reds or three.
+
+00:01:27.250 --> 00:01:29.680
+Now the production manager tells us
+
+00:01:29.680 --> 00:01:32.806
+that just one board in five is faulty.
+
+00:01:32.806 --> 00:01:36.067
+We want the fewest
+incorrect decisions overall.
+
+00:01:36.067 --> 00:01:39.316
+Are three to one odds
+from the test enough
+
+00:01:39.316 --> 00:01:42.215
+to overcome the starting disadvantage?
+
+00:01:48.250 --> 00:01:52.069
+Picture three hundred twenty
+boards in the long run.
+
+00:01:52.069 --> 00:01:54.796
+We'd expect two hundred fifty six good
+
+00:01:54.796 --> 00:01:57.400
+boards and sixty four faulty ones.
+
+00:01:57.400 --> 00:02:01.883
+Let's convert each row
+of probabilities into expected counts.
+
+00:02:04.650 --> 00:02:07.078
+Use the column for two reds.
+
+00:02:07.078 --> 00:02:10.416
+Start with two hundred fifty six
+good boards.
+
+00:02:10.416 --> 00:02:12.984
+Multiply by nine over sixty four.
+
+00:02:12.984 --> 00:02:16.149
+The denominator cancels
+against the group size,
+
+00:02:16.149 --> 00:02:18.456
+leaving four times nine. That's
+
+00:02:18.456 --> 00:02:19.676
+thirty six.
+
+00:02:19.676 --> 00:02:21.988
+For the sixty four faulty boards,
+
+00:02:21.988 --> 00:02:25.623
+multiply by twenty seven
+over sixty four. We get
+
+00:02:25.623 --> 00:02:28.776
+twenty seven.
+Which condition is more common
+
+00:02:28.776 --> 00:02:30.802
+in this column now?
+
+00:02:36.850 --> 00:02:39.049
+Good boards are more common.
+
+00:02:39.049 --> 00:02:41.929
+In the column with two reds we expect
+
+00:02:41.929 --> 00:02:45.748
+thirty six good boards
+and twenty seven faulty ones.
+
+00:02:45.748 --> 00:02:48.622
+Given two reds, the chance of a fault
+
+00:02:48.622 --> 00:02:50.005
+is twenty seven
+
+00:02:50.005 --> 00:02:53.821
+divided by the sum of thirty six
+and twenty seven.
+
+00:02:53.821 --> 00:02:56.734
+That's twenty seven
+over sixty three, or
+
+00:02:56.734 --> 00:02:58.444
+three sevenths.
+
+00:03:01.000 --> 00:03:02.983
+So we keep this board.
+
+00:03:02.983 --> 00:03:07.063
+Only in the last column
+are faulty boards more common.
+
+00:03:07.063 --> 00:03:11.104
+Choosing the more probable condition
+after the observation gives
+
+00:03:11.104 --> 00:03:15.746
+the maximum a posteriori rule,
+often called the map rule.
+
+00:03:18.500 --> 00:03:22.094
+Let's compare errors using
+the same production mix.
+
+00:03:22.094 --> 00:03:24.998
+Under maximum likelihood,
+which entries count
+
+00:03:24.998 --> 00:03:27.362
+good boards that we send back,
+
+00:03:27.362 --> 00:03:31.008
+and which count faulty
+boards that we keep?
+
+00:03:37.050 --> 00:03:39.340
+We send back forty good boards
+
+00:03:39.340 --> 00:03:41.832
+and keep ten faulty ones. That's
+
+00:03:41.832 --> 00:03:43.668
+fifty incorrect decisions out
+
+00:03:43.668 --> 00:03:46.792
+of three hundred twenty
+in expectation.
+
+00:03:49.550 --> 00:03:51.770
+With the new rule, we send
+
+00:03:51.770 --> 00:03:53.604
+back four good boards.
+
+00:03:53.604 --> 00:03:56.465
+We now keep thirty seven faulty ones.
+
+00:03:56.465 --> 00:03:57.905
+The total falls to
+
+00:03:57.905 --> 00:04:01.623
+forty one errors out
+of three hundred twenty.
+
+00:04:04.350 --> 00:04:07.030
+Check just the column that changed.
+
+00:04:07.030 --> 00:04:10.014
+We avoid thirty six
+false alarms and pick
+
+00:04:10.014 --> 00:04:12.690
+up twenty seven extra misses. That's
+
+00:04:12.690 --> 00:04:14.095
+nine fewer errors,
+
+00:04:14.095 --> 00:04:16.738
+exactly the difference we found.
+
+00:04:19.500 --> 00:04:24.165
+That trade makes sense when every
+wrong decision counts the same.
+
+00:04:24.165 --> 00:04:28.590
+If a missed fault costs much
+more than an unnecessary repair,
+
+00:04:28.590 --> 00:04:33.046
+we'd need to weigh the two
+kinds of errors differently.

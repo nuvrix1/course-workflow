@@ -1,0 +1,1639 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frequency response and periodicity · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u07">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u07">Unit 7</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Frequency response and periodicity</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Which frequencies get through?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-start.mp4" poster="../assets/boards/u07-start-start.webp" aria-label="Which frequencies get through?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.920
+Last time we chose a frequency where
+the reactive voltage drops canceled.
+
+00:00:05.920 --&gt; 00:00:09.280
+That&#39;s where this series
+circuit drew the most current.
+
+00:00:09.720 --&gt; 00:00:11.880
+What happens a little to either side?
+
+00:00:11.880 --&gt; 00:00:14.680
+How sharply is that peak defined?
+
+00:00:15.291 --&gt; 00:00:19.218
+We&#39;ll vary the frequency while
+keeping the input amplitude fixed.
+
+00:00:22.104 --&gt; 00:00:26.141
+For each frequency we can measure
+how much a circuit changes
+
+00:00:26.141 --&gt; 00:00:29.628
+the amplitude, and how far
+it moves the peak in time.
+
+00:00:30.228 --&gt; 00:00:33.588
+Once we can follow one tone,
+we can follow two.
+
+00:00:33.588 --&gt; 00:00:35.508
+Will their sum repeat?
+
+00:00:37.148 --&gt; 00:00:40.748
+That will depend on how the two
+frequencies are related.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-start-end.webp" width="960" height="720" alt="Which frequencies get through?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="21270">
+<button class="seek" type="button" aria-label="Seek to 0:00, Vary the frequency">0:00</button>
+<div><strong>Vary the frequency</strong><div class="math">How sharply is the peak defined?</div>
+<p>Last time we chose a frequency where the reactive voltage drops canceled. That&#39;s where this series circuit drew the most current. What happens a little to either side? How sharply is that peak defined? We&#39;ll vary the frequency while keeping the input amplitude fixed.</p></div></li>
+<li data-ms="21920" data-stop="43510">
+<button class="seek" type="button" aria-label="Seek to 0:21, Follow a second tone">0:21</button>
+<div><strong>Follow a second tone</strong><div class="math">Will the output repeat?</div>
+<p>For each frequency we can measure how much a circuit changes the amplitude, and how far it moves the peak in time. Once we can follow one tone, we can follow two. Will their sum repeat? That will depend on how the two frequencies are related.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Series RLC resonance">
+<h2><span>Series RLC resonance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-overview.mp4" poster="../assets/boards/u07-overview-start.webp" aria-label="Series RLC resonance"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.320
+Drive a series resistor,
+inductor, and capacitor
+
+00:00:04.320 --&gt; 00:00:07.600
+with a sine wave of fixed
+voltage amplitude.
+
+00:00:08.440 --&gt; 00:00:13.240
+At low frequencies the magnitude
+of the capacitive reactance is large.
+
+00:00:13.834 --&gt; 00:00:15.834
+That limits the current,
+
+00:00:15.834 --&gt; 00:00:18.786
+as you can see at the left
+end of the curve.
+
+00:00:21.725 --&gt; 00:00:23.645
+As we increase the frequency,
+
+00:00:23.645 --&gt; 00:00:26.849
+the current rises to a peak
+and then falls again.
+
+00:00:27.669 --&gt; 00:00:31.509
+At high frequencies, it&#39;s
+the inductive reactance that&#39;s large.
+
+00:00:31.509 --&gt; 00:00:34.069
+Now the inductor limits the current.
+
+00:00:37.240 --&gt; 00:00:41.720
+Right at the peak, the inductive
+and capacitive reactances cancel.
+
+00:00:41.720 --&gt; 00:00:43.320
+We call that resonance.
+
+00:00:43.980 --&gt; 00:00:46.700
+At resonance, the current amplitude
+
+00:00:46.700 --&gt; 00:00:50.620
+equals the voltage amplitude
+divided by the resistance, R.
+
+00:00:51.520 --&gt; 00:00:54.480
+If we keep the voltage
+fixed and double R,
+
+00:00:54.480 --&gt; 00:00:56.649
+what happens to the peak current?
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-overview-end.webp" width="960" height="720" alt="Series RLC resonance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Series RLC resonance</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20910">
+<button class="seek" type="button" aria-label="Seek to 0:00, Low frequency">0:00</button>
+<div><strong>Low frequency</strong><div class="math">Capacitive reactance is large</div>
+<p>Drive a series resistor, inductor, and capacitor with a sine wave of fixed voltage amplitude. At low frequencies the magnitude of the capacitive reactance is large. That limits the current, as you can see at the left end of the curve.</p></div></li>
+<li data-ms="21560" data-stop="36190">
+<button class="seek" type="button" aria-label="Seek to 0:21, High frequency">0:21</button>
+<div><strong>High frequency</strong><div class="math">Inductive reactance is large</div>
+<p>As we increase the frequency, the current rises to a peak and then falls again. At high frequencies, it&#39;s the inductive reactance that&#39;s large. Now the inductor limits the current.</p></div></li>
+<li data-ms="36840" data-stop="59310">
+<button class="seek" type="button" aria-label="Seek to 0:36, At the peak">0:36</button>
+<div><strong>At the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>I</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi></mrow><mi>R</mi></mfrac><mtext> at resonance</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |I|=\frac{|V|}{R}\text{ at resonance}</annotation></semantics></math></span></div>
+<p>Right at the peak, the inductive and capacitive reactances cancel. We call that resonance. At resonance, the current amplitude equals the voltage amplitude divided by the resistance, R. If we keep the voltage fixed and double R, what happens to the peak current?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-2">A series RLC circuit is driven at resonance with a fixed voltage amplitude. If the resistance doubles, what happens to the current amplitude?</legend>
+<img class="figure" src="../assets/figures/u07-question-2.svg" alt="A single loop carries current i through a resistor, an inductor and a capacitor. The voltage amplitude is fixed. Only the resistance changes from R to 2R." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It halves</span></label>
+<template data-error="0">At resonance the reactances cancel. Dividing the same voltage by twice the resistance gives half the current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It stays the same</span></label>
+<template data-error="1">The resonant frequency stays the same. The peak current depends on the resistance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It doubles</span></label>
+<template data-error="2">The current at resonance is inversely proportional to the resistance.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Write the impedance of the series circuit at resonance before changing the resistor.<div class="reviews"><a href="u07.html?at=36.84#slide-1">0:36 · At the peak</a>
+<a href="u07.html#topic-1">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>It halves</b>At resonance the reactances cancel. Dividing the same voltage by twice the resistance gives half the current.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It halves</b> At resonance the reactances cancel. Dividing the same voltage by twice the resistance gives half the current.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-resonance">Next</a></nav></article>
+<article id="slide-resonance" tabindex="-1" data-stage="prelecture" data-title="Resonant frequency">
+<h2><span>Resonant frequency</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-resonance.mp4" poster="../assets/boards/u07-resonance-start.webp" aria-label="Resonant frequency"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.048
+Doubling the resistance cut
+the peak current in half.
+
+00:00:04.048 --&gt; 00:00:06.877
+Did it move the peak
+to a different frequency?
+
+00:00:09.397 --&gt; 00:00:12.997
+To find out, look at the two
+reactances of the series circuit.
+
+00:00:12.997 --&gt; 00:00:16.517
+As frequency goes up,
+the inductive reactance grows.
+
+00:00:16.517 --&gt; 00:00:20.197
+The magnitude
+of the capacitive reactance falls.
+
+00:00:20.557 --&gt; 00:00:23.117
+They cancel where the two
+curves cross.
+
+00:00:23.117 --&gt; 00:00:26.237
+At that frequency,
+omega naught times L
+
+00:00:26.237 --&gt; 00:00:29.517
+equals one over the product
+of omega naught and C.
+
+00:00:33.040 --&gt; 00:00:37.280
+Multiply both sides
+by omega naught times C.
+
+00:00:37.280 --&gt; 00:00:42.000
+That gives us omega naught squared
+times L times C equals one.
+
+00:00:42.520 --&gt; 00:00:44.520
+We want the positive frequency.
+
+00:00:44.520 --&gt; 00:00:47.800
+Divide by L times C
+and take the square root.
+
+00:00:48.160 --&gt; 00:00:50.560
+So omega naught equals one
+
+00:00:50.560 --&gt; 00:00:53.680
+over the square root of the product
+L C.
+
+00:00:53.680 --&gt; 00:00:56.320
+The resistance never
+entered that calculation.
+
+00:01:00.240 --&gt; 00:01:02.480
+Let&#39;s put numbers on the axes.
+
+00:01:02.480 --&gt; 00:01:04.960
+Suppose the inductance
+is ten millihenries
+
+00:01:04.960 --&gt; 00:01:07.520
+and the capacitance
+is a hundred microfarads.
+
+00:01:08.040 --&gt; 00:01:11.240
+In henries and farads
+their product is a millionth.
+
+00:01:11.240 --&gt; 00:01:13.320
+Its square root is one thousandth.
+
+00:01:16.360 --&gt; 00:01:18.840
+Taking the reciprocal
+gives omega naught
+
+00:01:18.840 --&gt; 00:01:21.400
+equal to a thousand radians
+per second.
+
+00:01:22.000 --&gt; 00:01:24.160
+At that frequency, the magnitudes
+
+00:01:24.160 --&gt; 00:01:26.720
+of both reactances equal ten ohms.
+
+00:01:27.170 --&gt; 00:01:28.782
+Now look at the current.
+
+00:01:28.782 --&gt; 00:01:31.380
+Increasing the resistance
+lowers the peak,
+
+00:01:31.380 --&gt; 00:01:34.067
+but it stays
+at a thousand radians per second.
+
+00:01:34.677 --&gt; 00:01:37.509
+The height changed.
+What happened to the width?
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-resonance-end.webp" width="960" height="720" alt="Resonant frequency" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Resonant frequency</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-width">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="32390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Height and location">0:00</button>
+<div><strong>Height and location</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mi>L</mi><mo>=</mo><mfrac><mn>1</mn><mrow><msub><mi>ω</mi><mn>0</mn></msub><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0 L=\frac{1}{\omega_0 C}</annotation></semantics></math></span></div>
+<p>Doubling the resistance cut the peak current in half. Did it move the peak to a different frequency? To find out, look at the two reactances of the series circuit. As frequency goes up, the inductive reactance grows. The magnitude of the capacitive reactance falls. They cancel where the two curves cross. At that frequency, omega naught times L equals one over the product of omega naught and C.</p></div></li>
+<li data-ms="33040" data-stop="59270">
+<button class="seek" type="button" aria-label="Seek to 0:33, Solving for the frequency">0:33</button>
+<div><strong>Solving for the frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mi>ω</mi><mn>0</mn><mn>2</mn></msubsup><mi>L</mi><mi>C</mi><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0^2 LC=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0=\frac{1}{\sqrt{LC}}</annotation></semantics></math></span></div>
+<p>Multiply both sides by omega naught times C. That gives us omega naught squared times L times C equals one. We want the positive frequency. Divide by L times C and take the square root. So omega naught equals one over the square root of the product L C. The resistance never entered that calculation.</p></div></li>
+<li data-ms="59920" data-stop="75710">
+<button class="seek" type="button" aria-label="Seek to 0:59, A numerical check">0:59</button>
+<div><strong>A numerical check</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>L</mi><mo>=</mo><mn>10</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">H</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle L=10\,\mathrm{mH}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>C</mi><mo>=</mo><mn>100</mn><mtext> </mtext><mi>μ</mi><mi mathvariant="normal">F</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle C=100\,\mu\mathrm{F}</annotation></semantics></math></span></div>
+<p>Let&#39;s put numbers on the axes. Suppose the inductance is ten millihenries and the capacitance is a hundred microfarads. In henries and farads their product is a millionth. Its square root is one thousandth.</p></div></li>
+<li data-ms="76360" data-stop="100870">
+<button class="seek" type="button" aria-label="Seek to 1:16, Change only the resistance">1:16</button>
+<div><strong>Change only the resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1000</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0=1000\,\mathrm{rad/s}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>C</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>10</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X_L|=|X_C|=10\,\Omega</annotation></semantics></math></span></div>
+<p>Taking the reciprocal gives omega naught equal to a thousand radians per second. At that frequency, the magnitudes of both reactances equal ten ohms. Now look at the current. Increasing the resistance lowers the peak, but it stays at a thousand radians per second. The height changed. What happened to the width?</p></div></li></ol></details></article>
+<article id="slide-width" tabindex="-1" data-stage="prelecture" data-title="RLC half-power bandwidth">
+<h2><span>RLC half-power bandwidth</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-width.mp4" poster="../assets/boards/u07-width-start.webp" aria-label="RLC half-power bandwidth"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.920
+We saw how resistance
+controls the height
+
+00:00:03.920 --&gt; 00:00:06.800
+of the current peak.
+Let&#39;s measure its width.
+
+00:00:07.480 --&gt; 00:00:11.800
+In the series resistor,
+average power equals RMS current
+
+00:00:11.800 --&gt; 00:00:14.200
+squared times resistance.
+
+00:00:14.560 --&gt; 00:00:17.466
+If the power falls
+to half its peak value,
+
+00:00:17.466 --&gt; 00:00:20.371
+what fraction
+of the peak current is left?
+
+00:00:24.280 --&gt; 00:00:28.680
+Since power depends on the square,
+take the square root of one half.
+
+00:00:29.413 --&gt; 00:00:30.999
+At either crossing,
+
+00:00:30.999 --&gt; 00:00:35.476
+the current divided by its peak value
+is one over the square root of two,
+
+00:00:35.476 --&gt; 00:00:37.622
+or about point seven oh seven.
+
+00:00:38.264 --&gt; 00:00:42.309
+The interval between the two
+crossings is the half power bandwidth.
+
+00:00:45.960 --&gt; 00:00:49.560
+At resonance the impedance
+is purely resistive.
+
+00:00:49.560 --&gt; 00:00:53.240
+To reduce the current by a factor
+of the square root of two,
+
+00:00:53.240 --&gt; 00:00:56.360
+the impedance magnitude
+must increase by that factor.
+
+00:00:56.884 --&gt; 00:00:59.761
+That happens when the resistance
+and net reactance
+
+00:00:59.761 --&gt; 00:01:02.145
+form equal legs of a right triangle.
+
+00:01:02.665 --&gt; 00:01:06.185
+In symbols,
+the absolute value of omega L
+
+00:01:06.185 --&gt; 00:01:09.625
+minus one over omega C equals R.
+
+00:01:13.328 --&gt; 00:01:17.549
+Solving for the two positive crossings
+and subtracting gives a simple
+
+00:01:17.549 --&gt; 00:01:20.891
+result for a series circuit
+with current as the output.
+
+00:01:21.651 --&gt; 00:01:23.651
+The bandwidth delta omega
+
+00:01:23.651 --&gt; 00:01:26.931
+equals the upper frequency
+minus the lower frequency,
+
+00:01:26.931 --&gt; 00:01:29.011
+which equals R divided by L.
+
+00:01:29.611 --&gt; 00:01:33.051
+So doubling the resistance
+doubles the bandwidth,
+
+00:01:33.051 --&gt; 00:01:35.851
+even as it cuts
+the peak current in half.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-width-end.webp" width="960" height="720" alt="RLC half-power bandwidth" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>RLC half-power bandwidth</b></span>
+<a class="prev" href="#slide-resonance">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="23550">
+<button class="seek" type="button" aria-label="Seek to 0:00, Measuring the width">0:00</button>
+<div><strong>Measuring the width</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msubsup><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=I_{\mathrm{rms}}^2R</annotation></semantics></math></span></div>
+<p>We saw how resistance controls the height of the current peak. Let&#39;s measure its width. In the series resistor, average power equals RMS current squared times resistance. If the power falls to half its peak value, what fraction of the peak current is left?</p></div></li>
+<li data-ms="24200" data-stop="45310">
+<button class="seek" type="button" aria-label="Seek to 0:24, The half power points">0:24</button>
+<div><strong>The half power points</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>I</mi><mi mathvariant="normal">/</mi><msub><mi>I</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt><mo>≈</mo><mn>0.707</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I/I_{\max}=1/\sqrt{2}\approx0.707</annotation></semantics></math></span></div>
+<p>Since power depends on the square, take the square root of one half. At either crossing, the current divided by its peak value is one over the square root of two, or about point seven oh seven. The interval between the two crossings is the half power bandwidth.</p></div></li>
+<li data-ms="45960" data-stop="72590">
+<button class="seek" type="button" aria-label="Seek to 0:45, What fixes the crossings?">0:45</button>
+<div><strong>What fixes the crossings?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mo fence="true">∣</mo><mi>ω</mi><mi>L</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo fence="true">∣</mo></mrow><mo>=</mo><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \left|\omega L-\frac{1}{\omega C}\right|=R</annotation></semantics></math></span></div>
+<p>At resonance the impedance is purely resistive. To reduce the current by a factor of the square root of two, the impedance magnitude must increase by that factor. That happens when the resistance and net reactance form equal legs of a right triangle. In symbols, the absolute value of omega L minus one over omega C equals R.</p></div></li>
+<li data-ms="73240" data-stop="98830">
+<button class="seek" type="button" aria-label="Seek to 1:13, Increasing the resistance">1:13</button>
+<div><strong>Increasing the resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>R</mi><mi>L</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Delta\omega=\omega_2-\omega_1=\frac{R}{L}</annotation></semantics></math></span></div>
+<p>Solving for the two positive crossings and subtracting gives a simple result for a series circuit with current as the output. The bandwidth delta omega equals the upper frequency minus the lower frequency, which equals R divided by L. So doubling the resistance doubles the bandwidth, even as it cuts the peak current in half.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">You double the inductance of a series RLC circuit while keeping its resistance and capacitance fixed. What happens to the half-power bandwidth of the current response?</legend>
+<img class="figure" src="../assets/figures/u07-question-probe.svg" alt="Current magnitude before changing the inductance. Two dots mark the half-power crossings. Their horizontal separation is the bandwidth." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It doubles.</span></label>
+<template data-error="0">Doubling the resistance would double the bandwidth. Here the inductance changed.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It stays fixed.</span></label>
+<template data-error="1">The resistance stays fixed, but the inductance also sets the separation of the crossings.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It halves.</span></label>
+<template data-error="2">The bandwidth in radians per second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Replacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">2L</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R/(2L)</annotation></semantics></math></span>, half the original width.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Use the separation of the two half-power crossings. Which component appears in the denominator of the bandwidth formula?<div class="reviews"><a href="u07.html?at=45.96#slide-width">0:45 · What fixes the crossings?</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>It halves.</b>The bandwidth in radians per second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Replacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">2L</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R/(2L)</annotation></semantics></math></span>, half the original width.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It halves.</b> The bandwidth in radians per second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Replacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">2L</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R/(2L)</annotation></semantics></math></span>, half the original width.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-width">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Low-pass filter corner frequency">
+<h2><span>Low-pass filter corner frequency</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07.mp4" poster="../assets/boards/u07-start.webp" aria-label="Low-pass filter corner frequency"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.000
+We saw how frequency
+affects amplitude.
+
+00:00:04.000 --&gt; 00:00:06.240
+What happens to the timing of a wave?
+
+00:00:07.340 --&gt; 00:00:11.260
+Let&#39;s drive a series resistor
+and capacitor with the gray input,
+
+00:00:11.260 --&gt; 00:00:14.780
+x of t equals two
+cosine omega t volts.
+
+00:00:15.330 --&gt; 00:00:18.450
+Our output is the voltage
+across the capacitor,
+
+00:00:18.450 --&gt; 00:00:21.090
+measured after
+the transient has died away.
+
+00:00:24.080 --&gt; 00:00:26.320
+Set the source
+to the corner frequency,
+
+00:00:26.320 --&gt; 00:00:29.360
+where omega times R
+times C equals one.
+
+00:00:30.100 --&gt; 00:00:33.300
+That means
+the capacitive reactance magnitude,
+
+00:00:33.300 --&gt; 00:00:36.180
+one over omega C, equals R.
+
+00:00:37.178 --&gt; 00:00:39.658
+Since the components
+carry the same current,
+
+00:00:39.658 --&gt; 00:00:42.028
+their voltage amplitudes match.
+
+00:00:42.028 --&gt; 00:00:44.195
+Does each get half
+the input amplitude?
+
+00:00:47.920 --&gt; 00:00:50.960
+They would if their voltages
+were in phase.
+
+00:00:50.960 --&gt; 00:00:53.040
+But the capacitor voltage lags
+
+00:00:53.040 --&gt; 00:00:55.280
+the resistor voltage
+by ninety degrees.
+
+00:00:56.020 --&gt; 00:00:59.380
+So the two equal arrows
+form a right triangle,
+
+00:00:59.380 --&gt; 00:01:02.500
+with the input voltage
+as the hypotenuse.
+
+00:01:03.150 --&gt; 00:01:05.950
+Take the capacitor voltage
+as one unit.
+
+00:01:05.950 --&gt; 00:01:08.830
+The resistor voltage
+leads by ninety degrees,
+
+00:01:08.830 --&gt; 00:01:10.590
+so it contributes j.
+
+00:01:11.460 --&gt; 00:01:13.460
+The input is their sum.
+
+00:01:13.460 --&gt; 00:01:15.460
+Dividing output by input gives
+
+00:01:15.460 --&gt; 00:01:19.700
+the gain, H equals one
+over the quantity one plus j.
+
+00:01:23.440 --&gt; 00:01:26.560
+Each leg of this triangle
+is the hypotenuse
+
+00:01:26.560 --&gt; 00:01:28.720
+divided by the square root of two.
+
+00:01:29.510 --&gt; 00:01:34.230
+So our output amplitude is two volts
+divided by the square root of two,
+
+00:01:34.230 --&gt; 00:01:36.310
+about one point four one volts.
+
+00:01:36.960 --&gt; 00:01:39.360
+That&#39;s the height of the blue crest.
+
+00:01:39.360 --&gt; 00:01:42.431
+Notice where it falls
+relative to the gray one.
+
+00:01:45.364 --&gt; 00:01:48.724
+The blue arrow points
+forty-five degrees below horizontal,
+
+00:01:48.724 --&gt; 00:01:51.774
+so the phase angle
+is minus forty-five degrees.
+
+00:01:52.374 --&gt; 00:01:55.974
+That&#39;s a delay of forty-five degrees
+out of three hundred sixty.
+
+00:01:55.974 --&gt; 00:02:00.054
+Delta t equals the period,
+T, divided by eight.
+
+00:02:00.987 --&gt; 00:02:04.187
+The blue crest comes
+an eighth of a cycle later,
+
+00:02:04.187 --&gt; 00:02:07.142
+but the spacing
+between crests stays the same.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-end.webp" width="960" height="720" alt="Low-pass filter corner frequency" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Low-pass filter corner frequency</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="23190">
+<button class="seek" type="button" aria-label="Seek to 0:00, Drive the circuit">0:00</button>
+<div><strong>Drive the circuit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=2\cos(\omega t)\,\mathrm V</annotation></semantics></math></span></div>
+<p>We saw how frequency affects amplitude. What happens to the timing of a wave? Let&#39;s drive a series resistor and capacitor with the gray input, x of t equals two cosine omega t volts. Our output is the voltage across the capacitor, measured after the transient has died away.</p></div></li>
+<li data-ms="23840" data-stop="46950">
+<button class="seek" type="button" aria-label="Seek to 0:23, Corner frequency">0:23</button>
+<div><strong>Corner frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mi>R</mi><mi>C</mi><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega RC=1</annotation></semantics></math></span></div>
+<p>Set the source to the corner frequency, where omega times R times C equals one. That means the capacitive reactance magnitude, one over omega C, equals R. Since the components carry the same current, their voltage amplitudes match. Does each get half the input amplitude?</p></div></li>
+<li data-ms="47600" data-stop="82470">
+<button class="seek" type="button" aria-label="Seek to 0:47, A right triangle of voltages">0:47</button>
+<div><strong>A right triangle of voltages</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>j</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H=\frac{1}{1+j}</annotation></semantics></math></span></div>
+<p>They would if their voltages were in phase. But the capacitor voltage lags the resistor voltage by ninety degrees. So the two equal arrows form a right triangle, with the input voltage as the hypotenuse. Take the capacitor voltage as one unit. The resistor voltage leads by ninety degrees, so it contributes j. The input is their sum. Dividing output by input gives the gain, H equals one over the quantity one plus j.</p></div></li>
+<li data-ms="83120" data-stop="104550">
+<button class="seek" type="button" aria-label="Seek to 1:23, Read the peak">1:23</button>
+<div><strong>Read the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><msqrt><mn>2</mn></msqrt></mfrac><mo>≈</mo><mn>1.41</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{2\,\mathrm V}{\sqrt2}\approx1.41\,\mathrm V</annotation></semantics></math></span></div>
+<p>Each leg of this triangle is the hypotenuse divided by the square root of two. So our output amplitude is two volts divided by the square root of two, about one point four one volts. That&#39;s the height of the blue crest. Notice where it falls relative to the gray one.</p></div></li>
+<li data-ms="105200" data-stop="129750">
+<button class="seek" type="button" aria-label="Seek to 1:45, Read the delay">1:45</button>
+<div><strong>Read the delay</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><mo>−</mo><msup><mn>45</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=-45^\circ</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mfrac><mi>T</mi><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Delta t=\frac{T}{8}</annotation></semantics></math></span></div>
+<p>The blue arrow points forty-five degrees below horizontal, so the phase angle is minus forty-five degrees. That&#39;s a delay of forty-five degrees out of three hundred sixty. Delta t equals the period, T, divided by eight. The blue crest comes an eighth of a cycle later, but the spacing between crests stays the same.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-4">At the corner frequency of an RC low-pass filter, the output crest arrives one eighth of a cycle after the input crest. What does this show?</legend>
+<img class="figure" src="../assets/figures/u07-question-4.svg" alt="Two equal-period sinusoids with a one-eighth period displacement between their crests. Both heights have been normalized for comparison." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>The output frequency is lower</span></label>
+<template data-error="0">The time between consecutive output crests is still one input period.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The output lags by 45°</span></label>
+<template data-error="1">One eighth of 360° is 45°. Arriving later gives a lag.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The output leads by 45°</span></label>
+<template data-error="2">A leading wave would reach its crest earlier.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Mark both crests on a time axis and use one full period as your phase scale.<div class="reviews"><a href="u07.html?at=105.2#slide-3">1:45 · Read the delay</a>
+<a href="u07.html#topic-3">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>The output lags by 45°</b>One eighth of 360° is 45°. Arriving later gives a lag.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The output lags by 45°</b> One eighth of 360° is 45°. Arriving later gives a lag.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-tones">Next</a></nav></article>
+<article id="slide-tones" tabindex="-1" data-stage="prelecture" data-title="Two-tone filter response">
+<h2><span>Two-tone filter response</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-tones.mp4" poster="../assets/boards/u07-tones-start.webp" aria-label="Two-tone filter response"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:05.040
+One point on the response curve tells
+us what happens to one sinusoid.
+
+00:00:05.040 --&gt; 00:00:07.280
+Suppose our input contains two.
+
+00:00:07.800 --&gt; 00:00:12.920
+Let x of t equal four cosine two
+t plus two cosine six t.
+
+00:00:13.440 --&gt; 00:00:17.600
+In a linear time invariant system,
+we can find the steady response
+
+00:00:17.600 --&gt; 00:00:20.640
+to each frequency separately
+and add the results.
+
+00:00:23.623 --&gt; 00:00:25.462
+At two radians per second,
+
+00:00:25.462 --&gt; 00:00:27.915
+suppose the magnitude of H is one half
+
+00:00:27.915 --&gt; 00:00:30.805
+and its phase
+is negative pi over four.
+
+00:00:31.344 --&gt; 00:00:33.584
+Multiply the input amplitude of four
+
+00:00:33.584 --&gt; 00:00:36.810
+by a half and add
+the phase to the argument.
+
+00:00:37.250 --&gt; 00:00:41.970
+That gives two cosine of the quantity
+two t minus pi over four.
+
+00:00:45.320 --&gt; 00:00:49.240
+At six radians per second,
+suppose the magnitude is one quarter
+
+00:00:49.240 --&gt; 00:00:51.720
+and the phase is negative pi over two.
+
+00:00:52.400 --&gt; 00:00:55.360
+The faster tone starts
+with amplitude two,
+
+00:00:55.360 --&gt; 00:00:59.600
+so it comes out with amplitude
+one half and a quarter cycle of lag.
+
+00:01:03.760 --&gt; 00:01:05.200
+Add the two responses.
+
+00:01:05.200 --&gt; 00:01:07.760
+The first part of y of t is two
+
+00:01:07.760 --&gt; 00:01:11.920
+cosine of the quantity
+two t minus pi over four.
+
+00:01:12.440 --&gt; 00:01:15.560
+To that we add one half
+cosine of the quantity
+
+00:01:15.560 --&gt; 00:01:18.840
+six t minus pi over two.
+Here&#39;s the sum.
+
+00:01:19.360 --&gt; 00:01:22.560
+The filter changed both
+amplitudes and phases.
+
+00:01:22.560 --&gt; 00:01:27.040
+Each tone still completes exactly
+the same number of cycles per second.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-tones-end.webp" width="960" height="720" alt="Two-tone filter response" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Two-tone filter response</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="22710">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two input frequencies">0:00</button>
+<div><strong>Two input frequencies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>6</mn><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=4\cos(2t)+2\cos(6t)</annotation></semantics></math></span></div>
+<p>One point on the response curve tells us what happens to one sinusoid. Suppose our input contains two. Let x of t equal four cosine two t plus two cosine six t. In a linear time invariant system, we can find the steady response to each frequency separately and add the results.</p></div></li>
+<li data-ms="23360" data-stop="44430">
+<button class="seek" type="button" aria-label="Seek to 0:23, The slower tone">0:23</button>
+<div><strong>The slower tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |H(j2)|=\frac{1}{2}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle H(j2)=-\frac{\pi}{4}</annotation></semantics></math></span></div>
+<p>At two radians per second, suppose the magnitude of H is one half and its phase is negative pi over four. Multiply the input amplitude of four by a half and add the phase to the argument. That gives two cosine of the quantity two t minus pi over four.</p></div></li>
+<li data-ms="45080" data-stop="62710">
+<button class="seek" type="button" aria-label="Seek to 0:45, The faster tone">0:45</button>
+<div><strong>The faster tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |H(j6)|=\frac{1}{4}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle H(j6)=-\frac{\pi}{2}</annotation></semantics></math></span></div>
+<p>At six radians per second, suppose the magnitude is one quarter and the phase is negative pi over two. The faster tone starts with amplitude two, so it comes out with amplitude one half and a quarter cycle of lag.</p></div></li>
+<li data-ms="63360" data-stop="89990">
+<button class="seek" type="button" aria-label="Seek to 1:03, Put the tones back together">1:03</button>
+<div><strong>Put the tones back together</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2\cos(2t-\pi/4)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>6</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +\frac{1}{2}\cos(6t-\pi/2)</annotation></semantics></math></span></div>
+<p>Add the two responses. The first part of y of t is two cosine of the quantity two t minus pi over four. To that we add one half cosine of the quantity six t minus pi over two. Here&#39;s the sum. The filter changed both amplitudes and phases. Each tone still completes exactly the same number of cycles per second.</p></div></li></ol></details></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Two-tone fundamental period">
+<h2><span>Two-tone fundamental period</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-summary.mp4" poster="../assets/boards/u07-summary-start.webp" aria-label="Two-tone fundamental period"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.760
+A linear time-invariant
+filter can change
+
+00:00:03.760 --&gt; 00:00:06.720
+the amplitudes and phases
+of steady sinusoids.
+
+00:00:07.360 --&gt; 00:00:09.680
+Suppose two tones pass through.
+
+00:00:09.680 --&gt; 00:00:12.000
+The first has a frequency
+of two hertz,
+
+00:00:12.000 --&gt; 00:00:13.600
+or two cycles per second.
+
+00:00:14.217 --&gt; 00:00:17.972
+So it returns to its starting
+phase after half a second.
+
+00:00:21.690 --&gt; 00:00:24.570
+The second tone
+has a frequency of three hertz,
+
+00:00:24.570 --&gt; 00:00:26.480
+or three cycles per second.
+
+00:00:27.322 --&gt; 00:00:31.768
+After half a second this tone
+has completed one and a half cycles.
+
+00:00:32.168 --&gt; 00:00:36.168
+It&#39;s at a trough when the first
+tone is back at a crest,
+
+00:00:36.168 --&gt; 00:00:38.322
+so their sum hasn&#39;t repeated.
+
+00:00:41.080 --&gt; 00:00:42.680
+Wait another half second.
+
+00:00:42.680 --&gt; 00:00:45.480
+Now both tones
+have completed whole cycles,
+
+00:00:45.480 --&gt; 00:00:47.917
+two for the first
+and three for the second.
+
+00:00:48.517 --&gt; 00:00:50.757
+This is their first common return,
+
+00:00:50.757 --&gt; 00:00:53.998
+so the fundamental period
+of the sum is one second.
+
+00:00:54.908 --&gt; 00:00:57.548
+If we filter out the three hertz tone,
+
+00:00:57.548 --&gt; 00:01:00.988
+the remaining wave
+repeats every half second.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-summary-end.webp" width="960" height="720" alt="Two-tone fundamental period" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>Two-tone fundamental period</b></span>
+<a class="prev" href="#slide-tones">Prev</a>
+<a class="next" href="#slide-period">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="20710">
+<button class="seek" type="button" aria-label="Seek to 0:00, First tone">0:00</button>
+<div><strong>First tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>2</mn><mtext> cycles per second</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\,\mathrm{Hz}=2\text{ cycles per second}</annotation></semantics></math></span></div>
+<p>A linear time-invariant filter can change the amplitudes and phases of steady sinusoids. Suppose two tones pass through. The first has a frequency of two hertz, or two cycles per second. So it returns to its starting phase after half a second.</p></div></li>
+<li data-ms="21360" data-stop="40430">
+<button class="seek" type="button" aria-label="Seek to 0:21, Second tone">0:21</button>
+<div><strong>Second tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>3</mn><mtext> cycles per second</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3\,\mathrm{Hz}=3\text{ cycles per second}</annotation></semantics></math></span></div>
+<p>The second tone has a frequency of three hertz, or three cycles per second. After half a second this tone has completed one and a half cycles. It&#39;s at a trough when the first tone is back at a crest, so their sum hasn&#39;t repeated.</p></div></li>
+<li data-ms="41080" data-stop="63390">
+<button class="seek" type="button" aria-label="Seek to 0:41, Period of the sum">0:41</button>
+<div><strong>Period of the sum</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Fundamental period</mtext><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Fundamental period}=1\,\mathrm s</annotation></semantics></math></span></div>
+<p>Wait another half second. Now both tones have completed whole cycles, two for the first and three for the second. This is their first common return, so the fundamental period of the sum is one second. If we filter out the three hertz tone, the remaining wave repeats every half second.</p></div></li></ol></details></article>
+<article id="slide-period" tabindex="-1" data-stage="prelecture" data-title="Frequency ratios and periodicity">
+<h2><span>Frequency ratios and periodicity</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-period.mp4" poster="../assets/boards/u07-period-start.webp" aria-label="Frequency ratios and periodicity"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.110 --&gt; 00:00:05.492
+Our two and three hertz tones came
+back together after one second.
+
+00:00:05.492 --&gt; 00:00:10.167
+How do we find a common period without
+waiting for the graphs to line up?
+
+00:00:10.527 --&gt; 00:00:12.599
+In a period of T seconds,
+
+00:00:12.599 --&gt; 00:00:15.997
+each tone has to complete
+a whole number of cycles.
+
+00:00:16.440 --&gt; 00:00:20.243
+For the first tone,
+two times T equals an integer m.
+
+00:00:20.243 --&gt; 00:00:23.632
+For the second,
+three times T equals an integer n.
+
+00:00:27.122 --&gt; 00:00:30.321
+Divide one count by the other
+and the time cancels.
+
+00:00:30.321 --&gt; 00:00:33.110
+For any two distinct
+positive frequencies,
+
+00:00:33.110 --&gt; 00:00:37.048
+the ratio of frequency one
+to frequency two must equal m over n.
+
+00:00:37.568 --&gt; 00:00:40.688
+That ratio is a fraction
+of two integers.
+
+00:00:40.688 --&gt; 00:00:42.848
+We call such a number rational.
+
+00:00:43.528 --&gt; 00:00:47.448
+In our example, the smallest
+counts are two and three.
+
+00:00:47.448 --&gt; 00:00:50.568
+Those counts give
+the fundamental period of one second.
+
+00:00:54.120 --&gt; 00:00:58.581
+Now set the second frequency
+to the square root of two hertz.
+
+00:00:58.581 --&gt; 00:01:00.276
+Keep the first at two hertz.
+
+00:01:01.211 --&gt; 00:01:05.349
+The frequency ratio is two
+over the square root of two,
+
+00:01:05.349 --&gt; 00:01:07.370
+which is the square root of two.
+
+00:01:08.320 --&gt; 00:01:12.880
+That&#39;s irrational. No two whole
+cycle counts can give us this ratio.
+
+00:01:12.880 --&gt; 00:01:16.400
+Each tone repeats,
+but their sum has no period.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-period-end.webp" width="960" height="720" alt="Frequency ratios and periodicity" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>Frequency ratios and periodicity</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="26390">
+<button class="seek" type="button" aria-label="Seek to 0:00, A common return">0:00</button>
+<div><strong>A common return</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>T</mi><mo>=</mo><mi>m</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2T=m</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>3</mn><mi>T</mi><mo>=</mo><mi>n</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3T=n</annotation></semantics></math></span></div>
+<p>Our two and three hertz tones came back together after one second. How do we find a common period without waiting for the graphs to line up? In a period of T seconds, each tone has to complete a whole number of cycles. For the first tone, two times T equals an integer m. For the second, three times T equals an integer n.</p></div></li>
+<li data-ms="27040" data-stop="53470">
+<button class="seek" type="button" aria-label="Seek to 0:27, Divide the two counts">0:27</button>
+<div><strong>Divide the two counts</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><mi>m</mi><mi>n</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{f_1}{f_2}=\frac{m}{n}</annotation></semantics></math></span></div>
+<p>Divide one count by the other and the time cancels. For any two distinct positive frequencies, the ratio of frequency one to frequency two must equal m over n. That ratio is a fraction of two integers. We call such a number rational. In our example, the smallest counts are two and three. Those counts give the fundamental period of one second.</p></div></li>
+<li data-ms="54120" data-stop="79590">
+<button class="seek" type="button" aria-label="Seek to 0:54, Change the second tone">0:54</button>
+<div><strong>Change the second tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><msqrt><mn>2</mn></msqrt><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_2=\sqrt{2}\,\mathrm{Hz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><mn>2</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><msqrt><mn>2</mn></msqrt></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{f_1}{f_2}=\frac{2}{\sqrt{2}}=\sqrt{2}</annotation></semantics></math></span></div>
+<p>Now set the second frequency to the square root of two hertz. Keep the first at two hertz. The frequency ratio is two over the square root of two, which is the square root of two. That&#39;s irrational. No two whole cycle counts can give us this ratio. Each tone repeats, but their sum has no period.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Amplitude, phase and period">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-recap.mp4" poster="../assets/boards/u07-recap-start.webp" aria-label="Amplitude, phase and period"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:06.000
+Think of the frequency response as two
+instructions for each steady sinusoid.
+
+00:00:06.520 --&gt; 00:00:09.080
+At that frequency,
+the output amplitude
+
+00:00:09.080 --&gt; 00:00:12.680
+equals the input amplitude
+times the magnitude of H.
+
+00:00:13.360 --&gt; 00:00:18.082
+The output phase equals
+the input phase plus the angle of H.
+
+00:00:18.082 --&gt; 00:00:21.360
+A negative phase shift moves
+the corresponding crest later.
+
+00:00:24.436 --&gt; 00:00:27.995
+Once we&#39;ve added the responses,
+look for the shortest time
+
+00:00:27.995 --&gt; 00:00:31.820
+that includes a whole number
+of cycles of every surviving tone.
+
+00:00:32.500 --&gt; 00:00:34.420
+That&#39;s the fundamental period.
+
+00:00:34.420 --&gt; 00:00:37.620
+If there is no such time,
+the sum isn&#39;t periodic.
+
+00:00:38.482 --&gt; 00:00:42.829
+Next we&#39;ll reverse the process
+and start with a repeating waveform.
+
+00:00:42.829 --&gt; 00:00:45.672
+Which tones would
+we have to add to make it?
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-recap-end.webp" width="960" height="720" alt="Amplitude, phase and period" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-period">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="23430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Following a sinusoid">0:00</button>
+<div><strong>Following a sinusoid</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mi>A</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mi mathvariant="normal">∣</mi><mi>H</mi><mi mathvariant="normal">∣</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A_{\mathrm{out}}=A_{\mathrm{in}}|H|</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ϕ</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><msub><mi>ϕ</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>+</mo><mi mathvariant="normal">∠</mi><mi>H</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi_{\mathrm{out}}=\phi_{\mathrm{in}}+\angle H</annotation></semantics></math></span></div>
+<p>Think of the frequency response as two instructions for each steady sinusoid. At that frequency, the output amplitude equals the input amplitude times the magnitude of H. The output phase equals the input phase plus the angle of H. A negative phase shift moves the corresponding crest later.</p></div></li>
+<li data-ms="24080" data-stop="48550">
+<button class="seek" type="button" aria-label="Seek to 0:24, A common period">0:24</button>
+<div><strong>A common period</strong><div class="math">Whole cycles of every surviving tone</div>
+<p>Once we&#39;ve added the responses, look for the shortest time that includes a whole number of cycles of every surviving tone. That&#39;s the fundamental period. If there is no such time, the sum isn&#39;t periodic. Next we&#39;ll reverse the process and start with a repeating waveform. Which tones would we have to add to make it?</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="A common period">
+<h2><span>A common period</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An ideal filter passes a 2 Hz tone and a 3 Hz tone. Both appear in its steady output.</p><img class="figure" src="../assets/figures/cp07.svg" alt="Two output tones shown separately on the same time scale. The 2 Hz cosine traces two cycles from zero to one second and the 3 Hz cosine traces three." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) After half a second, which tones have completed a whole number of cycles?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Both tones</span></label>
+<template data-error="0">The 3 Hz tone has made one and a half cycles. It needs another half cycle to return to its starting phase.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Only the 3 Hz tone</span></label>
+<template data-error="1">The 3 Hz tone completes three cycles in one second, so half a second leaves it halfway through its second cycle.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Only the 2 Hz tone</span></label>
+<template data-error="2">The 2 Hz tone completes one cycle. The 3 Hz tone completes one and a half.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How many cycles does each tone complete during the proposed period?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Express the number of cycles in a time interval in terms of the tone’s frequency and the elapsed time.<div class="reviews"><a href="u07.html?at=0#slide-5">0:00 · Two-tone fundamental period</a>
+<a href="u07.html#topic-3">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>Only the 2 Hz tone</b>The 2 Hz tone completes one cycle. The 3 Hz tone completes one and a half.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Only the 2 Hz tone</b> The 2 Hz tone completes one cycle. The 3 Hz tone completes one and a half.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) The filter now removes the 3 Hz tone. What is the shortest period of the remaining output?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Half a second</span></label>
+<template data-error="0">The remaining 2 Hz tone completes two cycles each second. Each cycle takes half a second.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>One second</span></label>
+<template data-error="1">The 2 Hz tone repeats twice in one second. Its first repeat comes sooner.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Two seconds</span></label>
+<template data-error="2">Two is the number of cycles per second. The time per cycle is its reciprocal.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Sketch a few cycles of the surviving tone and mark consecutive peaks.<div class="reviews"><a href="u07.html?at=41.08#slide-5">0:41 · Period of the sum</a>
+<a href="u07.html#topic-3">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>Half a second</b>The remaining 2 Hz tone completes two cycles each second. Each cycle takes half a second.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Half a second</b> The remaining 2 Hz tone completes two cycles each second. Each cycle takes half a second.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>A common period</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Two current response curves">
+<h2><span>Two current response curves</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">The same sinusoidal voltage drives two series RLC circuits. They have identical <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span>. The resistances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">3R</annotation></semantics></math></span>. The graph uses one common vertical scale.</p><img class="figure" src="../assets/figures/cp07-2.svg" alt="Current amplitude versus angular frequency for two series circuits. A tall narrow peak and a shorter broad peak occur at the same frequency." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) Which curve represents the circuit with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>R</mi></mrow><annotation encoding="application/x-tex">3R</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>The taller one</span></label>
+<template data-error="0">The taller peak belongs to the smaller resistance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The shorter one</span></label>
+<template data-error="1">At cancellation the current amplitude is the voltage amplitude divided by the resistance. The larger resistor gives one third the peak.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The heights coincide.</span></label>
+<template data-error="2">Equal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi></mrow><annotation encoding="application/x-tex">C</annotation></semantics></math></span> fix the peak position, while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> fixes its height.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Why do both peaks occur at the same frequency?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>What limits the current at resonance?<div class="reviews"><a href="u07.html?at=73.24#slide-width">1:13 · Increasing the resistance</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>The shorter one</b>At cancellation the current amplitude is the voltage amplitude divided by the resistance. The larger resistor gives one third the peak.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The shorter one</b> At cancellation the current amplitude is the voltage amplitude divided by the resistance. The larger resistor gives one third the peak.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="240" data-tolerance="1.2">
+<fieldset><legend id="p-check-2-2">2) For the circuit with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>, the half-power bandwidth is 80 rad/s. What is it for the other circuit?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">rad/s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Use the series current bandwidth and change just the resistance.<div class="reviews"><a href="u07.html?at=24.2#slide-width">0:24 · The half power points</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>240 rad/s</b>Bandwidth is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Tripling <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>80</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">3\times80=240</annotation></semantics></math></span> rad/s. The half-power level is taken relative to each curve’s own peak.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>240 rad/s</b> Bandwidth is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Tripling <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>80</mn><mo>=</mo><mn>240</mn></mrow><annotation encoding="application/x-tex">3\times80=240</annotation></semantics></math></span> rad/s. The half-power level is taken relative to each curve’s own peak.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Two current response curves</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Two frequencies, two gains">
+<h2><span>Two frequencies, two gains</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A linear time-invariant filter receives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>5</mn><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>6</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\cos(5t)+6\cos(10t)</annotation></semantics></math></span> in steady state. At 5 rad/s its gain is 0.5 and its phase is 0°. At 10 rad/s its gain is 0.25 and its phase is −90°.</p><img class="figure" src="../assets/figures/cp07-3.svg" alt="At 5 radians per second, the gain is one half with zero phase. At 10 radians per second the gain is one quarter with negative 90 degrees of phase." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) Which term comes from the 10 rad/s input?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span></span></label>
+<template data-error="0">The amplitude becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">6(0.25)=1.5</annotation></semantics></math></span>. The phase shift gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\cos(10t-\pi/2)=\sin(10t)</annotation></semantics></math></span>, so the output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-1.5\sin(10t)</annotation></semantics></math></span></span></label>
+<template data-error="1">A negative sine would correspond to a 90° lead.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\cos(10t)</annotation></semantics></math></span></span></label>
+<template data-error="2">The gain of 0.5 applies to the lower frequency.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Why can the two frequency components be treated separately?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Scale the peak at 10 rad/s, then write the phase-shifted cosine as a sine.<div class="reviews"><a href="u07.html?at=45.08#slide-tones">0:45 · The faster tone</a>
+<a href="u07.html#topic-3">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span></b>The amplitude becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">6(0.25)=1.5</annotation></semantics></math></span>. The phase shift gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\cos(10t-\pi/2)=\sin(10t)</annotation></semantics></math></span>, so the output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span></b> The amplitude becomes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo stretchy="false">(</mo><mn>0.25</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">6(0.25)=1.5</annotation></semantics></math></span>. The phase shift gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\cos(10t-\pi/2)=\sin(10t)</annotation></semantics></math></span>, so the output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.5</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>10</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1.5\sin(10t)</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="0.6283185307179586" data-tolerance="0.0031415926535897933">
+<fieldset><legend id="p-check-3-2">2) Now reject the 5 rad/s tone completely. What is the shortest positive output period?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Only the higher tone survives. Check whether its frequency is given in hertz or radians per second.<div class="reviews"><a href="u07.html?at=63.36#slide-tones">1:03 · Put the tones back together</a>
+<a href="u07.html#topic-3">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>0.6283185 s</b>The surviving angular frequency is 10 rad/s, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">T=2\pi/10=\pi/5</annotation></semantics></math></span> s. A constant phase shift does not change this interval.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.6283185 s</b> The surviving angular frequency is 10 rad/s, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">T=2\pi/10=\pi/5</annotation></semantics></math></span> s. A constant phase shift does not change this interval.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Two frequencies, two gains</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="A frequency response from a differential equation">
+<h2><span>A frequency response from a differential equation</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-worked.mp4" poster="../assets/boards/u07-worked-start.webp" aria-label="A frequency response from a differential equation"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.652
+Suppose a system is described
+by this equation.
+
+00:00:03.652 --&gt; 00:00:06.240
+The derivative of y
+with respect to time,
+
+00:00:06.240 --&gt; 00:00:09.040
+plus three y, equals six x.
+
+00:00:09.560 --&gt; 00:00:13.480
+The input x of t
+is five cosine four t.
+
+00:00:13.480 --&gt; 00:00:17.000
+We want the steady output after
+the transient has died away.
+
+00:00:17.695 --&gt; 00:00:20.036
+What can we say about
+the output before
+
+00:00:20.036 --&gt; 00:00:21.792
+solving for its size?
+
+00:00:25.600 --&gt; 00:00:28.400
+Because the system is linear
+and time invariant,
+
+00:00:28.400 --&gt; 00:00:31.520
+the steady sinusoid keeps
+the input frequency.
+
+00:00:31.520 --&gt; 00:00:34.000
+We need only its amplitude and phase.
+
+00:00:34.360 --&gt; 00:00:37.000
+Differentiation of a complex sinusoid
+
+00:00:37.000 --&gt; 00:00:39.640
+multiplies it by j omega.
+
+00:00:40.320 --&gt; 00:00:42.480
+So the phasor equation becomes
+
+00:00:42.480 --&gt; 00:00:44.800
+the quantity j omega plus three,
+
+00:00:44.800 --&gt; 00:00:47.680
+times Y, equals six X.
+
+00:00:51.174 --&gt; 00:00:54.398
+We can solve for the ratio
+before choosing a frequency.
+
+00:00:54.398 --&gt; 00:00:57.027
+H of j omega equals Y over X,
+
+00:00:57.027 --&gt; 00:01:00.760
+which is six over the quantity
+three plus j omega.
+
+00:01:01.200 --&gt; 00:01:04.640
+For very slow inputs
+this ratio approaches two.
+
+00:01:04.640 --&gt; 00:01:09.520
+At high frequencies the denominator
+keeps growing, so the gain falls.
+
+00:01:13.320 --&gt; 00:01:17.800
+Our input has an angular frequency
+of four radians per second.
+
+00:01:17.800 --&gt; 00:01:20.040
+So H of j four is six
+
+00:01:20.040 --&gt; 00:01:23.160
+over three plus j four.
+
+00:01:23.680 --&gt; 00:01:26.240
+The denominator
+has a real part of three
+
+00:01:26.240 --&gt; 00:01:30.480
+and an imaginary part of four,
+giving it a magnitude of five.
+
+00:01:31.000 --&gt; 00:01:34.600
+The gain at this frequency
+is therefore six fifths.
+
+00:01:38.080 --&gt; 00:01:42.000
+The numerator is real and positive,
+so its phase is zero.
+
+00:01:42.000 --&gt; 00:01:44.320
+Subtract the angle of the denominator.
+
+00:01:45.160 --&gt; 00:01:48.040
+That gives the phase
+of H at this frequency
+
+00:01:48.040 --&gt; 00:01:50.760
+as negative inverse tangent
+of four thirds,
+
+00:01:50.760 --&gt; 00:01:53.560
+about negative
+fifty three point one degrees.
+
+00:01:57.120 --&gt; 00:02:01.440
+Multiplying the input amplitude
+of five by six fifths gives six.
+
+00:02:01.440 --&gt; 00:02:04.400
+Then add the phase shift
+to the input angle.
+
+00:02:05.080 --&gt; 00:02:09.800
+The steady output is approximately
+six cosine of the quantity four
+
+00:02:09.800 --&gt; 00:02:12.680
+t minus fifty three point one degrees.
+
+00:02:13.204 --&gt; 00:02:16.296
+Its peak is a little higher
+and arrives later.
+
+00:02:16.296 --&gt; 00:02:19.019
+Both features agree
+with the ratio we calculated.
+</template>
+</div>
+<img class="board" src="../assets/boards/u07-worked-end.webp" width="960" height="720" alt="A frequency response from a differential equation" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="24870">
+<button class="seek" type="button" aria-label="Seek to 0:00, From an equation to a filter">0:00</button>
+<div><strong>From an equation to a filter</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>d</mi><mi>y</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>6</mn><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{dy}{dt}+3y=6x</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=5\cos(4t)</annotation></semantics></math></span></div>
+<p>Suppose a system is described by this equation. The derivative of y with respect to time, plus three y, equals six x. The input x of t is five cosine four t. We want the steady output after the transient has died away. What can we say about the output before solving for its size?</p></div></li>
+<li data-ms="25520" data-stop="50270">
+<button class="seek" type="button" aria-label="Seek to 0:25, Use a complex sinusoid">0:25</button>
+<div><strong>Use a complex sinusoid</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo>+</mo><mn>3</mn><mo stretchy="false">)</mo><mi>Y</mi><mo>=</mo><mn>6</mn><mi>X</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (j\omega+3)Y=6X</annotation></semantics></math></span></div>
+<p>Because the system is linear and time invariant, the steady sinusoid keeps the input frequency. We need only its amplitude and phase. Differentiation of a complex sinusoid multiplies it by j omega. So the phasor equation becomes the quantity j omega plus three, times Y, equals six X.</p></div></li>
+<li data-ms="50920" data-stop="72190">
+<button class="seek" type="button" aria-label="Seek to 0:50, Find the ratio">0:50</button>
+<div><strong>Find the ratio</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>Y</mi><mi>X</mi></mfrac><mo>=</mo><mfrac><mn>6</mn><mrow><mn>3</mn><mo>+</mo><mi>j</mi><mi>ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(j\omega)=\frac{Y}{X}=\frac{6}{3+j\omega}</annotation></semantics></math></span></div>
+<p>We can solve for the ratio before choosing a frequency. H of j omega equals Y over X, which is six over the quantity three plus j omega. For very slow inputs this ratio approaches two. At high frequencies the denominator keeps growing, so the gain falls.</p></div></li>
+<li data-ms="72840" data-stop="97270">
+<button class="seek" type="button" aria-label="Seek to 1:12, Evaluate at four radians per second">1:12</button>
+<div><strong>Evaluate at four radians per second</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>6</mn><mrow><mn>3</mn><mo>+</mo><mi>j</mi><mn>4</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(j4)=\frac{6}{3+j4}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>6</mn><mn>5</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |H(j4)|=\frac65</annotation></semantics></math></span></div>
+<p>Our input has an angular frequency of four radians per second. So H of j four is six over three plus j four. The denominator has a real part of three and an imaginary part of four, giving it a magnitude of five. The gain at this frequency is therefore six fifths.</p></div></li>
+<li data-ms="97920" data-stop="116310">
+<button class="seek" type="button" aria-label="Seek to 1:37, The phase of a quotient">1:37</button>
+<div><strong>The phase of a quotient</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msup><mrow><mi>tan</mi><mo>⁡</mo></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">(</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><mo>≈</mo><mo>−</mo><msup><mn>53.1</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle H(j4)=-\tan^{-1}(4/3)\approx-53.1^\circ</annotation></semantics></math></span></div>
+<p>The numerator is real and positive, so its phase is zero. Subtract the angle of the denominator. That gives the phase of H at this frequency as negative inverse tangent of four thirds, about negative fifty three point one degrees.</p></div></li>
+<li data-ms="116960" data-stop="142070">
+<button class="seek" type="button" aria-label="Seek to 1:56, Write the real output">1:56</button>
+<div><strong>Write the real output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≈</mo><mn>6</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mi>t</mi><mo>−</mo><msup><mn>53.1</mn><mo>∘</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y_{\mathrm{ss}}(t)\approx6\cos(4t-53.1^\circ)</annotation></semantics></math></span></div>
+<p>Multiplying the input amplitude of five by six fifths gives six. Then add the phase shift to the input angle. The steady output is approximately six cosine of the quantity four t minus fifty three point one degrees. Its peak is a little higher and arrives later. Both features agree with the ratio we calculated.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Current or capacitor voltage?">
+<h2><span>Current or capacitor voltage?</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A 6 V peak sinusoid drives a series circuit with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R=3\,\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">L=0.3</annotation></semantics></math></span> H and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">C=1/30</annotation></semantics></math></span> F. The output is the voltage across the capacitor. Evaluate it at the frequency of maximum current.</p><img class="figure" src="../assets/figures/u07-question-guided.svg" alt="Series resistor, inductor and capacitor. The measurement is taken across the capacitor." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which condition determines the frequency of maximum current?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>=</mo><mi>R</mi></mrow><annotation encoding="application/x-tex">\omega L=R</annotation></semantics></math></span></span></label>
+<template data-error="0">Equality with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span> alone leaves the capacitor unaccounted for.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\omega L=1/(\omega C)</annotation></semantics></math></span></span></label>
+<template data-error="1">Inductive and capacitive reactances cancel. The series impedance has its minimum magnitude, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1/(\omega C)=0</annotation></semantics></math></span></span></label>
+<template data-error="2">As the capacitor reactance approaches zero the inductive reactance grows.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>For a fixed input voltage, minimize the magnitude of the total series impedance.<div class="reviews"><a href="u07.html?at=0#slide-resonance">0:00 · Resonant frequency</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\omega L=1/(\omega C)</annotation></semantics></math></span></b>Inductive and capacitive reactances cancel. The series impedance has its minimum magnitude, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\omega L=1/(\omega C)</annotation></semantics></math></span></b> Inductive and capacitive reactances cancel. The series impedance has its minimum magnitude, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="10" data-tolerance="0.05">
+<fieldset><legend id="p-step-2">2) Find the angular frequency at that condition.</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">rad/s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">LC</annotation></semantics></math></span> in SI units.<div class="reviews"><a href="u07.html?at=33.04#slide-resonance">0:33 · Solving for the frequency</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>10 rad/s</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>C</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">LC=0.01</annotation></semantics></math></span> s² gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\omega_0=1/\sqrt{LC}=10</annotation></semantics></math></span> rad/s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>10 rad/s</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mi>C</mi><mo>=</mo><mn>0.01</mn></mrow><annotation encoding="application/x-tex">LC=0.01</annotation></semantics></math></span> s² gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\omega_0=1/\sqrt{LC}=10</annotation></semantics></math></span> rad/s.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="6" data-tolerance="0.03">
+<fieldset><legend id="p-step-3">3) What is the peak capacitor voltage at this drive frequency?</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Use the peak current at resonance, then multiply by the magnitude of the capacitor impedance.<div class="reviews"><a href="u06.html?at=46.44#slide-impedance">0:46 · The capacitive drop</a>
+<a href="u06.html#topic-1">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>6 V</b>The current amplitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6/3=2</annotation></semantics></math></span> A. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1/(\omega_0 C)=3</annotation></semantics></math></span> Ω, the capacitor amplitude is 6 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 V</b> The current amplitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">6/3=2</annotation></semantics></math></span> A. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1/(\omega_0 C)=3</annotation></semantics></math></span> Ω, the capacitor amplitude is 6 V.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-4">4) Which phase does the capacitor voltage have relative to the input at this frequency?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>A 90° lead</span></label>
+<template data-error="0">An ideal inductor voltage would lead the current by 90°.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>A 90° lag</span></label>
+<template data-error="1">The capacitor impedance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-j3</annotation></semantics></math></span> Ω. The voltage lags the source by 90°. Matching amplitudes alone does not imply matching waveforms.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Zero phase</span></label>
+<template data-error="2">The resistor voltage is in phase with the source at resonance.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>At resonance the series current aligns with the source. Multiply the current by the capacitor impedance.<div class="reviews"><a href="u06.html?at=46.44#slide-impedance">0:46 · The capacitive drop</a>
+<a href="u06.html#topic-1">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>A 90° lag</b>The capacitor impedance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-j3</annotation></semantics></math></span> Ω. The voltage lags the source by 90°. Matching amplitudes alone does not imply matching waveforms.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>A 90° lag</b> The capacitor impedance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-j3</annotation></semantics></math></span> Ω. The voltage lags the source by 90°. Matching amplitudes alone does not imply matching waveforms.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Inferring inductance from a sweep">
+<h2><span>Inferring inductance from a sweep</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="30" data-tolerance="0.01">
+<fieldset><legend id="p-try">A constant-amplitude voltage drives a series RLC circuit with total resistance 9 Ω. The resistor power reaches half its maximum at 200 rad/s and 500 rad/s. What is the inductance in millihenries?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">mH</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Use the separation of the two half-power frequencies. Both readings are already in radians per second.<div class="reviews"><a href="u07.html?at=73.24#slide-width">1:13 · Increasing the resistance</a>
+<a href="u07.html#topic-2">Unit 7 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Which frequency difference gives the bandwidth? Check the units of the inductance you get. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>30 mH</b>For a series RLC circuit the half-power bandwidth is R/L. Thus L = 9/(500 − 200) H = 0.030 H = 30 mH.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>30 mH</b> For a series RLC circuit the half-power bandwidth is R/L. Thus L = 9/(500 − 200) H = 0.030 H = 30 mH.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Inferring inductance from a sweep</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u08.html">Unit 8</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Where does a series RLC circuit pass the most current?">
+<h2><span>Where does a series RLC circuit pass the most current?</span></h2>
+<p>Apply a sinusoidal voltage and watch the current while sweeping the frequency. At low frequencies the capacitor limits the current. At high frequencies the inductor limits it. Between them, the two reactances cancel.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>I</mi><mi>V</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>R</mi><mo>+</mo><mi>j</mi><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>ω</mi><mi>L</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{I}{V}=\frac{1}{R+j\bigl(\omega L-\frac{1}{\omega C}\bigr)}</annotation></semantics></math></span></div>
+
+<div data-demonstration="resonance"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Read one point on the response curve">
+<h2><span>Read one point on the response curve</span></h2>
+<p>At resonance, impedance is purely resistive. Set L = 0.2 H and C = 0.05 F. At 10 rad/s both reactances have magnitude 2 Ω and cancel. Increase R and watch how the current peak falls as the two half-power points move apart.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0=\frac{1}{\sqrt{LC}}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mrow><mo fence="true">∣</mo><mfrac><mi>I</mi><mi>V</mi></mfrac><mo fence="true">∣</mo></mrow><mrow><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \left|\frac{I}{V}\right|_{\omega=\omega_0}=\frac{1}{R}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>ω</mi><mo>=</mo><mfrac><mi>R</mi><mi>L</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Delta\omega=\frac{R}{L}</annotation></semantics></math></span></div>
+<p class="example">For R = 2 Ω, a 3 V peak sinusoid at resonance produces a current of 1.5 A peak.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Follow each sinusoid through the system">
+<h2><span>Follow each sinusoid through the system</span></h2>
+<p>In sinusoidal steady state, a real LTI system multiplies the amplitude by the gain and adds the response phase at the input frequency. For a sum of tones, transform each tone separately and add the outputs.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>A</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo stretchy="false">)</mo><mo>→</mo><mi>A</mi><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><mi>ϕ</mi><mo>+</mo><mi mathvariant="normal">∠</mi><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A\cos(\omega t+\phi)\to A|H(j\omega)|\cos(\omega t+\phi+\angle H(j\omega))</annotation></semantics></math></span></div>
+<p class="example">If H(j4) = −j/2, the input 6 cos(4t) gives 3 cos(4t − π/2). For two distinct positive frequencies that survive the filter, a common period must contain whole cycles of both tones. Their frequency ratio must be rational. For 2 Hz and 3 Hz the first common return is at 1 s. For 2 Hz and √2 Hz there is none.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>A resonance peak locates reactance cancellation. The output frequencies are the surviving input frequencies. A period must advance every surviving tone by a whole number of cycles.</p>
+
+<p class="example">Angular frequencies 6 and 10 rad/s share fundamental angular frequency 2 rad/s. Their sum repeats after π s.</p>
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-overview-start.webp" alt=""></span><b>Series RLC resonance</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-resonance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-resonance-start.webp" alt=""></span><b>Resonant frequency</b></a>
+<a href="#slide-width"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-width-start.webp" alt=""></span><b>RLC half-power bandwidth</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-start.webp" alt=""></span><b>Low-pass filter corner frequency</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-tones"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-tones-start.webp" alt=""></span><b>Two-tone filter response</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-summary-start.webp" alt=""></span><b>Two-tone fundamental period</b></a>
+<a href="#slide-period"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-period-start.webp" alt=""></span><b>Frequency ratios and periodicity</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>A common period</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Two current response curves</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Two frequencies, two gains</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>A frequency response from a differential equation</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Current or capacitor voltage?</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Inferring inductance from a sweep</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

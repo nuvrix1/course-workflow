@@ -1,0 +1,1974 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equivalent sources and ideal op-amps · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u03">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u03">Unit 3</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Equivalent sources and ideal op-amps</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Can a meter change a measurement?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-start.mp4" poster="../assets/boards/u03-start-start.webp" aria-label="Can a meter change a measurement?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.968 --&gt; 00:00:04.524
+Suppose a sensor has two terminals,
+and we want to measure
+
+00:00:04.524 --&gt; 00:00:06.095
+the voltage between them.
+
+00:00:06.824 --&gt; 00:00:09.594
+We connect a meter. What will it read?
+
+00:00:09.594 --&gt; 00:00:12.641
+Even a good meter
+can draw a little current.
+
+00:00:13.357 --&gt; 00:00:16.116
+That current has to come
+from the sensor,
+
+00:00:16.116 --&gt; 00:00:19.854
+and it can change the very
+voltage we&#39;re trying to measure.
+
+00:00:23.120 --&gt; 00:00:25.680
+We could analyze
+the whole circuit inside
+
+00:00:25.680 --&gt; 00:00:28.240
+the sensor each time we change meters.
+
+00:00:28.600 --&gt; 00:00:31.800
+Instead, we&#39;ll describe
+it by two quantities,
+
+00:00:31.800 --&gt; 00:00:35.240
+the Thévenin voltage
+and the Thévenin resistance.
+
+00:00:35.600 --&gt; 00:00:37.395
+Together they tell us how far
+
+00:00:37.395 --&gt; 00:00:40.044
+the voltage falls
+when we draw current.
+
+00:00:40.868 --&gt; 00:00:44.953
+Once we understand that drop,
+we&#39;ll see how a voltage follower
+
+00:00:44.953 --&gt; 00:00:47.367
+can keep the meter
+from loading the sensor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-start-end.webp" width="960" height="720" alt="Can a meter change a measurement?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 13 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22310">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two terminals">0:00</button>
+<div><strong>Two terminals</strong><div class="math">What will the meter read?</div>
+<p>Suppose a sensor has two terminals, and we want to measure the voltage between them. We connect a meter. What will it read? Even a good meter can draw a little current. That current has to come from the sensor, and it can change the very voltage we&#39;re trying to measure.</p></div></li>
+<li data-ms="22960" data-stop="50350">
+<button class="seek" type="button" aria-label="Seek to 0:22, Looking inside the sensor">0:22</button>
+<div><strong>Looking inside the sensor</strong><div class="math">How much does the voltage fall?</div>
+<p>We could analyze the whole circuit inside the sensor each time we change meters. Instead, we&#39;ll describe it by two quantities, the Thévenin voltage and the Thévenin resistance. Together they tell us how far the voltage falls when we draw current. Once we understand that drop, we&#39;ll see how a voltage follower can keep the meter from loading the sensor.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Thévenin voltage and resistance">
+<h2><span>Thévenin voltage and resistance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-overview.mp4" poster="../assets/boards/u03-overview-start.webp" aria-label="Thévenin voltage and resistance"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.915 --&gt; 00:00:03.715
+Why might a source
+that measures six volts
+
+00:00:03.715 --&gt; 00:00:06.751
+give you less than six volts
+when you use it?
+
+00:00:07.363 --&gt; 00:00:10.443
+With the terminals open,
+there’s no path for current,
+
+00:00:10.443 --&gt; 00:00:12.146
+so the current is zero.
+
+00:00:12.506 --&gt; 00:00:16.365
+That means there’s no voltage drop
+across the internal resistor.
+
+00:00:16.725 --&gt; 00:00:19.525
+The full six volts
+appear at the terminals.
+
+00:00:19.525 --&gt; 00:00:22.713
+We call this open circuit
+voltage the Thévenin voltage.
+
+00:00:26.560 --&gt; 00:00:30.080
+Now connect a load.
+The current it draws also passes
+
+00:00:30.080 --&gt; 00:00:33.120
+through the two kilohm
+resistor inside the source.
+
+00:00:33.808 --&gt; 00:00:37.168
+That internal resistance
+is the Thévenin resistance.
+
+00:00:37.168 --&gt; 00:00:39.309
+How much voltage do we lose across it?
+
+00:00:41.589 --&gt; 00:00:45.349
+By Ohm’s law, we lose
+the current times the resistance.
+
+00:00:45.949 --&gt; 00:00:48.749
+So the terminal voltage
+equals six volts
+
+00:00:48.749 --&gt; 00:00:51.389
+minus the current times two kilohms.
+
+00:00:54.960 --&gt; 00:00:57.440
+Suppose the load draws one milliamp.
+
+00:00:57.960 --&gt; 00:01:00.520
+We lose two volts inside the source,
+
+00:01:00.520 --&gt; 00:01:02.840
+leaving four volts at the terminals.
+
+00:01:03.200 --&gt; 00:01:05.760
+On a graph of voltage against current,
+
+00:01:05.760 --&gt; 00:01:09.280
+each extra milliamp costs
+us another two volts.
+
+00:01:09.811 --&gt; 00:01:13.571
+If we connect a second resistor
+in parallel with the first,
+
+00:01:13.571 --&gt; 00:01:15.630
+which way will the voltage move?
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-overview-end.webp" width="960" height="720" alt="Thévenin voltage and resistance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 13 <b>Thévenin voltage and resistance</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="25750">
+<button class="seek" type="button" aria-label="Seek to 0:00, An open circuit">0:00</button>
+<div><strong>An open circuit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=6\,\mathrm V</annotation></semantics></math></span></div>
+<p>Why might a source that measures six volts give you less than six volts when you use it? With the terminals open, there’s no path for current, so the current is zero. That means there’s no voltage drop across the internal resistor. The full six volts appear at the terminals. We call this open circuit voltage the Thévenin voltage.</p></div></li>
+<li data-ms="26400" data-stop="53990">
+<button class="seek" type="button" aria-label="Seek to 0:26, Drawing current">0:26</button>
+<div><strong>Drawing current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=2\,\mathrm{k}\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>i</mi><mo>×</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=6\,\mathrm V-i\times2\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Now connect a load. The current it draws also passes through the two kilohm resistor inside the source. That internal resistance is the Thévenin resistance. How much voltage do we lose across it? By Ohm’s law, we lose the current times the resistance. So the terminal voltage equals six volts minus the current times two kilohms.</p></div></li>
+<li data-ms="54640" data-stop="78510">
+<button class="seek" type="button" aria-label="Seek to 0:54, A second path">0:54</button>
+<div><strong>A second path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=1\,\mathrm{mA}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=4\,\mathrm V</annotation></semantics></math></span></div>
+<p>Suppose the load draws one milliamp. We lose two volts inside the source, leaving four volts at the terminals. On a graph of voltage against current, each extra milliamp costs us another two volts. If we connect a second resistor in parallel with the first, which way will the voltage move?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A source with 2 kΩ of internal resistance supplies a resistor. You connect a second resistor in parallel with the first. What happens to the terminal voltage?</legend>
+<img class="figure" src="../assets/figures/u03-question-2.svg" alt="A 2 kΩ resistor is in series with the source. Closing the switch connects a second load in parallel with the first. The voltage is measured across the parallel branches." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It rises</span></label>
+<template data-error="0">The new branch draws more current, increasing the voltage lost inside the source.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It falls</span></label>
+<template data-error="1">More current through the internal resistance leaves less voltage at the terminals.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It stays the same</span></label>
+<template data-error="2">A source with zero internal resistance could hold its voltage fixed. This one loses voltage as current increases.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Replace the two loads with their equivalent resistance and consider the voltage divider it forms.<div class="reviews"><a href="u03.html?at=26.4#slide-1">0:26 · Drawing current</a>
+<a href="u03.html#topic-1">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">A second path draws more current. What happens to the drop across the internal resistance?</template><template data-retry="2">Can a source with 2 kΩ in series maintain the same terminal voltage as its current changes?</template> <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>It falls</b>More current through the internal resistance leaves less voltage at the terminals.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It falls</b> More current through the internal resistance leaves less voltage at the terminals.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 13 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Voltage divider loading">
+<h2><span>Voltage divider loading</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03.mp4" poster="../assets/boards/u03-start.webp" aria-label="Voltage divider loading"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.840
+Adding a parallel branch
+draws more current.
+
+00:00:03.840 --&gt; 00:00:06.720
+But what if the source
+itself is a voltage divider?
+
+00:00:07.320 --&gt; 00:00:10.120
+Here the supply voltage
+is twelve volts.
+
+00:00:10.640 --&gt; 00:00:13.920
+The two resistors in series
+are each two kilohms.
+
+00:00:14.616 --&gt; 00:00:18.216
+We’ll look into the terminals
+between their junction and ground,
+
+00:00:18.216 --&gt; 00:00:20.237
+first with no load attached.
+
+00:00:23.760 --&gt; 00:00:27.840
+With the output open, the same
+current flows through both resistors.
+
+00:00:28.360 --&gt; 00:00:33.320
+Since their resistances are equal,
+each takes half the supply voltage.
+
+00:00:33.920 --&gt; 00:00:38.320
+So the Thévenin voltage
+is twelve volts times one half,
+
+00:00:38.320 --&gt; 00:00:39.970
+or six volts.
+
+00:00:40.280 --&gt; 00:00:42.280
+To predict what happens under load,
+
+00:00:42.280 --&gt; 00:00:46.440
+we also need the resistance
+seen from those terminals.
+
+00:00:50.265 --&gt; 00:00:54.025
+To find the Thévenin resistance,
+keep the load disconnected
+
+00:00:54.025 --&gt; 00:00:56.736
+and set the independent voltage source
+to zero.
+
+00:00:57.096 --&gt; 00:01:00.696
+A zero volt ideal source
+acts like a wire.
+
+00:01:00.696 --&gt; 00:01:02.696
+Follow that wire down to ground.
+
+00:01:03.056 --&gt; 00:01:06.256
+Now both resistors connect
+the junction to ground,
+
+00:01:06.256 --&gt; 00:01:07.856
+so they’re in parallel.
+
+00:01:08.456 --&gt; 00:01:13.016
+The Thévenin resistance is two kilohms
+in parallel with two kilohms,
+
+00:01:13.016 --&gt; 00:01:14.626
+or one kilohm.
+
+00:01:17.873 --&gt; 00:01:21.073
+Now restore the supply.
+From the load’s point of view,
+
+00:01:21.073 --&gt; 00:01:24.376
+we can replace the whole
+divider with two elements.
+
+00:01:25.056 --&gt; 00:01:26.816
+The first is an ideal source
+
+00:01:26.816 --&gt; 00:01:29.696
+equal to the Thévenin voltage,
+six volts.
+
+00:01:30.056 --&gt; 00:01:33.816
+In series with it goes
+the Thévenin resistance, one kilohm.
+
+00:01:34.370 --&gt; 00:01:37.010
+If we connect a one kilohm load,
+
+00:01:37.010 --&gt; 00:01:39.714
+how much of the six volts will it get?
+
+00:01:43.320 --&gt; 00:01:47.160
+The load and the series resistance
+form a new voltage divider.
+
+00:01:47.942 --&gt; 00:01:50.582
+To find the load’s share
+of the voltage, divide
+
+00:01:50.582 --&gt; 00:01:53.928
+the load resistance
+by the total series resistance.
+
+00:01:54.455 --&gt; 00:01:56.775
+So the load voltage equals six volts
+
+00:01:56.775 --&gt; 00:01:59.895
+times one divided by the sum
+of one and one,
+
+00:01:59.895 --&gt; 00:02:01.545
+or three volts.
+
+00:02:02.031 --&gt; 00:02:05.789
+Just by connecting the load,
+we’ve cut the voltage in half.
+
+00:02:09.312 --&gt; 00:02:12.512
+What if we increase
+the load resistance instead?
+
+00:02:12.512 --&gt; 00:02:15.466
+Start at the point for one kilohm
+and three volts.
+
+00:02:16.004 --&gt; 00:02:19.284
+As we move to the right,
+the load draws less current,
+
+00:02:19.284 --&gt; 00:02:22.497
+so we lose less voltage
+inside the source.
+
+00:02:23.177 --&gt; 00:02:25.455
+As the load resistance
+tends to infinity,
+
+00:02:25.455 --&gt; 00:02:28.217
+the load voltage approaches six volts.
+
+00:02:28.831 --&gt; 00:02:31.311
+Think of a voltmeter as the load.
+
+00:02:31.311 --&gt; 00:02:35.678
+What kind of meter will give us
+the closest reading to six volts?
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-end.webp" width="960" height="720" alt="Voltage divider loading" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 13 <b>Voltage divider loading</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22790">
+<button class="seek" type="button" aria-label="Seek to 0:00, The unloaded divider">0:00</button>
+<div><strong>The unloaded divider</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>s</mi></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_s=12\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_1=R_2=2\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Adding a parallel branch draws more current. But what if the source itself is a voltage divider? Here the supply voltage is twelve volts. The two resistors in series are each two kilohms. We’ll look into the terminals between their junction and ground, first with no load attached.</p></div></li>
+<li data-ms="23440" data-stop="49270">
+<button class="seek" type="button" aria-label="Seek to 0:23, Thévenin voltage">0:23</button>
+<div><strong>Thévenin voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=12\,\mathrm{V}\times\frac12=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>With the output open, the same current flows through both resistors. Since their resistances are equal, each takes half the supply voltage. So the Thévenin voltage is twelve volts times one half, or six volts. To predict what happens under load, we also need the resistance seen from those terminals.</p></div></li>
+<li data-ms="49920" data-stop="76790">
+<button class="seek" type="button" aria-label="Seek to 0:49, Thévenin resistance">0:49</button>
+<div><strong>Thévenin resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>∥</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=2\,\mathrm{k}\Omega\parallel2\,\mathrm{k}\Omega=1\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>To find the Thévenin resistance, keep the load disconnected and set the independent voltage source to zero. A zero volt ideal source acts like a wire. Follow that wire down to ground. Now both resistors connect the junction to ground, so they’re in parallel. The Thévenin resistance is two kilohms in parallel with two kilohms, or one kilohm.</p></div></li>
+<li data-ms="77440" data-stop="102670">
+<button class="seek" type="button" aria-label="Seek to 1:17, The equivalent source">1:17</button>
+<div><strong>The equivalent source</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=6\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=1\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Now restore the supply. From the load’s point of view, we can replace the whole divider with two elements. The first is an ideal source equal to the Thévenin voltage, six volts. In series with it goes the Thévenin resistance, one kilohm. If we connect a one kilohm load, how much of the six volts will it get?</p></div></li>
+<li data-ms="103320" data-stop="128310">
+<button class="seek" type="button" aria-label="Seek to 1:43, Voltage across the load">1:43</button>
+<div><strong>Voltage across the load</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{load}}=6\,\mathrm{V}\times\frac1{1+1}=3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The load and the series resistance form a new voltage divider. To find the load’s share of the voltage, divide the load resistance by the total series resistance. So the load voltage equals six volts times one divided by the sum of one and one, or three volts. Just by connecting the load, we’ve cut the voltage in half.</p></div></li>
+<li data-ms="128960" data-stop="158350">
+<button class="seek" type="button" aria-label="Seek to 2:08, A lighter load">2:08</button>
+<div><strong>A lighter load</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{load}}\to\infty</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>⇒</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Rightarrow V_{\mathrm{load}}\to6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>What if we increase the load resistance instead? Start at the point for one kilohm and three volts. As we move to the right, the load draws less current, so we lose less voltage inside the source. As the load resistance tends to infinity, the load voltage approaches six volts. Think of a voltmeter as the load. What kind of meter will give us the closest reading to six volts?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-4">A voltmeter measures the midpoint of a voltage divider. Which meter changes the midpoint voltage the least?</legend>
+<img class="figure" src="../assets/figures/u03-question-4.svg" alt="The meter connects between the junction of the two series resistors and the lower end of the divider." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>One with low input resistance</span></label>
+<template data-error="0">A low input resistance draws a large current from the divider.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>One with input resistance equal to the divider’s output resistance</span></label>
+<template data-error="1">Matching the resistances cuts the open-circuit voltage in half.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>One with high input resistance</span></label>
+<template data-error="2">A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Imagine connecting each meter across the same voltage. How much current would it draw?<div class="reviews"><a href="u03.html?at=128.96#slide-3">2:08 · A lighter load</a>
+<a href="u03.html#topic-1">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">At a fixed voltage, how much current does a low-resistance meter need?</template><template data-retry="1">If the two resistances match, what fraction of the open-circuit voltage reaches the meter?</template> <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>One with high input resistance</b>A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>One with high input resistance</b> A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 13 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Op-amp voltage follower">
+<h2><span>Op-amp voltage follower</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-summary.mp4" poster="../assets/boards/u03-summary-start.webp" aria-label="Op-amp voltage follower"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.160
+A voltmeter with a high
+input resistance draws
+
+00:00:04.160 --&gt; 00:00:07.760
+very little current. Let’s see
+why that matters for a sensor.
+
+00:00:08.280 --&gt; 00:00:12.040
+With nothing connected,
+the sensor gives us two volts.
+
+00:00:12.040 --&gt; 00:00:14.120
+That’s its Thévenin voltage.
+
+00:00:14.720 --&gt; 00:00:17.920
+Its Thévenin resistance
+is ten kilohms,
+
+00:00:17.920 --&gt; 00:00:19.840
+in series with that source.
+
+00:00:23.200 --&gt; 00:00:26.080
+Now connect a meter
+whose resistance is the same
+
+00:00:26.080 --&gt; 00:00:28.480
+as the sensor&#39;s, ten kilohms.
+
+00:00:29.080 --&gt; 00:00:30.920
+The meter completes a circuit.
+
+00:00:30.920 --&gt; 00:00:33.560
+The same current passes
+through both resistors,
+
+00:00:33.560 --&gt; 00:00:35.640
+so each gets half the voltage.
+
+00:00:36.500 --&gt; 00:00:39.700
+The meter reads
+two volts times one half,
+
+00:00:39.700 --&gt; 00:00:41.220
+or just one volt.
+
+00:00:43.062 --&gt; 00:00:46.373
+That&#39;s only half the voltage
+we wanted to measure.
+
+00:00:46.373 --&gt; 00:00:49.295
+Can we supply the meter
+with current without taking
+
+00:00:49.295 --&gt; 00:00:51.048
+that current from the sensor?
+
+00:00:56.400 --&gt; 00:00:58.720
+That&#39;s the job of a voltage follower.
+
+00:00:58.720 --&gt; 00:01:02.400
+We can build one
+with an ideal operational amplifier,
+
+00:01:02.400 --&gt; 00:01:03.840
+or op amp.
+
+00:01:04.680 --&gt; 00:01:07.640
+Let&#39;s connect the sensor
+to the plus input.
+
+00:01:07.640 --&gt; 00:01:09.880
+The current into this input is zero.
+
+00:01:10.725 --&gt; 00:01:13.787
+With no current
+through the sensor&#39;s resistance,
+
+00:01:13.787 --&gt; 00:01:15.743
+there&#39;s no voltage drop across it.
+
+00:01:16.770 --&gt; 00:01:20.370
+So the input voltage
+is back to two volts.
+
+00:01:20.370 --&gt; 00:01:23.094
+How can we get those
+two volts to the meter?
+
+00:01:26.720 --&gt; 00:01:29.760
+Connect the output directly
+to the minus input.
+
+00:01:29.760 --&gt; 00:01:33.760
+Now the amplifier compares its own
+output with the sensor voltage.
+
+00:01:34.480 --&gt; 00:01:37.360
+Imagine that the output is a little
+too low.
+
+00:01:37.360 --&gt; 00:01:41.120
+The plus input voltage is greater than
+the minus input voltage,
+
+00:01:41.120 --&gt; 00:01:42.640
+so the output rises.
+
+00:01:43.900 --&gt; 00:01:46.075
+What if the output goes too high?
+
+00:01:48.460 --&gt; 00:01:53.020
+Then the plus input voltage
+is less than the minus input voltage,
+
+00:01:53.020 --&gt; 00:01:54.700
+and the output falls.
+
+00:01:55.420 --&gt; 00:01:59.420
+Either way, the change
+in the output reduces the difference
+
+00:01:59.420 --&gt; 00:02:02.140
+between the inputs.
+That&#39;s negative feedback.
+
+00:02:06.080 --&gt; 00:02:08.640
+As long as this ideal amplifier stays
+
+00:02:08.640 --&gt; 00:02:11.680
+in its linear range,
+negative feedback holds
+
+00:02:11.680 --&gt; 00:02:15.040
+the minus and plus inputs
+at equal voltages.
+
+00:02:15.760 --&gt; 00:02:19.280
+Follow the wire.
+The minus input is the output,
+
+00:02:19.280 --&gt; 00:02:22.640
+so the output voltage
+equals the input voltage.
+
+00:02:23.480 --&gt; 00:02:25.640
+Here that&#39;s two volts.
+
+00:02:25.640 --&gt; 00:02:28.600
+To maintain that reading
+the amplifier has to reach
+
+00:02:28.600 --&gt; 00:02:31.640
+two volts and deliver
+the current the meter needs.
+
+00:02:32.470 --&gt; 00:02:34.790
+Now the sensor sets the voltage,
+
+00:02:34.790 --&gt; 00:02:37.590
+while the amplifier
+supplies the meter current.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-summary-end.webp" width="960" height="720" alt="Op-amp voltage follower" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 13 <b>Op-amp voltage follower</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-current">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="22390">
+<button class="seek" type="button" aria-label="Seek to 0:00, A sensor with no load">0:00</button>
+<div><strong>A sensor with no load</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=2\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=10\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>A voltmeter with a high input resistance draws very little current. Let’s see why that matters for a sensor. With nothing connected, the sensor gives us two volts. That’s its Thévenin voltage. Its Thévenin resistance is ten kilohms, in series with that source.</p></div></li>
+<li data-ms="23040" data-stop="55430">
+<button class="seek" type="button" aria-label="Seek to 0:23, The meter loads the sensor">0:23</button>
+<div><strong>The meter loads the sensor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=2\,\mathrm{V}\times\frac12=1\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Now connect a meter whose resistance is the same as the sensor&#39;s, ten kilohms. The meter completes a circuit. The same current passes through both resistors, so each gets half the voltage. The meter reads two volts times one half, or just one volt. That&#39;s only half the voltage we wanted to measure. Can we supply the meter with current without taking that current from the sensor?</p></div></li>
+<li data-ms="56080" data-stop="86070">
+<button class="seek" type="button" aria-label="Seek to 0:56, A voltage follower">0:56</button>
+<div><strong>A voltage follower</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_+=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_i=2\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>That&#39;s the job of a voltage follower. We can build one with an ideal operational amplifier, or op amp. Let&#39;s connect the sensor to the plus input. The current into this input is zero. With no current through the sensor&#39;s resistance, there&#39;s no voltage drop across it. So the input voltage is back to two volts. How can we get those two volts to the meter?</p></div></li>
+<li data-ms="86720" data-stop="125270">
+<button class="seek" type="button" aria-label="Seek to 1:26, Why the output follows">1:26</button>
+<div><strong>Why the output follows</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>+</mo></msub><mo>&gt;</mo><msub><mi>v</mi><mo>−</mo></msub><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msub><mi>v</mi><mi>o</mi></msub><mtext> rises</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_+&gt;v_-\implies v_o\text{ rises}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>+</mo></msub><mo>&lt;</mo><msub><mi>v</mi><mo>−</mo></msub><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><msub><mi>v</mi><mi>o</mi></msub><mtext> falls</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_+&lt;v_-\implies v_o\text{ falls}</annotation></semantics></math></span></div>
+<p>Connect the output directly to the minus input. Now the amplifier compares its own output with the sensor voltage. Imagine that the output is a little too low. The plus input voltage is greater than the minus input voltage, so the output rises. What if the output goes too high? Then the plus input voltage is less than the minus input voltage, and the output falls. Either way, the change in the output reduces the difference between the inputs. That&#39;s negative feedback.</p></div></li>
+<li data-ms="125920" data-stop="160670">
+<button class="seek" type="button" aria-label="Seek to 2:05, The reading with feedback">2:05</button>
+<div><strong>The reading with feedback</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>−</mo></msub><mo>=</mo><msub><mi>v</mi><mo>+</mo></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_-=v_+</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_o=v_i=2\,\mathrm V</annotation></semantics></math></span></div>
+<p>As long as this ideal amplifier stays in its linear range, negative feedback holds the minus and plus inputs at equal voltages. Follow the wire. The minus input is the output, so the output voltage equals the input voltage. Here that&#39;s two volts. To maintain that reading the amplifier has to reach two volts and deliver the current the meter needs. Now the sensor sets the voltage, while the amplifier supplies the meter current.</p></div></li></ol></details></article>
+<article id="slide-current" tabindex="-1" data-stage="prelecture" data-title="Op-amp output current limits">
+<h2><span>Op-amp output current limits</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-current.mp4" poster="../assets/boards/u03-current-start.webp" aria-label="Op-amp output current limits"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.012 --&gt; 00:00:03.447
+Let&#39;s stay with the follower
+for a moment.
+
+00:00:03.447 --&gt; 00:00:06.563
+We said that the amplifier
+supplies the meter current.
+
+00:00:07.003 --&gt; 00:00:10.603
+But the current
+into the plus input is zero.
+
+00:00:10.603 --&gt; 00:00:13.323
+How can current come
+out if none came in?
+
+00:00:15.923 --&gt; 00:00:18.243
+Keep the sensor voltage fixed.
+
+00:00:18.243 --&gt; 00:00:21.123
+For the ideal follower
+in its linear range,
+
+00:00:21.123 --&gt; 00:00:23.363
+the output voltage is two volts.
+
+00:00:27.320 --&gt; 00:00:30.280
+The meter has ten kilohms
+of resistance.
+
+00:00:30.280 --&gt; 00:00:35.080
+By Ohm&#39;s law, the meter current
+is two volts divided by ten kilohms,
+
+00:00:35.080 --&gt; 00:00:36.840
+or point two milliamps.
+
+00:00:37.378 --&gt; 00:00:40.712
+That current comes through a
+connection we usually leave off
+
+00:00:40.712 --&gt; 00:00:43.609
+the drawing,
+the amplifier&#39;s power supply.
+
+00:00:44.369 --&gt; 00:00:48.289
+The sensor tells the amplifier
+what voltage to produce.
+
+00:00:48.289 --&gt; 00:00:50.369
+The supply provides the energy.
+
+00:00:54.364 --&gt; 00:00:58.651
+Now suppose this amplifier can supply
+at most point one milliamp,
+
+00:00:58.651 --&gt; 00:01:01.985
+even though its supply voltage
+would let it reach two volts.
+
+00:01:02.665 --&gt; 00:01:04.745
+The required point two milliamps
+
+00:01:04.745 --&gt; 00:01:07.305
+exceeds the limit
+of point one milliamp.
+
+00:01:07.305 --&gt; 00:01:09.385
+Can the meter still read two volts?
+
+00:01:13.640 --&gt; 00:01:15.960
+At the current limit,
+the output voltage
+
+00:01:15.960 --&gt; 00:01:19.000
+is point one milliamp
+times ten kilohms,
+
+00:01:19.000 --&gt; 00:01:20.650
+or one volt.
+
+00:01:21.083 --&gt; 00:01:25.434
+The plus input is still at two volts,
+but the minus input is tied
+
+00:01:25.434 --&gt; 00:01:28.606
+to the output, so it&#39;s at one volt.
+
+00:01:28.966 --&gt; 00:01:33.606
+We can&#39;t assume equal input voltages
+once the amplifier reaches a limit.
+
+00:01:33.606 --&gt; 00:01:37.686
+Let&#39;s return to a follower that can
+supply all the current we need.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-current-end.webp" width="960" height="720" alt="Op-amp output current limits" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 13 <b>Op-amp output current limits</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-gain">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="26350">
+<button class="seek" type="button" aria-label="Seek to 0:00, The sensor sets the voltage">0:00</button>
+<div><strong>The sensor sets the voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_+=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi mathvariant="normal">o</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{\mathrm o}=2\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Let&#39;s stay with the follower for a moment. We said that the amplifier supplies the meter current. But the current into the plus input is zero. How can current come out if none came in? Keep the sensor voltage fixed. For the ideal follower in its linear range, the output voltage is two volts.</p></div></li>
+<li data-ms="27000" data-stop="53550">
+<button class="seek" type="button" aria-label="Seek to 0:27, The current through the meter">0:27</button>
+<div><strong>The current through the meter</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi mathvariant="normal">m</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>10</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>0.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_{\mathrm m}=\frac{2\,\mathrm{V}}{10\,\mathrm{k}\Omega}=0.2\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The meter has ten kilohms of resistance. By Ohm&#39;s law, the meter current is two volts divided by ten kilohms, or point two milliamps. That current comes through a connection we usually leave off the drawing, the amplifier&#39;s power supply. The sensor tells the amplifier what voltage to produce. The supply provides the energy.</p></div></li>
+<li data-ms="54200" data-stop="72750">
+<button class="seek" type="button" aria-label="Seek to 0:54, A current limit">0:54</button>
+<div><strong>A current limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0.2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>&gt;</mo><mn>0.1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0.2\,\mathrm{mA}&gt;0.1\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>Now suppose this amplifier can supply at most point one milliamp, even though its supply voltage would let it reach two volts. The required point two milliamps exceeds the limit of point one milliamp. Can the meter still read two volts?</p></div></li>
+<li data-ms="73400" data-stop="101070">
+<button class="seek" type="button" aria-label="Seek to 1:13, Check the linear assumption">1:13</button>
+<div><strong>Check the linear assumption</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi mathvariant="normal">o</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>0.1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>10</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{\mathrm o}=(0.1\,\mathrm{mA})(10\,\mathrm{k}\Omega)=1\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>At the current limit, the output voltage is point one milliamp times ten kilohms, or one volt. The plus input is still at two volts, but the minus input is tied to the output, so it&#39;s at one volt. We can&#39;t assume equal input voltages once the amplifier reaches a limit. Let&#39;s return to a follower that can supply all the current we need.</p></div></li></ol></details></article>
+<article id="slide-gain" tabindex="-1" data-stage="prelecture" data-title="Noninverting amplifier gain">
+<h2><span>Noninverting amplifier gain</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-gain.mp4" poster="../assets/boards/u03-gain-start.webp" aria-label="Noninverting amplifier gain"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.040
+The follower gave the meter
+the full sensor voltage by feeding
+
+00:00:05.040 --&gt; 00:00:08.240
+the entire output back
+to the minus input.
+
+00:00:08.920 --&gt; 00:00:12.360
+With negative feedback and
+the ideal amplifier
+
+00:00:12.360 --&gt; 00:00:14.360
+operating in its linear range,
+
+00:00:14.360 --&gt; 00:00:17.880
+the minus input voltage
+equals the plus input voltage.
+
+00:00:18.667 --&gt; 00:00:22.421
+What would happen if we fed
+back just half the output?
+
+00:00:26.760 --&gt; 00:00:29.720
+Replace the return wire
+with two equal resistors
+
+00:00:29.720 --&gt; 00:00:32.666
+in series from the output to ground.
+
+00:00:32.666 --&gt; 00:00:35.000
+Connect their midpoint
+to the minus input.
+
+00:00:35.680 --&gt; 00:00:38.480
+Since the current
+into that input is zero,
+
+00:00:38.480 --&gt; 00:00:41.040
+each resistor carries
+the same current.
+
+00:00:41.640 --&gt; 00:00:43.640
+They split the voltage equally,
+
+00:00:43.640 --&gt; 00:00:47.720
+so the minus input voltage
+is half the output voltage.
+
+00:00:51.200 --&gt; 00:00:55.040
+The sensor still supplies
+two volts to the plus input.
+
+00:00:55.400 --&gt; 00:00:57.239
+To keep the inputs equal,
+
+00:00:57.239 --&gt; 00:00:59.830
+half the output must equal two volts.
+
+00:00:59.830 --&gt; 00:01:02.254
+So the output has to be four volts.
+
+00:01:02.972 --&gt; 00:01:04.942
+We&#39;ve doubled the sensor voltage
+
+00:01:04.942 --&gt; 00:01:07.808
+while still drawing no
+current from the sensor.
+
+00:01:11.200 --&gt; 00:01:13.680
+That conclusion depends
+on the amplifier
+
+00:01:13.680 --&gt; 00:01:15.520
+being able to reach four volts.
+
+00:01:15.880 --&gt; 00:01:19.400
+Suppose its highest possible
+output is three volts.
+
+00:01:19.400 --&gt; 00:01:22.840
+Our required four volts
+exceeds that three volt limit.
+
+00:01:23.360 --&gt; 00:01:26.720
+The output saturates.
+The feedback can no longer
+
+00:01:26.720 --&gt; 00:01:28.640
+make the two input voltages equal.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-gain-end.webp" width="960" height="720" alt="Noninverting amplifier gain" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 13 <b>Noninverting amplifier gain</b></span>
+<a class="prev" href="#slide-current">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="25790">
+<button class="seek" type="button" aria-label="Seek to 0:00, Returning the output">0:00</button>
+<div><strong>Returning the output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>−</mo></msub><mo>=</mo><msub><mi>v</mi><mo>+</mo></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_-=v_+</annotation></semantics></math></span></div>
+<p>The follower gave the meter the full sensor voltage by feeding the entire output back to the minus input. With negative feedback and the ideal amplifier operating in its linear range, the minus input voltage equals the plus input voltage. What would happen if we fed back just half the output?</p></div></li>
+<li data-ms="26440" data-stop="50390">
+<button class="seek" type="button" aria-label="Seek to 0:26, Returning half the output">0:26</button>
+<div><strong>Returning half the output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>−</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_-=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>−</mo></msub><mo>=</mo><mfrac><msub><mi>v</mi><mi>o</mi></msub><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_-=\frac{v_o}{2}</annotation></semantics></math></span></div>
+<p>Replace the return wire with two equal resistors in series from the output to ground. Connect their midpoint to the minus input. Since the current into that input is zero, each resistor carries the same current. They split the voltage equally, so the minus input voltage is half the output voltage.</p></div></li>
+<li data-ms="51040" data-stop="70390">
+<button class="seek" type="button" aria-label="Seek to 0:51, How high must the output go?">0:51</button>
+<div><strong>How high must the output go?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>v</mi><mi>o</mi></msub><mn>2</mn></mfrac><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{v_o}{2}=2\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_o=4\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The sensor still supplies two volts to the plus input. To keep the inputs equal, half the output must equal two volts. So the output has to be four volts. We&#39;ve doubled the sensor voltage while still drawing no current from the sensor.</p></div></li>
+<li data-ms="71040" data-stop="91630">
+<button class="seek" type="button" aria-label="Seek to 1:11, Check the output limit">1:11</button>
+<div><strong>Check the output limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>&gt;</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\,\mathrm{V}&gt;3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>That conclusion depends on the amplifier being able to reach four volts. Suppose its highest possible output is three volts. Our required four volts exceeds that three volt limit. The output saturates. The feedback can no longer make the two input voltages equal.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-probe">A noninverting amplifier feeds half its output back to its minus input. Its plus input is at 3 V. The output cannot exceed 5 V. What happens?</legend>
+<img class="figure" src="../assets/figures/u03-question-probe.svg" alt="The plus input is at 3 V. Equal feedback resistors connect the output to ground. Their midpoint feeds the minus input. The output is limited to 5 V." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>The output stops at 5 V.</span></label>
+<template data-error="0">Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The output reaches 6 V.</span></label>
+<template data-error="1">Six volts would be required for linear operation. The amplifier cannot reach it.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The output follows the input to 3 V.</span></label>
+<template data-error="2">A follower returns the entire output. This divider returns only half.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Find the output required to make the two inputs equal. Compare that value with the output limit.<div class="reviews"><a href="u03.html?at=51.04#slide-gain">0:51 · How high must the output go?</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">Is that voltage within the output range?</template><template data-retry="2">How much of a 3 V output would reach the minus input through this divider?</template> <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>The output stops at 5 V.</b>Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The output stops at 5 V.</b> Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 13 <b>Question 3</b></span>
+<a class="prev" href="#slide-gain">Prev</a>
+<a class="next" href="#slide-test">Next</a></nav></article>
+<article id="slide-test" tabindex="-1" data-stage="prelecture" data-title="Test sources for Thévenin resistance">
+<h2><span>Test sources for Thévenin resistance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-test.mp4" poster="../assets/boards/u03-test-start.webp" aria-label="Test sources for Thévenin resistance"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.080
+We used a simple resistance
+to model the sensor.
+
+00:00:04.080 --&gt; 00:00:08.480
+How can we find that resistance when
+there&#39;s a dependent source inside?
+
+00:00:08.840 --&gt; 00:00:13.240
+Here a diamond copies the current
+in a two kilohm resistor.
+
+00:00:13.240 --&gt; 00:00:17.800
+Which source must stay active while
+we measure the Thévenin resistance?
+
+00:00:22.200 --&gt; 00:00:26.760
+Set the independent voltage source
+to zero, replacing it with a wire.
+
+00:00:26.760 --&gt; 00:00:28.760
+Keep the dependent source connected.
+
+00:00:29.360 --&gt; 00:00:33.360
+Across the terminals apply
+a test voltage of two volts.
+
+00:00:33.880 --&gt; 00:00:36.200
+Then the resistor current,
+
+00:00:36.200 --&gt; 00:00:39.960
+i sub x, equals two volts
+divided by two kilohms,
+
+00:00:39.960 --&gt; 00:00:41.610
+or one milliamp.
+
+00:00:45.200 --&gt; 00:00:48.240
+The diamond draws a second milliamp,
+
+00:00:48.240 --&gt; 00:00:50.880
+because its current equals i sub x.
+
+00:00:51.400 --&gt; 00:00:55.400
+The current entering the port
+must supply both paths.
+
+00:00:55.400 --&gt; 00:00:59.400
+So the test current
+is one milliamp plus one milliamp,
+
+00:00:59.400 --&gt; 00:01:00.840
+or two milliamps.
+
+00:01:04.200 --&gt; 00:01:06.200
+Now the Thévenin resistance
+
+00:01:06.200 --&gt; 00:01:09.320
+equals the test voltage
+divided by the test current.
+
+00:01:09.840 --&gt; 00:01:12.400
+Two volts divided by two milliamps
+
+00:01:12.400 --&gt; 00:01:13.840
+gives one kilohm.
+
+00:01:14.297 --&gt; 00:01:17.321
+Leaving out the dependent source
+would have missed half
+
+00:01:17.321 --&gt; 00:01:20.723
+the current and doubled
+the resistance we predicted.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-test-end.webp" width="960" height="720" alt="Test sources for Thévenin resistance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 13 <b>Test sources for Thévenin resistance</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-norton">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="21150">
+<button class="seek" type="button" aria-label="Seek to 0:00, Looking back into a port">0:00</button>
+<div><strong>Looking back into a port</strong><div class="math">Which source stays active?</div>
+<p>We used a simple resistance to model the sensor. How can we find that resistance when there&#39;s a dependent source inside? Here a diamond copies the current in a two kilohm resistor. Which source must stay active while we measure the Thévenin resistance?</p></div></li>
+<li data-ms="21800" data-stop="44310">
+<button class="seek" type="button" aria-label="Seek to 0:21, Apply a test voltage">0:21</button>
+<div><strong>Apply a test voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mi>t</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_t=2\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_x=\frac{2\,\mathrm{V}}{2\,\mathrm{k}\Omega}=1\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>Set the independent voltage source to zero, replacing it with a wire. Keep the dependent source connected. Across the terminals apply a test voltage of two volts. Then the resistor current, i sub x, equals two volts divided by two kilohms, or one milliamp.</p></div></li>
+<li data-ms="44960" data-stop="63550">
+<button class="seek" type="button" aria-label="Seek to 0:44, Count both paths">0:44</button>
+<div><strong>Count both paths</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>+</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_t=1\,\mathrm{mA}+1\,\mathrm{mA}=2\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The diamond draws a second milliamp, because its current equals i sub x. The current entering the port must supply both paths. So the test current is one milliamp plus one milliamp, or two milliamps.</p></div></li>
+<li data-ms="64200" data-stop="83710">
+<button class="seek" type="button" aria-label="Seek to 1:04, Resistance at the terminals">1:04</button>
+<div><strong>Resistance at the terminals</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>t</mi></msub><msub><mi>I</mi><mi>t</mi></msub></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mrow></mfrac><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=\frac{V_t}{I_t}=\frac{2\,\mathrm{V}}{2\,\mathrm{mA}}=1\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Now the Thévenin resistance equals the test voltage divided by the test current. Two volts divided by two milliamps gives one kilohm. Leaving out the dependent source would have missed half the current and doubled the resistance we predicted.</p></div></li></ol></details></article>
+<article id="slide-norton" tabindex="-1" data-stage="prelecture" data-title="Norton current and load power">
+<h2><span>Norton current and load power</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-norton.mp4" poster="../assets/boards/u03-norton-start.webp" aria-label="Norton current and load power"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.143 --&gt; 00:00:03.003
+Let&#39;s return to the divider.
+
+00:00:03.003 --&gt; 00:00:05.539
+We found a Thévenin voltage
+of six volts
+
+00:00:05.539 --&gt; 00:00:07.990
+and a Thévenin resistance
+of one kilohm.
+
+00:00:08.618 --&gt; 00:00:10.938
+We know the voltage
+with the output open.
+
+00:00:10.938 --&gt; 00:00:14.062
+At the other extreme,
+how much current would flow
+
+00:00:14.062 --&gt; 00:00:16.829
+through an ideal short
+across this model?
+
+00:00:20.960 --&gt; 00:00:24.560
+The short puts all six volts
+across the internal resistance.
+
+00:00:25.000 --&gt; 00:00:27.800
+That short circuit current
+is the Norton current.
+
+00:00:27.800 --&gt; 00:00:31.960
+It equals the Thévenin voltage
+divided by the Thévenin resistance,
+
+00:00:31.960 --&gt; 00:00:33.720
+or six milliamps.
+
+00:00:34.240 --&gt; 00:00:36.720
+So we can also use a six milliamp
+
+00:00:36.720 --&gt; 00:00:39.571
+source in parallel with one kilohm.
+
+00:00:39.571 --&gt; 00:00:42.960
+Either model gives the same
+voltage for every resistive load.
+
+00:00:46.280 --&gt; 00:00:50.440
+Use the voltage source model again,
+with a variable load.
+
+00:00:50.440 --&gt; 00:00:54.600
+The load power equals the load voltage
+times the load current.
+
+00:00:55.200 --&gt; 00:00:57.760
+With a short, the voltage is zero.
+
+00:00:57.760 --&gt; 00:01:00.640
+With an open circuit,
+the current is zero.
+
+00:01:01.000 --&gt; 00:01:03.480
+Power vanishes at both extremes.
+
+00:01:03.480 --&gt; 00:01:06.120
+It has to peak somewhere in between.
+
+00:01:09.240 --&gt; 00:01:13.160
+For a positive Thévenin resistance
+the peak occurs
+
+00:01:13.160 --&gt; 00:01:16.280
+when the load resistance
+equals the Thévenin resistance.
+
+00:01:16.800 --&gt; 00:01:18.960
+Here we connect one kilohm.
+
+00:01:18.960 --&gt; 00:01:21.920
+The voltage divides equally,
+putting three volts
+
+00:01:21.920 --&gt; 00:01:24.480
+across the load
+and driving three milliamps.
+
+00:01:24.920 --&gt; 00:01:29.080
+So the maximum load power
+is three volts times three milliamps,
+
+00:01:29.080 --&gt; 00:01:30.730
+or nine milliwatts.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-norton-end.webp" width="960" height="720" alt="Norton current and load power" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 13 <b>Norton current and load power</b></span>
+<a class="prev" href="#slide-test">Prev</a>
+<a class="next" href="#slide-match">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="19990">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two ways to describe a source">0:00</button>
+<div><strong>Two ways to describe a source</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=6\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=1\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Let&#39;s return to the divider. We found a Thévenin voltage of six volts and a Thévenin resistance of one kilohm. We know the voltage with the output open. At the other extreme, how much current would flow through an ideal short across this model?</p></div></li>
+<li data-ms="20640" data-stop="45630">
+<button class="seek" type="button" aria-label="Seek to 0:20, The Norton current">0:20</button>
+<div><strong>The Norton current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi mathvariant="normal">N</mi></msub><mo>=</mo><mfrac><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mfrac><mo>=</mo><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_{\mathrm{N}}=\frac{V_{\mathrm{Th}}}{R_{\mathrm{Th}}}=6\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The short puts all six volts across the internal resistance. That short circuit current is the Norton current. It equals the Thévenin voltage divided by the Thévenin resistance, or six milliamps. So we can also use a six milliamp source in parallel with one kilohm. Either model gives the same voltage for every resistive load.</p></div></li>
+<li data-ms="46280" data-stop="68590">
+<button class="seek" type="button" aria-label="Seek to 0:46, Where can a load absorb power?">0:46</button>
+<div><strong>Where can a load absorb power?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><msub><mi>v</mi><mi>L</mi></msub><msub><mi>i</mi><mi>L</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_L=v_L i_L</annotation></semantics></math></span></div>
+<p>Use the voltage source model again, with a variable load. The load power equals the load voltage times the load current. With a short, the voltage is zero. With an open circuit, the current is zero. Power vanishes at both extremes. It has to peak somewhere in between.</p></div></li>
+<li data-ms="69240" data-stop="93350">
+<button class="seek" type="button" aria-label="Seek to 1:09, Locating the peak">1:09</button>
+<div><strong>Locating the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mi>L</mi></msub><mo>=</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_L=R_{\mathrm{Th}}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\max}=3\,\mathrm{V}\times 3\,\mathrm{mA}=9\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>For a positive Thévenin resistance the peak occurs when the load resistance equals the Thévenin resistance. Here we connect one kilohm. The voltage divides equally, putting three volts across the load and driving three milliamps. So the maximum load power is three volts times three milliamps, or nine milliwatts.</p></div></li></ol></details></article>
+<article id="slide-match" tabindex="-1" data-stage="prelecture" data-title="Maximum power transfer">
+<h2><span>Maximum power transfer</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-match.mp4" poster="../assets/boards/u03-match-start.webp" aria-label="Maximum power transfer"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.969 --&gt; 00:00:05.292
+We found the largest power when
+the load took three of the six volts.
+
+00:00:05.292 --&gt; 00:00:06.788
+Why exactly half?
+
+00:00:07.148 --&gt; 00:00:09.548
+Call the voltage across the load v.
+
+00:00:09.548 --&gt; 00:00:11.948
+That leaves six volts minus v
+
+00:00:11.948 --&gt; 00:00:14.668
+across the one kilohm
+internal resistor.
+
+00:00:15.188 --&gt; 00:00:19.748
+So the current is six volts minus v,
+divided by one kilohm.
+
+00:00:23.400 --&gt; 00:00:25.400
+Suppose the load takes two volts.
+
+00:00:25.400 --&gt; 00:00:27.080
+The current is four milliamps,
+
+00:00:27.080 --&gt; 00:00:30.520
+so the load gets two volts
+times four milliamps,
+
+00:00:30.520 --&gt; 00:00:32.040
+or eight milliwatts.
+
+00:00:33.270 --&gt; 00:00:35.830
+Raise the load voltage to four volts.
+
+00:00:35.830 --&gt; 00:00:38.031
+The current falls to two milliamps.
+
+00:00:38.031 --&gt; 00:00:41.198
+Four volts times two milliamps
+is again eight milliwatts.
+
+00:00:42.093 --&gt; 00:00:45.112
+The two points are the same
+distance from three volts.
+
+00:00:45.112 --&gt; 00:00:46.475
+Is that a coincidence?
+
+00:00:50.564 --&gt; 00:00:53.656
+Use volts for voltage
+and milliamps for current.
+
+00:00:53.656 --&gt; 00:00:55.829
+The product gives power in milliwatts.
+
+00:00:56.349 --&gt; 00:01:01.469
+So the power equals v
+times the quantity six minus v.
+
+00:01:01.469 --&gt; 00:01:05.549
+Completing the square gives nine
+minus the square of v minus three.
+
+00:01:05.909 --&gt; 00:01:08.229
+Every step away from three volts
+
+00:01:08.229 --&gt; 00:01:11.429
+subtracts a positive amount from nine.
+
+00:01:11.429 --&gt; 00:01:13.989
+That&#39;s why the two points
+gave the same power.
+
+00:01:17.600 --&gt; 00:01:21.280
+At v equal to three volts,
+the square vanishes.
+
+00:01:21.280 --&gt; 00:01:24.000
+The maximum power is nine milliwatts.
+
+00:01:24.520 --&gt; 00:01:26.840
+The load and the internal resistor
+
+00:01:26.840 --&gt; 00:01:30.120
+have the same voltage
+and carry the same current.
+
+00:01:30.120 --&gt; 00:01:33.000
+That&#39;s how we know the two
+resistances must match.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-match-end.webp" width="960" height="720" alt="Maximum power transfer" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 13 <b>Maximum power transfer</b></span>
+<a class="prev" href="#slide-norton">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="22430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Trade voltage for current">0:00</button>
+<div><strong>Trade voltage for current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi></mrow><mrow><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{6\,\mathrm V-v}{1\,\mathrm{k}\Omega}</annotation></semantics></math></span></div>
+<p>We found the largest power when the load took three of the six volts. Why exactly half? Call the voltage across the load v. That leaves six volts minus v across the one kilohm internal resistor. So the current is six volts minus v, divided by one kilohm.</p></div></li>
+<li data-ms="23080" data-stop="49830">
+<button class="seek" type="button" aria-label="Seek to 0:23, Changing the load voltage">0:23</button>
+<div><strong>Changing the load voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\,\mathrm V\times4\,\mathrm{mA}=8\,\mathrm{mW}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>×</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\,\mathrm V\times2\,\mathrm{mA}=8\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>Suppose the load takes two volts. The current is four milliamps, so the load gets two volts times four milliamps, or eight milliwatts. Raise the load voltage to four volts. The current falls to two milliamps. Four volts times two milliamps is again eight milliwatts. The two points are the same distance from three volts. Is that a coincidence?</p></div></li>
+<li data-ms="50480" data-stop="76950">
+<button class="seek" type="button" aria-label="Seek to 0:50, Measure from the midpoint">0:50</button>
+<div><strong>Measure from the midpoint</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mn>6</mn><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>9</mn><mo>−</mo><mo stretchy="false">(</mo><mi>v</mi><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=v(6-v)=9-(v-3)^2</annotation></semantics></math></span></div>
+<p>Use volts for voltage and milliamps for current. The product gives power in milliwatts. So the power equals v times the quantity six minus v. Completing the square gives nine minus the square of v minus three. Every step away from three volts subtracts a positive amount from nine. That&#39;s why the two points gave the same power.</p></div></li>
+<li data-ms="77600" data-stop="95950">
+<button class="seek" type="button" aria-label="Seek to 1:17, Check the peak">1:17</button>
+<div><strong>Check the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=3\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\max}=9\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>At v equal to three volts, the square vanishes. The maximum power is nine milliwatts. The load and the internal resistor have the same voltage and carry the same current. That&#39;s how we know the two resistances must match.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Measuring voltage and delivering power">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-recap.mp4" poster="../assets/boards/u03-recap-start.webp" aria-label="Measuring voltage and delivering power"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.800 --&gt; 00:00:05.040
+The Thévenin voltage tells us what
+we&#39;d measure with the terminals open.
+
+00:00:05.040 --&gt; 00:00:07.200
+The Thévenin resistance tells us how
+
+00:00:07.200 --&gt; 00:00:10.080
+much voltage we lose
+as we draw current.
+
+00:00:10.680 --&gt; 00:00:15.320
+In symbols, the terminal voltage
+equals the Thévenin voltage
+
+00:00:15.320 --&gt; 00:00:18.920
+minus the load current
+times the Thévenin resistance.
+
+00:00:19.280 --&gt; 00:00:22.000
+A matched resistor
+receives the most power.
+
+00:00:22.000 --&gt; 00:00:25.200
+But a meter should draw
+as little current as possible.
+
+00:00:28.927 --&gt; 00:00:33.174
+That&#39;s why we put a voltage follower
+between the sensor and the meter.
+
+00:00:33.174 --&gt; 00:00:34.889
+For an ideal op amp,
+
+00:00:34.889 --&gt; 00:00:37.829
+the current
+into the plus input is zero.
+
+00:00:38.509 --&gt; 00:00:42.349
+With negative feedback and the
+amplifier in its linear range,
+
+00:00:42.349 --&gt; 00:00:44.669
+the two inputs have equal voltages.
+
+00:00:45.269 --&gt; 00:00:49.029
+The output is connected
+directly to the minus input,
+
+00:00:49.029 --&gt; 00:00:52.629
+so the output voltage
+equals the input voltage.
+
+00:00:52.629 --&gt; 00:00:55.029
+The amplifier supplies
+the meter current.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-recap-end.webp" width="960" height="720" alt="Measuring voltage and delivering power" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 13 of 13 <b>Summary</b></span>
+<a class="prev" href="#slide-match">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="27950">
+<button class="seek" type="button" aria-label="Seek to 0:00, The two Thévenin quantities">0:00</button>
+<div><strong>The two Thévenin quantities</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>−</mo><mi>i</mi><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=V_{\mathrm{Th}}-iR_{\mathrm{Th}}</annotation></semantics></math></span></div>
+<p>The Thévenin voltage tells us what we&#39;d measure with the terminals open. The Thévenin resistance tells us how much voltage we lose as we draw current. In symbols, the terminal voltage equals the Thévenin voltage minus the load current times the Thévenin resistance. A matched resistor receives the most power. But a meter should draw as little current as possible.</p></div></li>
+<li data-ms="28600" data-stop="58390">
+<button class="seek" type="button" aria-label="Seek to 0:28, Why the follower works">0:28</button>
+<div><strong>Why the follower works</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_+=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><msub><mi>v</mi><mi>i</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_o=v_i</annotation></semantics></math></span></div>
+<p>That&#39;s why we put a voltage follower between the sensor and the meter. For an ideal op amp, the current into the plus input is zero. With negative feedback and the amplifier in its linear range, the two inputs have equal voltages. The output is connected directly to the minus input, so the output voltage equals the input voltage. The amplifier supplies the meter current.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Meter reading">
+<h2><span>Meter reading</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A sensor acts like an ideal 4 V source in series with 1 kΩ. A 1 kΩ meter is connected across the sensor output.</p><img class="figure" src="../assets/figures/cp03.svg" alt="The sensor contains a 4 V source in series with 1 kΩ. A voltmeter with 1 kΩ input resistance spans the sensor terminals." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-1">1) What voltage does the meter read?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>2 V</span></label>
+<template data-error="0">The two equal resistances divide the 4 V equally.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>4 V</span></label>
+<template data-error="1">Four volts is the open-circuit reading. This meter draws current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>8 V</span></label>
+<template data-error="2">The internal resistance takes part of the 4 V, leaving less for the meter.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>What does the meter change about the path the sensor current takes?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Trace the current path through the sensor and meter. Which resistance is the measured voltage across?<div class="reviews"><a href="u03.html?at=23.04#slide-5">0:23 · The meter loads the sensor</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">What current flows through the sensor’s internal resistor once the meter is attached?</template><template data-retry="2">Can either of the two series resistors have a larger voltage drop than the source provides?</template> <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>2 V</b>The two equal resistances divide the 4 V equally.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 V</b> The two equal resistances divide the 4 V equally.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-2">2) An ideal voltage follower operating in its linear range now sits between the sensor and meter. What does the meter read?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 V</span></label>
+<template data-error="0">The follower draws zero input current and supplies the meter from its output.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2 V</span></label>
+<template data-error="1">The meter now loads the follower. The sensor no longer drives the meter directly.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4 V</span></label>
+<template data-error="2">The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>How much input current does an ideal follower draw from the sensor?<div class="reviews"><a href="u03.html?at=56.08#slide-5">0:56 · A voltage follower</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Does zero input current require zero input voltage?</template><template data-retry="1">Which device supplies the meter current now?</template> <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>4 V</b>The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 V</b> The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Meter reading</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="The same source, two measurements">
+<h2><span>The same source, two measurements</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A linear resistive network has an open-circuit voltage of 12 V. In its circuit model, a short across the output carries 4 mA from the upper terminal to the lower terminal.</p><img class="figure" src="../assets/figures/cp03-2.svg" alt="Two measurements on the terminal curve. With zero current the voltage is 12 V. With zero voltage the current is 4 mA." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) What is the Thévenin resistance?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>⅓ kΩ</span></label>
+<template data-error="0">Current divided by voltage is a conductance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>3 kΩ</span></label>
+<template data-error="1">Divide open-circuit voltage by short-circuit current. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{\rm Th}=12\,\mathrm V/(4\,\mathrm{mA})</annotation></semantics></math></span>, which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm{k}\Omega</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>48 kΩ</span></label>
+<template data-error="2">Multiplying voltage by current gives units of power.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which two points do these measurements give you on the voltage versus current line?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>The short puts the entire open-circuit voltage across the internal resistance.<div class="reviews"><a href="u03.html?at=0#slide-norton">0:00 · Norton current and load power</a>
+<a href="u03.html#topic-3">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Which ratio has units of ohms?</template><template data-retry="2">What units do you get by multiplying voltage and current?</template> <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>3 kΩ</b>Divide open-circuit voltage by short-circuit current. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{\rm Th}=12\,\mathrm V/(4\,\mathrm{mA})</annotation></semantics></math></span>, which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm{k}\Omega</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3 kΩ</b> Divide open-circuit voltage by short-circuit current. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{\rm Th}=12\,\mathrm V/(4\,\mathrm{mA})</annotation></semantics></math></span>, which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm{k}\Omega</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="12" data-tolerance="0.06">
+<fieldset><legend id="p-check-2-2">2) Choose a positive load resistance for maximum power. How much power does that load absorb?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">mW</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Match the source resistance. Find the load voltage before calculating power.<div class="reviews"><a href="u03.html?at=46.28#slide-norton">0:46 · Where can a load absorb power?</a>
+<a href="u03.html#topic-3">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">At the matching resistance, how much of the open-circuit voltage reaches the load? <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>12 mW</b>The matched load is 3 kΩ. It takes 6 V at 2 mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">P_L=12</annotation></semantics></math></span> mW. The internal resistance dissipates just as much.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>12 mW</b> The matched load is 3 kΩ. It takes 6 V at 2 mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">P_L=12</annotation></semantics></math></span> mW. The internal resistance dissipates just as much.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>The same source, two measurements</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Changing the feedback divider">
+<h2><span>Changing the feedback divider</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An ideal op amp has a 1 V signal at its plus input. A 6 kΩ resistor runs from the output to the minus input. A 2 kΩ resistor runs from there to ground. Initially the amplifier operates in its linear range.</p><img class="figure" src="../assets/figures/cp03-3.svg" alt="1 V at the noninverting input. A 6 kΩ feedback resistor and a 2 kΩ resistor to ground meet at the inverting input." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-3-1">1) What voltage must the output reach?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 V</span></label>
+<template data-error="0">A direct return wire would make this a follower. Here the feedback is divided.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>3 V</span></label>
+<template data-error="1">Three volts is the drop across the upper resistor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4 V</span></label>
+<template data-error="2">The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1+3=4</annotation></semantics></math></span> V.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>What sets the current in the lower resistor? Where does that current come from?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Start at the minus input and use the condition for negative feedback in the linear range.<div class="reviews"><a href="u03.html?at=26.44#slide-gain">0:26 · Returning half the output</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">What fraction of the output reaches the minus input?</template><template data-retry="1">Is the voltage across the upper resistor the entire output voltage?</template> <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>4 V</b>The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1+3=4</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 V</b> The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1+3=4</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="0.75" data-tolerance="0.00375">
+<fieldset><legend id="p-check-3-2">2) Keep the same input and resistors. Suppose the output now clips at +3 V. What voltage actually appears at the minus input?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>The divider still draws no current into the op amp input. Use its actual top voltage.<div class="reviews"><a href="u03.html?at=71.04#slide-gain">1:11 · Check the output limit</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">After clipping, can you still assume that both inputs have the same voltage?</template><template data-retry="1">With only 3 V across the two resistors, does the divider tap still reach the sensor voltage?</template> <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>0.75 V</b>At saturation the equal-input condition fails. The divider gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">3\times2/(6+2)=0.75</annotation></semantics></math></span> V, below the plus input.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.75 V</b> At saturation the equal-input condition fails. The divider gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">3\times2/(6+2)=0.75</annotation></semantics></math></span> V, below the plus input.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Changing the feedback divider</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Inverting amplifier and virtual ground">
+<h2><span>Inverting amplifier and virtual ground</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-worked.mp4" poster="../assets/boards/u03-worked-start.webp" aria-label="Inverting amplifier and virtual ground"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.320
+Here the signal reaches
+the minus input of an op amp
+
+00:00:04.320 --&gt; 00:00:07.360
+through a resistor.
+The plus input is grounded.
+
+00:00:07.720 --&gt; 00:00:10.200
+The source supplies
+one point two volts
+
+00:00:10.200 --&gt; 00:00:11.640
+through two kilohms.
+
+00:00:11.640 --&gt; 00:00:15.960
+A six kilohm resistor connects
+the output back to the minus input.
+
+00:00:16.640 --&gt; 00:00:18.640
+Let&#39;s find the output voltage.
+
+00:00:18.640 --&gt; 00:00:20.880
+As current arrives from the source,
+
+00:00:20.880 --&gt; 00:00:24.480
+which way must the output move
+to draw that current away?
+
+00:00:28.691 --&gt; 00:00:32.026
+Assume an ideal op amp
+with negative feedback operating
+
+00:00:32.026 --&gt; 00:00:35.874
+in its linear range. We&#39;ll check
+the output limits at the end.
+
+00:00:36.234 --&gt; 00:00:39.674
+Under those conditions
+the minus input voltage
+
+00:00:39.674 --&gt; 00:00:42.794
+equals the plus input voltage,
+which is zero.
+
+00:00:43.154 --&gt; 00:00:46.527
+But there is no wire
+from the minus input to ground.
+
+00:00:46.527 --&gt; 00:00:49.996
+In fact, the current
+entering the input is zero.
+
+00:00:53.840 --&gt; 00:00:57.040
+That&#39;s why we call
+this point a virtual ground.
+
+00:00:57.040 --&gt; 00:01:01.200
+Knowing its potential tells us
+the voltage across the first resistor.
+
+00:01:01.880 --&gt; 00:01:05.160
+The current from the source
+equals one point two volts
+
+00:01:05.160 --&gt; 00:01:07.960
+minus zero, divided by two kilohms,
+
+00:01:07.960 --&gt; 00:01:09.720
+or point six milliamps.
+
+00:01:10.320 --&gt; 00:01:14.880
+If none of that current enters
+the amplifier input, where does it go?
+
+00:01:19.040 --&gt; 00:01:21.760
+The only other path
+from the junction goes
+
+00:01:21.760 --&gt; 00:01:24.400
+through the feedback resistor
+to the output.
+
+00:01:25.000 --&gt; 00:01:29.960
+In that direction the voltage drop
+is zero minus the output voltage.
+
+00:01:30.480 --&gt; 00:01:33.120
+So zero minus the output voltage,
+
+00:01:33.120 --&gt; 00:01:37.360
+divided by six kilohms,
+equals point six milliamps.
+
+00:01:40.680 --&gt; 00:01:42.840
+Solving for the output voltage gives
+
+00:01:42.840 --&gt; 00:01:46.360
+negative point six milliamps
+times six kilohms,
+
+00:01:46.360 --&gt; 00:01:48.280
+or negative three point six volts.
+
+00:01:48.805 --&gt; 00:01:50.868
+That sign makes physical sense.
+
+00:01:50.868 --&gt; 00:01:53.261
+Current needs a lower
+potential to travel
+
+00:01:53.261 --&gt; 00:01:56.067
+from the zero volt
+junction toward the output.
+
+00:01:59.480 --&gt; 00:02:03.640
+Suppose the output can swing
+from minus five to plus five volts
+
+00:02:03.640 --&gt; 00:02:05.720
+and can accept the required current.
+
+00:02:06.320 --&gt; 00:02:08.765
+The predicted
+negative three point six volts
+
+00:02:08.765 --&gt; 00:02:11.760
+lies between minus five
+and plus five volts.
+
+00:02:11.760 --&gt; 00:02:13.840
+Our linear solution is consistent.
+
+00:02:14.456 --&gt; 00:02:18.038
+If the amplifier could only
+produce positive voltages,
+
+00:02:18.038 --&gt; 00:02:20.852
+we&#39;d have to give up
+the virtual ground assumption
+
+00:02:20.852 --&gt; 00:02:23.410
+and solve for the actual
+junction voltage.
+</template>
+</div>
+<img class="board" src="../assets/boards/u03-worked-end.webp" width="960" height="720" alt="Inverting amplifier and virtual ground" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="27870">
+<button class="seek" type="button" aria-label="Seek to 0:00, An inverting amplifier">0:00</button>
+<div><strong>An inverting amplifier</strong><div class="math">Which way must the output move?</div>
+<p>Here the signal reaches the minus input of an op amp through a resistor. The plus input is grounded. The source supplies one point two volts through two kilohms. A six kilohm resistor connects the output back to the minus input. Let&#39;s find the output voltage. As current arrives from the source, which way must the output move to draw that current away?</p></div></li>
+<li data-ms="28520" data-stop="52870">
+<button class="seek" type="button" aria-label="Seek to 0:28, A virtual ground">0:28</button>
+<div><strong>A virtual ground</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>−</mo></msub><mo>=</mo><msub><mi>v</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_-=v_+=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>−</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_-=0</annotation></semantics></math></span></div>
+<p>Assume an ideal op amp with negative feedback operating in its linear range. We&#39;ll check the output limits at the end. Under those conditions the minus input voltage equals the plus input voltage, which is zero. But there is no wire from the minus input to ground. In fact, the current entering the input is zero.</p></div></li>
+<li data-ms="53520" data-stop="78070">
+<button class="seek" type="button" aria-label="Seek to 0:53, The current from the source">0:53</button>
+<div><strong>The current from the source</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mn>1.2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mn>0</mn></mrow><mrow><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>0.6</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{1.2\,\mathrm{V}-0}{2\,\mathrm{k}\Omega}=0.6\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>That&#39;s why we call this point a virtual ground. Knowing its potential tells us the voltage across the first resistor. The current from the source equals one point two volts minus zero, divided by two kilohms, or point six milliamps. If none of that current enters the amplifier input, where does it go?</p></div></li>
+<li data-ms="78720" data-stop="99950">
+<button class="seek" type="button" aria-label="Seek to 1:18, Follow the feedback current">1:18</button>
+<div><strong>Follow the feedback current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>0</mn><mo>−</mo><msub><mi>v</mi><mi>o</mi></msub></mrow><mrow><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>0.6</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{0-v_o}{6\,\mathrm{k}\Omega}=0.6\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The only other path from the junction goes through the feedback resistor to the output. In that direction the voltage drop is zero minus the output voltage. So zero minus the output voltage, divided by six kilohms, equals point six milliamps.</p></div></li>
+<li data-ms="100600" data-stop="118750">
+<button class="seek" type="button" aria-label="Seek to 1:40, Which way does the current flow?">1:40</button>
+<div><strong>Which way does the current flow?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>o</mi></msub><mo>=</mo><mo>−</mo><mn>0.6</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>×</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>=</mo><mo>−</mo><mn>3.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_o=-0.6\,\mathrm{mA}\times6\,\mathrm{k}\Omega=-3.6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Solving for the output voltage gives negative point six milliamps times six kilohms, or negative three point six volts. That sign makes physical sense. Current needs a lower potential to travel from the zero volt junction toward the output.</p></div></li>
+<li data-ms="119400" data-stop="146590">
+<button class="seek" type="button" aria-label="Seek to 1:59, Check the assumption">1:59</button>
+<div><strong>Check the assumption</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>&lt;</mo><mo>−</mo><mn>3.6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>&lt;</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -5\,\mathrm{V}&lt;-3.6\,\mathrm{V}&lt;5\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Suppose the output can swing from minus five to plus five volts and can accept the required current. The predicted negative three point six volts lies between minus five and plus five volts. Our linear solution is consistent. If the amplifier could only produce positive voltages, we&#39;d have to give up the virtual ground assumption and solve for the actual junction voltage.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Measure a port with a dependent source">
+<h2><span>Measure a port with a dependent source</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A 6 mA source feeds terminal A from ground. A 3 kΩ resistor returns current <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> from A to ground. A dependent source draws <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">2i_x</annotation></semantics></math></span> in parallel. Treat A and ground as the output port.</p><img class="figure" src="../assets/figures/u03-question-guided.svg" alt="The 6 mA source feeds the open terminal A. A 3 kΩ branch carries i x downward. The dependent current source also draws twice i x." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-1">1) With the external port open, which quantity must vanish?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>The resistor current</span></label>
+<template data-error="0">The resistor lies inside the network.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The dependent current</span></label>
+<template data-error="1">The controlling resistor current can still be nonzero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The external load current</span></label>
+<template data-error="2">Opening the external terminals removes only the load branch. The source still drives the internal branches.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Trace the paths that are still closed inside the network.<div class="reviews"><a href="u03.html?at=0#slide-1">0:00 · Thévenin voltage and resistance</a>
+<a href="u03.html#topic-1">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Does opening the external port disconnect the resistor?</template><template data-retry="1">Does opening the port force the controlling current to vanish?</template> <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>The external load current</b>Opening the external terminals removes only the load branch. The source still drives the internal branches.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The external load current</b> Opening the external terminals removes only the load branch. The source still drives the internal branches.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="6" data-tolerance="0.03">
+<fieldset><legend id="p-step-2">2) Find the Thévenin voltage at A with the port open.</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>The two internal branch currents sum to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">3i_x</annotation></semantics></math></span>. Use that balance to find the drop across 3 kΩ.<div class="reviews"><a href="u03.html?at=23.44#slide-3">0:23 · Thévenin voltage</a>
+<a href="u03.html#topic-1">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">How does the 6 mA split between the resistor and the dependent source? <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>6 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>3</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">6=3i_x</annotation></semantics></math></span> in milliamps gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_x=2</annotation></semantics></math></span> mA. The open-circuit voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2\times3=6</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>3</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">6=3i_x</annotation></semantics></math></span> in milliamps gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_x=2</annotation></semantics></math></span> mA. The open-circuit voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2\times3=6</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-3">3) To measure resistance with a test source, which change is valid?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Open the independent source only.</span></label>
+<template data-error="0">Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Open both current sources.</span></label>
+<template data-error="1">Removing the diamond discards part of the test current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Short the independent source only.</span></label>
+<template data-error="2">A short would force zero voltage at A.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>A current source set to zero carries zero current. The diamond still obeys its control law.<div class="reviews"><a href="u03.html?at=0#slide-test">0:00 · Test sources for Thévenin resistance</a>
+<a href="u03.html#topic-2">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">Which source still responds to the test voltage?</template><template data-retry="2">What current can pass through an independent current source set to zero?</template> <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>Open the independent source only.</b>Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Open the independent source only.</b> Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-4">4) With the independent source off, apply 3 V at A. What resistance does the test source see?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">kΩ</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Calculate both currents supplied by the test source, then use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>t</mi></msub><mi mathvariant="normal">/</mi><msub><mi>I</mi><mi>t</mi></msub></mrow><annotation encoding="application/x-tex">V_t/I_t</annotation></semantics></math></span>.<div class="reviews"><a href="u03.html?at=21.8#slide-test">0:21 · Apply a test voltage</a>
+<a href="u03.html#topic-2">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">What total current must the test source supply to the two branches?</template><template data-retry="3">Besides the 3 kΩ resistor, which branch draws current from the test source?</template> <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>1 kΩ</b>The resistor draws 1 mA and the diamond draws 2 mA. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{\rm Th}=3\,\mathrm V/(3\,\mathrm{mA})=1</annotation></semantics></math></span> kΩ. A 1 kΩ load would halve the open-circuit voltage.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1 kΩ</b> The resistor draws 1 mA and the diamond draws 2 mA. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{\rm Th}=3\,\mathrm V/(3\,\mathrm{mA})=1</annotation></semantics></math></span> kΩ. A 1 kΩ load would halve the open-circuit voltage.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Setting the gain of a sensor amplifier">
+<h2><span>Setting the gain of a sensor amplifier</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="12" data-tolerance="0.01">
+<fieldset><legend id="p-try">A sensor drives the noninverting input of an ideal op-amp at 0.60 V. A 3 kΩ resistor connects the inverting input to ground. What feedback resistance between the output and the inverting input sets the output to 3.0 V in linear operation?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">kΩ</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>The inverting input sits at the sensor voltage. Subtract that voltage from the output to find the drop across the feedback resistor.<div class="reviews"><a href="u03.html?at=26.44#slide-gain">0:26 · Returning half the output</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">What current flows through the 3 kΩ resistor? Can any of it enter the minus input?</template><template data-retry="15">Does the full 3.0 V appear across the feedback resistor or across the entire divider?</template><template data-retry="0.75">What voltage would this feedback resistor drop at the current set by the 3 kΩ branch?</template> <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>12 kΩ</b>The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>12 kΩ</b> The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Setting the gain of a sensor amplifier</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u04.html">Unit 4</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="What the load sees">
+<h2><span>What the load sees</span></h2>
+<p>Disconnect the load from a linear two-terminal network. Measure the open-circuit voltage across the port. As the port delivers current, the loaded voltage changes with the slope of its current–voltage relation.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>−</mo><msub><mi>i</mi><mi>L</mi></msub><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=V_{\mathrm{Th}}-i_L R_{\mathrm{Th}}</annotation></semantics></math></span></div>
+<p class="example">A source reads 9 V open-circuit and 6 V while delivering 1 mA. The 3 V drop corresponds to Rₜₕ = 3 kΩ. The same two numbers predict its voltage for any resistive load.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Measuring the port resistance">
+<h2><span>Measuring the port resistance</span></h2>
+<p>Set independent voltage sources to zero volts and independent current sources to zero amperes. Keep dependent sources active. Apply a test voltage and compute the current entering the port.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>V</mi><mi>t</mi></msub><msub><mi>I</mi><mi>t</mi></msub></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{Th}}=\frac{V_t}{I_t}</annotation></semantics></math></span></div>
+<p class="example">A 1 V test drives 0.25 mA into a network, so Rₜₕ = 4 kΩ. With its sources restored, an 8 V open-circuit reading gives the equivalent Norton source current 8 V/4 kΩ = 2 mA.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Loading a divider">
+<h2><span>Loading a divider</span></h2>
+<p>A resistive load forms a divider with Rₜₕ. As its resistance falls, the load voltage falls and the current rises. For positive Rₜₕ, the load power peaks at half the open-circuit voltage. The two resistors then carry equal current and have equal voltage drops, so Rₗ = Rₜₕ.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow><mn>2</mn></msubsup><msub><mi>R</mi><mi>L</mi></msub></mrow><mrow><mo stretchy="false">(</mo><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>+</mo><msub><mi>R</mi><mi>L</mi></msub><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_L=\frac{V_{\mathrm{Th}}^2 R_L}{(R_{\mathrm{Th}}+R_L)^2}</annotation></semantics></math></span></div>
+<p class="example">A 12 V Thévenin source with 3 kΩ series resistance gives 6 V across a matched 3 kΩ load. The load power is (6 V)²/3 kΩ = 12 mW.</p>
+<div data-demonstration="u03"></div>
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Isolating the source with an op-amp">
+<h2><span>Isolating the source with an op-amp</span></h2>
+<p>A meter takes current from the node it measures. With a voltage follower, the sensor feeds the plus input and the output connects directly to the minus input. The amplifier draws power from its supplies to drive the meter. An ideal input draws zero current. Negative feedback makes the input voltages equal while the amplifier operates in its linear range.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mo>−</mo></msub><mo>=</mo><msub><mi>v</mi><mo>+</mo></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_-=v_+</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mo>−</mo></msub><mo>=</mo><msub><mi>i</mi><mo>+</mo></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_-=i_+=0</annotation></semantics></math></span></div>
+<p class="example">A sensor has an open-circuit voltage of 2 V and a series resistance of 10 kΩ. A 10 kΩ meter reads 1 V directly. With a follower it reads 2 V if the output can supply 0.2 mA at 2 V. A current limit of 0.1 mA would hold the reading to 1 V.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Find the port’s open-circuit voltage, then use its resistance to predict the loaded voltage. For a feedback amplifier, write KCL at the input node using zero input current and equal input voltages while the amplifier operates linearly.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-overview-start.webp" alt=""></span><b>Thévenin voltage and resistance</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-start.webp" alt=""></span><b>Voltage divider loading</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-summary-start.webp" alt=""></span><b>Op-amp voltage follower</b></a>
+<a href="#slide-current"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-current-start.webp" alt=""></span><b>Op-amp output current limits</b></a>
+<a href="#slide-gain"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-gain-start.webp" alt=""></span><b>Noninverting amplifier gain</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-test"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-test-start.webp" alt=""></span><b>Test sources for Thévenin resistance</b></a>
+<a href="#slide-norton"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-norton-start.webp" alt=""></span><b>Norton current and load power</b></a>
+<a href="#slide-match"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-match-start.webp" alt=""></span><b>Maximum power transfer</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Meter reading</b></a>
+<a href="#check-2"><span>Problem 2</span><b>The same source, two measurements</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Changing the feedback divider</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Inverting amplifier and virtual ground</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Measure a port with a dependent source</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Setting the gain of a sensor amplifier</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

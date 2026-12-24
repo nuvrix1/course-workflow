@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:04.160
+A rectangle in time
+and a rectangle in frequency
+
+00:00:04.160 --> 00:00:06.560
+gave us very similar calculations.
+
+00:00:06.560 --> 00:00:09.040
+Can we use one transform
+to find the other?
+
+00:00:09.720 --> 00:00:12.600
+Suppose x of t has Fourier transform
+
+00:00:12.600 --> 00:00:16.120
+capital X of omega.
+We'll use angular frequency,
+
+00:00:16.120 --> 00:00:19.640
+so the inverse transform carries
+a factor of one over two pi.
+
+00:00:20.538 --> 00:00:22.782
+What happens if we treat capital X
+
+00:00:22.782 --> 00:00:26.013
+as a function of time
+and transform it again?
+
+00:00:30.080 --> 00:00:32.400
+Start with the inverse transform.
+
+00:00:32.400 --> 00:00:35.760
+Rename its integration
+variable t, and evaluate
+
+00:00:35.760 --> 00:00:39.120
+the result at negative omega.
+The minus sign in the argument
+
+00:00:39.120 --> 00:00:41.280
+reverses the sign in the exponential.
+
+00:00:41.800 --> 00:00:44.040
+Multiply both sides by two pi.
+
+00:00:44.040 --> 00:00:46.353
+Then two pi times x of negative omega
+
+00:00:46.353 --> 00:00:48.520
+equals the integral
+from minus infinity
+
+00:00:48.520 --> 00:00:50.680
+to infinity of capital X of t
+
+00:00:50.680 --> 00:00:54.360
+times e to the minus j omega t, d t.
+
+00:00:54.800 --> 00:00:57.120
+On the right
+we have exactly the forward
+
+00:00:57.120 --> 00:00:59.840
+Fourier transform of capital X of t.
+
+00:01:03.840 --> 00:01:06.240
+So capital X of t transforms
+
+00:01:06.240 --> 00:01:09.920
+into two pi times x of negative omega.
+
+00:01:09.920 --> 00:01:11.760
+This is the duality rule.
+
+00:01:12.120 --> 00:01:14.920
+Notice the reversal.
+For a centered rectangle,
+
+00:01:14.920 --> 00:01:17.880
+flipping it makes no
+visible difference.
+
+00:01:18.240 --> 00:01:22.503
+But if the original pulse lies
+entirely to the right of zero,
+
+00:01:22.503 --> 00:01:25.345
+its reversed copy lies to the left.
+
+00:01:25.345 --> 00:01:27.477
+That's a quick way to check the sign.

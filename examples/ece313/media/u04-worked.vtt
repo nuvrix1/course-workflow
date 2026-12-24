@@ -1,0 +1,241 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.774
+An optical receiver counts
+photons in a fixed time window.
+
+00:00:04.774 --> 00:00:09.184
+Even with the transmitter off,
+it picks up background light.
+
+00:00:09.184 --> 00:00:13.091
+We'd like to decide
+whether a flash was sent.
+
+00:00:15.850 --> 00:00:18.580
+Under hypothesis zero, with no flash,
+
+00:00:18.580 --> 00:00:21.409
+the count is Poisson with mean one.
+
+00:00:21.409 --> 00:00:24.067
+Under hypothesis one, with a flash,
+
+00:00:24.067 --> 00:00:27.677
+the total count is Poisson
+with mean four.
+
+00:00:30.450 --> 00:00:32.952
+The receiver reports a flash whenever
+
+00:00:32.952 --> 00:00:36.522
+the count reaches a threshold,
+k, or higher.
+
+00:00:36.522 --> 00:00:39.843
+We want to catch
+as many flashes as possible
+
+00:00:39.843 --> 00:00:44.002
+while keeping false alarms
+at or below five percent.
+
+00:00:46.750 --> 00:00:49.831
+Imagine moving
+the threshold to the right.
+
+00:00:49.831 --> 00:00:52.744
+Think about windows
+with no flash first,
+
+00:00:52.744 --> 00:00:55.276
+then about windows with a flash.
+
+00:00:55.276 --> 00:00:59.660
+What happens to the two
+chances of reporting a flash?
+
+00:01:05.700 --> 00:01:07.201
+Both chances fall.
+
+00:01:07.201 --> 00:01:11.862
+Without a flash the shaded tail
+gives the false alarm probability.
+
+00:01:11.862 --> 00:01:16.194
+With a flash the shaded tail
+gives the detection probability.
+
+00:01:16.194 --> 00:01:20.425
+We want the lowest threshold
+that satisfies the limit.
+
+00:01:23.150 --> 00:01:27.559
+Try three. For a false alarm,
+use the mean of one.
+
+00:01:27.559 --> 00:01:29.096
+Use the complement.
+
+00:01:29.096 --> 00:01:33.398
+Subtract the probabilities of zero,
+one and two from one.
+
+00:01:33.398 --> 00:01:37.260
+Should we also subtract
+the probability of three?
+
+00:01:43.300 --> 00:01:45.934
+No. Three counts as an alarm.
+
+00:01:45.934 --> 00:01:49.852
+The first three masses are one,
+one and one half,
+
+00:01:49.852 --> 00:01:52.942
+all multiplied by e to the minus one.
+
+00:01:52.942 --> 00:01:55.147
+The remaining probability is about
+
+00:01:55.147 --> 00:01:58.004
+eight percent. That's too high.
+
+00:02:00.750 --> 00:02:02.949
+Raise the threshold to four.
+
+00:02:02.949 --> 00:02:06.255
+The only count that changes
+sides is three.
+
+00:02:06.255 --> 00:02:09.147
+Subtract the probability
+of exactly three.
+
+00:02:09.147 --> 00:02:12.309
+Start with e to the power
+negative one.
+
+00:02:12.309 --> 00:02:15.432
+Divide by three factorial,
+which is six.
+
+00:02:15.432 --> 00:02:18.231
+Now the false alarm
+probability is about
+
+00:02:18.231 --> 00:02:20.401
+one point nine percent.
+
+00:02:23.150 --> 00:02:25.130
+Three fails, four works.
+
+00:02:25.130 --> 00:02:29.165
+A fixed integer threshold can't
+give exactly five percent.
+
+00:02:29.165 --> 00:02:33.729
+Could we improve the chance
+of detection by choosing five?
+
+00:02:39.800 --> 00:02:43.373
+A threshold of five would
+also discard real flashes
+
+00:02:43.373 --> 00:02:45.347
+that produced four photons.
+
+00:02:45.347 --> 00:02:47.669
+Four is our best threshold among
+
+00:02:47.669 --> 00:02:50.721
+the choices that meet the constraint.
+
+00:02:53.450 --> 00:02:56.480
+To find the chance of missing a flash,
+
+00:02:56.480 --> 00:02:59.561
+change to the distribution
+with mean four.
+
+00:02:59.561 --> 00:03:01.904
+Keep the same decision boundary.
+
+00:03:01.904 --> 00:03:06.120
+A miss puts us at zero,
+one, two or three.
+
+00:03:08.850 --> 00:03:12.126
+Those four Poisson probabilities
+add up to about
+
+00:03:12.126 --> 00:03:14.734
+zero point four three three five.
+
+00:03:14.734 --> 00:03:17.514
+Subtract that miss
+probability from one.
+
+00:03:17.514 --> 00:03:18.954
+So we detect about
+
+00:03:18.954 --> 00:03:22.389
+zero point five six six five
+of the flashes,
+
+00:03:22.389 --> 00:03:24.964
+or about fifty seven percent.
+
+00:03:27.700 --> 00:03:32.554
+What if we just chose the more
+likely explanation for each count?
+
+00:03:32.554 --> 00:03:35.983
+Divide the probability
+of a count under a flash
+
+00:03:35.983 --> 00:03:38.875
+by the probability
+under background alone.
+
+00:03:38.875 --> 00:03:40.480
+The factorials cancel.
+
+00:03:40.480 --> 00:03:43.324
+The ratio is e to the negative three
+
+00:03:43.324 --> 00:03:45.575
+times four to the x.
+
+00:03:48.350 --> 00:03:52.142
+The ratio grows by a factor
+of four each time.
+
+00:03:52.142 --> 00:03:55.895
+At two counts,
+sixteen is smaller than e cubed.
+
+00:03:55.895 --> 00:03:58.946
+At three counts, sixty four is larger.
+
+00:03:58.946 --> 00:04:01.844
+Maximum likelihood would
+start reporting flashes
+
+00:04:01.844 --> 00:04:03.554
+at three.
+
+00:04:05.900 --> 00:04:09.659
+That would catch more flashes,
+but we already checked
+
+00:04:09.659 --> 00:04:12.299
+its eight percent false alarm rate.
+
+00:04:12.299 --> 00:04:15.308
+The model gave us
+the two distributions.
+
+00:04:15.308 --> 00:04:19.728
+The five percent limit decided
+where to draw the line.

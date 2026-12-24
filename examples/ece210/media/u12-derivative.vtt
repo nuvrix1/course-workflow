@@ -1,0 +1,95 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:03.280
+Suppose we know
+the response of a linear
+
+00:00:03.280 --> 00:00:06.160
+time invariant system to a unit step.
+
+00:00:06.160 --> 00:00:08.240
+Can we recover its impulse response?
+
+00:00:10.120 --> 00:00:12.680
+The derivative
+of the step is an impulse.
+
+00:00:12.680 --> 00:00:16.680
+Differentiating the step response
+gives the corresponding output.
+
+00:00:17.280 --> 00:00:20.560
+So h of t equals the derivative
+
+00:00:20.560 --> 00:00:24.480
+of the step response,
+s of t, with respect to t.
+
+00:00:27.840 --> 00:00:30.480
+This step response
+jumps from zero to two,
+
+00:00:30.480 --> 00:00:34.320
+then falls along a straight
+line to zero at time two.
+
+00:00:34.760 --> 00:00:37.427
+Between the endpoints
+its slope is negative one,
+
+00:00:37.427 --> 00:00:39.720
+so h of t equals negative one
+
+00:00:39.720 --> 00:00:42.200
+for t strictly between zero and two.
+
+00:00:42.640 --> 00:00:45.440
+On the flat pieces the slope is zero.
+
+00:00:45.440 --> 00:00:46.960
+That leaves the jump.
+
+00:00:50.200 --> 00:00:53.400
+At zero the jump
+has size positive two,
+
+00:00:53.400 --> 00:00:56.040
+so we need an impulse of weight two.
+
+00:00:56.400 --> 00:01:00.800
+Putting both parts together,
+h of t starts with twice delta of t.
+
+00:01:01.480 --> 00:01:04.040
+From that we subtract
+a rectangular pulse,
+
+00:01:04.040 --> 00:01:07.320
+the step at zero
+minus the step delayed by two.
+
+00:01:07.680 --> 00:01:10.240
+At time two the slope changes,
+
+00:01:10.240 --> 00:01:12.640
+but the step response
+is continuous there.
+
+00:01:12.640 --> 00:01:14.240
+There's no second impulse.
+
+00:01:17.760 --> 00:01:21.508
+Integrate the impulse response
+to recover the step response.
+
+00:01:21.508 --> 00:01:25.867
+The impulse starts us at two, then
+the negative rectangle brings us down.
+
+00:01:26.387 --> 00:01:29.907
+The net area is two
+plus negative one times two,
+
+00:01:29.907 --> 00:01:33.027
+or zero. That's
+where the step response ends.

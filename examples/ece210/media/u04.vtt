@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.880 --> 00:00:03.680
+In the last circuit,
+five volts minus one volt
+
+00:00:03.680 --> 00:00:06.000
+left four volts across the resistor.
+
+00:00:06.520 --> 00:00:11.640
+This time the capacitor voltage
+at zero minus is two volts.
+
+00:00:12.363 --> 00:00:16.603
+The source voltage is eight volts.
+Where will the capacitor voltage
+
+00:00:16.603 --> 00:00:18.350
+start when we close the switch?
+
+00:00:22.111 --> 00:00:25.794
+The switch closes, but the resistor
+keeps the current finite.
+
+00:00:26.314 --> 00:00:28.714
+So the capacitor voltage at zero plus,
+
+00:00:28.714 --> 00:00:31.834
+just after switching,
+is still two volts.
+
+00:00:32.514 --> 00:00:34.834
+That leaves eight minus two,
+
+00:00:34.834 --> 00:00:37.554
+or six volts across the resistor.
+
+00:00:41.360 --> 00:00:44.000
+As the capacitor charges
+toward eight volts,
+
+00:00:44.000 --> 00:00:47.040
+how quickly does
+that six volt gap close?
+
+00:00:47.640 --> 00:00:52.120
+The time constant, tau,
+is resistance times capacitance.
+
+00:00:52.560 --> 00:00:56.640
+Here tau equals one kilohm
+times one microfarad,
+
+00:00:56.640 --> 00:00:58.290
+or one millisecond.
+
+00:01:01.680 --> 00:01:05.280
+The smaller the gap,
+the less current flows,
+
+00:01:05.280 --> 00:01:08.160
+so the capacitor charges more slowly.
+
+00:01:08.830 --> 00:01:11.710
+That gives us exponential
+decay of the gap.
+
+00:01:12.210 --> 00:01:15.490
+Eight volts
+minus the capacitor voltage at time t
+
+00:01:15.490 --> 00:01:19.490
+equals six volts times e to the power
+minus t over tau.
+
+00:01:20.500 --> 00:01:23.540
+Watch how the curve flattens
+as the gap shrinks.
+
+00:01:26.960 --> 00:01:28.572
+Look back at one millisecond.
+
+00:01:28.572 --> 00:01:32.400
+Here t equals tau,
+so the exponent is minus one.
+
+00:01:32.920 --> 00:01:36.920
+The gap has fallen to six
+divided by e volts,
+
+00:01:36.920 --> 00:01:39.720
+about thirty-seven percent
+of its initial value.
+
+00:01:40.560 --> 00:01:44.880
+The capacitor voltage at tau
+is eight minus six over e,
+
+00:01:44.880 --> 00:01:47.760
+or about five point seven nine volts.
+
+00:01:51.040 --> 00:01:55.567
+Now repeat the experiment with twice
+the resistance and the same capacitor.
+
+00:01:55.927 --> 00:02:00.247
+Tau equals two kilohms
+times one microfarad,
+
+00:02:00.247 --> 00:02:01.847
+or two milliseconds.
+
+00:02:02.697 --> 00:02:05.577
+The new curve takes
+twice as long to reach
+
+00:02:05.577 --> 00:02:08.297
+the same five point seven nine volts.
+
+00:02:09.597 --> 00:02:11.901
+Both curves approach eight volts.
+
+00:02:11.901 --> 00:02:14.957
+What happens to the resistor current
+as the gap closes?

@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.641
+A panel has four sockets.
+
+00:00:02.641 --> 00:00:07.360
+Put a red plug in one socket
+and a blue plug in another.
+
+00:00:07.360 --> 00:00:11.822
+If you swap them,
+does that give a different wiring?
+
+00:00:17.350 --> 00:00:19.738
+Yes. Hold red fixed and list
+
+00:00:19.738 --> 00:00:22.450
+the three remaining choices for blue.
+
+00:00:22.450 --> 00:00:24.721
+Repeat for every red position.
+
+00:00:24.721 --> 00:00:26.305
+Four times three gives
+
+00:00:26.305 --> 00:00:27.669
+twelve wirings.
+
+00:00:27.669 --> 00:00:31.988
+We multiply because each first
+choice has three continuations.
+
+00:00:34.550 --> 00:00:37.334
+Replace both plugs
+with identical ones.
+
+00:00:37.334 --> 00:00:40.091
+Now the two orders look the same.
+
+00:00:40.091 --> 00:00:43.172
+Four choose two counts
+the occupied pairs.
+
+00:00:43.172 --> 00:00:45.125
+Twelve divided by two gives
+
+00:00:45.125 --> 00:00:46.883
+six pairs of sockets.
+
+00:00:46.883 --> 00:00:50.637
+Each pair appeared twice
+in our original list.
+
+00:00:53.200 --> 00:00:56.599
+For n choose k,
+begin with all the possible
+
+00:00:56.599 --> 00:00:58.766
+orderings of the full set.
+
+00:00:58.766 --> 00:01:00.556
+That gives n factorial.
+
+00:01:00.556 --> 00:01:03.565
+Divide out the orders
+within each group.
+
+00:01:03.565 --> 00:01:06.097
+The chosen group has k elements.
+
+00:01:06.097 --> 00:01:09.086
+The other group has n minus k.
+
+00:01:11.650 --> 00:01:14.515
+Let any socket be empty or occupied.
+
+00:01:14.515 --> 00:01:16.822
+Now each has two possibilities.
+
+00:01:16.822 --> 00:01:18.631
+Two to the fourth gives
+
+00:01:18.631 --> 00:01:19.987
+sixteen patterns.
+
+00:01:19.987 --> 00:01:22.258
+With one designated socket occupied,
+
+00:01:22.258 --> 00:01:25.787
+three free sockets still
+make eight patterns.

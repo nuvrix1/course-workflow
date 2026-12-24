@@ -2,9 +2,24 @@
 
 ## What ships
 
-The original source, teaching method as written here, example records, vector illustrations, browser runtime and tests are offered under the [MIT license](../LICENSE). Keep that copyright and permission notice with copies and substantial portions. Generated sites include `LICENSE.txt` for the player and `CREDITS.txt` for included resources. Specify your own rights in the optional course-level `contentNotice` text. When adapting an example, replace or remove its notice before building. Keep the required attribution for any retained material.
+The toolkit, documentation and fictional examples under `courseflow/examples` use the [MIT license](../LICENSE). Keep the copyright and permission notice with copies and substantial portions. Sites built with Course Workflow include `LICENSE.txt` for the player and `CREDITS.txt` for the resources. Use the course-level `contentNotice` to identify your own work and preserve credit for material you adapt.
 
-The source distribution is UTF-8 text. It contains no course recordings, private teaching documents, trained weights, personal voice data, student work, account settings, private history, access tokens, platform branding or third-party runtime bundles. The user interface and drawings use original code. A spoken demonstration is a separate output made from fictional text and public synthetic resources. The only included typeface in the optional styled site is an unmodified publicly distributed font, accompanied by its license.
+Treat every course notice and figure credit as public text. Site builds, site checks and reading exports reject common local paths, links with embedded credentials and hidden direction changes in credits. Review the final credits and the extracted ZIP yourself. An automated check cannot recognize every private reference.
+
+## Engineering courses
+
+Both courses are independent study resources without university affiliation or endorsement. The full editions include their editable sources, pages, captions, silent animations, still images and a licensed font. Their practice keys are visible. They contain no course archives, official assignments or assessment banks, recordings, voice models, learner records or proprietary platform files.
+
+| Course | Teaching material and required credit | Software | Bundled font |
+|---|---|---|---|
+| [ECE 210](../examples/ece210/README.md) | Circuits and Signals contributors · [CC BY 4.0](../examples/ece210/LICENSE-content.txt) | [MIT](../examples/ece210/LICENSE) | [Nunito OFL 1.1](../examples/ece210/assets/nunito-OFL.txt) |
+| [ECE 313](../examples/ece313/README.md) | Engineering Probability contributors · [CC BY 4.0](../examples/ece313/LICENSE-content.txt) | [MIT, both notices](../examples/ece313/LICENSE) | [Nunito OFL 1.1](../examples/ece313/assets/nunito-OFL.txt) |
+
+Teaching materials include text, equations as presented, practice, feedback, illustrations, captions, animations and lesson data. The same division applies within the generated pages. When sharing an adaptation, name the contributors, link to the source edition and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), retain applicable notices and indicate what changed. Keep the software and font notices with those files. Separately installed development dependencies keep their own terms.
+
+The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) pilots adapt these teaching materials under CC BY 4.0. Each catalog documents the changes in `contentNotice`, which the build copies into `CREDITS.txt`. Illustrations reproduced in the [walkthrough](../examples/README.md) retain the course content license.
+
+The Python package contains the toolkit and its small fictional examples. The engineering courses are available in the repository and source ZIP. A spoken demo built with public synthetic resources is a separate output.
 
 ## Upstream review
 
@@ -24,8 +39,8 @@ See [the exact file pins](../courseflow/assets.py). Setup uses HTTPS and SHA-256
 
 1. Keep inputs, indexes, local examples under development, generated speech, reports and builds outside the checkout. Keep previous versions under your control. Do not point a general web server at the authoring directory.
 2. Treat source extraction as a private aid. Hidden text, document properties and even visible worked solutions may identify people. The public builder reads an explicit course catalog. It never copies a source directory wholesale. Confirm ownership or permission for every copied, adapted or quoted item.
-3. Check names, affiliations, dates, personal notes, answer logs, URLs, local paths, generated transcripts, filenames, internal IDs, images, source maps, comments and archive metadata. A PNG re-encode removes metadata but cannot remove writing visible in an image. Do not include a personal recording or speaker profile. A technology license is separate from consent and rights in a voice.
+3. Check names, affiliations, dates, personal notes, answer logs, URLs, local paths, generated transcripts, filenames, internal IDs, images, source maps, comments and archive metadata. The site builder strips raster metadata and clears hidden colors in fully transparent pixels. Partially transparent pixels retain their colors. Remove sensitive content from the source image and inspect the published copy. Do not include a personal recording or speaker profile. A technology license is separate from consent and rights in a voice.
 4. The player stores drafts, earlier versions, graded attempts, drawings and preferences in the browser's local storage. It does not send them back to the server. Anyone with access to that browser profile may see them. Use a private device or an appropriate isolated learner profile. Storage can be blocked or evicted. File URL storage varies by browser. For reliable cross-page work, use one consistent local HTTP address.
-5. The local server binds only to loopback. It exposes only generated files named in the inventory. Site files include answer keys and are for study. Do not put confidential answer keys, live exams, analytics endpoints or credentials in them.
+5. The `courseflow serve` command binds to loopback and exposes only generated files named in the inventory. Use the included `serve.py` inside each full engineering edition for its static site. Site files include answer keys and are for study. Do not put confidential answer keys, live exams, analytics endpoints or credentials in them.
 6. Use the [verification checklist](verification.md) before distributing a project. The reviewed source allowlist protects filenames. It cannot protect sensitive edits to allowed files. Hashes detect changes between reviews. A separate human review remains necessary.
 7. A publishing account, commits, signatures, build logs and uploads can disclose identity. Decide on a publishing identity and permission to distribute before creating remote history or sharing artifacts.

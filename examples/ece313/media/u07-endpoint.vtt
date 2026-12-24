@@ -1,0 +1,185 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.712
+A timer records a wait
+of four seconds.
+
+00:00:03.712 --> 00:00:06.259
+Fit a uniform model on the closed
+
+00:00:06.259 --> 00:00:09.607
+interval from zero to b,
+with b positive.
+
+00:00:09.607 --> 00:00:12.505
+Consider three,
+four and eight seconds.
+
+00:00:12.505 --> 00:00:17.366
+Which values of b give
+a positive density at our observation?
+
+00:00:23.400 --> 00:00:26.706
+A limit of three rules
+out our observation.
+
+00:00:26.706 --> 00:00:28.797
+Four and eight both work.
+
+00:00:28.797 --> 00:00:31.333
+Keep the reading fixed at four.
+
+00:00:31.333 --> 00:00:33.841
+The likelihood is zero below four,
+
+00:00:33.841 --> 00:00:36.522
+and one over b starting at four.
+
+00:00:36.522 --> 00:00:40.123
+Which feasible limit
+gives the greatest height?
+
+00:00:46.150 --> 00:00:50.820
+Making b larger spreads the same
+unit of area over more time.
+
+00:00:50.820 --> 00:00:52.264
+The best limit is
+
+00:00:52.264 --> 00:00:56.140
+four seconds. The density
+includes the endpoint here.
+
+00:00:56.140 --> 00:01:00.740
+What if our formula assigned
+zero density at that endpoint?
+
+00:01:06.800 --> 00:01:09.299
+That changes no
+interval probabilities,
+
+00:01:09.299 --> 00:01:11.606
+but it changes this likelihood.
+
+00:01:11.606 --> 00:01:16.019
+Now b must strictly exceed
+four to give a positive height.
+
+00:01:16.019 --> 00:01:18.746
+We can approach one quarter as closely
+
+00:01:18.746 --> 00:01:21.242
+as we like without reaching it.
+
+00:01:21.242 --> 00:01:23.817
+There is no maximizing value.
+
+00:01:26.550 --> 00:01:29.190
+The clock still reads four seconds.
+
+00:01:29.190 --> 00:01:31.425
+Now fit an exponential model.
+
+00:01:31.425 --> 00:01:34.470
+Our observation
+is a duration in seconds.
+
+00:01:34.470 --> 00:01:37.299
+The parameter is a rate per second.
+
+00:01:37.299 --> 00:01:39.682
+Every positive rate is possible.
+
+00:01:39.682 --> 00:01:41.298
+The likelihood is lambda
+
+00:01:41.298 --> 00:01:44.163
+times e to the negative four lambda.
+
+00:01:44.163 --> 00:01:47.179
+What rate makes the density highest?
+
+00:01:53.250 --> 00:01:54.617
+Take the derivative
+
+00:01:54.617 --> 00:01:56.331
+of the log likelihood.
+
+00:01:56.331 --> 00:01:58.104
+We get one over lambda
+
+00:01:58.104 --> 00:02:01.959
+minus four. This changes
+from positive to negative at
+
+00:02:01.959 --> 00:02:03.829
+one quarter per second.
+
+00:02:03.829 --> 00:02:08.983
+Take the reciprocal and we recover
+the four seconds on our clock.
+
+00:02:11.750 --> 00:02:13.622
+Add an independent observation
+
+00:02:13.622 --> 00:02:16.667
+of two seconds under
+the same conditions.
+
+00:02:16.667 --> 00:02:20.783
+Go back to including the endpoint
+in our uniform model.
+
+00:02:20.783 --> 00:02:23.693
+Which estimate changes,
+the uniform limit,
+
+00:02:23.693 --> 00:02:26.418
+the exponential rate, or both?
+
+00:02:32.450 --> 00:02:34.384
+Multiply the two densities.
+
+00:02:34.384 --> 00:02:35.819
+The uniform likelihood
+
+00:02:35.819 --> 00:02:37.556
+is one over b squared
+
+00:02:37.556 --> 00:02:40.556
+once the interval contains
+both observations.
+
+00:02:40.556 --> 00:02:44.483
+The longer wait still sets
+the smallest possible limit.
+
+00:02:44.483 --> 00:02:47.238
+Four seconds remains the estimate.
+
+00:02:50.000 --> 00:02:52.362
+For the exponential model we get
+
+00:02:52.362 --> 00:02:56.069
+lambda squared
+times e to the negative six lambda.
+
+00:02:56.069 --> 00:02:58.431
+The log likelihood now has slope
+
+00:02:58.431 --> 00:03:00.518
+two over lambda minus six.
+
+00:03:00.518 --> 00:03:01.994
+The rate changes to
+
+00:03:01.994 --> 00:03:03.752
+one third per second.
+
+00:03:03.752 --> 00:03:06.572
+The two durations
+average three seconds.
+
+00:03:06.572 --> 00:03:10.551
+Take the reciprocal to get
+the rate per second.

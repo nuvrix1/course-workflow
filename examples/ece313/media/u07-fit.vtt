@@ -1,0 +1,153 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.595
+We observe one Gaussian
+reading at three.
+
+00:00:03.595 --> 00:00:08.056
+If the standard deviation stays
+fixed and we slide the center,
+
+00:00:08.056 --> 00:00:11.882
+where is the density
+at our observation highest?
+
+00:00:17.450 --> 00:00:19.541
+Center the bell at three.
+
+00:00:19.541 --> 00:00:21.489
+The maximum likelihood estimate
+
+00:00:21.489 --> 00:00:23.396
+of the mean is three.
+
+00:00:23.396 --> 00:00:27.113
+A density can rank explanations
+of one measurement even
+
+00:00:27.113 --> 00:00:31.236
+though the probability
+at that exact point is zero.
+
+00:00:33.800 --> 00:00:38.075
+Keep the reading at three,
+but fix the mean at one.
+
+00:00:38.075 --> 00:00:40.611
+Let v be the positive variance.
+
+00:00:40.611 --> 00:00:43.194
+At our reading the density has two
+
+00:00:43.194 --> 00:00:46.829
+factors. One
+over the square root of the product
+
+00:00:46.829 --> 00:00:48.500
+of two pi and v,
+
+00:00:48.500 --> 00:00:50.109
+times an exponential.
+
+00:00:50.109 --> 00:00:52.715
+Its exponent
+is negative squared distance
+
+00:00:52.715 --> 00:00:54.401
+divided by twice v.
+
+00:00:54.401 --> 00:00:58.893
+Which factor goes to zero
+as the variance gets enormous?
+
+00:01:04.450 --> 00:01:06.649
+The factor in front shrinks.
+
+00:01:06.649 --> 00:01:09.751
+The exponential
+approaches one. Take logs.
+
+00:01:09.751 --> 00:01:11.483
+The log likelihood starts
+
+00:01:11.483 --> 00:01:15.307
+with a constant minus half
+the natural log of v.
+
+00:01:15.307 --> 00:01:17.947
+The exponent becomes the next term.
+
+00:01:17.947 --> 00:01:21.553
+Subtract the squared difference
+between three and one,
+
+00:01:21.553 --> 00:01:23.579
+divided by twice v.
+
+00:01:26.150 --> 00:01:29.078
+Differentiate with respect
+to the variance.
+
+00:01:29.078 --> 00:01:30.581
+The logarithm contributes
+
+00:01:30.581 --> 00:01:32.600
+minus one over twice v.
+
+00:01:32.600 --> 00:01:34.292
+The last term contributes
+
+00:01:34.292 --> 00:01:36.932
+positive four over twice v squared.
+
+00:01:36.932 --> 00:01:38.774
+With a common denominator,
+
+00:01:38.774 --> 00:01:41.234
+the numerator is four minus v.
+
+00:01:41.234 --> 00:01:44.142
+Where does the slope change sign?
+
+00:01:49.700 --> 00:01:51.710
+The denominator is positive.
+
+00:01:51.710 --> 00:01:54.278
+Below four the slope is positive.
+
+00:01:54.278 --> 00:01:56.180
+Above four it's negative.
+
+00:01:56.180 --> 00:01:57.872
+So the estimated variance
+
+00:01:57.872 --> 00:02:00.965
+is four, and the estimated
+standard deviation
+
+00:02:00.965 --> 00:02:03.650
+is two. What if the reading had
+
+00:02:03.650 --> 00:02:06.558
+landed exactly at the known mean?
+
+00:02:12.100 --> 00:02:16.653
+The distance would be zero
+and the exponential would equal one.
+
+00:02:16.653 --> 00:02:18.056
+The likelihood would
+
+00:02:18.056 --> 00:02:21.265
+be one
+over the square root of the product
+
+00:02:21.265 --> 00:02:23.072
+of two pi and v.
+
+00:02:23.072 --> 00:02:27.625
+For any positive variance a smaller
+one gives a higher density.
+
+00:02:27.625 --> 00:02:30.758
+There is no maximum in this model.

@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier transforms and bandwidth · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u09">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u09">Unit 9</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Fourier transforms and bandwidth</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="From a pulse train to one pulse">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-start.mp4" poster="../assets/boards/u09-start-start.webp" aria-label="From a pulse train to one pulse"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:04.000
+Up to now we&#39;ve assumed
+the waveform repeats.
+
+00:00:04.000 --&gt; 00:00:06.960
+Imagine sending a short
+pulse once every second.
+
+00:00:07.663 --&gt; 00:00:10.201
+If we double the time between pulses,
+
+00:00:10.201 --&gt; 00:00:12.979
+what happens to the spacing
+between the harmonics?
+
+00:00:16.299 --&gt; 00:00:19.179
+The fundamental frequency
+is cut in half,
+
+00:00:19.179 --&gt; 00:00:22.379
+and the lines in the spectrum
+move closer together.
+
+00:00:26.000 --&gt; 00:00:30.222
+Now separate the pulses so far
+that we&#39;re left with just one.
+
+00:00:30.222 --&gt; 00:00:34.000
+We&#39;ll use the Fourier transform
+to describe its continuous spectrum.
+
+00:00:34.708 --&gt; 00:00:39.149
+We&#39;ll see how the spectrum changes
+if we stretch or delay the pulse.
+
+00:00:39.509 --&gt; 00:00:42.691
+Then we&#39;ll ask how
+much bandwidth we need.
+
+00:00:42.691 --&gt; 00:00:46.691
+The answer depends on which part
+of the spectrum we want to keep.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-start-end.webp" width="960" height="720" alt="From a pulse train to one pulse" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 12 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="25030">
+<button class="seek" type="button" aria-label="Seek to 0:00, Move the pulses apart">0:00</button>
+<div><strong>Move the pulses apart</strong><div class="math">What happens to the frequency spacing?</div>
+<p>Up to now we&#39;ve assumed the waveform repeats. Imagine sending a short pulse once every second. If we double the time between pulses, what happens to the spacing between the harmonics? The fundamental frequency is cut in half, and the lines in the spectrum move closer together.</p></div></li>
+<li data-ms="25680" data-stop="49270">
+<button class="seek" type="button" aria-label="Seek to 0:25, A single pulse">0:25</button>
+<div><strong>A single pulse</strong><div class="math">How much bandwidth do we need?</div>
+<p>Now separate the pulses so far that we&#39;re left with just one. We&#39;ll use the Fourier transform to describe its continuous spectrum. We&#39;ll see how the spectrum changes if we stretch or delay the pulse. Then we&#39;ll ask how much bandwidth we need. The answer depends on which part of the spectrum we want to keep.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Time scaling and spectral peaks">
+<h2><span>Time scaling and spectral peaks</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-overview.mp4" poster="../assets/boards/u09-overview-start.webp" aria-label="Time scaling and spectral peaks"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.894 --&gt; 00:00:03.934
+Look at the oscillations
+in this pulse.
+
+00:00:03.934 --&gt; 00:00:06.361
+What happens if we play
+it at half speed?
+
+00:00:09.531 --&gt; 00:00:11.691
+We get x of t over two.
+
+00:00:11.691 --&gt; 00:00:13.970
+The pulse lasts twice as long.
+
+00:00:14.690 --&gt; 00:00:17.250
+Since each cycle takes twice as long,
+
+00:00:17.250 --&gt; 00:00:20.130
+only half as many cycles
+fit into a second.
+
+00:00:23.240 --&gt; 00:00:27.320
+The peak in the original spectrum
+is at six radians per second.
+
+00:00:28.000 --&gt; 00:00:31.440
+Stretching time by two takes
+each angular frequency,
+
+00:00:31.440 --&gt; 00:00:33.920
+omega, to omega over two.
+
+00:00:34.520 --&gt; 00:00:38.600
+So the peak moves from six
+to three radians per second.
+
+00:00:41.731 --&gt; 00:00:45.033
+Now slide the stretched pulse
+three seconds to the right.
+
+00:00:45.953 --&gt; 00:00:47.793
+Replacing t by t minus three
+
+00:00:47.793 --&gt; 00:00:51.953
+gives x of the quantity t
+minus three, divided by two.
+
+00:00:52.913 --&gt; 00:00:56.113
+The spacing between cycles
+stays the same.
+
+00:00:56.113 --&gt; 00:00:58.113
+Should the magnitude peak move?
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-overview-end.webp" width="960" height="720" alt="Time scaling and spectral peaks" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 12 <b>Time scaling and spectral peaks</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22590">
+<button class="seek" type="button" aria-label="Seek to 0:00, Stretching a signal">0:00</button>
+<div><strong>Stretching a signal</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>t</mi><mn>2</mn></mfrac></mstyle><mo stretchy="false">)</mo><mtext>  </mtext><mtext>lasts twice as long</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(\tfrac t2)\;\text{lasts twice as long}</annotation></semantics></math></span></div>
+<p>Look at the oscillations in this pulse. What happens if we play it at half speed? We get x of t over two. The pulse lasts twice as long. Since each cycle takes twice as long, only half as many cycles fit into a second.</p></div></li>
+<li data-ms="23240" data-stop="40790">
+<button class="seek" type="button" aria-label="Seek to 0:23, Where does the peak go?">0:23</button>
+<div><strong>Where does the peak go?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mo>→</mo><mfrac><mi>ω</mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega\to\frac{\omega}{2}</annotation></semantics></math></span></div>
+<p>The peak in the original spectrum is at six radians per second. Stretching time by two takes each angular frequency, omega, to omega over two. So the peak moves from six to three radians per second.</p></div></li>
+<li data-ms="41440" data-stop="60590">
+<button class="seek" type="button" aria-label="Seek to 0:41, Delaying the stretched pulse">0:41</button>
+<div><strong>Delaying the stretched pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mrow><mo fence="true">(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x\left(\frac{t-3}{2}\right)</annotation></semantics></math></span></div>
+<p>Now slide the stretched pulse three seconds to the right. Replacing t by t minus three gives x of the quantity t minus three, divided by two. The spacing between cycles stays the same. Should the magnitude peak move?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-2">A pulse spectrum has a peak at 8 rad/s. You stretch the pulse to twice its duration and then delay it by 3 s. Where is that magnitude peak now?</legend>
+<img class="figure" src="../assets/figures/u09-question-2.svg" alt="The original magnitude spectrum peaks at 8 radians per second. Only the positive-frequency side is shown." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>4 rad/s</span></label>
+<template data-error="0">Stretching time by two halves every frequency. The delay changes only phase.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>8 rad/s</span></label>
+<template data-error="1">A delay alone would leave the peak at 8 rad/s. The stretch moves it toward zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>16 rad/s</span></label>
+<template data-error="2">Compressing the pulse to half its duration would double the frequency.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Apply the Fourier time-scaling and time-shift rules separately to the magnitude spectrum.<div class="reviews"><a href="u09.html?at=23.24#slide-1">0:23 · Where does the peak go?</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>4 rad/s</b>Stretching time by two halves every frequency. The delay changes only phase.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 rad/s</b> Stretching time by two halves every frequency. The delay changes only phase.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 12 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-pulse">Next</a></nav></article>
+<article id="slide-pulse" tabindex="-1" data-stage="prelecture" data-title="Transform of a rectangular pulse">
+<h2><span>Transform of a rectangular pulse</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-pulse.mp4" poster="../assets/boards/u09-pulse-start.webp" aria-label="Transform of a rectangular pulse"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.800
+Let&#39;s calculate a spectrum we can use
+to check the stretching rule.
+
+00:00:04.800 --&gt; 00:00:08.000
+Take one rectangular
+pulse centered at zero.
+
+00:00:08.600 --&gt; 00:00:11.640
+The pulse has height one
+when the absolute value
+
+00:00:11.640 --&gt; 00:00:15.720
+of t is less than one second,
+and it&#39;s zero everywhere else.
+
+00:00:16.240 --&gt; 00:00:20.480
+So only two seconds of the signal
+contribute to the transform.
+
+00:00:23.440 --&gt; 00:00:25.520
+With angular frequency omega,
+
+00:00:25.520 --&gt; 00:00:29.440
+X of omega equals the integral
+from minus one to one
+
+00:00:29.440 --&gt; 00:00:32.640
+of e to the minus j omega t, d t.
+
+00:00:33.240 --&gt; 00:00:36.360
+The imaginary part
+is an odd sine wave.
+
+00:00:36.360 --&gt; 00:00:39.240
+Its contributions on
+either side of zero cancel.
+
+00:00:39.779 --&gt; 00:00:42.560
+The real part is an even cosine,
+
+00:00:42.560 --&gt; 00:00:45.252
+so we can double
+the area on the right.
+
+00:00:48.880 --&gt; 00:00:51.920
+That leaves twice
+the integral from zero to one
+
+00:00:51.920 --&gt; 00:00:54.800
+of cosine omega t, d t.
+
+00:00:55.240 --&gt; 00:00:57.560
+For nonzero omega this gives
+
+00:00:57.560 --&gt; 00:01:00.120
+two sine omega divided by omega.
+
+00:01:00.480 --&gt; 00:01:02.720
+The formula seems to give zero
+
+00:01:02.720 --&gt; 00:01:06.960
+over zero at the center. What does
+the original integral tell us there?
+
+00:01:11.280 --&gt; 00:01:14.240
+At zero frequency
+the exponential is one.
+
+00:01:14.240 --&gt; 00:01:18.480
+We&#39;re just measuring the area
+of the pulse, so X of zero is two.
+
+00:01:18.840 --&gt; 00:01:20.600
+At omega equals pi,
+
+00:01:20.600 --&gt; 00:01:24.280
+a full cycle fits in the pulse
+and the areas cancel.
+
+00:01:24.280 --&gt; 00:01:28.040
+That&#39;s our first positive zero,
+X of pi equals zero.
+
+00:01:28.640 --&gt; 00:01:30.240
+Stretch the pulse,
+
+00:01:30.240 --&gt; 00:01:33.040
+and a lower frequency
+will now fit one cycle.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-pulse-end.webp" width="960" height="720" alt="Transform of a rectangular pulse" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 12 <b>Transform of a rectangular pulse</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22550">
+<button class="seek" type="button" aria-label="Seek to 0:00, Where to integrate">0:00</button>
+<div><strong>Where to integrate</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (|t|&lt;1\,\mathrm{s})</annotation></semantics></math></span></div>
+<p>Let&#39;s calculate a spectrum we can use to check the stretching rule. Take one rectangular pulse centered at zero. The pulse has height one when the absolute value of t is less than one second, and it&#39;s zero everywhere else. So only two seconds of the signal contribute to the transform.</p></div></li>
+<li data-ms="23200" data-stop="47830">
+<button class="seek" type="button" aria-label="Seek to 0:23, Use the symmetry">0:23</button>
+<div><strong>Use the symmetry</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>1</mn></mrow><mn>1</mn></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=\int_{-1}^{1}\;e^{-j\omega t}\,dt</annotation></semantics></math></span></div>
+<p>With angular frequency omega, X of omega equals the integral from minus one to one of e to the minus j omega t, d t. The imaginary part is an odd sine wave. Its contributions on either side of zero cancel. The real part is an even cosine, so we can double the area on the right.</p></div></li>
+<li data-ms="48480" data-stop="70310">
+<button class="seek" type="button" aria-label="Seek to 0:48, Integrate the cosine">0:48</button>
+<div><strong>Integrate the cosine</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mtext>  </mtext><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=2\int_0^1\;\cos(\omega t)\,dt</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega\ne 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>sin</mi><mo>⁡</mo><mi>ω</mi></mrow><mi>ω</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=\frac{2\sin\omega}{\omega}</annotation></semantics></math></span></div>
+<p>That leaves twice the integral from zero to one of cosine omega t, d t. For nonzero omega this gives two sine omega divided by omega. The formula seems to give zero over zero at the center. What does the original integral tell us there?</p></div></li>
+<li data-ms="70960" data-stop="95790">
+<button class="seek" type="button" aria-label="Seek to 1:10, At zero frequency">1:10</button>
+<div><strong>At zero frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(0)=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\pi)=0</annotation></semantics></math></span></div>
+<p>At zero frequency the exponential is one. We&#39;re just measuring the area of the pulse, so X of zero is two. At omega equals pi, a full cycle fits in the pulse and the areas cancel. That&#39;s our first positive zero, X of pi equals zero. Stretch the pulse, and a lower frequency will now fit one cycle.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">A unit-height pulse extends from −1 s to 1 s. Now double its duration without changing its height. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>∫</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">X(\omega)=\int x(t)e^{-j\omega t}dt</annotation></semantics></math></span>, what is the new <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X(0)</annotation></semantics></math></span>?</legend>
+<img class="figure" src="../assets/figures/u09-question-probe.svg" alt="The original pulse of height one from −1 to 1 second. The question asks about a stretched pulse." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>1</span></label>
+<template data-error="0">Stretching narrows the spectrum, but the value at its center grows.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2</span></label>
+<template data-error="1">Two was the area before stretching.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4</span></label>
+<template data-error="2">At zero frequency the transform is the signed area. The pulse is now four seconds wide and one unit high.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>What is the exponential factor at zero angular frequency?<div class="reviews"><a href="u09.html?at=70.96#slide-pulse">1:10 · At zero frequency</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>4</b>At zero frequency the transform is the signed area. The pulse is now four seconds wide and one unit high.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4</b> At zero frequency the transform is the signed area. The pulse is now four seconds wide and one unit high.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 12 <b>Question 2</b></span>
+<a class="prev" href="#slide-pulse">Prev</a>
+<a class="next" href="#slide-inverse">Next</a></nav></article>
+<article id="slide-inverse" tabindex="-1" data-stage="prelecture" data-title="Inverse Fourier transform">
+<h2><span>Inverse Fourier transform</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-inverse.mp4" poster="../assets/boards/u09-inverse-start.webp" aria-label="Inverse Fourier transform"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:05.360
+A rectangle in time gave
+us an oscillating spectrum.
+
+00:00:05.360 --&gt; 00:00:08.240
+What if the rectangle
+is in frequency instead?
+
+00:00:08.760 --&gt; 00:00:11.720
+Use angular frequency
+in radians per second.
+
+00:00:11.720 --&gt; 00:00:14.680
+Let X of omega be one
+when the absolute value
+
+00:00:14.680 --&gt; 00:00:17.960
+of omega is less than two,
+and zero everywhere else.
+
+00:00:18.569 --&gt; 00:00:21.974
+Each frequency in this band
+contributes to the signal.
+
+00:00:21.974 --&gt; 00:00:24.050
+How do we put them back together?
+
+00:00:28.160 --&gt; 00:00:30.560
+Use the inverse Fourier transform.
+
+00:00:30.560 --&gt; 00:00:32.800
+In this band X equals one,
+
+00:00:32.800 --&gt; 00:00:35.520
+so we&#39;re just adding
+complex exponentials.
+
+00:00:36.280 --&gt; 00:00:38.280
+In our angular frequency convention,
+
+00:00:38.280 --&gt; 00:00:42.360
+x of t equals one over two pi
+times the integral from negative two
+
+00:00:42.360 --&gt; 00:00:46.520
+to two of e to the j omega t, d omega.
+
+00:00:47.051 --&gt; 00:00:49.615
+Notice the positive sign
+in the exponent
+
+00:00:49.615 --&gt; 00:00:53.204
+and the factor of one over two pi.
+We&#39;ll need both.
+
+00:00:57.040 --&gt; 00:00:59.840
+Pair a positive frequency
+with its negative.
+
+00:00:59.840 --&gt; 00:01:03.520
+Their sine terms cancel,
+and their cosine terms add.
+
+00:01:04.075 --&gt; 00:01:07.971
+So we can integrate just
+the positive half and double it.
+
+00:01:07.971 --&gt; 00:01:10.211
+The two cancels the two in front.
+
+00:01:10.571 --&gt; 00:01:15.059
+That leaves x of t equal to one
+over pi times the integral from zero
+
+00:01:15.059 --&gt; 00:01:18.447
+to two of cosine omega t, d omega.
+
+00:01:21.960 --&gt; 00:01:25.000
+For a nonzero time t,
+the antiderivative
+
+00:01:25.000 --&gt; 00:01:27.720
+is sine of omega t divided by t.
+
+00:01:28.327 --&gt; 00:01:31.046
+Evaluating the two endpoints gives
+
+00:01:31.046 --&gt; 00:01:34.672
+x of t equal to sine of two
+t divided by the product pi
+
+00:01:34.672 --&gt; 00:01:37.227
+times t, for t different from zero.
+
+00:01:37.827 --&gt; 00:01:41.187
+At zero we can use
+the original integral.
+
+00:01:41.187 --&gt; 00:01:43.427
+Every exponential equals one,
+
+00:01:43.427 --&gt; 00:01:46.787
+so we have the width
+of the band divided by two pi.
+
+00:01:47.547 --&gt; 00:01:49.547
+That&#39;s four over two pi,
+
+00:01:49.547 --&gt; 00:01:52.971
+giving x of zero equal to two over pi.
+
+00:01:52.971 --&gt; 00:01:56.027
+All those frequencies add
+in phase right at the center.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-inverse-end.webp" width="960" height="720" alt="Inverse Fourier transform" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 12 <b>Inverse Fourier transform</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-duality">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="27110">
+<button class="seek" type="button" aria-label="Seek to 0:00, Reversing the transform">0:00</button>
+<div><strong>Reversing the transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>ω</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |\omega|&lt;2</annotation></semantics></math></span></div>
+<p>A rectangle in time gave us an oscillating spectrum. What if the rectangle is in frequency instead? Use angular frequency in radians per second. Let X of omega be one when the absolute value of omega is less than two, and zero everywhere else. Each frequency in this band contributes to the signal. How do we put them back together?</p></div></li>
+<li data-ms="27760" data-stop="56390">
+<button class="seek" type="button" aria-label="Seek to 0:27, Adding the frequencies">0:27</button>
+<div><strong>Adding the frequencies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>2</mn></mrow><mn>2</mn></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{1}{2\pi}\int_{-2}^{2}\;e^{j\omega t}\,d\omega</annotation></semantics></math></span></div>
+<p>Use the inverse Fourier transform. In this band X equals one, so we&#39;re just adding complex exponentials. In our angular frequency convention, x of t equals one over two pi times the integral from negative two to two of e to the j omega t, d omega. Notice the positive sign in the exponent and the factor of one over two pi. We&#39;ll need both.</p></div></li>
+<li data-ms="57040" data-stop="81230">
+<button class="seek" type="button" aria-label="Seek to 0:57, Pair opposite frequencies">0:57</button>
+<div><strong>Pair opposite frequencies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mn>2</mn></msubsup><mtext>  </mtext><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{1}{\pi}\int_{0}^{2}\;\cos(\omega t)\,d\omega</annotation></semantics></math></span></div>
+<p>Pair a positive frequency with its negative. Their sine terms cancel, and their cosine terms add. So we can integrate just the positive half and double it. The two cancels the two in front. That leaves x of t equal to one over pi times the integral from zero to two of cosine omega t, d omega.</p></div></li>
+<li data-ms="81880" data-stop="119390">
+<button class="seek" type="button" aria-label="Seek to 1:21, Check the center">1:21</button>
+<div><strong>Check the center</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><mrow><mi>π</mi><mi>t</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{\sin(2t)}{\pi t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\ne 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(0)=\frac{2}{\pi}</annotation></semantics></math></span></div>
+<p>For a nonzero time t, the antiderivative is sine of omega t divided by t. Evaluating the two endpoints gives x of t equal to sine of two t divided by the product pi times t, for t different from zero. At zero we can use the original integral. Every exponential equals one, so we have the width of the band divided by two pi. That&#39;s four over two pi, giving x of zero equal to two over pi. All those frequencies add in phase right at the center.</p></div></li></ol></details></article>
+<article id="slide-duality" tabindex="-1" data-stage="prelecture" data-title="Fourier transform duality">
+<h2><span>Fourier transform duality</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-duality.mp4" poster="../assets/boards/u09-duality-start.webp" aria-label="Fourier transform duality"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.160
+A rectangle in time
+and a rectangle in frequency
+
+00:00:04.160 --&gt; 00:00:06.560
+gave us very similar calculations.
+
+00:00:06.560 --&gt; 00:00:09.040
+Can we use one transform
+to find the other?
+
+00:00:09.720 --&gt; 00:00:12.600
+Suppose x of t has Fourier transform
+
+00:00:12.600 --&gt; 00:00:16.120
+capital X of omega.
+We&#39;ll use angular frequency,
+
+00:00:16.120 --&gt; 00:00:19.640
+so the inverse transform carries
+a factor of one over two pi.
+
+00:00:20.538 --&gt; 00:00:22.782
+What happens if we treat capital X
+
+00:00:22.782 --&gt; 00:00:26.013
+as a function of time
+and transform it again?
+
+00:00:30.080 --&gt; 00:00:32.400
+Start with the inverse transform.
+
+00:00:32.400 --&gt; 00:00:35.760
+Rename its integration
+variable t, and evaluate
+
+00:00:35.760 --&gt; 00:00:39.120
+the result at negative omega.
+The minus sign in the argument
+
+00:00:39.120 --&gt; 00:00:41.280
+reverses the sign in the exponential.
+
+00:00:41.800 --&gt; 00:00:44.040
+Multiply both sides by two pi.
+
+00:00:44.040 --&gt; 00:00:46.353
+Then two pi times x of negative omega
+
+00:00:46.353 --&gt; 00:00:48.520
+equals the integral
+from minus infinity
+
+00:00:48.520 --&gt; 00:00:50.680
+to infinity of capital X of t
+
+00:00:50.680 --&gt; 00:00:54.360
+times e to the minus j omega t, d t.
+
+00:00:54.800 --&gt; 00:00:57.120
+On the right
+we have exactly the forward
+
+00:00:57.120 --&gt; 00:00:59.840
+Fourier transform of capital X of t.
+
+00:01:03.840 --&gt; 00:01:06.240
+So capital X of t transforms
+
+00:01:06.240 --&gt; 00:01:09.920
+into two pi times x of negative omega.
+
+00:01:09.920 --&gt; 00:01:11.760
+This is the duality rule.
+
+00:01:12.120 --&gt; 00:01:14.920
+Notice the reversal.
+For a centered rectangle,
+
+00:01:14.920 --&gt; 00:01:17.880
+flipping it makes no
+visible difference.
+
+00:01:18.240 --&gt; 00:01:22.503
+But if the original pulse lies
+entirely to the right of zero,
+
+00:01:22.503 --&gt; 00:01:25.345
+its reversed copy lies to the left.
+
+00:01:25.345 --&gt; 00:01:27.477
+That&#39;s a quick way to check the sign.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-duality-end.webp" width="960" height="720" alt="Fourier transform duality" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 12 <b>Fourier transform duality</b></span>
+<a class="prev" href="#slide-inverse">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="29190">
+<button class="seek" type="button" aria-label="Seek to 0:00, Swap the roles of time and frequency">0:00</button>
+<div><strong>Swap the roles of time and frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>↔</mo><mtext>  </mtext><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)\;\leftrightarrow\;X(\omega)</annotation></semantics></math></span></div>
+<p>A rectangle in time and a rectangle in frequency gave us very similar calculations. Can we use one transform to find the other? Suppose x of t has Fourier transform capital X of omega. We&#39;ll use angular frequency, so the inverse transform carries a factor of one over two pi. What happens if we treat capital X as a function of time and transform it again?</p></div></li>
+<li data-ms="29840" data-stop="63110">
+<button class="seek" type="button" aria-label="Seek to 0:29, Compare the signs">0:29</button>
+<div><strong>Compare the signs</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>π</mi><mi>x</mi><mo stretchy="false">(</mo><mo>−</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mtext>  </mtext><mi>X</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\pi x(-\omega)=\int_{-\infty}^{\infty}\;X(t)e^{-j\omega t}\,dt</annotation></semantics></math></span></div>
+<p>Start with the inverse transform. Rename its integration variable t, and evaluate the result at negative omega. The minus sign in the argument reverses the sign in the exponential. Multiply both sides by two pi. Then two pi times x of negative omega equals the integral from minus infinity to infinity of capital X of t times e to the minus j omega t, d t. On the right we have exactly the forward Fourier transform of capital X of t.</p></div></li>
+<li data-ms="63760" data-stop="90430">
+<button class="seek" type="button" aria-label="Seek to 1:03, Read the pair in reverse">1:03</button>
+<div><strong>Read the pair in reverse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext>  </mtext><mo>↔</mo><mtext>  </mtext><mn>2</mn><mi>π</mi><mi>x</mi><mo stretchy="false">(</mo><mo>−</mo><mi>ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(t)\;\leftrightarrow\;2\pi x(-\omega)</annotation></semantics></math></span></div>
+<p>So capital X of t transforms into two pi times x of negative omega. This is the duality rule. Notice the reversal. For a centered rectangle, flipping it makes no visible difference. But if the original pulse lies entirely to the right of zero, its reversed copy lies to the left. That&#39;s a quick way to check the sign.</p></div></li></ol></details></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Energy in a frequency band">
+<h2><span>Energy in a frequency band</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09.mp4" poster="../assets/boards/u09-start.webp" aria-label="Energy in a frequency band"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.991 --&gt; 00:00:03.158
+Once we know
+where the frequencies are,
+
+00:00:03.158 --&gt; 00:00:05.773
+how much energy does
+each band contain?
+
+00:00:06.293 --&gt; 00:00:10.373
+Here the squared magnitude
+of X of f equals one
+
+00:00:10.373 --&gt; 00:00:14.373
+when the absolute value
+of f is at most four hertz.
+
+00:00:14.893 --&gt; 00:00:18.013
+That gives us a rectangle
+from minus four
+
+00:00:18.013 --&gt; 00:00:21.773
+to plus four hertz,
+with zero height everywhere else.
+
+00:00:24.520 --&gt; 00:00:28.040
+The area under this curve
+gives the signal&#39;s energy.
+
+00:00:28.040 --&gt; 00:00:29.800
+The full width is eight hertz.
+
+00:00:30.240 --&gt; 00:00:32.320
+Multiplying width by height gives
+
+00:00:32.320 --&gt; 00:00:35.520
+an area of eight times one, or eight.
+
+00:00:36.040 --&gt; 00:00:37.960
+Because the height is constant,
+
+00:00:37.960 --&gt; 00:00:41.000
+every one-hertz strip
+contributes the same amount.
+
+00:00:44.760 --&gt; 00:00:48.280
+Suppose we want to keep three quarters
+of that energy in a band
+
+00:00:48.280 --&gt; 00:00:50.200
+centered on zero.
+
+00:00:50.880 --&gt; 00:00:53.680
+The area inside the band
+must be three quarters
+
+00:00:53.680 --&gt; 00:00:55.520
+times eight, or six.
+
+00:00:56.054 --&gt; 00:00:59.334
+If we extend the band
+equally in both directions,
+
+00:00:59.334 --&gt; 00:01:01.186
+where should its right edge fall?
+
+00:01:04.800 --&gt; 00:01:08.000
+Call the distance
+from zero to either edge B.
+
+00:01:08.000 --&gt; 00:01:10.270
+That makes the full width twice B.
+
+00:01:10.790 --&gt; 00:01:14.870
+So twice B times the height,
+one, must equal six.
+
+00:01:15.550 --&gt; 00:01:17.870
+The band is six hertz wide,
+
+00:01:17.870 --&gt; 00:01:20.510
+with three hertz on each side of zero.
+
+00:01:23.749 --&gt; 00:01:28.185
+That leaves one strip of width
+one and height one at each end.
+
+00:01:28.705 --&gt; 00:01:31.985
+So B equals three hertz,
+and the area outside
+
+00:01:31.985 --&gt; 00:01:34.545
+is one plus one, or two.
+
+00:01:35.241 --&gt; 00:01:37.641
+Two out of eight
+is the missing quarter.
+
+00:01:37.641 --&gt; 00:01:40.368
+What fraction would
+a narrower band keep?
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-end.webp" width="960" height="720" alt="Energy in a frequency band" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 12 <b>Energy in a frequency band</b></span>
+<a class="prev" href="#slide-duality">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="23870">
+<button class="seek" type="button" aria-label="Seek to 0:00, Energy in a frequency band">0:00</button>
+<div><strong>Energy in a frequency band</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X(f)|^2=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>f</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |f|\leq 4\,\mathrm{Hz}</annotation></semantics></math></span></div>
+<p>Once we know where the frequencies are, how much energy does each band contain? Here the squared magnitude of X of f equals one when the absolute value of f is at most four hertz. That gives us a rectangle from minus four to plus four hertz, with zero height everywhere else.</p></div></li>
+<li data-ms="24520" data-stop="43870">
+<button class="seek" type="button" aria-label="Seek to 0:24, Total energy">0:24</button>
+<div><strong>Total energy</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>A</mi><mo>=</mo><mn>8</mn><mo>×</mo><mn>1</mn><mo>=</mo><mn>8</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A=8\times1=8</annotation></semantics></math></span></div>
+<p>The area under this curve gives the signal&#39;s energy. The full width is eight hertz. Multiplying width by height gives an area of eight times one, or eight. Because the height is constant, every one-hertz strip contributes the same amount.</p></div></li>
+<li data-ms="44520" data-stop="64150">
+<button class="seek" type="button" aria-label="Seek to 0:44, A band centered on zero">0:44</button>
+<div><strong>A band centered on zero</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mn>8</mn><mo>=</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A_{\mathrm{inside}}=\frac34\times8=6</annotation></semantics></math></span></div>
+<p>Suppose we want to keep three quarters of that energy in a band centered on zero. The area inside the band must be three quarters times eight, or six. If we extend the band equally in both directions, where should its right edge fall?</p></div></li>
+<li data-ms="64800" data-stop="82910">
+<button class="seek" type="button" aria-label="Seek to 1:04, Width and area">1:04</button>
+<div><strong>Width and area</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>B</mi><mo>×</mo><mn>1</mn><mo>=</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2B\times1=6</annotation></semantics></math></span></div>
+<p>Call the distance from zero to either edge B. That makes the full width twice B. So twice B times the height, one, must equal six. The band is six hertz wide, with three hertz on each side of zero.</p></div></li>
+<li data-ms="83560" data-stop="102430">
+<button class="seek" type="button" aria-label="Seek to 1:23, Checking the two ends">1:23</button>
+<div><strong>Checking the two ends</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>B</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle B=3\,\mathrm{Hz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A_{\mathrm{outside}}=2</annotation></semantics></math></span></div>
+<p>That leaves one strip of width one and height one at each end. So B equals three hertz, and the area outside is one plus one, or two. Two out of eight is the missing quarter. What fraction would a narrower band keep?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-4">A signal’s squared spectral magnitude is constant from −4 to +4 Hz and zero elsewhere. What fraction of its energy lies between −2 and +2 Hz?</legend>
+<img class="figure" src="../assets/figures/u09-question-4.svg" alt="The squared magnitude is flat from −4 Hz to 4 Hz. A narrower interval from −2 Hz to 2 Hz is highlighted." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>One quarter</span></label>
+<template data-error="0">The window includes both sides of zero. Its total width is 4 Hz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>One half</span></label>
+<template data-error="1">The window covers 4 of the 8 Hz. Equal widths contain equal energy in this flat spectrum.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>All of it</span></label>
+<template data-error="2">Two outer strips, each 2 Hz wide, lie outside the window.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Sketch the full energy rectangle and shade the requested frequency interval.<div class="reviews"><a href="u09.html?at=44.52#slide-3">0:44 · A band centered on zero</a>
+<a href="u09.html#topic-3">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>One half</b>The window covers 4 of the 8 Hz. Equal widths contain equal energy in this flat spectrum.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>One half</b> The window covers 4 of the 8 Hz. Equal widths contain equal energy in this flat spectrum.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 12 <b>Question 3</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-tails">Next</a></nav></article>
+<article id="slide-tails" tabindex="-1" data-stage="prelecture" data-title="95% energy bandwidth">
+<h2><span>95% energy bandwidth</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-tails.mp4" poster="../assets/boards/u09-tails-start.webp" aria-label="95% energy bandwidth"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:05.040
+Here&#39;s a squared magnitude spectrum
+with frequency in hertz.
+
+00:00:05.040 --&gt; 00:00:07.200
+It&#39;s one from minus two to two,
+
+00:00:07.200 --&gt; 00:00:10.400
+then slopes down to zero
+at plus and minus four.
+
+00:00:11.420 --&gt; 00:00:13.649
+The center rectangle has area four.
+
+00:00:13.649 --&gt; 00:00:16.208
+Each triangle has base
+two and height one.
+
+00:00:16.808 --&gt; 00:00:19.768
+So the energy is four
+plus twice the quantity
+
+00:00:19.768 --&gt; 00:00:22.088
+one half times two times one,
+
+00:00:22.088 --&gt; 00:00:23.618
+or six.
+
+00:00:27.000 --&gt; 00:00:30.360
+To keep ninety five percent
+inside a centered band,
+
+00:00:30.360 --&gt; 00:00:32.840
+how much area can we leave outside?
+
+00:00:35.800 --&gt; 00:00:39.480
+The excluded energy
+is point zero five times six,
+
+00:00:39.480 --&gt; 00:00:41.130
+or point three.
+
+00:00:41.331 --&gt; 00:00:42.923
+The spectrum is symmetric,
+
+00:00:42.923 --&gt; 00:00:45.772
+so each tail must have area
+point one five.
+
+00:00:49.440 --&gt; 00:00:51.760
+Call the width of the right tail d.
+
+00:00:51.760 --&gt; 00:00:54.640
+The slope has magnitude one half,
+
+00:00:54.640 --&gt; 00:00:57.120
+so its height is d divided by two.
+
+00:00:57.800 --&gt; 00:01:00.280
+The area is one half times d
+
+00:01:00.280 --&gt; 00:01:03.800
+times d over two,
+equal to point one five.
+
+00:01:04.480 --&gt; 00:01:06.880
+Solving for the positive width gives
+
+00:01:06.880 --&gt; 00:01:09.920
+d equals the square root of point six,
+
+00:01:09.920 --&gt; 00:01:12.640
+about point seven seven five hertz.
+
+00:01:16.440 --&gt; 00:01:19.720
+Measure back from four hertz
+to get the right edge.
+
+00:01:19.720 --&gt; 00:01:22.040
+B equals four minus d,
+
+00:01:22.040 --&gt; 00:01:25.000
+about three point two two five hertz.
+
+00:01:25.360 --&gt; 00:01:27.970
+If the question asks
+for the full width
+
+00:01:27.970 --&gt; 00:01:30.760
+from the negative edge
+to the positive edge,
+
+00:01:30.760 --&gt; 00:01:33.910
+twice B is about
+six point four five hertz.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-tails-end.webp" width="960" height="720" alt="95% energy bandwidth" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 12 <b>95% energy bandwidth</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="26190">
+<button class="seek" type="button" aria-label="Seek to 0:00, A flat top and sloping sides">0:00</button>
+<div><strong>A flat top and sloping sides</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>×</mo><mn>2</mn><mo>×</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E=4+2(\frac12\times 2\times 1)=6</annotation></semantics></math></span></div>
+<p>Here&#39;s a squared magnitude spectrum with frequency in hertz. It&#39;s one from minus two to two, then slopes down to zero at plus and minus four. The center rectangle has area four. Each triangle has base two and height one. So the energy is four plus twice the quantity one half times two times one, or six.</p></div></li>
+<li data-ms="26840" data-stop="48790">
+<button class="seek" type="button" aria-label="Seek to 0:26, Leave five percent outside">0:26</button>
+<div><strong>Leave five percent outside</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mn>0.05</mn><mo>×</mo><mn>6</mn><mo>=</mo><mn>0.3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E_{\mathrm{out}}=0.05\times6=0.3</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>E</mi><mrow><mi mathvariant="normal">t</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">l</mi></mrow></msub><mo>=</mo><mn>0.15</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E_{\mathrm{tail}}=0.15</annotation></semantics></math></span></div>
+<p>To keep ninety five percent inside a centered band, how much area can we leave outside? The excluded energy is point zero five times six, or point three. The spectrum is symmetric, so each tail must have area point one five.</p></div></li>
+<li data-ms="49440" data-stop="75630">
+<button class="seek" type="button" aria-label="Seek to 0:49, Use similar triangles">0:49</button>
+<div><strong>Use similar triangles</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>d</mi><mrow><mo fence="true">(</mo><mfrac><mi>d</mi><mn>2</mn></mfrac><mo fence="true">)</mo></mrow><mo>=</mo><mn>0.15</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac12 d\left(\frac{d}{2}\right)=0.15</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>d</mi><mo>=</mo><msqrt><mn>0.6</mn></msqrt><mo>≈</mo><mn>0.775</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle d=\sqrt{0.6}\approx0.775\,\mathrm{Hz}</annotation></semantics></math></span></div>
+<p>Call the width of the right tail d. The slope has magnitude one half, so its height is d divided by two. The area is one half times d times d over two, equal to point one five. Solving for the positive width gives d equals the square root of point six, about point seven seven five hertz.</p></div></li>
+<li data-ms="76280" data-stop="96870">
+<button class="seek" type="button" aria-label="Seek to 1:16, One edge or the full width?">1:16</button>
+<div><strong>One edge or the full width?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>B</mi><mo>=</mo><mn>4</mn><mo>−</mo><mi>d</mi><mo>≈</mo><mn>3.225</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle B=4-d\approx3.225\,\mathrm{Hz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>B</mi><mo>≈</mo><mn>6.45</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2B\approx6.45\,\mathrm{Hz}</annotation></semantics></math></span></div>
+<p>Measure back from four hertz to get the right edge. B equals four minus d, about three point two two five hertz. If the question asks for the full width from the negative edge to the positive edge, twice B is about six point four five hertz.</p></div></li></ol></details></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="3 dB bandwidth">
+<h2><span>3 dB bandwidth</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-summary.mp4" poster="../assets/boards/u09-summary-start.webp" aria-label="3 dB bandwidth"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:03.440
+We used area to measure energy.
+
+00:00:03.440 --&gt; 00:00:07.520
+For the three-decibel bandwidth,
+we use the height of a power spectrum.
+
+00:00:07.880 --&gt; 00:00:11.179
+Here the peak is four,
+so half power is two.
+
+00:00:11.699 --&gt; 00:00:14.179
+Draw a horizontal line at that height.
+
+00:00:17.448 --&gt; 00:00:20.568
+The part of the triangle
+above that line tells us
+
+00:00:20.568 --&gt; 00:00:23.071
+which frequencies lie
+within the bandwidth.
+
+00:00:23.511 --&gt; 00:00:27.511
+At the left crossing,
+f one is three point five kilohertz.
+
+00:00:28.127 --&gt; 00:00:31.885
+At the right crossing,
+f two is six point five kilohertz.
+
+00:00:35.600 --&gt; 00:00:38.000
+Subtracting the two frequencies gives
+
+00:00:38.000 --&gt; 00:00:41.440
+a width of six point five
+minus three point five,
+
+00:00:41.440 --&gt; 00:00:43.040
+or three kilohertz.
+
+00:00:44.450 --&gt; 00:00:48.050
+Now shift the whole triangle
+one kilohertz to the right.
+
+00:00:48.650 --&gt; 00:00:51.690
+Both crossings move
+by the same amount,
+
+00:00:51.690 --&gt; 00:00:54.810
+so their separation
+stays at three kilohertz.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-summary-end.webp" width="960" height="720" alt="3 dB bandwidth" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 12 <b>3 dB bandwidth</b></span>
+<a class="prev" href="#slide-tails">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="16390">
+<button class="seek" type="button" aria-label="Seek to 0:00, Half power">0:00</button>
+<div><strong>Half power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Peak</mtext><mo>=</mo><mn>4</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Peak}=4</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Half power</mtext><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Half power}=2</annotation></semantics></math></span></div>
+<p>We used area to measure energy. For the three-decibel bandwidth, we use the height of a power spectrum. Here the peak is four, so half power is two. Draw a horizontal line at that height.</p></div></li>
+<li data-ms="17040" data-stop="34630">
+<button class="seek" type="button" aria-label="Seek to 0:17, Two crossings">0:17</button>
+<div><strong>Two crossings</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>1</mn></msub><mo>=</mo><mn>3.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_1=3.5\,\mathrm{kHz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><mn>6.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_2=6.5\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>The part of the triangle above that line tells us which frequencies lie within the bandwidth. At the left crossing, f one is three point five kilohertz. At the right crossing, f two is six point five kilohertz.</p></div></li>
+<li data-ms="35280" data-stop="57430">
+<button class="seek" type="button" aria-label="Seek to 0:35, What sets the bandwidth?">0:35</button>
+<div><strong>What sets the bandwidth?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Width</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>6.5</mn><mo>−</mo><mn>3.5</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Width}=(6.5-3.5)\,\mathrm{kHz}=3\,\mathrm{kHz}</annotation></semantics></math></span></div>
+<p>Subtracting the two frequencies gives a width of six point five minus three point five, or three kilohertz. Now shift the whole triangle one kilohertz to the right. Both crossings move by the same amount, so their separation stays at three kilohertz.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What does bandwidth measure?">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-recap.mp4" poster="../assets/boards/u09-recap-start.webp" aria-label="What does bandwidth measure?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.520
+The Fourier transform
+describes an isolated
+
+00:00:03.520 --&gt; 00:00:07.200
+pulse by a continuous
+range of frequencies.
+
+00:00:07.560 --&gt; 00:00:11.560
+Stretching time gives us a wider
+pulse and a narrower spectrum.
+
+00:00:11.560 --&gt; 00:00:15.720
+Delaying the pulse changes its phase
+while leaving its magnitude alone.
+
+00:00:18.440 --&gt; 00:00:22.906
+Before reporting a bandwidth, check
+what the question asks you to measure.
+
+00:00:23.346 --&gt; 00:00:27.266
+For a three decibel width,
+find where the squared magnitude
+
+00:00:27.266 --&gt; 00:00:29.106
+falls to half its peak.
+
+00:00:29.106 --&gt; 00:00:31.350
+For a ninety five percent energy band,
+
+00:00:31.350 --&gt; 00:00:33.906
+enclose ninety five percent
+of the total area.
+
+00:00:34.426 --&gt; 00:00:37.226
+Finally check whether
+you need a single edge
+
+00:00:37.226 --&gt; 00:00:39.466
+or the distance between both edges.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-recap-end.webp" width="960" height="720" alt="What does bandwidth measure?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 12 of 12 <b>Summary</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="17790">
+<button class="seek" type="button" aria-label="Seek to 0:00, Time and frequency">0:00</button>
+<div><strong>Time and frequency</strong><div class="math">Wider pulse, narrower spectrum</div>
+<p>The Fourier transform describes an isolated pulse by a continuous range of frequencies. Stretching time gives us a wider pulse and a narrower spectrum. Delaying the pulse changes its phase while leaving its magnitude alone.</p></div></li>
+<li data-ms="18440" data-stop="42430">
+<button class="seek" type="button" aria-label="Seek to 0:18, Height and area">0:18</button>
+<div><strong>Height and area</strong><div class="math">Half the peak or 95 percent of the area?</div>
+<p>Before reporting a bandwidth, check what the question asks you to measure. For a three decibel width, find where the squared magnitude falls to half its peak. For a ninety five percent energy band, enclose ninety five percent of the total area. Finally check whether you need a single edge or the distance between both edges.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Half-power width">
+<h2><span>Half-power width</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A power spectrum has a single peak. Its half-power points are at 2 kHz and 6 kHz.</p><img class="figure" src="../assets/figures/cp09.svg" alt="A single power-spectrum peak crosses the half-power line at 2 kHz and 6 kHz. Dashed guides project those crossings onto the frequency axis." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) What is the 3 dB bandwidth?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>2 kHz</span></label>
+<template data-error="0">Two kilohertz is the distance from the midpoint to just one edge.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>6 kHz</span></label>
+<template data-error="1">Six kilohertz marks the upper edge. The lower edge lies at 2 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4 kHz</span></label>
+<template data-error="2">The width is the difference between the two crossing frequencies, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6-2=4</annotation></semantics></math></span> kHz.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How did you use the two crossings in your answer?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Mark both half-power crossings on the frequency axis. Which distance represents the bandwidth?<div class="reviews"><a href="u09.html?at=0#slide-5">0:00 · 3 dB bandwidth</a>
+<a href="u09.html#topic-2">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>4 kHz</b>The width is the difference between the two crossing frequencies, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6-2=4</annotation></semantics></math></span> kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 kHz</b> The width is the difference between the two crossing frequencies, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6-2=4</annotation></semantics></math></span> kHz.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) The entire spectrum shifts 1 kHz to the right. What happens to the 3 dB bandwidth?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It stays the same</span></label>
+<template data-error="0">The crossings move to 3 and 7 kHz. Their separation stays at 4 kHz.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It increases by 1 kHz</span></label>
+<template data-error="1">The upper edge moves up by 1 kHz, and so does the lower edge.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It decreases by 1 kHz</span></label>
+<template data-error="2">Both edges shift together, so the distance between them cannot shrink.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Mark both crossings on a strip of paper and slide the strip along a frequency axis.<div class="reviews"><a href="u09.html?at=17.04#slide-5">0:17 · Two crossings</a>
+<a href="u09.html#topic-2">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>It stays the same</b>The crossings move to 3 and 7 kHz. Their separation stays at 4 kHz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It stays the same</b> The crossings move to 3 and 7 kHz. Their separation stays at 4 kHz.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Half-power width</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A pulse shifted to the right">
+<h2><span>A pulse shifted to the right</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A pulse is 2 V for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1&lt;t&lt;1</annotation></semantics></math></span> s and zero elsewhere. Form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y(t)=x(t-3)</annotation></semantics></math></span>, using angular frequency for the Fourier transform.</p><img class="figure" src="../assets/figures/cp09-2.svg" alt="The original 2 V pulse runs from −1 s to 1 s. The delayed copy runs from 2 s to 4 s." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-2-1">1) What happens to the magnitude spectrum?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It is unchanged.</span></label>
+<template data-error="0">A delay multiplies the spectrum by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>3</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j3\omega}</annotation></semantics></math></span>, whose magnitude is one.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It shifts by 3 rad/s.</span></label>
+<template data-error="1">A shift in frequency would require multiplication by a complex exponential in time.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It becomes three times as high.</span></label>
+<template data-error="2">The interval has moved. Its width and the pulse height are unchanged.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>What happens to the integration interval if you substitute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>t</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">u=t-3</annotation></semantics></math></span>?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>When the time origin changes, which factor appears in the transform?<div class="reviews"><a href="u09.html?at=41.44#slide-1">0:41 · Delaying the stretched pulse</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>It is unchanged.</b>A delay multiplies the spectrum by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>3</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j3\omega}</annotation></semantics></math></span>, whose magnitude is one.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It is unchanged.</b> A delay multiplies the spectrum by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>3</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j3\omega}</annotation></semantics></math></span>, whose magnitude is one.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="8" data-tolerance="0.04">
+<fieldset><legend id="p-check-2-2">2) Now double the duration of the delayed pulse, keeping its height. What is the value of the new transform at zero?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">V·s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>At zero frequency integrate the pulse itself.<div class="reviews"><a href="u09.html?at=0#slide-1">0:00 · Time scaling and spectral peaks</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>8 V·s</b>The new width is 4 s and the height is 2 V. Its area is 8 V·s, regardless of where the interval starts.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>8 V·s</b> The new width is 4 s and the height is 2 V. Its area is 8 V·s, regardless of where the interval starts.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A pulse shifted to the right</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="Area of a triangular spectrum">
+<h2><span>Area of a triangular spectrum</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A squared magnitude spectrum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">|X(f)|^2</annotation></semantics></math></span> rises linearly from zero at −10 Hz to 1 at zero, then falls linearly to zero at 10 Hz. It vanishes elsewhere.</p><img class="figure" src="../assets/figures/cp09-3.svg" alt="The squared magnitude is a triangle with height one at zero and zeros at minus ten and plus ten hertz." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-3-1">1) What fraction of the energy lies between the two half-power crossings?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>50%</span></label>
+<template data-error="0">Half height does not imply half area for a sloping spectrum.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>75%</span></label>
+<template data-error="1">At ±5 Hz the height is one half. Each excluded triangle has half the base and half the height of its original half-triangle. Together they remove one quarter of the energy.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>95%</span></label>
+<template data-error="2">Keeping 95% requires a wider band because the remaining tails still have appreciable area.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How do the widths and heights of the two excluded triangles compare with the original half-triangles?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Find the crossings first, then subtract the areas beyond them.<div class="reviews"><a href="u09.html?at=0#slide-tails">0:00 · 95% energy bandwidth</a>
+<a href="u09.html#topic-3">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>75%</b>At ±5 Hz the height is one half. Each excluded triangle has half the base and half the height of its original half-triangle. Together they remove one quarter of the energy.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>75%</b> At ±5 Hz the height is one half. Each excluded triangle has half the base and half the height of its original half-triangle. Together they remove one quarter of the energy.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="8" data-tolerance="0.04">
+<fieldset><legend id="p-check-3-2">2) What positive edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> makes the symmetric band <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mi>B</mi><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-B,B]</annotation></semantics></math></span> contain 96% of the energy?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">Hz</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>The fraction outside is the square of the remaining base fraction.<div class="reviews"><a href="u09.html?at=26.84#slide-tails">0:26 · Leave five percent outside</a>
+<a href="u09.html#topic-3">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>8 Hz</b>The combined tail fraction is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>B</mi><mi mathvariant="normal">/</mi><mn>10</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-B/10)^2</annotation></semantics></math></span>. Set it to 0.04. The positive tail width fraction is 0.2, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">B=8</annotation></semantics></math></span> Hz.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>8 Hz</b> The combined tail fraction is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>B</mi><mi mathvariant="normal">/</mi><mn>10</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1-B/10)^2</annotation></semantics></math></span>. Set it to 0.04. The positive tail width fraction is 0.2, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">B=8</annotation></semantics></math></span> Hz.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>Area of a triangular spectrum</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Transform of a truncated exponential">
+<h2><span>Transform of a truncated exponential</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-worked.mp4" poster="../assets/boards/u09-worked-start.webp" aria-label="Transform of a truncated exponential"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.914 --&gt; 00:00:03.149
+This pulse starts at one and decays.
+
+00:00:03.149 --&gt; 00:00:05.481
+After one second we turn it off.
+
+00:00:05.841 --&gt; 00:00:09.601
+So x of t equals e to the minus two t
+
+00:00:09.601 --&gt; 00:00:13.521
+for t between zero and one,
+including the endpoints.
+
+00:00:13.521 --&gt; 00:00:15.841
+Outside that interval
+the signal is zero.
+
+00:00:16.370 --&gt; 00:00:18.570
+Let&#39;s find the Fourier transform.
+
+00:00:18.570 --&gt; 00:00:21.869
+How does the cutoff at one second
+change the calculation?
+
+00:00:25.760 --&gt; 00:00:28.720
+We only integrate
+where the signal is present.
+
+00:00:28.720 --&gt; 00:00:32.800
+With angular frequency omega,
+X of omega equals the integral
+
+00:00:32.800 --&gt; 00:00:36.160
+from zero to one
+of e to the minus two t,
+
+00:00:36.160 --&gt; 00:00:39.040
+times e to the minus j omega t, d t.
+
+00:00:39.400 --&gt; 00:00:42.920
+Both exponentials depend
+on the same time variable.
+
+00:00:42.920 --&gt; 00:00:46.360
+Adding their exponents reduces
+this to a single exponential.
+
+00:00:50.280 --&gt; 00:00:55.560
+To make the next step easier to read,
+let a equal two plus j omega.
+
+00:00:56.201 --&gt; 00:00:59.480
+Now X of omega
+equals the integral from zero
+
+00:00:59.480 --&gt; 00:01:03.040
+to one of e to the minus a t, d t.
+
+00:01:03.720 --&gt; 00:01:07.640
+As far as the integral is concerned,
+a is a constant.
+
+00:01:11.000 --&gt; 00:01:14.920
+An antiderivative
+is negative e to the minus a t
+
+00:01:14.920 --&gt; 00:01:16.840
+divided by a.
+
+00:01:16.840 --&gt; 00:01:19.560
+At the upper limit we still
+have a nonzero term.
+
+00:01:19.920 --&gt; 00:01:22.240
+Subtract the value at zero.
+
+00:01:22.240 --&gt; 00:01:25.440
+We get
+negative e to the minus a over a,
+
+00:01:25.440 --&gt; 00:01:27.200
+plus one over a.
+
+00:01:27.880 --&gt; 00:01:32.200
+That&#39;s one minus e to the minus a,
+all divided by a.
+
+00:01:35.520 --&gt; 00:01:39.200
+Putting the frequency back
+in gives X of omega equals one
+
+00:01:39.200 --&gt; 00:01:42.240
+minus e to the negative of two
+plus j omega,
+
+00:01:42.240 --&gt; 00:01:45.040
+all divided by two plus j omega.
+
+00:01:45.720 --&gt; 00:01:50.360
+That exponential in the numerator
+accounts for the tail we cut off.
+
+00:01:54.040 --&gt; 00:01:58.440
+At zero frequency the transform
+should equal the area under the pulse.
+
+00:01:59.138 --&gt; 00:02:01.338
+We get X of zero equals one
+
+00:02:01.338 --&gt; 00:02:04.553
+minus e to the minus two,
+divided by two,
+
+00:02:04.553 --&gt; 00:02:06.668
+or about point four three two.
+
+00:02:07.028 --&gt; 00:02:10.708
+The full decaying exponential
+would have area one half.
+
+00:02:10.708 --&gt; 00:02:14.709
+Removing a positive tail makes
+the area smaller, as it should.
+</template>
+</div>
+<img class="board" src="../assets/boards/u09-worked-end.webp" width="960" height="720" alt="Transform of a truncated exponential" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="24950">
+<button class="seek" type="button" aria-label="Seek to 0:00, Keep the time limits">0:00</button>
+<div><strong>Keep the time limits</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=e^{-2t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0\leq t\leq1</annotation></semantics></math></span></div>
+<p>This pulse starts at one and decays. After one second we turn it off. So x of t equals e to the minus two t for t between zero and one, including the endpoints. Outside that interval the signal is zero. Let&#39;s find the Fourier transform. How does the cutoff at one second change the calculation?</p></div></li>
+<li data-ms="25600" data-stop="49230">
+<button class="seek" type="button" aria-label="Seek to 0:25, Write the transform">0:25</button>
+<div><strong>Write the transform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=\int_0^1\;e^{-2t}e^{-j\omega t}\,dt</annotation></semantics></math></span></div>
+<p>We only integrate where the signal is present. With angular frequency omega, X of omega equals the integral from zero to one of e to the minus two t, times e to the minus j omega t, d t. Both exponentials depend on the same time variable. Adding their exponents reduces this to a single exponential.</p></div></li>
+<li data-ms="49880" data-stop="70190">
+<button class="seek" type="button" aria-label="Seek to 0:49, Combine the exponents">0:49</button>
+<div><strong>Combine the exponents</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>a</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>j</mi><mi>ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a=2+j\omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mtext>  </mtext><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=\int_0^1\;e^{-at}\,dt</annotation></semantics></math></span></div>
+<p>To make the next step easier to read, let a equal two plus j omega. Now X of omega equals the integral from zero to one of e to the minus a t, d t. As far as the integral is concerned, a is a constant.</p></div></li>
+<li data-ms="70840" data-stop="94870">
+<button class="seek" type="button" aria-label="Seek to 1:10, Include the upper endpoint">1:10</button>
+<div><strong>Include the upper endpoint</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup></mrow><mi>a</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=-\frac{e^{-a}}{a}+\frac1a=\frac{1-e^{-a}}{a}</annotation></semantics></math></span></div>
+<p>An antiderivative is negative e to the minus a t divided by a. At the upper limit we still have a nonzero term. Subtract the value at zero. We get negative e to the minus a over a, plus one over a. That&#39;s one minus e to the minus a, all divided by a.</p></div></li>
+<li data-ms="95520" data-stop="113230">
+<button class="seek" type="button" aria-label="Seek to 1:35, Restore the frequency variable">1:35</button>
+<div><strong>Restore the frequency variable</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mi>j</mi><mi>ω</mi><mo stretchy="false">)</mo></mrow></msup></mrow><mrow><mn>2</mn><mo>+</mo><mi>j</mi><mi>ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\omega)=\frac{1-e^{-(2+j\omega)}}{2+j\omega}</annotation></semantics></math></span></div>
+<p>Putting the frequency back in gives X of omega equals one minus e to the negative of two plus j omega, all divided by two plus j omega. That exponential in the numerator accounts for the tail we cut off.</p></div></li>
+<li data-ms="113880" data-stop="137790">
+<button class="seek" type="button" aria-label="Seek to 1:53, Check at zero frequency">1:53</button>
+<div><strong>Check at zero frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><mn>2</mn></mfrac><mo>≈</mo><mn>0.432</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(0)=\frac{1-e^{-2}}{2}\approx0.432</annotation></semantics></math></span></div>
+<p>At zero frequency the transform should equal the area under the pulse. We get X of zero equals one minus e to the minus two, divided by two, or about point four three two. The full decaying exponential would have area one half. Removing a positive tail makes the area smaller, as it should.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Build a signal from two shifted pulses">
+<h2><span>Build a signal from two shifted pulses</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">p(t)</annotation></semantics></math></span> be one for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|t|&lt;1</annotation></semantics></math></span> and zero elsewhere. The signal is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo>−</mo><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(t)=p(t-2)-p(t+2)</annotation></semantics></math></span>. Use the Fourier transform with kernel <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j\omega t}</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/u09-question-guided.svg" alt="A negative pulse from −3 to −1 and a positive pulse from 1 to 3. Both have absolute height one." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) What kind of function is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Real and even</span></label>
+<template data-error="0">The pulse shapes match but their signs differ.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Real and odd</span></label>
+<template data-error="1">The later pulse is positive and the earlier one is negative. Reflection interchanges them, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(-t)=-x(t)</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Neither even nor odd</span></label>
+<template data-error="2">The location and magnitude of each pulse mirror the other.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Compare the signs on the intervals around −2 and +2.<div class="reviews"><a href="u09.html?at=0#slide-pulse">0:00 · Transform of a rectangular pulse</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>Real and odd</b>The later pulse is positive and the earlier one is negative. Reflection interchanges them, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(-t)=-x(t)</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Real and odd</b> The later pulse is positive and the earlier one is negative. Reflection interchanges them, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo stretchy="false">(</mo><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">x(-t)=-x(t)</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-2">2) Which expression combines the two shifts correctly?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\omega)(e^{-j2\omega}-e^{j2\omega})</annotation></semantics></math></span></span></label>
+<template data-error="0">The delayed pulse gets the factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j2\omega}</annotation></semantics></math></span>. The advanced pulse gets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{j2\omega}</annotation></semantics></math></span> and is subtracted.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\omega)(e^{j2\omega}-e^{-j2\omega})</annotation></semantics></math></span></span></label>
+<template data-error="1">This reverses the order of subtraction.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\omega)(e^{-j2\omega}+e^{j2\omega})</annotation></semantics></math></span></span></label>
+<template data-error="2">The negative pulse must enter with a minus sign.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Associate the negative exponential with a positive delay.<div class="reviews"><a href="u09.html?at=41.44#slide-1">0:41 · Delaying the stretched pulse</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\omega)(e^{-j2\omega}-e^{j2\omega})</annotation></semantics></math></span></b>The delayed pulse gets the factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j2\omega}</annotation></semantics></math></span>. The advanced pulse gets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{j2\omega}</annotation></semantics></math></span> and is subtracted.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo>−</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(\omega)(e^{-j2\omega}-e^{j2\omega})</annotation></semantics></math></span></b> The delayed pulse gets the factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-j2\omega}</annotation></semantics></math></span>. The advanced pulse gets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>ω</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{j2\omega}</annotation></semantics></math></span> and is subtracted.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-3">3) Evaluate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X(0)</annotation></semantics></math></span> directly from the time signal.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>What happens to the exponential kernel at zero?<div class="reviews"><a href="u09.html?at=70.96#slide-pulse">1:10 · At zero frequency</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>0</b>The two areas are +2 and −2. Their sum is zero, in agreement with the odd symmetry.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0</b> The two areas are +2 and −2. Their sum is zero, in agreement with the odd symmetry.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="-3.6012652646284247" data-tolerance="0.018006326323142124">
+<fieldset><legend id="p-step-4">4) Using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">P(\omega)=2\sin(\omega)/\omega</annotation></semantics></math></span>, find the imaginary part of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X(\pi/4)</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Simplify the difference of exponential factors to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>j</mi><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>ω</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-2j\sin(2\omega)</annotation></semantics></math></span>, then substitute the frequency.<div class="reviews"><a href="u09.html?at=48.48#slide-pulse">0:48 · Integrate the cosine</a>
+<a href="u09.html#topic-1">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>-3.601265</b>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\omega=\pi/4</annotation></semantics></math></span> the sine of twice the frequency is one. Multiplying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">P(\pi/4)=4\sqrt{2}/\pi</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">-2j</annotation></semantics></math></span> gives imaginary part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">-8\sqrt{2}/\pi</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-3.601265</b> At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\omega=\pi/4</annotation></semantics></math></span> the sine of twice the frequency is one. Multiplying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">P(\pi/4)=4\sqrt{2}/\pi</annotation></semantics></math></span> by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">-2j</annotation></semantics></math></span> gives imaginary part <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">-8\sqrt{2}/\pi</annotation></semantics></math></span>.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Energy under a triangular magnitude spectrum">
+<h2><span>Energy under a triangular magnitude spectrum</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="87.5" data-tolerance="0.01">
+<fieldset><legend id="p-try">The magnitude |X(ω)| is 1 − |ω|/6 for |ω| ≤ 6 rad/s and zero elsewhere. What percentage of the total signal energy lies between −3 and +3 rad/s?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">%</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Energy uses the square of the plotted magnitude. By symmetry you can compare the tail from 3 to 6 with the full positive half.<div class="reviews"><a href="u09.html?at=44.52#slide-3">0:44 · A band centered on zero</a>
+<a href="u09.html#topic-3">Unit 9 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Is the height of your energy plot proportional to the magnitude or its square? <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>87.5 %</b>On the positive half, integrating (1 − ω/6)² from b to 6 gives 2(1 − b/6)³. At b = 3 the tail is 1/8 of the area at b = 0. The retained fraction is 1 − 1/8 = 87.5%.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>87.5 %</b> On the positive half, integrating (1 − ω/6)² from b to 6 gives 2(1 − b/6)³. At b = 3 the tail is 1/8 of the area at b = 0. The retained fraction is 1 − 1/8 = 87.5%.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Energy under a triangular magnitude spectrum</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u10.html">Unit 10</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Move a pulse in time">
+<h2><span>Move a pulse in time</span></h2>
+<p>Stretch a pulse about the origin. Its spectral features move toward zero frequency. Delaying the stretched pulse changes the phase at each frequency by an amount proportional to that frequency.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mrow><mo fence="true">(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mi>d</mi></mrow><mi>a</mi></mfrac><mo fence="true">)</mo></mrow><mo>↔</mo><mi>a</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>d</mi></mrow></msup><mi>X</mi><mo stretchy="false">(</mo><mi>a</mi><mi>ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x\left(\frac{t-d}{a}\right)\leftrightarrow a e^{-j\omega d}X(a\omega)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>a</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a&gt;0</annotation></semantics></math></span></div>
+
+<div data-demonstration="transformations"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Find the half-power crossing">
+<h2><span>Find the half-power crossing</span></h2>
+<p>On a plot of |X(ω)|², find half the peak height and follow that level to the positive-frequency shoulder. For a lowpass spectrum, the distance from zero to the crossing is the one-sided 3-dB bandwidth.</p>
+
+<p class="example">If |X|² = 1 up to |ω| = 2 rad/s and falls linearly to zero at 6 rad/s, the half-height crossing is 4 rad/s.</p>
+<div data-demonstration="bandwidth"></div>
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Measure the energy inside a window">
+<h2><span>Measure the energy inside a window</span></h2>
+<p>Slide the edges of a symmetric window to ±b. Integrate |X(ω)|² inside the window and divide by the full area. The 1/(2π) factor cancels. Energy beyond the cutoff is often simpler to compute from the tail geometry.</p>
+
+<p class="example">The example trapezoid has area 8. At b = 4 rad/s each discarded triangle has base 2 and height 1/2, so the window retains (8 − 1)/8 = 87.5%.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Reconstruct the signal from its spectrum">
+<h2><span>Reconstruct the signal from its spectrum</span></h2>
+<p>To undo a Fourier transform in angular frequency, change the sign in the exponential and divide the integral by 2π. Each positive frequency combines with its negative partner. If the spectrum is real and even, the sine terms cancel.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi>d</mi><mi>ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{1}{2\pi}\int_{-\infty}^{\infty} X(\omega)e^{j\omega t}\,d\omega</annotation></semantics></math></span></div>
+<p class="example">A spectrum of height one from −2 to 2 gives sin(2t)/(πt) away from zero. At zero use the area divided by 2π, which gives 2/π. Duality gives a second pair. If x(t) transforms to X(ω), then X(t) transforms to 2π x(−ω). A centered rectangle hides the reversal. A pulse to the right of zero moves to the left.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Time stretch compresses the spectrum in frequency, and time delay rotates its phase. The 3-dB cutoff solves a height equation. The energy cutoff solves an area equation. For a translated bandpass lobe, measure bandwidth between its lower and upper edges.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-overview-start.webp" alt=""></span><b>Time scaling and spectral peaks</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-pulse"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-pulse-start.webp" alt=""></span><b>Transform of a rectangular pulse</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-inverse"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-inverse-start.webp" alt=""></span><b>Inverse Fourier transform</b></a>
+<a href="#slide-duality"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-duality-start.webp" alt=""></span><b>Fourier transform duality</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-start.webp" alt=""></span><b>Energy in a frequency band</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-tails"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-tails-start.webp" alt=""></span><b>95% energy bandwidth</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-summary-start.webp" alt=""></span><b>3 dB bandwidth</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Half-power width</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A pulse shifted to the right</b></a>
+<a href="#check-3"><span>Problem 3</span><b>Area of a triangular spectrum</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Transform of a truncated exponential</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Build a signal from two shifted pulses</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Energy under a triangular magnitude spectrum</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

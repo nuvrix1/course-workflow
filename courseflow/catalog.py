@@ -89,10 +89,13 @@ def check_expression(expr, names):
         len(plain(expr)) <= 160 and re.fullmatch(r"[a-z0-9 .+*/()^-]+", expr),
         "Use lowercase names and arithmetic in a lab formula",
     )
+    require(not re.search(r"\b0[box]", expr), "Use decimal numbers in a lab formula")
+    formula = expr.replace("^", "**")
     try:
-        root = ast.parse(expr.replace("^", "**"), mode="eval")
+        root = ast.parse(formula, mode="eval")
     except SyntaxError as e:
         raise Problem(f"Check lab formula {expr}") from e
+    functions = {node.func for node in ast.walk(root) if isinstance(node, ast.Call)}
     for node in ast.walk(root):
         require(
             isinstance(
@@ -122,14 +125,12 @@ def check_expression(expr, names):
             require(
                 isinstance(node.func, ast.Name)
                 and node.func.id in {"sin", "cos", "sqrt", "abs", "exp", "log"}
+                and node.col_offset == node.func.col_offset
                 and len(node.args) == 1,
                 "Expected a supported one-argument function",
             )
-        elif isinstance(node, ast.Name):
-            require(
-                node.id in names | {"pi", "sin", "cos", "sqrt", "abs", "exp", "log"},
-                f"Unknown variable {node.id}",
-            )
+        elif isinstance(node, ast.Name) and node not in functions:
+            require(node.id in names or node.id == "pi", f"Unknown variable {node.id}")
 
 
 def check_axis(axis):

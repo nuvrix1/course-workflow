@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.943
+A receiver writes down
+how many times it tries
+
+00:00:03.943 --> 00:00:06.772
+to read a label before it succeeds.
+
+00:00:06.772 --> 00:00:08.746
+Include the successful try.
+
+00:00:08.746 --> 00:00:13.178
+There might be one try,
+two tries, or many more.
+
+00:00:15.950 --> 00:00:19.436
+Suppose the result is always
+a positive integer.
+
+00:00:19.436 --> 00:00:23.406
+Could we make every
+positive integer equally likely?
+
+00:00:29.450 --> 00:00:32.755
+Try giving each integer
+probability one tenth.
+
+00:00:32.755 --> 00:00:36.110
+By the time we've reached
+eleven, the sum is
+
+00:00:36.110 --> 00:00:37.507
+one point one.
+
+00:00:37.507 --> 00:00:41.057
+We've spent more than the entire
+probability budget.
+
+00:00:41.057 --> 00:00:45.216
+Making each share smaller
+only puts off the problem.
+
+00:00:47.950 --> 00:00:50.338
+What if every share is zero?
+
+00:00:50.338 --> 00:00:53.374
+The individual results
+are mutually exclusive.
+
+00:00:53.374 --> 00:00:57.538
+For a finite or countably
+infinite list of disjoint events,
+
+00:00:57.538 --> 00:00:59.599
+the probability of their union
+
+00:00:59.599 --> 00:01:02.543
+is the sum of their probabilities.
+
+00:01:05.300 --> 00:01:09.047
+Adding a countable list
+of zeros still gives zero.
+
+00:01:09.047 --> 00:01:13.487
+But all the possible results
+together must have probability one.
+
+00:01:13.487 --> 00:01:18.528
+The individual probabilities
+must tend to zero as the count grows.
+
+00:01:21.300 --> 00:01:24.309
+Give the first try
+half the probability.
+
+00:01:24.309 --> 00:01:27.966
+Give the second a quarter,
+the third an eighth,
+
+00:01:27.966 --> 00:01:30.642
+and keep halving the remaining part.
+
+00:01:30.642 --> 00:01:34.144
+How much is left
+after the first three?
+
+00:01:40.200 --> 00:01:42.405
+An eighth. After n terms,
+
+00:01:42.405 --> 00:01:46.269
+the remainder is one half
+raised to the power n.
+
+00:01:46.269 --> 00:01:47.883
+It tends to zero.
+
+00:01:47.883 --> 00:01:50.058
+Every term is nonnegative and,
+
+00:01:50.058 --> 00:01:53.197
+in the limit, their sum is one.
+
+00:01:55.950 --> 00:02:01.101
+What if we recorded the exact time
+of arrival on a continuous clock?
+
+00:02:01.101 --> 00:02:05.442
+The points of a time interval
+cannot be listed this way.
+
+00:02:05.442 --> 00:02:09.331
+Later we'll measure probability
+over intervals instead.

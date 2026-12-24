@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:01.072 --> 00:00:04.238
+Before we add up those
+little pieces of the input,
+
+00:00:04.238 --> 00:00:07.229
+let's see what we're
+asking of the system.
+
+00:00:07.749 --> 00:00:10.149
+Send this short pulse through a device
+
+00:00:10.149 --> 00:00:12.869
+that waits one second
+and doubles the height.
+
+00:00:13.229 --> 00:00:15.869
+Its output y of t is twice
+
+00:00:15.869 --> 00:00:18.589
+x evaluated at t minus one.
+
+00:00:18.589 --> 00:00:20.269
+Let's try two experiments.
+
+00:00:23.480 --> 00:00:27.080
+First, scale the pulse
+by a factor of three.
+
+00:00:27.080 --> 00:00:30.200
+The output also grows
+by a factor of three.
+
+00:00:30.650 --> 00:00:33.360
+More generally, take any two inputs.
+
+00:00:33.360 --> 00:00:37.154
+Multiply the first by a and the second
+by b, then add them.
+
+00:00:37.771 --> 00:00:41.278
+The output is twice the sum
+of a times the first
+
+00:00:41.278 --> 00:00:44.613
+delayed input and b
+times the second delayed input.
+
+00:00:44.973 --> 00:00:49.165
+That's a times the first
+output plus b times the second output.
+
+00:00:49.165 --> 00:00:51.137
+This is the test for linearity.
+
+00:00:54.960 --> 00:00:57.200
+Next, go back to our original pulse.
+
+00:00:57.200 --> 00:00:59.600
+Start it two seconds later.
+
+00:00:59.600 --> 00:01:02.880
+The output starts
+two seconds later too.
+
+00:01:03.480 --> 00:01:06.120
+For any delay d, the output becomes
+
+00:01:06.120 --> 00:01:10.280
+twice x evaluated at t
+minus one minus d.
+
+00:01:10.280 --> 00:01:13.160
+That's y evaluated at t minus d.
+
+00:01:13.520 --> 00:01:18.080
+Delaying the input just delays
+the output by the same amount.
+
+00:01:18.080 --> 00:01:20.320
+The system is time invariant.
+
+00:01:24.360 --> 00:01:27.400
+Two other questions
+are worth keeping separate.
+
+00:01:27.400 --> 00:01:29.240
+Do we need a future input?
+
+00:01:29.240 --> 00:01:32.520
+And can a bounded input produce
+an unbounded output?
+
+00:01:35.440 --> 00:01:38.713
+Here we need only
+an input from one second ago.
+
+00:01:38.713 --> 00:01:40.224
+This system is causal.
+
+00:01:41.384 --> 00:01:44.904
+If the absolute value
+of the input never exceeds M,
+
+00:01:44.904 --> 00:01:48.584
+then the absolute value
+of the output never exceeds twice M.
+
+00:01:48.944 --> 00:01:52.224
+That's bounded input,
+bounded output stability.
+
+00:01:52.224 --> 00:01:55.264
+Now let's use linearity
+and time invariance
+
+00:01:55.264 --> 00:01:57.424
+to build a response to any waveform.

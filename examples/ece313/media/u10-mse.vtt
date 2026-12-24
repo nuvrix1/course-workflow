@@ -1,0 +1,181 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.487
+Two scales weigh a five gram standard.
+
+00:00:03.487 --> 00:00:06.460
+One reads three
+or seven equally often.
+
+00:00:06.460 --> 00:00:09.730
+The other reads five
+or six equally often.
+
+00:00:09.730 --> 00:00:14.150
+Which would you choose
+if large errors cost much more?
+
+00:00:19.700 --> 00:00:24.452
+The first scale is right on average,
+but always off by two.
+
+00:00:24.452 --> 00:00:26.948
+Its mean squared error is four.
+
+00:00:26.948 --> 00:00:31.316
+The second sometimes hits exactly
+and otherwise misses by one.
+
+00:00:31.316 --> 00:00:34.962
+Its average squared error
+is only one half.
+
+00:00:37.500 --> 00:00:39.495
+For a fixed target theta,
+
+00:00:39.495 --> 00:00:41.565
+the bias of an estimate T
+
+00:00:41.565 --> 00:00:43.257
+equals the expected value
+
+00:00:43.257 --> 00:00:44.871
+of T minus theta.
+
+00:00:44.871 --> 00:00:47.727
+Bias measures displacement
+of the center.
+
+00:00:47.727 --> 00:00:51.031
+Variance measures spread
+around that center.
+
+00:00:53.600 --> 00:00:55.538
+Expand around that center.
+
+00:00:55.538 --> 00:00:58.778
+The mean squared difference
+between T and theta
+
+00:00:58.778 --> 00:01:00.623
+equals the variance of T
+
+00:01:00.623 --> 00:01:03.011
+plus the square of its bias.
+
+00:01:03.011 --> 00:01:07.971
+The mixed term vanishes because
+centered fluctuations have mean zero.
+
+00:01:10.500 --> 00:01:14.397
+Even if T is unbiased,
+squaring can introduce bias.
+
+00:01:14.397 --> 00:01:15.951
+For an unbiased T,
+
+00:01:15.951 --> 00:01:18.277
+the expected value of T squared
+
+00:01:18.277 --> 00:01:20.082
+equals the variance of T
+
+00:01:20.082 --> 00:01:21.579
+plus theta squared.
+
+00:01:21.579 --> 00:01:25.050
+On the first scale,
+how far above twenty five
+
+00:01:25.050 --> 00:01:29.434
+do you expect the squared
+reading to land on average?
+
+00:01:35.000 --> 00:01:38.414
+This scale reads three
+or seven equally often.
+
+00:01:38.414 --> 00:01:42.302
+For the expected square,
+square each reading separately.
+
+00:01:42.302 --> 00:01:45.167
+Average nine with forty nine. We get
+
+00:01:45.167 --> 00:01:47.639
+twenty nine, which is twenty five
+
+00:01:47.639 --> 00:01:52.602
+plus four. That extra four
+is the variance of the reading.
+
+00:01:55.150 --> 00:01:58.744
+Suppose we can estimate
+that variance without bias.
+
+00:01:58.744 --> 00:02:00.466
+Call the estimate V.
+
+00:02:00.466 --> 00:02:03.178
+Subtract it from the squared reading.
+
+00:02:03.178 --> 00:02:05.305
+By linearity, the expected value
+
+00:02:05.305 --> 00:02:06.688
+is the expected
+
+00:02:06.688 --> 00:02:09.469
+square minus the expected value of V.
+
+00:02:09.469 --> 00:02:11.419
+The variance cancels, leaving
+
+00:02:11.419 --> 00:02:16.130
+theta squared.
+Do we need V to be independent of T?
+
+00:02:21.700 --> 00:02:24.073
+No. We only used linearity.
+
+00:02:24.073 --> 00:02:27.550
+Here's a different approach
+where independence helps.
+
+00:02:27.550 --> 00:02:31.144
+Take two independent readings
+from the first scale.
+
+00:02:31.144 --> 00:02:33.056
+Their expected product factors
+
+00:02:33.056 --> 00:02:35.468
+into the product of their means.
+
+00:02:35.468 --> 00:02:36.880
+So we again get
+
+00:02:36.880 --> 00:02:40.078
+theta squared.
+What if we copy the first
+
+00:02:40.078 --> 00:02:42.212
+reading as the second?
+
+00:02:47.750 --> 00:02:51.686
+A copy turns the product
+right back into a square.
+
+00:02:51.686 --> 00:02:56.102
+The two readings have the same
+individual distributions as before,
+
+00:02:56.102 --> 00:02:57.798
+but the expected product
+
+00:02:57.798 --> 00:02:59.825
+is now the expected square,
+
+00:02:59.825 --> 00:03:03.573
+twenty nine.
+We have the old bias again.

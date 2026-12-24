@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:04.229
+A stable system must give
+a bounded output for every bounded
+
+00:00:04.229 --> 00:00:07.493
+input. How can the impulse response
+guarantee that?
+
+00:00:08.013 --> 00:00:11.853
+For an ordinary impulse response
+of a linear time invariant system
+
+00:00:11.853 --> 00:00:16.093
+the test is a finite integral
+of the absolute value of h of t,
+
+00:00:16.093 --> 00:00:18.093
+from minus infinity to infinity.
+
+00:00:18.453 --> 00:00:20.693
+Taking the absolute value prevents
+
+00:00:20.693 --> 00:00:24.933
+positive and negative pieces
+from hiding a large response.
+
+00:00:28.409 --> 00:00:31.067
+For example, let h of t
+
+00:00:31.067 --> 00:00:34.223
+equal e to the minus two
+t times the unit step.
+
+00:00:34.583 --> 00:00:37.223
+It's nonnegative, so the area is just
+
+00:00:37.223 --> 00:00:41.143
+the integral from zero to infinity
+of e to the minus two t,
+
+00:00:41.143 --> 00:00:43.383
+d t. That equals one half.
+
+00:00:46.840 --> 00:00:50.920
+Suppose the absolute value
+of the input never exceeds six.
+
+00:00:50.920 --> 00:00:54.040
+In the convolution,
+every piece of the impulse response
+
+00:00:54.040 --> 00:00:57.720
+gets multiplied by at most
+six in magnitude.
+
+00:00:58.320 --> 00:01:01.920
+So the absolute value
+of the output is at most six
+
+00:01:01.920 --> 00:01:04.320
+times one half, or three.
+
+00:01:05.000 --> 00:01:09.320
+We can guarantee that bound without
+knowing the shape of the input.

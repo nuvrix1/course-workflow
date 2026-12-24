@@ -1,4 +1,4 @@
-"""Create or verify a source-only archive from explicit paths. Never publishes."""
+"""Create or verify the toolkit and reviewed courses from explicit paths. Never publishes."""
 
 import argparse
 import hashlib
@@ -11,31 +11,61 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from courseflow.common import Problem, file_hash, inside, require
+from courseflow.common import Problem, digest, file_hash, inside, require
 from courseflow.output import archive
 
+# Each pin covers every relative filename and its SHA-256 in one independent edition.
+EDITIONS = {
+    "examples/ece210/": "362442b39e9d0ba5fbb428070847b62a2f3b7791f4f95233c3312eed5897f520",
+    "examples/ece313/": "e1bf9dcc507919c4ec0880477cd36c2a4320d1a71b49e5a6614c108f04d25f9a",
+}
 
-def admitted(root):
-    rules = (root / ".gitignore").read_text(encoding="utf-8").splitlines()
-    require(rules[0] == "*", "Expected a deny-by-default source allowlist")
+
+def listed(rules):
     paths = set()
-    for rule in rules[1:]:
+    for rule in rules:
         if not rule or rule.startswith("#"):
             continue
         require(
             rule.startswith("!/")
-            and re.fullmatch(r"[-./A-Za-z0-9_]+", rule[2:])
-            and ".." not in rule,
+            and re.fullmatch(r"[-.A-Za-z0-9_]+(?:/[-.A-Za-z0-9_]+)*/?", rule[2:])
+            and not {".", "..", ".git"}.intersection(rule[2:].split("/")),
             "Only explicit relative paths are permitted",
         )
         if not rule.endswith("/"):
             require(rule[2:] not in paths, f"Duplicate source path {rule}")
             paths.add(rule[2:])
+    return paths
+
+
+def admitted(root):
+    rules = inside(root, ".gitignore").read_text(encoding="utf-8").splitlines()
+    require(rules and rules[0] == "*", "Expected a deny-by-default source allowlist")
+    paths = listed(rules[1:])
     require(
-        {".gitignore", "LICENSE", "README.md", "tools/release.py", "pyproject.toml"} <= paths,
+        {
+            ".gitignore",
+            "LICENSE",
+            "README.md",
+            "tools/release.py",
+            "pyproject.toml",
+            "examples/.gitignore",
+            "examples/.gitattributes",
+        } <= paths,
         "Incomplete allowlist",
     )
+    rules = inside(root, "examples/.gitignore").read_text(encoding="utf-8").splitlines()
+    for name in listed(rules):
+        path = "examples/" + name
+        require(path.startswith(tuple(EDITIONS)) and path not in paths, f"Unexpected path {path}")
+        paths.add(path)
     return paths
+
+
+def verify_editions(checks):
+    for prefix, pin in EDITIONS.items():
+        files = {k.removeprefix(prefix): v for k, v in checks.items() if k.startswith(prefix)}
+        require(digest(files) == pin, f"Review changes to the approved edition in {prefix}")
 
 
 def scan_text(name, content):
@@ -68,7 +98,8 @@ def collect(root):
     for name in sorted(names):
         source = inside(root, name)
         raw = source.read_bytes()
-        scan_text(name, raw)
+        if not (name.startswith(tuple(EDITIONS)) and source.suffix in {".mp4", ".webp", ".woff2"}):
+            scan_text(name, raw)
         if name.endswith(".md"):
             for link in re.findall(r"\[[^\]]*\]\(([^ )]+)\)", raw.decode()):
                 if link.startswith(("http://", "https://", "#")):
@@ -81,6 +112,7 @@ def collect(root):
                 if local.is_file():
                     require(local.relative_to(root).as_posix() in names, "Link to excluded file")
         results[name] = hashlib.sha256(raw).hexdigest()
+    verify_editions(results)
     return results
 
 

@@ -1,0 +1,117 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.856
+Two cameras watch
+a Poisson stream of cars.
+
+00:00:03.856 --> 00:00:06.364
+One records the first two minutes,
+
+00:00:06.364 --> 00:00:09.085
+the other the last two of three.
+
+00:00:09.085 --> 00:00:11.320
+Each records exactly one car.
+
+00:00:11.320 --> 00:00:15.038
+How many different cars
+could they have seen?
+
+00:00:20.600 --> 00:00:23.630
+If the same car appears on both tapes,
+
+00:00:23.630 --> 00:00:26.270
+it passed during the middle minute.
+
+00:00:26.270 --> 00:00:29.663
+Otherwise there was a car
+in each outer minute
+
+00:00:29.663 --> 00:00:31.682
+and none in the middle.
+
+00:00:31.682 --> 00:00:35.949
+Cut at every endpoint to expose
+the independent pieces.
+
+00:00:38.500 --> 00:00:42.001
+Call the three minute
+counts A, B and C.
+
+00:00:42.001 --> 00:00:43.816
+A plus B equals one,
+
+00:00:43.816 --> 00:00:46.060
+and B plus C equals one.
+
+00:00:46.060 --> 00:00:47.926
+These equations share B.
+
+00:00:47.926 --> 00:00:50.506
+The two camera totals are dependent,
+
+00:00:50.506 --> 00:00:54.035
+even though the three
+pieces are independent.
+
+00:00:56.600 --> 00:01:00.179
+Read each pattern
+in the order A, B, C.
+
+00:01:00.179 --> 00:01:03.281
+At a positive rate
+of lambda per minute,
+
+00:01:03.281 --> 00:01:07.838
+every minute contributes a factor
+of e to the negative lambda.
+
+00:01:07.838 --> 00:01:11.644
+Each occupied minute contributes
+another factor of lambda.
+
+00:01:11.644 --> 00:01:13.063
+So zero, one,
+
+00:01:13.063 --> 00:01:14.747
+zero has probability lambda
+
+00:01:14.747 --> 00:01:17.648
+times e to the negative three lambda.
+
+00:01:17.648 --> 00:01:19.466
+For one, zero, one,
+
+00:01:19.466 --> 00:01:21.054
+we get lambda squared
+
+00:01:21.054 --> 00:01:23.364
+times that same exponential.
+
+00:01:25.900 --> 00:01:28.752
+The exponential cancels
+from both weights.
+
+00:01:28.752 --> 00:01:30.193
+Given both reports,
+
+00:01:30.193 --> 00:01:32.816
+divide the weight for a shared car
+
+00:01:32.816 --> 00:01:34.979
+by the total. That's lambda
+
+00:01:34.979 --> 00:01:38.614
+divided by the sum of lambda
+and lambda squared.
+
+00:01:38.614 --> 00:01:41.776
+Divide top and bottom
+by lambda. We get
+
+00:01:41.776 --> 00:01:44.713
+one over the quantity one plus lambda.
+
+00:01:44.713 --> 00:01:49.175
+At low rates, the cameras
+probably saw the same car.

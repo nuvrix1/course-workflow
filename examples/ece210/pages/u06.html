@@ -1,0 +1,1540 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC circuits and power transfer · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u06">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u06">Unit 6</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>AC circuits and power transfer</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What can cancel in an AC circuit?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-start.mp4" poster="../assets/boards/u06-start-start.webp" aria-label="What can cancel in an AC circuit?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.040
+We&#39;ve learned to represent
+a sinusoidal current by a phasor.
+
+00:00:05.040 --&gt; 00:00:09.040
+Let&#39;s send that current through an
+inductor and a capacitor in series.
+
+00:00:09.400 --&gt; 00:00:13.560
+A voltmeter across either
+element can give a large reading.
+
+00:00:13.560 --&gt; 00:00:16.360
+Could a meter across both
+give a reading of zero?
+
+00:00:18.909 --&gt; 00:00:21.239
+To answer that,
+we&#39;ll need the direction
+
+00:00:21.239 --&gt; 00:00:24.376
+of each voltage phasor
+as well as its length.
+
+00:00:28.240 --&gt; 00:00:32.948
+We&#39;ll see how changing frequency
+changes both of those voltage drops.
+
+00:00:32.948 --&gt; 00:00:36.560
+Then we&#39;ll connect the pair
+to a source with internal resistance.
+
+00:00:37.400 --&gt; 00:00:40.280
+That brings us back
+to an earlier question.
+
+00:00:40.280 --&gt; 00:00:42.600
+Which load receives the most power?
+
+00:00:43.154 --&gt; 00:00:46.840
+This time we&#39;ll have to account
+for the phase of the current.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-start-end.webp" width="960" height="720" alt="What can cancel in an AC circuit?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="27350">
+<button class="seek" type="button" aria-label="Seek to 0:00, A common current">0:00</button>
+<div><strong>A common current</strong><div class="math">Can two voltage drops cancel?</div>
+<p>We&#39;ve learned to represent a sinusoidal current by a phasor. Let&#39;s send that current through an inductor and a capacitor in series. A voltmeter across either element can give a large reading. Could a meter across both give a reading of zero? To answer that, we&#39;ll need the direction of each voltage phasor as well as its length.</p></div></li>
+<li data-ms="28000" data-stop="49310">
+<button class="seek" type="button" aria-label="Seek to 0:28, From voltage to power">0:28</button>
+<div><strong>From voltage to power</strong><div class="math">Which load gets the most power?</div>
+<p>We&#39;ll see how changing frequency changes both of those voltage drops. Then we&#39;ll connect the pair to a source with internal resistance. That brings us back to an earlier question. Which load receives the most power? This time we&#39;ll have to account for the phase of the current.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Reactance and frequency">
+<h2><span>Reactance and frequency</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-overview.mp4" poster="../assets/boards/u06-overview-start.webp" aria-label="Reactance and frequency"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:05.120
+Imagine an ideal inductor
+and capacitor in series.
+
+00:00:05.120 --&gt; 00:00:09.440
+Keep the sinusoidal current amplitude
+fixed as we raise the frequency.
+
+00:00:10.150 --&gt; 00:00:14.870
+The magnitude of the inductor&#39;s
+reactance equals omega times L,
+
+00:00:14.870 --&gt; 00:00:16.790
+where omega is angular frequency.
+
+00:00:17.455 --&gt; 00:00:19.615
+So doubling the frequency doubles
+
+00:00:19.615 --&gt; 00:00:22.476
+the voltage amplitude
+needed across the inductor.
+
+00:00:25.560 --&gt; 00:00:28.360
+For the capacitor,
+the reactance magnitude
+
+00:00:28.360 --&gt; 00:00:31.400
+equals one divided by the product
+of omega and C.
+
+00:00:32.240 --&gt; 00:00:34.880
+Now omega is in the denominator.
+
+00:00:34.880 --&gt; 00:00:36.720
+Doubling the frequency cuts
+
+00:00:36.720 --&gt; 00:00:39.760
+the capacitor voltage amplitude
+in half.
+
+00:00:42.680 --&gt; 00:00:46.040
+At the crossing,
+the magnitude of X sub L
+
+00:00:46.040 --&gt; 00:00:48.600
+equals the magnitude of X sub C.
+
+00:00:49.260 --&gt; 00:00:53.820
+The same current flows through both,
+so their voltage amplitudes match.
+
+00:00:54.180 --&gt; 00:00:58.900
+But the inductor voltage leads
+the current by ninety degrees,
+
+00:00:58.900 --&gt; 00:01:02.260
+and the capacitor voltage
+lags by ninety degrees.
+
+00:01:03.157 --&gt; 00:01:06.360
+What does that tell us about
+the voltage across the pair?
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-overview-end.webp" width="960" height="720" alt="Reactance and frequency" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Reactance and frequency</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="24590">
+<button class="seek" type="button" aria-label="Seek to 0:00, Inductor">0:00</button>
+<div><strong>Inductor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi>ω</mi><mi>L</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X_L|=\omega L</annotation></semantics></math></span></div>
+<p>Imagine an ideal inductor and capacitor in series. Keep the sinusoidal current amplitude fixed as we raise the frequency. The magnitude of the inductor&#39;s reactance equals omega times L, where omega is angular frequency. So doubling the frequency doubles the voltage amplitude needed across the inductor.</p></div></li>
+<li data-ms="25240" data-stop="41870">
+<button class="seek" type="button" aria-label="Seek to 0:25, Capacitor">0:25</button>
+<div><strong>Capacitor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>C</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X_C|=\frac1{\omega C}</annotation></semantics></math></span></div>
+<p>For the capacitor, the reactance magnitude equals one divided by the product of omega and C. Now omega is in the denominator. Doubling the frequency cuts the capacitor voltage amplitude in half.</p></div></li>
+<li data-ms="42520" data-stop="69030">
+<button class="seek" type="button" aria-label="Seek to 0:42, The crossing">0:42</button>
+<div><strong>The crossing</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>C</mi></msub><mi mathvariant="normal">∣</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X_L|=|X_C|</annotation></semantics></math></span></div>
+<p>At the crossing, the magnitude of X sub L equals the magnitude of X sub C. The same current flows through both, so their voltage amplitudes match. But the inductor voltage leads the current by ninety degrees, and the capacitor voltage lags by ninety degrees. What does that tell us about the voltage across the pair?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">An ideal inductor and capacitor in series carry a sinusoidal current in steady state. Their reactances have equal magnitudes. What is the total voltage across the pair?</legend>
+<img class="figure" src="../assets/figures/u06-question-2.svg" alt="An inductor and a capacitor are connected in series. The same current passes through both." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>Twice the inductor voltage</span></label>
+<template data-error="0">The two voltages would add that way if their peaks occurred together.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Zero</span></label>
+<template data-error="1">The inductor voltage leads the current by 90° and the capacitor voltage lags by 90°. Equal, opposite voltages cancel.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>The inductor voltage alone</span></label>
+<template data-error="2">The capacitor voltage has the same amplitude as the inductor voltage and points in the opposite direction.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Use the common current as the reference when drawing the two voltage phasors.<div class="reviews"><a href="u06.html?at=42.52#slide-1">0:42 · The crossing</a>
+<a href="u06.html#topic-2">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>Zero</b>The inductor voltage leads the current by 90° and the capacitor voltage lags by 90°. Equal, opposite voltages cancel.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Zero</b> The inductor voltage leads the current by 90° and the capacitor voltage lags by 90°. Equal, opposite voltages cancel.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-impedance">Next</a></nav></article>
+<article id="slide-impedance" tabindex="-1" data-stage="prelecture" data-title="Series RLC impedance">
+<h2><span>Series RLC impedance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-impedance.mp4" poster="../assets/boards/u06-impedance-start.webp" aria-label="Series RLC impedance"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.060 --&gt; 00:00:04.202
+To compare elements
+in sinusoidal steady state,
+
+00:00:04.202 --&gt; 00:00:06.925
+divide each voltage phasor
+by the current phasor.
+
+00:00:07.605 --&gt; 00:00:12.245
+This ratio is the impedance,
+Z equals V divided by I.
+
+00:00:12.925 --&gt; 00:00:15.005
+Let&#39;s pick one angular frequency,
+
+00:00:15.005 --&gt; 00:00:17.965
+omega equals one thousand radians
+per second.
+
+00:00:21.640 --&gt; 00:00:23.960
+For our ten millihenry inductor,
+
+00:00:23.960 --&gt; 00:00:27.560
+the impedance
+equals j times omega times L.
+
+00:00:28.240 --&gt; 00:00:31.920
+One thousand times one
+hundredth of a henry gives ten,
+
+00:00:31.920 --&gt; 00:00:33.920
+so we have j ten ohms.
+
+00:00:34.698 --&gt; 00:00:36.643
+With current pointing to the right,
+
+00:00:36.643 --&gt; 00:00:40.221
+multiplication by j turns
+the voltage arrow straight up.
+
+00:00:40.221 --&gt; 00:00:43.233
+The voltage leads the current
+by ninety degrees.
+
+00:00:46.760 --&gt; 00:00:49.480
+Now take
+a hundred microfarad capacitor.
+
+00:00:49.480 --&gt; 00:00:53.720
+Its impedance is one divided by
+the product of j, omega and C.
+
+00:00:54.244 --&gt; 00:00:57.195
+The product of omega
+and C is one tenth.
+
+00:00:57.195 --&gt; 00:00:59.654
+Since one over j is negative j,
+
+00:00:59.654 --&gt; 00:01:02.113
+the result is negative j ten ohms.
+
+00:01:02.793 --&gt; 00:01:04.633
+The voltage arrow points down.
+
+00:01:04.633 --&gt; 00:01:07.353
+The two voltage drops
+now have equal lengths
+
+00:01:07.353 --&gt; 00:01:08.953
+and opposite directions.
+
+00:01:12.600 --&gt; 00:01:15.000
+Add a four ohm resistor in series.
+
+00:01:15.000 --&gt; 00:01:19.080
+Since the current is common,
+we can add all three impedances.
+
+00:01:19.600 --&gt; 00:01:23.760
+The total is four
+plus j ten minus j ten,
+
+00:01:23.760 --&gt; 00:01:25.410
+or four ohms.
+
+00:01:25.643 --&gt; 00:01:27.358
+At this particular frequency,
+
+00:01:27.358 --&gt; 00:01:30.542
+only the resistor contributes
+to the total voltage.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-impedance-end.webp" width="960" height="720" alt="Series RLC impedance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>Series RLC impedance</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20670">
+<button class="seek" type="button" aria-label="Seek to 0:00, Voltage per ampere">0:00</button>
+<div><strong>Voltage per ampere</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Z</mi><mo>=</mo><mfrac><mi>V</mi><mi>I</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z=\frac{V}{I}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mo>=</mo><mn>1000</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega=1000\,\mathrm{rad/s}</annotation></semantics></math></span></div>
+<p>To compare elements in sinusoidal steady state, divide each voltage phasor by the current phasor. This ratio is the impedance, Z equals V divided by I. Let&#39;s pick one angular frequency, omega equals one thousand radians per second.</p></div></li>
+<li data-ms="21320" data-stop="45790">
+<button class="seek" type="button" aria-label="Seek to 0:21, The inductive drop">0:21</button>
+<div><strong>The inductive drop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi><mo>=</mo><mi>j</mi><mn>10</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_L=j\omega L=j10\,\Omega</annotation></semantics></math></span></div>
+<p>For our ten millihenry inductor, the impedance equals j times omega times L. One thousand times one hundredth of a henry gives ten, so we have j ten ohms. With current pointing to the right, multiplication by j turns the voltage arrow straight up. The voltage leads the current by ninety degrees.</p></div></li>
+<li data-ms="46440" data-stop="71710">
+<button class="seek" type="button" aria-label="Seek to 0:46, The capacitive drop">0:46</button>
+<div><strong>The capacitive drop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mi>j</mi><mn>10</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_C=\frac{1}{j\omega C}=-j10\,\Omega</annotation></semantics></math></span></div>
+<p>Now take a hundred microfarad capacitor. Its impedance is one divided by the product of j, omega and C. The product of omega and C is one tenth. Since one over j is negative j, the result is negative j ten ohms. The voltage arrow points down. The two voltage drops now have equal lengths and opposite directions.</p></div></li>
+<li data-ms="72360" data-stop="93310">
+<button class="seek" type="button" aria-label="Seek to 1:12, Include the resistor">1:12</button>
+<div><strong>Include the resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Z</mi><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mi>j</mi><mn>10</mn><mo>−</mo><mi>j</mi><mn>10</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z=(4+j10-j10)\,\Omega=4\,\Omega</annotation></semantics></math></span></div>
+<p>Add a four ohm resistor in series. Since the current is common, we can add all three impedances. The total is four plus j ten minus j ten, or four ohms. At this particular frequency, only the resistor contributes to the total voltage.</p></div></li></ol></details></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Maximum AC power transfer">
+<h2><span>Maximum AC power transfer</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06.mp4" poster="../assets/boards/u06-start.webp" aria-label="Maximum AC power transfer"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.493
+Those opposite voltages cancel.
+
+00:00:03.493 --&gt; 00:00:06.160
+We can use that cancellation
+to deliver the most
+
+00:00:06.160 --&gt; 00:00:07.920
+average power to a load.
+
+00:00:08.720 --&gt; 00:00:11.360
+At our drive frequency,
+the Thévenin voltage
+
+00:00:11.360 --&gt; 00:00:15.280
+is ten volts root mean square, or RMS.
+
+00:00:16.280 --&gt; 00:00:19.960
+The Thévenin impedance
+is four plus j three ohms.
+
+00:00:19.960 --&gt; 00:00:23.400
+The positive imaginary part
+tells us the source is inductive.
+
+00:00:26.240 --&gt; 00:00:29.920
+For a given load resistance,
+we get the most current
+
+00:00:29.920 --&gt; 00:00:32.560
+when the total series
+reactance is zero.
+
+00:00:33.300 --&gt; 00:00:35.380
+To cancel those positive three ohms,
+
+00:00:35.380 --&gt; 00:00:38.980
+choose a capacitive load
+reactance of minus three ohms.
+
+00:00:39.910 --&gt; 00:00:43.750
+For maximum load power,
+would you choose zero,
+
+00:00:43.750 --&gt; 00:00:46.950
+very large,
+or some intermediate resistance?
+
+00:00:50.480 --&gt; 00:00:54.560
+At zero resistance, the load
+dissipates zero average power.
+
+00:00:54.560 --&gt; 00:00:57.280
+At large resistance, current dwindles.
+
+00:00:57.970 --&gt; 00:01:02.450
+Look between those extremes on
+the power curve. Where is the peak?
+
+00:01:04.790 --&gt; 00:01:07.590
+It occurs at a load resistance
+of four ohms,
+
+00:01:07.590 --&gt; 00:01:09.350
+matching the source resistance.
+
+00:01:10.240 --&gt; 00:01:14.000
+So the load impedance
+is four minus j three ohms,
+
+00:01:14.000 --&gt; 00:01:16.800
+the complex conjugate
+of the source impedance.
+
+00:01:19.920 --&gt; 00:01:22.080
+Since the reactances cancel,
+
+00:01:22.080 --&gt; 00:01:25.680
+only the two series
+resistances limit the current.
+
+00:01:26.487 --&gt; 00:01:29.127
+The RMS current is ten volts
+
+00:01:29.127 --&gt; 00:01:31.847
+divided by the sum
+of four and four ohms,
+
+00:01:31.847 --&gt; 00:01:33.672
+or one point two five amps.
+
+00:01:37.600 --&gt; 00:01:40.000
+To find the average power in the load,
+
+00:01:40.000 --&gt; 00:01:44.240
+multiply its resistance
+by the square of that RMS current.
+
+00:01:44.900 --&gt; 00:01:48.180
+One point two five amps
+squared times four ohms
+
+00:01:48.180 --&gt; 00:01:50.580
+gives six point two five watts.
+
+00:01:51.750 --&gt; 00:01:55.270
+If the source were capacitive instead,
+what sign would you
+
+00:01:55.270 --&gt; 00:01:57.030
+need for the load reactance?
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-end.webp" width="960" height="720" alt="Maximum AC power transfer" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Maximum AC power transfer</b></span>
+<a class="prev" href="#slide-impedance">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="25510">
+<button class="seek" type="button" aria-label="Seek to 0:00, Source at the drive frequency">0:00</button>
+<div><strong>Source at the drive frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>10</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mtext> </mtext><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=10\,\mathrm V\,\mathrm{RMS}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mi>j</mi><mn>3</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_{\mathrm{Th}}=(4+j3)\,\Omega</annotation></semantics></math></span></div>
+<p>Those opposite voltages cancel. We can use that cancellation to deliver the most average power to a load. At our drive frequency, the Thévenin voltage is ten volts root mean square, or RMS. The Thévenin impedance is four plus j three ohms. The positive imaginary part tells us the source is inductive.</p></div></li>
+<li data-ms="26160" data-stop="49830">
+<button class="seek" type="button" aria-label="Seek to 0:26, Cancel the series reactance">0:26</button>
+<div><strong>Cancel the series reactance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>X</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mo>−</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X_{\mathrm{load}}=-3\,\Omega</annotation></semantics></math></span></div>
+<p>For a given load resistance, we get the most current when the total series reactance is zero. To cancel those positive three ohms, choose a capacitive load reactance of minus three ohms. For maximum load power, would you choose zero, very large, or some intermediate resistance?</p></div></li>
+<li data-ms="50480" data-stop="79190">
+<button class="seek" type="button" aria-label="Seek to 0:50, Read the power peak">0:50</button>
+<div><strong>Read the power peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{load}}=4\,\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mo>−</mo><mi>j</mi><mn>3</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_{\mathrm{load}}=(4-j3)\,\Omega</annotation></semantics></math></span></div>
+<p>At zero resistance, the load dissipates zero average power. At large resistance, current dwindles. Look between those extremes on the power curve. Where is the peak? It occurs at a load resistance of four ohms, matching the source resistance. So the load impedance is four minus j three ohms, the complex conjugate of the source impedance.</p></div></li>
+<li data-ms="79840" data-stop="96630">
+<button class="seek" type="button" aria-label="Seek to 1:19, Current at the peak">1:19</button>
+<div><strong>Current at the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mo stretchy="false">(</mo><mn>4</mn><mo>+</mo><mn>4</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>1.25</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_{\mathrm{rms}}=\frac{10\,\mathrm V}{(4+4)\,\Omega}=1.25\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>Since the reactances cancel, only the two series resistances limit the current. The RMS current is ten volts divided by the sum of four and four ohms, or one point two five amps.</p></div></li>
+<li data-ms="97280" data-stop="119710">
+<button class="seek" type="button" aria-label="Seek to 1:37, Average load power">1:37</button>
+<div><strong>Average load power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1.25</mn><mtext> </mtext><mi mathvariant="normal">A</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6.25</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\mathrm{load}}=(1.25\,\mathrm A)^2(4\,\Omega)=6.25\,\mathrm W</annotation></semantics></math></span></div>
+<p>To find the average power in the load, multiply its resistance by the square of that RMS current. One point two five amps squared times four ohms gives six point two five watts. If the source were capacitive instead, what sign would you need for the load reactance?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-4">A source has internal impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5-j2)\,\Omega</annotation></semantics></math></span>. Which load receives the most average power?</legend>
+<img class="figure" src="../assets/figures/u06-question-4.svg" alt="The source has a 5 Ω resistor and a capacitive reactance of −2 Ω in series. The load connects across the two output terminals." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5-j2)\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="0">Both reactances are negative, so they add instead of canceling.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">5\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="1">The resistance matches, but the source still contributes a capacitive reactance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5+j2)\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="2">The load cancels the source reactance and matches its resistance.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Express the RMS current using the total series impedance, then compare the power delivered to each load.<div class="reviews"><a href="u06.html?at=26.16#slide-3">0:26 · Cancel the series reactance</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5+j2)\,\Omega</annotation></semantics></math></span></b>The load cancels the source reactance and matches its resistance.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5+j2)\,\Omega</annotation></semantics></math></span></b> The load cancels the source reactance and matches its resistance.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Peak and RMS current">
+<h2><span>Peak and RMS current</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-summary.mp4" poster="../assets/boards/u06-summary-start.webp" aria-label="Peak and RMS current"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.896 --&gt; 00:00:03.296
+Why did we use RMS current?
+
+00:00:03.296 --&gt; 00:00:06.363
+Look at one cycle of the current
+through a resistor.
+
+00:00:06.763 --&gt; 00:00:10.203
+Its voltage reverses with the current,
+so their product,
+
+00:00:10.203 --&gt; 00:00:13.003
+the instantaneous power,
+stays nonnegative.
+
+00:00:13.903 --&gt; 00:00:16.223
+Averaging over the cycle gives us P
+
+00:00:16.223 --&gt; 00:00:19.583
+equals the RMS current
+squared times R.
+
+00:00:22.600 --&gt; 00:00:26.760
+An RMS meter reads one ampere
+through an eight-ohm resistor.
+
+00:00:27.630 --&gt; 00:00:32.430
+Squaring that reading and multiplying
+by eight gives eight watts of heating.
+
+00:00:36.080 --&gt; 00:00:38.800
+Suppose an oscilloscope
+instead reports
+
+00:00:38.800 --&gt; 00:00:41.600
+one ampere peak for a new sine wave.
+
+00:00:42.344 --&gt; 00:00:44.904
+For a sine wave, divide the peak
+
+00:00:44.904 --&gt; 00:00:48.276
+by the square root of two
+to get the RMS current.
+
+00:00:49.296 --&gt; 00:00:51.616
+So one amp peak gives us half
+
+00:00:51.616 --&gt; 00:00:55.617
+as much average power,
+four watts in this same resistor.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-summary-end.webp" width="960" height="720" alt="Peak and RMS current" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>Peak and RMS current</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-phase">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="21710">
+<button class="seek" type="button" aria-label="Seek to 0:00, Heating over a cycle">0:00</button>
+<div><strong>Heating over a cycle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msubsup><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=I_{\mathrm{rms}}^2R</annotation></semantics></math></span></div>
+<p>Why did we use RMS current? Look at one cycle of the current through a resistor. Its voltage reverses with the current, so their product, the instantaneous power, stays nonnegative. Averaging over the cycle gives us P equals the RMS current squared times R.</p></div></li>
+<li data-ms="22360" data-stop="35190">
+<button class="seek" type="button" aria-label="Seek to 0:22, Use an RMS reading">0:22</button>
+<div><strong>Use an RMS reading</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_{\mathrm{rms}}=1\,\mathrm A</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R=8\,\Omega</annotation></semantics></math></span></div>
+<p>An RMS meter reads one ampere through an eight-ohm resistor. Squaring that reading and multiplying by eight gives eight watts of heating.</p></div></li>
+<li data-ms="35840" data-stop="58750">
+<button class="seek" type="button" aria-label="Seek to 0:35, Change the instrument">0:35</button>
+<div><strong>Change the instrument</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mrow><mi mathvariant="normal">p</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">A</mi><mtext>  </mtext><mo>⟹</mo><mtext>  </mtext><mi>P</mi><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_{\mathrm{peak}}=1\,\mathrm A\implies P=4\,\mathrm W</annotation></semantics></math></span></div>
+<p>Suppose an oscilloscope instead reports one ampere peak for a new sine wave. For a sine wave, divide the peak by the square root of two to get the RMS current. So one amp peak gives us half as much average power, four watts in this same resistor.</p></div></li></ol></details></article>
+<article id="slide-phase" tabindex="-1" data-stage="prelecture" data-title="Phase and average AC power">
+<h2><span>Phase and average AC power</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-phase.mp4" poster="../assets/boards/u06-phase-start.webp" aria-label="Phase and average AC power"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.537
+In a resistor the voltage
+and current peak together.
+
+00:00:04.537 --&gt; 00:00:07.760
+What happens to the average power
+when the peaks separate?
+
+00:00:08.280 --&gt; 00:00:11.000
+Measure the current
+into the positive terminal.
+
+00:00:11.000 --&gt; 00:00:14.200
+Then the instantaneous
+absorbed power p of t
+
+00:00:14.200 --&gt; 00:00:16.760
+equals v of t times i of t.
+
+00:00:17.360 --&gt; 00:00:20.400
+When the signs differ,
+the product is negative.
+
+00:00:20.400 --&gt; 00:00:22.800
+During those intervals
+the element returns
+
+00:00:22.800 --&gt; 00:00:25.120
+energy to the rest of the circuit.
+
+00:00:28.800 --&gt; 00:00:30.960
+Assume a voltage and a current
+
+00:00:30.960 --&gt; 00:00:33.600
+that are both sinusoids
+at the same frequency.
+
+00:00:33.960 --&gt; 00:00:35.800
+Call the phase difference phi.
+
+00:00:35.800 --&gt; 00:00:39.320
+It equals the voltage phase
+minus the current phase.
+
+00:00:39.680 --&gt; 00:00:44.068
+The product of two cosines
+has a difference term and a sum term.
+
+00:00:44.068 --&gt; 00:00:46.791
+Here the difference
+in their frequencies is zero,
+
+00:00:46.791 --&gt; 00:00:48.589
+so one term is constant.
+
+00:00:49.109 --&gt; 00:00:52.229
+The other term oscillates
+at twice the frequency
+
+00:00:52.229 --&gt; 00:00:55.509
+and averages to zero
+over a full period.
+
+00:00:59.120 --&gt; 00:01:01.680
+The constant term gives the average.
+
+00:01:01.680 --&gt; 00:01:04.240
+P equals one half the peak voltage
+
+00:01:04.240 --&gt; 00:01:07.360
+times the peak current
+times the cosine of phi.
+
+00:01:07.720 --&gt; 00:01:10.342
+Dividing each peak
+by the square root of two
+
+00:01:10.342 --&gt; 00:01:13.062
+accounts for the factor of one half.
+
+00:01:13.662 --&gt; 00:01:17.662
+Using RMS values,
+P equals the RMS voltage
+
+00:01:17.662 --&gt; 00:01:20.942
+times the RMS current
+times the cosine of phi.
+
+00:01:24.920 --&gt; 00:01:27.640
+For an ideal inductor
+or capacitor the two peaks
+
+00:01:27.640 --&gt; 00:01:29.720
+are a quarter cycle apart.
+
+00:01:30.080 --&gt; 00:01:33.038
+That means phi
+is plus or minus ninety degrees.
+
+00:01:33.038 --&gt; 00:01:36.243
+The cosine vanishes,
+so the average power is zero.
+
+00:01:36.763 --&gt; 00:01:39.963
+Over a cycle,
+the energy going in exactly
+
+00:01:39.963 --&gt; 00:01:43.063
+balances the energy coming back out.
+
+00:01:43.063 --&gt; 00:01:45.563
+A meter can still show
+a substantial current.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-phase-end.webp" width="960" height="720" alt="Phase and average AC power" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>Phase and average AC power</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-parallel">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="27990">
+<button class="seek" type="button" aria-label="Seek to 0:00, Follow the signs">0:00</button>
+<div><strong>Follow the signs</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>p</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>i</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p(t)=v(t)i(t)</annotation></semantics></math></span></div>
+<p>In a resistor the voltage and current peak together. What happens to the average power when the peaks separate? Measure the current into the positive terminal. Then the instantaneous absorbed power p of t equals v of t times i of t. When the signs differ, the product is negative. During those intervals the element returns energy to the rest of the circuit.</p></div></li>
+<li data-ms="28640" data-stop="58470">
+<button class="seek" type="button" aria-label="Seek to 0:28, Measuring the phase difference">0:28</button>
+<div><strong>Measuring the phase difference</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><msub><mi>θ</mi><mi>v</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=\theta_v-\theta_i</annotation></semantics></math></span></div>
+<p>Assume a voltage and a current that are both sinusoids at the same frequency. Call the phase difference phi. It equals the voltage phase minus the current phase. The product of two cosines has a difference term and a sum term. Here the difference in their frequencies is zero, so one term is constant. The other term oscillates at twice the frequency and averages to zero over a full period.</p></div></li>
+<li data-ms="59120" data-stop="84110">
+<button class="seek" type="button" aria-label="Seek to 0:59, Average over a cycle">0:59</button>
+<div><strong>Average over a cycle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>V</mi><mi>p</mi></msub><msub><mi>I</mi><mi>p</mi></msub><mi>cos</mi><mo>⁡</mo><mi>ϕ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=\frac{1}{2}V_p I_p\cos\phi</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>cos</mi><mo>⁡</mo><mi>ϕ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=V_{\rm rms} I_{\rm rms}\cos\phi</annotation></semantics></math></span></div>
+<p>The constant term gives the average. P equals one half the peak voltage times the peak current times the cosine of phi. Dividing each peak by the square root of two accounts for the factor of one half. Using RMS values, P equals the RMS voltage times the RMS current times the cosine of phi.</p></div></li>
+<li data-ms="84760" data-stop="108950">
+<button class="seek" type="button" aria-label="Seek to 1:24, A quarter cycle apart">1:24</button>
+<div><strong>A quarter cycle apart</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><mo>±</mo><msup><mn>90</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=\pm 90^\circ</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=0</annotation></semantics></math></span></div>
+<p>For an ideal inductor or capacitor the two peaks are a quarter cycle apart. That means phi is plus or minus ninety degrees. The cosine vanishes, so the average power is zero. Over a cycle, the energy going in exactly balances the energy coming back out. A meter can still show a substantial current.</p></div></li></ol></details></article>
+<article id="slide-parallel" tabindex="-1" data-stage="prelecture" data-title="Parallel LC resonance">
+<h2><span>Parallel LC resonance</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-parallel.mp4" poster="../assets/boards/u06-parallel-start.webp" aria-label="Parallel LC resonance"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.200 --&gt; 00:00:04.080
+Let&#39;s go back to the inductor
+and capacitor.
+
+00:00:04.080 --&gt; 00:00:06.640
+What happens if we connect
+them in parallel
+
+00:00:06.640 --&gt; 00:00:09.280
+across a sinusoidal voltage source?
+
+00:00:09.800 --&gt; 00:00:12.404
+They share a voltage,
+so we&#39;ll add currents.
+
+00:00:12.404 --&gt; 00:00:15.960
+It helps to use admittance,
+Y equals current divided by voltage,
+
+00:00:15.960 --&gt; 00:00:17.720
+or one over impedance.
+
+00:00:18.400 --&gt; 00:00:21.360
+We&#39;ll use the same
+angular frequency as before,
+
+00:00:21.360 --&gt; 00:00:23.520
+one thousand radians per second.
+
+00:00:27.040 --&gt; 00:00:30.240
+The inductor had
+an impedance of j ten ohms.
+
+00:00:30.240 --&gt; 00:00:32.800
+Its reciprocal gives
+an inductive admittance
+
+00:00:32.800 --&gt; 00:00:34.800
+of negative j point one siemens.
+
+00:00:35.320 --&gt; 00:00:37.880
+For the capacitor
+the sign is reversed.
+
+00:00:37.880 --&gt; 00:00:42.120
+Its admittance
+is positive j point one siemens.
+
+00:00:42.800 --&gt; 00:00:47.600
+Multiplying each by the same voltage
+gives opposite branch currents.
+
+00:00:50.920 --&gt; 00:00:54.520
+At the top node the source current
+equals the inductor current
+
+00:00:54.520 --&gt; 00:00:57.640
+plus the capacitor current,
+which adds up to zero.
+
+00:00:58.000 --&gt; 00:01:00.734
+Each branch can carry
+a substantial current even
+
+00:01:00.734 --&gt; 00:01:04.958
+though the ideal combination draws
+no net current from the source.
+
+00:01:05.558 --&gt; 00:01:07.558
+In series the voltages canceled.
+
+00:01:07.558 --&gt; 00:01:10.278
+In parallel it&#39;s
+the currents that cancel.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-parallel-end.webp" width="960" height="720" alt="Parallel LC resonance" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>Parallel LC resonance</b></span>
+<a class="prev" href="#slide-phase">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="26230">
+<button class="seek" type="button" aria-label="Seek to 0:00, A common voltage">0:00</button>
+<div><strong>A common voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo>=</mo><mfrac><mi>I</mi><mi>V</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>Z</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y=\frac{I}{V}=\frac{1}{Z}</annotation></semantics></math></span></div>
+<p>Let&#39;s go back to the inductor and capacitor. What happens if we connect them in parallel across a sinusoidal voltage source? They share a voltage, so we&#39;ll add currents. It helps to use admittance, Y equals current divided by voltage, or one over impedance. We&#39;ll use the same angular frequency as before, one thousand radians per second.</p></div></li>
+<li data-ms="26880" data-stop="50270">
+<button class="seek" type="button" aria-label="Seek to 0:26, Compare the branch currents">0:26</button>
+<div><strong>Compare the branch currents</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Y</mi><mi>L</mi></msub><mo>=</mo><mo>−</mo><mi>j</mi><mn>0.1</mn><mtext> </mtext><mi mathvariant="normal">S</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y_L=-j0.1\,\mathrm{S}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Y</mi><mi>C</mi></msub><mo>=</mo><mi>j</mi><mn>0.1</mn><mtext> </mtext><mi mathvariant="normal">S</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y_C=j0.1\,\mathrm{S}</annotation></semantics></math></span></div>
+<p>The inductor had an impedance of j ten ohms. Its reciprocal gives an inductive admittance of negative j point one siemens. For the capacitor the sign is reversed. Its admittance is positive j point one siemens. Multiplying each by the same voltage gives opposite branch currents.</p></div></li>
+<li data-ms="50920" data-stop="73230">
+<button class="seek" type="button" aria-label="Seek to 0:50, What the source supplies">0:50</button>
+<div><strong>What the source supplies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><msub><mi>I</mi><mi>L</mi></msub><mo>+</mo><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_s=I_L+I_C=0</annotation></semantics></math></span></div>
+<p>At the top node the source current equals the inductor current plus the capacitor current, which adds up to zero. Each branch can carry a substantial current even though the ideal combination draws no net current from the source. In series the voltages canceled. In parallel it&#39;s the currents that cancel.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-probe">At resonance, the inductor and capacitor in this ideal parallel circuit each carry 4 mA RMS. You double the frequency while keeping the source voltage amplitude fixed. What RMS current does the source meter read in steady state?</legend>
+<img class="figure" src="../assets/figures/u06-question-probe.svg" alt="An ammeter in the source lead measures the total current before the branches separate. The ideal inductor and capacitor are in parallel." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>6 mA</span></label>
+<template data-error="0">Doubling the frequency doubles the capacitor current to 8 mA and halves the inductor current to 2 mA. Their phasors point in opposite directions, so the meter reads the difference, 6 mA.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>0 mA</span></label>
+<template data-error="1">The two currents cancel only when their magnitudes match. Changing the frequency upsets that balance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>10 mA</span></label>
+<template data-error="2">The branch currents are half a cycle apart. Adding their magnitudes would give the result for currents in phase.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>At fixed voltage, the current in each branch varies inversely with its reactance magnitude. Which current grows when the frequency doubles?<div class="reviews"><a href="u06.html?at=26.88#slide-parallel">0:26 · Compare the branch currents</a>
+<a href="u06.html#topic-3">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>6 mA</b>Doubling the frequency doubles the capacitor current to 8 mA and halves the inductor current to 2 mA. Their phasors point in opposite directions, so the meter reads the difference, 6 mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 mA</b> Doubling the frequency doubles the capacitor current to 8 mA and halves the inductor current to 2 mA. Their phasors point in opposite directions, so the meter reads the difference, 6 mA.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-parallel">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Phase, matching and average power">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-recap.mp4" poster="../assets/boards/u06-recap-start.webp" aria-label="Phase, matching and average power"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:03.840
+For a sinusoid, impedance keeps track
+
+00:00:03.840 --&gt; 00:00:06.400
+of both size and phase.
+
+00:00:06.760 --&gt; 00:00:10.760
+An ideal inductor
+has impedance j omega L.
+
+00:00:10.760 --&gt; 00:00:15.000
+An ideal capacitor has impedance
+one over j omega C.
+
+00:00:15.520 --&gt; 00:00:19.360
+Those opposite signs allow
+reactive voltages in series,
+
+00:00:19.360 --&gt; 00:00:21.840
+or reactive currents
+in parallel, to cancel.
+
+00:00:24.800 --&gt; 00:00:27.520
+For a source
+with positive internal resistance
+
+00:00:27.520 --&gt; 00:00:29.760
+and a freely adjustable load,
+
+00:00:29.760 --&gt; 00:00:32.960
+maximum average power
+occurs at a conjugate match.
+
+00:00:33.640 --&gt; 00:00:35.400
+The load impedance equals
+
+00:00:35.400 --&gt; 00:00:38.360
+the complex conjugate
+of the Thévenin impedance.
+
+00:00:38.360 --&gt; 00:00:41.240
+Match the resistance
+and reverse the reactance.
+
+00:00:41.760 --&gt; 00:00:46.480
+Then average load power
+equals the square of the RMS current
+
+00:00:46.480 --&gt; 00:00:48.640
+times the load resistance.
+
+00:00:49.182 --&gt; 00:00:51.360
+If you&#39;re given a sinusoidal peak,
+
+00:00:51.360 --&gt; 00:00:54.990
+divide it by the square root of two
+to get RMS.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-recap-end.webp" width="960" height="720" alt="Phase, matching and average power" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-6">Related notes</a>
+<ol><li data-ms="0" data-stop="23910">
+<button class="seek" type="button" aria-label="Seek to 0:00, At a fixed frequency">0:00</button>
+<div><strong>At a fixed frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_L=j\omega L</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_C=\frac{1}{j\omega C}</annotation></semantics></math></span></div>
+<p>For a sinusoid, impedance keeps track of both size and phase. An ideal inductor has impedance j omega L. An ideal capacitor has impedance one over j omega C. Those opposite signs allow reactive voltages in series, or reactive currents in parallel, to cancel.</p></div></li>
+<li data-ms="24560" data-stop="57950">
+<button class="seek" type="button" aria-label="Seek to 0:24, Average load power">0:24</button>
+<div><strong>Average load power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><msubsup><mi>Z</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow><mo>∗</mo></msubsup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_{\mathrm{load}}=Z_{\mathrm{Th}}^*</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msubsup><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow><mn>2</mn></msubsup><msub><mi>R</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=I_{\mathrm{rms}}^2 R_{\mathrm{load}}</annotation></semantics></math></span></div>
+<p>For a source with positive internal resistance and a freely adjustable load, maximum average power occurs at a conjugate match. The load impedance equals the complex conjugate of the Thévenin impedance. Match the resistance and reverse the reactance. Then average load power equals the square of the RMS current times the load resistance. If you&#39;re given a sinusoidal peak, divide it by the square root of two to get RMS.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Resistor heating">
+<h2><span>Resistor heating</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An ideal inductor and a 4 Ω resistor are in series in sinusoidal steady state. A meter reads 2 A RMS in the circuit.</p><img class="figure" src="../assets/figures/cp06.svg" alt="A sinusoidal source, 4 Ω resistor, ideal inductor L and ammeter form a series loop. The meter reads 2 A RMS." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-1">1) What average power does the resistor absorb?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>16 W</span></label>
+<template data-error="0">Using the RMS reading gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">P=2^2\times4=16</annotation></semantics></math></span> W.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>8 W</span></label>
+<template data-error="1">The meter already gives RMS current. The extra factor of one half applies when using peak sinusoidal current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>0 W</span></label>
+<template data-error="2">Both voltage and current reverse together in the resistor, so it heats during both half cycles.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which element returns the energy that it stores during a cycle?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Which form of the resistor heating formula uses the meter’s current reading directly?<div class="reviews"><a href="u06.html?at=0#slide-5">0:00 · Peak and RMS current</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>16 W</b>Using the RMS reading gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">P=2^2\times4=16</annotation></semantics></math></span> W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>16 W</b> Using the RMS reading gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>×</mo><mn>4</mn><mo>=</mo><mn>16</mn></mrow><annotation encoding="application/x-tex">P=2^2\times4=16</annotation></semantics></math></span> W.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-2">2) What average power does the ideal inductor absorb over one cycle?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>16 W</span></label>
+<template data-error="0">The same current flows in both elements. Only the resistance dissipates energy.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>0 W</span></label>
+<template data-error="1">The inductor returns as much energy as it stores during each cycle.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>8 W</span></label>
+<template data-error="2">An ideal inductor stores energy temporarily and returns it to the circuit.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>If the current repeats after a period, has the inductor gained any net energy?<div class="reviews"><a href="u06.html?at=84.76#slide-phase">1:24 · A quarter cycle apart</a>
+<a href="u06.html#topic-5">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>0 W</b>The inductor returns as much energy as it stores during each cycle.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0 W</b> The inductor returns as much energy as it stores during each cycle.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Resistor heating</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="Above a series resonance">
+<h2><span>Above a series resonance</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">An ideal series circuit has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R=6\,\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">L=20</annotation></semantics></math></span> mH and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>50</mn></mrow><annotation encoding="application/x-tex">C=50</annotation></semantics></math></span> µF. A sinusoidal source drives it in steady state.</p><img class="figure" src="../assets/figures/cp06-2.svg" alt="A series circuit contains a 6 Ω resistor, a 20 mH inductor and a 50 µF capacitor." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>=</mo><mn>2000</mn></mrow><annotation encoding="application/x-tex">\omega=2000</annotation></semantics></math></span> rad/s, how does current compare with the source voltage?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It leads.</span></label>
+<template data-error="0">Leading current requires a negative net reactance in this convention.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It lags.</span></label>
+<template data-error="1">The reactances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">+40</annotation></semantics></math></span> Ω and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">-10</annotation></semantics></math></span> Ω. The net reactance is inductive, so the current lags.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It is in phase.</span></label>
+<template data-error="2">The current is in phase only at cancellation.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which reactance grows and which shrinks as the frequency increases?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Evaluate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">\omega L</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>ω</mi><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">1/(\omega C)</annotation></semantics></math></span> using henries and farads.<div class="reviews"><a href="u06.html?at=0#slide-1">0:00 · Reactance and frequency</a>
+<a href="u06.html#topic-2">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>It lags.</b>The reactances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">+40</annotation></semantics></math></span> Ω and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">-10</annotation></semantics></math></span> Ω. The net reactance is inductive, so the current lags.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It lags.</b> The reactances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">+40</annotation></semantics></math></span> Ω and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">-10</annotation></semantics></math></span> Ω. The net reactance is inductive, so the current lags.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-2-2">2) Change the frequency to resonance. For a fixed 12 V RMS source, what is the new RMS current?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">A</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>At resonance add the two reactive voltages as phasors.<div class="reviews"><a href="u06.html?at=42.52#slide-1">0:42 · The crossing</a>
+<a href="u06.html#topic-2">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>2 A</b>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">\omega_0=1/\sqrt{LC}=1000</annotation></semantics></math></span> rad/s, both reactance magnitudes are 20 Ω. They cancel, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">12/6=2</annotation></semantics></math></span> A.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 A</b> At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt><mo>=</mo><mn>1000</mn></mrow><annotation encoding="application/x-tex">\omega_0=1/\sqrt{LC}=1000</annotation></semantics></math></span> rad/s, both reactance magnitudes are 20 Ω. They cancel, leaving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">12/6=2</annotation></semantics></math></span> A.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>Above a series resonance</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A capacitive source impedance">
+<h2><span>A capacitive source impedance</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">At a fixed frequency a source has open-circuit voltage 24 V RMS and Thévenin impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(8-j6)\,\Omega</annotation></semantics></math></span>. Both parts of a passive load impedance can be adjusted.</p><img class="figure" src="../assets/figures/cp06-3.svg" alt="24 V RMS source. Its internal impedance is 8 minus j6 ohms, in series with the adjustable load." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-3-1">1) Which load receives the greatest average power?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(8-j6)\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="0">This doubles the magnitude of the capacitive reactance.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">8\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="1">The resistance is matched, but a remaining reactance limits current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(8+j6)\,\Omega</annotation></semantics></math></span></span></label>
+<template data-error="2">The complex conjugate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">8+j6</annotation></semantics></math></span> Ω. It cancels the capacitive reactance and matches the 8 Ω resistance.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does cancellation of the reactive part affect the current for fixed resistances?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Cancel total reactance first. Then match the positive resistance.<div class="reviews"><a href="u06.html?at=26.16#slide-3">0:26 · Cancel the series reactance</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(8+j6)\,\Omega</annotation></semantics></math></span></b>The complex conjugate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">8+j6</annotation></semantics></math></span> Ω. It cancels the capacitive reactance and matches the 8 Ω resistance.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(8+j6)\,\Omega</annotation></semantics></math></span></b> The complex conjugate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mo>+</mo><mi>j</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">8+j6</annotation></semantics></math></span> Ω. It cancels the capacitive reactance and matches the 8 Ω resistance.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="18" data-tolerance="0.09">
+<fieldset><legend id="p-check-3-2">2) How much average power reaches the matched load?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">W</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Use the RMS current through the two series resistances. Count only load heating.<div class="reviews"><a href="u06.html?at=79.84#slide-3">1:19 · Current at the peak</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>18 W</b>The current is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">24/(8+8)=1.5</annotation></semantics></math></span> A RMS, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">(1.5)^2(8)=18</annotation></semantics></math></span> W. The other 18 W heats the internal resistance.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>18 W</b> The current is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>24</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>8</mn><mo>+</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">24/(8+8)=1.5</annotation></semantics></math></span> A RMS, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1.5</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>18</mn></mrow><annotation encoding="application/x-tex">(1.5)^2(8)=18</annotation></semantics></math></span> W. The other 18 W heats the internal resistance.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A capacitive source impedance</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="AC power with a parallel LC branch">
+<h2><span>AC power with a parallel LC branch</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-worked.mp4" poster="../assets/boards/u06-worked-start.webp" aria-label="AC power with a parallel LC branch"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.120 --&gt; 00:00:04.160
+A three ohm resistor
+feeds an ideal parallel
+
+00:00:04.160 --&gt; 00:00:06.960
+combination of an inductor
+and a capacitor.
+
+00:00:07.480 --&gt; 00:00:11.640
+The sinusoidal source
+has an RMS voltage of ten volts
+
+00:00:11.640 --&gt; 00:00:15.400
+at an angular frequency
+of two radians per second.
+
+00:00:15.920 --&gt; 00:00:19.200
+We want the average power
+supplied in steady state.
+
+00:00:19.200 --&gt; 00:00:23.440
+Which of these three elements can
+absorb power over a complete cycle?
+
+00:00:27.360 --&gt; 00:00:30.240
+Only the resistor dissipates energy.
+
+00:00:30.240 --&gt; 00:00:33.280
+To find its power,
+we need the current through it.
+
+00:00:33.960 --&gt; 00:00:37.080
+The inductor and capacitor
+share a voltage,
+
+00:00:37.080 --&gt; 00:00:39.240
+so combine their admittances first.
+
+00:00:39.760 --&gt; 00:00:42.080
+Their total admittance is j omega
+
+00:00:42.080 --&gt; 00:00:45.200
+C plus one over j omega L.
+
+00:00:48.360 --&gt; 00:00:51.240
+The capacitance
+is one eighth of a farad.
+
+00:00:51.240 --&gt; 00:00:53.800
+At two radians per second
+that contributes
+
+00:00:53.800 --&gt; 00:00:56.600
+positive j times one quarter siemens.
+
+00:00:57.200 --&gt; 00:00:59.200
+The inductance is one henry.
+
+00:00:59.200 --&gt; 00:01:03.840
+Its admittance is one over two j,
+or negative j times one half siemens.
+
+00:01:04.360 --&gt; 00:01:06.840
+These two currents oppose one another.
+
+00:01:06.840 --&gt; 00:01:08.520
+Which branch wins?
+
+00:01:12.360 --&gt; 00:01:15.960
+The inductor has the larger
+admittance magnitude.
+
+00:01:15.960 --&gt; 00:01:20.200
+Adding the two gives Y
+equals negative j over four siemens.
+
+00:01:20.560 --&gt; 00:01:22.720
+Now take the reciprocal.
+
+00:01:22.720 --&gt; 00:01:25.840
+The parallel impedance is one over Y,
+
+00:01:25.840 --&gt; 00:01:27.920
+or positive j four ohms.
+
+00:01:28.520 --&gt; 00:01:33.080
+The circuit now looks like a resistor
+in series with an inductive reactance.
+
+00:01:36.360 --&gt; 00:01:40.360
+The total impedance
+is three plus j four ohms.
+
+00:01:40.360 --&gt; 00:01:42.280
+Its magnitude is the hypotenuse
+
+00:01:42.280 --&gt; 00:01:45.240
+of a three four five triangle,
+or five ohms.
+
+00:01:45.600 --&gt; 00:01:50.720
+That gives an RMS current
+of ten volts divided by five ohms,
+
+00:01:50.720 --&gt; 00:01:52.240
+or two amperes.
+
+00:01:56.320 --&gt; 00:01:59.600
+The average power is two amperes
+squared times three ohms,
+
+00:01:59.600 --&gt; 00:02:03.600
+or twelve watts. The source
+supplies exactly that amount.
+
+00:02:04.360 --&gt; 00:02:07.320
+As a check,
+imagine tuning the frequency
+
+00:02:07.320 --&gt; 00:02:09.320
+until the two admittances cancel.
+
+00:02:09.920 --&gt; 00:02:13.040
+Then the parallel pair
+would draw no net current.
+
+00:02:13.040 --&gt; 00:02:15.920
+Even the resistor would stop heating.
+</template>
+</div>
+<img class="board" src="../assets/boards/u06-worked-end.webp" width="960" height="720" alt="AC power with a parallel LC branch" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="26710">
+<button class="seek" type="button" aria-label="Seek to 0:00, Where can power be absorbed?">0:00</button>
+<div><strong>Where can power be absorbed?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo>=</mo><mn>10</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mtext> </mtext><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">S</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V=10\,\mathrm{V}\ \mathrm{RMS}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega=2\,\mathrm{rad/s}</annotation></semantics></math></span></div>
+<p>A three ohm resistor feeds an ideal parallel combination of an inductor and a capacitor. The sinusoidal source has an RMS voltage of ten volts at an angular frequency of two radians per second. We want the average power supplied in steady state. Which of these three elements can absorb power over a complete cycle?</p></div></li>
+<li data-ms="27360" data-stop="47550">
+<button class="seek" type="button" aria-label="Seek to 0:27, Start with the parallel branch">0:27</button>
+<div><strong>Start with the parallel branch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo>=</mo><mi>j</mi><mi>ω</mi><mi>C</mi><mo>+</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>L</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y=j\omega C+\frac{1}{j\omega L}</annotation></semantics></math></span></div>
+<p>Only the resistor dissipates energy. To find its power, we need the current through it. The inductor and capacitor share a voltage, so combine their admittances first. Their total admittance is j omega C plus one over j omega L.</p></div></li>
+<li data-ms="48200" data-stop="71710">
+<button class="seek" type="button" aria-label="Seek to 0:48, Evaluate the admittance">0:48</button>
+<div><strong>Evaluate the admittance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>C</mi><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mtext> </mtext><mi mathvariant="normal">F</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle C=\frac18\,\mathrm{F}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>L</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">H</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle L=1\,\mathrm{H}</annotation></semantics></math></span></div>
+<p>The capacitance is one eighth of a farad. At two radians per second that contributes positive j times one quarter siemens. The inductance is one henry. Its admittance is one over two j, or negative j times one half siemens. These two currents oppose one another. Which branch wins?</p></div></li>
+<li data-ms="72360" data-stop="95550">
+<button class="seek" type="button" aria-label="Seek to 1:12, Return to impedance">1:12</button>
+<div><strong>Return to impedance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Y</mi><mo>=</mo><mo>−</mo><mfrac><mi>j</mi><mn>4</mn></mfrac><mtext> </mtext><mi mathvariant="normal">S</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y=-\frac{j}{4}\,\mathrm{S}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>p</mi></msub><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>Y</mi><mo>=</mo><mi>j</mi><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_p=1/Y=j4\,\Omega</annotation></semantics></math></span></div>
+<p>The inductor has the larger admittance magnitude. Adding the two gives Y equals negative j over four siemens. Now take the reciprocal. The parallel impedance is one over Y, or positive j four ohms. The circuit now looks like a resistor in series with an inductive reactance.</p></div></li>
+<li data-ms="96200" data-stop="115350">
+<button class="seek" type="button" aria-label="Seek to 1:36, What current reaches the resistor?">1:36</button>
+<div><strong>What current reaches the resistor?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Z</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mo>+</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z=(3+j4)\,\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>10</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mrow><mn>5</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow></mfrac><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_{\mathrm{rms}}=\frac{10\,\mathrm{V}}{5\,\Omega}=2\,\mathrm{A}</annotation></semantics></math></span></div>
+<p>The total impedance is three plus j four ohms. Its magnitude is the hypotenuse of a three four five triangle, or five ohms. That gives an RMS current of ten volts divided by five ohms, or two amperes.</p></div></li>
+<li data-ms="116000" data-stop="139110">
+<button class="seek" type="button" aria-label="Seek to 1:56, Power and a limiting check">1:56</button>
+<div><strong>Power and a limiting check</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">A</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>×</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=(2\,\mathrm{A})^2\times3\,\Omega=12\,\mathrm{W}</annotation></semantics></math></span></div>
+<p>The average power is two amperes squared times three ohms, or twelve watts. The source supplies exactly that amount. As a check, imagine tuning the frequency until the two admittances cancel. Then the parallel pair would draw no net current. Even the resistor would stop heating.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="From branch currents to source power">
+<h2><span>From branch currents to source power</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">An ideal parallel branch has impedances <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mn>6</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">j6\,\Omega</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>3</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">-j3\,\Omega</annotation></semantics></math></span> at the drive frequency. It is in series with an 8 Ω resistor and a 20 V RMS sinusoidal source.</p><img class="figure" src="../assets/figures/u06-question-guided.svg" alt="The 20 V RMS source is in series with 8 Ω. The j6 Ω inductor and negative j3 Ω capacitor are in parallel." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which branch carries more current in magnitude?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>The inductive branch</span></label>
+<template data-error="0">Larger impedance magnitude reduces current at fixed voltage.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The capacitive branch</span></label>
+<template data-error="1">The capacitor has half the impedance magnitude and carries twice as much current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>They carry equal magnitudes.</span></label>
+<template data-error="2">A common voltage does not force equal currents.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>The two branches share a voltage. Compare their impedance magnitudes.<div class="reviews"><a href="u06.html?at=26.88#slide-parallel">0:26 · Compare the branch currents</a>
+<a href="u06.html#topic-3">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>The capacitive branch</b>The capacitor has half the impedance magnitude and carries twice as much current.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The capacitive branch</b> The capacitor has half the impedance magnitude and carries twice as much current.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-2">2) What is the total admittance of the parallel pair?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S</span></label>
+<template data-error="0">The two admittances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j/6</annotation></semantics></math></span> S and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">j/3</annotation></semantics></math></span> S. Adding them gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j/6</annotation></semantics></math></span> S</span></label>
+<template data-error="1">The larger capacitive current makes the net admittance imaginary part positive.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">j/2</annotation></semantics></math></span> S</span></label>
+<template data-error="2">The two branch currents have opposite phases. Subtract their magnitudes.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Add the reciprocals. Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>j</mi><mo>=</mo><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1/j=-j</annotation></semantics></math></span>.<div class="reviews"><a href="u06.html?at=0#slide-parallel">0:00 · Parallel LC resonance</a>
+<a href="u06.html#topic-3">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S</b>The two admittances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j/6</annotation></semantics></math></span> S and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">j/3</annotation></semantics></math></span> S. Adding them gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S</b> The two admittances are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j/6</annotation></semantics></math></span> S and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">j/3</annotation></semantics></math></span> S. Adding them gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">j/6</annotation></semantics></math></span> S.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-3">3) Find the RMS source current magnitude.</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3">A</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Invert the combined admittance. Then add the series resistor and take the magnitude.<div class="reviews"><a href="u06.html?at=50.92#slide-parallel">0:50 · What the source supplies</a>
+<a href="u06.html#topic-3">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>2 A</b>The parallel impedance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j6</annotation></semantics></math></span> Ω. The total magnitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>8</mn><mo>−</mo><mi>j</mi><mn>6</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">|8-j6|=10</annotation></semantics></math></span> Ω, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">20/10=2</annotation></semantics></math></span> A RMS.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 A</b> The parallel impedance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-j6</annotation></semantics></math></span> Ω. The total magnitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>8</mn><mo>−</mo><mi>j</mi><mn>6</mn><mi mathvariant="normal">∣</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">|8-j6|=10</annotation></semantics></math></span> Ω, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn><mi mathvariant="normal">/</mi><mn>10</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">20/10=2</annotation></semantics></math></span> A RMS.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="32" data-tolerance="0.16">
+<fieldset><legend id="p-step-4">4) How much average power is delivered to the entire load?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">W</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Which part of the total impedance produces heating?<div class="reviews"><a href="u06.html?at=0#slide-5">0:00 · Peak and RMS current</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>32 W</b>Only the 8 Ω resistor dissipates average power. Its current is already RMS, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">P=2^2(8)=32</annotation></semantics></math></span> W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>32 W</b> Only the 8 Ω resistor dissipates average power. Its current is already RMS, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo stretchy="false">(</mo><mn>8</mn><mo stretchy="false">)</mo><mo>=</mo><mn>32</mn></mrow><annotation encoding="application/x-tex">P=2^2(8)=32</annotation></semantics></math></span> W.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Power away from resonance">
+<h2><span>Power away from resonance</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="12" data-tolerance="0.01">
+<fieldset><legend id="p-try">A 20 V peak sinusoid at 1000 rad/s drives a series circuit with R = 6 Ω, L = 10 mH and C = 500 µF. What average power does the resistor absorb in steady state?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">W</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Subtract the capacitive reactance magnitude from the inductive reactance. The current found from a peak voltage is also a peak value.<div class="reviews"><a href="u06.html?at=35.84#slide-5">0:35 · Change the instrument</a>
+<a href="u06.html#topic-4">Unit 6 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Does your current describe the peak of the sine wave or its RMS value? Which one gives the heating power? <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>12 W</b>The impedance is 6 + j(10 − 2) = 6 + j8 Ω, with magnitude 10 Ω. The peak current is 20/10 = 2 A. Average power is ½ × 2² × 6 = 12 W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>12 W</b> The impedance is 6 + j(10 − 2) = 6 + j8 Ω, with magnitude 10 Ω. The peak current is 20/10 = 2 A. Average power is ½ × 2² × 6 = 12 W.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Power away from resonance</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u07.html">Unit 7</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Replacing elements by impedances">
+<h2><span>Replacing elements by impedances</span></h2>
+<p>In sinusoidal steady state at angular frequency ω, write voltage and current as peak cosine phasors. KCL and KVL still apply. A capacitor contributes negative reactance and an inductor contributes positive reactance.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>R</mi></msub><mo>=</mo><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_R=R</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_L=j\omega L</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_C=\frac{1}{j\omega C}</annotation></semantics></math></span></div>
+<p class="example">At 1000 rad/s a 10 mH inductor has impedance j10 Ω. A 100 µF capacitor has impedance −j10 Ω. In series their reactive voltage drops have opposite phase.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Tuning a series RLC circuit">
+<h2><span>Tuning a series RLC circuit</span></h2>
+<p>A series branch has one current and its impedances add. At resonance the inductor and capacitor cancel in the total series impedance. Each can still have a large terminal voltage.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>Z</mi><mo>=</mo><mi>R</mi><mo>+</mo><mi>j</mi><mo fence="true" stretchy="true" minsize="2.4em" maxsize="2.4em">[</mo><mi>ω</mi><mi>L</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo fence="true" stretchy="true" minsize="2.4em" maxsize="2.4em">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z=R+j\biggl[\omega L-\frac{1}{\omega C}\biggr]</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mi>L</mi><mi>C</mi></mrow></msqrt></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0=\frac{1}{\sqrt{LC}}</annotation></semantics></math></span></div>
+<p class="example">For R = 4 Ω, L = 10 mH, C = 100 µF, and 8 V peak drive, resonance occurs at 1000 rad/s. Then I = 2 A peak, and each reactive element has 20 V peak across it. Their phasor voltages cancel.</p>
+<div data-demonstration="u06"></div>
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Tuning a parallel LC branch">
+<h2><span>Tuning a parallel LC branch</span></h2>
+<p>Parallel elements share a voltage, so add their admittances to find the total current. At ideal parallel resonance the branch currents cancel. Current can circulate through L and C while the source current into the pair is zero.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Y</mi><mrow><mi>L</mi><mi>C</mi></mrow></msub><mo>=</mo><mi>j</mi><mo fence="true" stretchy="true" minsize="2.4em" maxsize="2.4em">[</mo><mi>ω</mi><mi>C</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>L</mi></mrow></mfrac><mo fence="true" stretchy="true" minsize="2.4em" maxsize="2.4em">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Y_{LC}=j\biggl[\omega C-\frac{1}{\omega L}\biggr]</annotation></semantics></math></span></div>
+<p class="example">Connect the same 10 mH and 100 µF elements in parallel across an 8 V peak source at 1000 rad/s. The capacitor draws j0.8 A and the inductor draws −j0.8 A relative to the source voltage.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Choosing a load for maximum power">
+<h2><span>Choosing a load for maximum power</span></h2>
+<p>For peak phasors with current into the positive voltage terminal, the average absorbed power is half the real part of V times the conjugate of I. For positive source resistance, an adjustable complex load maximizes average power by cancelling the source reactance and matching its resistance.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>V</mi><msup><mi>I</mi><mo>∗</mo></msup><mo stretchy="false">}</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=\frac{1}{2}\operatorname{Re}\{VI^*\}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><msubsup><mi>Z</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow><mo>∗</mo></msubsup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_{\mathrm{load}}=Z_{\mathrm{Th}}^*</annotation></semantics></math></span></div>
+<p class="example">A 12 V peak open-circuit source with Zₜₕ = 3 + j4 Ω drives 3 − j4 Ω. The series sum is 6 Ω, giving 2 A peak. The load receives ½(2 A)²(3 Ω) = 6 W.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Using the phase difference to find average power">
+<h2><span>Using the phase difference to find average power</span></h2>
+<p>For two sinusoids at the same frequency, take the current into the positive voltage terminal. The part of their product that oscillates at twice the frequency averages to zero over a cycle. The remaining term depends on the difference between the voltage and current phases.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><msub><mi>I</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">s</mi></mrow></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>θ</mi><mi>v</mi></msub><mo>−</mo><msub><mi>θ</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=V_{\rm rms}I_{\rm rms}\cos(\theta_v-\theta_i)</annotation></semantics></math></span></div>
+<p class="example">With 10 V RMS, 2 A RMS and a phase difference of 60°, the average absorbed power is 10 W. With a 90° difference the average is zero even though the current is still 2 A RMS.</p>
+
+</article>
+<article id="topic-6" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Compare reactances at the source frequency. Series resonance cancels reactive voltage drops and parallel resonance cancels reactive branch currents. When computing average power, use RMS phasors directly or include the factor of one-half for peak phasors.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-overview-start.webp" alt=""></span><b>Reactance and frequency</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-impedance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-impedance-start.webp" alt=""></span><b>Series RLC impedance</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-start.webp" alt=""></span><b>Maximum AC power transfer</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-summary-start.webp" alt=""></span><b>Peak and RMS current</b></a>
+<a href="#slide-phase"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-phase-start.webp" alt=""></span><b>Phase and average AC power</b></a>
+<a href="#slide-parallel"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-parallel-start.webp" alt=""></span><b>Parallel LC resonance</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Resistor heating</b></a>
+<a href="#check-2"><span>Problem 2</span><b>Above a series resonance</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A capacitive source impedance</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>AC power with a parallel LC branch</b></a>
+<a href="#guided"><span>Guided Practice</span><b>From branch currents to source power</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Power away from resonance</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.837
+Two customers arrive independently
+and uniformly during one hour.
+
+00:00:04.837 --> 00:00:07.015
+Record the earlier time as X
+
+00:00:07.015 --> 00:00:10.957
+and the later time as Y,
+in hours from opening.
+
+00:00:10.957 --> 00:00:14.963
+Does independence survive
+putting the times in order?
+
+00:00:20.500 --> 00:00:25.093
+Each point of this square describes
+the original pair of times.
+
+00:00:25.093 --> 00:00:28.912
+Sorting folds the lower
+triangle into the upper one.
+
+00:00:28.912 --> 00:00:31.933
+Except on the diagonal,
+two original points
+
+00:00:31.933 --> 00:00:34.400
+land at each ordered pair.
+
+00:00:37.016 --> 00:00:41.829
+The joint density is constant
+inside the triangle. It equals
+
+00:00:41.829 --> 00:00:44.688
+two where zero is less than x,
+
+00:00:44.688 --> 00:00:49.071
+x is less than y,
+and y is less than one.
+
+00:00:49.071 --> 00:00:51.333
+Set it to zero outside.
+
+00:00:51.333 --> 00:00:55.537
+Twice the triangle's area
+gives total mass one.
+
+00:00:58.100 --> 00:01:02.816
+If the first arrival is late,
+the second must be late too.
+
+00:01:02.816 --> 00:01:06.389
+The support rules out pairs
+which would be possible
+
+00:01:06.389 --> 00:01:09.029
+under the product of the marginals.
+
+00:01:09.029 --> 00:01:11.487
+Sorting has created dependence.
+
+00:01:14.050 --> 00:01:16.323
+For the joint cumulative distribution
+
+00:01:16.323 --> 00:01:17.745
+at x and y,
+
+00:01:17.745 --> 00:01:21.871
+keep outcomes with X
+at most x and Y at most y.
+
+00:01:21.871 --> 00:01:25.690
+Clip the lower left rectangle
+to the triangle first.
+
+00:01:25.690 --> 00:01:29.666
+For discrete times,
+count the diagonal only once.

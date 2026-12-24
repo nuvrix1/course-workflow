@@ -13,6 +13,8 @@ from .common import EXAMPLES, PACKAGE, Problem, require, separate, serial
 from .output import archive
 from .server import server
 
+PILOTS = ("ece210", "ece313")
+
 
 def directory(command, name):
     command.add_argument(name, type=Path)
@@ -23,7 +25,12 @@ def options():
     actions = parser.add_subparsers(dest="action", required=True)
     init = actions.add_parser("init", help="Copy an editable pilot into a fresh project")
     directory(init, "project")
-    init.add_argument("--template", choices=("starter", "demo", "workbook"), default="starter")
+    init.add_argument(
+        "--template",
+        choices=("starter", "demo", "workbook", *PILOTS),
+        default="starter",
+        help="Choose a project to copy. The engineering pilots require a repository checkout.",
+    )
     fetch = actions.add_parser("assets", help="Download pinned public speech and type assets")
     directory(fetch, "destination")
     fetch.add_argument("--only", choices=("voice", "font"))
@@ -174,7 +181,15 @@ def run(args):
             not args.project.exists() and not args.project.is_symlink(),
             "Choose a new project folder",
         )
-        origin = EXAMPLES / args.template
+        if args.template in PILOTS:
+            origin = PACKAGE.parent / "examples" / "pilots" / args.template
+            require(
+                (PACKAGE.parent / "convert-course").is_dir() and origin.is_dir(),
+                f"Run python -m courseflow init from the repository root for {args.template}. "
+                "The installed package omits the engineering examples.",
+            )
+        else:
+            origin = EXAMPLES / args.template
         course = read_course(origin)
         (args.project / "activities").mkdir(parents=True)
         tables = sorted({f for paths in course.sheets.values() for f in paths})

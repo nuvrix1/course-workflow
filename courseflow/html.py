@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 
 from .boards import axes_svg, board
 from .catalog import KINDS
-from .common import digest, serial
+from .common import digest, scene_for_digest, serial
 from .mathtext import rich
 
 SCRIPTS = ("calculator", "core", "player", "practice", "lab")
@@ -87,6 +87,7 @@ def outline(course, times, font):
                 )
             parts.append("</div></details>")
         parts.append("</details>")
+    parts.append('<footer class="displaybar"><a href="CREDITS.txt">Credits and licenses</a></footer>')
     parts.append("</main>")
     return document(course, "Course outline", "".join(parts), font=font)
 
@@ -208,7 +209,7 @@ def question(course, aid, slide, part, position, total, paths):
             part["fields"],
             part["prompt"],
             slide.get("body"),
-            slide.get("scene"),
+            scene_for_digest(slide.get("scene")),
             slide.get("figure"),
             part.get("figure"),
             diagram,

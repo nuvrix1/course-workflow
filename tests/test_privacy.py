@@ -1,11 +1,15 @@
 """Checks for the boundary between private authoring data and public bytes."""
 
+import io
+import shutil
 import unittest
+from argparse import Namespace
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from courseflow import packs
+from courseflow.__main__ import run
 from courseflow.build import compile_course
 from courseflow.checks import check_site, inventory
 from courseflow.common import EXAMPLES, Problem, digest, load, write_json
@@ -60,6 +64,15 @@ class Delivery(unittest.TestCase):
             z.writestr("CREDITS.txt", "Unreviewed notes")
         with self.assertRaisesRegex(Problem, "notices"):
             packs.open_pack(archive)
+        k, info, payload = self.silent_fixture()
+        self.assertEqual(packs.validate(k, info, payload).duration, 100)
+        with self.assertRaisesRegex(Problem, "metadata"):
+            packs.validate(k, {**info, "author": "hidden"}, payload)
+        with self.assertRaises(Problem):
+            packs.validate(k, info, payload[:-10])
+
+    @staticmethod
+    def silent_fixture():
         payload = wav(bytes(4800))
         k = "a" * 64
         levels = {"lufs": -20, "peak_db": -3}
@@ -71,11 +84,101 @@ class Delivery(unittest.TestCase):
             "words": [10],
             "timing": digest([k, [10], 100, levels, h]),
         }
-        self.assertEqual(packs.validate(k, info, payload).duration, 100)
-        with self.assertRaisesRegex(Problem, "metadata"):
-            packs.validate(k, {**info, "author": "hidden"}, payload)
-        with self.assertRaises(Problem):
-            packs.validate(k, info, payload[:-10])
+        return k, info, payload
+
+    def test_readings_use_only_the_reviewed_course_notice(self):
+        project = self.root / "input"
+        cache = self.root / "cache"
+        shutil.copytree(self.project, project)
+        notice = "Tiles by Workshop contributors.\nAdapted under CC BY 4.0."
+        catalog = project / "course.json"
+        write_json(catalog, {**load(catalog), "contentNotice": notice})
+        compile_course(project, self.out, cache=cache)
+        report = load(cache / "report.json")
+        self.assertEqual(report["contentNotice"], notice)
+        self.assertIn(notice, (self.out / "CREDITS.txt").read_text(encoding="utf-8"))
+
+        # Build reports can contain private context. Only the notice belongs in credits.
+        key, info, payload = self.silent_fixture()
+        write_json(cache / "speech" / f"{key}.json", info)
+        (cache / "speech" / f"{key}.wav").write_bytes(payload)
+        report.update(takes=[key], warnings=["WITHHELD"], internal="WITHHELD")
+        write_json(cache / "report.json", report)
+        archive = self.root / "readings.zip"
+        packs.export(cache, archive)
+        self.assertEqual(packs.open_pack(archive, notice), {})
+        folder = self.root / "extracted"
+        with ZipFile(archive) as bundle:
+            credits = bundle.read("CREDITS.txt").decode()
+            self.assertIn(notice, credits)
+            self.assertIn("Kokoro", credits)
+            self.assertNotIn("WITHHELD", credits)
+            self.assertNotIn("example readings", credits)
+            self.assertEqual(len(bundle.namelist()), 4)
+            bundle.extractall(folder)
+        packs.check_extracted_notices(folder, notice)
+        for source in (archive, folder):
+            with self.subTest(source=source.name), self.assertRaisesRegex(Problem, "notices"):
+                compile_course(self.project, self.out, takes=source)
+        (folder / "CREDITS.txt").write_text(credits + "Unreviewed notes")
+        with self.assertRaisesRegex(Problem, "notices"):
+            packs.check_extracted_notices(folder, notice)
+
+        # The original demo and packs exported before project notices remain compatible.
+        del report["contentNotice"]
+        write_json(cache / "report.json", report)
+        old = self.root / "old.zip"
+        packs.export(cache, old)
+        self.assertEqual(packs.open_pack(old, notice), {})
+        demo = load(EXAMPLES / "demo/course.json")["contentNotice"]
+        self.assertEqual(packs.notices(demo), packs.notices())
+
+    def test_pack_notice_rejects_private_or_invalid_fields(self):
+        for notice in (
+            "Source file:///tmp/notes",
+            "Source ~/notes",
+            "Sources %2Ftmp%2Fnotes",
+            "C:\\drafts\\notes",
+            "Draft\x00text",
+            "x" * 200_000,
+            {"path": "hidden"},
+        ):
+            with self.subTest(kind=type(notice)), self.assertRaises(Problem):
+                packs.notices(notice)
+
+    def test_private_paths_rejected_in_site_and_archive_credits(self):
+        project = self.root / "input"
+        shutil.copytree(self.project, project)
+        catalog = project / "course.json"
+        doc = load(catalog)
+        doc["contentNotice"] = "Tiles · CC BY 4.0 https://example.invalid/tiles"
+        write_json(catalog, doc)
+        compile_course(project, self.out, strict=True)
+        original = inventory(self.out)
+        for notice in (
+            "Draft file:///tmp/WITHHELD",
+            "Draft (%2Ftmp%2FWITHHELD)",
+            "Draft https://user:" + "WITHHELD" + "@example.invalid/",
+        ):
+            write_json(catalog, {**doc, "contentNotice": notice})
+            with self.assertRaisesRegex(Problem, "contentNotice") as error:
+                compile_course(project, self.out, strict=True)
+            self.assertNotIn("WITHHELD", str(error.exception))
+            self.assertEqual(inventory(self.out), original)
+            with self.assertRaisesRegex(Problem, "contentNotice"):
+                packs.notices(notice)
+
+        # A previously built site can have valid hashes but contain an unsafe notice.
+        data = b"Unpublished draft ~/WITHHELD"
+        (self.out / "CREDITS.txt").write_bytes(data)
+        original["files"]["CREDITS.txt"] = digest(data)
+        write_json(self.out / "courseflow.json", original)
+        with self.assertRaisesRegex(Problem, "CREDITS.txt"):
+            check_site(self.out)
+        target = self.root / "site.zip"
+        with self.assertRaisesRegex(Problem, "CREDITS.txt"):
+            run(Namespace(action="pack", site=self.out, archive=target))
+        self.assertFalse(target.exists())
 
     def test_cache_corruption_forces_repair(self):
         cache = self.root / "cache"
@@ -93,20 +196,21 @@ class Delivery(unittest.TestCase):
 
     @unittest.skipIf(Image is None, "Pillow extra")
     def test_raster_metadata_removed(self):
-        import shutil
-
         project = self.root / "input"
         shutil.copytree(self.project, project)
         image = project / "diagram-private.png"
         fields = PngImagePlugin.PngInfo()
         fields.add_text("Needs-review", "WITHHELD")
-        Image.new("RGB", (100, 50), "gray").save(image, pnginfo=fields)
+        pixels = Image.new("RGBA", (100, 50), "gray")
+        pixels.putpixel((0, 0), (25, 88, 123, 0))
+        pixels.putpixel((1, 0), (25, 88, 123, 1))
+        pixels.save(image, pnginfo=fields)
         doc = load(project / "course.json")
         doc["figures"] = {
             "view": {
                 "file": image.name,
                 "alt": "A shaded region.",
-                "credit": "Original illustration",
+                "credit": "Illustration /tmp/WITHHELD",
                 "rights": "owned",
             }
         }
@@ -115,8 +219,23 @@ class Delivery(unittest.TestCase):
         d = load(activity)
         d["slides"][0]["figure"] = "view"
         write_json(activity, d)
+        with self.assertRaisesRegex(Problem, "credit for figure view"):
+            compile_course(project, self.out, strict=True)
+        self.assertFalse(self.out.exists())
+        doc["figures"]["view"]["credit"] = "Original illustration"
+        write_json(project / "course.json", doc)
         compile_course(project, self.out)
-        self.assertEqual(len(list((self.out / "figures").glob("*.png"))), 1)
+        (published,) = (self.out / "figures").glob("*.png")
+        target = self.root / "site.zip"
+        run(Namespace(action="pack", site=self.out, archive=target))
+        with ZipFile(target) as bundle:
+            data = bundle.read(published.relative_to(self.out).as_posix())
+            self.assertEqual(data, published.read_bytes())
+            self.assertNotIn(b"WITHHELD", bundle.read("CREDITS.txt"))
+        with Image.open(io.BytesIO(data)) as exported:
+            self.assertEqual(exported.getpixel((0, 0)), (0, 0, 0, 0))
+            self.assertEqual(exported.getpixel((1, 0)), (25, 88, 123, 1))
+            self.assertEqual(exported.getpixel((2, 0)), pixels.getpixel((2, 0)))
         for p in self.out.rglob("*"):
             if p.is_file():
                 data = p.read_bytes()

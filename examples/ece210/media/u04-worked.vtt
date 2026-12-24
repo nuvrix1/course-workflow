@@ -1,0 +1,131 @@
+WEBVTT
+
+00:00:00.891 --> 00:00:03.457
+A capacitor initially holds one volt.
+
+00:00:03.457 --> 00:00:07.392
+We connect it to a nine volt source
+through a three kilohm resistor.
+
+00:00:07.992 --> 00:00:12.152
+There's also a six kilohm path
+from the capacitor to ground.
+
+00:00:12.152 --> 00:00:15.112
+The capacitance is fifty microfarads.
+
+00:00:15.665 --> 00:00:18.110
+We'd like to know when
+the capacitor voltage
+
+00:00:18.110 --> 00:00:19.911
+will reach four volts.
+
+00:00:19.911 --> 00:00:23.192
+How can we tell whether
+it ever gets that high?
+
+00:00:27.280 --> 00:00:29.280
+Long after the switch closes,
+
+00:00:29.280 --> 00:00:33.440
+no current flows into the capacitor.
+That leaves a voltage divider.
+
+00:00:33.960 --> 00:00:37.080
+The final voltage
+equals nine volts times six
+
+00:00:37.080 --> 00:00:39.640
+divided by the sum of three and six,
+
+00:00:39.640 --> 00:00:41.290
+or six volts.
+
+00:00:41.600 --> 00:00:45.600
+Four volts is between our starting
+value and our destination,
+
+00:00:45.600 --> 00:00:47.200
+so the curve must cross it.
+
+00:00:50.520 --> 00:00:54.747
+Take out the capacitor and replace
+the independent source with a wire.
+
+00:00:55.267 --> 00:00:58.787
+Now the Thévenin resistance
+is three kilohms in parallel
+
+00:00:58.787 --> 00:01:01.027
+with six kilohms, or two kilohms.
+
+00:01:01.707 --> 00:01:05.547
+That gives tau equals two kilohms
+times fifty microfarads,
+
+00:01:05.547 --> 00:01:07.227
+or one tenth of a second.
+
+00:01:10.800 --> 00:01:15.280
+The initial gap between one volt
+and six volts is five volts.
+
+00:01:15.280 --> 00:01:18.160
+It's that gap
+that decays exponentially.
+
+00:01:18.680 --> 00:01:20.840
+Using seconds and volts,
+
+00:01:20.840 --> 00:01:23.960
+six minus v of t equals five
+times e to the power
+
+00:01:23.960 --> 00:01:26.200
+negative t divided by point one.
+
+00:01:26.560 --> 00:01:31.280
+At our target of four volts,
+only two volts of the gap remain.
+
+00:01:34.760 --> 00:01:36.680
+Divide by the original gap.
+
+00:01:36.680 --> 00:01:38.600
+We get e to the power negative t
+
+00:01:38.600 --> 00:01:41.560
+divided by point one
+equals two fifths.
+
+00:01:41.920 --> 00:01:46.365
+Take a natural logarithm and use
+the minus sign to invert the ratio.
+
+00:01:46.885 --> 00:01:50.325
+Then t equals point one
+times the natural logarithm
+
+00:01:50.325 --> 00:01:53.925
+of five halves,
+or about point zero nine two seconds.
+
+00:01:57.560 --> 00:02:01.238
+At the target we still
+have forty percent of the gap.
+
+00:02:01.238 --> 00:02:05.092
+One full time constant would leave
+only about thirty seven percent.
+
+00:02:05.452 --> 00:02:08.892
+That puts the crossing just
+before one time constant.
+
+00:02:08.892 --> 00:02:11.372
+Our result, ninety two milliseconds,
+
+00:02:11.372 --> 00:02:14.412
+is indeed a little less than
+one hundred milliseconds.

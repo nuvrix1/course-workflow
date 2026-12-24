@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.915 --> 00:00:03.715
+Why might a source
+that measures six volts
+
+00:00:03.715 --> 00:00:06.751
+give you less than six volts
+when you use it?
+
+00:00:07.363 --> 00:00:10.443
+With the terminals open,
+there’s no path for current,
+
+00:00:10.443 --> 00:00:12.146
+so the current is zero.
+
+00:00:12.506 --> 00:00:16.365
+That means there’s no voltage drop
+across the internal resistor.
+
+00:00:16.725 --> 00:00:19.525
+The full six volts
+appear at the terminals.
+
+00:00:19.525 --> 00:00:22.713
+We call this open circuit
+voltage the Thévenin voltage.
+
+00:00:26.560 --> 00:00:30.080
+Now connect a load.
+The current it draws also passes
+
+00:00:30.080 --> 00:00:33.120
+through the two kilohm
+resistor inside the source.
+
+00:00:33.808 --> 00:00:37.168
+That internal resistance
+is the Thévenin resistance.
+
+00:00:37.168 --> 00:00:39.309
+How much voltage do we lose across it?
+
+00:00:41.589 --> 00:00:45.349
+By Ohm’s law, we lose
+the current times the resistance.
+
+00:00:45.949 --> 00:00:48.749
+So the terminal voltage
+equals six volts
+
+00:00:48.749 --> 00:00:51.389
+minus the current times two kilohms.
+
+00:00:54.960 --> 00:00:57.440
+Suppose the load draws one milliamp.
+
+00:00:57.960 --> 00:01:00.520
+We lose two volts inside the source,
+
+00:01:00.520 --> 00:01:02.840
+leaving four volts at the terminals.
+
+00:01:03.200 --> 00:01:05.760
+On a graph of voltage against current,
+
+00:01:05.760 --> 00:01:09.280
+each extra milliamp costs
+us another two volts.
+
+00:01:09.811 --> 00:01:13.571
+If we connect a second resistor
+in parallel with the first,
+
+00:01:13.571 --> 00:01:15.630
+which way will the voltage move?

@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.887 --> 00:00:04.978
+We've seen that an impulse in time
+can carry a finite weight.
+
+00:00:04.978 --> 00:00:07.734
+We can also
+have an impulse in frequency.
+
+00:00:08.094 --> 00:00:12.254
+Consider a cosine that continues
+forever in both directions.
+
+00:00:12.254 --> 00:00:16.014
+Let x of t equal four
+cosine of three t.
+
+00:00:16.374 --> 00:00:19.374
+What frequencies would we need
+to put into the inverse
+
+00:00:19.374 --> 00:00:22.179
+Fourier transform
+to recover this signal?
+
+00:00:26.360 --> 00:00:30.280
+Use the same two exponentials
+we used in the Fourier series.
+
+00:00:30.640 --> 00:00:33.355
+By Euler's formula,
+four cosine of three
+
+00:00:33.355 --> 00:00:36.317
+t equals two e to the j three t,
+
+00:00:36.317 --> 00:00:39.196
+plus two e to the negative j three t.
+
+00:00:39.636 --> 00:00:43.076
+One term is at positive three radians
+per second.
+
+00:00:43.076 --> 00:00:45.316
+The other is at negative three.
+
+00:00:45.316 --> 00:00:47.636
+Each has coefficient two.
+
+00:00:51.320 --> 00:00:53.240
+Start with the positive frequency.
+
+00:00:53.240 --> 00:00:56.440
+Suppose the impulse there
+has weight A.
+
+00:00:57.120 --> 00:01:00.320
+In the inverse transform,
+the impulse picks out
+
+00:01:00.320 --> 00:01:02.880
+the exponential at positive three.
+
+00:01:02.880 --> 00:01:06.800
+But the integral also has a factor
+of one over two pi.
+
+00:01:07.333 --> 00:01:09.582
+So to get a coefficient of two,
+
+00:01:09.582 --> 00:01:13.215
+we need A divided by two pi
+to equal two.
+
+00:01:13.215 --> 00:01:15.551
+That makes A equal to four pi.
+
+00:01:19.341 --> 00:01:22.061
+The negative frequency
+needs the same weight.
+
+00:01:22.421 --> 00:01:26.581
+Our spectrum X of omega equals four
+pi times delta of omega minus three,
+
+00:01:26.581 --> 00:01:30.181
+plus four pi
+times delta of omega plus three.
+
+00:01:30.541 --> 00:01:33.985
+Check it at time zero.
+The weights add to eight pi.
+
+00:01:33.985 --> 00:01:36.722
+Dividing by two pi gives four,
+
+00:01:36.722 --> 00:01:39.106
+just the height of the cosine at zero.
+
+00:01:39.706 --> 00:01:42.746
+Now imagine taking
+samples of that cosine.
+
+00:01:42.746 --> 00:01:46.506
+Could a different cosine pass
+through those same samples?

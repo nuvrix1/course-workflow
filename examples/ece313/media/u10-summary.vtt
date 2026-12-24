@@ -1,0 +1,153 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.856
+Here are our six
+equally likely trip times.
+
+00:00:03.856 --> 00:00:07.804
+If we can store a prediction
+for each transfer count,
+
+00:00:07.804 --> 00:00:10.748
+what three values should we store?
+
+00:00:16.800 --> 00:00:19.296
+Take the midpoint in each pair.
+
+00:00:19.296 --> 00:00:21.870
+We get six, nine and eighteen.
+
+00:00:21.870 --> 00:00:23.976
+The two times in each pair
+
+00:00:23.976 --> 00:00:27.033
+are exactly two minutes
+from their midpoint,
+
+00:00:27.033 --> 00:00:29.796
+so the best possible
+mean squared error
+
+00:00:29.796 --> 00:00:31.506
+is four.
+
+00:00:33.800 --> 00:00:35.825
+A constant display would show
+
+00:00:35.825 --> 00:00:38.732
+eleven, the mean of all six times.
+
+00:00:38.732 --> 00:00:43.409
+The group means are five below,
+two below, and seven above.
+
+00:00:43.409 --> 00:00:47.678
+Average the squares, twenty five,
+four, and forty nine.
+
+00:00:47.678 --> 00:00:49.913
+Their variance is twenty six.
+
+00:00:49.913 --> 00:00:52.613
+Add four to get a total error of
+
+00:00:52.613 --> 00:00:54.323
+thirty.
+
+00:00:56.400 --> 00:00:59.163
+The cheaper display
+has a straight line
+
+00:00:59.163 --> 00:01:02.979
+through the averages,
+one transfer and eleven minutes.
+
+00:01:02.979 --> 00:01:07.431
+The centered transfer counts
+are minus one, zero, and one.
+
+00:01:07.431 --> 00:01:10.195
+How steep should the line be?
+
+00:01:16.250 --> 00:01:20.762
+Multiply each centered count
+by its group's deviation from eleven.
+
+00:01:20.762 --> 00:01:24.368
+The three products are five,
+zero, and seven.
+
+00:01:24.368 --> 00:01:25.844
+Average them to get
+
+00:01:25.844 --> 00:01:29.222
+covariance four.
+The variance of the count is
+
+00:01:29.222 --> 00:01:30.932
+two thirds.
+
+00:01:33.350 --> 00:01:36.122
+Divide four by two thirds to get a
+
+00:01:36.122 --> 00:01:37.483
+slope of six.
+
+00:01:37.483 --> 00:01:40.868
+Start at eleven and add
+six times the difference
+
+00:01:40.868 --> 00:01:42.959
+between x and one. That's
+
+00:01:42.959 --> 00:01:44.537
+five plus six x.
+
+00:01:44.537 --> 00:01:47.990
+The line predicts five,
+eleven, and seventeen.
+
+00:01:47.990 --> 00:01:50.504
+Those are one below, two above,
+
+00:01:50.504 --> 00:01:53.484
+and one below the best predictions.
+
+00:01:56.250 --> 00:01:59.889
+Keep the error of four
+from the pair midpoints.
+
+00:01:59.889 --> 00:02:04.449
+Now average the three squared
+differences, one, four and one.
+
+00:02:04.449 --> 00:02:08.607
+That's the extra cost of a line,
+two minutes squared.
+
+00:02:08.607 --> 00:02:10.596
+Its total mean squared error
+
+00:02:10.596 --> 00:02:13.344
+is six. Allowing a separate prediction
+
+00:02:13.344 --> 00:02:16.810
+for each count brings it back to four.
+
+00:02:19.550 --> 00:02:22.385
+Most of the improvement
+came from getting
+
+00:02:22.385 --> 00:02:24.512
+the transfer count at all.
+
+00:02:24.512 --> 00:02:27.752
+The remaining gain came
+from letting the second
+
+00:02:27.752 --> 00:02:30.689
+transfer add more time than the first.
+
+00:02:30.689 --> 00:02:34.515
+Even the best display
+can't see today's traffic.

@@ -1,0 +1,1477 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fourier series and periodic filtering · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u08">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u08">Unit 8</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Fourier series and periodic filtering</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What tones make a square wave?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-start.mp4" poster="../assets/boards/u08-start-start.webp" aria-label="What tones make a square wave?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.903 --&gt; 00:00:04.840
+We know what a filter does
+to a pair of sinusoids.
+
+00:00:04.840 --&gt; 00:00:07.404
+What if we feed it this square wave?
+
+00:00:07.764 --&gt; 00:00:10.564
+It has flat sections and abrupt jumps.
+
+00:00:10.564 --&gt; 00:00:14.324
+Can we build anything like it
+by adding smooth sinusoids?
+
+00:00:14.848 --&gt; 00:00:18.290
+The answer starts with the fact
+that the pattern repeats.
+
+00:00:21.714 --&gt; 00:00:25.009
+We&#39;ll look for a constant
+term and for tones
+
+00:00:25.009 --&gt; 00:00:28.207
+that fit a whole number
+of cycles into one period.
+
+00:00:29.047 --&gt; 00:00:32.087
+We&#39;ll find how much
+of each frequency to include,
+
+00:00:32.087 --&gt; 00:00:34.807
+then see which parts survive a filter.
+
+00:00:35.439 --&gt; 00:00:38.971
+The easiest part to find
+is the constant term.
+
+00:00:38.971 --&gt; 00:00:41.598
+All we have to do is measure an area.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-start-end.webp" width="960" height="720" alt="What tones make a square wave?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="20870">
+<button class="seek" type="button" aria-label="Seek to 0:00, One repeating pattern">0:00</button>
+<div><strong>One repeating pattern</strong><div class="math">Can smooth waves make sharp corners?</div>
+<p>We know what a filter does to a pair of sinusoids. What if we feed it this square wave? It has flat sections and abrupt jumps. Can we build anything like it by adding smooth sinusoids? The answer starts with the fact that the pattern repeats.</p></div></li>
+<li data-ms="21520" data-stop="44070">
+<button class="seek" type="button" aria-label="Seek to 0:21, Building one period">0:21</button>
+<div><strong>Building one period</strong><div class="math">How much of each frequency?</div>
+<p>We&#39;ll look for a constant term and for tones that fit a whole number of cycles into one period. We&#39;ll find how much of each frequency to include, then see which parts survive a filter. The easiest part to find is the constant term. All we have to do is measure an area.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Mean value and the DC term">
+<h2><span>Mean value and the DC term</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-overview.mp4" poster="../assets/boards/u08-overview-start.webp" aria-label="Mean value and the DC term"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.147 --&gt; 00:00:04.187
+A switch gives us
+two volts for one second,
+
+00:00:04.187 --&gt; 00:00:06.616
+then zero volts for the next second.
+
+00:00:07.166 --&gt; 00:00:09.726
+It repeats this pattern
+every two seconds.
+
+00:00:09.726 --&gt; 00:00:13.452
+What steady voltage would
+have the same area over one period?
+
+00:00:16.880 --&gt; 00:00:20.080
+The mean voltage
+equals the signed area over one
+
+00:00:20.080 --&gt; 00:00:22.880
+period divided by that period.
+
+00:00:23.380 --&gt; 00:00:27.780
+Only the first second contributes,
+giving an area of two volt seconds.
+
+00:00:28.440 --&gt; 00:00:31.320
+Divide by two seconds
+and we get one volt.
+
+00:00:31.320 --&gt; 00:00:34.280
+That&#39;s the constant term
+in the Fourier series.
+
+00:00:37.851 --&gt; 00:00:40.411
+Now let the switch spend one second
+
+00:00:40.411 --&gt; 00:00:44.009
+at plus three volts
+and one second at minus one volt.
+
+00:00:44.849 --&gt; 00:00:47.920
+The area below zero
+counts as negative.
+
+00:00:47.920 --&gt; 00:00:49.809
+Where would you draw the new mean?
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-overview-end.webp" width="960" height="720" alt="Mean value and the DC term" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Mean value and the DC term</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="15910">
+<button class="seek" type="button" aria-label="Seek to 0:00, One switching cycle">0:00</button>
+<div><strong>One switching cycle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mtext> for </mtext><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\,\mathrm V\ \text{for}\ 1\,\mathrm s</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>then </mtext><mn>0</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mtext> for </mtext><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{then}\ 0\,\mathrm V\ \text{for}\ 1\,\mathrm s</annotation></semantics></math></span></div>
+<p>A switch gives us two volts for one second, then zero volts for the next second. It repeats this pattern every two seconds. What steady voltage would have the same area over one period?</p></div></li>
+<li data-ms="16560" data-stop="37030">
+<button class="seek" type="button" aria-label="Seek to 0:16, DC term">0:16</button>
+<div><strong>DC term</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Mean</mtext><mo>=</mo><mfrac><mtext>area</mtext><mtext>period</mtext></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Mean}=\frac{\text{area}}{\text{period}}</annotation></semantics></math></span></div>
+<p>The mean voltage equals the signed area over one period divided by that period. Only the first second contributes, giving an area of two volt seconds. Divide by two seconds and we get one volt. That&#39;s the constant term in the Fourier series.</p></div></li>
+<li data-ms="37680" data-stop="52470">
+<button class="seek" type="button" aria-label="Seek to 0:37, Change the levels">0:37</button>
+<div><strong>Change the levels</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +3\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -1\,\mathrm V</annotation></semantics></math></span></div>
+<p>Now let the switch spend one second at plus three volts and one second at minus one volt. The area below zero counts as negative. Where would you draw the new mean?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-2">A switch spends half of each cycle at +3 V and the other half at −1 V. What is the constant Fourier term?</legend>
+<img class="figure" src="../assets/figures/u08-question-2.svg" alt="Over two cycles the voltage alternates between +3 V and −1 V. The high and low intervals are equally long." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 V</span></label>
+<template data-error="0">The two intervals last equally long, but their signed areas have different magnitudes.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>+1 V</span></label>
+<template data-error="1">The mean is the signed average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(3-1)/2=1</annotation></semantics></math></span> V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+2 V</span></label>
+<template data-error="2">Two volts is the average of the magnitudes. The negative interval subtracts from the signed area.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Sketch one cycle and keep track of the signs of the two rectangular areas.<div class="reviews"><a href="u08.html?at=16.56#slide-1">0:16 · DC term</a>
+<a href="u08.html#topic-2">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>+1 V</b>The mean is the signed average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(3-1)/2=1</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>+1 V</b> The mean is the signed average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(3-1)/2=1</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Filtering a bipolar square wave">
+<h2><span>Filtering a bipolar square wave</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08.mp4" poster="../assets/boards/u08-start.webp" aria-label="Filtering a bipolar square wave"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.202 --&gt; 00:00:04.722
+Our last waveform had
+a mean of one volt.
+
+00:00:04.722 --&gt; 00:00:08.050
+What if we move the upper
+level down to plus one?
+
+00:00:09.136 --&gt; 00:00:11.576
+That gives a square wave.
+
+00:00:11.576 --&gt; 00:00:16.627
+We can write x of t as the sign
+of the sine of omega naught times t.
+
+00:00:17.263 --&gt; 00:00:21.343
+Here omega naught
+is the fundamental angular frequency.
+
+00:00:21.343 --&gt; 00:00:23.583
+The signal is plus one
+for half a cycle
+
+00:00:23.583 --&gt; 00:00:25.476
+and minus one for the other half.
+
+00:00:28.560 --&gt; 00:00:32.160
+The two halves enclose equal areas
+with opposite signs.
+
+00:00:32.930 --&gt; 00:00:35.730
+They cancel,
+so the constant Fourier term,
+
+00:00:35.730 --&gt; 00:00:38.850
+a naught divided by two, equals zero.
+
+00:00:39.560 --&gt; 00:00:42.680
+What remains is a sum of sine waves
+
+00:00:42.680 --&gt; 00:00:45.720
+at odd multiples
+of the fundamental frequency.
+
+00:00:48.640 --&gt; 00:00:52.800
+The first sine coefficient,
+b one, equals four over pi.
+
+00:00:53.450 --&gt; 00:00:56.490
+The third harmonic runs
+three times as fast.
+
+00:00:56.490 --&gt; 00:01:00.810
+Its coefficient, b three,
+is four divided by three pi.
+
+00:01:01.527 --&gt; 00:01:04.567
+So the red wave completes
+three cycles in the time
+
+00:01:04.567 --&gt; 00:01:09.064
+the blue wave completes one,
+with just a third of its amplitude.
+
+00:01:11.920 --&gt; 00:01:15.600
+Each vertical line
+represents one harmonic.
+
+00:01:15.600 --&gt; 00:01:20.400
+Let&#39;s use an ideal low-pass filter
+to separate the first from the rest.
+
+00:01:21.050 --&gt; 00:01:25.450
+Choose a cutoff, omega c,
+greater than omega naught
+
+00:01:25.450 --&gt; 00:01:28.650
+but less than three
+times omega naught.
+
+00:01:29.490 --&gt; 00:01:32.370
+The filter passes
+everything below the cutoff
+
+00:01:32.370 --&gt; 00:01:36.130
+with unit gain and zero phase,
+and blocks everything above it.
+
+00:01:36.930 --&gt; 00:01:39.353
+What shape will we see at the output?
+
+00:01:42.880 --&gt; 00:01:45.200
+Only the fundamental gets through,
+
+00:01:45.200 --&gt; 00:01:48.560
+so the square wave becomes
+a single sine wave.
+
+00:01:49.380 --&gt; 00:01:52.820
+The output y of t equals four over pi
+
+00:01:52.820 --&gt; 00:01:56.020
+times the sine of omega naught
+times t.
+
+00:01:56.620 --&gt; 00:01:59.420
+Four over pi is about
+one point two seven,
+
+00:01:59.420 --&gt; 00:02:02.780
+so the crest actually rises
+above the original plateau.
+
+00:02:03.490 --&gt; 00:02:06.290
+At that point,
+the harmonics we removed
+
+00:02:06.290 --&gt; 00:02:08.530
+used to bring the sum down to one.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-end.webp" width="960" height="720" alt="Filtering a bipolar square wave" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>Filtering a bipolar square wave</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="27590">
+<button class="seek" type="button" aria-label="Seek to 0:00, A symmetric square wave">0:00</button>
+<div><strong>A symmetric square wave</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">sign</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\operatorname{sign}(\sin(\omega_0 t))</annotation></semantics></math></span></div>
+<p>Our last waveform had a mean of one volt. What if we move the upper level down to plus one? That gives a square wave. We can write x of t as the sign of the sine of omega naught times t. Here omega naught is the fundamental angular frequency. The signal is plus one for half a cycle and minus one for the other half.</p></div></li>
+<li data-ms="28240" data-stop="47830">
+<button class="seek" type="button" aria-label="Seek to 0:28, Mean value">0:28</button>
+<div><strong>Mean value</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{a_0}{2}=0</annotation></semantics></math></span></div>
+<p>The two halves enclose equal areas with opposite signs. They cancel, so the constant Fourier term, a naught divided by two, equals zero. What remains is a sum of sine waves at odd multiples of the fundamental frequency.</p></div></li>
+<li data-ms="48480" data-stop="71190">
+<button class="seek" type="button" aria-label="Seek to 0:48, First two harmonics">0:48</button>
+<div><strong>First two harmonics</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>4</mn><mi>π</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_1=\frac4\pi</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mn>3</mn></msub><mo>=</mo><mfrac><mn>4</mn><mrow><mn>3</mn><mi>π</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_3=\frac4{3\pi}</annotation></semantics></math></span></div>
+<p>The first sine coefficient, b one, equals four over pi. The third harmonic runs three times as fast. Its coefficient, b three, is four divided by three pi. So the red wave completes three cycles in the time the blue wave completes one, with just a third of its amplitude.</p></div></li>
+<li data-ms="71840" data-stop="102230">
+<button class="seek" type="button" aria-label="Seek to 1:11, Choose the cutoff">1:11</button>
+<div><strong>Choose the cutoff</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>&lt;</mo><msub><mi>ω</mi><mi>c</mi></msub><mo>&lt;</mo><mn>3</mn><msub><mi>ω</mi><mn>0</mn></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0&lt;\omega_c&lt;3\omega_0</annotation></semantics></math></span></div>
+<p>Each vertical line represents one harmonic. Let&#39;s use an ideal low-pass filter to separate the first from the rest. Choose a cutoff, omega c, greater than omega naught but less than three times omega naught. The filter passes everything below the cutoff with unit gain and zero phase, and blocks everything above it. What shape will we see at the output?</p></div></li>
+<li data-ms="102880" data-stop="131030">
+<button class="seek" type="button" aria-label="Seek to 1:42, Filtered waveform">1:42</button>
+<div><strong>Filtered waveform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>4</mn><mi>π</mi></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\frac4\pi\sin(\omega_0 t)</annotation></semantics></math></span></div>
+<p>Only the fundamental gets through, so the square wave becomes a single sine wave. The output y of t equals four over pi times the sine of omega naught times t. Four over pi is about one point two seven, so the crest actually rises above the original plateau. At that point, the harmonics we removed used to bring the sum down to one.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">A square wave has zero mean and only odd harmonics. A low-pass filter passes its fundamental and blocks the third harmonic and everything above it. What comes out?</legend>
+<img class="figure" src="../assets/figures/u08-question-4.svg" alt="Odd harmonics at the fundamental, three times the fundamental and higher. The filter passes the shaded band that contains only the fundamental." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>A sinusoid</span></label>
+<template data-error="0">Only the fundamental survives, so the output contains a single sinusoid.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>A smaller square wave</span></label>
+<template data-error="1">A square wave needs higher harmonics to produce its sharp edges.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Zero</span></label>
+<template data-error="2">The mean is zero, but the fundamental passes through the filter.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Mark the square wave’s harmonics on a frequency axis and draw the filter cutoff.<div class="reviews"><a href="u08.html?at=71.84#slide-3">1:11 · Choose the cutoff</a>
+<a href="u08.html#topic-3">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>A sinusoid</b>Only the fundamental survives, so the output contains a single sinusoid.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>A sinusoid</b> Only the fundamental survives, so the output contains a single sinusoid.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-coeff">Next</a></nav></article>
+<article id="slide-coeff" tabindex="-1" data-stage="prelecture" data-title="First Fourier sine coefficient">
+<h2><span>First Fourier sine coefficient</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-coeff.mp4" poster="../assets/boards/u08-coeff-start.webp" aria-label="First Fourier sine coefficient"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.984 --&gt; 00:00:03.180
+We used four over pi for the first
+
+00:00:03.180 --&gt; 00:00:07.134
+sine amplitude. Let&#39;s find out
+where that number comes from.
+
+00:00:07.814 --&gt; 00:00:10.134
+Measure position
+in a cycle by the angle
+
+00:00:10.134 --&gt; 00:00:12.774
+theta equals omega naught times t.
+
+00:00:13.454 --&gt; 00:00:15.614
+The square wave is positive one
+
+00:00:15.614 --&gt; 00:00:18.014
+for theta between zero and pi.
+
+00:00:18.014 --&gt; 00:00:20.414
+It&#39;s negative one
+for the next half cycle.
+
+00:00:23.808 --&gt; 00:00:28.013
+Multiply the square wave by sine theta
+and integrate over a cycle.
+
+00:00:28.013 --&gt; 00:00:31.124
+The products with the other
+harmonics average to zero.
+
+00:00:31.644 --&gt; 00:00:34.044
+Sine squared integrates to pi,
+
+00:00:34.044 --&gt; 00:00:36.924
+so we divide by pi
+to recover the amplitude.
+
+00:00:37.524 --&gt; 00:00:42.084
+So b one equals one over pi
+times the integral from zero
+
+00:00:42.084 --&gt; 00:00:46.644
+to two pi of x of theta
+times sine theta, d theta.
+
+00:00:50.369 --&gt; 00:00:52.060
+Look at the product.
+
+00:00:52.060 --&gt; 00:00:56.866
+During the first half cycle we just
+get the positive half of a sine wave.
+
+00:00:57.226 --&gt; 00:01:01.386
+Its area is the integral
+from zero to pi of sine theta,
+
+00:01:01.386 --&gt; 00:01:03.226
+d theta, which equals two.
+
+00:01:03.586 --&gt; 00:01:06.946
+In the second half both
+factors are negative.
+
+00:01:06.946 --&gt; 00:01:09.026
+What sign will that area have?
+
+00:01:13.280 --&gt; 00:01:17.360
+The two minus signs give us another
+positive arch, with area two.
+
+00:01:18.000 --&gt; 00:01:21.453
+So b one equals two plus two,
+all divided by pi,
+
+00:01:21.453 --&gt; 00:01:23.133
+or four over pi.
+
+00:01:23.745 --&gt; 00:01:27.266
+To find a different harmonic
+we can repeat the same measurement
+
+00:01:27.266 --&gt; 00:01:30.703
+with a sine or cosine at
+that harmonic&#39;s frequency.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-coeff-end.webp" width="960" height="720" alt="First Fourier sine coefficient" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>First Fourier sine coefficient</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-harmonics">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22990">
+<button class="seek" type="button" aria-label="Seek to 0:00, Matching a sine wave">0:00</button>
+<div><strong>Matching a sine wave</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>θ</mi><mo>=</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \theta=\omega_0 t</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0</mn><mo>&lt;</mo><mi>θ</mi><mo>&lt;</mo><mi>π</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0&lt;\theta&lt;\pi</annotation></semantics></math></span></div>
+<p>We used four over pi for the first sine amplitude. Let&#39;s find out where that number comes from. Measure position in a cycle by the angle theta equals omega naught times t. The square wave is positive one for theta between zero and pi. It&#39;s negative one for the next half cycle.</p></div></li>
+<li data-ms="23640" data-stop="49630">
+<button class="seek" type="button" aria-label="Seek to 0:23, Pick out the fundamental">0:23</button>
+<div><strong>Pick out the fundamental</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>π</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mrow><mn>2</mn><mi>π</mi></mrow></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mtext> </mtext><mi>d</mi><mi>θ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_1=\frac{1}{\pi}\int_0^{2\pi}\;x(\theta)\sin\theta\,d\theta</annotation></semantics></math></span></div>
+<p>Multiply the square wave by sine theta and integrate over a cycle. The products with the other harmonics average to zero. Sine squared integrates to pi, so we divide by pi to recover the amplitude. So b one equals one over pi times the integral from zero to two pi of x of theta times sine theta, d theta.</p></div></li>
+<li data-ms="50280" data-stop="72310">
+<button class="seek" type="button" aria-label="Seek to 0:50, The area in the first half cycle">0:50</button>
+<div><strong>The area in the first half cycle</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mn>0</mn><mi>π</mi></msubsup><mi>sin</mi><mo>⁡</mo><mi>θ</mi><mtext> </mtext><mi>d</mi><mi>θ</mi><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_0^\pi\sin\theta\,d\theta=2</annotation></semantics></math></span></div>
+<p>Look at the product. During the first half cycle we just get the positive half of a sine wave. Its area is the integral from zero to pi of sine theta, d theta, which equals two. In the second half both factors are negative. What sign will that area have?</p></div></li>
+<li data-ms="72960" data-stop="93590">
+<button class="seek" type="button" aria-label="Seek to 1:12, Add the areas">1:12</button>
+<div><strong>Add the areas</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>2</mn></mrow><mi>π</mi></mfrac><mo>=</mo><mfrac><mn>4</mn><mi>π</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_1=\frac{2+2}{\pi}=\frac{4}{\pi}</annotation></semantics></math></span></div>
+<p>The two minus signs give us another positive arch, with area two. So b one equals two plus two, all divided by pi, or four over pi. To find a different harmonic we can repeat the same measurement with a sine or cosine at that harmonic&#39;s frequency.</p></div></li></ol></details></article>
+<article id="slide-harmonics" tabindex="-1" data-stage="prelecture" data-title="Symmetry and even harmonics">
+<h2><span>Symmetry and even harmonics</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-harmonics.mp4" poster="../assets/boards/u08-harmonics-start.webp" aria-label="Symmetry and even harmonics"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.400
+We found the first sine coefficient
+by adding the areas
+
+00:00:04.400 --&gt; 00:00:06.560
+from the two halves of a cycle.
+
+00:00:06.560 --&gt; 00:00:08.720
+Would those areas always add?
+
+00:00:11.320 --&gt; 00:00:13.400
+Look again at the square wave.
+
+00:00:13.400 --&gt; 00:00:17.960
+Move ahead by half a cycle,
+or pi radians, and the sign reverses.
+
+00:00:18.640 --&gt; 00:00:21.920
+In symbols, x of theta plus pi
+
+00:00:21.920 --&gt; 00:00:24.320
+equals negative x of theta.
+
+00:00:27.800 --&gt; 00:00:30.280
+To measure the second
+sine coefficient,
+
+00:00:30.280 --&gt; 00:00:32.840
+multiply by sine of two theta.
+
+00:00:33.360 --&gt; 00:00:37.760
+When theta advances by pi,
+this sine completes a full cycle.
+
+00:00:38.440 --&gt; 00:00:40.760
+So the sine of twice
+the quantity theta
+
+00:00:40.760 --&gt; 00:00:43.960
+plus pi equals the sine of two theta.
+
+00:00:43.960 --&gt; 00:00:47.000
+The sine repeats while
+the square wave reverses.
+
+00:00:50.600 --&gt; 00:00:52.920
+Pick one value in the product.
+
+00:00:52.920 --&gt; 00:00:57.800
+Half a cycle later the product
+has exactly the opposite value.
+
+00:00:58.160 --&gt; 00:01:00.880
+All the contributions cancel in pairs.
+
+00:01:00.880 --&gt; 00:01:03.600
+That makes b two equal to zero.
+
+00:01:03.960 --&gt; 00:01:06.746
+Every even harmonic
+completes a whole number
+
+00:01:06.746 --&gt; 00:01:09.357
+of cycles in that same interval.
+
+00:01:09.357 --&gt; 00:01:11.447
+So b sub two k equals zero
+
+00:01:11.447 --&gt; 00:01:13.884
+for k equal to one, two, and so on.
+
+00:01:17.932 --&gt; 00:01:19.757
+Try the third harmonic.
+
+00:01:19.757 --&gt; 00:01:23.407
+Now we have a cycle
+and a half in the same interval.
+
+00:01:23.927 --&gt; 00:01:27.207
+The sine of three
+times the quantity theta plus pi
+
+00:01:27.207 --&gt; 00:01:29.607
+equals negative sine of three theta.
+
+00:01:29.967 --&gt; 00:01:33.247
+Both signs reverse,
+so the two halves of the product
+
+00:01:33.247 --&gt; 00:01:35.567
+reinforce each other.
+That&#39;s why we had
+
+00:01:35.567 --&gt; 00:01:39.407
+to check the third harmonic
+when we chose our filter cutoff.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-harmonics-end.webp" width="960" height="720" alt="Symmetry and even harmonics" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>Symmetry and even harmonics</b></span>
+<a class="prev" href="#slide-coeff">Prev</a>
+<a class="next" href="#slide-pair">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="26910">
+<button class="seek" type="button" aria-label="Seek to 0:00, Compare the half cycles">0:00</button>
+<div><strong>Compare the half cycles</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>x</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(\theta+\pi)=-x(\theta)</annotation></semantics></math></span></div>
+<p>We found the first sine coefficient by adding the areas from the two halves of a cycle. Would those areas always add? Look again at the square wave. Move ahead by half a cycle, or pi radians, and the sign reverses. In symbols, x of theta plus pi equals negative x of theta.</p></div></li>
+<li data-ms="27560" data-stop="49950">
+<button class="seek" type="button" aria-label="Seek to 0:27, Try the second harmonic">0:27</button>
+<div><strong>Try the second harmonic</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>sin</mi><mo>⁡</mo><mo stretchy="false">[</mo><mn>2</mn><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mi>π</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>θ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \sin[2(\theta+\pi)]=\sin(2\theta)</annotation></semantics></math></span></div>
+<p>To measure the second sine coefficient, multiply by sine of two theta. When theta advances by pi, this sine completes a full cycle. So the sine of twice the quantity theta plus pi equals the sine of two theta. The sine repeats while the square wave reverses.</p></div></li>
+<li data-ms="50600" data-stop="76950">
+<button class="seek" type="button" aria-label="Seek to 0:50, Pair the contributions">0:50</button>
+<div><strong>Pair the contributions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_2=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>b</mi><mrow><mn>2</mn><mi>k</mi></mrow></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle b_{2k}=0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>k</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mo>…</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle k=1,2,\ldots</annotation></semantics></math></span></div>
+<p>Pick one value in the product. Half a cycle later the product has exactly the opposite value. All the contributions cancel in pairs. That makes b two equal to zero. Every even harmonic completes a whole number of cycles in that same interval. So b sub two k equals zero for k equal to one, two, and so on.</p></div></li>
+<li data-ms="77600" data-stop="102590">
+<button class="seek" type="button" aria-label="Seek to 1:17, Return to an odd harmonic">1:17</button>
+<div><strong>Return to an odd harmonic</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>sin</mi><mo>⁡</mo><mo stretchy="false">[</mo><mn>3</mn><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><mi>π</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><mo>−</mo><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>3</mn><mi>θ</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \sin[3(\theta+\pi)]=-\sin(3\theta)</annotation></semantics></math></span></div>
+<p>Try the third harmonic. Now we have a cycle and a half in the same interval. The sine of three times the quantity theta plus pi equals negative sine of three theta. Both signs reverse, so the two halves of the product reinforce each other. That&#39;s why we had to check the third harmonic when we chose our filter cutoff.</p></div></li></ol></details></article>
+<article id="slide-pair" tabindex="-1" data-stage="prelecture" data-title="Complex Fourier coefficients">
+<h2><span>Complex Fourier coefficients</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-pair.mp4" poster="../assets/boards/u08-pair-start.webp" aria-label="Complex Fourier coefficients"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:04.640
+Let&#39;s switch from a sine series
+to complex exponentials.
+
+00:00:04.640 --&gt; 00:00:09.600
+Take x of t equal to two
+plus four cosine omega naught t.
+
+00:00:10.120 --&gt; 00:00:11.960
+We already know the mean.
+
+00:00:11.960 --&gt; 00:00:16.120
+The constant two will give us a single
+coefficient at zero frequency.
+
+00:00:19.720 --&gt; 00:00:23.960
+A cosine is the real part
+of a rotating complex exponential.
+
+00:00:23.960 --&gt; 00:00:26.040
+We can cancel its imaginary part
+
+00:00:26.040 --&gt; 00:00:28.760
+by adding an equal arrow
+rotating the other way.
+
+00:00:29.120 --&gt; 00:00:30.800
+By Euler&#39;s formula,
+
+00:00:30.800 --&gt; 00:00:35.120
+four cosine theta equals two
+times e to the j theta
+
+00:00:35.120 --&gt; 00:00:37.680
+plus two times e to the minus j theta.
+
+00:00:38.280 --&gt; 00:00:42.040
+That&#39;s why the amplitude four
+splits into two equal pieces.
+
+00:00:45.320 --&gt; 00:00:48.680
+Reading from left to right,
+c sub minus one,
+
+00:00:48.680 --&gt; 00:00:51.960
+c sub zero and c sub one
+all equal two.
+
+00:00:52.320 --&gt; 00:00:55.718
+Parseval&#39;s relation says
+the mean square is the sum
+
+00:00:55.718 --&gt; 00:00:58.496
+of the squared magnitudes
+of all the coefficients.
+
+00:00:59.096 --&gt; 00:01:02.296
+So the mean square is two squared
+plus two squared
+
+00:01:02.296 --&gt; 00:01:04.696
+plus two squared, or twelve.
+
+00:01:04.696 --&gt; 00:01:08.376
+Leaving out the negative frequency
+would lose part of the power.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-pair-end.webp" width="960" height="720" alt="Complex Fourier coefficients" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>Complex Fourier coefficients</b></span>
+<a class="prev" href="#slide-harmonics">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="18830">
+<button class="seek" type="button" aria-label="Seek to 0:00, A cosine and a constant">0:00</button>
+<div><strong>A cosine and a constant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=2+4\cos(\omega_0t)</annotation></semantics></math></span></div>
+<p>Let&#39;s switch from a sine series to complex exponentials. Take x of t equal to two plus four cosine omega naught t. We already know the mean. The constant two will give us a single coefficient at zero frequency.</p></div></li>
+<li data-ms="19480" data-stop="44510">
+<button class="seek" type="button" aria-label="Seek to 0:19, The two directions">0:19</button>
+<div><strong>The two directions</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mi>j</mi><mi>θ</mi></mrow></msup><mo>+</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>θ</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\cos\theta=2e^{j\theta}+2e^{-j\theta}</annotation></semantics></math></span></div>
+<p>A cosine is the real part of a rotating complex exponential. We can cancel its imaginary part by adding an equal arrow rotating the other way. By Euler&#39;s formula, four cosine theta equals two times e to the j theta plus two times e to the minus j theta. That&#39;s why the amplitude four splits into two equal pieces.</p></div></li>
+<li data-ms="45160" data-stop="71350">
+<button class="seek" type="button" aria-label="Seek to 0:45, Power from the coefficients">0:45</button>
+<div><strong>Power from the coefficients</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_{-1}=c_0=c_1=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>12</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=2^2+2^2+2^2=12</annotation></semantics></math></span></div>
+<p>Reading from left to right, c sub minus one, c sub zero and c sub one all equal two. Parseval&#39;s relation says the mean square is the sum of the squared magnitudes of all the coefficients. So the mean square is two squared plus two squared plus two squared, or twelve. Leaving out the negative frequency would lose part of the power.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-probe">A real cosine has peak amplitude 6 and zero phase. What is the complex Fourier coefficient at its negative frequency?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0</span></label>
+<template data-error="0">A real cosine needs both signs of frequency.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>3</span></label>
+<template data-error="1">Each exponential gets half the peak amplitude. With zero phase both coefficients are positive real numbers.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>6</span></label>
+<template data-error="2">Six is the amplitude after the two rotating components combine.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Write a cosine as the sum of two complex exponentials divided by two.<div class="reviews"><a href="u08.html?at=19.48#slide-pair">0:19 · The two directions</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>3</b>Each exponential gets half the peak amplitude. With zero phase both coefficients are positive real numbers.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3</b> Each exponential gets half the peak amplitude. With zero phase both coefficients are positive real numbers.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-pair">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Mean-square output voltage">
+<h2><span>Mean-square output voltage</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-summary.mp4" poster="../assets/boards/u08-summary-start.webp" aria-label="Mean-square output voltage"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.062 --&gt; 00:00:04.102
+We&#39;ve seen how a filter
+changes a waveform.
+
+00:00:04.102 --&gt; 00:00:06.531
+How does it affect
+the mean square voltage?
+
+00:00:07.231 --&gt; 00:00:09.791
+Take x of t equal to two
+
+00:00:09.791 --&gt; 00:00:12.511
+plus four cosine omega t, in volts.
+
+00:00:13.281 --&gt; 00:00:17.841
+That&#39;s a steady two-volt level
+with a four-volt cosine riding on it.
+
+00:00:21.560 --&gt; 00:00:23.320
+When we square this sum,
+
+00:00:23.320 --&gt; 00:00:26.440
+the cross term averages
+to zero over one cycle.
+
+00:00:26.940 --&gt; 00:00:28.780
+That leaves the constant squared,
+
+00:00:28.780 --&gt; 00:00:31.340
+plus half the squared
+cosine amplitude,
+
+00:00:31.340 --&gt; 00:00:34.220
+since cosine squared
+averages to one half.
+
+00:00:34.920 --&gt; 00:00:38.200
+Two volts squared plus four volts
+squared divided by two
+
+00:00:38.200 --&gt; 00:00:40.040
+gives twelve volts squared.
+
+00:00:43.600 --&gt; 00:00:46.160
+Now let H at zero equal one,
+
+00:00:46.160 --&gt; 00:00:48.640
+so the constant passes unchanged.
+
+00:00:49.460 --&gt; 00:00:53.220
+At frequency omega,
+the magnitude of H is one half.
+
+00:00:53.220 --&gt; 00:00:56.580
+That cuts the cosine amplitude
+from four volts to two.
+
+00:00:57.490 --&gt; 00:01:00.530
+Squaring that factor leaves
+a quarter of the cosine&#39;s
+
+00:01:00.530 --&gt; 00:01:04.050
+original contribution,
+or two volts squared.
+
+00:01:05.030 --&gt; 00:01:07.910
+Add the unchanged
+four from the constant
+
+00:01:07.910 --&gt; 00:01:10.870
+and our new
+mean square is six volts squared.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-summary-end.webp" width="960" height="720" alt="Mean-square output voltage" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>Mean-square output voltage</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="20590">
+<button class="seek" type="button" aria-label="Seek to 0:00, A constant and a cosine">0:00</button>
+<div><strong>A constant and a cosine</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">[</mo><mn>2</mn><mo>+</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=[2+4\cos(\omega t)]\,\mathrm V</annotation></semantics></math></span></div>
+<p>We&#39;ve seen how a filter changes a waveform. How does it affect the mean square voltage? Take x of t equal to two plus four cosine omega t, in volts. That&#39;s a steady two-volt level with a four-volt cosine riding on it.</p></div></li>
+<li data-ms="21240" data-stop="42790">
+<button class="seek" type="button" aria-label="Seek to 0:21, Mean square">0:21</button>
+<div><strong>Mean square</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">V</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mfrac><mrow><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mn>2</mn></mfrac><mo>=</mo><mn>12</mn><mtext> </mtext><msup><mi mathvariant="normal">V</mi><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (2\,\mathrm V)^2+\frac{(4\,\mathrm V)^2}{2}=12\,\mathrm V^2</annotation></semantics></math></span></div>
+<p>When we square this sum, the cross term averages to zero over one cycle. That leaves the constant squared, plus half the squared cosine amplitude, since cosine squared averages to one half. Two volts squared plus four volts squared divided by two gives twelve volts squared.</p></div></li>
+<li data-ms="43440" data-stop="74110">
+<button class="seek" type="button" aria-label="Seek to 0:43, Change the filter">0:43</button>
+<div><strong>Change the filter</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(0)=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |H(\omega)|=\frac12</annotation></semantics></math></span></div>
+<p>Now let H at zero equal one, so the constant passes unchanged. At frequency omega, the magnitude of H is one half. That cuts the cosine amplitude from four volts to two. Squaring that factor leaves a quarter of the cosine&#39;s original contribution, or two volts squared. Add the unchanged four from the constant and our new mean square is six volts squared.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What survives the filter?">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-recap.mp4" poster="../assets/boards/u08-recap-start.webp" aria-label="What survives the filter?"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.880
+One period contains everything
+we need for a Fourier series.
+
+00:00:05.406 --&gt; 00:00:07.314
+The mean, c sub zero,
+
+00:00:07.314 --&gt; 00:00:11.047
+equals one over the period T
+times the integral from zero
+
+00:00:11.047 --&gt; 00:00:13.618
+to T of x of t, d t.
+
+00:00:14.298 --&gt; 00:00:16.858
+To isolate a harmonic we multiply
+
+00:00:16.858 --&gt; 00:00:19.818
+by a matching sinusoid
+before integrating.
+
+00:00:22.840 --&gt; 00:00:26.040
+In steady state a linear
+time invariant filter
+
+00:00:26.040 --&gt; 00:00:28.440
+acts separately on each frequency.
+
+00:00:28.960 --&gt; 00:00:31.680
+The output coefficient at harmonic n
+
+00:00:31.680 --&gt; 00:00:35.520
+equals H evaluated
+at j n omega naught,
+
+00:00:35.520 --&gt; 00:00:38.240
+times the input coefficient
+at that harmonic.
+
+00:00:38.760 --&gt; 00:00:41.560
+Add the surviving tones
+to get the waveform.
+
+00:00:41.560 --&gt; 00:00:44.920
+Add the squared magnitudes
+of the surviving complex
+
+00:00:44.920 --&gt; 00:00:47.400
+coefficients to get the mean square.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-recap-end.webp" width="960" height="720" alt="What survives the filter?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="21870">
+<button class="seek" type="button" aria-label="Seek to 0:00, Measure one period">0:00</button>
+<div><strong>Measure one period</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mtext>  </mtext><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_0=\frac{1}{T}\int_0^T\;x(t)\,dt</annotation></semantics></math></span></div>
+<p>One period contains everything we need for a Fourier series. The mean, c sub zero, equals one over the period T times the integral from zero to T of x of t, d t. To isolate a harmonic we multiply by a matching sinusoid before integrating.</p></div></li>
+<li data-ms="22520" data-stop="50350">
+<button class="seek" type="button" aria-label="Seek to 0:22, Act on each coefficient">0:22</button>
+<div><strong>Act on each coefficient</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mrow><mi>n</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msub><mi>c</mi><mrow><mi>n</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_{n,\mathrm{out}}=H(jn\omega_0)c_{n,\mathrm{in}}</annotation></semantics></math></span></div>
+<p>In steady state a linear time invariant filter acts separately on each frequency. The output coefficient at harmonic n equals H evaluated at j n omega naught, times the input coefficient at that harmonic. Add the surviving tones to get the waveform. Add the squared magnitudes of the surviving complex coefficients to get the mean square.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Mean voltage">
+<h2><span>Mean voltage</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A voltage consists of a constant 2 V plus a cosine with a peak amplitude of 2 V. A filter passes the constant unchanged and halves the cosine amplitude.</p><img class="figure" src="../assets/figures/cp08.svg" alt="The input combines 2 V DC and a cosine of 2 V peak amplitude. The filter gain is one for DC and one half for the cosine." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) What is the mean output voltage?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 V</span></label>
+<template data-error="0">The filter halves only the cosine amplitude.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>3 V</span></label>
+<template data-error="1">Three volts is the new maximum. The cosine contributes zero to the mean.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>2 V</span></label>
+<template data-error="2">The constant survives unchanged. The cosine averages to zero over a full cycle.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which products have a nonzero average when you square the voltage?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Average each filtered component over a full period of the cosine.<div class="reviews"><a href="u08.html?at=28.24#slide-3">0:28 · Mean value</a>
+<a href="u08.html#topic-3">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>2 V</b>The constant survives unchanged. The cosine averages to zero over a full cycle.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 V</b> The constant survives unchanged. The cosine averages to zero over a full cycle.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-2">2) What fraction of the cosine’s original mean square remains?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>One half</span></label>
+<template data-error="0">Mean square depends on the square of the amplitude. What is half squared?</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>One quarter</span></label>
+<template data-error="1">A cosine’s mean square is half its peak amplitude squared. Halving the peak leaves one quarter of the original mean square.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>All of it</span></label>
+<template data-error="2">The cosine has zero mean, but its squared values have a positive average that depends on amplitude.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Write a sample of the original cosine as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> and track the filter gain through the squaring operation.<div class="reviews"><a href="u08.html?at=43.44#slide-5">0:43 · Change the filter</a>
+<a href="u08.html#topic-4">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>One quarter</b>A cosine’s mean square is half its peak amplitude squared. Halving the peak leaves one quarter of the original mean square.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>One quarter</b> A cosine’s mean square is half its peak amplitude squared. Halving the peak leaves one quarter of the original mean square.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Mean voltage</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A narrow positive pulse">
+<h2><span>A narrow positive pulse</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A periodic voltage is 4 V from 0 to 1 ms and zero from 1 to 4 ms. The same pattern repeats every 4 ms.</p><img class="figure" src="../assets/figures/cp08-2.svg" alt="4 V pulses lasting 1 ms start at 0, 4 and 8 ms." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) What is the DC term of this waveform?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 V</span></label>
+<template data-error="0">There is positive area and no negative area to cancel it.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>1 V</span></label>
+<template data-error="1">One quarter of the cycle is at 4 V. The average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4(1/4)=1</annotation></semantics></math></span> V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>2 V</span></label>
+<template data-error="2">Two volts is the RMS value, found by averaging the square first.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How much signed area is there in one period?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Find the fraction of one period spent at the upper level.<div class="reviews"><a href="u08.html?at=16.56#slide-1">0:16 · DC term</a>
+<a href="u08.html#topic-2">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>1 V</b>One quarter of the cycle is at 4 V. The average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4(1/4)=1</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1 V</b> One quarter of the cycle is at 4 V. The average is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">4(1/4)=1</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="4" data-tolerance="0.02">
+<fieldset><legend id="p-check-2-2">2) Shift the entire waveform to the right by 1 ms. What is its new mean square voltage?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">V²</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Find the area under the squared waveform over any complete period.<div class="reviews"><a href="u08.html?at=16.56#slide-1">0:16 · DC term</a>
+<a href="u08.html#topic-2">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>4 V²</b>A time shift preserves the duration at each level. The mean square is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4^2/4=4</annotation></semantics></math></span> V².</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 V²</b> A time shift preserves the duration at each level. The mean square is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">4^2/4=4</annotation></semantics></math></span> V².</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A narrow positive pulse</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A real signal through a filter">
+<h2><span>A real signal through a filter</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">The only nonzero complex Fourier coefficients are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c_0=1</annotation></semantics></math></span> V, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">c_1=2j</annotation></semantics></math></span> V and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mo>−</mo><mn>2</mn><mi>j</mi></mrow><annotation encoding="application/x-tex">c_{-1}=-2j</annotation></semantics></math></span> V. An ideal filter blocks DC and passes the other two coefficients unchanged.</p><img class="figure" src="../assets/figures/cp08-3.svg" alt="Lines at harmonic index minus one, zero and one have magnitudes 2, 1 and 2 respectively. The DC line is removed." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-3-1">1) What is the peak amplitude of the output sinusoid?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1 V</span></label>
+<template data-error="0">The 1 V coefficient is precisely the part rejected by the filter.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>2 V</span></label>
+<template data-error="1">Two volts is the magnitude of one coefficient in the pair.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>4 V</span></label>
+<template data-error="2">The sum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>=</mo><mo>−</mo><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2je^{j\omega_0 t}-2je^{-j\omega_0 t}=-4\sin(\omega_0t)</annotation></semantics></math></span>. The peak amplitude is 4 V.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How do the coefficients at opposite frequencies combine to give a real waveform?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Combine a conjugate pair before reading off a sinusoidal amplitude.<div class="reviews"><a href="u08.html?at=19.48#slide-pair">0:19 · The two directions</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>4 V</b>The sum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>=</mo><mo>−</mo><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2je^{j\omega_0 t}-2je^{-j\omega_0 t}=-4\sin(\omega_0t)</annotation></semantics></math></span>. The peak amplitude is 4 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 V</b> The sum is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>−</mo><mn>2</mn><mi>j</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi></mrow></msup><mo>=</mo><mo>−</mo><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2je^{j\omega_0 t}-2je^{-j\omega_0 t}=-4\sin(\omega_0t)</annotation></semantics></math></span>. The peak amplitude is 4 V.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="4" data-tolerance="0.02">
+<fieldset><legend id="p-check-3-2">2) What is the average power dissipated by this output across 2 Ω?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">W</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Use Parseval’s relation for the mean square and divide by resistance.<div class="reviews"><a href="u08.html?at=45.16#slide-pair">0:45 · Power from the coefficients</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>4 W</b>The surviving coefficients give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>2</mn><mi>j</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∣</mi><mo>−</mo><mn>2</mn><mi>j</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">|2j|^2+|-2j|^2=8</annotation></semantics></math></span> V². The power is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">8/2=4</annotation></semantics></math></span> W.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>4 W</b> The surviving coefficients give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mn>2</mn><mi>j</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>+</mo><mi mathvariant="normal">∣</mi><mo>−</mo><mn>2</mn><mi>j</mi><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">|2j|^2+|-2j|^2=8</annotation></semantics></math></span> V². The power is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">8/2=4</annotation></semantics></math></span> W.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A real signal through a filter</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="A pulse train through a low-pass filter">
+<h2><span>A pulse train through a low-pass filter</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-worked.mp4" poster="../assets/boards/u08-worked-start.webp" aria-label="A pulse train through a low-pass filter"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.980 --&gt; 00:00:03.663
+Our input is a train of pulses.
+
+00:00:03.663 --&gt; 00:00:06.952
+Each pulse is two volts high
+and one second wide.
+
+00:00:06.952 --&gt; 00:00:08.856
+One pulse is centered at zero.
+
+00:00:09.536 --&gt; 00:00:11.456
+The period is two seconds,
+
+00:00:11.456 --&gt; 00:00:15.696
+so the fundamental angular frequency
+is pi radians per second.
+
+00:00:16.376 --&gt; 00:00:19.576
+An ideal low pass filter
+passes only the constant
+
+00:00:19.576 --&gt; 00:00:22.776
+term and the first pair
+of harmonics, unchanged.
+
+00:00:22.776 --&gt; 00:00:24.856
+What waveform will we get?
+
+00:00:28.560 --&gt; 00:00:31.360
+Choose the period
+from minus one to one second.
+
+00:00:31.360 --&gt; 00:00:33.920
+The pulse occupies half that interval.
+
+00:00:34.440 --&gt; 00:00:37.080
+The mean c sub zero
+equals two times one
+
+00:00:37.080 --&gt; 00:00:39.480
+divided by two, or one volt.
+
+00:00:39.840 --&gt; 00:00:42.240
+The waveform is even about zero,
+
+00:00:42.240 --&gt; 00:00:45.840
+so the contributions to any
+sine coefficient cancel.
+
+00:00:45.840 --&gt; 00:00:48.640
+We only need the first
+cosine coefficient.
+
+00:00:52.000 --&gt; 00:00:56.720
+For a cosine coefficient
+we multiply by the matching cosine,
+
+00:00:56.720 --&gt; 00:01:00.560
+integrate over a period,
+and scale by two over the period.
+
+00:01:00.560 --&gt; 00:01:02.320
+Here that scale factor is one.
+
+00:01:02.920 --&gt; 00:01:05.240
+The signal vanishes
+outside the central
+
+00:01:05.240 --&gt; 00:01:07.080
+pulse in our chosen period.
+
+00:01:07.600 --&gt; 00:01:09.920
+So a one equals the integral
+
+00:01:09.920 --&gt; 00:01:13.040
+from negative one half
+to positive one half
+
+00:01:13.040 --&gt; 00:01:16.400
+of two cosine pi t, d t.
+
+00:01:20.160 --&gt; 00:01:25.200
+An antiderivative is two
+over pi times sine pi t.
+
+00:01:25.200 --&gt; 00:01:29.680
+The sine is one at the upper limit
+and negative one at the lower limit.
+
+00:01:30.280 --&gt; 00:01:35.560
+Then a one equals two over pi
+times one minus negative one,
+
+00:01:35.560 --&gt; 00:01:38.120
+which gives four over pi volts.
+
+00:01:41.508 --&gt; 00:01:43.764
+The positive and negative frequency
+
+00:01:43.764 --&gt; 00:01:47.617
+components of the first harmonic
+combine to give this one cosine.
+
+00:01:47.977 --&gt; 00:01:51.817
+Adding back the mean gives
+y of t equals one plus four
+
+00:01:51.817 --&gt; 00:01:55.337
+over pi times cosine pi t, in volts.
+
+00:01:55.697 --&gt; 00:01:58.443
+Notice that its peak
+is higher than two volts.
+
+00:01:58.443 --&gt; 00:02:02.647
+The higher harmonics that would
+flatten the pulse have been removed.
+</template>
+</div>
+<img class="board" src="../assets/boards/u08-worked-end.webp" width="960" height="720" alt="A pulse train through a low-pass filter" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="27830">
+<button class="seek" type="button" aria-label="Seek to 0:00, Keep just the first three lines">0:00</button>
+<div><strong>Keep just the first three lines</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>T</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle T=2\,\mathrm{s}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><mi>π</mi><mtext> </mtext><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">s</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega_0=\pi\,\mathrm{rad/s}</annotation></semantics></math></span></div>
+<p>Our input is a train of pulses. Each pulse is two volts high and one second wide. One pulse is centered at zero. The period is two seconds, so the fundamental angular frequency is pi radians per second. An ideal low pass filter passes only the constant term and the first pair of harmonics, unchanged. What waveform will we get?</p></div></li>
+<li data-ms="28480" data-stop="51190">
+<button class="seek" type="button" aria-label="Seek to 0:28, Begin with the average">0:28</button>
+<div><strong>Begin with the average</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_0=\frac{2\times1}{2}\,\mathrm{V}=1\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Choose the period from minus one to one second. The pulse occupies half that interval. The mean c sub zero equals two times one divided by two, or one volt. The waveform is even about zero, so the contributions to any sine coefficient cancel. We only need the first cosine coefficient.</p></div></li>
+<li data-ms="51840" data-stop="79270">
+<button class="seek" type="button" aria-label="Seek to 0:51, Integrate where the pulse is on">0:51</button>
+<div><strong>Integrate where the pulse is on</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mn>0.5</mn></mrow><mn>0.5</mn></msubsup><mtext>  </mtext><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a_1=\int_{-0.5}^{0.5}\;2\cos(\pi t)\,dt</annotation></semantics></math></span></div>
+<p>For a cosine coefficient we multiply by the matching cosine, integrate over a period, and scale by two over the period. Here that scale factor is one. The signal vanishes outside the central pulse in our chosen period. So a one equals the integral from negative one half to positive one half of two cosine pi t, d t.</p></div></li>
+<li data-ms="79920" data-stop="100670">
+<button class="seek" type="button" aria-label="Seek to 1:19, Evaluate the endpoints">1:19</button>
+<div><strong>Evaluate the endpoints</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mfrac><mn>2</mn><mi>π</mi></mfrac><mo stretchy="false">[</mo><mn>1</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mfrac><mn>4</mn><mi>π</mi></mfrac><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a_1=\frac{2}{\pi}[1-(-1)]\,\mathrm{V}=\frac{4}{\pi}\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>An antiderivative is two over pi times sine pi t. The sine is one at the upper limit and negative one at the lower limit. Then a one equals two over pi times one minus negative one, which gives four over pi volts.</p></div></li>
+<li data-ms="101320" data-stop="125830">
+<button class="seek" type="button" aria-label="Seek to 1:41, Rebuild the output">1:41</button>
+<div><strong>Rebuild the output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">[</mo><mn>1</mn><mo>+</mo><mfrac><mn>4</mn><mi>π</mi></mfrac><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\left[1+\frac4{\pi}\cos(\pi t)\right]\mathrm{V}</annotation></semantics></math></span></div>
+<p>The positive and negative frequency components of the first harmonic combine to give this one cosine. Adding back the mean gives y of t equals one plus four over pi times cosine pi t, in volts. Notice that its peak is higher than two volts. The higher harmonics that would flatten the pulse have been removed.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="What changes when a square wave moves up?">
+<h2><span>What changes when a square wave moves up?</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">A two-second periodic voltage is 5 V from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span> to 1 s and −1 V from 1 to 2 s. An ideal low-pass filter passes DC and the fundamental unchanged and rejects all higher harmonics.</p><img class="figure" src="../assets/figures/u08-question-guided.svg" alt="Over one period the voltage equals 5 V for one second and −1 V for the next second. The pattern repeats." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-1">1) What is the mean voltage?</legend>
+<label class="number"><input aria-labelledby="p-step-1 label-step-1" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-1">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Divide the signed area over the two intervals by the period.<div class="reviews"><a href="u08.html?at=16.56#slide-1">0:16 · DC term</a>
+<a href="u08.html#topic-2">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>2 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>5</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">[5(1)+(-1)(1)]/2=2</annotation></semantics></math></span> V. This is the constant term <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a_0/2</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>5</mn><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">[5(1)+(-1)(1)]/2=2</annotation></semantics></math></span> V. This is the constant term <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>0</mn></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">a_0/2</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-step-2">2) After subtracting the mean, which waveform remains?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\,\mathrm{sgn}(\sin\pi t)</annotation></semantics></math></span></span></label>
+<template data-error="0">The levels become +3 and −3. The sign of sine changes at each integer and is positive during the first second.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>cos</mi><mo>⁡</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\,\mathrm{sgn}(\cos\pi t)</annotation></semantics></math></span></span></label>
+<template data-error="1">A cosine would switch sign halfway through the first second.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6\,\mathrm{sgn}(\sin\pi t)</annotation></semantics></math></span></span></label>
+<template data-error="2">Six volts is the total swing. The amplitude is measured from the mean.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Check both the level difference from the mean and the instants where the sign changes.<div class="reviews"><a href="u08.html?at=0#slide-harmonics">0:00 · Symmetry and even harmonics</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\,\mathrm{sgn}(\sin\pi t)</annotation></semantics></math></span></b>The levels become +3 and −3. The sign of sine changes at each integer and is positive during the first second.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">g</mi><mi mathvariant="normal">n</mi></mrow><mo stretchy="false">(</mo><mi>sin</mi><mo>⁡</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\,\mathrm{sgn}(\sin\pi t)</annotation></semantics></math></span></b> The levels become +3 and −3. The sign of sine changes at each integer and is positive during the first second.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="3.819718634205488" data-tolerance="0.01909859317102744">
+<fieldset><legend id="p-step-3">3) What is the first sine coefficient of the centered waveform?</legend>
+<label class="number"><input aria-labelledby="p-step-3 label-step-3" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-3">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>The integral of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\sin(\pi t)</annotation></semantics></math></span> over the positive half-cycle is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">2/\pi</annotation></semantics></math></span>. Both halves contribute equally.<div class="reviews"><a href="u08.html?at=23.64#slide-coeff">0:23 · Pick out the fundamental</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>3.819719 V</b>The coefficient is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>T</mi><mo stretchy="false">)</mo><mtext> </mtext><mn>2</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">(2/T)\,2\,(3)(2/\pi)=12/\pi</annotation></semantics></math></span> V. Adding the constant back leaves this coefficient unchanged.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3.819719 V</b> The coefficient is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>T</mi><mo stretchy="false">)</mo><mtext> </mtext><mn>2</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mi mathvariant="normal">/</mi><mi>π</mi></mrow><annotation encoding="application/x-tex">(2/T)\,2\,(3)(2/\pi)=12/\pi</annotation></semantics></math></span> V. Adding the constant back leaves this coefficient unchanged.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="11.29512522224832" data-tolerance="0.0564756261112416">
+<fieldset><legend id="p-step-4">4) After filtering, what is the mean square voltage?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">V²</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Square the DC term and add half the square of the remaining sinusoidal amplitude.<div class="reviews"><a href="u08.html?at=21.24#slide-5">0:21 · Mean square</a>
+<a href="u08.html#topic-4">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>11.29513 V²</b>The DC and sinusoidal cross term averages to zero. The mean square is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>12</mn><mi mathvariant="normal">/</mi><mi>π</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>72</mn><mi mathvariant="normal">/</mi><msup><mi>π</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2^2+(12/\pi)^2/2=4+72/\pi^2</annotation></semantics></math></span>. This is below the input mean square of 13 V².</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>11.29513 V²</b> The DC and sinusoidal cross term averages to zero. The mean square is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mn>12</mn><mi mathvariant="normal">/</mi><mi>π</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>72</mn><mi mathvariant="normal">/</mi><msup><mi>π</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2^2+(12/\pi)^2/2=4+72/\pi^2</annotation></semantics></math></span>. This is below the input mean square of 13 V².</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="Recombining a filtered harmonic pair">
+<h2><span>Recombining a filtered harmonic pair</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="2.5" data-tolerance="0.01">
+<fieldset><legend id="p-try">A real periodic voltage has exponential Fourier coefficient c₂ = (−3 + 4j) V. A real LTI filter has H(j2ω₀) = −j/4. What is the peak amplitude of the second harmonic in the steady output?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>Each exponential coefficient accounts for one side of the spectrum. Include its conjugate partner when finding the real sinusoid’s amplitude.<div class="reviews"><a href="u08.html?at=19.48#slide-pair">0:19 · The two directions</a>
+<a href="u08.html#topic-1">Unit 8 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">What happens to the negative-frequency partner of the second harmonic? <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>2.5 V</b>The output coefficient has magnitude |−3 + 4j|/4 = 5/4 V. Combining the positive and negative harmonics gives a peak amplitude of 2 × 5/4 = 2.5 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2.5 V</b> The output coefficient has magnitude |−3 + 4j|/4 = 5/4 V. Combining the positive and negative harmonics gives a peak amplitude of 2 × 5/4 = 2.5 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>Recombining a filtered harmonic pair</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u09.html">Unit 9</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Build a periodic waveform one harmonic at a time">
+<h2><span>Build a periodic waveform one harmonic at a time</span></h2>
+<p>The constant coefficient sets the mean. The first harmonic repeats once in each period and the second repeats twice. Increase the number of terms and compare the approximation near a jump and between jumps.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>+</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>a</mi><mi>n</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{a_0}{2}+\sum_{n=1}^\infty\bigl[a_n\cos(n\omega_0 t)+b_n\sin(n\omega_0 t)\bigr]</annotation></semantics></math></span></div>
+
+<div data-demonstration="fourier"></div>
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Find the constant term from area">
+<h2><span>Find the constant term from area</span></h2>
+<p>A waveform that spends one quarter of each period at 4 V and the rest at 0 V has mean 1 V. In a trigonometric series with constant term a₀/2, this gives a₀ = 2 V. In the exponential series the constant coefficient is the mean itself.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_0=\frac{a_0}{2}=\frac1T\int_0^T x(t)\,\mathrm{d}t</annotation></semantics></math></span></div>
+
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Filter the harmonics separately">
+<h2><span>Filter the harmonics separately</span></h2>
+<p>Each exponential coefficient is multiplied by the response at its own angular frequency. A real signal has conjugate coefficients at positive and negative frequencies. The pair recombines into a real sinusoid.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mrow><mi>n</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></mrow></msub><mo>=</mo><mi>H</mi><mo stretchy="false">(</mo><mi>j</mi><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mo stretchy="false">)</mo><msub><mi>c</mi><mrow><mi>n</mi><mo separator="true">,</mo><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_{n,\mathrm{out}}=H(jn\omega_0)c_{n,\mathrm{in}}</annotation></semantics></math></span></div>
+<p class="example">An ideal unit-gain lowpass passing |ω| &lt; 5 rad/s sends 1 + 2 cos(3t) + cos(6t) to 1 + 2 cos(3t).</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Compute the mean from one period, locate the harmonics at multiples of ω₀, and apply the gain and phase to each surviving component. For average power, square the DC value. Each real sinusoid of peak amplitude A contributes A²/2 when the frequencies are distinct.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mfrac><mn>1</mn><mi>T</mi></mfrac><msubsup><mo>∫</mo><mn>0</mn><mi>T</mi></msubsup><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></munderover><mi mathvariant="normal">∣</mi><msub><mi>c</mi><mi>n</mi></msub><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=\frac1T\int_0^T |x(t)|^2\,\mathrm{d}t=\sum_{n=-\infty}^\infty |c_n|^2</annotation></semantics></math></span></div>
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overview-start.webp" alt=""></span><b>Mean value and the DC term</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-start.webp" alt=""></span><b>Filtering a bipolar square wave</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-coeff"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-coeff-start.webp" alt=""></span><b>First Fourier sine coefficient</b></a>
+<a href="#slide-harmonics"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-harmonics-start.webp" alt=""></span><b>Symmetry and even harmonics</b></a>
+<a href="#slide-pair"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-pair-start.webp" alt=""></span><b>Complex Fourier coefficients</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-summary-start.webp" alt=""></span><b>Mean-square output voltage</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Mean voltage</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A narrow positive pulse</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A real signal through a filter</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>A pulse train through a low-pass filter</b></a>
+<a href="#guided"><span>Guided Practice</span><b>What changes when a square wave moves up?</b></a>
+<a href="#challenge"><span>Problem 1</span><b>Recombining a filtered harmonic pair</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

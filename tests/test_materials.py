@@ -1,5 +1,7 @@
 """Authoring tests use only temporary, invented teaching material."""
 
+import json
+import re
 import unittest
 from argparse import Namespace
 from pathlib import Path
@@ -8,8 +10,9 @@ from zipfile import ZipFile
 
 from courseflow import materials
 from courseflow.__main__ import run
+from courseflow.build import compile_course
 from courseflow.catalog import read_course
-from courseflow.common import PACKAGE, Problem, load, write_json
+from courseflow.common import PACKAGE, Problem, digest, load, write_json
 from courseflow.templates import board_lesson, import_table
 from courseflow.timeline import produce
 from courseflow.voice import Narrator
@@ -121,7 +124,7 @@ class Materials(unittest.TestCase):
         self.assertEqual((result["issues"], result["passages"]), (1, 1))
         self.assertEqual(next((self.cache / "chunks").glob("*.txt")).read_text(), "Count pieces.")
 
-    def test_coverage_invalidates(self):
+    def approve_starter(self):
         (self.raw / "work.md").write_text("Count a turn.")
         materials.index(self.raw, self.cache)
         materials.source_map(self.project, self.cache, start=True)
@@ -135,14 +138,149 @@ class Materials(unittest.TestCase):
             check["evidence"] = "Independent tile count."
         write_json(path, review)
         self.assertFalse(materials.source_map(self.project, self.cache)["issues"])
+        return review
+
+    def test_coverage_invalidates(self):
+        review = self.approve_starter()
         old = self.project / "activities" / "order.json"
         data = load(old)
+        # Unaffected records keep their prior signatures.
+        slide = data["slides"][0]
+        self.assertEqual(review["reviewed_slides"]["order/mirror"], digest(slide))
+        bare = load(self.project / "activities" / "strips.json")["slides"][0]
+        self.assertEqual(
+            review["checks"]["strips/apart/spare"]["sha256"], digest(bare["parts"][0])
+        )
         data["slides"][0]["parts"][0]["fields"][0]["key"] = 33
         write_json(old, data)
         self.assertEqual(len(materials.source_map(self.project, self.cache)["issues"]), 2)
         (self.raw / "work.md").write_text("Change the run.")
         materials.index(self.raw, self.cache)
         self.assertGreater(len(materials.source_map(self.project, self.cache)["issues"]), 2)
+
+    def test_key_depends_on_shared_givens_after_slide_review(self):
+        review = self.approve_starter()
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        stem = activity["slides"][0]["body"]
+        stem[0] = stem[0].replace("eight tiles", "nine tiles")
+        write_json(path, activity)
+        slides, _ = materials.review_signatures(read_course(self.project))
+        review["reviewed_slides"]["order/mirror"] = slides["order/mirror"]
+        write_json(self.cache / "coverage.json", review)
+        self.assertEqual(
+            materials.source_map(self.project, self.cache)["issues"],
+            ["Check key and givens for order/mirror/purchase"],
+        )
+
+    def test_layer_order_changes_slide_key_and_saved_work(self):
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        activity["slides"][0]["scene"] = {
+            "alt": "The top edge spans eight tiles.",
+            "items": {
+                "tile": {"type": "box", "at": [200, 80], "size": [200, 80], "fill": "sky"},
+                "label": {"type": "text", "at": [300, 120], "text": "8 tiles"},
+            },
+        }
+        path.write_text(json.dumps(activity), encoding="utf-8")
+        self.approve_starter()
+
+        def revisions():
+            site = self.base / "site"
+            compile_course(self.project, site, strict=True)
+            page = (site / "pages" / "order.html").read_text(encoding="utf-8")
+            return re.findall('data-version="([^"]+)"', page)
+
+        before = revisions()
+        self.assertEqual(len(before), 2)
+        # Sorting moves the label behind its opaque tile. Also exercise a timed board.
+        path.write_text(json.dumps(activity, sort_keys=True), encoding="utf-8")
+        film = self.project / "activities" / "border.json"
+        film.write_text(json.dumps(load(film), sort_keys=True), encoding="utf-8")
+        self.assertEqual(
+            set(materials.source_map(self.project, self.cache)["issues"]),
+            {
+                "Review edited slide border/turn",
+                "Review edited slide order/mirror",
+                "Check key and givens for order/mirror/purchase",
+            },
+        )
+        after = revisions()
+        self.assertEqual(len(after), 2)
+        self.assertTrue(all(a != b for a, b in zip(before, after)))
+
+    def test_coverage_tracks_shared_and_part_figures(self):
+        catalog = self.project / "course.json"
+        course = load(catalog)
+        figures = course["figures"] = {}
+        for name in ("frame", "inset", "prompt", "answer", "sketch", "unused"):
+            # Coverage checks source bytes without decoding or rendering an image.
+            (self.project / f"{name}.png").write_bytes(b"original")
+            figures[name] = {
+                "file": f"{name}.png",
+                "alt": f"Tiles in the {name}",
+                "rights": "owned",
+                "credit": "Mosaic workshop",
+            }
+        write_json(catalog, course)
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        slide = activity["slides"][0]
+        slide["figure"] = "frame"
+        slide["scene"] = {
+            "alt": "A detail of one corner",
+            "items": {
+                "corner": {"type": "image", "at": [0, 0], "size": [120, 120], "figure": "inset"}
+            },
+        }
+        slide["parts"][0].update(figure="prompt", solutionFigure="answer")
+        slide["parts"][1]["figure"] = "sketch"
+        slide["parts"].append(
+            {
+                "id": "width",
+                "prompt": "How many tiles span the top edge?",
+                "fields": [{"id": "tiles", "label": "Tiles", "type": "number", "key": 8}],
+                "solution": "The width of the frame is eight tiles.",
+            }
+        )
+        write_json(path, activity)
+        self.approve_starter()
+
+        def issues():
+            return set(materials.source_map(self.project, self.cache)["issues"])
+
+        slide_only = {"Review edited slide order/mirror"}
+        purchase = slide_only | {"Check key and givens for order/mirror/purchase"}
+        both = purchase | {"Check key and givens for order/mirror/width"}
+        for name, expected in (
+            ("frame", both),
+            ("inset", both),
+            ("prompt", purchase),
+            ("answer", purchase),
+            ("sketch", slide_only),
+            ("unused", set()),
+        ):
+            with self.subTest(figure=name):
+                image = self.project / figures[name]["file"]
+                image.write_bytes(b"modified")
+                self.assertEqual(issues(), expected)
+                image.write_bytes(b"original")
+
+        for prop, value in (
+            ("alt", "A second arrangement"),
+            ("credit", "Tile designers"),
+            ("rights", "licensed"),
+            ("file", "unused.png"),
+        ):
+            with self.subTest(property=prop):
+                original = figures["answer"][prop]
+                figures["answer"][prop] = value
+                write_json(catalog, course)
+                self.assertEqual(issues(), purchase)
+                figures["answer"][prop] = original
+        write_json(catalog, course)
+        self.assertFalse(issues())
 
     def test_private_boundaries(self):
         (self.raw / "outside.md").symlink_to(self.project / "course.json")

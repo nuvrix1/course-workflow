@@ -1,0 +1,77 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.882
+These two production runs
+have the same underlying flaw rate.
+
+00:00:04.882 --> 00:00:07.297
+One inspector averages four tiles.
+
+00:00:07.297 --> 00:00:09.050
+Another averages sixteen.
+
+00:00:09.050 --> 00:00:13.976
+If the tiles are independent,
+which average should fluctuate more?
+
+00:00:19.550 --> 00:00:21.749
+The shorter run varies more.
+
+00:00:21.749 --> 00:00:26.495
+In both runs each count has the same
+mean and finite variance.
+
+00:00:26.495 --> 00:00:29.984
+Averaging keeps the mean,
+while independent fluctuations
+
+00:00:29.984 --> 00:00:32.487
+tend to offset one another.
+
+00:00:35.050 --> 00:00:37.003
+The variance of the average
+
+00:00:37.003 --> 00:00:38.848
+is n times sigma squared
+
+00:00:38.848 --> 00:00:40.606
+divided by n squared.
+
+00:00:40.606 --> 00:00:43.771
+Independent variances add,
+and dividing the sum
+
+00:00:43.771 --> 00:00:46.231
+by n squares that divisor. The
+
+00:00:46.231 --> 00:00:49.067
+result is sigma squared over n.
+
+00:00:51.600 --> 00:00:53.979
+Fix a positive tolerance epsilon.
+
+00:00:53.979 --> 00:00:58.659
+The probability that the average
+differs from the mean by at least
+
+00:00:58.659 --> 00:01:00.981
+epsilon is at most sigma squared
+
+00:01:00.981 --> 00:01:04.996
+divided by the product of n
+and epsilon squared.
+
+00:01:07.550 --> 00:01:09.545
+This bound tends to zero,
+
+00:01:09.545 --> 00:01:12.815
+giving the weak law
+of large numbers here.
+
+00:01:12.815 --> 00:01:16.661
+Quadrupling the sample size
+halves the standard deviation.
+
+00:01:16.661 --> 00:01:21.225
+Copying the same reading four
+times gives no such benefit.

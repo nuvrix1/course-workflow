@@ -1,0 +1,117 @@
+{
+  "title": "From a follower to a gain stage",
+  "solve": 1,
+  "slides": [
+    {
+      "kind": "film",
+      "id": "divider",
+      "title": "A divider in the feedback path",
+      "scene": {
+        "alt": "The sensor drives the plus input. A wire from the output to the minus input gives way to a divider with 6 kΩ to the output and 2 kΩ to ground. A meter later connects from the output to ground.",
+        "start": ["sensor","input","amp","plus","minus","lead","node","wire"],
+        "items": {
+          "sensor": {"type": "text", "at": [88, 74], "text": "0.5 V", "bold": true},
+          "input": {"type": "line", "at": [151, 74], "to": [323, 74]},
+          "amp": {"type": "area", "points": [[323, 22], [523, 124], [323, 226]], "fill": "sky"},
+          "plus": {"type": "text", "at": [356, 74], "text": "+"},
+          "minus": {"type": "text", "at": [356, 174], "text": "−"},
+          "lead": {"type": "line", "at": [523, 124], "to": [639, 124]},
+          "node": {"type": "circle", "at": [639, 124]},
+          "wire": {"type": "path", "points": [[639, 124], [639, 284], [241, 284], [241, 174], [323, 174]], "color": "green"},
+          "top": {"type": "path", "points": [[639, 124], [639, 284], [533, 284], [523, 264], [503, 304], [483, 264], [463, 304], [443, 264], [423, 304], [413, 284], [241, 284]], "color": "green"},
+          "tap": {"type": "line", "at": [241, 284], "to": [241, 174], "color": "green"},
+          "sense": {"type": "line", "at": [241, 174], "to": [323, 174], "color": "green"},
+          "joint": {"type": "circle", "at": [241, 284], "color": "green"},
+          "bottom": {"type": "path", "points": [[241, 284], [241, 306], [221, 316], [261, 331], [221, 346], [261, 361], [221, 376], [241, 386], [241, 406]], "color": "green"},
+          "ground": {"type": "path", "points": [[241, 406], [221, 406], [241, 426], [261, 406], [241, 406]]},
+          "rf": {"type": "text", "at": [472, 339], "text": "6 kΩ", "color": "green"},
+          "rg": {"type": "text", "at": [144, 346], "text": "2 kΩ", "color": "green"},
+          "ratio": {"type": "math", "at": [480, 469], "text": "V_-=V_o \\times \\frac{2}{6+2}", "size": 36},
+          "port": {"type": "text", "at": [149, 175], "text": "0.5 V", "color": "green", "bold": true},
+          "gain": {"type": "math", "at": [480, 544], "text": "V_o = 4 \\times 0.5 \\text{ V}", "size": 36},
+          "value": {"type": "text", "at": [638, 66], "text": "2 V", "bold": true},
+          "meter": {"type": "path", "points": [[639, 124], [837, 124], [837, 215], [817, 225], [857, 245], [817, 265], [857, 285], [817, 305], [837, 315], [837, 406]], "color": "blue"},
+          "return": {"type": "path", "points": [[837, 406], [817, 406], [837, 426], [857, 406], [837, 406]]},
+          "load": {"type": "text", "at": [835, 66], "text": "4 kΩ", "color": "blue"},
+          "to-load": {"type": "arrow", "at": [674, 151], "to": [796, 151], "color": "blue"},
+          "to-divider": {"type": "arrow", "at": [607, 252], "to": [515, 252], "color": "green"},
+          "branch": {"type": "math", "at": [251, 473], "text": "I_d=\\frac{2}{6+2}\\text{ mA}", "color": "green", "size": 34},
+          "load-current": {"type": "math", "at": [720, 473], "text": "I_m=\\frac{2}{4}\\text{ mA}", "color": "blue", "size": 34},
+          "sum": {"type": "math", "at": [560, 544], "anchor": "end", "text": "I_o=(0.25+0.5)\\text{ mA}", "size": 36},
+          "total": {"type": "math", "at": [575, 544], "anchor": "start", "text": "=0.75\\text{ mA}", "size": 36}
+        }
+      },
+      "cues": [
+        {
+          "id": "change",
+          "label": "Changing the return path",
+          "say": "The sensor now gives half a volt. The follower returns its entire output to the minus input. Replace the wire with a divider. Six kilohms connect the output to the minus input. Two kilohms connect that input to ground. Will the output rise or fall?",
+          "events": [
+            {"at": "Replace", "hide": ["wire"], "show": ["top", "tap", "sense", "joint", "bottom", "ground"]},
+            {"at": "Six", "show": ["rf"]},
+            {"at": "Two", "show": ["rg"]}
+          ],
+          "predict": true
+        },
+        {
+          "id": "fraction",
+          "label": "The fraction returned",
+          "say": "Neither amplifier input draws current. The voltage at the minus input is the output times two divided by the sum of six and two. Only a quarter of the output comes back.",
+          "events": [{"at": "output times", "show": ["ratio"]}]
+        },
+        {
+          "id": "balance",
+          "label": "Matching the input voltages",
+          "say": "Assume the amplifier can operate in its linear range. Negative feedback brings the minus input to half a volt. The output must be four times that voltage. It rises to two volts.",
+          "events": [
+            {"at": "half a volt", "show": ["port"]},
+            {"at": "four times", "show": ["gain"], "answer": true},
+            {"at": "two volts", "show": ["value"], "answer": true}
+          ]
+        },
+        {
+          "id": "branches",
+          "label": "Two paths to ground",
+          "say": "Connect a four kilohm meter across the output. The meter needs half a milliamp. The divider also draws current. Two volts across eight kilohms gives a quarter of a milliamp.",
+          "events": [
+            {"at": "Connect", "hide": ["ratio", "gain"], "show": ["meter", "return", "load"]},
+            {"at": "meter needs", "show": ["to-load", "load-current"]},
+            {"at": "divider", "show": ["to-divider", "branch"]}
+          ]
+        },
+        {
+          "id": "total",
+          "label": "Checking the output current",
+          "say": "Add the two branch currents. The amplifier must supply point seven five milliamps to hold that voltage. If its current limit is lower, the two input voltages can no longer match.",
+          "events": [
+            {"at": "Add", "show": ["sum"]},
+            {"at": "point seven", "show": ["total"], "answer": true}
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "load",
+      "title": "A meter with higher resistance",
+      "parts": [{
+        "id": "change-load",
+        "prompt": "Keep the same divider and replace the 4 kΩ meter with an 8 kΩ meter. The output stays at 2 V. How much current must the amplifier now supply?",
+        "fields": [{
+          "id": "current",
+          "type": "choice",
+          "label": "Total output current",
+          "choices": {"one": "0.25 mA", "both": "0.50 mA", "same": "0.75 mA"},
+          "key": "both",
+          "errors": {
+            "one": "That is the current in one branch. Trace the other path to ground.",
+            "same": "The divider still sees 2 V. What does doubling the meter resistance do to its branch current?"
+          }
+        }],
+        "hint": "Find the resistance of each path from output to ground.",
+        "review": [{"label": "Trace both paths", "target": "gain/divider/branches"}],
+        "solution": "The meter and the series divider each present 8 kΩ. Each takes 0.25 mA, so the output supplies 0.50 mA."
+      }]
+    }
+  ]
+}

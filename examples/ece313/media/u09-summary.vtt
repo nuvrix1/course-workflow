@@ -1,0 +1,191 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.744
+Back at the desk,
+the service time is fifteen minutes.
+
+00:00:04.744 --> 00:00:06.538
+Measure time in hours.
+
+00:00:06.538 --> 00:00:10.885
+The later customer waits when
+the gap between the two arrivals
+
+00:00:10.885 --> 00:00:14.279
+is less than one quarter of an hour.
+
+00:00:17.050 --> 00:00:20.806
+Call the earlier time X
+and the later time Y.
+
+00:00:20.806 --> 00:00:22.390
+We folded the original
+
+00:00:22.390 --> 00:00:24.220
+square onto a triangle.
+
+00:00:24.220 --> 00:00:28.091
+Why do we need density
+two in that triangle?
+
+00:00:34.150 --> 00:00:37.861
+Two original orders lead
+to the same sorted pair.
+
+00:00:37.861 --> 00:00:40.405
+To find the probability of waiting,
+
+00:00:40.405 --> 00:00:44.044
+we could double the area
+close to the diagonal.
+
+00:00:44.044 --> 00:00:46.186
+Would it be easier to start
+
+00:00:46.186 --> 00:00:49.166
+with the region where nobody waits?
+
+00:00:55.200 --> 00:00:58.326
+The region with no wait is a triangle.
+
+00:00:58.326 --> 00:01:02.487
+It's above the line where y
+exceeds x by a quarter.
+
+00:01:02.487 --> 00:01:05.829
+Its base and height
+are each three quarters.
+
+00:01:05.829 --> 00:01:07.341
+Twice its area gives
+
+00:01:07.341 --> 00:01:09.081
+nine sixteenths.
+
+00:01:11.650 --> 00:01:13.378
+The probability of waiting
+
+00:01:13.378 --> 00:01:14.839
+is the complement.
+
+00:01:14.839 --> 00:01:18.064
+Subtract nine sixteenths from one.
+That leaves
+
+00:01:18.064 --> 00:01:20.593
+seven sixteenths, just under half.
+
+00:01:20.593 --> 00:01:23.377
+Let's check it
+by changing coordinates.
+
+00:01:23.377 --> 00:01:26.591
+Record the sum S and the gap G.
+
+00:01:29.350 --> 00:01:30.934
+The three corners move
+
+00:01:30.934 --> 00:01:32.584
+to a new triangle.
+
+00:01:32.584 --> 00:01:34.342
+The origin stays put.
+
+00:01:34.342 --> 00:01:38.467
+Two arrivals at the end
+give sum two and gap zero.
+
+00:01:38.467 --> 00:01:42.968
+Opposite ends of the hour
+give sum one and gap one.
+
+00:01:45.700 --> 00:01:50.074
+The transformation doubles area,
+so the new density is one.
+
+00:01:50.074 --> 00:01:51.781
+At a fixed gap g,
+
+00:01:51.781 --> 00:01:55.437
+the sum ranges from g
+up to two minus g.
+
+00:01:55.437 --> 00:01:58.859
+The width gives
+the density of the gap.
+
+00:02:01.600 --> 00:02:03.693
+Integrate that density from zero
+
+00:02:03.693 --> 00:02:05.126
+to one quarter.
+
+00:02:05.126 --> 00:02:08.483
+Twice g minus g squared
+at the upper endpoint
+
+00:02:08.483 --> 00:02:11.605
+is one half
+minus one sixteenth. We get
+
+00:02:11.605 --> 00:02:13.586
+seven sixteenths again.
+
+00:02:16.350 --> 00:02:19.728
+Look at the center
+of every horizontal slice.
+
+00:02:19.728 --> 00:02:24.222
+Pair any sum below one
+with a sum equally far above it.
+
+00:02:24.222 --> 00:02:28.491
+The two points have the same
+gap and the same density.
+
+00:02:28.491 --> 00:02:30.402
+The mean sum is one.
+
+00:02:30.402 --> 00:02:31.807
+In the covariance,
+
+00:02:31.807 --> 00:02:34.494
+subtract one from the sum and multiply
+
+00:02:34.494 --> 00:02:36.810
+by the gap minus its mean.
+
+00:02:36.810 --> 00:02:40.413
+The gap factor is identical
+at the two points.
+
+00:02:40.413 --> 00:02:43.161
+The centered sums have opposite signs.
+
+00:02:43.161 --> 00:02:44.622
+Each pair cancels.
+
+00:02:44.622 --> 00:02:47.890
+Zero covariance follows
+from that symmetry.
+
+00:02:50.650 --> 00:02:53.500
+Yet if the gap is almost an hour,
+
+00:02:53.500 --> 00:02:56.525
+what can you say about the sum?
+
+00:03:02.550 --> 00:03:05.055
+It has to be close to one.
+
+00:03:05.055 --> 00:03:08.547
+At smaller gaps,
+many more sums are possible.
+
+00:03:08.547 --> 00:03:11.454
+The shape of the support
+reveals dependence
+
+00:03:11.454 --> 00:03:14.578
+that the covariance
+alone can't detect.

@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.887 --> 00:00:02.893
+Why did the gap between the source
+
+00:00:02.893 --> 00:00:05.401
+and the capacitor
+shrink exponentially?
+
+00:00:05.401 --> 00:00:09.664
+Keep our eight volt source connected
+and call the capacitor voltage v.
+
+00:00:10.024 --> 00:00:14.024
+Follow the loop in the direction
+of the current. Measured in volts,
+
+00:00:14.024 --> 00:00:18.904
+the gap eight minus v
+equals the resistor drop, i times R.
+
+00:00:19.584 --> 00:00:22.064
+That same current
+charges the capacitor.
+
+00:00:22.064 --> 00:00:24.624
+Its current i equals C
+times the derivative
+
+00:00:24.624 --> 00:00:26.384
+of v with respect to time.
+
+00:00:30.000 --> 00:00:34.240
+Combining those equations
+tells us how fast v increases.
+
+00:00:34.240 --> 00:00:36.800
+Divide the voltage gap by R times C.
+
+00:00:37.160 --> 00:00:40.440
+But we want to know how
+fast the gap itself changes.
+
+00:00:40.440 --> 00:00:42.600
+Call that gap g.
+
+00:00:42.600 --> 00:00:44.600
+It equals eight minus v.
+
+00:00:45.144 --> 00:00:47.534
+The source stays at eight volts.
+
+00:00:47.534 --> 00:00:51.302
+Each volt the capacitor gains
+takes one volt away from the gap.
+
+00:00:51.822 --> 00:00:54.062
+That accounts for the minus sign.
+
+00:00:54.062 --> 00:00:56.622
+The derivative of g
+with respect to time
+
+00:00:56.622 --> 00:01:00.062
+equals negative g
+divided by the product R C.
+
+00:01:04.160 --> 00:01:07.653
+Which function has a slope
+proportional to its own value?
+
+00:01:10.640 --> 00:01:12.120
+An exponential.
+
+00:01:12.520 --> 00:01:14.760
+The capacitor starts at two volts.
+
+00:01:14.760 --> 00:01:17.560
+So g of zero is eight minus two,
+
+00:01:17.560 --> 00:01:19.400
+or six volts.
+
+00:01:20.133 --> 00:01:23.395
+Try g of t equal to six
+times e to the power
+
+00:01:23.395 --> 00:01:26.285
+negative t divided by R C.
+
+00:01:26.725 --> 00:01:31.045
+Differentiating brings down
+a factor of negative one over R C.
+
+00:01:31.045 --> 00:01:33.445
+That gives exactly the slope we need.
+
+00:01:37.541 --> 00:01:40.148
+Subtract the gap
+from the source voltage.
+
+00:01:40.148 --> 00:01:43.102
+For time t greater than
+or equal to zero,
+
+00:01:43.102 --> 00:01:46.664
+v of t equals eight minus six
+times e to the power
+
+00:01:46.664 --> 00:01:49.184
+negative t divided by R C.
+
+00:01:49.825 --> 00:01:51.795
+At zero we get two volts.
+
+00:01:51.795 --> 00:01:54.609
+Far to the right
+we approach eight volts.
+
+00:01:55.324 --> 00:01:57.366
+And the shrinking gap on the graph
+
+00:01:57.366 --> 00:02:00.119
+is just the voltage
+across the resistor.

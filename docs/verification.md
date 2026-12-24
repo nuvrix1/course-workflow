@@ -2,6 +2,12 @@
 
 Use a fresh checkout. Run commands from its root, with work and output in sibling directories. The standard library handles the build, core tests, clean reproduction and scale tests. Python 3.10 or newer with SQLite is required. Use a recent browser with JavaScript, native MathML and SVG for the full player.
 
+## Automated checks
+
+The [Course checks workflow](../.github/workflows/checks.yml) runs on pull requests and pushes to `main`. The job checks the reviewed paths and course hashes, reproduces a fresh course from the source ZIP, runs the Python and JavaScript tests, and checks both complete sites with FFprobe. It builds the Python distributions in a temporary directory, creates both engineering projects from the checkout templates and tests the installed CLI on those projects and the demo. The workflow has read-only repository access and publishes no files.
+
+A parallel job installs Playwright and its headless Chromium build. It tests both pilots over loopback and walks through the two complete editions from local files and over HTTP. To repeat these checks locally, use the commands below. No voice assets or npm install are needed for the silent builds. Review content and permissions separately before sharing.
+
 ## Check the compiler
 
 ```sh
@@ -23,6 +29,18 @@ For an authored course, start with `lint` and [source reconciliation](production
 
 The builder checks the site before replacing an earlier edition. The separate `check` command reopens all files without using the cache. It checks hashes, links, fragments, media paths, slide and print identities, caption copies, timeline ordering and PCM duration. In a strict build a pacing or narration warning stops publication. Review the actual result in addition to running the checks.
 
+## Verify the engineering examples
+
+The [walkthrough](../examples/README.md) builds both small projects with the toolkit. The Python tests check the two builds, timing, answer values, credit notices and reuse of unchanged output. They also [recalculate the final challenges](../tests/test_challenges.py) in both complete editions using a separate set of formulas. If you change a problem, check the new givens and update its calculation independently. Run the full editions’ site checkers from the checkout root.
+
+```sh
+python -B examples/ece210/source/check.py --media
+python -B examples/ece313/source/check.py --media
+node --test examples/ece210/source/test_numbers.cjs examples/ece313/source/test_numbers.cjs examples/ece313/source/test_experiments.cjs
+```
+
+Use Python 3.11 or later with FFprobe for these checks. Omit `--media` to skip stream inspection. For the separate browser walkthroughs, follow the [ECE 210](../examples/ece210/README.md) and [ECE 313](../examples/ece313/README.md) instructions from each edition's own folder.
+
 ## Exercise the browser
 
 Install the optional test tools and engines once. A hosted Linux test runner may need additional browser libraries.
@@ -33,6 +51,18 @@ python -m playwright install chromium firefox webkit
 python -B tools/browser_check.py ../rehearsal --http
 python -B tools/learner_check.py ../rehearsal --silent
 ```
+
+To try the [engineering pilot walkthrough](../tools/pilot_check.py), build fresh sites from the supplied examples. The script opens each site with its own loopback server and isolated browser context. It checks that a paused prediction shows the question while withholding the answer, then tries a wrong choice, follows a timed hint, returns to the saved draft and checks both attempts after a reload. It also tests the ECE 210 source polarity and gain experiment and the ECE 313 packet probabilities.
+
+```sh
+python -B -m courseflow build examples/pilots/ece210 ../sensor --strict
+python -B -m courseflow build examples/pilots/ece313 ../lamps --strict
+python -B tools/pilot_check.py ../sensor ../lamps
+python -B examples/ece210/source/browser_test.py
+python -B examples/ece313/source/browser_test.py
+```
+
+The pilot script accepts `--engine firefox` or `--engine webkit`. The complete editions use `--browser` and accept `--fallback` when testing the transcript in a browser without H.264 playback.
 
 Use the voiced edition for final acceptance. Build from a [reading pack or local speech model](narration.md). Repeat the following with `--engine firefox` and `--engine webkit`.
 
@@ -85,7 +115,9 @@ python -B -m courseflow check ../basin
 python -B -m courseflow pack ../basin ../demo.zip
 ```
 
-1. Read the [privacy and license review](rights.md). Review all changes, including examples, comments, IDs, file paths and permissions to distribute. Use only reviewed text files. Keep private records, generated media, models and credentials out of the checkout.
-2. Maintain explicit entries for reviewed files in `.gitignore`. The source packer uses this allowlist, checks text and local documentation links, normalizes ZIP metadata and verifies each member after writing. Strict mode flags unlisted workspace files, including build and interpreter caches. Run it in a clean checkout. Generate wheels in a disposable copy.
+1. Read the [privacy and license review](rights.md). Review all changes, including examples, comments, IDs, file paths and permissions to distribute. Keep private records, new build output, models and credentials outside the checkout.
+2. Maintain explicit entries for reviewed files in [the root list](../.gitignore) and for the two complete web editions in [the course list](../examples/.gitignore). The source ZIP includes both editions. The packer checks text and local documentation links. It accepts binary files only in the pinned editions and checks each edition's complete set of paths and file hashes against its approved digest. It normalizes ZIP metadata and verifies each member after writing. Strict mode flags unlisted workspace files, including build and interpreter caches. Run it in a clean checkout. Generate wheels in a disposable copy.
 3. Keep the source archive separate from the optional synthetic reading pack and the playable site. Inspect every archive, including licenses, metadata and visible content. A real course site or reading pack may contain protected material even when the source toolkit is safe to distribute.
 4. Test from the archive on a fresh path. Compare an offline `--takes` build to the approved site. Check the package hashes again after moving them. The commands here perform no publication.
+
+The [root attributes](../.gitattributes) keep toolkit text in LF format across platforms. The [edition rules](../examples/.gitattributes) preserve each reviewed file byte for byte. The Python wheel and source distribution contain the CLI, player and small built-in templates. Use the complete repository ZIP or a clone for the engineering examples and checkout tests.

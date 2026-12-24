@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:02.420
+At a particular time t,
+
+00:00:02.420 --> 00:00:05.920
+the convolution is the integral
+from minus infinity to infinity
+
+00:00:05.920 --> 00:00:10.400
+of x of tau times h of t
+minus tau, d tau.
+
+00:00:11.000 --> 00:00:14.120
+Reflect the impulse response,
+shift it to t,
+
+00:00:14.120 --> 00:00:16.360
+and look where both
+factors are nonzero.
+
+00:00:17.120 --> 00:00:20.000
+The output is the signed
+area of their product,
+
+00:00:20.000 --> 00:00:22.880
+so the positive and negative pieces
+can cancel.
+
+00:00:26.427 --> 00:00:28.162
+To get the entire graph,
+
+00:00:28.162 --> 00:00:32.239
+mark the times when an edge
+reaches a corner or a jump.
+
+00:00:32.684 --> 00:00:36.493
+Between those times use a single
+set of integration limits.
+
+00:00:36.493 --> 00:00:39.455
+Check the neighboring answers
+where the pieces meet.
+
+00:00:40.055 --> 00:00:43.975
+For the unit step the only
+moving limit is the upper one.
+
+00:00:43.975 --> 00:00:46.855
+We keep all the area
+accumulated so far.

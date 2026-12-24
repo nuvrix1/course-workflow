@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:03.691
+The lab flags a group
+if at least forty
+
+00:00:03.691 --> 00:00:07.213
+of sixty four independent
+scores exceed one half.
+
+00:00:07.213 --> 00:00:10.814
+Which original readings
+give those high scores?
+
+00:00:16.850 --> 00:00:19.679
+A half lies above the flat portion.
+
+00:00:19.679 --> 00:00:22.769
+There the score is X divided by four.
+
+00:00:22.769 --> 00:00:24.680
+We want X above two.
+
+00:00:24.680 --> 00:00:26.854
+The interval from two to four
+
+00:00:26.854 --> 00:00:28.287
+has length two.
+
+00:00:28.287 --> 00:00:31.073
+Multiply by the density, one quarter.
+
+00:00:31.073 --> 00:00:33.351
+Half the readings qualify.
+
+00:00:36.100 --> 00:00:39.469
+Each decision uses a separate
+independent reading.
+
+00:00:39.469 --> 00:00:42.043
+Their total
+has a binomial distribution
+
+00:00:42.043 --> 00:00:46.006
+with sixty four trials
+and success probability one half.
+
+00:00:46.006 --> 00:00:49.333
+The mean is sixty four
+times one half, or
+
+00:00:49.333 --> 00:00:52.594
+thirty two.
+Multiply by the failure probability
+
+00:00:52.594 --> 00:00:55.018
+to get a variance of sixteen.
+
+00:00:55.018 --> 00:00:56.710
+The standard deviation is
+
+00:00:56.710 --> 00:00:58.420
+four.
+
+00:01:00.400 --> 00:01:04.597
+Think of a bar for every
+count that raises the flag.
+
+00:01:04.597 --> 00:01:07.657
+Where should we start
+the Gaussian area if
+
+00:01:07.657 --> 00:01:11.681
+we want to include all
+of the bar at forty?
+
+00:01:17.750 --> 00:01:20.471
+Start at thirty nine and a half.
+
+00:01:20.471 --> 00:01:23.444
+Subtract thirty two
+and divide by four.
+
+00:01:23.444 --> 00:01:27.146
+That's one point eight seven five
+standard deviations.
+
+00:01:27.146 --> 00:01:28.955
+The upper tail is about
+
+00:01:28.955 --> 00:01:31.566
+three point zero four percent.
+
+00:01:34.300 --> 00:01:36.397
+The exact binomial sum includes
+
+00:01:36.397 --> 00:01:38.752
+forty through sixty four successes,
+
+00:01:38.752 --> 00:01:42.202
+with success probability one half.
+We get about
+
+00:01:42.202 --> 00:01:45.865
+three percent. We transformed
+a continuous measurement,
+
+00:01:45.865 --> 00:01:49.363
+made a discrete decision,
+then approximated a count
+
+00:01:49.363 --> 00:01:51.569
+with a continuous curve.
+
+00:01:54.300 --> 00:01:55.693
+One last check.
+
+00:01:55.693 --> 00:01:59.355
+Suppose the instrument rounds
+before we assign scores.
+
+00:01:59.355 --> 00:02:02.631
+Can any fixed function
+of those rounded readings
+
+00:02:02.631 --> 00:02:06.124
+still give a truly
+continuous uniform score?
+
+00:02:12.150 --> 00:02:13.944
+No. Each rounded value
+
+00:02:13.944 --> 00:02:16.908
+with positive probability
+must go somewhere.
+
+00:02:16.908 --> 00:02:20.178
+A fixed mapping carries
+that mass with it.
+
+00:02:20.178 --> 00:02:23.562
+The continuity of the original
+distribution is what
+
+00:02:23.562 --> 00:02:26.209
+made our percentile trick work.

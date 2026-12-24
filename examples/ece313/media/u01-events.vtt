@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.965
+Return to equally likely patterns.
+
+00:00:02.965 --> 00:00:06.199
+Alarm A sounds when
+the left lamp lights.
+
+00:00:06.199 --> 00:00:09.469
+Alarm B sounds when
+the right lamp lights.
+
+00:00:09.469 --> 00:00:11.596
+Each sounds half the time.
+
+00:00:11.596 --> 00:00:15.017
+Does that guarantee
+some alarm every time?
+
+00:00:20.550 --> 00:00:22.569
+Look at both lights on.
+
+00:00:22.569 --> 00:00:24.840
+We counted that outcome twice.
+
+00:00:24.840 --> 00:00:28.332
+With both off,
+we missed an outcome entirely.
+
+00:00:28.332 --> 00:00:31.161
+The union means at least one alarm.
+
+00:00:31.161 --> 00:00:33.511
+The intersection means both.
+
+00:00:36.050 --> 00:00:37.952
+Correct the double count.
+
+00:00:37.952 --> 00:00:40.130
+The probability of A union B
+
+00:00:40.130 --> 00:00:41.565
+equals the probability
+
+00:00:41.565 --> 00:00:43.964
+of A plus the probability of B
+
+00:00:43.964 --> 00:00:46.768
+minus the probability
+of their intersection.
+
+00:00:46.768 --> 00:00:48.107
+Here that leaves
+
+00:00:48.107 --> 00:00:49.817
+three quarters.
+
+00:00:52.150 --> 00:00:55.453
+For exactly one,
+remove the overlap entirely.
+
+00:00:55.453 --> 00:00:58.549
+Add the probability
+of A and the complement
+
+00:00:58.549 --> 00:01:02.971
+of B to the probability
+of the complement of A and B.
+
+00:01:02.971 --> 00:01:06.275
+These disjoint pieces
+cannot occur together.
+
+00:01:08.850 --> 00:01:11.157
+Try negating both alarms sound.
+
+00:01:11.157 --> 00:01:13.483
+The complement of A intersect B
+
+00:01:13.483 --> 00:01:16.047
+is the union of their complements.
+
+00:01:16.047 --> 00:01:18.066
+At least one is silent.
+
+00:01:18.066 --> 00:01:22.081
+Both silent is just one
+of those three patterns.
+
+00:01:24.650 --> 00:01:29.756
+Any event and its complement split
+the whole space into disjoint pieces.
+
+00:01:29.756 --> 00:01:32.780
+So the probability
+of the complement of E
+
+00:01:32.780 --> 00:01:35.717
+equals one minus the probability of E.
+
+00:01:35.717 --> 00:01:38.769
+This works even with unequal weights.

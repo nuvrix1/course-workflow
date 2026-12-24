@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:05.360
+A rectangle in time gave
+us an oscillating spectrum.
+
+00:00:05.360 --> 00:00:08.240
+What if the rectangle
+is in frequency instead?
+
+00:00:08.760 --> 00:00:11.720
+Use angular frequency
+in radians per second.
+
+00:00:11.720 --> 00:00:14.680
+Let X of omega be one
+when the absolute value
+
+00:00:14.680 --> 00:00:17.960
+of omega is less than two,
+and zero everywhere else.
+
+00:00:18.569 --> 00:00:21.974
+Each frequency in this band
+contributes to the signal.
+
+00:00:21.974 --> 00:00:24.050
+How do we put them back together?
+
+00:00:28.160 --> 00:00:30.560
+Use the inverse Fourier transform.
+
+00:00:30.560 --> 00:00:32.800
+In this band X equals one,
+
+00:00:32.800 --> 00:00:35.520
+so we're just adding
+complex exponentials.
+
+00:00:36.280 --> 00:00:38.280
+In our angular frequency convention,
+
+00:00:38.280 --> 00:00:42.360
+x of t equals one over two pi
+times the integral from negative two
+
+00:00:42.360 --> 00:00:46.520
+to two of e to the j omega t, d omega.
+
+00:00:47.051 --> 00:00:49.615
+Notice the positive sign
+in the exponent
+
+00:00:49.615 --> 00:00:53.204
+and the factor of one over two pi.
+We'll need both.
+
+00:00:57.040 --> 00:00:59.840
+Pair a positive frequency
+with its negative.
+
+00:00:59.840 --> 00:01:03.520
+Their sine terms cancel,
+and their cosine terms add.
+
+00:01:04.075 --> 00:01:07.971
+So we can integrate just
+the positive half and double it.
+
+00:01:07.971 --> 00:01:10.211
+The two cancels the two in front.
+
+00:01:10.571 --> 00:01:15.059
+That leaves x of t equal to one
+over pi times the integral from zero
+
+00:01:15.059 --> 00:01:18.447
+to two of cosine omega t, d omega.
+
+00:01:21.960 --> 00:01:25.000
+For a nonzero time t,
+the antiderivative
+
+00:01:25.000 --> 00:01:27.720
+is sine of omega t divided by t.
+
+00:01:28.327 --> 00:01:31.046
+Evaluating the two endpoints gives
+
+00:01:31.046 --> 00:01:34.672
+x of t equal to sine of two
+t divided by the product pi
+
+00:01:34.672 --> 00:01:37.227
+times t, for t different from zero.
+
+00:01:37.827 --> 00:01:41.187
+At zero we can use
+the original integral.
+
+00:01:41.187 --> 00:01:43.427
+Every exponential equals one,
+
+00:01:43.427 --> 00:01:46.787
+so we have the width
+of the band divided by two pi.
+
+00:01:47.547 --> 00:01:49.547
+That's four over two pi,
+
+00:01:49.547 --> 00:01:52.971
+giving x of zero equal to two over pi.
+
+00:01:52.971 --> 00:01:56.027
+All those frequencies add
+in phase right at the center.

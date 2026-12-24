@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.914 --> 00:00:03.149
+This pulse starts at one and decays.
+
+00:00:03.149 --> 00:00:05.481
+After one second we turn it off.
+
+00:00:05.841 --> 00:00:09.601
+So x of t equals e to the minus two t
+
+00:00:09.601 --> 00:00:13.521
+for t between zero and one,
+including the endpoints.
+
+00:00:13.521 --> 00:00:15.841
+Outside that interval
+the signal is zero.
+
+00:00:16.370 --> 00:00:18.570
+Let's find the Fourier transform.
+
+00:00:18.570 --> 00:00:21.869
+How does the cutoff at one second
+change the calculation?
+
+00:00:25.760 --> 00:00:28.720
+We only integrate
+where the signal is present.
+
+00:00:28.720 --> 00:00:32.800
+With angular frequency omega,
+X of omega equals the integral
+
+00:00:32.800 --> 00:00:36.160
+from zero to one
+of e to the minus two t,
+
+00:00:36.160 --> 00:00:39.040
+times e to the minus j omega t, d t.
+
+00:00:39.400 --> 00:00:42.920
+Both exponentials depend
+on the same time variable.
+
+00:00:42.920 --> 00:00:46.360
+Adding their exponents reduces
+this to a single exponential.
+
+00:00:50.280 --> 00:00:55.560
+To make the next step easier to read,
+let a equal two plus j omega.
+
+00:00:56.201 --> 00:00:59.480
+Now X of omega
+equals the integral from zero
+
+00:00:59.480 --> 00:01:03.040
+to one of e to the minus a t, d t.
+
+00:01:03.720 --> 00:01:07.640
+As far as the integral is concerned,
+a is a constant.
+
+00:01:11.000 --> 00:01:14.920
+An antiderivative
+is negative e to the minus a t
+
+00:01:14.920 --> 00:01:16.840
+divided by a.
+
+00:01:16.840 --> 00:01:19.560
+At the upper limit we still
+have a nonzero term.
+
+00:01:19.920 --> 00:01:22.240
+Subtract the value at zero.
+
+00:01:22.240 --> 00:01:25.440
+We get
+negative e to the minus a over a,
+
+00:01:25.440 --> 00:01:27.200
+plus one over a.
+
+00:01:27.880 --> 00:01:32.200
+That's one minus e to the minus a,
+all divided by a.
+
+00:01:35.520 --> 00:01:39.200
+Putting the frequency back
+in gives X of omega equals one
+
+00:01:39.200 --> 00:01:42.240
+minus e to the negative of two
+plus j omega,
+
+00:01:42.240 --> 00:01:45.040
+all divided by two plus j omega.
+
+00:01:45.720 --> 00:01:50.360
+That exponential in the numerator
+accounts for the tail we cut off.
+
+00:01:54.040 --> 00:01:58.440
+At zero frequency the transform
+should equal the area under the pulse.
+
+00:01:59.138 --> 00:02:01.338
+We get X of zero equals one
+
+00:02:01.338 --> 00:02:04.553
+minus e to the minus two,
+divided by two,
+
+00:02:04.553 --> 00:02:06.668
+or about point four three two.
+
+00:02:07.028 --> 00:02:10.708
+The full decaying exponential
+would have area one half.
+
+00:02:10.708 --> 00:02:14.709
+Removing a positive tail makes
+the area smaller, as it should.

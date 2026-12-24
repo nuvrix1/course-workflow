@@ -1,12 +1,43 @@
-# Course workflow
+# Course Workflow
 
-Build an offline web course from your teaching materials. Start with the problem a learner should solve independently. Work back to a decision they might get wrong and demonstrate how to make it. Write the reasoning once. The compiler produces the outline, narrated boards, captions, transcript links, exercises, submission panels and printable sheets.
+Build offline web courses with animated lessons, interactive practice and optional narration. Write a lesson once to produce a timed board, captions, a transcript and printable sheets.
 
-The fictional **Lantern Basin** course follows a ferry crew using a water clock. Predict a signal, adjust two valves, interpret a graph and decide whether a departure can be guaranteed. The final unit works through a measurement with incomplete evidence. It includes a counterexample, a second derivation and an interactive test stand.
+## Start with ECE 210
 
-## Try it
+A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restores the reading. What happens if the amplifier cannot supply the meter current?
 
-Use Python 3.10 or newer with its standard SQLite module from this directory. Keep output and work folders beside the checkout. No API account, Node build, browser extension or hosting service is needed.
+| [ECE 210 · Measuring a sensor](examples/README.md) | Try the two-unit pilot |
+|---|---|
+| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | [Build the pilot](#build-the-ece-210-pilot) or check [Releases](https://github.com/nuvrix1/course-workflow/releases) for `ece210-pilot.zip`. Extract the ZIP and open `index.html`. Try the gain experiment, then [change the current limit](examples/README.md#make-one-edit-and-check-its-effect) and see how it affects the design. |
+
+The figure comes from [Circuits and Signals, Unit 3](examples/ece210/pages/u03.html#slide-5) by Circuits and Signals contributors, [CC BY 4.0](examples/ece210/LICENSE-content.txt).
+
+## Explore the complete courses
+
+On GitHub, choose **Code → Download ZIP**, then extract the folder. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Each complete course includes its own page builder and silent videos. The smaller editable pilots below use the general Course Workflow compiler.
+
+| Complete offline course | Example to study | Editable Course Workflow pilot |
+|---|---|---|
+| **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Sensor loading and amplifier design](examples/pilots/ece210/course.json) |
+| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) |
+
+## Build the ECE 210 pilot
+
+To build the ECE 210 pilot, use Python 3.10 or newer with its standard SQLite module from the checkout root. Keep work and output folders beside the checkout.
+
+```sh
+python -B -m courseflow build examples/pilots/ece210 ../sensor --strict
+python -B -m courseflow check ../sensor
+python -B -m courseflow serve ../sensor
+```
+
+Open [the local pilot](http://127.0.0.1:8000/) or the generated `../sensor/index.html`. For consistent saved progress, return to the same address in the same browser profile. Stop the server with Ctrl+C. The silent build needs no external packages or accounts.
+
+To [adapt both units](examples/README.md#make-one-edit-and-check-its-effect), run `python -B -m courseflow init ../meter-lab --template ece210` from this checkout. Use `--template ece313` with a different destination for the probability pilot. If you keep local work under `examples/` in an older checkout, move it outside the checkout before updating. Git can overwrite ignored files that now have tracked names.
+
+## Try the narration demo
+
+The fictional **Lantern Basin** course follows a ferry crew using a water clock. Predict a signal, adjust two valves, interpret a graph and decide whether a departure can be guaranteed. Use this demo to try optional speech, a second derivation and an interactive test stand.
 
 ```sh
 python -B -m courseflow demo ../basin
@@ -14,7 +45,7 @@ python -B -m courseflow check ../basin
 python -B -m courseflow serve ../basin
 ```
 
-Open [the local course](http://127.0.0.1:8000/) or open the generated `index.html` directly. Use a consistent address for saved work. Stop the server with Ctrl+C. The command above makes a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition**, use one of these routes.
+The commands above make a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition** of Lantern Basin, use one of these routes. The demo and reading ZIPs are separate build products. The repository contains the source.
 
 | What you have | How to play or build |
 |---|---|
@@ -40,7 +71,7 @@ python -B -m courseflow route ../workshop corners --details
 python -B -m courseflow build ../workshop ../site
 ```
 
-Edit [the starter](courseflow/examples/starter/course.json) in your new project. Replace its three activity files with your own pilot. Give the project a distinct course ID before using it with learners. For the full example, pass `--template demo` to init. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) needs only spoken ideas, visible lines and their trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multi-part tasks.
+Edit [the starter](courseflow/examples/starter/course.json) in your new project. Replace its three activity files with your own pilot. Give the project a distinct course ID before using it with learners. For Lantern Basin, pass `--template demo` to init. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) needs only spoken ideas, visible lines and their trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multi-part tasks.
 
 | Goal | Guide |
 |---|---|
@@ -58,6 +89,6 @@ The compact outline leads to Notes, Prelecture, Checkpoint and Homework. Optiona
 
 The site is designed for study and practice. All keys and solutions travel with the static files. Use a separate trusted assessment system for consequential scores. There is no server-side gradebook or account sync. Review rights, answer keys, spoken notation and accessibility before distribution.
 
-The [MIT license](LICENSE) covers the original code, examples and documentation. Course materials, public speech resources, fonts and optional dependencies keep their own terms.
+The [MIT license](LICENSE) covers the toolkit, fictional examples and documentation. The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for the bundled Nunito font. See [credits and reuse](docs/rights.md#engineering-courses) before adapting them.
 
 See [Contributing](CONTRIBUTING.md) for review, testing and packaging conventions.

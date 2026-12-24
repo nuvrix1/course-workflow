@@ -18,3 +18,5 @@ Test local files and the loopback server. Prefer isolated browser contexts, fixt
 ## Prepare reviewed source
 
 Read the [license and privacy review](docs/rights.md). Describe any change to rights, dependencies, public file contents or saved learner work. Add reviewed paths and parent directories explicitly to `.gitignore`. Keep reports private. In a clean source tree, run `python -B tools/release.py --strict`. Inspect every changed file even if the scan passes. Use a disposable copy for a package build. No command in this workflow uploads a release.
+
+The complete web editions in `examples/ece210` and `examples/ece313` are reviewed snapshots. Work on a separate copy. For a new edition, review the changes and licenses, check the silent streams and inspect the generated material. Update [the explicit course paths](examples/.gitignore) and the corresponding pin in [the packer](tools/release.py) only after review. Each pin is `courseflow.common.digest` of a dictionary mapping every file path relative to that edition to its lowercase SHA-256 hex digest. Do not import a working directory or another repository's history.

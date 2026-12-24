@@ -1,0 +1,96 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:03.520
+We just calculated
+the capacitor voltage
+
+00:00:03.520 --> 00:00:06.880
+for one particular
+input and one initial charge.
+
+00:00:07.240 --> 00:00:09.974
+Keep the circuit,
+but let the source voltage
+
+00:00:09.974 --> 00:00:12.024
+be any input x of t.
+
+00:00:12.464 --> 00:00:16.544
+Our circuit equation becomes
+one half times the derivative of v
+
+00:00:16.544 --> 00:00:20.304
+with respect to time,
+plus v, equals x of t.
+
+00:00:23.720 --> 00:00:26.840
+Take the one sided
+Laplace transform again.
+
+00:00:26.840 --> 00:00:29.240
+Move the initial voltage
+term to the right.
+
+00:00:29.760 --> 00:00:32.320
+Then the quantity one half s plus one,
+
+00:00:32.320 --> 00:00:35.200
+times V of s, equals X of s
+
+00:00:35.200 --> 00:00:38.000
+plus one half the voltage
+at zero minus.
+
+00:00:38.535 --> 00:00:42.642
+The source and the initial charge
+each contribute to the output.
+
+00:00:42.642 --> 00:00:46.750
+Which term should we keep to describe
+the effect of the input alone?
+
+00:00:50.920 --> 00:00:53.320
+Start with the capacitor discharged.
+
+00:00:53.320 --> 00:00:57.160
+That sets v at zero
+minus equal to zero.
+
+00:00:57.840 --> 00:01:01.840
+The transfer function H of s
+equals the output V of s
+
+00:01:01.840 --> 00:01:06.560
+divided by the input X of s under
+that zero initial condition.
+
+00:01:07.257 --> 00:01:10.290
+Dividing through and multiplying
+top and bottom by two
+
+00:01:10.290 --> 00:01:13.070
+gives two over the quantity
+s plus two.
+
+00:01:17.040 --> 00:01:18.720
+The denominator vanishes
+
+00:01:18.720 --> 00:01:21.840
+at s equal to negative two.
+That's the pole.
+
+00:01:22.200 --> 00:01:26.568
+It gives an exponential that decays
+as e to the negative two t.
+
+00:01:26.568 --> 00:01:31.449
+Its time constant is one half second,
+the same R C we started with.
+
+00:01:32.073 --> 00:01:35.600
+So the initial charge changes
+the amount of the transient,
+
+00:01:35.600 --> 00:01:38.421
+but this time constant
+belongs to the circuit.

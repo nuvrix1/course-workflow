@@ -54,6 +54,8 @@ python -B -m courseflow check ../site
 
 The timeline reports time in milliseconds. `lead_ms` measures how early the caption containing a trigger appears relative to that trigger. Use `answer` to prevent advance disclosure. If a preceding phrase becomes too short, rewrite the sentence or move the trigger to the beginning of the thought. Give related terms room to settle before the next line arrives.
 
+End a `predict` cue with a short question. Its last caption stays on screen through the hold, including when **Pause after each idea** stops the lesson. Check that the question makes sense on its own and the board still hides the answer.
+
 A strict build promotes review warnings to errors. Check for passages above 182 words per minute, captions shorter than 1.2 seconds or faster than 18 characters per second, and an unusually low level or high peak. Machine checks cannot confirm pronunciation. Listen without the diagram, read the transcript alone, then compare both with the diagram at normal speed. Try a paused seek, a playing seek, an idea stop, two-line captions and the fastest playback rate.
 
 ## Reuse approved readings
@@ -63,6 +65,10 @@ python -B -m courseflow pack-takes ../.site.work ../readings.zip --font ../asset
 python -B -m courseflow build ../project ../copy --takes ../readings.zip --strict
 ```
 
-The pack is generated separately. It contains the readings used by the last successful voiced build, timing and level measurements, the toolkit license and synthesis credits, and optionally the pinned typeface with its license. It excludes other readings from the cache. Distribute your own content terms with any pack you share. No text source, model, voice style table or private review record is needed to replay a matching pack. The audio itself expresses the teaching material. Treat a real project's readings as private until reviewed.
+Set `contentNotice` in `course.json` before building. Include the author, source, applicable license and a description of changes to adapted material. The builder uses this public text for the site's credits and saves it with the successful build. When you export a pack, its `CREDITS.txt` carries your notice alongside the synthesis credits. Review it before sharing. Keep unpublished details, credentials and local file paths out of the notice.
+
+The pack contains only the selected readings, timing and level measurements, license and credit notices, and optionally the pinned typeface with its license. The audio itself expresses the teaching material. Treat a real project's readings as private until reviewed.
+
+When importing a ZIP or extracted pack with custom credits, the builder checks that the credits match the destination project's `contentNotice`. If the terms differ, review the rights before rebuilding and exporting a new pack. Earlier packs, projects without a notice and the original Lantern Basin demo retain the legacy credit format. Supply any missing attribution separately when sharing a legacy pack.
 
 Changing a pause, drawing or layout does not consume new speech. A changed phrase, pronunciation or speed needs a new reading. A pack-only build fails on missing or altered takes. Use `--voice` with the original cache to generate edits, review the updated track and export a new pack. The same approved pack reproduces the same PCM across installations even when fresh synthesis varies between runtime versions or machines.

@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:04.480
+We've calculated individual
+samples of a convolution.
+
+00:00:04.480 --> 00:00:08.800
+Let's connect them by finding where
+the rule for the overlap changes.
+
+00:00:09.328 --> 00:00:11.939
+Our signal is positive one from zero
+
+00:00:11.939 --> 00:00:14.802
+to one and negative one
+from one to two.
+
+00:00:15.322 --> 00:00:18.442
+The unit height window
+covers tau greater than t
+
+00:00:18.442 --> 00:00:20.842
+minus one and less than t.
+
+00:00:20.842 --> 00:00:22.922
+Watch when an edge crosses a jump.
+
+00:00:25.640 --> 00:00:28.440
+Before time zero there's no overlap.
+
+00:00:28.440 --> 00:00:31.880
+For t between zero and one,
+including the endpoints,
+
+00:00:31.880 --> 00:00:33.960
+only the positive pulse contributes.
+
+00:00:34.400 --> 00:00:38.000
+Its covered width is t
+and its height is one.
+
+00:00:38.000 --> 00:00:40.160
+So y of t equals t.
+
+00:00:43.606 --> 00:00:46.458
+Now take t from one through two.
+
+00:00:46.458 --> 00:00:49.223
+Every step to the right
+loses some positive area
+
+00:00:49.223 --> 00:00:51.815
+and gains the same
+amount of negative area.
+
+00:00:52.815 --> 00:00:55.375
+The positive width is two minus t.
+
+00:00:55.375 --> 00:00:57.695
+The negative width is t minus one.
+
+00:00:58.215 --> 00:01:03.015
+So y of t is two minus t,
+less the quantity t minus one.
+
+00:01:03.015 --> 00:01:05.335
+That simplifies to three minus two t.
+
+00:01:09.080 --> 00:01:13.160
+For t from two through three,
+only the negative pulse remains.
+
+00:01:13.160 --> 00:01:15.640
+Its covered width is three minus t.
+
+00:01:16.160 --> 00:01:18.000
+Multiply by negative one.
+
+00:01:18.000 --> 00:01:21.920
+We get y of t
+equals the negative of three minus t,
+
+00:01:21.920 --> 00:01:23.520
+or t minus three.
+
+00:01:23.880 --> 00:01:28.040
+At three we're back to zero,
+and the pulses never overlap again.
+
+00:01:31.440 --> 00:01:32.960
+Join the three pieces.
+
+00:01:32.960 --> 00:01:36.560
+First the area grows
+by one unit per second.
+
+00:01:37.240 --> 00:01:42.200
+Then it falls by two units per second
+because both edges work against us.
+
+00:01:42.642 --> 00:01:45.350
+Finally it rises
+by one unit per second
+
+00:01:45.350 --> 00:01:47.402
+as the negative area disappears.
+
+00:01:47.402 --> 00:01:50.521
+That change of slope
+is a check on each formula.

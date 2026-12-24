@@ -1,0 +1,69 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.456
+A lab instrument can return
+any value between minus two
+
+00:00:04.456 --> 00:00:07.732
+and minus one,
+or between one and four.
+
+00:00:07.732 --> 00:00:10.234
+Its density is one quarter throughout
+
+00:00:10.234 --> 00:00:13.508
+those two intervals,
+and zero elsewhere.
+
+00:00:16.250 --> 00:00:20.756
+The lab would like to report
+a score between zero and one,
+
+00:00:20.756 --> 00:00:24.611
+with every interval of the same
+width equally likely.
+
+00:00:24.611 --> 00:00:27.251
+Low readings should get low scores.
+
+00:00:27.251 --> 00:00:31.203
+Can we do it
+with that gap in the middle?
+
+00:00:37.250 --> 00:00:41.915
+Later the lab will use groups
+of sixty four independent readings.
+
+00:00:41.915 --> 00:00:46.778
+It will flag a group if at least
+forty scores exceed a half.
+
+00:00:46.778 --> 00:00:49.911
+How often should we expect a flag?
+
+00:00:55.950 --> 00:00:59.370
+First we'll think about
+which counts are independent
+
+00:00:59.370 --> 00:01:03.522
+and how a smooth curve
+can approximate a discrete count.
+
+00:01:03.522 --> 00:01:07.609
+We'll also fit a Gaussian
+model to an observation.
+
+00:01:10.350 --> 00:01:13.575
+Then we'll change what
+the instrument reports.
+
+00:01:13.575 --> 00:01:15.345
+For each possible score,
+
+00:01:15.345 --> 00:01:18.759
+we'll ask which inputs
+could have produced it.
+
+00:01:18.759 --> 00:01:23.548
+That will tell us how often
+the instrument flags a reading.

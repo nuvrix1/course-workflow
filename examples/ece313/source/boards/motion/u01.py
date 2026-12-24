@@ -1,0 +1,96 @@
+"""Board timing for Unit 1. See motion/__init__.py for the notation."""
+from . import Link, Mark, show
+
+DRAWINGS={
+    "feasible.6":[("shift probability",1,3.1)],
+    "feasible.10":[("lower each vertical",1,1.55)]
+}
+
+SCENES={
+    "spaces.3":show("sample space"),
+    "spaces.4":show("probability of e",("two fourths","="),("!one half",r"=\frac{1}")),
+    # The lamp weights change here. Do not carry the old probability across.
+    "spaces.5":show("whole space",("add the two",r",\qquad"),("!two tenths","=0.2"),pair=1),
+    "events.3":show("probability of a union",("equals","="),("plus","+"),("minus","-"),("!three quarters",r"=\frac")),
+    "events.4":show("add the probability",("to the probability","+")),
+    "events.5":show("complement of a",("union","=")),
+    "events.6":show("probability of the complement",("equals","=")),
+    "unbounded.3":show("reached eleven",("!one point one","=1.1")),
+    "unbounded.4":show("probability of their union",("the sum",r"=\sum")),
+    "unbounded.7":show("after n",("remainder","=1-")),
+    # The previous count is the numerator before removing permutations.
+    "count.2":show("four times",("!twelve","=")),
+    "count.3":show("four choose",("twelve divided","="),("!six","=6"),keep=1,
+                   links=[Link(2,"12")]),
+    "count.4":show("n choose",("n factorial","="),("divide out","{k!"),keep=1),
+    "count.5":show("two to",("!sixteen","=")),
+    "choose.3":show("four choose",("times three",r"\binom{3}"),("!eighteen","=")),
+    "choose.5":show("six small",("plus","+"),("!eight","=")),
+    "choose.6":show("probability of a square",("eight out","="),("!four ninths",r"=\frac{4}"),
+                    keep=1,links=[Link(2,"8",("8",1))]),
+    "moments.2":show("mean of x",("negative two","="),("plus zero","+0"),("plus two","+2"),
+                     ("!giving zero","=0")),
+    "moments.3":show("second moment",("four times","="),("!gives two","=2"),keep=1,
+                     links=[Link(2,"-2",("4",1))]),
+    "moments.4":show("mean mu",("second moment",r",\quad"),pair=1),
+    "moments.5":show("twice the absolute",("second moment",r"\leq m"),("at most four",r"\leq 4"),
+                     keep=1,links=[Link(2,"m_2")]),
+    "moments.6":show("variance measures",("it equals","="),("minus","-"),
+                     keep=1,links=[Link(2,"m_2")]),
+    "feasible.3":show("r exceeds",("the second moment",r",\qquad"),pair=1),
+    "feasible.4":show("second moment",("subtract","-1"),("!variance is one","=1"),keep=1),
+    "feasible.5":show("second moment reaches",("!variance reaches three","=3")),
+    "feasible.7":show("the mean is",("twice the difference","=2"),
+                      ("the second moment",r",\qquad"),("four times","=4"),pair=2),
+    "feasible.8":show("twice the absolute",("four times the absolute","=4"),
+                      ("at most",r"\leq"),("which is the second","=E"),keep=1,
+                      links=[Link(2,"r-l"),Link(3,"4(r+l)")]),
+    "feasible.9":show("twice the absolute",("the second moment",r"\leq E"),("!four by",r"\leq4"),
+                      keep=1,links=[Link(1,r"2|\mu|"),Link(2,"E[X^2]")]),
+    "feasible.10":show("subtract that square",("subtract it from the second",r"\leq\mathrm"),
+                       ("subtract it from four",r"\leq4"),keep=1,
+                       links=[Link(1,r"2|\mu|"),Link(3,"4")]),
+    "summary.2":show("count each pair",("divide by two","="),("!six pairs","=6")),
+    "summary.3":show("three of the six",("right end","+"),("only one pair","-"),("!five sixths",r"=\frac{5}"),
+                     keep=1,links=[Link(1,("6",1),("6",1))]),
+    "summary.6":show("half the time",("one out of four","-"),("!three quarters",r"=\frac{3}")),
+    "summary.9":show("four of the six",("two of the four",r"\ \mathrm"),pair=1),
+    "worked.4":show("the probability of their union"),
+    "worked.5":show("eight choices",("then seven",r"\cdot"),("then six",r"\cdot"),("!three hundred","=")),
+    "worked.6":show("six orders",("divide by six",r"=\frac"),("!fifty six","=56"),keep=1,
+                    links=[Link(2,"336")]),
+    "worked.7":show("first lot",("choosing three",r"\binom"),("!eight samples","=8")),
+    "worked.8":show("for b",("any one","="),("!six samples","=6")),
+    "worked.10":show("the intersection",("!two samples","=2")),
+    "worked.11":show("eight plus six",("minus two","-2"),("fifty six","{56}"),("!three over fourteen",r"=\frac{3}"),
+                     keep=1,links=[Link(2,"2")]),
+    "worked.12":show("eight single",("!four more","+"),("twelve again","=")),
+    "worked.14":show("same length",("no sample",r",\quad |A\cap"),pair=1),
+    "worked.15":show("the chance",("fourteen out","="),("!one quarter",r"=\frac{1}"),keep=1,
+                     links=[Link(2,"8")]),
+}
+
+DRAWINGS.update({
+    "example.8":[("move from",1,4.8)],
+    "example.12":[("at one third",.05,.4),("at three fifths",.54,1.15),
+                  ("request for variance one",.79,.7),("can the machine",1,.75)]
+})
+SCENES.update({
+    "example.3":show("the probabilities",("add to","="),("twice b",r",\qquad"),("plus five","+"),("must be","="),pair=2),
+    "example.4":show("in the mean equation",("subtract",r"="),("divide by","{2}"),keep=1,links=[Link(2,"5r")]),
+    "example.5":show("b becomes negative",("r can be",r"\quad"),("!three fifths.",r"\frac"),
+                     keep=1,links=[Link(1,"b")]),
+    "example.6":show("look at a",("one minus b","="),("substitute","=1"),("!three r minus","="),("all over","{2}")),
+    "example.7":show("nonnegative",("r starts",r"\quad"),("!one third",r"\frac"),
+                     ("!three fifths",r"\leq\frac"),keep=1,links=[Link(1,"a")]),
+    "example.9":show("the second moment",("four b","="),("plus twenty","+")),
+    "example.10":show("three minus five",("six minus ten","="),("plus twenty five","+"),("!six plus fifteen","="),
+                      keep=1,links=[Link(1,"4")],
+                      marks=[Mark("four divided",["4",("2",1)],offset=0,style="cancel",seconds=1.0)]),
+    "example.11":show("subtract the square",("six plus","="),("subtract nine","-9"),("!fifteen r minus","="),
+                      keep=1,links=[Link(2,"6+15r")]),
+    "example.13":show("set fifteen",("equal to","="),("add three",r",\qquad"),
+                      ("divide by","="),("!two fifths","="),pair=2),
+    "example.14":show("b is",("!one half","="),("!one tenth",r",\quad"),
+                      ("two times",r",\qquad"),("plus five","+"),("gives three","="),pair=3)
+})

@@ -181,6 +181,10 @@ def produce(slide, narrator, lexicon):
             events.append(item)
             end = max(end, t + ms + (5000 if predict else 2300))
         subtitles = captions_for(cue["say"], starts, end, protected, prefer)
+        if predict:
+            # Keep the question visible when the player stops just before the next cue.
+            begin, _, line = subtitles[-1]
+            subtitles[-1] = (begin, end, line)
         for begin, stop, line in subtitles:
             cps = len(line) * 1000 / (stop - begin)
             if stop - begin < 1200 or cps > 18.01:

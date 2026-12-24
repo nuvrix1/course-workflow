@@ -1,0 +1,144 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.189
+Return to the message
+with two slots per block.
+
+00:00:04.189 --> 00:00:08.455
+Given three blocks,
+each of six slots is equally likely.
+
+00:00:08.455 --> 00:00:12.760
+Now suppose instead we know
+the defect is in slot five.
+
+00:00:12.760 --> 00:00:15.074
+Which block counts survive?
+
+00:00:20.600 --> 00:00:23.060
+Keep the column for slot five.
+
+00:00:23.060 --> 00:00:25.592
+Two blocks have only four slots.
+
+00:00:25.592 --> 00:00:27.113
+So i must be at
+
+00:00:27.113 --> 00:00:30.347
+least three.
+This column has a first cell
+
+00:00:30.347 --> 00:00:32.301
+but no last cell.
+
+00:00:34.850 --> 00:00:36.833
+Call the first mass w.
+
+00:00:36.833 --> 00:00:39.401
+That's c times one quarter cubed.
+
+00:00:39.401 --> 00:00:42.599
+Each step down divides
+the mass by four.
+
+00:00:42.599 --> 00:00:44.628
+The probability of slot five
+
+00:00:44.628 --> 00:00:46.881
+is w plus a quarter of w,
+
+00:00:46.881 --> 00:00:48.254
+and so on.
+
+00:00:48.254 --> 00:00:49.907
+The geometric sum is w
+
+00:00:49.907 --> 00:00:52.815
+divided by one minus one quarter.
+
+00:00:55.350 --> 00:00:59.097
+Divide the top surviving
+cell by the column total.
+
+00:00:59.097 --> 00:01:02.337
+The probability of three
+blocks given slot five
+
+00:01:02.337 --> 00:01:04.617
+is w divided by that sum.
+
+00:01:04.617 --> 00:01:06.591
+Multiply by its reciprocal.
+
+00:01:06.591 --> 00:01:09.019
+The two factors of w cancel.
+
+00:01:09.019 --> 00:01:11.712
+That leaves one minus a quarter, or
+
+00:01:11.712 --> 00:01:13.076
+three quarters.
+
+00:01:13.076 --> 00:01:17.170
+The conditional masses form
+a shifted geometric distribution.
+
+00:01:19.975 --> 00:01:24.099
+Could the two readings be independent?
+
+00:01:24.099 --> 00:01:26.647
+One block is possible,
+
+00:01:26.647 --> 00:01:29.839
+and slot five is possible.
+
+00:01:29.839 --> 00:01:34.933
+Yet the probability
+of one block and slot five
+
+00:01:34.933 --> 00:01:36.341
+is zero.
+
+00:01:36.341 --> 00:01:38.733
+A single forbidden pair
+
+00:01:38.733 --> 00:01:41.697
+defeats independence here.
+
+00:01:44.250 --> 00:01:46.377
+Return to our two sensors.
+
+00:01:46.377 --> 00:01:49.257
+The larger delay is at most c exactly
+
+00:01:49.257 --> 00:01:51.797
+when both reports are on time.
+
+00:01:51.797 --> 00:01:56.346
+The probability is the joint
+cumulative distribution at c and c.
+
+00:01:56.346 --> 00:02:00.325
+What event should we use
+for the smaller delay?
+
+00:02:05.850 --> 00:02:10.704
+The smaller delay meets the deadline
+if either report is on time.
+
+00:02:10.704 --> 00:02:12.504
+Add the marginal probability
+
+00:02:12.504 --> 00:02:15.740
+for the first report
+to the marginal probability
+
+00:02:15.740 --> 00:02:17.173
+for the second.
+
+00:02:17.173 --> 00:02:19.440
+Then subtract the overlap once.
+
+00:02:19.440 --> 00:02:23.563
+Both rules work even when
+the delays are dependent.

@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:05.521
+One sensor reports after a delay X
+and another after a delay Y.
+
+00:00:05.521 --> 00:00:10.012
+Plot one dot per trial,
+with X horizontal and Y vertical.
+
+00:00:10.012 --> 00:00:12.376
+If each sensor has a deadline,
+
+00:00:12.376 --> 00:00:15.581
+where are the trials that meet both?
+
+00:00:21.150 --> 00:00:25.488
+Look below and to the left,
+including both boundary lines.
+
+00:00:25.488 --> 00:00:28.131
+The joint
+cumulative distribution function,
+
+00:00:28.131 --> 00:00:29.734
+F of u and v,
+
+00:00:29.734 --> 00:00:32.799
+is the probability that X is at most u
+
+00:00:32.799 --> 00:00:35.203
+and Y is at most v.
+
+00:00:37.750 --> 00:00:41.662
+Now count only delays above
+earlier cutoffs a and b,
+
+00:00:41.662 --> 00:00:43.708
+still meeting both deadlines.
+
+00:00:43.708 --> 00:00:47.086
+Subtract the left strip
+and the bottom strip.
+
+00:00:47.086 --> 00:00:50.804
+How many times did
+we subtract their overlap?
+
+00:00:56.350 --> 00:00:59.893
+Twice. Restore it once.
+The rectangle probability
+
+00:00:59.893 --> 00:01:01.753
+is F of u and v,
+
+00:01:01.753 --> 00:01:03.721
+minus F of a and v,
+
+00:01:03.721 --> 00:01:05.689
+minus F of u and b,
+
+00:01:05.689 --> 00:01:08.057
+plus F of a and b.
+
+00:01:10.600 --> 00:01:12.979
+Try these proposed corner values.
+
+00:01:12.979 --> 00:01:14.531
+One minus six tenths
+
+00:01:14.531 --> 00:01:16.813
+minus six tenths plus zero gives
+
+00:01:16.813 --> 00:01:18.346
+negative two tenths.
+
+00:01:18.346 --> 00:01:21.106
+Although values increase
+along both axes,
+
+00:01:21.106 --> 00:01:25.076
+a negative rectangle rules
+out a joint distribution.
+
+00:01:27.650 --> 00:01:30.767
+Let the second deadline
+grow without bound.
+
+00:01:30.767 --> 00:01:32.300
+All heights qualify.
+
+00:01:32.300 --> 00:01:35.432
+The marginal
+distribution function of X at u
+
+00:01:35.432 --> 00:01:37.781
+equals the joint distribution function
+
+00:01:37.781 --> 00:01:41.064
+at u and infinity, meaning a limit.

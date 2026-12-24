@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.960 --> 00:00:04.800
+Let's calculate a spectrum we can use
+to check the stretching rule.
+
+00:00:04.800 --> 00:00:08.000
+Take one rectangular
+pulse centered at zero.
+
+00:00:08.600 --> 00:00:11.640
+The pulse has height one
+when the absolute value
+
+00:00:11.640 --> 00:00:15.720
+of t is less than one second,
+and it's zero everywhere else.
+
+00:00:16.240 --> 00:00:20.480
+So only two seconds of the signal
+contribute to the transform.
+
+00:00:23.440 --> 00:00:25.520
+With angular frequency omega,
+
+00:00:25.520 --> 00:00:29.440
+X of omega equals the integral
+from minus one to one
+
+00:00:29.440 --> 00:00:32.640
+of e to the minus j omega t, d t.
+
+00:00:33.240 --> 00:00:36.360
+The imaginary part
+is an odd sine wave.
+
+00:00:36.360 --> 00:00:39.240
+Its contributions on
+either side of zero cancel.
+
+00:00:39.779 --> 00:00:42.560
+The real part is an even cosine,
+
+00:00:42.560 --> 00:00:45.252
+so we can double
+the area on the right.
+
+00:00:48.880 --> 00:00:51.920
+That leaves twice
+the integral from zero to one
+
+00:00:51.920 --> 00:00:54.800
+of cosine omega t, d t.
+
+00:00:55.240 --> 00:00:57.560
+For nonzero omega this gives
+
+00:00:57.560 --> 00:01:00.120
+two sine omega divided by omega.
+
+00:01:00.480 --> 00:01:02.720
+The formula seems to give zero
+
+00:01:02.720 --> 00:01:06.960
+over zero at the center. What does
+the original integral tell us there?
+
+00:01:11.280 --> 00:01:14.240
+At zero frequency
+the exponential is one.
+
+00:01:14.240 --> 00:01:18.480
+We're just measuring the area
+of the pulse, so X of zero is two.
+
+00:01:18.840 --> 00:01:20.600
+At omega equals pi,
+
+00:01:20.600 --> 00:01:24.280
+a full cycle fits in the pulse
+and the areas cancel.
+
+00:01:24.280 --> 00:01:28.040
+That's our first positive zero,
+X of pi equals zero.
+
+00:01:28.640 --> 00:01:30.240
+Stretch the pulse,
+
+00:01:30.240 --> 00:01:33.040
+and a lower frequency
+will now fit one cycle.

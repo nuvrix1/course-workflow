@@ -9,7 +9,7 @@ from pathlib import Path
 from . import html, packs
 from .assets import typeface
 from .catalog import read_course
-from .checks import check_site
+from .checks import check_public_credit, check_site
 from .common import (
     PACKAGE,
     WEB,
@@ -43,6 +43,9 @@ def safe_picture(source):
         )
         image = ImageOps.exif_transpose(raw).convert("RGBA")
         clean = Image.frombytes("RGBA", image.size, image.tobytes())
+        # PNG keeps the color channels even where alpha hides the entire pixel.
+        hidden = clean.getchannel("A").point(lambda a: 0 if a else 255)
+        clean.paste((0, 0, 0, 0), mask=hidden)
         result = io.BytesIO()
         clean.save(result, format="PNG")
     return result.getvalue()
@@ -114,6 +117,7 @@ def static_files(output, course, font, voiced):
     paths = {}
     for name in sorted(used):
         figure = course.figures[name]
+        check_public_credit(figure["credit"], f"credit for figure {name}")
         path = inside(course.root, figure["file"])
         data = safe_picture(path)
         dest = "figures/" + digest(data) + ".png"
@@ -203,15 +207,19 @@ def compile_course(
         if folder is not None:
             separate(dest, cache, folder)
     separate(PACKAGE.parent, dest, cache)
+    course = read_course(source)
+    content_notice = course.data.get("contentNotice")
+    if content_notice is not None:
+        check_public_credit(content_notice, "contentNotice")
     take_code = None
     if takes and takes.is_file():
-        included = packs.open_pack(takes)
+        included = packs.open_pack(takes, content_notice)
         font = font or included or None
         take_code = file_hash(takes)
     elif takes:
         require(takes.is_dir() and (takes / "speech").is_dir(), "Choose an extracted take pack")
+        packs.check_extracted_notices(takes, content_notice)
         fresh = True
-    course = read_course(source)
     dest.parent.mkdir(parents=True, exist_ok=True)
     prepare_cache(cache)
     with (
@@ -261,9 +269,15 @@ def compile_course(
             pronunciations = [
                 respell(c["say"], course.lexicon) for s in info["slides"] for c in s.get("cues", [])
             ]
+            reviews = []
             for slide in info["slides"]:
                 for part in slide.get("parts", []):
                     methods.update(f["type"] for f in part["fields"])
+                    # A linked slide can become a problem while retaining the same target ID.
+                    reviews.extend(
+                        html.review_link(ref, course, aid, part["id"])
+                        for ref in part.get("review", [])
+                    )
             figures = {
                 name: [path, course.figures[name]]
                 for name, path in paths.items()
@@ -291,6 +305,7 @@ def compile_course(
                     source_hash,
                     [file_hash(inside(source, p)) for p in course.sheets[aid]],
                     local,
+                    reviews,
                     pronunciations,
                     figures,
                 ]
@@ -350,5 +365,6 @@ def compile_course(
         out.publish()
         write_json(audit_file, {"code": code, "pages": pages, "digest": digest(pages)})
         write_json(graph_file, graph)
-        write_json(cache / "report.json", report)
+        # Keep pack attribution tied to the successful build, even after later catalog edits.
+        write_json(cache / "report.json", {**report, "contentNotice": content_notice})
         return report

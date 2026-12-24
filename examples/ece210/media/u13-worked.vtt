@@ -1,0 +1,132 @@
+WEBVTT
+
+00:00:00.720 --> 00:00:04.880
+Here the bilateral transform
+of an impulse response
+
+00:00:04.880 --> 00:00:09.280
+is one over the product of s
+plus two and s minus one.
+
+00:00:10.093 --> 00:00:14.351
+There's a pole at negative two
+and another at positive one.
+
+00:00:14.351 --> 00:00:16.254
+We want the system to be stable.
+
+00:00:16.614 --> 00:00:19.825
+Can we do that with a pole
+in the right half plane?
+
+00:00:19.825 --> 00:00:22.647
+We haven't said
+that the system is causal.
+
+00:00:26.920 --> 00:00:29.800
+Stability requires
+the region of convergence
+
+00:00:29.800 --> 00:00:32.600
+to contain the entire imaginary axis.
+
+00:00:33.233 --> 00:00:37.144
+The only choice is the strip
+where the real part of s
+
+00:00:37.144 --> 00:00:40.419
+is greater than negative two
+and less than one.
+
+00:00:41.071 --> 00:00:46.228
+That puts us to the right of the first
+pole but to the left of the second.
+
+00:00:46.228 --> 00:00:48.758
+We'll need two different
+time directions.
+
+00:00:52.600 --> 00:00:56.600
+At the first pole the other
+factor has value negative three,
+
+00:00:56.600 --> 00:00:59.480
+giving a coefficient
+of negative one third.
+
+00:01:00.160 --> 00:01:04.000
+At the second pole the remaining
+factor is positive three,
+
+00:01:04.000 --> 00:01:05.840
+giving positive one third.
+
+00:01:06.440 --> 00:01:11.480
+So H of s is negative one third
+over s plus two,
+
+00:01:11.480 --> 00:01:14.040
+plus one third over s minus one.
+
+00:01:17.720 --> 00:01:21.240
+For the pole at negative two,
+our region extends to its right.
+
+00:01:21.240 --> 00:01:24.040
+That gives a right sided exponential.
+
+00:01:24.400 --> 00:01:26.889
+The first term is negative one third
+
+00:01:26.889 --> 00:01:31.244
+times e to the minus two t,
+times the unit step of t.
+
+00:01:31.604 --> 00:01:34.616
+It approaches zero
+as we go into the future.
+
+00:01:38.062 --> 00:01:41.739
+For the pole at positive one
+we need the region on its left.
+
+00:01:41.739 --> 00:01:45.588
+A left sided inverse
+contributes an extra minus sign.
+
+00:01:46.138 --> 00:01:48.607
+So the second term
+is negative one third
+
+00:01:48.607 --> 00:01:52.975
+times e to the t,
+times the unit step of negative t.
+
+00:01:53.335 --> 00:01:56.535
+It approaches zero
+as we go into the past.
+
+00:01:59.880 --> 00:02:03.320
+The right tail has absolute
+area one sixth.
+
+00:02:03.320 --> 00:02:05.640
+The left tail contributes one third.
+
+00:02:06.240 --> 00:02:08.400
+The integral of the absolute value
+
+00:02:08.400 --> 00:02:12.080
+of h over all time
+is one sixth plus one third,
+
+00:02:12.080 --> 00:02:13.730
+or one half.
+
+00:02:13.960 --> 00:02:17.240
+The system is stable.
+It is also noncausal,
+
+00:02:17.240 --> 00:02:20.920
+because part of the response
+comes before time zero.

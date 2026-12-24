@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resistive network analysis · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u02">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u02">Unit 2</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="u05.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u05.html#check-1">Checkpoint</a> / <a data-to="homework" href="u05.html#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Resistive network analysis</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="When a current has two paths">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-start.mp4" poster="../assets/boards/u02-start-start.webp" aria-label="When a current has two paths"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.895 --&gt; 00:00:05.980
+In a single loop, we could follow
+the same current all the way around.
+
+00:00:05.980 --&gt; 00:00:07.733
+Here we come to a fork.
+
+00:00:08.365 --&gt; 00:00:10.724
+Some charge can go
+down the first branch,
+
+00:00:10.724 --&gt; 00:00:13.175
+and some can go down the second.
+
+00:00:13.175 --&gt; 00:00:15.897
+What determines how
+much goes each way?
+
+00:00:17.799 --&gt; 00:00:21.555
+The key is to find the voltage
+the two branches share.
+
+00:00:24.760 --&gt; 00:00:28.760
+Once we know that voltage,
+Ohm&#39;s law gives us both currents.
+
+00:00:29.495 --&gt; 00:00:33.713
+We&#39;ll use the same idea when a source
+depends on one of those currents,
+
+00:00:33.713 --&gt; 00:00:36.337
+and when two sources act together.
+
+00:00:36.857 --&gt; 00:00:39.223
+First let&#39;s simplify the drawing.
+
+00:00:39.223 --&gt; 00:00:42.057
+Which points can we reach
+by following just a wire?
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-start-end.webp" width="960" height="720" alt="When a current has two paths" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 11 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="24110">
+<button class="seek" type="button" aria-label="Seek to 0:00, Beyond a single loop">0:00</button>
+<div><strong>Beyond a single loop</strong><div class="math">Where does the current go?</div>
+<p>In a single loop, we could follow the same current all the way around. Here we come to a fork. Some charge can go down the first branch, and some can go down the second. What determines how much goes each way? The key is to find the voltage the two branches share.</p></div></li>
+<li data-ms="24760" data-stop="45030">
+<button class="seek" type="button" aria-label="Seek to 0:24, One voltage, two currents">0:24</button>
+<div><strong>One voltage, two currents</strong><div class="math">Which points are on the same wire?</div>
+<p>Once we know that voltage, Ohm&#39;s law gives us both currents. We&#39;ll use the same idea when a source depends on one of those currents, and when two sources act together. First let&#39;s simplify the drawing. Which points can we reach by following just a wire?</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="Nodes and parallel resistors">
+<h2><span>Nodes and parallel resistors</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-overview.mp4" poster="../assets/boards/u02-overview-start.webp" aria-label="Nodes and parallel resistors"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:04.400
+Follow the wire from A,
+around the bends,
+
+00:00:04.400 --&gt; 00:00:06.960
+to the top of the second resistor.
+
+00:00:07.480 --&gt; 00:00:10.280
+One continuous ideal wire is one node,
+
+00:00:10.280 --&gt; 00:00:12.920
+so every point along it
+has the same potential.
+
+00:00:16.240 --&gt; 00:00:18.800
+Now trace the lower wire from B.
+
+00:00:18.800 --&gt; 00:00:21.840
+It connects the bottom
+ends of both resistors.
+
+00:00:22.200 --&gt; 00:00:24.760
+Each resistor runs from A to B,
+
+00:00:24.760 --&gt; 00:00:27.320
+so the two resistors are in parallel.
+
+00:00:27.968 --&gt; 00:00:31.040
+That means they have the same
+voltage across them.
+
+00:00:34.840 --&gt; 00:00:39.480
+Suppose we add an ideal wire
+directly across the second resistor.
+
+00:00:39.980 --&gt; 00:00:44.768
+Can you get from one end to the other
+by following just the wire?
+
+00:00:46.335 --&gt; 00:00:50.015
+What does that tell you about
+the voltage across the resistor,
+
+00:00:50.015 --&gt; 00:00:51.471
+and hence its current?
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-overview-end.webp" width="960" height="720" alt="Nodes and parallel resistors" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 11 <b>Nodes and parallel resistors</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="15350">
+<button class="seek" type="button" aria-label="Seek to 0:00, Trace the top wire">0:00</button>
+<div><strong>Trace the top wire</strong><div class="math">One continuous ideal wire is one node</div>
+<p>Follow the wire from A, around the bends, to the top of the second resistor. One continuous ideal wire is one node, so every point along it has the same potential.</p></div></li>
+<li data-ms="16000" data-stop="33790">
+<button class="seek" type="button" aria-label="Seek to 0:16, Compare the endpoints">0:16</button>
+<div><strong>Compare the endpoints</strong><div class="math">A to B, and A to B</div>
+<p>Now trace the lower wire from B. It connects the bottom ends of both resistors. Each resistor runs from A to B, so the two resistors are in parallel. That means they have the same voltage across them.</p></div></li>
+<li data-ms="34440" data-stop="54230">
+<button class="seek" type="button" aria-label="Seek to 0:34, Bypass one resistor">0:34</button>
+<div><strong>Bypass one resistor</strong><div class="math">Resistor endpoints after adding a wire</div>
+<p>Suppose we add an ideal wire directly across the second resistor. Can you get from one end to the other by following just the wire? What does that tell you about the voltage across the resistor, and hence its current?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-2">An ideal wire joins the ends of a 5 Ω resistor. How much current flows through the resistor?</legend>
+<img class="figure" src="../assets/figures/u02-question-2.svg" alt="The 5 Ω resistor and an ideal wire both connect nodes A and B." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>All of the incoming current</span></label>
+<template data-error="0">The current can flow through the wire. The voltage across the resistor is zero.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Half of the incoming current</span></label>
+<template data-error="1">Equal currents would require equal nonzero branch resistances.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Zero</span></label>
+<template data-error="2">The wire puts both ends at the same potential. With zero voltage across 5 Ω, the current is zero.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Trace the wire from one end of the resistor to the other before applying Ohm’s law.<div class="reviews"><a href="u02.html?at=34.44#slide-1">0:34 · Bypass one resistor</a>
+<a href="u02.html#topic-1">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>Zero</b>The wire puts both ends at the same potential. With zero voltage across 5 Ω, the current is zero.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Zero</b> The wire puts both ends at the same potential. With zero voltage across 5 Ω, the current is zero.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 11 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Current division">
+<h2><span>Current division</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02.mp4" poster="../assets/boards/u02-start.webp" aria-label="Current division"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:02.800
+Take away the bypass wire.
+
+00:00:02.800 --&gt; 00:00:06.320
+Now current can return to ground
+through either resistor.
+
+00:00:06.840 --&gt; 00:00:09.400
+The first resistance is three kilohms.
+
+00:00:10.080 --&gt; 00:00:14.640
+The second is six kilohms, and both
+branches still share the same voltage.
+
+00:00:18.200 --&gt; 00:00:22.920
+The source current is three milliamps,
+flowing into the top node.
+
+00:00:23.440 --&gt; 00:00:27.200
+How will those three milliamps
+divide between the two branches?
+
+00:00:30.520 --&gt; 00:00:33.560
+By Ohm&#39;s law, each branch
+current equals the common
+
+00:00:33.560 --&gt; 00:00:35.880
+voltage divided by its resistance.
+
+00:00:36.330 --&gt; 00:00:38.570
+The first resistance
+is half the second,
+
+00:00:38.570 --&gt; 00:00:41.290
+so current one is twice current two.
+
+00:00:42.610 --&gt; 00:00:47.170
+To combine parallel resistors,
+divide their product by their sum.
+
+00:00:47.940 --&gt; 00:00:51.220
+Three kilohms in parallel
+with six kilohms
+
+00:00:51.220 --&gt; 00:00:53.460
+gives eighteen divided by nine,
+
+00:00:53.460 --&gt; 00:00:55.110
+or two kilohms.
+
+00:00:58.160 --&gt; 00:01:03.120
+The source sends all three milliamps
+through that equivalent resistance.
+
+00:01:03.560 --&gt; 00:01:06.200
+So the node voltage
+equals three milliamps
+
+00:01:06.200 --&gt; 00:01:08.760
+times two kilohms, or six volts.
+
+00:01:09.120 --&gt; 00:01:12.880
+Those same six volts appear
+across each original resistor.
+
+00:01:16.480 --&gt; 00:01:18.897
+Six volts divided by three kilohms
+
+00:01:18.897 --&gt; 00:01:21.120
+gives two milliamps
+in the first branch.
+
+00:01:21.890 --&gt; 00:01:26.610
+Six volts divided by six kilohms
+gives one milliamp in the second.
+
+00:01:27.839 --&gt; 00:01:29.679
+By Kirchhoff&#39;s current law,
+
+00:01:29.679 --&gt; 00:01:32.860
+current one plus current two
+equals the source current.
+
+00:01:33.380 --&gt; 00:01:36.020
+And two milliamps
+plus one milliamp accounts
+
+00:01:36.020 --&gt; 00:01:38.580
+for all three milliamps
+entering the node.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-end.webp" width="960" height="720" alt="Current division" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 11 <b>Current division</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="17070">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two return paths">0:00</button>
+<div><strong>Two return paths</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_1=3\,\mathrm{k}\Omega</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_2=6\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>Take away the bypass wire. Now current can return to ground through either resistor. The first resistance is three kilohms. The second is six kilohms, and both branches still share the same voltage.</p></div></li>
+<li data-ms="17720" data-stop="29870">
+<button class="seek" type="button" aria-label="Seek to 0:17, Source current">0:17</button>
+<div><strong>Source current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_s=3\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>The source current is three milliamps, flowing into the top node. How will those three milliamps divide between the two branches?</p></div></li>
+<li data-ms="30520" data-stop="57350">
+<button class="seek" type="button" aria-label="Seek to 0:30, Parallel paths">0:30</button>
+<div><strong>Parallel paths</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><msub><mi>i</mi><mn>2</mn></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_1=2i_2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>1</mn></msub><mo>∥</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_1\parallel R_2=2\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>By Ohm&#39;s law, each branch current equals the common voltage divided by its resistance. The first resistance is half the second, so current one is twice current two. To combine parallel resistors, divide their product by their sum. Three kilohms in parallel with six kilohms gives eighteen divided by nine, or two kilohms.</p></div></li>
+<li data-ms="58000" data-stop="75510">
+<button class="seek" type="button" aria-label="Seek to 0:58, Node voltage">0:58</button>
+<div><strong>Node voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo>=</mo><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V=(3\,\mathrm{mA})(2\,\mathrm{k}\Omega)=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The source sends all three milliamps through that equivalent resistance. So the node voltage equals three milliamps times two kilohms, or six volts. Those same six volts appear across each original resistor.</p></div></li>
+<li data-ms="76160" data-stop="101190">
+<button class="seek" type="button" aria-label="Seek to 1:16, Current balance">1:16</button>
+<div><strong>Current balance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mn>1</mn></msub><mo>+</mo><msub><mi>i</mi><mn>2</mn></msub><mo>=</mo><msub><mi>I</mi><mi>s</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_1+i_2=I_s</annotation></semantics></math></span></div>
+<p>Six volts divided by three kilohms gives two milliamps in the first branch. Six volts divided by six kilohms gives one milliamp in the second. By Kirchhoff&#39;s current law, current one plus current two equals the source current. And two milliamps plus one milliamp accounts for all three milliamps entering the node.</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">A 3 kΩ and a 6 kΩ resistor are in parallel across a battery. Which carries more current?</legend>
+<img class="figure" src="../assets/figures/u02-question-4.svg" alt="Two parallel branches, 3 kΩ and 6 kΩ, are connected across the same battery." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>The 3 kΩ resistor</span></label>
+<template data-error="0">Both see the same voltage. Dividing by half the resistance gives twice the current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>The 6 kΩ resistor</span></label>
+<template data-error="1">The larger resistance limits the current more at the same voltage.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>They carry equal currents</span></label>
+<template data-error="2">The branches share voltage. Their different resistances give different currents.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Call the battery voltage <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span> and write each branch current in terms of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi></mrow><annotation encoding="application/x-tex">V</annotation></semantics></math></span>.<div class="reviews"><a href="u02.html?at=30.52#slide-3">0:30 · Parallel paths</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>The 3 kΩ resistor</b>Both see the same voltage. Dividing by half the resistance gives twice the current.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>The 3 kΩ resistor</b> Both see the same voltage. Dividing by half the resistance gives twice the current.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 11 <b>Question 2</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-node">Next</a></nav></article>
+<article id="slide-node" tabindex="-1" data-stage="prelecture" data-title="Nodal analysis with KCL">
+<h2><span>Nodal analysis with KCL</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-node.mp4" poster="../assets/boards/u02-node-start.webp" aria-label="Nodal analysis with KCL"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.999 --&gt; 00:00:05.096
+What if one branch leads
+to a supply instead of to ground?
+
+00:00:05.456 --&gt; 00:00:07.919
+On the left we have nine volts.
+
+00:00:07.919 --&gt; 00:00:11.613
+On the right we have a three kilohm
+resistor to ground.
+
+00:00:12.293 --&gt; 00:00:14.293
+We&#39;ll call the junction voltage v.
+
+00:00:14.293 --&gt; 00:00:18.453
+A one milliamp source also pushes
+current into this junction.
+
+00:00:22.225 --&gt; 00:00:24.435
+Let&#39;s reference
+the current in the left
+
+00:00:24.435 --&gt; 00:00:26.390
+resistor toward the junction.
+
+00:00:26.910 --&gt; 00:00:29.870
+The resistor has three kilohms
+of resistance,
+
+00:00:29.870 --&gt; 00:00:34.910
+so i equals nine volts minus v,
+all divided by three kilohms.
+
+00:00:35.605 --&gt; 00:00:39.715
+If we chose the arrow backwards,
+a negative answer will tell us.
+
+00:00:42.720 --&gt; 00:00:45.853
+Current from the left joins
+the current from the source.
+
+00:00:45.853 --&gt; 00:00:48.463
+Both leave through the right resistor.
+
+00:00:48.823 --&gt; 00:00:53.623
+On the left we have nine volts
+minus v, all divided by three kilohms,
+
+00:00:53.623 --&gt; 00:00:55.303
+plus one milliamp.
+
+00:00:55.983 --&gt; 00:00:58.543
+That equals the current
+leaving on the right,
+
+00:00:58.543 --&gt; 00:01:01.183
+v divided by three kilohms.
+
+00:01:05.320 --&gt; 00:01:07.560
+Multiply through by three kilohms.
+
+00:01:07.560 --&gt; 00:01:12.040
+Now nine volts minus v
+plus three volts equals v.
+
+00:01:12.560 --&gt; 00:01:14.720
+So v equals six volts.
+
+00:01:14.720 --&gt; 00:01:17.920
+That leaves a three volt drop
+across the left resistor.
+
+00:01:18.280 --&gt; 00:01:20.353
+It supplies one milliamp.
+
+00:01:20.353 --&gt; 00:01:22.520
+Together with the source,
+that gives us
+
+00:01:22.520 --&gt; 00:01:25.080
+exactly the two milliamps
+leaving on the right.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-node-end.webp" width="960" height="720" alt="Nodal analysis with KCL" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 11 <b>Nodal analysis with KCL</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-control">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-2">Related notes</a>
+<ol><li data-ms="0" data-stop="21150">
+<button class="seek" type="button" aria-label="Seek to 0:00, An unknown node voltage">0:00</button>
+<div><strong>An unknown node voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mtext> </mtext><mo stretchy="false">?</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=\,?</annotation></semantics></math></span></div>
+<p>What if one branch leads to a supply instead of to ground? On the left we have nine volts. On the right we have a three kilohm resistor to ground. We&#39;ll call the junction voltage v. A one milliamp source also pushes current into this junction.</p></div></li>
+<li data-ms="21800" data-stop="42070">
+<button class="seek" type="button" aria-label="Seek to 0:21, Current from the left">0:21</button>
+<div><strong>Current from the left</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi></mrow><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{9\,\mathrm{V}-v}{3\,\mathrm{k}\Omega}</annotation></semantics></math></span></div>
+<p>Let&#39;s reference the current in the left resistor toward the junction. The resistor has three kilohms of resistance, so i equals nine volts minus v, all divided by three kilohms. If we chose the arrow backwards, a negative answer will tell us.</p></div></li>
+<li data-ms="42720" data-stop="64350">
+<button class="seek" type="button" aria-label="Seek to 0:42, Balance at the junction">0:42</button>
+<div><strong>Balance at the junction</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi></mrow><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac><mtext>  </mtext><mo>+</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{9\,\mathrm{V}-v}{3\,\mathrm{k}\Omega}\;+1\,\mathrm{mA}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>=</mo><mfrac><mi>v</mi><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle =\frac{v}{3\,\mathrm{k}\Omega}</annotation></semantics></math></span></div>
+<p>Current from the left joins the current from the source. Both leave through the right resistor. On the left we have nine volts minus v, all divided by three kilohms, plus one milliamp. That equals the current leaving on the right, v divided by three kilohms.</p></div></li>
+<li data-ms="65000" data-stop="87950">
+<button class="seek" type="button" aria-label="Seek to 1:05, Does the answer balance?">1:05</button>
+<div><strong>Does the answer balance?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi><mo>+</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>=</mo><mi>v</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 9\,\mathrm{V}-v+3\,\mathrm{V}=v</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Multiply through by three kilohms. Now nine volts minus v plus three volts equals v. So v equals six volts. That leaves a three volt drop across the left resistor. It supplies one milliamp. Together with the source, that gives us exactly the two milliamps leaving on the right.</p></div></li></ol></details></article>
+<article id="slide-control" tabindex="-1" data-stage="prelecture" data-title="Dependent current sources">
+<h2><span>Dependent current sources</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-control.mp4" poster="../assets/boards/u02-control-start.webp" aria-label="Dependent current sources"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.120 --&gt; 00:00:04.040
+Suppose the source at the junction
+can sense the current
+
+00:00:04.040 --&gt; 00:00:05.600
+through the left resistor.
+
+00:00:05.600 --&gt; 00:00:07.920
+Call this current i sub x.
+
+00:00:08.600 --&gt; 00:00:11.400
+The diamond stands
+for a dependent source.
+
+00:00:11.400 --&gt; 00:00:14.920
+Here the source current
+equals twice i sub x.
+
+00:00:15.454 --&gt; 00:00:19.904
+If we change the current on the left,
+that source changes with it.
+
+00:00:22.640 --&gt; 00:00:25.360
+Both arrows still point
+into the junction,
+
+00:00:25.360 --&gt; 00:00:27.680
+so i sub x plus twice i sub x
+
+00:00:27.680 --&gt; 00:00:30.480
+equals v divided by three kilohms.
+
+00:00:31.177 --&gt; 00:00:34.969
+To solve for v,
+we need just one more relation.
+
+00:00:34.969 --&gt; 00:00:36.992
+Where does i sub x come from?
+
+00:00:40.960 --&gt; 00:00:42.640
+From the left resistor,
+
+00:00:42.640 --&gt; 00:00:46.400
+i sub x equals nine volts minus v,
+
+00:00:46.400 --&gt; 00:00:48.560
+all divided by three kilohms.
+
+00:00:49.080 --&gt; 00:00:50.920
+Substitute that into the current
+
+00:00:50.920 --&gt; 00:00:54.040
+balance and cancel
+the common resistance.
+
+00:00:54.880 --&gt; 00:00:58.480
+We&#39;re left with three
+times the quantity nine volts
+
+00:00:58.480 --&gt; 00:01:01.440
+minus v, equal to v.
+
+00:01:04.680 --&gt; 00:01:07.053
+Collecting the four
+copies of v gives us v
+
+00:01:07.053 --&gt; 00:01:10.081
+equals twenty seven volts
+divided by four,
+
+00:01:10.081 --&gt; 00:01:12.208
+or six point seven five volts.
+
+00:01:12.814 --&gt; 00:01:15.353
+If we add another independent supply,
+
+00:01:15.353 --&gt; 00:01:18.630
+we&#39;ll be able to consider
+those supplies one at a time.
+
+00:01:19.310 --&gt; 00:01:22.430
+We must keep the diamond
+in both calculations,
+
+00:01:22.430 --&gt; 00:01:25.871
+because its current always
+follows the controlling branch.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-control-end.webp" width="960" height="720" alt="Dependent current sources" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 11 <b>Dependent current sources</b></span>
+<a class="prev" href="#slide-node">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="21990">
+<button class="seek" type="button" aria-label="Seek to 0:00, A diamond in the circuit">0:00</button>
+<div><strong>A diamond in the circuit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_s=2i_x</annotation></semantics></math></span></div>
+<p>Suppose the source at the junction can sense the current through the left resistor. Call this current i sub x. The diamond stands for a dependent source. Here the source current equals twice i sub x. If we change the current on the left, that source changes with it.</p></div></li>
+<li data-ms="22640" data-stop="40070">
+<button class="seek" type="button" aria-label="Seek to 0:22, Eliminate the dependent current">0:22</button>
+<div><strong>Eliminate the dependent current</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>x</mi></msub><mtext>  </mtext><mo>+</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mfrac><mi>v</mi><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_x\;+2i_x=\frac{v}{3\,\mathrm{k}\Omega}</annotation></semantics></math></span></div>
+<p>Both arrows still point into the junction, so i sub x plus twice i sub x equals v divided by three kilohms. To solve for v, we need just one more relation. Where does i sub x come from?</p></div></li>
+<li data-ms="40720" data-stop="64030">
+<button class="seek" type="button" aria-label="Seek to 0:40, Use the controlling branch">0:40</button>
+<div><strong>Use the controlling branch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi></mrow><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_x=\frac{9\,\mathrm{V}-v}{3\,\mathrm{k}\Omega}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>3</mn><mo stretchy="false">(</mo><mn>9</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>v</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 3(9\,\mathrm{V}-v)=v</annotation></semantics></math></span></div>
+<p>From the left resistor, i sub x equals nine volts minus v, all divided by three kilohms. Substitute that into the current balance and cancel the common resistance. We&#39;re left with three times the quantity nine volts minus v, equal to v.</p></div></li>
+<li data-ms="64680" data-stop="88550">
+<button class="seek" type="button" aria-label="Seek to 1:04, Keep the control law">1:04</button>
+<div><strong>Keep the control law</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mrow><mn>27</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mn>4</mn></mfrac><mo>=</mo><mn>6.75</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=\frac{27\,\mathrm{V}}{4}=6.75\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Collecting the four copies of v gives us v equals twenty seven volts divided by four, or six point seven five volts. If we add another independent supply, we&#39;ll be able to consider those supplies one at a time. We must keep the diamond in both calculations, because its current always follows the controlling branch.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-probe">A dependent source supplies a current <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_s=2i_x</annotation></semantics></math></span>. You switch off one independent supply, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> changes from 2 mA to −1 mA. What is the new value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">i_s</annotation></semantics></math></span>?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>0 mA</span></label>
+<template data-error="0">Switching off an independent supply does not open the controlled branch.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>4 mA</span></label>
+<template data-error="1">Four milliamps was the current before the change. The controlling current has changed direction.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>−2 mA</span></label>
+<template data-error="2">The control law still holds. Twice −1 mA gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_s=-2</annotation></semantics></math></span> mA. The controlled current has reversed.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>Which current controls the dependent source after the supply changes?<div class="reviews"><a href="u02.html?at=64.68#slide-control">1:04 · Keep the control law</a>
+<a href="u02.html#topic-3">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>−2 mA</b>The control law still holds. Twice −1 mA gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_s=-2</annotation></semantics></math></span> mA. The controlled current has reversed.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>−2 mA</b> The control law still holds. Twice −1 mA gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_s=-2</annotation></semantics></math></span> mA. The controlled current has reversed.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 11 <b>Question 3</b></span>
+<a class="prev" href="#slide-control">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Superposition of currents">
+<h2><span>Superposition of currents</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-summary.mp4" poster="../assets/boards/u02-summary-start.webp" aria-label="Superposition of currents"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.720 --&gt; 00:00:03.920
+We just split one current
+between two branches.
+
+00:00:03.920 --&gt; 00:00:06.800
+What if two sources
+drive the same branch?
+
+00:00:07.407 --&gt; 00:00:10.367
+In a linear circuit
+we can use superposition.
+
+00:00:10.367 --&gt; 00:00:12.767
+Choose one reference
+arrow and consider
+
+00:00:12.767 --&gt; 00:00:14.721
+each independent source separately.
+
+00:00:15.321 --&gt; 00:00:17.721
+The branch current equals current one
+
+00:00:17.721 --&gt; 00:00:21.801
+plus current two, with both
+signs measured along that arrow.
+
+00:00:25.035 --&gt; 00:00:27.115
+With the second current source open,
+
+00:00:27.115 --&gt; 00:00:30.717
+the first drives two milliamps
+down through the resistor.
+
+00:00:31.767 --&gt; 00:00:33.687
+With the first source open,
+
+00:00:33.687 --&gt; 00:00:37.367
+the second drives one milliamp up,
+against our arrow.
+
+00:00:38.177 --&gt; 00:00:41.857
+With both connected,
+two milliamps minus one milliamp
+
+00:00:41.857 --&gt; 00:00:43.537
+gives one milliamp downward.
+
+00:00:46.988 --&gt; 00:00:50.289
+Can we add the two heating
+powers the same way?
+
+00:00:53.069 --&gt; 00:00:56.429
+Power equals resistance
+times the square of the total
+
+00:00:56.429 --&gt; 00:00:59.149
+current, so we have to add
+the currents first.
+
+00:00:59.949 --&gt; 00:01:03.069
+One milliamp squared times one kilohm
+
+00:01:03.069 --&gt; 00:01:05.069
+gives one milliwatt of heating.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-summary-end.webp" width="960" height="720" alt="Superposition of currents" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 11 <b>Superposition of currents</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-transform">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="24030">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two sources, one branch">0:00</button>
+<div><strong>Two sources, one branch</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><msub><mi>i</mi><mn>1</mn></msub><mo>+</mo><msub><mi>i</mi><mn>2</mn></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=i_1+i_2</annotation></semantics></math></span></div>
+<p>We just split one current between two branches. What if two sources drive the same branch? In a linear circuit we can use superposition. Choose one reference arrow and consider each independent source separately. The branch current equals current one plus current two, with both signs measured along that arrow.</p></div></li>
+<li data-ms="24680" data-stop="45950">
+<button class="seek" type="button" aria-label="Seek to 0:24, Add the signed currents">0:24</button>
+<div><strong>Add the signed currents</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>−</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\,\mathrm{mA}-1\,\mathrm{mA}=1\,\mathrm{mA}</annotation></semantics></math></span></div>
+<p>With the second current source open, the first drives two milliamps down through the resistor. With the first source open, the second drives one milliamp up, against our arrow. With both connected, two milliamps minus one milliamp gives one milliamp downward.</p></div></li>
+<li data-ms="46600" data-stop="67670">
+<button class="seek" type="button" aria-label="Seek to 0:46, Power in the resistor">0:46</button>
+<div><strong>Power in the resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>×</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=(1\,\mathrm{mA})^2\times1\,\mathrm{k}\Omega=1\,\mathrm{mW}</annotation></semantics></math></span></div>
+<p>Can we add the two heating powers the same way? Power equals resistance times the square of the total current, so we have to add the currents first. One milliamp squared times one kilohm gives one milliwatt of heating.</p></div></li></ol></details></article>
+<article id="slide-transform" tabindex="-1" data-stage="prelecture" data-title="Source transformations">
+<h2><span>Source transformations</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-transform.mp4" poster="../assets/boards/u02-transform-start.webp" aria-label="Source transformations"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.983 --&gt; 00:00:04.927
+We&#39;ve simplified a calculation
+by considering one source at a time.
+
+00:00:04.927 --&gt; 00:00:07.820
+Sometimes we can simplify
+the circuit itself.
+
+00:00:08.340 --&gt; 00:00:10.100
+Suppose a current source sends
+
+00:00:10.100 --&gt; 00:00:13.220
+two milliamps up into the top node.
+
+00:00:13.220 --&gt; 00:00:16.260
+The resistor in parallel
+with it is three kilohms.
+
+00:00:16.789 --&gt; 00:00:18.648
+Look into these two terminals.
+
+00:00:18.648 --&gt; 00:00:22.534
+With nothing connected to them,
+where must the two milliamps go?
+
+00:00:26.560 --&gt; 00:00:29.898
+There&#39;s only one way back.
+All the current goes down
+
+00:00:29.898 --&gt; 00:00:33.060
+through the resistor,
+so its upper end is positive.
+
+00:00:33.580 --&gt; 00:00:38.380
+By Ohm&#39;s law, the terminal voltage
+is two milliamps times three kilohms,
+
+00:00:38.380 --&gt; 00:00:40.030
+or six volts.
+
+00:00:40.291 --&gt; 00:00:43.009
+We could get that same
+open circuit voltage
+
+00:00:43.009 --&gt; 00:00:47.130
+from a six volt source.
+But what happens when we draw current?
+
+00:00:51.200 --&gt; 00:00:53.680
+Let a load draw one milliamp.
+
+00:00:53.680 --&gt; 00:00:56.240
+That&#39;s one milliamp
+less for the resistor.
+
+00:00:56.760 --&gt; 00:00:59.720
+So the resistor current
+is two milliamps
+
+00:00:59.720 --&gt; 00:01:02.600
+minus one milliamp, or one milliamp.
+
+00:01:02.960 --&gt; 00:01:05.760
+Passing that current
+through three kilohms leaves
+
+00:01:05.760 --&gt; 00:01:07.997
+three volts at the terminals.
+
+00:01:07.997 --&gt; 00:01:10.720
+How could a voltage source
+give us the same drop?
+
+00:01:15.049 --&gt; 00:01:18.912
+Put a three kilohm resistor in series
+with the six volt source,
+
+00:01:18.912 --&gt; 00:01:21.214
+with the positive terminal on top.
+
+00:01:21.734 --&gt; 00:01:24.934
+For any load current i,
+the terminal voltage
+
+00:01:24.934 --&gt; 00:01:28.774
+equals six volts minus i
+times three kilohms.
+
+00:01:29.614 --&gt; 00:01:33.854
+With one milliamp flowing out,
+we again get three volts.
+
+00:01:33.854 --&gt; 00:01:36.174
+With no current we get six.
+
+00:01:36.873 --&gt; 00:01:38.735
+That&#39;s a source transformation.
+
+00:01:38.735 --&gt; 00:01:42.289
+We keep the same resistance
+and move it from parallel
+
+00:01:42.289 --&gt; 00:01:45.590
+with the current source to series
+with the voltage source.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-transform-end.webp" width="960" height="720" alt="Source transformations" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 11 <b>Source transformations</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="25910">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two terminals">0:00</button>
+<div><strong>Two terminals</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>I</mi><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I=2\,\mathrm{mA}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R=3\,\mathrm{k}\Omega</annotation></semantics></math></span></div>
+<p>We&#39;ve simplified a calculation by considering one source at a time. Sometimes we can simplify the circuit itself. Suppose a current source sends two milliamps up into the top node. The resistor in parallel with it is three kilohms. Look into these two terminals. With nothing connected to them, where must the two milliamps go?</p></div></li>
+<li data-ms="26560" data-stop="50310">
+<button class="seek" type="button" aria-label="Seek to 0:26, With the terminals open">0:26</button>
+<div><strong>With the terminals open</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=(2\,\mathrm{mA})(3\,\mathrm{k}\Omega)=6\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>There&#39;s only one way back. All the current goes down through the resistor, so its upper end is positive. By Ohm&#39;s law, the terminal voltage is two milliamps times three kilohms, or six volts. We could get that same open circuit voltage from a six volt source. But what happens when we draw current?</p></div></li>
+<li data-ms="50960" data-stop="74070">
+<button class="seek" type="button" aria-label="Seek to 0:50, Drawing one milliamp">0:50</button>
+<div><strong>Drawing one milliamp</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>R</mi></msub><mo>=</mo><mn>2</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>−</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_R=2\,\mathrm{mA}-1\,\mathrm{mA}=1\,\mathrm{mA}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Let a load draw one milliamp. That&#39;s one milliamp less for the resistor. So the resistor current is two milliamps minus one milliamp, or one milliamp. Passing that current through three kilohms leaves three volts at the terminals. How could a voltage source give us the same drop?</p></div></li>
+<li data-ms="74720" data-stop="108750">
+<button class="seek" type="button" aria-label="Seek to 1:14, The same terminal voltage">1:14</button>
+<div><strong>The same terminal voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=6\,\mathrm{V}-i(3\,\mathrm{k}\Omega)</annotation></semantics></math></span></div>
+<p>Put a three kilohm resistor in series with the six volt source, with the positive terminal on top. For any load current i, the terminal voltage equals six volts minus i times three kilohms. With one milliamp flowing out, we again get three volts. With no current we get six. That&#39;s a source transformation. We keep the same resistance and move it from parallel with the current source to series with the voltage source.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="From a drawing to an equation">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-recap.mp4" poster="../assets/boards/u02-recap-start.webp" aria-label="From a drawing to an equation"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:02.720
+Let&#39;s put these ideas together.
+
+00:00:02.720 --&gt; 00:00:05.760
+Trace each continuous
+wire to identify a node.
+
+00:00:06.120 --&gt; 00:00:09.480
+Two resistors connected
+to the same pair of nodes
+
+00:00:09.480 --&gt; 00:00:13.480
+have the same voltage. That&#39;s how
+we recognize a parallel connection.
+
+00:00:14.080 --&gt; 00:00:16.560
+Dividing that voltage
+by each resistance
+
+00:00:16.560 --&gt; 00:00:19.360
+tells us just how the current splits.
+
+00:00:22.246 --&gt; 00:00:24.767
+At a junction the sum
+of the currents entering
+
+00:00:24.767 --&gt; 00:00:26.934
+equals the sum
+of the currents leaving.
+
+00:00:26.934 --&gt; 00:00:30.231
+Include any dependent source
+in that balance.
+
+00:00:30.922 --&gt; 00:00:34.070
+In a linear circuit
+we can add the signed currents
+
+00:00:34.070 --&gt; 00:00:36.969
+due to the independent
+sources acting separately.
+
+00:00:37.649 --&gt; 00:00:41.569
+If we want power in a resistor,
+we first add those currents,
+
+00:00:41.569 --&gt; 00:00:46.049
+and only then square the result
+and multiply by the resistance.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-recap-end.webp" width="960" height="720" alt="From a drawing to an equation" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 11 of 11 <b>Summary</b></span>
+<a class="prev" href="#slide-transform">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="21430">
+<button class="seek" type="button" aria-label="Seek to 0:00, Finding the node">0:00</button>
+<div><strong>Finding the node</strong><div class="math">Same two nodes, same voltage</div>
+<p>Let&#39;s put these ideas together. Trace each continuous wire to identify a node. Two resistors connected to the same pair of nodes have the same voltage. That&#39;s how we recognize a parallel connection. Dividing that voltage by each resistance tells us just how the current splits.</p></div></li>
+<li data-ms="22080" data-stop="48710">
+<button class="seek" type="button" aria-label="Seek to 0:22, Balancing the currents">0:22</button>
+<div><strong>Balancing the currents</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>∑</mo><msub><mi>i</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mo>∑</mo><msub><mi>i</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \sum i_{\mathrm{in}}=\sum i_{\mathrm{out}}</annotation></semantics></math></span></div>
+<p>At a junction the sum of the currents entering equals the sum of the currents leaving. Include any dependent source in that balance. In a linear circuit we can add the signed currents due to the independent sources acting separately. If we want power in a resistor, we first add those currents, and only then square the result and multiply by the resistance.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Branch current">
+<h2><span>Branch current</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A 6 mA current source feeds two identical resistors in parallel. The resistors are the only return paths.</p><img class="figure" src="../assets/figures/cp02.svg" alt="A 6 mA source feeds an upper node shared by two resistors R. Both resistors return to the lower source terminal." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-1-1">1) How much current flows through each resistor?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>1.5 mA</span></label>
+<template data-error="0">Two currents of 1.5 mA would account for only half the incoming current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>3 mA</span></label>
+<template data-error="1">The two identical paths split the 6 mA equally.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>6 mA</span></label>
+<template data-error="2">Both branches together carry 6 mA. Each takes half.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>Which condition forces the currents in the two branches to be equal?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Label both branch currents and balance the currents at the upper junction.<div class="reviews"><a href="u02.html?at=30.52#slide-3">0:30 · Parallel paths</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>3 mA</b>The two identical paths split the 6 mA equally.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3 mA</b> The two identical paths split the 6 mA equally.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-2">2) One resistor is disconnected. What happens to the current through the remaining resistor?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>It falls to zero</span></label>
+<template data-error="0">The remaining resistor still provides a complete path for current.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It stays the same</span></label>
+<template data-error="1">The source maintains the same total current, which now has only one path.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It doubles</span></label>
+<template data-error="2">All 6 mA must take the remaining path, up from 3 mA.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Redraw the junction with the disconnected path erased. What does the source control?<div class="reviews"><a href="u02.html?at=30.52#slide-3">0:30 · Parallel paths</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>It doubles</b>All 6 mA must take the remaining path, up from 3 mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It doubles</b> All 6 mA must take the remaining path, up from 3 mA.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Branch current</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A resistor on each side of a node">
+<h2><span>A resistor on each side of a node</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Two 2 kΩ resistors connect node X to fixed potentials of 8 V and 2 V. No other branch is connected at first.</p><img class="figure" src="../assets/figures/cp02-2.svg" alt="Node X connects through two equal 2 kΩ resistors to fixed potentials of 8 V and 2 V." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) What is the voltage at X?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>3 V</span></label>
+<template data-error="0">Three volts is the drop across either resistor.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>5 V</span></label>
+<template data-error="1">The equal resistors split the 6 V difference into two 3 V drops. Starting from 8 V gives 5 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>6 V</span></label>
+<template data-error="2">Six volts is the difference between the two fixed potentials.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>At which value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">v_X</annotation></semantics></math></span> are the currents on the two sides equal?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Only the difference between the two end potentials drives the current.<div class="reviews"><a href="u02.html?at=0#slide-node">0:00 · Nodal analysis with KCL</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>5 V</b>The equal resistors split the 6 V difference into two 3 V drops. Starting from 8 V gives 5 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>5 V</b> The equal resistors split the 6 V difference into two 3 V drops. Starting from 8 V gives 5 V.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="6" data-tolerance="0.03">
+<fieldset><legend id="p-check-2-2">2) Now a current source injects 1 mA into X. The end potentials stay fixed. What is the new <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>X</mi></msub></mrow><annotation encoding="application/x-tex">v_X</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Express both currents out of X in terms of the new node voltage.<div class="reviews"><a href="u02.html?at=42.72#slide-node">0:42 · Balance at the junction</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>6 V</b>In volts and milliamps, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mi>X</mi></msub><mo>−</mo><mn>8</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><msub><mi>v</mi><mi>X</mi></msub><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(v_X-8)/2+(v_X-2)/2=1</annotation></semantics></math></span>. This gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>v</mi><mi>X</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2v_X=12</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>X</mi></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_X=6</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>6 V</b> In volts and milliamps, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>v</mi><mi>X</mi></msub><mo>−</mo><mn>8</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><msub><mi>v</mi><mi>X</mi></msub><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(v_X-8)/2+(v_X-2)/2=1</annotation></semantics></math></span>. This gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>v</mi><mi>X</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">2v_X=12</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>X</mi></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">v_X=6</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A resistor on each side of a node</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A current source that copies a branch">
+<h2><span>A current source that copies a branch</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">A 9 mA supply injects current into A. Two paths return to ground. One is a 1 kΩ resistor carrying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> down. A dependent source carries <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">2i_x</annotation></semantics></math></span> down the other path.</p><img class="figure" src="../assets/figures/cp02-3.svg" alt="A 9 mA current source feeds A. The resistor current i x and the dependent source current 2 i x point down from A to ground." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) What fraction of the supply current flows through the resistor?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>One third</span></label>
+<template data-error="0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><msub><mi>i</mi><mi>x</mi></msub><mo>+</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">9\,\mathrm{mA}=i_x+2i_x</annotation></semantics></math></span>. The resistor carries 3 mA and the controlled source carries 6 mA.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>One half</span></label>
+<template data-error="1">Parallel branches have the same voltage. Their currents need not be equal.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Two thirds</span></label>
+<template data-error="2">Two thirds flows through the controlled source.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>What is the sum of the two currents leaving A in terms of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span>?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Both outgoing currents count in Kirchhoff’s current law.<div class="reviews"><a href="u02.html?at=0#slide-control">0:00 · Dependent current sources</a>
+<a href="u02.html#topic-3">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>One third</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><msub><mi>i</mi><mi>x</mi></msub><mo>+</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">9\,\mathrm{mA}=i_x+2i_x</annotation></semantics></math></span>. The resistor carries 3 mA and the controlled source carries 6 mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>One third</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo>=</mo><msub><mi>i</mi><mi>x</mi></msub><mo>+</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">9\,\mathrm{mA}=i_x+2i_x</annotation></semantics></math></span>. The resistor carries 3 mA and the controlled source carries 6 mA.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="1.5" data-tolerance="0.0075">
+<fieldset><legend id="p-check-3-2">2) Change the controlled current to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">5i_x</annotation></semantics></math></span> while keeping the 9 mA supply. What is the new node voltage?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>Update the current balance before applying Ohm’s law to the resistor.<div class="reviews"><a href="u02.html?at=64.68#slide-control">1:04 · Keep the control law</a>
+<a href="u02.html#topic-3">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>1.5 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">6i_x=9</annotation></semantics></math></span> mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">i_x=1.5</annotation></semantics></math></span> mA and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">v_A=(1.5\,\mathrm{mA})(1\,\mathrm{k}\Omega)=1.5</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1.5 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">6i_x=9</annotation></semantics></math></span> mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">i_x=1.5</annotation></semantics></math></span> mA and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1.5</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1.5</mn></mrow><annotation encoding="application/x-tex">v_A=(1.5\,\mathrm{mA})(1\,\mathrm{k}\Omega)=1.5</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A current source that copies a branch</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Two-loop mesh analysis">
+<h2><span>Two-loop mesh analysis</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-worked.mp4" poster="../assets/boards/u02-worked-start.webp" aria-label="Two-loop mesh analysis"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.912 --&gt; 00:00:04.758
+Look at the center resistor
+in this two loop circuit.
+
+00:00:04.758 --&gt; 00:00:07.066
+We want to find
+the current through it.
+
+00:00:07.902 --&gt; 00:00:10.189
+The source on the left is twelve volts
+
+00:00:10.189 --&gt; 00:00:12.857
+and the one on
+the right is nine volts.
+
+00:00:12.857 --&gt; 00:00:15.430
+Each resistance is two ohms.
+
+00:00:15.790 --&gt; 00:00:18.430
+Both sources
+have their positive terminals
+
+00:00:18.430 --&gt; 00:00:22.638
+at the top, so which way would you
+expect the center current to flow?
+
+00:00:26.440 --&gt; 00:00:29.627
+Both supplies can drive
+current down the middle.
+
+00:00:29.627 --&gt; 00:00:32.903
+Let&#39;s see how that works
+with two clockwise loop currents.
+
+00:00:33.263 --&gt; 00:00:37.263
+On the left, current one travels
+down the shared resistor.
+
+00:00:37.263 --&gt; 00:00:41.103
+On the right, current two
+travels up that same resistor.
+
+00:00:41.623 --&gt; 00:00:45.783
+So our downward branch current
+is current one minus current two.
+
+00:00:49.000 --&gt; 00:00:52.680
+Going clockwise on the left
+we gain twelve volts.
+
+00:00:52.680 --&gt; 00:00:55.560
+The top resistor carries
+only current one.
+
+00:00:55.560 --&gt; 00:00:58.040
+The center resistor
+carries the difference.
+
+00:00:58.480 --&gt; 00:01:01.440
+Using ohms and amperes,
+twice current one
+
+00:01:01.440 --&gt; 00:01:05.280
+plus twice the quantity current one
+minus current two equals twelve.
+
+00:01:08.720 --&gt; 00:01:11.832
+On the right we&#39;re going up
+through the middle resistor,
+
+00:01:11.832 --&gt; 00:01:13.484
+so reverse the difference.
+
+00:01:13.484 --&gt; 00:01:17.631
+We also pass through the nine volt
+source from plus to minus.
+
+00:01:18.158 --&gt; 00:01:19.827
+Our second equation is twice
+
+00:01:19.827 --&gt; 00:01:23.500
+current two plus twice the quantity
+current two minus current one
+
+00:01:23.500 --&gt; 00:01:25.169
+equals negative nine.
+
+00:01:29.200 --&gt; 00:01:31.360
+We only want the difference.
+
+00:01:31.360 --&gt; 00:01:34.880
+What happens if we subtract
+the second equation from the first?
+
+00:01:38.045 --&gt; 00:01:41.179
+The top resistor terms
+give twice the difference.
+
+00:01:41.179 --&gt; 00:01:45.303
+The two center terms together give
+four more copies of the difference.
+
+00:01:45.913 --&gt; 00:01:48.953
+So six times the quantity current one
+
+00:01:48.953 --&gt; 00:01:52.473
+minus current two equals twelve
+minus negative nine,
+
+00:01:52.473 --&gt; 00:01:53.923
+or twenty one.
+
+00:01:56.840 --&gt; 00:02:00.280
+The downward current
+equals twenty one divided by six,
+
+00:02:00.280 --&gt; 00:02:02.280
+or three and a half amperes.
+
+00:02:02.960 --&gt; 00:02:04.960
+Multiplying by two ohms puts
+
+00:02:04.960 --&gt; 00:02:08.080
+the junction at seven volts
+above the bottom wire.
+
+00:02:08.700 --&gt; 00:02:12.598
+So the left branch sends
+in two and a half amperes,
+
+00:02:12.598 --&gt; 00:02:15.196
+and the right branch
+sends in one ampere.
+
+00:02:15.556 --&gt; 00:02:19.396
+Together they supply exactly
+three and a half amperes.
+
+00:02:19.396 --&gt; 00:02:23.156
+The right loop current came out
+opposite to the clockwise arrow.
+</template>
+</div>
+<img class="board" src="../assets/boards/u02-worked-end.webp" width="960" height="720" alt="Two-loop mesh analysis" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="25790">
+<button class="seek" type="button" aria-label="Seek to 0:00, One physical current">0:00</button>
+<div><strong>One physical current</strong><div class="math">Which way does the current flow?</div>
+<p>Look at the center resistor in this two loop circuit. We want to find the current through it. The source on the left is twelve volts and the one on the right is nine volts. Each resistance is two ohms. Both sources have their positive terminals at the top, so which way would you expect the center current to flow?</p></div></li>
+<li data-ms="26440" data-stop="48350">
+<button class="seek" type="button" aria-label="Seek to 0:26, Choose the loop currents">0:26</button>
+<div><strong>Choose the loop currents</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><msub><mi>I</mi><mn>1</mn></msub><mo>−</mo><msub><mi>I</mi><mn>2</mn></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=I_1-I_2</annotation></semantics></math></span></div>
+<p>Both supplies can drive current down the middle. Let&#39;s see how that works with two clockwise loop currents. On the left, current one travels down the shared resistor. On the right, current two travels up that same resistor. So our downward branch current is current one minus current two.</p></div></li>
+<li data-ms="49000" data-stop="68070">
+<button class="seek" type="button" aria-label="Seek to 0:49, Walk the left loop">0:49</button>
+<div><strong>Walk the left loop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><msub><mi>I</mi><mn>1</mn></msub><mtext>  </mtext><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>I</mi><mn>1</mn></msub><mo>−</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2I_1\;+2(I_1-I_2)=12</annotation></semantics></math></span></div>
+<p>Going clockwise on the left we gain twelve volts. The top resistor carries only current one. The center resistor carries the difference. Using ohms and amperes, twice current one plus twice the quantity current one minus current two equals twelve.</p></div></li>
+<li data-ms="68720" data-stop="88230">
+<button class="seek" type="button" aria-label="Seek to 1:08, Walk the right loop">1:08</button>
+<div><strong>Walk the right loop</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><msub><mi>I</mi><mn>2</mn></msub><mtext>  </mtext><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>I</mi><mn>2</mn></msub><mo>−</mo><msub><mi>I</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>9</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2I_2\;+2(I_2-I_1)=-9</annotation></semantics></math></span></div>
+<p>On the right we&#39;re going up through the middle resistor, so reverse the difference. We also pass through the nine volt source from plus to minus. Our second equation is twice current two plus twice the quantity current two minus current one equals negative nine.</p></div></li>
+<li data-ms="88880" data-stop="116030">
+<button class="seek" type="button" aria-label="Seek to 1:28, Solve just for the difference">1:28</button>
+<div><strong>Solve just for the difference</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>6</mn><mo stretchy="false">(</mo><msub><mi>I</mi><mn>1</mn></msub><mo>−</mo><msub><mi>I</mi><mn>2</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>12</mn><mo>−</mo><mo stretchy="false">(</mo><mo>−</mo><mn>9</mn><mo stretchy="false">)</mo><mo>=</mo><mn>21</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 6(I_1-I_2)=12-(-9)=21</annotation></semantics></math></span></div>
+<p>We only want the difference. What happens if we subtract the second equation from the first? The top resistor terms give twice the difference. The two center terms together give four more copies of the difference. So six times the quantity current one minus current two equals twelve minus negative nine, or twenty one.</p></div></li>
+<li data-ms="116680" data-stop="146230">
+<button class="seek" type="button" aria-label="Seek to 1:56, Check at the junction">1:56</button>
+<div><strong>Check at the junction</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mn>21</mn><mn>6</mn></mfrac><mtext> </mtext><mi mathvariant="normal">A</mi><mo>=</mo><mn>3.5</mn><mtext> </mtext><mi mathvariant="normal">A</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{21}{6}\,\mathrm{A}=3.5\,\mathrm{A}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>7</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=7\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>The downward current equals twenty one divided by six, or three and a half amperes. Multiplying by two ohms puts the junction at seven volts above the bottom wire. So the left branch sends in two and a half amperes, and the right branch sends in one ampere. Together they supply exactly three and a half amperes. The right loop current came out opposite to the clockwise arrow.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Replace one source, retain the control">
+<h2><span>Replace one source, retain the control</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">An ideal 8 V source in series with 4 kΩ feeds node A. A 2 kΩ resistor carries <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> from A to ground. A dependent current source also draws <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> from A to ground.</p><img class="figure" src="../assets/figures/u02-question-guided.svg" alt="An 8 V source in series with 4 kΩ feeds node A. Both the 2 kΩ branch and the dependent current source draw i x from that node." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Replace the 8 V source and its series resistor by a current source in parallel with 4 kΩ. Which way must the new source point?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>From A to ground</span></label>
+<template data-error="0">A downward positive source would make the open-circuit voltage negative.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>From ground to A</span></label>
+<template data-error="1">An upward current through the source returns through the parallel resistor and makes A positive.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Either direction at the same positive value</span></label>
+<template data-error="2">Changing direction also requires changing the sign of the current value.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>Temporarily disconnect the rest of the circuit. The open-circuit voltage at A must stay positive.<div class="reviews"><a href="u02.html?at=0#slide-transform">0:00 · Source transformations</a>
+<a href="u02.html#topic-4">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>From ground to A</b>An upward current through the source returns through the parallel resistor and makes A positive.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>From ground to A</b> An upward current through the source returns through the parallel resistor and makes A positive.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-2">2) What is the magnitude of the equivalent current source?</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2">mA</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Use the current the original source would deliver into a short.<div class="reviews"><a href="u02.html?at=26.56#slide-transform">0:26 · With the terminals open</a>
+<a href="u02.html#topic-4">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>2 mA</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">I_N=8\,\mathrm V/(4\,\mathrm{k}\Omega)=2</annotation></semantics></math></span> mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>2 mA</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>N</mi></msub><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">I_N=8\,\mathrm V/(4\,\mathrm{k}\Omega)=2</annotation></semantics></math></span> mA.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-3">3) After reconnecting both original branches, which equation gives the current balance in volts and milliamps?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2=v_A/4+v_A/2</annotation></semantics></math></span></span></label>
+<template data-error="0">One branch controlled by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> is missing.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2=v_A/4+2(v_A/2)</annotation></semantics></math></span></span></label>
+<template data-error="1">The branch through 4 kΩ takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">v_A/4</annotation></semantics></math></span> mA. The 2 kΩ resistor and the dependent source each take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v_A/2</annotation></semantics></math></span> mA.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">2=v_A/4</annotation></semantics></math></span></span></label>
+<template data-error="2">This treats the two additional branches as if they canceled. Both arrows point down.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>Include the parallel resistor belonging to the source model and count both branches carrying <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span>.<div class="reviews"><a href="u02.html?at=21.8#slide-node">0:21 · Current from the left</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2=v_A/4+2(v_A/2)</annotation></semantics></math></span></b>The branch through 4 kΩ takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">v_A/4</annotation></semantics></math></span> mA. The 2 kΩ resistor and the dependent source each take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v_A/2</annotation></semantics></math></span> mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2=v_A/4+2(v_A/2)</annotation></semantics></math></span></b> The branch through 4 kΩ takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">v_A/4</annotation></semantics></math></span> mA. The 2 kΩ resistor and the dependent source each take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">v_A/2</annotation></semantics></math></span> mA.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="1.6" data-tolerance="0.008">
+<fieldset><legend id="p-step-4">4) Find the voltage at A using your balance.</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Collect the three terms proportional to the node voltage.<div class="reviews"><a href="u02.html?at=42.72#slide-node">0:42 · Balance at the junction</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>1.6 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mn>1.25</mn><msub><mi>v</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">2=1.25v_A</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">v_A=1.6</annotation></semantics></math></span> V. In the original circuit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mn>1.6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">(8-1.6)/4=1.6</annotation></semantics></math></span> mA splits into two currents of 0.8 mA.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1.6 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>=</mo><mn>1.25</mn><msub><mi>v</mi><mi>A</mi></msub></mrow><annotation encoding="application/x-tex">2=1.25v_A</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">v_A=1.6</annotation></semantics></math></span> V. In the original circuit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>8</mn><mo>−</mo><mn>1.6</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>4</mn><mo>=</mo><mn>1.6</mn></mrow><annotation encoding="application/x-tex">(8-1.6)/4=1.6</annotation></semantics></math></span> mA splits into two currents of 0.8 mA.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="A bridge with an open output">
+<h2><span>A bridge with an open output</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="-3.5" data-tolerance="0.01">
+<fieldset><legend id="p-try">Two dividers span the same 12 V supply. Node A connects to +12 V through 2 kΩ and to ground through 1 kΩ. Node B connects to +12 V through 3 kΩ and to ground through 5 kΩ. An ideal voltmeter has its red lead on A and black lead on B. What does it read?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>The meter draws no current. Use the resistor to ground in the numerator of each divider and check the order of subtraction.<div class="reviews"><a href="u02.html?at=58#slide-3">0:58 · Node voltage</a>
+<a href="u02.html#topic-2">Unit 2 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Which junction sits closer to ground? Which meter lead is on that junction? <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>-3.5 V</b>The node voltages are 12 × 1/(2 + 1) = 4 V at A and 12 × 5/(3 + 5) = 7.5 V at B. The meter reads 4 − 7.5 = −3.5 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-3.5 V</b> The node voltages are 12 × 1/(2 + 1) = 4 V at A and 12 × 5/(3 + 5) = 7.5 V at B. The meter reads 4 − 7.5 = −3.5 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>A bridge with an open output</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u03.html">Unit 3</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Tracing the nodes">
+<h2><span>Tracing the nodes</span></h2>
+<p>Trace each continuous wire as one node. Parallel elements share both endpoint nodes. Series elements share the same current because their common node has no third branch.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>1</mn></msub><mo>∥</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_1\parallel R_2=\frac{R_1 R_2}{R_1+R_2}</annotation></semantics></math></span></div>
+<p class="example">A 3 kΩ resistor and a 6 kΩ resistor share both endpoints, so they reduce to 2 kΩ. Put a 1 kΩ resistor in their common feed and the source sees 3 kΩ.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Turning currents into a node equation">
+<h2><span>Turning currents into a node equation</span></h2>
+<p>Express each resistor current leaving the unknown node as its near-end voltage minus its far-end voltage, divided by resistance. An independent current source entering the node supplies the sum.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub></mrow><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mrow><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub></mrow><msub><mi>R</mi><mn>2</mn></msub></mfrac><mo>=</mo><msub><mi>I</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{v-v_1}{R_1}+\frac{v-v_2}{R_2}=I_{\mathrm{in}}</annotation></semantics></math></span></div>
+<p class="example">A node connects to 10 V through 2 kΩ and to ground through 3 kΩ. Another 1 mA enters from a source. The equation (v − 10)/2 + v/3 = 1, in volts, kilohms and milliamperes, gives v = 7.2 V.</p>
+<div data-demonstration="u02"></div>
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Keeping a dependent source in the equation">
+<h2><span>Keeping a dependent source in the equation</span></h2>
+<p>A dependent source has a specified relationship to a current or voltage elsewhere in the network. Write its controlling variable using the same reference directions as the node equation.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>V</mi><mi>s</mi></msub><mo>−</mo><mi>v</mi></mrow><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_x=\frac{V_s-v}{R}</annotation></semantics></math></span></div>
+<p class="example">A node receives iₓ through R from Vₛ, and a dependent source supplies another iₓ from ground. If a second resistor R connects the node to ground, KCL gives v/R = 2iₓ. Thus v = 2Vₛ/3.</p>
+
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Two ways to simplify a network">
+<h2><span>Two ways to simplify a network</span></h2>
+<p>In a linear circuit, find one independent source’s contribution at a time. Set the other independent voltage sources to zero volts (shorts) and current sources to zero amperes (opens). Retain dependent-source relationships. A source transformation replaces a current source in parallel with R by a voltage source in series with R while preserving the terminal behavior.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><msub><mi>I</mi><mi mathvariant="normal">N</mi></msub><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V_{\mathrm{Th}}=I_{\mathrm{N}}R</annotation></semantics></math></span></div>
+<p class="example">For the 10 V and 1 mA example, the voltage source alone gives 6 V by division. With the 10 V source shorted, the current source sees 2 kΩ ∥ 3 kΩ = 1.2 kΩ and adds 1.2 V.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>Name the nodes before combining resistors. Choose node voltages or mesh currents, write the dependent-source constraint, and solve the resulting linear equations. Apply superposition to voltage or current before calculating power.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-overview-start.webp" alt=""></span><b>Nodes and parallel resistors</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-start.webp" alt=""></span><b>Current division</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-node"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-node-start.webp" alt=""></span><b>Nodal analysis with KCL</b></a>
+<a href="#slide-control"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-control-start.webp" alt=""></span><b>Dependent current sources</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-summary-start.webp" alt=""></span><b>Superposition of currents</b></a>
+<a href="#slide-transform"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-transform-start.webp" alt=""></span><b>Source transformations</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Branch current</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A resistor on each side of a node</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A current source that copies a branch</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Two-loop mesh analysis</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Replace one source, retain the control</b></a>
+<a href="#challenge"><span>Problem 1</span><b>A bridge with an open output</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

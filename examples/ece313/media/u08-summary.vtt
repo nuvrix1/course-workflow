@@ -1,0 +1,155 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.846
+Our two delay measurements
+are uniform between zero and one.
+
+00:00:04.846 --> 00:00:07.702
+They are independent
+in normal operation.
+
+00:00:07.702 --> 00:00:12.019
+Under a fault, half the time
+they are independent and half
+
+00:00:12.019 --> 00:00:16.034
+the time they equal the very
+same uniform delay.
+
+00:00:18.800 --> 00:00:22.700
+A flash means both delays
+were at most one fifth.
+
+00:00:22.700 --> 00:00:24.869
+Under normal operation the chance
+
+00:00:24.869 --> 00:00:26.828
+is one fifth squared, or
+
+00:00:26.828 --> 00:00:31.089
+four percent.
+What if the messages share a clock?
+
+00:00:37.150 --> 00:00:38.776
+On the shared clock,
+
+00:00:38.776 --> 00:00:40.504
+meeting the first deadline
+
+00:00:40.504 --> 00:00:43.657
+guarantees meeting the second.
+The chance is
+
+00:00:43.657 --> 00:00:47.851
+one fifth. The possible pairs
+all lie on the diagonal,
+
+00:00:47.851 --> 00:00:51.857
+even though each delay
+has a continuous distribution.
+
+00:00:54.600 --> 00:00:58.902
+Under a fault, the two clock
+settings are equally likely.
+
+00:00:58.902 --> 00:01:00.783
+Take half of four percent
+
+00:01:00.783 --> 00:01:03.909
+and add half of twenty percent. We get
+
+00:01:03.909 --> 00:01:07.584
+twelve percent.
+A flash is three times as likely
+
+00:01:07.584 --> 00:01:11.419
+under a fault as it
+is in normal operation.
+
+00:01:14.150 --> 00:01:17.492
+Suppose one third
+of systems have the fault.
+
+00:01:17.492 --> 00:01:20.771
+Prior odds of a fault are one to two.
+
+00:01:20.771 --> 00:01:24.531
+After a flash,
+what are the posterior odds?
+
+00:01:30.600 --> 00:01:32.068
+Start with prior odds
+
+00:01:32.068 --> 00:01:33.473
+of one half.
+
+00:01:33.473 --> 00:01:36.594
+Multiply by the likelihood ratio,
+twelve percent
+
+00:01:36.594 --> 00:01:39.603
+divided by four percent.
+The odds become
+
+00:01:39.603 --> 00:01:41.085
+three to two, so
+
+00:01:41.085 --> 00:01:45.354
+three out of five systems
+with a flash have the fault.
+
+00:01:45.354 --> 00:01:48.528
+Without a flash the ratio
+falls below one,
+
+00:01:48.528 --> 00:01:51.508
+so we still favor normal operation.
+
+00:01:54.250 --> 00:01:58.546
+A joint distribution can put
+positive probability on a line.
+
+00:01:58.546 --> 00:02:01.519
+No ordinary area
+density could do that.
+
+00:02:01.519 --> 00:02:04.543
+But we can always ask
+for the probability
+
+00:02:04.543 --> 00:02:06.821
+of meeting both deadlines.
+
+00:02:09.550 --> 00:02:12.607
+Inside the unit square,
+the independent part
+
+00:02:12.607 --> 00:02:15.805
+contributes half
+the product of u and v.
+
+00:02:15.805 --> 00:02:19.552
+The shared delay has to meet
+the earlier deadline.
+
+00:02:19.552 --> 00:02:22.462
+Add half the smaller of u and v.
+
+00:02:22.462 --> 00:02:26.351
+This joint cumulative distribution
+captures both cases.
+
+00:02:29.100 --> 00:02:33.810
+Set one deadline to one
+and the other delay is still uniform.
+
+00:02:33.810 --> 00:02:36.870
+Information about
+the fault was in the way
+
+00:02:36.870 --> 00:02:38.916
+the delays occurred together.
+
+00:02:38.916 --> 00:02:42.301
+Looking at either one
+alone discarded it.

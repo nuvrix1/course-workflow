@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.231
+A message uses i blocks,
+each with two slots.
+
+00:00:04.231 --> 00:00:06.403
+A defect is in slot j.
+
+00:00:06.403 --> 00:00:08.233
+We record both numbers.
+
+00:00:08.233 --> 00:00:12.578
+For three blocks,
+which columns could hold the defect?
+
+00:00:18.150 --> 00:00:19.984
+There are six choices.
+
+00:00:19.984 --> 00:00:23.763
+In row i, one
+is less than or equal to j,
+
+00:00:23.763 --> 00:00:26.232
+and j is at most twice i.
+
+00:00:26.232 --> 00:00:29.878
+The rows start at one
+and continue forever.
+
+00:00:32.450 --> 00:00:36.899
+Every allowed cell in a given
+row has the same probability.
+
+00:00:36.899 --> 00:00:38.604
+The joint mass at i
+
+00:00:38.604 --> 00:00:43.760
+and j is c times the fraction
+one quarter raised to the power i.
+
+00:00:43.760 --> 00:00:47.406
+Every cell outside
+the array has mass zero.
+
+00:00:49.950 --> 00:00:51.375
+Collect each row.
+
+00:00:51.375 --> 00:00:53.368
+The probability of i blocks
+
+00:00:53.368 --> 00:00:57.714
+is twice i times c
+times one quarter to the power i.
+
+00:00:57.714 --> 00:01:02.611
+Just summing one cell per row
+would miss the widening support.
+
+00:01:05.150 --> 00:01:09.002
+Differentiate the geometric series,
+then multiply by r.
+
+00:01:09.002 --> 00:01:11.258
+For r between zero and one,
+
+00:01:11.258 --> 00:01:16.253
+the sum from i equals one
+to infinity of i times r to the i
+
+00:01:16.253 --> 00:01:19.980
+equals r
+over the square of one minus r.
+
+00:01:22.550 --> 00:01:25.862
+At one quarter,
+that sum is four ninths.
+
+00:01:25.862 --> 00:01:28.853
+Total probability gives
+one equals twice c
+
+00:01:28.853 --> 00:01:31.193
+times four ninths. So c equals
+
+00:01:31.193 --> 00:01:34.868
+nine eighths.
+A scale factor can exceed one even
+
+00:01:34.868 --> 00:01:39.099
+though every cell probability
+must stay below it here.

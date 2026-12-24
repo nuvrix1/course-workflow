@@ -1,0 +1,116 @@
+.parts, .exercise, .scenario {line-height:1.45; overflow-wrap:anywhere}
+.parts {display:flex; flex-wrap:wrap; margin-top:2px}
+.parts a {
+  border:1px solid #1467be; border-radius:2px; text-align:center; min-width:23px;
+  font-size:.875em; line-height:20px; padding-inline:7px; text-decoration:none;
+}
+.parts a + a {margin-left:-1px}
+.parts [data-grade="correct"] {color:green}
+.parts [data-grade="incorrect"] {color:#be2416}
+.parts a:hover {background:#e4f0ff}
+.scenario {margin:11px 0 0}
+.scenario + .figure, .exercise .figure {display:block; margin:12px auto 23px; width:400px; max-width:100%; height:auto}
+.exercise .figure {margin-block:12px 29px}
+.exercise {margin:0; padding:18px 0 0; scroll-margin-top:12px}
+.exercise.part {padding:20px 0 15px; border-bottom:1px dotted #bbb}
+.exercise fieldset {padding:0; margin:0; min-inline-size:0; border:0}
+.exercise legend {padding:0; width:100%; font:inherit}
+.choice {display:flex; align-items:flex-start; padding:2px 5px; gap:7px; min-height:26px; cursor:pointer}
+.choice span {min-width:0}
+.choice input {
+  appearance:none; flex:none; width:14px; height:14px; margin:5px 0 0; border:1px solid #d6dfe6;
+  background:white; border-radius:50%; cursor:pointer;
+}
+.choice:hover input {border-color:#8fb8ee}
+.choice input:checked {border:4px solid #146ffe}
+.choice input:focus-visible {outline:3px solid #a5caff; outline-offset:1px}
+.number {display:flex; align-items:center; gap:8px; margin-top:6px}
+.number span {flex:none; white-space:nowrap}
+.number span:empty {display:none}
+.number input, .reasoning textarea {
+  display:block; width:100%; min-width:0; border:1px solid #d8e1ea; border-radius:4px;
+  background:white; font:inherit; padding:4px 8px;
+}
+.number input {height:31px}
+.reasoning {margin-top:10px}
+.reasoning summary {font-size:.95em; color:var(--blue, #086ab6); cursor:pointer}
+.reasoning label, .reasoning textarea {display:block; margin-top:7px}
+.reasoning textarea {resize:vertical}
+.exercise .actions {display:flex; align-items:center; gap:9px; margin-top:6px}
+.exercise .reasoning + .actions {margin-top:9px}
+.exercise fieldset:has(.number) + .actions {margin-top:5px}
+.exercise button[type="submit"] {
+  color:inherit; background:#efefef; border-radius:4px; border:1px solid #6c757d;
+  font:inherit; line-height:21px; padding:4px 8px;
+}
+.exercise button[type="submit"]:hover {background:#6c757d; color:white}
+.exercise [data-hint], .exercise [data-solution] {
+  padding:0; border:none; color:var(--blue, #086ab6); background:transparent; font-size:.93em;
+}
+.exercise [data-hint]:hover, .exercise [data-solution]:hover, .reasoning summary:hover {text-decoration:underline}
+.hint, .invalid {margin-top:10px; border-left:3px solid #7194b3; padding:10px 14px; background:#f4f7f9}
+.invalid {border-color:#ad331b; background:#fdf5ef}
+.reviews {display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; font-size:.9em}
+.reviews a + a::before {content:"·"; margin-right:5px}
+
+/* The compact question view has a smaller disclosure than multi-part work. */
+.attempts {background:#efefef; margin-top:10px}
+.part .feedback {margin-bottom:-5px}
+.attempts summary {position:relative; min-height:20px; padding:0 35px 0 10px; list-style:none; cursor:pointer}
+.attempts summary::-webkit-details-marker {display:none}
+.attempts[open] summary span {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.attempts summary::after {
+  content:"+"; position:absolute; right:10px; top:2px; text-align:center; line-height:12px;
+  width:12px; height:12px; color:#505050; border:1px solid #999; border-radius:50%;
+  background:linear-gradient(white, #d0d0d0);
+}
+.attempts[open] summary::after {content:"−"}
+.part .attempts {border-radius:5px; border:1px solid #dce2e7}
+.part .attempts summary {min-height:29px; padding-block:4px; border-bottom:1px solid white}
+.part .attempts summary::after {
+  content:""; width:10px; height:10px; top:6px; right:15px; border:solid #555;
+  border-width:0 1px 1px 0; border-radius:0; transform:rotate(45deg); background:none;
+}
+.part .attempts[open] summary::after {transform:rotate(225deg); top:12px}
+.part .records {padding-top:20px}
+.records {padding:0 10px 15px}
+.tabs, .attempts [role=tablist] {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px}
+.tabs {gap:9px}
+.records b {font-weight:750}
+.tabs button {
+  background:#407aa0; color:white; border:1px solid #aaa; border-radius:4px;
+  padding:1px 7px; max-width:100%; overflow-wrap:anywhere; font:inherit;
+}
+.tabs button[aria-selected=true] {background:white; color:inherit}
+.tabs button::after {content:"✕"; color:#ffe0de; margin-left:8px; font-size:1.15em; line-height:1}
+.tabs button[data-grade="correct"]::after {content:"✓"; color:#d3ffdb}
+.tabs button[aria-selected=true]::after {color:#ba2418}
+.tabs button[aria-selected=true][data-grade="correct"]::after {color:green}
+.submitted {margin-top:4px}
+.response {display:flex; gap:4px; align-items:baseline; margin-top:7px}
+.response > div {min-width:0}
+.solution > b, .mistake {display:block; margin-bottom:4px}
+.mistake:empty, .incorrect[hidden] + .solution > b {display:none}
+.incorrect:not([hidden]) + .solution {margin-top:8px}
+@media (forced-colors:active) {
+  .choice input {appearance:auto}
+  .tabs button[aria-selected=true] {outline:2px solid Highlight}
+}
+@media (max-width:480px) {
+  .number input, .reasoning textarea {font-size:16px}
+  .response {display:block}
+}
+/* Keep students' own answers and notes out of both the preview and the PDF. */
+body.printing .exercise {display:block!important; break-inside:avoid}
+body.printing :is(.parts, .exercise input, .reasoning, .actions, .hint, .feedback) {display:none!important}
+body.printing .exercise label {pointer-events:none}
+body.printing .choice {display:list-item; list-style:upper-alpha; min-height:0; padding:0; margin-left:2.3em}
+body.printing .number::before {content:""; width:10em; height:1.2em; border-bottom:1px solid #777}
+body.printing.answers .answer-key {display:block!important; margin:16px 0 4px; padding:10px 14px; background:#eee}
+.answer-key > b {display:block; margin-bottom:4px}
+@media print {
+  .exercise {display:block!important; break-inside:avoid}
+  .parts, .exercise :is(input, .reasoning, .actions, .hint, .feedback) {display:none!important}
+  .choice {display:list-item; list-style:upper-alpha; min-height:0; padding:0; margin-left:2.3em}
+  .number::before {content:""; width:10em; height:1.2em; border-bottom:1px solid #777}
+}

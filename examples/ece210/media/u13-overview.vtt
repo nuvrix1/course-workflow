@@ -1,0 +1,75 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:05.200
+When does the integral for a bilateral
+Laplace transform converge?
+
+00:00:05.560 --> 00:00:09.000
+Consider x of t
+equal to e to the minus two
+
+00:00:09.000 --> 00:00:12.058
+t times the unit step, u of t.
+
+00:00:12.578 --> 00:00:15.778
+The step makes the signal
+zero before time zero.
+
+00:00:15.778 --> 00:00:17.938
+From then on, the signal decays.
+
+00:00:21.440 --> 00:00:24.560
+The transform changes
+the size of that tail.
+
+00:00:24.560 --> 00:00:27.040
+Let sigma be the real part of s.
+
+00:00:27.886 --> 00:00:32.945
+We multiply the magnitude of x of t
+by e to the minus sigma t.
+
+00:00:33.305 --> 00:00:35.705
+For t greater than or equal to zero,
+
+00:00:35.705 --> 00:00:40.665
+we get e raised to minus the quantity
+two plus sigma, times t.
+
+00:00:41.265 --> 00:00:45.905
+For that exponential to decay,
+two plus sigma must be positive.
+
+00:00:49.080 --> 00:00:53.240
+What happens right at the boundary,
+where sigma equals minus two?
+
+00:00:56.320 --> 00:00:58.560
+The exponent becomes zero,
+
+00:00:58.560 --> 00:01:01.120
+so the weighted tail
+stays at one forever.
+
+00:01:01.800 --> 00:01:04.360
+That constant tail has infinite area.
+
+00:01:04.360 --> 00:01:07.240
+We need sigma strictly
+greater than minus two.
+
+00:01:10.960 --> 00:01:14.720
+For a left-sided signal,
+the tail extends into the past.
+
+00:01:15.400 --> 00:01:19.480
+Now we check for decay as t
+approaches negative infinity.
+
+00:01:20.160 --> 00:01:23.680
+With t negative,
+what sign must the coefficient of t
+
+00:01:23.680 --> 00:01:26.800
+have to make the exponent
+increasingly negative?

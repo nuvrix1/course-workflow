@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinusoidal signals and first-order response · ECE 210</title>
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="stylesheet" href="../assets/demos.css">
+<link rel="stylesheet" href="../assets/player.css">
+<link rel="stylesheet" href="../assets/practice.css">
+<script defer src="../assets/numbers.js"></script>
+<script defer src="../assets/viz.js"></script>
+<script defer src="../assets/signals.js"></script>
+<script defer src="../assets/demonstrations.js"></script>
+<script defer src="../assets/player.js"></script>
+<script defer src="../assets/practice.js"></script>
+<script defer src="../assets/reader.js"></script>
+</head><body data-unit="u05">
+<a class="skip" href="#main">Skip to content</a>
+<div class="reader wrap"><main id="main" tabindex="-1">
+<div class="top">
+<nav class="switch" aria-label="Unit activities">
+<div class="stages"><a class="outline" href="../index.html#u05">Unit 5</a>
+<a data-to="notes" href="#topic-1">Notes</a> / <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<button type="button" aria-label="Assignments" aria-expanded="false" aria-controls="assignments"></button>
+<div id="assignments" hidden><a href="../index.html">Home</a>
+<a class="print-link" href="#print-prelecture">Print Assignment View</a>
+<section><h2>Circuit Analysis</h2><div><b>Unit 1</b> <a data-to="prelecture" href="u01.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u01.html#check-1">Checkpoint</a> / <a data-to="homework" href="u01.html#challenge">Homework</a></div>
+<div><b>Unit 2</b> <a data-to="prelecture" href="u02.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u02.html#check-1">Checkpoint</a> / <a data-to="homework" href="u02.html#challenge">Homework</a></div>
+<div><b>Unit 3</b> <a data-to="prelecture" href="u03.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u03.html#check-1">Checkpoint</a> / <a data-to="homework" href="u03.html#challenge">Homework</a></div></section>
+<section><h2>Circuit Dynamics and AC</h2><div><b>Unit 4</b> <a data-to="prelecture" href="u04.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u04.html#check-1">Checkpoint</a> / <a data-to="homework" href="u04.html#challenge">Homework</a></div>
+<div><b>Unit 5</b> <a data-to="prelecture" href="#slide-start">Prelecture</a> / <a data-to="checkpoint" href="#check-1">Checkpoint</a> / <a data-to="homework" href="#challenge">Homework</a></div>
+<div><b>Unit 6</b> <a data-to="prelecture" href="u06.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u06.html#check-1">Checkpoint</a> / <a data-to="homework" href="u06.html#challenge">Homework</a></div>
+<div><b>Unit 7</b> <a data-to="prelecture" href="u07.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u07.html#check-1">Checkpoint</a> / <a data-to="homework" href="u07.html#challenge">Homework</a></div></section>
+<section><h2>Fourier Analysis and Signals</h2><div><b>Unit 8</b> <a data-to="prelecture" href="u08.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u08.html#check-1">Checkpoint</a> / <a data-to="homework" href="u08.html#challenge">Homework</a></div>
+<div><b>Unit 9</b> <a data-to="prelecture" href="u09.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u09.html#check-1">Checkpoint</a> / <a data-to="homework" href="u09.html#challenge">Homework</a></div>
+<div><b>Unit 10</b> <a data-to="prelecture" href="u10.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u10.html#check-1">Checkpoint</a> / <a data-to="homework" href="u10.html#challenge">Homework</a></div></section>
+<section><h2>Linear Systems and Sampling</h2><div><b>Unit 11</b> <a data-to="prelecture" href="u11.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u11.html#check-1">Checkpoint</a> / <a data-to="homework" href="u11.html#challenge">Homework</a></div>
+<div><b>Unit 12</b> <a data-to="prelecture" href="u12.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u12.html#check-1">Checkpoint</a> / <a data-to="homework" href="u12.html#challenge">Homework</a></div></section>
+<section><h2>Laplace Analysis and Feedback</h2><div><b>Unit 13</b> <a data-to="prelecture" href="u13.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u13.html#check-1">Checkpoint</a> / <a data-to="homework" href="u13.html#challenge">Homework</a></div>
+<div><b>Unit 14</b> <a data-to="prelecture" href="u14.html#slide-start">Prelecture</a> / <a data-to="checkpoint" href="u14.html#check-1">Checkpoint</a> / <a data-to="homework" href="u14.html#challenge">Homework</a></div></section></div>
+</nav>
+<button class="menu" type="button" aria-expanded="false" aria-controls="topics">Menu</button></div>
+<div id="print-tools" hidden><a id="return" href="#slide-start">Return to activity</a>
+<label><input type="checkbox" id="answers"> Include answers</label><button type="button" id="print">Print</button></div>
+<h1><span class="badge">Prelecture</span><i>Sinusoidal signals and first-order response</i></h1>
+<a id="back" href="#slide-start" hidden>Back to prelecture</a>
+<a id="review-return" hidden>Return to question</a>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What if the source keeps changing?">
+<h2><span>Overview</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-start.mp4" poster="../assets/boards/u05-start-start.webp" aria-label="What if the source keeps changing?"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.890 --&gt; 00:00:03.355
+With a constant source
+we followed the gap
+
+00:00:03.355 --&gt; 00:00:06.755
+between the capacitor voltage
+and a fixed final value.
+
+00:00:07.275 --&gt; 00:00:11.435
+Now let the source voltage fall
+while the capacitor is charging.
+
+00:00:11.435 --&gt; 00:00:13.035
+Which way will charge move?
+
+00:00:14.936 --&gt; 00:00:17.976
+We&#39;ll see why the gap
+at this very instant
+
+00:00:17.976 --&gt; 00:00:20.408
+tells us the direction of the current.
+
+00:00:23.520 --&gt; 00:00:26.880
+Then we&#39;ll replace the falling
+voltage with a sinusoid.
+
+00:00:26.880 --&gt; 00:00:28.720
+Once the transient dies away,
+
+00:00:28.720 --&gt; 00:00:31.120
+the output repeats
+at the same frequency.
+
+00:00:31.575 --&gt; 00:00:33.570
+But will the peaks line up?
+
+00:00:33.570 --&gt; 00:00:36.706
+If they don&#39;t,
+how far behind is the output?
+
+00:00:37.441 --&gt; 00:00:42.223
+We&#39;ll use the angle of a complex
+number to keep track of that timing.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-start-end.webp" width="960" height="720" alt="What if the source keeps changing?" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 1 of 10 <b>Overview</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="22870">
+<button class="seek" type="button" aria-label="Seek to 0:00, A moving target">0:00</button>
+<div><strong>A moving target</strong><div class="math">Which way is charge moving?</div>
+<p>With a constant source we followed the gap between the capacitor voltage and a fixed final value. Now let the source voltage fall while the capacitor is charging. Which way will charge move? We&#39;ll see why the gap at this very instant tells us the direction of the current.</p></div></li>
+<li data-ms="23520" data-stop="44590">
+<button class="seek" type="button" aria-label="Seek to 0:23, A repeating input">0:23</button>
+<div><strong>A repeating input</strong><div class="math">How far behind is the output?</div>
+<p>Then we&#39;ll replace the falling voltage with a sinusoid. Once the transient dies away, the output repeats at the same frequency. But will the peaks line up? If they don&#39;t, how far behind is the output? We&#39;ll use the angle of a complex number to keep track of that timing.</p></div></li></ol></details></article>
+<article id="slide-1" tabindex="-1" data-stage="prelecture" data-title="RC response to an exponential">
+<h2><span>RC response to an exponential</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-overview.mp4" poster="../assets/boards/u05-overview-start.webp" aria-label="RC response to an exponential"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.054 --&gt; 00:00:03.332
+Can a falling voltage
+charge a capacitor?
+
+00:00:03.332 --&gt; 00:00:05.614
+Let&#39;s start
+with an uncharged capacitor
+
+00:00:05.614 --&gt; 00:00:08.314
+and an RC time constant of one second.
+
+00:00:09.256 --&gt; 00:00:11.816
+With time in seconds,
+the input voltage
+
+00:00:11.816 --&gt; 00:00:14.724
+is four times e to the minus t volts.
+
+00:00:15.452 --&gt; 00:00:19.556
+So the source starts at four volts
+and immediately begins to fall.
+
+00:00:22.488 --&gt; 00:00:24.968
+What drives the current
+through the resistor
+
+00:00:24.968 --&gt; 00:00:27.513
+is the gap between these two voltages.
+
+00:00:27.913 --&gt; 00:00:31.593
+By Ohm&#39;s law, the resistor current
+equals the input voltage
+
+00:00:31.593 --&gt; 00:00:34.873
+minus the capacitor voltage,
+all divided by R.
+
+00:00:35.523 --&gt; 00:00:38.003
+The gap is positive, so charge flows
+
+00:00:38.003 --&gt; 00:00:41.043
+in and the capacitor voltage rises.
+
+00:00:43.880 --&gt; 00:00:45.960
+Follow the rising curve until
+
+00:00:45.960 --&gt; 00:00:49.320
+it meets the falling one,
+one second after we start.
+
+00:00:49.850 --&gt; 00:00:51.610
+Now the gap is zero,
+
+00:00:51.610 --&gt; 00:00:54.010
+so the resistor current is zero
+
+00:00:54.010 --&gt; 00:00:56.890
+and the capacitor voltage
+is at its maximum.
+
+00:00:58.328 --&gt; 00:01:02.135
+What happens when the source
+drops below the capacitor voltage?
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-overview-end.webp" width="960" height="720" alt="RC response to an exponential" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 2 of 10 <b>RC response to an exponential</b></span>
+<a class="prev" href="#slide-start">Prev</a>
+<a class="next" href="#slide-2">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="21670">
+<button class="seek" type="button" aria-label="Seek to 0:00, Turn on a decaying source">0:00</button>
+<div><strong>Turn on a decaying source</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_{\mathrm{in}}=4e^{-t}\,\mathrm V</annotation></semantics></math></span></div>
+<p>Can a falling voltage charge a capacitor? Let&#39;s start with an uncharged capacitor and an RC time constant of one second. With time in seconds, the input voltage is four times e to the minus t volts. So the source starts at four volts and immediately begins to fall.</p></div></li>
+<li data-ms="22320" data-stop="43150">
+<button class="seek" type="button" aria-label="Seek to 0:22, Look at the initial gap">0:22</button>
+<div><strong>Look at the initial gap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>R</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mrow><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></msub><mo>−</mo><msub><mi>v</mi><mi>C</mi></msub></mrow><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_R=\frac{v_{\mathrm{in}}-v_C}{R}</annotation></semantics></math></span></div>
+<p>What drives the current through the resistor is the gap between these two voltages. By Ohm&#39;s law, the resistor current equals the input voltage minus the capacitor voltage, all divided by R. The gap is positive, so charge flows in and the capacitor voltage rises.</p></div></li>
+<li data-ms="43800" data-stop="64790">
+<button class="seek" type="button" aria-label="Seek to 0:43, Locate the turning point">0:43</button>
+<div><strong>Locate the turning point</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mi>R</mi></msub><mo>=</mo><mn>0</mn><mtext> at the maximum</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_R=0\text{ at the maximum}</annotation></semantics></math></span></div>
+<p>Follow the rising curve until it meets the falling one, one second after we start. Now the gap is zero, so the resistor current is zero and the capacitor voltage is at its maximum. What happens when the source drops below the capacitor voltage?</p></div></li></ol></details></article>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-q-2">A falling source voltage has just dropped below the voltage on a capacitor connected through a resistor. What happens to the capacitor voltage?</legend>
+<img class="figure" src="../assets/figures/u05-question-2.svg" alt="A resistor connects the source on the left to the capacitor at the right. At this instant the source voltage is lower." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>It rises</span></label>
+<template data-error="0">Charging would require the source voltage to be higher than the capacitor voltage.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>It stays constant</span></label>
+<template data-error="1">The voltage is momentarily flat when the two voltages are equal. The source has now fallen below that level.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>It falls</span></label>
+<template data-error="2">Current now leaves the capacitor through the resistor, so the capacitor voltage falls.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-2" hidden>Use the voltages at the ends of the resistor to determine which way charge is moving.<div class="reviews"><a href="u05.html?at=43.8#slide-1">0:43 · Locate the turning point</a>
+<a href="u05.html#topic-1">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>It falls</b>Current now leaves the capacitor through the resistor, so the capacitor voltage falls.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>It falls</b> Current now leaves the capacitor through the resistor, so the capacitor voltage falls.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 3 of 10 <b>Question 1</b></span>
+<a class="prev" href="#slide-1">Prev</a>
+<a class="next" href="#slide-exponential">Next</a></nav></article>
+<article id="slide-exponential" tabindex="-1" data-stage="prelecture" data-title="Time to peak capacitor voltage">
+<h2><span>Time to peak capacitor voltage</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-exponential.mp4" poster="../assets/boards/u05-exponential-start.webp" aria-label="Time to peak capacitor voltage"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.885 --&gt; 00:00:03.608
+We saw that the capacitor
+starts discharging once
+
+00:00:03.608 --&gt; 00:00:06.165
+its voltage rises above the source.
+
+00:00:06.165 --&gt; 00:00:08.145
+Let&#39;s find exactly when they meet.
+
+00:00:08.665 --&gt; 00:00:12.105
+The resistor current
+also charges the capacitor.
+
+00:00:12.105 --&gt; 00:00:14.665
+Multiply that current
+by the resistance to get
+
+00:00:14.665 --&gt; 00:00:16.665
+the voltage across the resistor.
+
+00:00:17.025 --&gt; 00:00:21.105
+Adding the capacitor voltage gives
+us R C times the derivative of v
+
+00:00:21.105 --&gt; 00:00:25.825
+with respect to time, plus v,
+equals the input f of t.
+
+00:00:29.160 --&gt; 00:00:31.640
+Here R C is one second.
+
+00:00:31.640 --&gt; 00:00:33.720
+Using seconds and volts,
+
+00:00:33.720 --&gt; 00:00:38.040
+the derivative of v plus v
+equals four times e to the minus t.
+
+00:00:38.720 --&gt; 00:00:40.640
+The capacitor starts uncharged,
+
+00:00:40.640 --&gt; 00:00:43.120
+so v at zero equals zero.
+
+00:00:43.480 --&gt; 00:00:47.411
+An ordinary multiple
+of that exponential won&#39;t work.
+
+00:00:47.411 --&gt; 00:00:49.800
+Its derivative would
+cancel it on the left.
+
+00:00:53.440 --&gt; 00:00:56.320
+Multiply both sides by e to the t.
+
+00:00:56.320 --&gt; 00:01:00.000
+On the right,
+the exponentials cancel, leaving four.
+
+00:01:00.360 --&gt; 00:01:03.778
+On the left we can use
+the product rule backwards.
+
+00:01:04.458 --&gt; 00:01:07.978
+The equation becomes the derivative
+of e to the t times v,
+
+00:01:07.978 --&gt; 00:01:10.538
+taken as a product, equals four.
+
+00:01:13.760 --&gt; 00:01:15.691
+Integrate from zero to t.
+
+00:01:15.691 --&gt; 00:01:17.886
+Since we started at zero volts,
+
+00:01:17.886 --&gt; 00:01:20.608
+e to the t times v equals four t.
+
+00:01:21.063 --&gt; 00:01:23.057
+Divide by e to the t.
+
+00:01:23.057 --&gt; 00:01:27.900
+That gives v of t equals four
+t times e to the minus t.
+
+00:01:31.280 --&gt; 00:01:34.240
+At the peak the capacitor
+current vanishes,
+
+00:01:34.240 --&gt; 00:01:37.360
+so the capacitor voltage
+equals the source voltage.
+
+00:01:37.966 --&gt; 00:01:41.167
+Set four t times e to the minus t
+
+00:01:41.167 --&gt; 00:01:44.122
+equal to four times e to the minus t.
+
+00:01:44.482 --&gt; 00:01:46.242
+Cancel the common factor.
+
+00:01:46.242 --&gt; 00:01:50.002
+The curves meet at t
+equals one second,
+
+00:01:50.002 --&gt; 00:01:52.002
+right where the slope changes sign.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-exponential-end.webp" width="960" height="720" alt="Time to peak capacitor voltage" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 4 of 10 <b>Time to peak capacitor voltage</b></span>
+<a class="prev" href="#slide-2">Prev</a>
+<a class="next" href="#slide-probe">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-1">Related notes</a>
+<ol><li data-ms="0" data-stop="28510">
+<button class="seek" type="button" aria-label="Seek to 0:00, An equation for the gap">0:00</button>
+<div><strong>An equation for the gap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>R</mi><mi>C</mi><mtext> </mtext><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle RC\,\frac{dv}{dt}+v=f(t)</annotation></semantics></math></span></div>
+<p>We saw that the capacitor starts discharging once its voltage rises above the source. Let&#39;s find exactly when they meet. The resistor current also charges the capacitor. Multiply that current by the resistance to get the voltage across the resistor. Adding the capacitor voltage gives us R C times the derivative of v with respect to time, plus v, equals the input f of t.</p></div></li>
+<li data-ms="29160" data-stop="52550">
+<button class="seek" type="button" aria-label="Seek to 0:29, A special case">0:29</button>
+<div><strong>A special case</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{dv}{dt}+v=4e^{-t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0)=0</annotation></semantics></math></span></div>
+<p>Here R C is one second. Using seconds and volts, the derivative of v plus v equals four times e to the minus t. The capacitor starts uncharged, so v at zero equals zero. An ordinary multiple of that exponential won&#39;t work. Its derivative would cancel it on the left.</p></div></li>
+<li data-ms="53200" data-stop="73110">
+<button class="seek" type="button" aria-label="Seek to 0:53, Combine the two terms">0:53</button>
+<div><strong>Combine the two terms</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo stretchy="false">(</mo><msup><mi>e</mi><mi>t</mi></msup><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{d}{dt}(e^t v)=4</annotation></semantics></math></span></div>
+<p>Multiply both sides by e to the t. On the right, the exponentials cancel, leaving four. On the left we can use the product rule backwards. The equation becomes the derivative of e to the t times v, taken as a product, equals four.</p></div></li>
+<li data-ms="73760" data-stop="90470">
+<button class="seek" type="button" aria-label="Seek to 1:13, Use the initial value">1:13</button>
+<div><strong>Use the initial value</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>e</mi><mi>t</mi></msup><mi>v</mi><mo>=</mo><mn>4</mn><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle e^t v=4t</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=4te^{-t}</annotation></semantics></math></span></div>
+<p>Integrate from zero to t. Since we started at zero volts, e to the t times v equals four t. Divide by e to the t. That gives v of t equals four t times e to the minus t.</p></div></li>
+<li data-ms="91120" data-stop="114790">
+<button class="seek" type="button" aria-label="Seek to 1:31, When the curves meet">1:31</button>
+<div><strong>When the curves meet</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4te^{-t}=4e^{-t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t=1\,\mathrm{s}</annotation></semantics></math></span></div>
+<p>At the peak the capacitor current vanishes, so the capacitor voltage equals the source voltage. Set four t times e to the minus t equal to four times e to the minus t. Cancel the common factor. The curves meet at t equals one second, right where the slope changes sign.</p></div></li></ol></details></article>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-q-probe">An initially uncharged capacitor has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v(t)=4te^{-t}</annotation></semantics></math></span> volts for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math></span>, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> in seconds. What is the sign of its current into the positive plate just after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math></span> s?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Positive</span></label>
+<template data-error="0">A positive voltage can have a negative slope.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Negative</span></label>
+<template data-error="1">The derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">4(1-t)e^{-t}</annotation></semantics></math></span>. Just after one second it is negative, so current leaves the positive plate.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Zero</span></label>
+<template data-error="2">The slope is zero at exactly one second, when the curve reaches its maximum.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-probe" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-probe" hidden>The sign of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">i_C</annotation></semantics></math></span> follows the slope of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(t)</annotation></semantics></math></span>. Differentiate the product.<div class="reviews"><a href="u05.html?at=91.12#slide-exponential">1:31 · When the curves meet</a>
+<a href="u05.html#topic-1">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-probe">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>Negative</b>The derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">4(1-t)e^{-t}</annotation></semantics></math></span>. Just after one second it is negative, so current leaves the positive plate.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Negative</b> The derivative is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">4(1-t)e^{-t}</annotation></semantics></math></span>. Just after one second it is negative, so current leaves the positive plate.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 5 of 10 <b>Question 2</b></span>
+<a class="prev" href="#slide-exponential">Prev</a>
+<a class="next" href="#slide-3">Next</a></nav></article>
+<article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Adding sine and cosine phasors">
+<h2><span>Adding sine and cosine phasors</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05.mp4" poster="../assets/boards/u05-start.webp" aria-label="Adding sine and cosine phasors"></video>
+<template class="vtt">WEBVTT
+
+00:00:01.040 --&gt; 00:00:04.228
+We just took the difference
+of two changing voltages.
+
+00:00:04.228 --&gt; 00:00:05.840
+How would we add two voltages
+
+00:00:05.840 --&gt; 00:00:08.560
+with the same
+angular frequency, omega?
+
+00:00:09.530 --&gt; 00:00:13.130
+Suppose v of t
+equals three cosine omega t
+
+00:00:13.130 --&gt; 00:00:16.410
+plus four sine omega t, in volts.
+
+00:00:17.270 --&gt; 00:00:19.670
+We&#39;ll use the cosine as our reference.
+
+00:00:19.670 --&gt; 00:00:23.750
+Its phasor is an arrow pointing
+three units to the right.
+
+00:00:26.760 --&gt; 00:00:29.240
+The sine reaches
+its first positive peak
+
+00:00:29.240 --&gt; 00:00:31.480
+a quarter cycle after the cosine.
+
+00:00:32.140 --&gt; 00:00:34.620
+So four sine omega t equals four
+
+00:00:34.620 --&gt; 00:00:38.780
+times the cosine of omega
+t minus pi over two.
+
+00:00:39.510 --&gt; 00:00:44.230
+That quarter cycle of lag turns
+the four-volt arrow straight down.
+
+00:00:45.030 --&gt; 00:00:48.710
+Given that lag,
+can the sum ever reach seven volts?
+
+00:00:52.120 --&gt; 00:00:55.314
+It can&#39;t, because the two
+peaks never occur together.
+
+00:00:55.814 --&gt; 00:00:58.774
+To find the actual peak,
+draw the diagonal
+
+00:00:58.774 --&gt; 00:01:01.975
+from the origin to the tip
+of the second arrow.
+
+00:01:02.705 --&gt; 00:01:05.665
+Three units right
+and four down give us
+
+00:01:05.665 --&gt; 00:01:08.865
+the voltage phasor V
+equals three minus j four.
+
+00:01:12.520 --&gt; 00:01:16.440
+The arrows form a right triangle
+with sides three and four.
+
+00:01:16.800 --&gt; 00:01:20.960
+By the Pythagorean theorem,
+the diagonal has length five.
+
+00:01:20.960 --&gt; 00:01:24.160
+So the magnitude of V is five volts.
+
+00:01:25.120 --&gt; 00:01:27.600
+The diagonal points
+below the real axis,
+
+00:01:27.600 --&gt; 00:01:32.000
+so the angle of V is about
+minus fifty-three point one degrees.
+
+00:01:35.560 --&gt; 00:01:40.360
+Let&#39;s check the blue sum at time zero,
+when the sine vanishes
+
+00:01:40.360 --&gt; 00:01:43.160
+and the cosine contributes
+three volts.
+
+00:01:43.850 --&gt; 00:01:46.730
+Our phasor gives five
+times the cosine of
+
+00:01:46.730 --&gt; 00:01:48.730
+minus fifty-three point one degrees,
+
+00:01:48.730 --&gt; 00:01:50.380
+or about three volts.
+
+00:01:50.922 --&gt; 00:01:53.645
+That&#39;s the horizontal
+projection of the diagonal.
+
+00:01:53.645 --&gt; 00:01:56.426
+What changes
+if we reverse the sine term?
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-end.webp" width="960" height="720" alt="Adding sine and cosine phasors" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 6 of 10 <b>Adding sine and cosine phasors</b></span>
+<a class="prev" href="#slide-probe">Prev</a>
+<a class="next" href="#slide-4">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="25870">
+<button class="seek" type="button" aria-label="Seek to 0:00, Two voltages at the same frequency">0:00</button>
+<div><strong>Two voltages at the same frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=3\cos(\omega t)+4\sin(\omega t)</annotation></semantics></math></span></div>
+<p>We just took the difference of two changing voltages. How would we add two voltages with the same angular frequency, omega? Suppose v of t equals three cosine omega t plus four sine omega t, in volts. We&#39;ll use the cosine as our reference. Its phasor is an arrow pointing three units to the right.</p></div></li>
+<li data-ms="26520" data-stop="51470">
+<button class="seek" type="button" aria-label="Seek to 0:26, A quarter-cycle lag">0:26</button>
+<div><strong>A quarter-cycle lag</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>−</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mi>π</mi><mn>2</mn></mfrac></mstyle><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\sin(\omega t)=4\cos(\omega t-\tfrac{\pi}{2})</annotation></semantics></math></span></div>
+<p>The sine reaches its first positive peak a quarter cycle after the cosine. So four sine omega t equals four times the cosine of omega t minus pi over two. That quarter cycle of lag turns the four-volt arrow straight down. Given that lag, can the sum ever reach seven volts?</p></div></li>
+<li data-ms="52120" data-stop="71630">
+<button class="seek" type="button" aria-label="Seek to 0:52, Add the two phasors">0:52</button>
+<div><strong>Add the two phasors</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>V</mi><mo>=</mo><mn>3</mn><mo>−</mo><mi>j</mi><mn>4</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle V=3-j4</annotation></semantics></math></span></div>
+<p>It can&#39;t, because the two peaks never occur together. To find the actual peak, draw the diagonal from the origin to the tip of the second arrow. Three units right and four down give us the voltage phasor V equals three minus j four.</p></div></li>
+<li data-ms="72280" data-stop="94430">
+<button class="seek" type="button" aria-label="Seek to 1:12, Length and direction">1:12</button>
+<div><strong>Length and direction</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mn>5</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |V|=5\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mi>V</mi><mo>≈</mo><mo>−</mo><msup><mn>53.1</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle V\approx-53.1^\circ</annotation></semantics></math></span></div>
+<p>The arrows form a right triangle with sides three and four. By the Pythagorean theorem, the diagonal has length five. So the magnitude of V is five volts. The diagonal points below the real axis, so the angle of V is about minus fifty-three point one degrees.</p></div></li>
+<li data-ms="95080" data-stop="118910">
+<button class="seek" type="button" aria-label="Seek to 1:35, Check the sum at time zero">1:35</button>
+<div><strong>Check the sum at time zero</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>5</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><msup><mn>53.1</mn><mo>∘</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi><mo>≈</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0)=5\cos(-53.1^\circ)\,\mathrm{V}\approx3\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>Let&#39;s check the blue sum at time zero, when the sine vanishes and the cosine contributes three volts. Our phasor gives five times the cosine of minus fifty-three point one degrees, or about three volts. That&#39;s the horizontal projection of the diagonal. What changes if we reverse the sine term?</p></div></li></ol></details></article>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
+<h2><span>Question</span></h2>
+<form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-q-4">The peak of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">3\cos(\omega t)+4\sin(\omega t)</annotation></semantics></math></span> is 5 V. What is the peak if you reverse the sign of the sine term?</legend>
+<img class="figure" src="../assets/figures/u05-question-4.svg" alt="The original voltage phasor ends at 3 on the real axis and −4 on the imaginary axis. Dashed lines mark the two components." loading="lazy"><label class="choice">
+<input type="radio" name="answer" value="0" required><span>5 V</span></label>
+<template data-error="0">Reflecting the phasor across the real axis changes its angle and leaves its length at 5 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>7 V</span></label>
+<template data-error="1">Adding the two amplitudes would require their positive peaks to coincide.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>1 V</span></label>
+<template data-error="2">The sine and cosine are a quarter cycle apart. Subtracting their lengths treats them as opposite arrows.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-q-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-q-4" hidden>Draw the sine and cosine phasors with a common cosine reference, then redraw the sine phasor with the opposite sign.<div class="reviews"><a href="u05.html?at=72.28#slide-3">1:12 · Length and direction</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-q-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>5 V</b>Reflecting the phasor across the real axis changes its angle and leaves its length at 5 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>5 V</b> Reflecting the phasor across the real axis changes its angle and leaves its length at 5 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Slide 7 of 10 <b>Question 3</b></span>
+<a class="prev" href="#slide-3">Prev</a>
+<a class="next" href="#slide-5">Next</a></nav></article>
+<article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Phasor addition with a 90° lead">
+<h2><span>Phasor addition with a 90° lead</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-summary.mp4" poster="../assets/boards/u05-summary-start.webp" aria-label="Phasor addition with a 90° lead"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.889 --&gt; 00:00:04.409
+Reversing the sine turns
+a lag into a lead.
+
+00:00:04.409 --&gt; 00:00:08.071
+Let&#39;s try a lead with two equal
+amplitudes at the same frequency.
+
+00:00:09.041 --&gt; 00:00:10.801
+Two cosine omega t
+
+00:00:10.801 --&gt; 00:00:13.761
+gives us a phasor
+of two volts at zero degrees.
+
+00:00:17.431 --&gt; 00:00:20.506
+Let the second cosine lead
+by a quarter cycle.
+
+00:00:21.226 --&gt; 00:00:24.746
+Two times the cosine of omega
+t plus ninety degrees
+
+00:00:24.746 --&gt; 00:00:26.666
+gives us j two volts.
+
+00:00:27.166 --&gt; 00:00:30.468
+Place its upward arrow
+at the tip of the first.
+
+00:00:33.400 --&gt; 00:00:36.680
+The equal sides put the diagonal
+halfway between them,
+
+00:00:36.680 --&gt; 00:00:38.760
+at positive forty-five degrees.
+
+00:00:39.375 --&gt; 00:00:44.157
+By the Pythagorean theorem, its length
+is two times the square root of two.
+
+00:00:45.147 --&gt; 00:00:48.347
+So v of t is two
+times the square root of two
+
+00:00:48.347 --&gt; 00:00:53.387
+times the cosine of omega t
+plus forty-five degrees, in volts.
+
+00:00:54.357 --&gt; 00:00:58.757
+That positive angle tells us the sum
+peaks earlier than our reference.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-summary-end.webp" width="960" height="720" alt="Phasor addition with a 90° lead" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 8 of 10 <b>Phasor addition with a 90° lead</b></span>
+<a class="prev" href="#slide-4">Prev</a>
+<a class="next" href="#slide-steady">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-3">Related notes</a>
+<ol><li data-ms="0" data-stop="16510">
+<button class="seek" type="button" aria-label="Seek to 0:00, Use a cosine reference">0:00</button>
+<div><strong>Use a cosine reference</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\cos(\omega t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mn>2</mn><mi mathvariant="normal">∠</mi><msup><mn>0</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to 2\angle0^\circ</annotation></semantics></math></span></div>
+<p>Reversing the sine turns a lag into a lead. Let&#39;s try a lead with two equal amplitudes at the same frequency. Two cosine omega t gives us a phasor of two volts at zero degrees.</p></div></li>
+<li data-ms="17160" data-stop="32590">
+<button class="seek" type="button" aria-label="Seek to 0:17, Add a quarter-cycle lead">0:17</button>
+<div><strong>Add a quarter-cycle lead</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><msup><mn>90</mn><mo>∘</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2\cos(\omega t+90^\circ)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mi>j</mi><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to j2</annotation></semantics></math></span></div>
+<p>Let the second cosine lead by a quarter cycle. Two times the cosine of omega t plus ninety degrees gives us j two volts. Place its upward arrow at the tip of the first.</p></div></li>
+<li data-ms="33240" data-stop="61350">
+<button class="seek" type="button" aria-label="Seek to 0:33, Read back the waveform">0:33</button>
+<div><strong>Read back the waveform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msqrt><mn>2</mn></msqrt><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo>+</mo><msup><mn>45</mn><mo>∘</mo></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=2\sqrt2\cos(\omega t+45^\circ)\,\mathrm V</annotation></semantics></math></span></div>
+<p>The equal sides put the diagonal halfway between them, at positive forty-five degrees. By the Pythagorean theorem, its length is two times the square root of two. So v of t is two times the square root of two times the cosine of omega t plus forty-five degrees, in volts. That positive angle tells us the sum peaks earlier than our reference.</p></div></li></ol></details></article>
+<article id="slide-steady" tabindex="-1" data-stage="prelecture" data-title="Sinusoidal steady state">
+<h2><span>Sinusoidal steady state</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-steady.mp4" poster="../assets/boards/u05-steady-start.webp" aria-label="Sinusoidal steady state"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.985 --&gt; 00:00:03.727
+So far we&#39;ve used phasors to add
+
+00:00:03.727 --&gt; 00:00:06.380
+two signals at the same frequency.
+
+00:00:06.380 --&gt; 00:00:08.857
+We can use them to solve
+a circuit as well.
+
+00:00:09.398 --&gt; 00:00:11.655
+For a sinusoidal steady state,
+
+00:00:11.655 --&gt; 00:00:14.724
+write v of t
+as the real part of the phasor
+
+00:00:14.724 --&gt; 00:00:17.612
+V times e to the j omega t.
+
+00:00:18.212 --&gt; 00:00:21.572
+The common exponential
+carries the time dependence,
+
+00:00:21.572 --&gt; 00:00:25.732
+so the phasor only has to tell
+us amplitude and phase.
+
+00:00:28.440 --&gt; 00:00:32.600
+Differentiate that exponential and you
+bring down a factor of j omega.
+
+00:00:33.120 --&gt; 00:00:35.200
+So in our capacitor equation,
+
+00:00:35.200 --&gt; 00:00:39.040
+replace the time derivative
+by multiplication by j omega.
+
+00:00:39.480 --&gt; 00:00:41.320
+Collecting the two terms,
+
+00:00:41.320 --&gt; 00:00:43.960
+one plus j omega R C,
+
+00:00:43.960 --&gt; 00:00:48.120
+times the output phasor V,
+equals the input phasor F.
+
+00:00:51.640 --&gt; 00:00:56.120
+Pick the frequency where omega
+times R C equals one.
+
+00:00:56.480 --&gt; 00:00:58.960
+Then the ratio
+of output to input is one
+
+00:00:58.960 --&gt; 00:01:00.480
+over one plus j.
+
+00:01:00.480 --&gt; 00:01:04.240
+The denominator goes one
+unit right and one unit up.
+
+00:01:04.789 --&gt; 00:01:07.337
+Its length is the square root of two,
+
+00:01:07.337 --&gt; 00:01:10.262
+and its angle
+is positive forty five degrees.
+
+00:01:13.480 --&gt; 00:01:17.320
+Taking the reciprocal inverts
+the length and reverses the angle.
+
+00:01:17.943 --&gt; 00:01:22.232
+So the magnitude of the ratio
+is one over the square root of two,
+
+00:01:22.232 --&gt; 00:01:25.470
+and its angle
+is negative forty five degrees.
+
+00:01:25.830 --&gt; 00:01:29.590
+That puts the output peak
+an eighth of a cycle later.
+
+00:01:29.590 --&gt; 00:01:32.070
+Any initial charge
+affects the transient,
+
+00:01:32.070 --&gt; 00:01:34.310
+which we&#39;ve allowed to die away.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-steady-end.webp" width="960" height="720" alt="Sinusoidal steady state" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 9 of 10 <b>Sinusoidal steady state</b></span>
+<a class="prev" href="#slide-5">Prev</a>
+<a class="next" href="#slide-recap">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-4">Related notes</a>
+<ol><li data-ms="0" data-stop="27790">
+<button class="seek" type="button" aria-label="Seek to 0:00, One frequency at a time">0:00</button>
+<div><strong>One frequency at a time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">{</mo><mi>V</mi><msup><mi>e</mi><mrow><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mo stretchy="false">}</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=\mathrm{Re}\{V e^{j\omega t}\}</annotation></semantics></math></span></div>
+<p>So far we&#39;ve used phasors to add two signals at the same frequency. We can use them to solve a circuit as well. For a sinusoidal steady state, write v of t as the real part of the phasor V times e to the j omega t. The common exponential carries the time dependence, so the phasor only has to tell us amplitude and phase.</p></div></li>
+<li data-ms="28440" data-stop="50990">
+<button class="seek" type="button" aria-label="Seek to 0:28, Differentiating a sinusoid">0:28</button>
+<div><strong>Differentiating a sinusoid</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><mi>R</mi><mi>C</mi><mo stretchy="false">)</mo><mi>V</mi><mo>=</mo><mi>F</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (1+j\omega RC)V=F</annotation></semantics></math></span></div>
+<p>Differentiate that exponential and you bring down a factor of j omega. So in our capacitor equation, replace the time derivative by multiplication by j omega. Collecting the two terms, one plus j omega R C, times the output phasor V, equals the input phasor F.</p></div></li>
+<li data-ms="51640" data-stop="72830">
+<button class="seek" type="button" aria-label="Seek to 0:51, At one particular frequency">0:51</button>
+<div><strong>At one particular frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ω</mi><mi>R</mi><mi>C</mi><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \omega RC=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>V</mi><mi>F</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>j</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{V}{F}=\frac{1}{1+j}</annotation></semantics></math></span></div>
+<p>Pick the frequency where omega times R C equals one. Then the ratio of output to input is one over one plus j. The denominator goes one unit right and one unit up. Its length is the square root of two, and its angle is positive forty five degrees.</p></div></li>
+<li data-ms="73480" data-stop="97270">
+<button class="seek" type="button" aria-label="Seek to 1:13, Read the reciprocal">1:13</button>
+<div><strong>Read the reciprocal</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mo fence="true">∣</mo><mi>V</mi><mi mathvariant="normal">/</mi><mi>F</mi><mo fence="true">∣</mo></mrow><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \left|V/F\right|=1/\sqrt{2}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∠</mi><mo stretchy="false">(</mo><mi>V</mi><mi mathvariant="normal">/</mi><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><msup><mn>45</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \angle(V/F)=-45^\circ</annotation></semantics></math></span></div>
+<p>Taking the reciprocal inverts the length and reverses the angle. So the magnitude of the ratio is one over the square root of two, and its angle is negative forty five degrees. That puts the output peak an eighth of a cycle later. Any initial charge affects the transient, which we&#39;ve allowed to die away.</p></div></li></ol></details></article>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Two ways to follow a changing voltage">
+<h2><span>Summary</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-recap.mp4" poster="../assets/boards/u05-recap-start.webp" aria-label="Two ways to follow a changing voltage"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.960 --&gt; 00:00:03.280
+The two ways
+of describing this circuit
+
+00:00:03.280 --&gt; 00:00:05.040
+answer different questions.
+
+00:00:05.400 --&gt; 00:00:08.122
+To follow a capacitor
+from its initial voltage,
+
+00:00:08.122 --&gt; 00:00:11.338
+use the current.
+The current equals the source voltage
+
+00:00:11.338 --&gt; 00:00:14.967
+minus the capacitor voltage,
+divided by the resistance.
+
+00:00:15.567 --&gt; 00:00:19.887
+The voltage peaks when that current
+changes from positive to negative.
+
+00:00:22.680 --&gt; 00:00:25.960
+For the sinusoidal steady state,
+use a phasor.
+
+00:00:25.960 --&gt; 00:00:29.240
+Its length gives the peak
+amplitude in our convention,
+
+00:00:29.240 --&gt; 00:00:31.240
+and its angle gives the phase.
+
+00:00:31.920 --&gt; 00:00:36.640
+To add phasors, use the same frequency
+and the same cosine reference.
+
+00:00:37.240 --&gt; 00:00:39.560
+Next we&#39;ll see how a resistor,
+
+00:00:39.560 --&gt; 00:00:42.920
+an inductor and a capacitor
+each change the relation
+
+00:00:42.920 --&gt; 00:00:45.320
+between the voltage
+and current phasors.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-recap-end.webp" width="960" height="720" alt="Two ways to follow a changing voltage" loading="lazy">
+<nav class="step" aria-label="Sequence">
+<span>Slide 10 of 10 <b>Summary</b></span>
+<a class="prev" href="#slide-steady">Prev</a>
+<a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+<a href="#topic-5">Related notes</a>
+<ol><li data-ms="0" data-stop="21950">
+<button class="seek" type="button" aria-label="Seek to 0:00, Watch the gap">0:00</button>
+<div><strong>Watch the gap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mfrac><mrow><mi>f</mi><mo>−</mo><mi>v</mi></mrow><mi>R</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=\frac{f-v}{R}</annotation></semantics></math></span></div>
+<p>The two ways of describing this circuit answer different questions. To follow a capacitor from its initial voltage, use the current. The current equals the source voltage minus the capacitor voltage, divided by the resistance. The voltage peaks when that current changes from positive to negative.</p></div></li>
+<li data-ms="22600" data-stop="48110">
+<button class="seek" type="button" aria-label="Seek to 0:22, Compare the peaks">0:22</button>
+<div><strong>Compare the peaks</strong><div class="math">Same frequency and reference</div>
+<p>For the sinusoidal steady state, use a phasor. Its length gives the peak amplitude in our convention, and its angle gives the phase. To add phasors, use the same frequency and the same cosine reference. Next we&#39;ll see how a resistor, an inductor and a capacitor each change the relation between the voltage and current phasors.</p></div></li></ol></details></article></div>
+<div id="print-checkpoint" class="activity"><article id="check-1" tabindex="-1" data-stage="checkpoint" data-title="Peak of the sum">
+<h2><span>Peak of the sum</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-1-1" aria-label="Part 1">1</a><a href="#check-1-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Two 1 V peak cosine waves have the same frequency. The second leads the first by a quarter cycle.</p><img class="figure" src="../assets/figures/cp05.svg" alt="Two 1 V peak cosines on common axes. The dashed second wave peaks a quarter period before the solid first wave." loading="lazy"><form class="exercise part" id="check-1-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-check-1-1">1) How does the peak of their sum compare with 2 V?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Greater than 2 V</span></label>
+<template data-error="0">Even two perfectly aligned peaks would add to only 2 V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Equal to 2 V</span></label>
+<template data-error="1">The two waves reach their peaks at different times.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Less than 2 V</span></label>
+<template data-error="2">Their phasors meet at a right angle. The diagonal has length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math></span> V.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does the angle between the phasors affect the length of their sum?<textarea rows="3" id="reason-check-1" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-1" hidden>Draw the two peak phasors tip to tail with their given phase separation.<div class="reviews"><a href="u05.html?at=52.12#slide-3">0:52 · Add the two phasors</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>Less than 2 V</b>Their phasors meet at a right angle. The diagonal has length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Less than 2 V</b> Their phasors meet at a right angle. The diagonal has length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt{2}</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="check-1-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-1-2">2) Relative to the first wave, where is the nearest peak of the sum?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>An eighth of a cycle earlier</span></label>
+<template data-error="0">The sum points halfway between the two equal phasors, giving a 45° lead.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>At the same time</span></label>
+<template data-error="1">The second phasor turns the sum toward its own 90° lead.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>An eighth of a cycle later</span></label>
+<template data-error="2">The second wave leads the first, so the sum reaches its peak earlier.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-1-2" hidden>Use the first wave as the phase reference. What angle does the resultant make with it?<div class="reviews"><a href="u05.html?at=72.28#slide-3">1:12 · Length and direction</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-1-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>An eighth of a cycle earlier</b>The sum points halfway between the two equal phasors, giving a 45° lead.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>An eighth of a cycle earlier</b> The sum points halfway between the two equal phasors, giving a 45° lead.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 3 <b>Peak of the sum</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="#check-2">Next</a></nav></article>
+<article id="check-2" tabindex="-1" data-stage="checkpoint" data-title="A changing source and a stationary point">
+<h2><span>A changing source and a stationary point</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-2-1" aria-label="Part 1">1</a><a href="#check-2-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Time is in seconds. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t\ge0</annotation></semantics></math></span>, an RC circuit satisfies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>+</mo><mi>v</mi><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">dv/dt+v=6e^{-t}</annotation></semantics></math></span>. The capacitor voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">v(t)=(2+6t)e^{-t}</annotation></semantics></math></span> in volts.</p><img class="figure" src="../assets/figures/cp05-2.svg" alt="A falling voltage source starts at 6 V. The capacitor in the series RC circuit starts at 2 V." loading="lazy"><form class="exercise part" id="check-2-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-check-2-1">1) What is the initial slope of the capacitor voltage?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>−2 V/s</span></label>
+<template data-error="0">The natural decay alone would produce this slope. The source is still connected.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>+4 V/s</span></label>
+<template data-error="1">The source starts at 6 V and the capacitor at 2 V. The equation gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">dv/dt=6-2=4</annotation></semantics></math></span> V/s.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>+6 V/s</span></label>
+<template data-error="2">Six volts per second would require a zero initial voltage.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How does the sign of the resistor current follow from the voltage difference?<textarea rows="3" id="reason-check-2" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-1" hidden>Find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(0)</annotation></semantics></math></span> first, then isolate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">dv/dt</annotation></semantics></math></span>.<div class="reviews"><a href="u05.html?at=0#slide-exponential">0:00 · Time to peak capacitor voltage</a>
+<a href="u05.html#topic-1">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>+4 V/s</b>The source starts at 6 V and the capacitor at 2 V. The equation gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">dv/dt=6-2=4</annotation></semantics></math></span> V/s.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>+4 V/s</b> The source starts at 6 V and the capacitor at 2 V. The equation gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>=</mo><mn>6</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">dv/dt=6-2=4</annotation></semantics></math></span> V/s.</div></form>
+<form class="exercise part" id="check-2-2" tabindex="-1" data-correct="0.6666666666666666" data-tolerance="0.003333333333333333">
+<fieldset><legend id="p-check-2-2">2) At what time does the capacitor voltage reach its maximum?</legend>
+<label class="number"><input aria-labelledby="p-check-2-2 label-check-2-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-2-2">s</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-2-2" hidden>Set the slope to zero and compare the two exponentials. The exponential factor is always positive.<div class="reviews"><a href="u05.html?at=91.12#slide-exponential">1:31 · When the curves meet</a>
+<a href="u05.html#topic-1">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-2-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>0.6666667 s</b>At the maximum, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(2+6t)e^{-t}=6e^{-t}</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">t=4/6=2/3</annotation></semantics></math></span> s. The sign of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">4-6t</annotation></semantics></math></span> changes from positive to negative there.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>0.6666667 s</b> At the maximum, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo>+</mo><mn>6</mn><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">(2+6t)e^{-t}=6e^{-t}</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">t=4/6=2/3</annotation></semantics></math></span> s. The sign of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>−</mo><mn>6</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">4-6t</annotation></semantics></math></span> changes from positive to negative there.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 2 of 3 <b>A changing source and a stationary point</b></span>
+<a class="prev" href="#check-1">Prev</a>
+<a class="next" href="#check-3">Next</a></nav></article>
+<article id="check-3" tabindex="-1" data-stage="checkpoint" data-title="A cosine and a negative sine">
+<h2><span>A cosine and a negative sine</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#check-3-1" aria-label="Part 1">1</a><a href="#check-3-2" aria-label="Part 2">2</a></nav>
+<p class="scenario">Add <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">6\cos(\omega t)</annotation></semantics></math></span> V and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>8</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>ω</mi><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">-8\sin(\omega t)</annotation></semantics></math></span> V with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\omega&gt;0</annotation></semantics></math></span>. Use a cosine reference and peak phasors.</p><img class="figure" src="../assets/figures/cp05-3.svg" alt="One full cycle. The 6 V cosine begins at its peak. The 8 V negative sine begins at zero and falls." loading="lazy"><form class="exercise part" id="check-3-1" tabindex="-1" data-correct="0" data-tolerance="0.001">
+<fieldset><legend id="p-check-3-1">1) Where does the phasor of the second signal point?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span>Up</span></label>
+<template data-error="0">Negative sine equals cosine advanced by a quarter cycle. The second phasor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>j</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">+j8</annotation></semantics></math></span> V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span>Down</span></label>
+<template data-error="1">A downward phasor would give positive sine.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span>Left</span></label>
+<template data-error="2">Pointing left would make the signal negative at time zero.</template></fieldset>
+<details class="reasoning"><summary>Reasoning (optional)</summary>
+<label>How can you check the phase sign by looking at what the waveform does just after zero?<textarea rows="3" id="reason-check-3" maxlength="3000"></textarea></label></details>
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-1" hidden>Expand <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>θ</mi><mo>+</mo><msup><mn>90</mn><mo>∘</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\cos(\theta+90^\circ)</annotation></semantics></math></span>.<div class="reviews"><a href="u05.html?at=26.52#slide-3">0:26 · A quarter-cycle lag</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>Up</b>Negative sine equals cosine advanced by a quarter cycle. The second phasor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>j</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">+j8</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>Up</b> Negative sine equals cosine advanced by a quarter cycle. The second phasor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>+</mo><mi>j</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">+j8</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="check-3-2" tabindex="-1" data-correct="10" data-tolerance="0.05">
+<fieldset><legend id="p-check-3-2">2) What is the peak amplitude of the sum?</legend>
+<label class="number"><input aria-labelledby="p-check-3-2 label-check-3-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-check-3-2">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-check-3-2" hidden>The coordinates are perpendicular. Take the length after adding.<div class="reviews"><a href="u05.html?at=52.12#slide-3">0:52 · Add the two phasors</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-check-3-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>10 V</b>The total phasor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mi>j</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">6+j8</annotation></semantics></math></span> V, so the amplitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sqrt{6^2+8^2}=10</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>10 V</b> The total phasor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mi>j</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">6+j8</annotation></semantics></math></span> V, so the amplitude is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mrow><msup><mn>6</mn><mn>2</mn></msup><mo>+</mo><msup><mn>8</mn><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>10</mn></mrow><annotation encoding="application/x-tex">\sqrt{6^2+8^2}=10</annotation></semantics></math></span> V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 3 of 3 <b>A cosine and a negative sine</b></span>
+<a class="prev" href="#check-2">Prev</a>
+<a class="next" href="#challenge">Homework</a></nav></article></div>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Natural and forced RC responses">
+<h2><span>Natural and forced RC responses</span></h2>
+
+<div class="film">
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u05-worked.mp4" poster="../assets/boards/u05-worked-start.webp" aria-label="Natural and forced RC responses"></video>
+<template class="vtt">WEBVTT
+
+00:00:00.880 --&gt; 00:00:03.440
+This capacitor starts at two volts
+
+00:00:03.440 --&gt; 00:00:06.800
+and has a time constant
+of one quarter of a second.
+
+00:00:07.244 --&gt; 00:00:11.345
+For time greater than or equal to zero
+the source supplies six
+
+00:00:11.345 --&gt; 00:00:15.112
+times e to the minus t volts,
+with time in seconds.
+
+00:00:16.089 --&gt; 00:00:18.644
+We want the complete
+capacitor voltage.
+
+00:00:18.644 --&gt; 00:00:20.837
+Even though the source is falling,
+
+00:00:20.837 --&gt; 00:00:23.226
+which way should
+the voltage move at first?
+
+00:00:27.598 --&gt; 00:00:30.554
+The source starts four volts
+above the capacitor,
+
+00:00:30.554 --&gt; 00:00:32.794
+so the current initially charges it.
+
+00:00:33.154 --&gt; 00:00:36.354
+Adding the resistor
+and capacitor drops in volts
+
+00:00:36.354 --&gt; 00:00:39.154
+gives one quarter
+times the derivative of v,
+
+00:00:39.154 --&gt; 00:00:42.914
+plus v, equals six
+times e to the minus t.
+
+00:00:43.594 --&gt; 00:00:46.954
+The initial condition
+is v of zero equals two.
+
+00:00:50.600 --&gt; 00:00:54.200
+Because differentiating
+an exponential preserves its shape,
+
+00:00:54.200 --&gt; 00:00:58.760
+try a particular solution
+of A times e to the minus t.
+
+00:00:59.120 --&gt; 00:01:02.960
+Its derivative is the same
+expression with a minus sign.
+
+00:01:02.960 --&gt; 00:01:07.040
+Substitute both terms and divide
+out the common exponential.
+
+00:01:07.727 --&gt; 00:01:11.650
+We&#39;re left with negative A over four
+plus A equals six.
+
+00:01:11.650 --&gt; 00:01:14.919
+Three quarters of A is six,
+so A is eight.
+
+00:01:18.440 --&gt; 00:01:21.456
+Eight times e to the minus t
+solves the equation
+
+00:01:21.456 --&gt; 00:01:23.403
+but starts at eight volts.
+
+00:01:23.403 --&gt; 00:01:25.446
+We need it to start at two.
+
+00:01:26.046 --&gt; 00:01:29.566
+The natural response
+has a quarter second time constant,
+
+00:01:29.566 --&gt; 00:01:32.046
+so its exponent is negative four t.
+
+00:01:32.406 --&gt; 00:01:36.730
+That gives v of t equals eight
+times e to the minus t
+
+00:01:36.730 --&gt; 00:01:39.930
+plus K times e to the minus four t.
+
+00:01:43.600 --&gt; 00:01:47.040
+At time zero both
+exponentials are one.
+
+00:01:47.040 --&gt; 00:01:50.400
+Our initial condition gives
+two equals eight plus K.
+
+00:01:51.000 --&gt; 00:01:53.080
+So K is negative six.
+
+00:01:53.080 --&gt; 00:01:56.120
+The natural term removes
+six volts at the start,
+
+00:01:56.120 --&gt; 00:01:59.160
+then decays more
+quickly than the particular solution.
+
+00:02:02.280 --&gt; 00:02:06.629
+Our capacitor voltage is eight
+times e to the minus t,
+
+00:02:06.629 --&gt; 00:02:09.938
+minus six
+times e to the minus four t volts,
+
+00:02:09.938 --&gt; 00:02:12.207
+for t greater than or equal to zero.
+
+00:02:12.647 --&gt; 00:02:16.567
+It starts at two volts
+and initially rises, as predicted.
+
+00:02:16.567 --&gt; 00:02:19.287
+Once it catches the source,
+the current reverses
+
+00:02:19.287 --&gt; 00:02:21.927
+and both voltages
+eventually approach zero.
+</template>
+</div>
+<img class="board" src="../assets/boards/u05-worked-end.webp" width="960" height="720" alt="Natural and forced RC responses" loading="lazy">
+<div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
+<details class="transcript"><summary>Transcript</summary>
+
+<ol><li data-ms="0" data-stop="26590">
+<button class="seek" type="button" aria-label="Seek to 0:00, Predict the first motion">0:00</button>
+<div><strong>Predict the first motion</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f(t)=6e^{-t}\,\mathrm{V}</annotation></semantics></math></span></div>
+<p>This capacitor starts at two volts and has a time constant of one quarter of a second. For time greater than or equal to zero the source supplies six times e to the minus t volts, with time in seconds. We want the complete capacitor voltage. Even though the source is falling, which way should the voltage move at first?</p></div></li>
+<li data-ms="27240" data-stop="49710">
+<button class="seek" type="button" aria-label="Seek to 0:27, Write the circuit equation">0:27</button>
+<div><strong>Write the circuit equation</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mn>1</mn><mn>4</mn></mfrac><mfrac><mrow><mi>d</mi><mi>v</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac14\frac{dv}{dt}+v=6e^{-t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0)=2</annotation></semantics></math></span></div>
+<p>The source starts four volts above the capacitor, so the current initially charges it. Adding the resistor and capacitor drops in volts gives one quarter times the derivative of v, plus v, equals six times e to the minus t. The initial condition is v of zero equals two.</p></div></li>
+<li data-ms="50360" data-stop="77790">
+<button class="seek" type="button" aria-label="Seek to 0:50, Find a particular solution">0:50</button>
+<div><strong>Find a particular solution</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>v</mi><mi>p</mi></msub><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v_p=Ae^{-t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mi>A</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mi>A</mi><mo>=</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -A/4+A=6</annotation></semantics></math></span></div>
+<p>Because differentiating an exponential preserves its shape, try a particular solution of A times e to the minus t. Its derivative is the same expression with a minus sign. Substitute both terms and divide out the common exponential. We&#39;re left with negative A over four plus A equals six. Three quarters of A is six, so A is eight.</p></div></li>
+<li data-ms="78440" data-stop="102710">
+<button class="seek" type="button" aria-label="Seek to 1:18, Leave room for the initial voltage">1:18</button>
+<div><strong>Leave room for the initial voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>+</mo><mi>K</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=8e^{-t}+Ke^{-4t}</annotation></semantics></math></span></div>
+<p>Eight times e to the minus t solves the equation but starts at eight volts. We need it to start at two. The natural response has a quarter second time constant, so its exponent is negative four t. That gives v of t equals eight times e to the minus t plus K times e to the minus four t.</p></div></li>
+<li data-ms="103360" data-stop="121630">
+<button class="seek" type="button" aria-label="Seek to 1:43, Set the constant">1:43</button>
+<div><strong>Set the constant</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mo>=</mo><mn>8</mn><mo>+</mo><mi>K</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2=8+K</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>K</mi><mo>=</mo><mo>−</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle K=-6</annotation></semantics></math></span></div>
+<p>At time zero both exponentials are one. Our initial condition gives two equals eight plus K. So K is negative six. The natural term removes six volts at the start, then decays more quickly than the particular solution.</p></div></li>
+<li data-ms="122280" data-stop="145190">
+<button class="seek" type="button" aria-label="Seek to 2:02, Check the shape">2:02</button>
+<div><strong>Check the shape</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>8</mn><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>−</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=(8e^{-t}-6e^{-4t})\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq0</annotation></semantics></math></span></div>
+<p>Our capacitor voltage is eight times e to the minus t, minus six times e to the minus four t volts, for t greater than or equal to zero. It starts at two volts and initially rises, as predicted. Once it catches the source, the current reverses and both voltages eventually approach zero.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="From a sine input to a capacitor phasor">
+<h2><span>From a sine input to a capacitor phasor</span></h2>
+<nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
+<p class="scenario">An RC low-pass filter has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi><mo>=</mo><mn>0.02</mn></mrow><annotation encoding="application/x-tex">RC=0.02</annotation></semantics></math></span> s and output across the capacitor. Its steady input is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\sin(50t)</annotation></semantics></math></span> V. Use a cosine reference and peak phasors.</p><img class="figure" src="../assets/figures/u05-question-guided.svg" alt="The sinusoidal input drives a series R and C. The output voltage is taken across the capacitor with the upper plate positive." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-1">1) Which input phasor represents this sine wave?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span> V</span></label>
+<template data-error="0">This cosine would start at positive four volts.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V</span></label>
+<template data-error="1"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\sin(50t)=4\cos(50t-\pi/2)</annotation></semantics></math></span>, giving a phasor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">j4</annotation></semantics></math></span> V</span></label>
+<template data-error="2">This phasor starts at zero and gives a falling waveform.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-1" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-1" hidden>A positive sine wave is zero and rising at the origin.<div class="reviews"><a href="u05.html?at=0#slide-steady">0:00 · Sinusoidal steady state</a>
+<a href="u05.html#topic-4">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-1">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\sin(50t)=4\cos(50t-\pi/2)</annotation></semantics></math></span>, giving a phasor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>50</mn><mi>t</mi><mo>−</mo><mi>π</mi><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\sin(50t)=4\cos(50t-\pi/2)</annotation></semantics></math></span>, giving a phasor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>j</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-j4</annotation></semantics></math></span> V.</div></form>
+<form class="exercise part" id="step-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
+<fieldset><legend id="p-step-2">2) Evaluate the dimensionless product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mi>R</mi><mi>C</mi></mrow><annotation encoding="application/x-tex">\omega RC</annotation></semantics></math></span>.</legend>
+<label class="number"><input aria-labelledby="p-step-2 label-step-2" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-2"></span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-2" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-2" hidden>Use the coefficient of time in the phase as the angular frequency.<div class="reviews"><a href="u05.html?at=51.64#slide-steady">0:51 · At one particular frequency</a>
+<a href="u05.html#topic-4">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-2">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>1</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo stretchy="false">(</mo><mn>0.02</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">50(0.02)=1</annotation></semantics></math></span>. This is the corner frequency.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>1</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>50</mn><mo stretchy="false">(</mo><mn>0.02</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">50(0.02)=1</annotation></semantics></math></span>. This is the corner frequency.</div></form>
+<form class="exercise part" id="step-3" tabindex="-1" data-correct="2" data-tolerance="0.01">
+<fieldset><legend id="p-step-3">3) The circuit equation is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi>C</mi><mtext> </mtext><mi>d</mi><mi>v</mi><mi mathvariant="normal">/</mi><mi>d</mi><mi>t</mi><mo>+</mo><mi>v</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">RC\,dv/dt+v=f(t)</annotation></semantics></math></span>. Which expression gives the output phasor?</legend>
+<label class="choice">
+<input type="radio" name="answer" value="0" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-j4)(1+j)</annotation></semantics></math></span></span></label>
+<template data-error="0">The factor multiplying the output in the equation must be divided out.</template>
+<label class="choice">
+<input type="radio" name="answer" value="1" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-j4)/(1-j)</annotation></semantics></math></span></span></label>
+<template data-error="1">With the positive complex exponential convention, the derivative contributes positive <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">j\omega</annotation></semantics></math></span>.</template>
+<label class="choice">
+<input type="radio" name="answer" value="2" required><span><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-j4)/(1+j)</annotation></semantics></math></span></span></label>
+<template data-error="2">At the corner, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo><mi>V</mi><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">(1+j)V=F</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V=(-j4)/(1+j)</annotation></semantics></math></span>.</template></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-3" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-3" hidden>The derivative contributes a factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi>ω</mi></mrow><annotation encoding="application/x-tex">j\omega</annotation></semantics></math></span>. Collect the terms multiplying the output before dividing.<div class="reviews"><a href="u05.html?at=28.44#slide-steady">0:28 · Differentiating a sinusoid</a>
+<a href="u05.html#topic-4">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-3">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-j4)/(1+j)</annotation></semantics></math></span></b>At the corner, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo><mi>V</mi><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">(1+j)V=F</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V=(-j4)/(1+j)</annotation></semantics></math></span>.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(-j4)/(1+j)</annotation></semantics></math></span></b> At the corner, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo><mi>V</mi><mo>=</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">(1+j)V=F</annotation></semantics></math></span>, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mi>j</mi><mn>4</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">V=(-j4)/(1+j)</annotation></semantics></math></span>.</div></form>
+<form class="exercise part" id="step-4" tabindex="-1" data-correct="-2" data-tolerance="0.01">
+<fieldset><legend id="p-step-4">4) What is the steady-state output voltage at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span>?</legend>
+<label class="number"><input aria-labelledby="p-step-4 label-step-4" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-step-4">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-step-4" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-step-4" hidden>Put the output phasor in rectangular form. What does taking the real part do at time zero?<div class="reviews"><a href="u05.html?at=51.64#slide-steady">0:51 · At one particular frequency</a>
+<a href="u05.html#topic-4">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-step-4">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>-2 V</b>Multiplying numerator and denominator by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1-j</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo>−</mo><mn>2</mn><mo>−</mo><mi>j</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V=-2-j2</annotation></semantics></math></span> V. The real part is −2 V. A separate turn-on transient would depend on the initial charge.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>-2 V</b> Multiplying numerator and denominator by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">1-j</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mo>−</mo><mn>2</mn><mo>−</mo><mi>j</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">V=-2-j2</annotation></semantics></math></span> V. The real part is −2 V. A separate turn-on transient would depend on the initial charge.</div></form>
+<nav class="practice-links" aria-label="Practice"><a href="#slide-worked">Worked example</a><a href="#challenge">Problem 1</a></nav></article>
+<article id="challenge" tabindex="-1" data-stage="homework" data-title="The transient left after a sinusoid starts">
+<h2><span>The transient left after a sinusoid starts</span></h2>
+<form class="exercise part" id="try" tabindex="-1" data-correct="3" data-tolerance="0.01">
+<fieldset><legend id="p-try">For t ≥ 0 in seconds, an RC output in volts obeys 0.25 dv/dt + v = 10 cos(8t), with v(0) = 5 V. Write the output as its sinusoidal steady response plus K exp(−4t). What is K?</legend>
+<label class="number"><input aria-labelledby="p-try label-try" name="answer" type="text" required maxlength="512" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="label-try">V</span></label></fieldset>
+
+<div class="actions"><button type="submit">Submit</button>
+<button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
+<div class="hint" id="hint-try" hidden>At t = 0, the steady cosine response equals the real part of its peak phasor. The magnitude gives the peak over a full cycle.<div class="reviews"><a href="u05.html?at=95.08#slide-3">1:35 · Check the sum at time zero</a>
+<a href="u05.html#topic-3">Unit 5 notes</a></div></div>
+<div class="feedback" hidden>
+<div class="invalid" role="alert" hidden></div>
+<details open class="attempts" hidden>
+<summary><span>Your submissions</span></summary>
+<div class="records">
+<div class="tabs"><b>Your submissions:</b> <div role="tablist" aria-label="Your submissions"></div></div>
+<div role="tabpanel" tabindex="0" id="record-try">
+<div class="submitted"><b>Submitted:</b> <time></time></div>
+<div class="response"><b>Feedback:</b> <div>
+<div class="incorrect">Add your transient to the steady voltage at the switching instant. Do you recover 5 V? <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="solution" id="solution-try" hidden><div class="mistake"></div><b>3 V</b>The steady phasor is 10/(1 + j8 × 0.25) = 2 − 4j V. Its real part contributes 2 V at t = 0, so 2 + K = 5 and K = 3 V.</div>
+</div></div></div></div></details></div>
+<div class="answer-key" hidden><b>3 V</b> The steady phasor is 10/(1 + j8 × 0.25) = 2 − 4j V. Its real part contributes 2 V at t = 0, so 2 + K = 5 and K = 3 V.</div></form>
+<nav class="step" aria-label="Sequence">
+<span>Problem 1 of 1 <b>The transient left after a sinusoid starts</b></span>
+<button type="button" class="prev" disabled>Prev</button>
+<a class="next" href="u06.html">Unit 6</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Driving an RC circuit with a decaying input">
+<h2><span>Driving an RC circuit with a decaying input</span></h2>
+<p>For a series RC circuit with the capacitor voltage as output, KVL gives a first-order differential equation. For an exponential input, first try a particular solution with the same decay rate. Add the natural response to fit the actual initial voltage.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mfrac><mrow><mi mathvariant="normal">d</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau\frac{\mathrm{d}v}{\mathrm{d}t}+v=f(t)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>τ</mi><mo>=</mo><mi>R</mi><mi>C</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \tau=RC</annotation></semantics></math></span></div>
+<p class="example">With τ = 0.5 s and f(t) = 3 exp(−t) V for t ≥ 0 in seconds, substitute vₚ = A exp(−t). Then (1 − 0.5)A = 3, so A = 6 V. With v(0) = 1 V the total is 6 exp(−t) − 5 exp(−2t) volts.</p>
+
+</article>
+<article id="topic-2" tabindex="-1" data-stage="notes" data-title="Fixing the sinusoidal convention">
+<h2><span>Fixing the sinusoidal convention</span></h2>
+<p>Use the real part of a complex exponential to represent a sinusoid of angular frequency ω. A peak cosine phasor stores its amplitude and phase. Convert a sine to a cosine by subtracting 90° from its angle.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>X</mi><msup><mi>e</mi><mrow><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mo stretchy="false">}</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\operatorname{Re}\{Xe^{j\omega t}\}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo>=</mo><mi>A</mi><msup><mi>e</mi><mrow><mi>j</mi><mi>ϕ</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X=Ae^{j\phi}</annotation></semantics></math></span></div>
+<p class="example">4 sin(ωt) V equals 4 cos(ωt − 90°) V. Its phasor is −j4 V. At t = 0 the real part is zero, and just afterward it increases.</p>
+
+</article>
+<article id="topic-3" tabindex="-1" data-stage="notes" data-title="Adding two sinusoids">
+<h2><span>Adding two sinusoids</span></h2>
+<p>Sinusoids at a shared frequency rotate together, so their complex amplitudes add. Resolve each phasor into rectangular coordinates, add the real and imaginary parts, then recover the magnitude and quadrant of the sum.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo>=</mo><mn>3</mn><mo>+</mo><mn>4</mn><msup><mi>e</mi><mrow><mi>j</mi><mi>ϕ</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X=3+4e^{j\phi}</annotation></semantics></math></span></div>
+<p class="example">For 3 cos(ωt) + 4 sin(ωt), set φ = −90°. The sum phasor is 3 − j4, with magnitude 5 and phase −53.1°. The waveform is 5 cos(ωt − 53.1°).</p>
+<div data-demonstration="u05"></div>
+</article>
+<article id="topic-4" tabindex="-1" data-stage="notes" data-title="Reading a sinusoidal output">
+<h2><span>Reading a sinusoidal output</span></h2>
+<p>For sinusoidal steady state, differentiating a complex exponential multiplies it by jω. The RC differential equation then becomes an algebraic ratio of output to input phasors.</p>
+<div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>V</mi><mi>F</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>j</mi><mi>ω</mi><mi>τ</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{V}{F}=\frac{1}{1+j\omega\tau}</annotation></semantics></math></span></div>
+<p class="example">With τ = 0.5 s and ω = 2 rad/s, the ratio is 1/(1 + j) = (1 − j)/2. A 2 V peak cosine produces a √2 V peak cosine lagging by 45°.</p>
+
+</article>
+<article id="topic-5" tabindex="-1" data-stage="notes" data-title="Summary">
+<h2><span>Summary</span></h2>
+<p>The natural response supplies the initial-condition term in a first-order solution. For sinusoidal steady state, use a common cosine reference and add phasors only within a single frequency. Restore the frequency when returning to the time waveform.</p>
+
+
+
+</article></div></main>
+<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
+<div data-list="prelecture">
+
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-start-start.webp" alt=""></span><b>Overview</b></a>
+<a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-overview-start.webp" alt=""></span><b>RC response to an exponential</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-exponential"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-exponential-start.webp" alt=""></span><b>Time to peak capacitor voltage</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-start.webp" alt=""></span><b>Adding sine and cosine phasors</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-summary-start.webp" alt=""></span><b>Phasor addition with a 90° lead</b></a>
+<a href="#slide-steady"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-steady-start.webp" alt=""></span><b>Sinusoidal steady state</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u05-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div data-list="checkpoint">
+<a class="print-link" href="#print-checkpoint">Print Assignment View</a>
+<div class="items"><a href="#check-1"><span>Problem 1</span><b>Peak of the sum</b></a>
+<a href="#check-2"><span>Problem 2</span><b>A changing source and a stationary point</b></a>
+<a href="#check-3"><span>Problem 3</span><b>A cosine and a negative sine</b></a></div></div>
+<div data-list="homework">
+<a class="print-link" href="#print-homework">Print Assignment View</a>
+<div class="items"><a href="#slide-worked"><span>Worked Example</span><b>Natural and forced RC responses</b></a>
+<a href="#guided"><span>Guided Practice</span><b>From a sine input to a capacitor phasor</b></a>
+<a href="#challenge"><span>Problem 1</span><b>The transient left after a sinusoid starts</b></a></div></div></nav></div>
+<dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
+<img alt=""></dialog>
+<footer class="wrap"><span><a href="../index.html">ECE 210 · Circuits and Signals</a> · Independent study edition</span>
+<span>No university affiliation or endorsement</span>
+<span><a href="../LICENSE-content.txt">Lessons · CC BY 4.0</a> &nbsp; <a href="../LICENSE">Code · MIT</a></span></footer>
+</body></html>

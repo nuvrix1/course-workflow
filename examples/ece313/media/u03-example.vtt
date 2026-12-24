@@ -1,0 +1,271 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:02.893
+A nursery needs three seedlings.
+
+00:00:02.893 --> 00:00:05.830
+It plants five seeds in numbered pots.
+
+00:00:05.830 --> 00:00:09.748
+Each seed sprouts independently
+with probability two thirds.
+
+00:00:09.748 --> 00:00:13.502
+What is the chance
+of having enough seedlings?
+
+00:00:19.550 --> 00:00:21.677
+First look at one pattern.
+
+00:00:21.677 --> 00:00:25.244
+The first three sprout
+and the last two fail.
+
+00:00:25.244 --> 00:00:27.337
+Each sprout contributes a factor
+
+00:00:27.337 --> 00:00:28.734
+of two thirds.
+
+00:00:28.734 --> 00:00:31.145
+Each failure contributes one third.
+
+00:00:31.145 --> 00:00:32.657
+Multiply them to get
+
+00:00:32.657 --> 00:00:35.637
+eight over two hundred forty three.
+
+00:00:38.400 --> 00:00:41.280
+Move one sprout from pot three to pot
+
+00:00:41.280 --> 00:00:43.956
+five by swapping those two outcomes.
+
+00:00:43.956 --> 00:00:45.417
+The order changed.
+
+00:00:45.417 --> 00:00:47.760
+The probability stayed the same.
+
+00:00:47.760 --> 00:00:51.838
+How many different patterns
+have exactly three sprouts?
+
+00:00:57.900 --> 00:01:00.693
+Choose the three pots out of five.
+
+00:01:00.693 --> 00:01:02.523
+There are ten patterns.
+
+00:01:02.523 --> 00:01:04.947
+Call the number of sprouts X.
+
+00:01:04.947 --> 00:01:06.940
+The chance of exactly three
+
+00:01:06.940 --> 00:01:11.088
+is ten times the probability
+of our first pattern. That's
+
+00:01:11.088 --> 00:01:14.104
+eighty over two hundred forty three.
+
+00:01:16.850 --> 00:01:19.643
+The order asks for at least three.
+
+00:01:19.643 --> 00:01:23.246
+Would the nursery turn
+away a batch with four?
+
+00:01:23.246 --> 00:01:25.598
+We also want four and five.
+
+00:01:25.598 --> 00:01:29.793
+Which three counts would
+make the nursery fall short?
+
+00:01:35.850 --> 00:01:37.614
+Zero, one and two.
+
+00:01:37.614 --> 00:01:40.587
+Let's compute the chance
+of each count.
+
+00:01:40.587 --> 00:01:42.285
+For exactly k sprouts,
+
+00:01:42.285 --> 00:01:44.781
+choose k positions out of five.
+
+00:01:44.781 --> 00:01:48.744
+Each sprout doubles the weight
+of an individual pattern.
+
+00:01:48.744 --> 00:01:50.928
+Multiply by two to the k,
+
+00:01:50.928 --> 00:01:53.728
+divided by three to the fifth.
+
+00:01:56.500 --> 00:01:58.453
+The chance of falling short
+
+00:01:58.453 --> 00:02:00.769
+is the sum of three terms.
+
+00:02:00.769 --> 00:02:02.968
+One pattern with weight one.
+
+00:02:02.968 --> 00:02:05.239
+Five patterns with weight two.
+
+00:02:05.239 --> 00:02:07.510
+Ten patterns with weight four.
+
+00:02:07.510 --> 00:02:11.482
+Divide the total
+by two hundred forty three. We get
+
+00:02:11.482 --> 00:02:14.795
+fifty one
+over two hundred forty three.
+
+00:02:17.550 --> 00:02:19.083
+Take the complement.
+
+00:02:19.083 --> 00:02:21.369
+The chance of filling the order
+
+00:02:21.369 --> 00:02:26.043
+is one minus fifty one
+over two hundred forty three. This is
+
+00:02:26.043 --> 00:02:30.063
+one hundred ninety two
+over two hundred forty three, or
+
+00:02:30.063 --> 00:02:32.566
+sixty four over eighty one.
+
+00:02:35.300 --> 00:02:36.761
+The nursery calls.
+
+00:02:36.761 --> 00:02:38.744
+It can fill the order.
+
+00:02:38.744 --> 00:02:41.918
+Given only this report,
+what is the chance
+
+00:02:41.918 --> 00:02:44.673
+there are exactly three seedlings?
+
+00:02:50.700 --> 00:02:54.294
+Exactly three is already
+inside the reported event.
+
+00:02:54.294 --> 00:02:58.482
+Divide its probability
+by the chance of the whole report.
+
+00:02:58.482 --> 00:03:00.952
+Eighty over two hundred forty three
+
+00:03:00.952 --> 00:03:05.505
+divided by one hundred ninety two
+over two hundred forty three.
+
+00:03:05.505 --> 00:03:08.253
+The common denominators cancel. We get
+
+00:03:08.253 --> 00:03:09.963
+five twelfths.
+
+00:03:12.450 --> 00:03:14.091
+Change the information.
+
+00:03:14.091 --> 00:03:17.802
+Now we know that exactly
+three pots have sprouts.
+
+00:03:17.802 --> 00:03:22.489
+Given that count,
+how likely is pot five to have one?
+
+00:03:28.550 --> 00:03:32.129
+With the count fixed,
+each pot is equally likely
+
+00:03:32.129 --> 00:03:34.337
+to be one of the three.
+
+00:03:34.337 --> 00:03:36.920
+So the probability for pot five is
+
+00:03:36.920 --> 00:03:40.304
+three fifths.
+In our list of ten patterns,
+
+00:03:40.304 --> 00:03:43.806
+six have a sprout
+in the last position.
+
+00:03:46.550 --> 00:03:49.709
+Finally, inspect pots
+from left to right.
+
+00:03:49.709 --> 00:03:52.538
+Stop when you see the third sprout.
+
+00:03:52.538 --> 00:03:56.000
+Before seeing any results,
+what is the probability
+
+00:03:56.000 --> 00:04:00.231
+of reaching that third sprout
+on the fifth inspection?
+
+00:04:06.300 --> 00:04:09.534
+We need two sprouts
+among the first four.
+
+00:04:09.534 --> 00:04:12.399
+The fifth position must be a sprout.
+
+00:04:12.399 --> 00:04:16.111
+Choose two of four positions,
+giving six patterns.
+
+00:04:16.111 --> 00:04:20.901
+The probability is six times eight
+over two hundred forty three, or
+
+00:04:20.901 --> 00:04:23.107
+sixteen over eighty one.
+
+00:04:25.850 --> 00:04:27.455
+Check by conditioning.
+
+00:04:27.455 --> 00:04:29.520
+We need exactly three sprouts
+
+00:04:29.520 --> 00:04:32.273
+and the last pot must contain one.
+
+00:04:32.273 --> 00:04:35.216
+Multiply eighty
+over two hundred forty three
+
+00:04:35.216 --> 00:04:37.379
+by three fifths. We recover
+
+00:04:37.379 --> 00:04:39.245
+sixteen over eighty one.
+
+00:04:39.245 --> 00:04:42.602
+The last position was free
+in the batch count
+
+00:04:42.602 --> 00:04:45.474
+but fixed in the stopping event.

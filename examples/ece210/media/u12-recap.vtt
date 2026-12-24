@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:01.040 --> 00:00:03.920
+With an impulse,
+first look at the operation.
+
+00:00:03.920 --> 00:00:06.160
+Multiplication picks out a value.
+
+00:00:06.160 --> 00:00:09.680
+Convolution gives a shifted
+copy of the signal.
+
+00:00:10.386 --> 00:00:13.064
+When we differentiate
+a signal with a jump,
+
+00:00:13.064 --> 00:00:16.779
+the weight of the impulse is the value
+just after the jump
+
+00:00:16.779 --> 00:00:19.285
+minus the value just before it.
+
+00:00:22.000 --> 00:00:24.640
+Taking samples at regular intervals
+
+00:00:24.640 --> 00:00:27.213
+creates shifted copies
+of the spectrum.
+
+00:00:27.213 --> 00:00:30.880
+Overlapping copies can make two
+different tones indistinguishable.
+
+00:00:31.583 --> 00:00:35.510
+For a signal confined to a band
+around zero, a safe choice
+
+00:00:35.510 --> 00:00:39.566
+is a sampling frequency greater than
+twice the highest frequency present.
+
+00:00:40.166 --> 00:00:44.566
+If we modulate the signal first,
+check that highest frequency again.

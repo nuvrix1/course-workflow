@@ -1,0 +1,60 @@
+WEBVTT
+
+00:00:01.083 --> 00:00:04.123
+In convolution,
+we can often predict the sign
+
+00:00:04.123 --> 00:00:06.898
+of an integral just
+by looking at the overlap.
+
+00:00:07.424 --> 00:00:11.104
+Our signal, f,
+is plus one from zero to one,
+
+00:00:11.104 --> 00:00:13.242
+then minus one from two to three.
+
+00:00:13.602 --> 00:00:17.363
+It's zero everywhere else,
+including the gap from one to two.
+
+00:00:20.120 --> 00:00:21.960
+Keep that signal fixed.
+
+00:00:21.960 --> 00:00:25.240
+Flip a pulse that runs
+from zero to one second
+
+00:00:25.240 --> 00:00:27.303
+so its right edge is at zero.
+
+00:00:27.823 --> 00:00:30.543
+Now slide the pulse
+until its right edge
+
+00:00:30.543 --> 00:00:32.703
+reaches the output time, t.
+
+00:00:33.303 --> 00:00:36.103
+Inside this window,
+tau is greater than t
+
+00:00:36.103 --> 00:00:38.423
+minus one and less than t.
+
+00:00:41.666 --> 00:00:45.761
+Let's move the right edge
+to t equals two and a half.
+
+00:00:46.383 --> 00:00:50.483
+The left edge is one second
+earlier, at one and a half.
+
+00:00:50.843 --> 00:00:54.176
+The pulse is positive inside
+and zero outside.
+
+00:00:54.176 --> 00:00:56.843
+What sign will the integral
+of the product have?

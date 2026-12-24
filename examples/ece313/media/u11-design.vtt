@@ -1,0 +1,209 @@
+WEBVTT
+
+00:00:00.550 --> 00:00:04.564
+A survey estimates a proportion
+from independent yes or no
+
+00:00:04.564 --> 00:00:08.203
+responses with the same
+probability p of a yes.
+
+00:00:08.203 --> 00:00:11.263
+We want a margin of five
+percentage points
+
+00:00:11.263 --> 00:00:14.351
+with at least ninety percent coverage.
+
+00:00:17.100 --> 00:00:20.554
+The estimate is the fraction
+of yes responses.
+
+00:00:20.554 --> 00:00:23.901
+Its variance is at most
+one over four n.
+
+00:00:23.901 --> 00:00:26.700
+How small should
+we make the probability
+
+00:00:26.700 --> 00:00:30.598
+that the estimation error
+exceeds point zero five?
+
+00:00:36.650 --> 00:00:38.372
+At most ten percent.
+
+00:00:38.372 --> 00:00:41.495
+Chebyshev bounds
+that probability by the variance
+
+00:00:41.495 --> 00:00:44.360
+divided by the square of our margin.
+
+00:00:44.360 --> 00:00:46.601
+Using the largest possible variance
+
+00:00:46.601 --> 00:00:49.445
+gives one over the product of four n
+
+00:00:49.445 --> 00:00:52.085
+and point zero five squared. That's
+
+00:00:52.085 --> 00:00:54.444
+a hundred divided by n.
+
+00:00:57.200 --> 00:01:00.044
+Require a hundred divided by n to be
+
+00:01:00.044 --> 00:01:01.694
+at most one tenth.
+
+00:01:01.694 --> 00:01:03.344
+Multiply by ten n.
+
+00:01:03.344 --> 00:01:06.539
+A thousand responses suffice,
+for every p.
+
+00:01:06.539 --> 00:01:11.319
+A loose bound can require many
+more observations than necessary.
+
+00:01:14.050 --> 00:01:16.429
+Now use a Gaussian approximation.
+
+00:01:16.429 --> 00:01:20.356
+Ninety percent inside leaves
+five percent in each tail.
+
+00:01:20.356 --> 00:01:24.841
+The standard normal cutoff
+is about one point six four five.
+
+00:01:24.841 --> 00:01:28.604
+Which variance do we use
+if p is unknown?
+
+00:01:34.650 --> 00:01:37.326
+Again plan for the largest variance.
+
+00:01:37.326 --> 00:01:39.576
+Divide one point six four five
+
+00:01:39.576 --> 00:01:42.225
+by twice the square root of n.
+
+00:01:42.225 --> 00:01:43.701
+We require a margin
+
+00:01:43.701 --> 00:01:45.756
+at most point zero five.
+
+00:01:45.756 --> 00:01:50.029
+Solve for the square root of n
+and square both sides.
+
+00:01:50.029 --> 00:01:53.532
+We need at least
+two hundred seventy point six,
+
+00:01:53.532 --> 00:01:56.368
+so use two hundred seventy one.
+
+00:01:59.100 --> 00:02:01.494
+Let's check the smaller plan under
+
+00:02:01.494 --> 00:02:04.503
+an actual proportion
+of point four nine.
+
+00:02:04.503 --> 00:02:06.963
+Let X count the yes responses.
+
+00:02:06.963 --> 00:02:10.131
+Our fraction must lie
+between point four four
+
+00:02:10.131 --> 00:02:13.434
+and point five four,
+including the endpoints.
+
+00:02:13.434 --> 00:02:15.820
+Which integer counts qualify?
+
+00:02:21.850 --> 00:02:25.192
+Multiply all three parts
+by the sample size.
+
+00:02:25.192 --> 00:02:26.812
+The lower limit becomes
+
+00:02:26.812 --> 00:02:29.488
+one hundred nineteen point two four.
+
+00:02:29.488 --> 00:02:31.108
+The upper limit becomes
+
+00:02:31.108 --> 00:02:34.081
+one hundred
+forty six point three four.
+
+00:02:34.081 --> 00:02:36.367
+The first whole count inside is
+
+00:02:36.367 --> 00:02:38.863
+one hundred twenty. The last is
+
+00:02:38.863 --> 00:02:40.657
+one hundred forty six.
+
+00:02:40.657 --> 00:02:43.897
+Rounding the lower limit
+to the nearest integer
+
+00:02:43.897 --> 00:02:46.544
+would include an extra outcome.
+
+00:02:49.300 --> 00:02:51.796
+Keep the bars for those counts.
+
+00:02:51.796 --> 00:02:53.740
+Add their binomial probabilities
+
+00:02:53.740 --> 00:02:56.416
+with two hundred seventy one trials.
+
+00:02:56.416 --> 00:02:58.180
+Set the success probability
+
+00:02:58.180 --> 00:03:01.384
+to point four nine
+and the failure probability
+
+00:03:01.384 --> 00:03:03.664
+to point five one. We get
+
+00:03:03.664 --> 00:03:06.058
+eighty nine point nine two percent
+
+00:03:06.058 --> 00:03:09.725
+coverage. That falls
+just below our target.
+
+00:03:12.450 --> 00:03:15.162
+The estimate was useful for planning.
+
+00:03:15.162 --> 00:03:17.637
+We needed an exact check to see
+
+00:03:17.637 --> 00:03:20.565
+that the requested
+guarantee didn't follow.
+
+00:03:20.565 --> 00:03:22.635
+The gap can change with p
+
+00:03:22.635 --> 00:03:26.317
+as whole counts enter
+or leave the interval.
