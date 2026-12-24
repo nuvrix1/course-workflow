@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC). Explore circuits, signals and probability.">
-  <title>Course Workflow · Independent study for UIUC ECE 210 and ECE 313</title>
+  <title>Course Workflow · Independent study resources for UIUC ECE 210 and ECE 313</title>
   <link rel="stylesheet" href="site.css">
   <script src="site.js" defer></script>
 </head>
@@ -21,24 +21,25 @@
     <nav aria-label="Main">
       <a href="ece210/">ECE 210</a>
       <a href="ece313/">ECE 313</a>
-      <a href="#authors">For authors</a>
-      <a class="external" href="https://github.com/nuvrix1/course-workflow">GitHub <span aria-hidden="true">↗</span></a>
+      <a href="#offline">Download</a>
+      <a href="#authors">Build a course</a>
     </nav>
+    <a class="external" href="https://github.com/nuvrix1/course-workflow">GitHub <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main" class="wrap">
-    <p class="intro">Independently authored study resources for <strong>ECE 210 and ECE 313</strong> at the University of Illinois Urbana-Champaign (UIUC). <span>No university affiliation or endorsement.</span></p>
+    <p class="intro">Independently authored study resources for <strong>ECE&nbsp;210 and ECE&nbsp;313</strong> at the University of Illinois Urbana-Champaign (UIUC). No university affiliation or endorsement.</p>
     <section class="feature" aria-labelledby="circuits">
       <div class="lead">
-        <p class="code"><strong>ECE 210</strong><span>14 units</span></p>
+        <p class="code">ECE 210</p>
         <h1 id="circuits">Circuits and Signals</h1>
-        <p class="summary">Follow a signal through a circuit, from voltage dividers to feedback and filters. Test your predictions with 133 silent animations and 196 practice questions.</p>
+        <p class="summary">Study circuits and filters with silent, captioned animations and practice problems. <a href="ece210/pages/u14.html#topic-3">Adjust the feedback&nbsp;gain</a> to see when a system becomes unstable.</p>
         <div class="actions">
           <a class="button" href="ece210/">Open ECE 210 <span aria-hidden="true">→</span></a>
-          <a class="pilot" href="pilots/ece210/">Try the two-unit pilot</a>
+          <a class="pilot" href="pilots/ece210/">Try the sensor example</a>
         </div>
       </div>
       <figure id="follower" aria-labelledby="demo-title" data-stage="buffer">
-        <figcaption><span id="demo-title">Voltage follower</span><a href="pilots/ece210/pages/meter.html#slide-sensor">Full lesson <span aria-hidden="true">↗</span></a></figcaption>
+        <figcaption><span id="demo-title">Voltage follower</span><a href="pilots/ece210/pages/meter.html#slide-sensor">Open lesson <span aria-hidden="true">→</span></a></figcaption>
         <div class="board">
           <svg viewBox="0 0 600 270" role="img" aria-labelledby="diagram-title diagram-desc">
             <title id="diagram-title">A 2 V sensor with a 10 kΩ internal resistance and a 10 kΩ meter</title>
@@ -73,7 +74,7 @@
               </g>
             </g>
           </svg>
-          <p id="caption">Why would a 2 V sensor give a 1 V reading?</p>
+          <p id="caption">How does a voltage follower restore the 2 V reading?</p>
         </div>
         <div class="transport" hidden>
           <button type="button" class="play" aria-label="Play voltage follower animation">
@@ -103,31 +104,33 @@
         <path class="axis" d="M13 118h194M48 118v5m31-5v5m31-5v5m31-5v5m31-5v5"/>
       </svg>
       <div>
-        <p class="code"><strong>ECE 313</strong><span>11 units</span></p>
+        <p class="code">ECE 313</p>
         <h2 id="probability">Probability with Engineering Applications</h2>
-        <p>Explore random variables, inference and estimation through 41 interactive experiments and 316 practice questions.</p>
+        <p>Explore probability distributions, inference and estimation. <a href="ece313/pages/u06.html#topic-7">Move the cutoff</a> on a normal curve to see how likely a sensor reading is to exceed it.</p>
       </div>
       <div class="actions">
         <a class="button" href="ece313/">Open ECE 313 <span aria-hidden="true">→</span></a>
-        <a class="pilot" href="pilots/ece313/">Try the one-unit pilot</a>
+        <a class="pilot" href="pilots/ece313/">Try the lamp example</a>
       </div>
     </section>
-    <section id="authors" aria-labelledby="make">
-      <div>
+    <div class="resources">
+      <section id="offline" aria-labelledby="download">
+        <h2 id="download">Study offline</h2>
+        <p>Extract the ZIP and open the <code>examples</code> folder. Choose <code>ece210</code> or <code>ece313</code>, then open <code>index.html</code> in your browser.</p>
+        <a href="https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip">Download courses and toolkit (ZIP) <span aria-hidden="true">↓</span></a>
+      </section>
+      <section id="authors" aria-labelledby="make">
         <h2 id="make">Build your own course</h2>
-        <p>Start with the ECE 210 pilot. Change the amplifier’s current limit, recalculate the readings and rebuild the lesson. Both pilots include editable sources.</p>
-      </div>
-      <div class="resources">
-        <a href="https://github.com/nuvrix1/course-workflow/blob/main/examples/README.md">Authoring guide <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip">Download both courses and toolkit <span aria-hidden="true">↓</span></a>
-      </div>
-    </section>
+        <p>Course Workflow turns lessons and practice problems into a website. Copy the sensor example from <code>examples/pilots/ece210</code> in the ZIP, edit it and rebuild it with Python.</p>
+        <a href="https://github.com/nuvrix1/course-workflow/blob/main/examples/README.md">Follow the ECE 210 authoring guide <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
   </main>
   <footer class="wrap">
-    <p>Practice notes and answers stay in your browser when storage is available. Other sites on this GitHub Pages domain can share that storage. Keep personal details out of your notes.</p>
+    <p>Use the same browser profile to resume saved work. Other sites on this GitHub Pages domain can access the same browser storage, so leave personal details out of your notes.</p>
     <details>
       <summary>Credits and licenses</summary>
-      <p><a href="ece210/">Circuits and Signals</a> by Circuits and Signals contributors and <a href="ece313/">Engineering Probability</a> by Engineering Probability contributors. The voltage follower preview redraws and shortens the ECE 210 pilot based on Unit 3. Teaching materials and adaptations use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p><a href="ece210/">Circuits and Signals</a> by Circuits and Signals contributors and <a href="ece313/">Probability with Engineering Applications</a> by Engineering Probability contributors. The voltage follower animation is a shorter, redrawn version of the <a href="pilots/ece210/pages/meter.html#slide-sensor">sensor lesson</a> adapted from <a href="ece210/pages/u03.html#slide-5">ECE 210, Unit 3</a>. Teaching materials and adaptations use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <p>Original software uses the <a href="https://github.com/nuvrix1/course-workflow/blob/main/LICENSE">MIT License</a>. Nunito by the Nunito Project Authors uses the <a href="ece210/assets/nunito-OFL.txt">SIL Open Font License 1.1</a>. See the <a href="https://github.com/nuvrix1/course-workflow/blob/main/docs/rights.md">reuse guide</a> for details.</p>
     </details>
   </footer>

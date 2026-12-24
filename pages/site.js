@@ -9,11 +9,11 @@
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const duration = Number(seek.max);
   const frames = [
-    [0, 'direct', 'The sensor and meter each have 10 kΩ of resistance.', '?'],
-    [4, 'direct', 'Equal resistances split 2 V in half. The meter reads 1 V.', '1 V'],
-    [8, 'input', 'The ideal input draws no current, so it sees 2 V.'],
-    [12, 'feedback', 'Connect the output to the − input to make a follower.'],
-    [16, 'buffer', 'The amplifier supplies 0.2 mA. The meter reads 2 V.', '2 V'],
+    [0, 'direct', 'Connect the meter directly. What will it read?', '?'],
+    [4, 'direct', 'Equal resistances split the 2 V evenly. The meter reads 1 V.', '1 V'],
+    [8, 'input', 'The + input draws no current, so it gets the full 2 V.'],
+    [12, 'feedback', 'Connect the output to the − input. The output follows the + input.'],
+    [16, 'buffer', 'The amplifier supplies 0.2 mA. The meter now reads 2 V.', '2 V'],
   ];
   const stamp = t => '0:' + String(Math.floor(t)).padStart(2, '0');
   let origin, animation, current;

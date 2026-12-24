@@ -15,14 +15,14 @@
     "title": "Equivalent sources and op-amps",
     "units": [{
       "id": "loading",
-      "title": "Meter loading and voltage followers",
+      "title": "Compare meter readings with and without a voltage follower",
       "goal": "Decide which connection measures a sensor more accurately when the amplifier has a current limit.",
       "prelecture": "meter",
       "checkpoint": "check",
       "homework": "limits"
     }, {
       "id": "gain",
-      "title": "Non-inverting gain and output limits",
+      "title": "Set the gain within the amplifier’s current limit",
       "goal": "Select a feedback network that delivers the requested gain without exceeding the amplifier’s current limit.",
       "requires": ["loading"],
       "notes": "gain-notes",

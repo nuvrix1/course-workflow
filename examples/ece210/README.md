@@ -4,17 +4,17 @@ This is an independently authored study resource for ECE 210 at the University o
 
 Follow a circuit from its terminal voltages to its frequency response, then use Fourier and Laplace transforms to predict what a system will do to an input.
 
-**Download the ZIP, extract it, and open [index.html](index.html) in a browser.** No account or installation is needed to study. On a source hosting site, download the files first so that the browser can run the player.
+**[Open ECE 210 online](https://nuvrix1.github.io/course-workflow/ece210/)** · [Try the sensor example](https://nuvrix1.github.io/course-workflow/pilots/ece210/)
+
+To study offline, [download the courses and toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip), extract the ZIP and open `examples/ece210/index.html` in a browser with JavaScript enabled. No account or installation is needed.
 
 ## Try a lesson
 
-- **Unit 3** · A 2 V sensor reads only 1 V when a meter is connected. Watch [the voltage follower](pages/u03.html#slide-5) and predict what the meter will read with a buffer in [the checkpoint](pages/u03.html#check-1). Then [design a feedback divider](pages/u03.html#challenge) to increase the reading.
-- **Unit 11** · In [the convolution diagram](pages/u11.html#topic-1), move the window end from 2 s to 4 s. Find the instant the signed areas cancel. Then [replace the rectangle with a ramp](pages/u11.html#guided).
-- **Unit 14** · In [the feedback diagram](pages/u14.html#topic-3), move the gain across the stability boundary. Compare the pole position with the time response.
+These links open the study site. In the offline edition, choose a unit and use the links above the lesson to switch activities.
 
-The 14 units include 133 silent animations, 196 questions, 90 exercise diagrams and 16 interactive diagrams. The animations use H.264 video. Each has a transcript with time links and typeset equations. A browser without an H.264 decoder can use the transcripts.
-
-All answer checks run in the browser. Answers and explanations are readable in the source, so use the questions for practice.
+- **Unit 3** · A 2 V sensor reads only 1 V when a meter is connected. In **Prelecture**, watch [the voltage follower](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#slide-5). Predict the buffered reading in [Checkpoint](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#check-1), then [design a feedback divider](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#challenge) in **Homework** to increase the reading.
+- **Unit 11** · In **Notes**, move the window end from 2 s to 4 s in [the convolution diagram](https://nuvrix1.github.io/course-workflow/ece210/pages/u11.html#topic-1). Find the instant the signed areas cancel. In **Homework → Guided Practice**, [replace the rectangle with a ramp](https://nuvrix1.github.io/course-workflow/ece210/pages/u11.html#guided).
+- **Unit 14** · In **Notes**, move the gain across the stability boundary in [the feedback diagram](https://nuvrix1.github.io/course-workflow/ece210/pages/u14.html#topic-3). Compare the pole position with the time response.
 
 ## Navigate a unit
 
@@ -22,14 +22,18 @@ Expand a section, select a unit and choose an activity. Use the links above the 
 
 | Activity | What you can do |
 | --- | --- |
-| Prelecture | Move between silent board animations and short questions. Select a timestamp in the transcript to revisit a step. |
-| Checkpoint | Try three multipart problems. Select a submission to review its feedback. Expand **Hint** for links to relevant lessons. |
-| Homework | Try one independently authored challenge per unit. Open **Hint** and follow a timestamp to review a step, then choose **Return to question**. The worksheet and solution are generated from the same practice problem. |
-| Notes | Read the whole unit, follow the equations and experiment with interactive diagrams. |
+| Prelecture | Watch a silent animation. Select **Pause after each idea** to predict the next step. |
+| Checkpoint | Test your reasoning. Choose a previous submission to review its feedback. |
+| Homework | Try the challenge on your own. For help, watch the **Worked Example** or follow **Guided Practice**. |
+| Notes | Follow the equations and test your predictions with interactive diagrams. |
+
+Open **Hint** and follow a timestamp to review a step, then choose **Return to question**. All answer checks run in the browser. Answers and explanations are readable in the source, so use the questions for practice.
+
+Each animation has a transcript with equations and timestamps. Select a timestamp to revisit a step. If your browser cannot play H.264 video, follow the transcript.
 
 With focus on the video, press Space to play or pause, the left and right arrows to seek five seconds, C for captions and F for fullscreen where supported. Open the speed or caption menu with the arrow keys. Select an exercise diagram to enlarge it and press Escape to close it.
 
-**Print Assignment View** includes the entire activity. Check **Include answers** to add the worked answer key. Personal responses and reasoning are excluded from the print view.
+**Print Assignment View** includes the entire activity. **Worksheet** prints the challenge alone. Check **Include answers** to add the worked answer key. Personal responses and reasoning are excluded from the print view.
 
 ## Save progress on this device
 
@@ -37,7 +41,7 @@ The site stores answers, up to 20 attempts per question, optional notes, playbac
 
 If the browser blocks storage, you can still follow a timed hint within the unit and return to your draft. Copy your work before leaving or reloading the page. If you edit the same answer in two tabs, the browser keeps the most recently saved draft.
 
-Browser rules for local files differ. For reliable progress between pages, start the included local server with Python 3.11 or later.
+Browser rules for local files differ. For consistent progress between pages, run the local server from `examples/ece210/` with Python 3.11 or later.
 
 ```sh
 python3 -B serve.py
@@ -47,7 +51,9 @@ Open the address it prints. The server listens on loopback and uses port 8776 wh
 
 ## Adapt the course
 
-Edit the source and regenerate the pages. The generated website runs without build tools.
+For a first edit, [change the current limit](../README.md#make-one-edit-and-check-its-effect) in the [sensor example](../pilots/ece210/). This short course, or pilot, uses Course Workflow.
+
+The complete course has its own page builder. Copy `examples/ece210/` outside the checkout, edit the source in that copy and regenerate the pages.
 
 | To change | Edit |
 | --- | --- |
@@ -65,7 +71,7 @@ A choice answer is a zero-based index. A numerical answer uses the displayed uni
 
 Use [Unit 3](source/units.json) as an example of feedback before the solution. Set `retry` to a question that helps a learner check their reasoning. In `mistakes`, pair a specific wrong `value` with its own `prompt`. A choice matches its index exactly. Numeric mistakes use the question’s tolerance. Keep the complete calculation in `feedback` for the worked solution. Each challenge’s `review` names a slide and cue in that unit.
 
-With Node.js 22.12+ and Python 3.11+, run these commands from the repository root. The first command installs the pinned page builder dependencies from npm. KaTeX generates native MathML during the build.
+With Node.js 22.12+ and Python 3.11+, run these commands from the copied course folder containing `source/` and `serve.py`. The first command installs the pinned page builder dependencies from npm. KaTeX generates native MathML during the build.
 
 ```sh
 npm --prefix source ci --ignore-scripts

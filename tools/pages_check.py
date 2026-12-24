@@ -77,6 +77,22 @@ def check_width(page):
     )
 
 
+def experiments(page, base):
+    for link, topic in (
+        ("ece210/pages/u14.html#topic-3", "#topic-3"),
+        ("ece313/pages/u06.html#topic-7", "#topic-7"),
+    ):
+        page.locator(f'main a[href="{link}"]').click()
+        pw(page).to_have_url(base + link)
+        slider = page.locator(topic).get_by_role("slider")
+        pw(slider).to_be_visible()
+        initial = slider.input_value()
+        slider.press("ArrowRight")
+        pw(slider).not_to_have_value(initial)
+        check_width(page)
+        page.goto(base)
+
+
 def walk(browser, base, size):
     with session(browser, base, size=size) as context:
         page = context.new_page()
@@ -85,6 +101,11 @@ def walk(browser, base, size):
         pw(page.locator(".intro")).to_contain_text("No university affiliation or endorsement")
         check_width(page)
         animation(page)
+        experiments(page, base)
+        for section in ("offline", "authors"):
+            page.locator(f'nav a[href="#{section}"]').click()
+            pw(page.locator(f"#{section} a")).to_be_in_viewport()
+        page.goto(base)
         for href in ("ece210/", "ece313/", "pilots/ece210/", "pilots/ece313/"):
             page.locator(f'main .actions a[href="{href}"]').click()
             pw(page).to_have_url(base + href)
@@ -92,8 +113,12 @@ def walk(browser, base, size):
                 pw(page.locator("h1")).to_contain_text("Independent study for UIUC")
                 pw(page.locator('a[href="CREDITS.txt"]')).to_be_visible()
             else:
+                pw(page.locator(".home h1")).to_be_visible()
                 pw(page.locator(".study-notice")).to_contain_text("independently authored")
                 pw(page.locator("footer")).to_contain_text("No university affiliation or endorsement")
+                check_width(page)
+                page.locator('#u01 nav a[data-to="notes"]').click()
+                pw(page.locator("#topic-1")).to_be_visible()
             check_width(page)
             page.goto(base)
         page.locator("#follower a").click()
