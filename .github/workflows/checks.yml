@@ -61,7 +61,7 @@ jobs:
               names = [PurePosixPath(p).parts[1:] for p in source.getnames()]
           with zipfile.ZipFile(dist / build_meta.build_wheel(str(dist))) as wheel:
               names.extend(PurePosixPath(p).parts for p in wheel.namelist())
-          if any(p and p[0] in ("examples", "tests") for p in names):
+          if any(p and p[0] in ("examples", "pages", "tests") for p in names):
               raise SystemExit("Checkout-only files in Python distribution")
           PY
 
@@ -78,6 +78,8 @@ jobs:
           done
 
   browser:
+    outputs:
+      site_sha256: ${{ steps.preview.outputs.site_sha256 }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
@@ -98,14 +100,67 @@ jobs:
             playwright==1.59.0 pyee==13.0.1 greenlet==3.5.0 typing-extensions==4.15.0
           python -m playwright install --with-deps --only-shell chromium
 
-      - name: Follow a learner through the sensor and lamp pilots
+      - name: Test the staged landing page, project URLs and both pilots
+        id: preview
         run: |
-          for id in ece210 ece313; do
-            python -m courseflow build "examples/pilots/$id" "$RUNNER_TEMP/$id" --strict
-          done
-          python tools/pilot_check.py "$RUNNER_TEMP/ece210" "$RUNNER_TEMP/ece313"
+          site="$RUNNER_TEMP/preview"
+          python tools/pages.py "$site" > "$RUNNER_TEMP/inventory.json"
+          python tools/pages_check.py "$site"
+          python tools/pilot_check.py "$site/pilots/ece210" "$site/pilots/ece313"
+          hash=$(jq -er '.site_sha256 | select(test("^[0-9a-f]{64}$"))' "$RUNNER_TEMP/inventory.json")
+          echo "site_sha256=$hash" >> "$GITHUB_OUTPUT"
 
       - name: Exercise both complete courses from files and over loopback
         run: |
           python examples/ece210/source/browser_test.py
           python examples/ece313/source/browser_test.py
+
+  stage:
+    needs: [verify, browser]
+    if: >-
+      github.repository == 'nuvrix1/course-workflow' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Reproduce the browser-tested site in a fresh checkout
+        env:
+          TESTED_SHA256: ${{ needs.browser.outputs.site_sha256 }}
+        run: |
+          site="$RUNNER_TEMP/public-site"
+          python -B tools/pages.py "$site" > "$RUNNER_TEMP/inventory.json"
+          cat "$RUNNER_TEMP/inventory.json"
+          hash=$(jq -er '.site_sha256 | select(test("^[0-9a-f]{64}$"))' "$RUNNER_TEMP/inventory.json")
+          test "$hash" = "$TESTED_SHA256"
+          chmod -R u=rwX,go=rX "$site"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/public-site
+
+  deploy:
+    needs: stage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

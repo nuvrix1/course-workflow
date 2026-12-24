@@ -4,9 +4,25 @@ Use a fresh checkout. Run commands from its root, with work and output in siblin
 
 ## Automated checks
 
-The [Course checks workflow](../.github/workflows/checks.yml) runs on pull requests and pushes to `main`. The job checks the reviewed paths and course hashes, reproduces a fresh course from the source ZIP, runs the Python and JavaScript tests, and checks both complete sites with FFprobe. It builds the Python distributions in a temporary directory, creates both engineering projects from the checkout templates and tests the installed CLI on those projects and the demo. The workflow has read-only repository access and publishes no files.
+The [Course checks workflow](../.github/workflows/checks.yml) runs on pull requests and pushes to `main`. The job checks the reviewed paths and course hashes, reproduces a fresh course from the source ZIP, runs the Python and JavaScript tests, and checks both complete sites with FFprobe. It builds the Python distributions in a temporary directory, creates both engineering projects from the checkout templates and tests the installed CLI on those projects and the demo. The verification and browser jobs have read-only repository access.
 
 A parallel job installs Playwright and its headless Chromium build. It tests both pilots over loopback and walks through the two complete editions from local files and over HTTP. To repeat these checks locally, use the commands below. No voice assets or npm install are needed for the silent builds. Review content and permissions separately before sharing.
+
+## Preview and deploy the study site
+
+The [live site](https://nuvrix1.github.io/course-workflow/) leads with ECE 210. The [Pages builder](../tools/pages.py) reads the source allowlist and verifies both complete course digests. It copies only the landing page HTML, CSS and script, the static course files and their licenses. It builds both silent pilots from reviewed project files in temporary directories. The builder checks the final file list, rejects links and reports a digest covering each path and its bytes. Source folders, server programs and working files stay outside the site.
+
+Build into a new directory outside the checkout. The browser test uses Playwright and Chromium as described [below](#exercise-the-browser). It serves the new directory under the same project prefix as GitHub Pages and tests the animation, both courses and both pilots.
+
+```sh
+python -B tools/pages.py ../study-site
+python -B tools/pages_check.py ../study-site
+python -B tools/pilot_check.py ../study-site/pilots/ece210 ../study-site/pilots/ece313
+```
+
+On a push or manual run on `main` in `nuvrix1/course-workflow`, both test jobs must pass. A fresh job rebuilds the site and compares it byte for byte using the digest from the browser job. Only this site directory goes into the Pages artifact. The deployment job runs in the `github-pages` environment with Pages and identity token permissions. Pull requests and forks run checks without deploying.
+
+The repository uses GitHub Actions as its Pages source. Restrict the `github-pages` environment to `main`. After a deployment, try a lesson, a timed jump and a saved draft in each course. Confirm that `/course-workflow/ece210/source/units.json` and `/course-workflow/ece313/serve.py` return 404. Keep private data out of both the repository and the site. Project sites on the same GitHub Pages host share an origin, including browser storage.
 
 ## Check the compiler
 

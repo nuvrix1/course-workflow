@@ -4,13 +4,15 @@ Build offline web courses with animated lessons, interactive practice and option
 
 The two engineering courses are **independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC)**. They have no official university affiliation or endorsement.
 
+[Open the study site](https://nuvrix1.github.io/course-workflow/) · [Study ECE 210](https://nuvrix1.github.io/course-workflow/ece210/) · [Study ECE 313](https://nuvrix1.github.io/course-workflow/ece313/)
+
 ## Start with ECE 210
 
 A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restores the reading. What happens if the amplifier cannot supply the meter current?
 
 | [ECE 210 · Measuring a sensor](examples/README.md) | Try the two-unit pilot |
 |---|---|
-| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | **[Download the ECE 210 pilot](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece210-pilot.zip)**, extract the ZIP and open `index.html`. Try the gain experiment, then [build the pilot](#build-the-ece-210-pilot) and [change the current limit](examples/README.md#make-one-edit-and-check-its-effect). |
+| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | **[Try the ECE 210 pilot online](https://nuvrix1.github.io/course-workflow/pilots/ece210/)** or [download the pilot](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece210-pilot.zip), extract the ZIP and open `index.html`. Try the gain experiment, then [build the pilot](#build-the-ece-210-pilot) and [change the current limit](examples/README.md#make-one-edit-and-check-its-effect). |
 
 The figure comes from [Circuits and Signals, Unit 3](examples/ece210/pages/u03.html#slide-5) by Circuits and Signals contributors, [CC BY 4.0](examples/ece210/LICENSE-content.txt).
 
@@ -21,7 +23,7 @@ The figure comes from [Circuits and Signals, Unit 3](examples/ece210/pages/u03.h
 | Complete offline course | Example to study | Editable Course Workflow pilot |
 |---|---|---|
 | **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Sensor loading and amplifier design](examples/pilots/ece210/course.json) |
-| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) · [Pilot ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece313-pilot.zip) |
+| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) · [Try online](https://nuvrix1.github.io/course-workflow/pilots/ece313/) · [Pilot ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece313-pilot.zip) |
 
 ## Build the ECE 210 pilot
 

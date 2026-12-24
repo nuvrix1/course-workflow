@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC). Explore circuits, signals and probability.">
+  <title>Course Workflow · Independent study for UIUC ECE 210 and ECE 313</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to courses</a>
+  <header class="wrap">
+    <a class="brand" href="./">
+      <svg width="39" height="34" viewBox="0 0 39 34" fill="none" aria-hidden="true">
+        <path d="M2 19h6l6-15 8 26 6-19 4 8h5" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+      </svg>Course Workflow
+    </a>
+    <nav aria-label="Main">
+      <a href="ece210/">ECE 210</a>
+      <a href="ece313/">ECE 313</a>
+      <a href="#authors">For authors</a>
+      <a class="external" href="https://github.com/nuvrix1/course-workflow">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <p class="intro">Independently authored study resources for <strong>ECE 210 and ECE 313</strong> at the University of Illinois Urbana-Champaign (UIUC). <span>No university affiliation or endorsement.</span></p>
+    <section class="feature" aria-labelledby="circuits">
+      <div class="lead">
+        <p class="code"><strong>ECE 210</strong><span>14 units</span></p>
+        <h1 id="circuits">Circuits and Signals</h1>
+        <p class="summary">Follow a signal through a circuit, from voltage dividers to feedback and filters. Test your predictions with 133 silent animations and 196 practice questions.</p>
+        <div class="actions">
+          <a class="button" href="ece210/">Open ECE 210 <span aria-hidden="true">→</span></a>
+          <a class="pilot" href="pilots/ece210/">Try the two-unit pilot</a>
+        </div>
+      </div>
+      <figure id="follower" aria-labelledby="demo-title" data-stage="buffer">
+        <figcaption><span id="demo-title">Voltage follower</span><a href="pilots/ece210/pages/meter.html#slide-sensor">Full lesson <span aria-hidden="true">↗</span></a></figcaption>
+        <div class="board">
+          <svg viewBox="0 0 600 270" role="img" aria-labelledby="diagram-title diagram-desc">
+            <title id="diagram-title">A 2 V sensor with a 10 kΩ internal resistance and a 10 kΩ meter</title>
+            <desc id="diagram-desc">A direct connection makes a voltage divider and the meter reads 1 V. An ideal voltage follower draws no input current and drives the meter at 2 V.</desc>
+            <g class="wires">
+              <path d="M83 117V65h39l6-10 12 20 12-20 12 20 12-20 12 20 6-10h44"/>
+              <circle cx="83" cy="143" r="26"/>
+              <path d="M76 133h14m-7-7v14m-7 13h14M83 169v60h401M83 229v12m-15 0h30m-25 6h20m-15 6h10"/>
+              <circle class="node" cx="238" cy="65" r="4"/>
+              <path class="direct load" d="M238 65H484"/>
+              <g class="buffer">
+                <path d="M238 65h49"/>
+                <path class="amp" d="M287 27v144l131-72z"/>
+                <path d="M299 65h15m-7.5-7.5v15M299 133h15"/>
+                <path class="feedback" pathLength="1" d="M418 99h21v96H261v-62h26"/>
+                <circle class="node junction" cx="439" cy="99" r="4"/>
+                <path class="output load" pathLength="1" d="M439 99V65h45"/>
+              </g>
+              <g class="meter load">
+                <path d="M484 65v40l-10 6 20 12-20 12 20 12-20 12 20 12-10 6v52"/>
+                <circle class="node" cx="484" cy="65" r="4"/>
+              </g>
+            </g>
+            <g class="labels">
+              <text x="65" y="39" text-anchor="middle">Sensor</text>
+              <text x="161" y="39" text-anchor="middle">10 kΩ</text>
+              <text x="28" y="149" text-anchor="middle">2 V</text>
+              <g class="meter">
+                <text x="500" y="39" text-anchor="middle">Meter</text>
+                <text x="513" y="135">10 kΩ</text>
+                <text x="513" y="164" class="reading">2 V</text>
+              </g>
+            </g>
+          </svg>
+          <p id="caption">Why would a 2 V sensor give a 1 V reading?</p>
+        </div>
+        <div class="transport" hidden>
+          <button type="button" class="play" aria-label="Play voltage follower animation">
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l13-7.5z"/></svg>
+          </button>
+          <input aria-label="Animation time" type="range" min="0" max="20" value="0" step="0.1">
+          <span class="time"><span id="elapsed">0:00</span> / 0:20</span>
+          <button type="button" class="replay" aria-label="Replay voltage follower animation">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg>
+          </button>
+        </div>
+      </figure>
+    </section>
+
+    <section class="second" aria-labelledby="probability">
+      <svg class="plot" viewBox="0 0 220 148" role="img" aria-label="A normal probability density with its upper tail shaded">
+        <defs>
+          <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <path d="M0 0v6" stroke="currentColor" stroke-width="2.5"/>
+          </pattern>
+          <path id="density" d="M17 117C64 117 71 27 110 27S156 117 203 117"/>
+          <clipPath id="tail"><path d="M141 0h70v118h-70z"/></clipPath>
+        </defs>
+        <path d="M110 27v91m31-68v68" class="guides"/>
+        <use href="#density" fill="url(#lines)" clip-path="url(#tail)"/>
+        <use href="#density" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+        <path class="axis" d="M13 118h194M48 118v5m31-5v5m31-5v5m31-5v5m31-5v5"/>
+      </svg>
+      <div>
+        <p class="code"><strong>ECE 313</strong><span>11 units</span></p>
+        <h2 id="probability">Probability with Engineering Applications</h2>
+        <p>Explore random variables, inference and estimation through 41 interactive experiments and 316 practice questions.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="ece313/">Open ECE 313 <span aria-hidden="true">→</span></a>
+        <a class="pilot" href="pilots/ece313/">Try the one-unit pilot</a>
+      </div>
+    </section>
+    <section id="authors" aria-labelledby="make">
+      <div>
+        <h2 id="make">Build your own course</h2>
+        <p>Start with the ECE 210 pilot. Change the amplifier’s current limit, recalculate the readings and rebuild the lesson. Both pilots include editable sources.</p>
+      </div>
+      <div class="resources">
+        <a href="https://github.com/nuvrix1/course-workflow/blob/main/examples/README.md">Authoring guide <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip">Download both courses and toolkit <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>Practice notes and answers stay in your browser when storage is available. Other sites on this GitHub Pages domain can share that storage. Keep personal details out of your notes.</p>
+    <details>
+      <summary>Credits and licenses</summary>
+      <p><a href="ece210/">Circuits and Signals</a> by Circuits and Signals contributors and <a href="ece313/">Engineering Probability</a> by Engineering Probability contributors. The voltage follower preview redraws and shortens the ECE 210 pilot based on Unit 3. Teaching materials and adaptations use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p>Original software uses the <a href="https://github.com/nuvrix1/course-workflow/blob/main/LICENSE">MIT License</a>. Nunito by the Nunito Project Authors uses the <a href="ece210/assets/nunito-OFL.txt">SIL Open Font License 1.1</a>. See the <a href="https://github.com/nuvrix1/course-workflow/blob/main/docs/rights.md">reuse guide</a> for details.</p>
+    </details>
+  </footer>
+</body>
+</html>
