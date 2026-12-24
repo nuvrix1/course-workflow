@@ -8,18 +8,18 @@ A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restore
 
 | [ECE 210 · Measuring a sensor](examples/README.md) | Try the two-unit pilot |
 |---|---|
-| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | [Build the pilot](#build-the-ece-210-pilot) or check [Releases](https://github.com/nuvrix1/course-workflow/releases) for `ece210-pilot.zip`. Extract the ZIP and open `index.html`. Try the gain experiment, then [change the current limit](examples/README.md#make-one-edit-and-check-its-effect) and see how it affects the design. |
+| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | **[Download the ECE 210 pilot](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece210-pilot.zip)**, extract the ZIP and open `index.html`. Try the gain experiment, then [build the pilot](#build-the-ece-210-pilot) and [change the current limit](examples/README.md#make-one-edit-and-check-its-effect). |
 
 The figure comes from [Circuits and Signals, Unit 3](examples/ece210/pages/u03.html#slide-5) by Circuits and Signals contributors, [CC BY 4.0](examples/ece210/LICENSE-content.txt).
 
 ## Explore the complete courses
 
-On GitHub, choose **Code → Download ZIP**, then extract the folder. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Each complete course includes its own page builder and silent videos. The smaller editable pilots below use the general Course Workflow compiler.
+[Download both courses and the toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip), then extract the ZIP. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Each complete course includes its own page builder and silent videos. The smaller editable pilots below use the general Course Workflow compiler.
 
 | Complete offline course | Example to study | Editable Course Workflow pilot |
 |---|---|---|
 | **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Sensor loading and amplifier design](examples/pilots/ece210/course.json) |
-| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) |
+| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) · [Pilot ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece313-pilot.zip) |
 
 ## Build the ECE 210 pilot
 
