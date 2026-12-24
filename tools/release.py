@@ -25,6 +25,9 @@ PINNED_TREES = {
     **EDITIONS,
     PREVIEWS: "3e529becf75eb4b2a999712b8c54ea259c07b36ab07d80e6c832d0c85b1395da",
 }
+PINNED_FILES = {
+    "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",
+}
 
 
 def listed(rules):
@@ -69,6 +72,8 @@ def admitted(root):
 
 
 def verify_editions(checks):
+    for name, pin in PINNED_FILES.items():
+        require(checks.get(name) == pin, f"Review changes to {name}")
     for prefix, pin in PINNED_TREES.items():
         files = {k.removeprefix(prefix): v for k, v in checks.items() if k.startswith(prefix)}
         require(digest(files) == pin, f"Review changes to the approved files in {prefix}")
@@ -108,7 +113,7 @@ def collect(root):
             ".mp4", ".webp", ".woff2"
         }
         preview = name.startswith(PREVIEWS) and source.suffix == ".webp"
-        if not (course_asset or preview):
+        if not (course_asset or preview or name in PINNED_FILES):
             scan_text(name, raw)
         if name.endswith(".md"):
             for link in re.findall(r"\[[^\]]*\]\(([^ )]+)\)", raw.decode()):

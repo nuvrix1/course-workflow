@@ -28,7 +28,8 @@ class Pages(unittest.TestCase):
         )
         self.assertEqual(list(self.work.iterdir()), [self.out])
         expected = {
-            name: file_hash(root / "pages" / name) for name in ("index.html", "site.css", "site.js")
+            name: file_hash(root / "pages" / name)
+            for name in ("index.html", "site.css", "site.js", "social-preview.png")
         }
         sources = release.admitted(root)
         for course in ("ece210", "ece313"):
@@ -78,6 +79,13 @@ class Pages(unittest.TestCase):
                 actual[item.relative_to(self.out).as_posix()] = file_hash(item)
         self.assertEqual(actual, expected)
         self.assertEqual(json.loads(summary), {"files": len(actual), "site_sha256": digest(actual)})
+
+    def test_social_preview_requires_reviewed_bytes(self):
+        name = "pages/social-preview.png"
+        files = release.collect(pages.ROOT)
+        for changed in ({**files, name: "0" * 64}, {k: v for k, v in files.items() if k != name}):
+            with self.assertRaisesRegex(Problem, "social-preview"):
+                release.verify_editions(changed)
 
     def test_new_destination_outside_checkout(self):
         self.out.mkdir()

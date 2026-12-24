@@ -307,10 +307,28 @@ def compare_courses(page, base, course, width):
         )
 
 
+def social_preview(page):
+    def meta(key):
+        attribute = "property" if key.startswith("og:") else "name"
+        return page.locator(f'head meta[{attribute}="{key}"]').get_attribute("content")
+
+    home = "https://nuvrix1.github.io/course-workflow/"
+    expect(meta("og:url") == home, "Wrong study site URL")
+    expect(meta("twitter:card") == "summary_large_image", "Expected a large preview")
+    expect(meta("og:image:type") == "image/png", "Expected a PNG preview")
+    expect((meta("og:image:width"), meta("og:image:height")) == ("1280", "640"), "Preview size")
+    for prefix in ("og", "twitter"):
+        expect(meta(f"{prefix}:image") == home + "social-preview.png", "Wrong preview URL")
+        expect(meta(f"{prefix}:image:alt"), "Missing preview description")
+        expect(meta(f"{prefix}:title") == page.title(), "Mismatched preview title")
+        expect(meta(f"{prefix}:description") == meta("description"), "Mismatched description")
+
+
 def walk(browser, base, size):
     with session(browser, base, size=size) as context:
         page = context.new_page()
         page.goto(base)
+        social_preview(page)
         pw(page.locator(".intro")).to_contain_text("University of Illinois Urbana-Champaign (UIUC)")
         pw(page.locator(".intro")).to_contain_text("No university affiliation or endorsement")
         check_no_continue(page)

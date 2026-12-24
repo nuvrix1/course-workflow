@@ -17,7 +17,7 @@ from courseflow.common import digest, file_hash, inside, require, separate
 from tools import release
 
 COURSES = ("ece210", "ece313")
-LANDING = ("index.html", "site.css", "site.js")
+LANDING = ("index.html", "site.css", "site.js", "social-preview.png")
 REQUIRED = ("index.html", "LICENSE", "LICENSE-content.txt", "assets/nunito-OFL.txt")
 PILOT_STYLES = {
     "assets/engineering.css",
