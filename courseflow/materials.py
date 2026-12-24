@@ -18,6 +18,7 @@ from .common import (
     plain,
     require,
     save,
+    scene_for_digest,
     separate,
     serial,
     write_json,
@@ -333,7 +334,7 @@ def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
 
 
 def review_signatures(course):
-    """Bind each review to its own figures, reading each referenced file once per run."""
+    """Bind reviews to their givens and drawings, reading each figure file once per run."""
     files = {}
 
     def figures(item):
@@ -357,6 +358,13 @@ def review_signatures(course):
                 if item["type"] == "image":
                     shared["scene/" + name] = figures(item)
             refs = shared.copy()
+            # The slide already contains its givens. Each key needs them independently.
+            reviewed = slide
+            if "scene" in slide:
+                shared["scene"] = scene_for_digest(slide["scene"])
+                reviewed = {**slide, "scene": shared["scene"]}
+            if "body" in slide:
+                shared["body"] = slide["body"]
             for part in slide.get("parts", []):
                 own = figures(part)
                 if own:
@@ -366,8 +374,7 @@ def review_signatures(course):
                     checks[dest + "/" + part["id"]] = (
                         digest([part, shared, own]) if shared or own else digest(part)
                     )
-            # Keep existing approvals for records with no external images.
-            slides[dest] = digest([slide, refs]) if refs else digest(slide)
+            slides[dest] = digest([reviewed, refs]) if refs else digest(reviewed)
     return slides, checks
 
 

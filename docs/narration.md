@@ -54,6 +54,8 @@ python -B -m courseflow check ../site
 
 The timeline reports time in milliseconds. `lead_ms` measures how early the caption containing a trigger appears relative to that trigger. Use `answer` to prevent advance disclosure. If a preceding phrase becomes too short, rewrite the sentence or move the trigger to the beginning of the thought. Give related terms room to settle before the next line arrives.
 
+End a `predict` cue with a short question. Its last caption stays on screen through the hold, including when **Pause after each idea** stops the lesson. Check that the question makes sense on its own and the board still hides the answer.
+
 A strict build promotes review warnings to errors. Check for passages above 182 words per minute, captions shorter than 1.2 seconds or faster than 18 characters per second, and an unusually low level or high peak. Machine checks cannot confirm pronunciation. Listen without the diagram, read the transcript alone, then compare both with the diagram at normal speed. Try a paused seek, a playing seek, an idea stop, two-line captions and the fastest playback rate.
 
 ## Reuse approved readings

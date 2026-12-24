@@ -57,7 +57,8 @@ def motion(page, base, voiced):
     hold = next(c for c in data["cues"] if c["predict"])
     seek(player, hold["end"] - 1700)
     pw(ink).to_have_attribute("opacity", "0")
-    pw(player.locator(".caption")).to_have_text("")
+    question = next(text for _, end, text in data["captions"] if end == hold["end"])
+    pw(player.locator(".caption")).to_have_text(question)
     current.locator(".pause-idea").check()
     seek(player, hold["end"] - 390)
     player.locator(".play").click()
@@ -69,6 +70,8 @@ def motion(page, base, voiced):
         "idea stop",
     )
     expect(ms(player) <= hold["end"], "paused after giving away answer")
+    pw(player.locator(".caption")).to_have_text(question)
+    pw(ink).to_have_attribute("opacity", "0")
     current.locator(".pause-idea").uncheck()
     current.locator(".transcript summary").click()
     current.locator('[data-cue="valves"]').click()

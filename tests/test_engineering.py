@@ -142,6 +142,24 @@ class Engineering(unittest.TestCase):
                 self.assertEqual(result["films"], 2 if name == "ece210" else 1)
                 timeline = audit_timeline(site, activity, slide)
                 self.assertGreaterEqual(timeline[0]["quiet_ms"], 5000)
+                predictions = []
+                for path in (site / "pages").glob("*.html"):
+                    page = Page()
+                    page.feed(path.read_text(encoding="utf-8"))
+                    page.close()
+                    for film in page.films:
+                        for cue in film["cues"]:
+                            if cue["predict"]:
+                                predictions.append(cue["id"])
+                                last = next(
+                                    c for c in reversed(film["captions"]) if c[0] < cue["end"]
+                                )
+                                self.assertEqual(last[1], cue["end"])
+                                self.assertTrue(last[2].endswith("?"))
+                self.assertEqual(len(predictions), result["films"])
+                outline = (site / "index.html").read_text(encoding="utf-8")
+                self.assertIn("Independent study", outline)
+                self.assertIn('href="CREDITS.txt"', outline)
                 credits = (site / "CREDITS.txt").read_text(encoding="utf-8")
                 self.assertIn(credit, credits)
                 self.assertIn("https://creativecommons.org/licenses/by/4.0/", credits)

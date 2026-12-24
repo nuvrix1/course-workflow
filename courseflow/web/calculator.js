@@ -22,12 +22,14 @@
     if (!['exp','log','sin','cos','tan'].includes(fn) || y) bad();
     return finite([Math[fn](x),0]);
   }
-  function parse(text, variables = {}) {
+  function parse(text, variables) {
     if (typeof text !== 'string' || text.length > 256) bad();
-    const tokens = text.toLowerCase().replaceAll('−','-').replace(/[×·]/g,'*')
-      .replaceAll('÷','/').replaceAll('π','pi').replaceAll('**','^')
-      .match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[ij](?=\d)|[a-z][a-z0-9]*|\S/g);
-    if (!tokens || tokens.length > 112) bad();
+    let source = text.toLowerCase().replaceAll('−','-').replace(/[×·]/g,'*')
+      .replaceAll('÷','/').replaceAll('π','pi').replaceAll('**','^');
+    // Learners can write j2 for 2j. Lab formulas use named controls such as i1.
+    if (!variables) source = source.replace(/([ij])(?=\d)/g,'$1 ');
+    const tokens = source.match(/(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?|[a-z][a-z0-9]*|\S/g);
+    if (!tokens || tokens.length > (variables ? 160 : 112)) bad();
     let i = 0;
     const next = () => tokens[i];
     const take = () => tokens[i++];
@@ -40,7 +42,7 @@
       if (['i','j'].includes(token)) return [0,1];
       if (token === 'pi') return [Math.PI,0];
       if (token === 'e') return [Math.E,0];
-      if (Object.hasOwn(variables, token)) return finite([variables[token],0]);
+      if (variables && Object.hasOwn(variables, token)) return finite([variables[token],0]);
       if (take() !== '(') bad();
       const result = call(token, sum());
       close();
@@ -94,7 +96,12 @@
         const [x,y] = parse(answer);
         const [u,v] = kind === 'number' ? [field.key, 0] : field.key;
         const tolerance = Math.max(field.abs ?? 1e-6, (field.rel ?? 1e-6)*Math.hypot(u,v));
-        correct = Math.hypot(x-u,y-v) <= tolerance;
+        const distance = Math.hypot(x-u,y-v);
+        // Compensate for binary rounding at inclusive decimal endpoints.
+        // Cap the allowance so a large key cannot swamp a tiny or zero tolerance.
+        const scale = Math.max(Math.abs(x),Math.abs(y),Math.abs(u),Math.abs(v),tolerance);
+        const allowance = Math.min(2*Number.EPSILON*scale,tolerance*1e-6);
+        correct = Number.isFinite(tolerance) && distance-tolerance <= allowance;
       } catch {
         return {state:'invalid', message:'Check the expression. Put units outside the answer.'};
       }

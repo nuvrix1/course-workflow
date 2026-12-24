@@ -6,7 +6,7 @@ Use a fresh checkout. Run commands from its root, with work and output in siblin
 
 The [Course checks workflow](../.github/workflows/checks.yml) runs on pull requests and pushes to `main`. The job checks the reviewed paths and course hashes, reproduces a fresh course from the source ZIP, runs the Python and JavaScript tests, and checks both complete sites with FFprobe. It builds the Python distributions in a temporary directory, creates both engineering projects from the checkout templates and tests the installed CLI on those projects and the demo. The workflow has read-only repository access and publishes no files.
 
-The hosted runner installs test and packaging tools. To repeat the content checks locally with those tools already installed, use the commands below. No voice assets or npm install are needed for the silent builds. Review content and permissions separately before sharing.
+A parallel job installs Playwright and its headless Chromium build. It tests both pilots over loopback and walks through the two complete editions from local files and over HTTP. To repeat these checks locally, use the commands below. No voice assets or npm install are needed for the silent builds. Review content and permissions separately before sharing.
 
 ## Check the compiler
 
@@ -31,7 +31,7 @@ The builder checks the site before replacing an earlier edition. The separate `c
 
 ## Verify the engineering examples
 
-The [walkthrough](../examples/README.md) builds both small projects with the toolkit. The Python tests check the two builds, timing, answer values, credit notices and reuse of unchanged output. For a quick independent check of the complete editions, run their own site checkers from the checkout root.
+The [walkthrough](../examples/README.md) builds both small projects with the toolkit. The Python tests check the two builds, timing, answer values, credit notices and reuse of unchanged output. They also [recalculate the final challenges](../tests/test_challenges.py) in both complete editions using a separate set of formulas. If you change a problem, check the new givens and update its calculation independently. Run the full editions’ site checkers from the checkout root.
 
 ```sh
 python -B examples/ece210/source/check.py --media
@@ -51,6 +51,18 @@ python -m playwright install chromium firefox webkit
 python -B tools/browser_check.py ../rehearsal --http
 python -B tools/learner_check.py ../rehearsal --silent
 ```
+
+To try the [engineering pilot walkthrough](../tools/pilot_check.py), build fresh sites from the supplied examples. The script opens each site with its own loopback server and isolated browser context. It checks that a paused prediction shows the question while withholding the answer, then tries a wrong choice, follows a timed hint, returns to the saved draft and checks both attempts after a reload. It also tests the ECE 210 source polarity and gain experiment and the ECE 313 packet probabilities.
+
+```sh
+python -B -m courseflow build examples/pilots/ece210 ../sensor --strict
+python -B -m courseflow build examples/pilots/ece313 ../lamps --strict
+python -B tools/pilot_check.py ../sensor ../lamps
+python -B examples/ece210/source/browser_test.py
+python -B examples/ece313/source/browser_test.py
+```
+
+The pilot script accepts `--engine firefox` or `--engine webkit`. The complete editions use `--browser` and accept `--fallback` when testing the transcript in a browser without H.264 playback.
 
 Use the voiced edition for final acceptance. Build from a [reading pack or local speech model](narration.md). Repeat the following with `--engine firefox` and `--engine webkit`.
 

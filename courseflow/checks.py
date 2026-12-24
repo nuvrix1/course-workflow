@@ -6,9 +6,9 @@ import re
 import wave
 from collections import Counter
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
-from .common import file_hash, inside, load, require, slug
+from .common import file_hash, inside, load, plain, require, slug
 from .timeline import vtt
 
 MANIFEST = "courseflow.json"
@@ -17,6 +17,19 @@ PUBLIC_NAME = re.compile(
     r"media/[a-z0-9-]+\.(?:vtt|wav)|figures/[a-z0-9-]+\.png|"
     r"assets/(?:(?:units|calculator|core|lab|player|practice)\.js|course\.css|nunito\.woff2|OFL\.txt))"
 )
+
+
+def check_public_credit(text, field):
+    """Reject common private references without echoing their values in build logs."""
+    plain(text, field)
+    require(
+        not re.search(
+            r"""(?i)(?:\bfile:/|(?:^|[\s(<\["'])(?:[a-z]:[\\/]|(?:~|\.{1,2})?[/\\]\S)|"""
+            r"https?://[^\s/?#]+@|[\u202a-\u202e\u2066-\u2069])",
+            unquote(text),
+        ),
+        f"Remove private paths, credentials or hidden formatting from {field}",
+    )
 
 
 def inventory(root):
@@ -156,7 +169,7 @@ def page_summary(root, name, files):
     p.close()
     require(p.csp, f"Missing content policy in {name}")
     stats = Counter(pages=1)
-    media = {}
+    media, cues = {}, {}
     if name.startswith("pages/"):
         stats.update(activities=1, questions=len(p.questions), slides=p.slides, fields=p.fields)
         aid = name.rsplit("/", 1)[1][:-5]
@@ -165,6 +178,8 @@ def page_summary(root, name, files):
         for i, film in enumerate(p.films):
             base = film["base"]
             require(base.startswith(aid + "--"), "Unexpected media path")
+            anchor = "slide-" + base.removeprefix(aid + "--")
+            cues[anchor] = [c["id"] for c in film["cues"]]
             vtt_name = f"media/{base}.vtt"
             require(vtt_name in files, f"Missing {vtt_name}")
             media[vtt_name] = files[vtt_name]
@@ -188,6 +203,7 @@ def page_summary(root, name, files):
     return {
         "sha256": files[name],
         "media": media,
+        "cues": cues,
         "ids": sorted(p.ids),
         "links": p.links,
         "groups": [p.questions, p.fields, p.slides],
@@ -199,7 +215,10 @@ def check_site(root, *, checked=None, previous=None, summaries=None):
     """The standalone checker always reads the complete site from disk."""
     data = checked or inventory(root)
     files = data["files"]
+    require("CREDITS.txt" in files, "Missing CREDITS.txt")
+    check_public_credit(inside(root, "CREDITS.txt").read_text(encoding="utf-8"), "CREDITS.txt")
     anchors, links, groups, media = {}, [], {}, set()
+    cues = {}
     totals = Counter()
     for name in files:
         if not name.endswith(".html"):
@@ -207,6 +226,7 @@ def check_site(root, *, checked=None, previous=None, summaries=None):
         p = (previous or {}).get(name)
         if (
             not isinstance(p, dict)
+            or "cues" not in p
             or p.get("sha256") != files[name]
             or not all(k in files and files[k] == v for k, v in p.get("media", {}).items())
         ):
@@ -215,6 +235,7 @@ def check_site(root, *, checked=None, previous=None, summaries=None):
             summaries[name] = p
         media.update(p["media"])
         anchors[name] = set(p["ids"])
+        cues[name] = p["cues"]
         totals.update(p["stats"])
         for value in p["links"]:
             url = urlsplit(value)
@@ -232,13 +253,19 @@ def check_site(root, *, checked=None, previous=None, summaries=None):
                 else name
             )
             require(dest in files, f"Missing target {value} from {name}")
-            if url.fragment:
-                links.append((name, dest, url.fragment))
+            cue = parse_qs(url.query, keep_blank_values=True).get("cue")
+            if url.fragment or cue:
+                links.append((name, dest, url.fragment, cue))
         if name != "index.html":
             groups[name] = p["groups"]
     require({k for k in files if k.startswith("media/")} == media, "Unreferenced media file")
-    for name, dest, anchor in links:
+    for name, dest, anchor, cue in links:
         require(anchor in anchors.get(dest, ()), f"Missing anchor {dest}#{anchor} from {name}")
+        if cue:
+            require(
+                len(cue) == 1 and cue[0] in cues[dest].get(anchor, ()),
+                f"Missing or ambiguous review cue for {dest}#{anchor} from {name}",
+            )
     for name, group in groups.items():
         other = ("pages/" if name.startswith("print/") else "print/") + name.split("/")[1]
         require(group == groups.get(other), f"Print coverage differs for {name}")

@@ -6,6 +6,25 @@ global.window = {};
 require("../assets/numbers.js");
 const parse = window.courseNumber;
 
+test("inclusive decimal endpoints, exact counts and very small tolerances", () => {
+    const near = window.courseNear;
+    for (const [target, tolerance, lo, hi] of [
+        [1, .005, .995, 1.005], [.5, .0005, .4995, .5005],
+        [-2, 1e-9, -2.000000001, -1.999999999], [1e-24, 1e-27, 9.99e-25, 1.001e-24]
+    ]) {
+        assert.ok(near(lo, target, tolerance) && near(hi, target, tolerance));
+        assert.ok(!near(lo - tolerance/100, target, tolerance));
+        assert.ok(!near(hi + tolerance/100, target, tolerance));
+    }
+    assert.ok(near(0, 0, 0));
+    assert.ok(!near(1 + Number.EPSILON, 1, 0));
+    assert.ok(!near(1e16 + 2, 1e16, 1));
+    assert.ok(!near(0, 1e-24, 1e-27));
+    for (const bad of [NaN, Infinity, -Infinity]) {
+        assert.ok(!near(bad, 1, .001) && !near(1, bad, .001) && !near(1, 1, bad));
+    }
+});
+
 test("decimal and scientific inputs retain their value", () => {
     for (const input of ["-0", "+5", ".125", " 4. ", "1.e-2", "+.3E+03", "-1.05e-6", "5e-324"]) {
         assert.equal(parse(input), Number(input), input);

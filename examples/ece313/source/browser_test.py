@@ -1,4 +1,4 @@
-"""Exercise the first probability unit in separate Playwright contexts for file and HTTP."""
+"""Exercise the probability course in separate Playwright contexts for file and HTTP."""
 import argparse
 import subprocess
 import sys
@@ -178,6 +178,46 @@ def check_checkpoint(page):
     expect(note).to_have_value("Three of the four equally likely patterns turn the display green.")
 
 
+def check_normal_lookup(page, origin):
+    # Use the displayed cutoff to solve the exercises, including the scale changes.
+    for unit, step, tail, expression in [
+        (6, 4, "0.10", "30+1.5*"),
+        (6, 5, "0.06", "3*"),
+        (11, 3, "0.01", ""),
+    ]:
+        page.goto(origin + f"pages/u{unit:02}.html#step-2-{step}")
+        panel = page.locator("#guided-2 > details.explore")
+        if not panel.evaluate("p => p.open"):
+            panel.locator("summary").first.click()
+        cutoff = panel.get_by_role("spinbutton", name="Cutoff z")
+        right = panel.get_by_role("spinbutton", name="Upper tail")
+        right.fill(tail)
+        right.press("Enter")
+        expect(right).to_have_value(tail)
+        form = page.locator(f"#step-2-{step}")
+        expect(form.locator("[role=tab]")).to_have_count(0)
+        form.locator(".number input").fill(expression + cutoff.input_value())
+        submit(form)
+        expect(form.locator(".solution")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    left = panel.get_by_role("spinbutton", name="Cumulative")
+    left.fill("0")
+    expect(left).to_have_attribute("aria-invalid", "true")
+    left.fill("0.99")
+    expect(panel.locator(".prob-error")).to_be_hidden()
+    assert abs(float(cutoff.input_value()) - 2.326347874) < 1e-8
+    expect(right).to_have_value("0.01")
+    right.fill("0.00001")
+    assert abs(float(cutoff.input_value()) - 4.264890794) < 1e-8
+    expect(panel.locator("figcaption")).to_contain_text("outside")
+    cutoff.fill("1.5")
+    assert abs(float(right.input_value()) - 0.066807201) < 1e-8
+    panel.get_by_text("Standard normal table", exact=True).click()
+    panel.get_by_role("button", name="Φ(1.50)").press("ArrowRight")
+    expect(cutoff).to_have_value("1.51")
+
+
 def check_phone(page):
     page.set_viewport_size({"width": 360, "height": 740})
     menu = page.locator(".menu")
@@ -306,9 +346,54 @@ def walkthrough(browser, origin, fallback):
             resume.click()
             expect(page).to_have_url(origin + "pages/u01.html#topic-1")
             expect(page.locator("#topic-1")).to_be_visible()
+        check_normal_lookup(page, origin)
         assert not errors, errors
     finally:
         context.close()
+
+
+def check_storage(browser, origin, fallback):
+    url = origin + "pages/u01.html#check-1"
+    with browser.new_context(service_workers="block") as context:
+        context.add_init_script("""for (const key of ["localStorage", "sessionStorage"]) {
+            Object.defineProperty(window, key, {get() {throw new DOMException("Blocked","SecurityError")}});
+        }""")
+        page = context.new_page()
+        page.goto(url)
+        form = page.locator("#check-1-1")
+        form.locator(".choice input").first.check()
+        submit(form)
+        form.locator(".reasoning summary").click()
+        note = form.locator("textarea")
+        note.fill("A draft before the review.")
+        expect(page.locator("#storage-error")).to_be_visible()
+        form.locator("[data-hint]").click()
+        form.locator('.reviews a[href*="?at="]').click()
+        if not fallback:
+            wait_position(page, 52.35)
+        page.locator("#review-return").click()
+        expect(note).to_have_value("A draft before the review.")
+        expect(form.locator("[role=tab]")).to_have_count(1)
+        expect(page.locator("#storage-error")).to_have_count(1)
+
+    with browser.new_context(service_workers="block") as context:
+        first, second = context.new_page(), context.new_page()
+        first.goto(url)
+        # Both tabs start with the same attempt from an earlier edition.
+        first.evaluate("""CourseStorage.save("u01.check-1-1", {answer:"1", checked:true,
+            attempts:[{answer:"1", correct:false, time:1000}]})""")
+        first.reload()
+        second.goto(url)
+        forms = [page.locator("#check-1-1") for page in (first, second)]
+        for index, form in enumerate(forms):
+            form.locator(".choice input").nth(index).check()
+            submit(form)
+        first.reload()
+        expect(forms[0].locator("[role=tab]")).to_have_text(["B", "A", "B"])
+        expect(first.locator("#storage-error")).to_have_count(0)
+        forms[1].evaluate("form => {for (let i=0; i<21; i++) form.requestSubmit()}")
+        first.reload()
+        expect(forms[0].locator("[role=tab]")).to_have_count(20)
 
 
 def main():
@@ -322,6 +407,7 @@ def main():
         try:
             for origin in (ROOT.as_uri() + "/", address):
                 walkthrough(browser, origin, args.fallback)
+                check_storage(browser, origin, args.fallback)
                 print(args.browser, origin.split(":")[0], "transcript fallback" if args.fallback else "playback")
         finally:
             browser.close()

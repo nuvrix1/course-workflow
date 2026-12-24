@@ -1,5 +1,7 @@
 """Authoring tests use only temporary, invented teaching material."""
 
+import json
+import re
 import unittest
 from argparse import Namespace
 from pathlib import Path
@@ -8,6 +10,7 @@ from zipfile import ZipFile
 
 from courseflow import materials
 from courseflow.__main__ import run
+from courseflow.build import compile_course
 from courseflow.catalog import read_course
 from courseflow.common import PACKAGE, Problem, digest, load, write_json
 from courseflow.templates import board_lesson, import_table
@@ -141,11 +144,12 @@ class Materials(unittest.TestCase):
         review = self.approve_starter()
         old = self.project / "activities" / "order.json"
         data = load(old)
-        # Existing approvals for records with no external figures still apply.
+        # Unaffected records keep their prior signatures.
         slide = data["slides"][0]
         self.assertEqual(review["reviewed_slides"]["order/mirror"], digest(slide))
+        bare = load(self.project / "activities" / "strips.json")["slides"][0]
         self.assertEqual(
-            review["checks"]["order/mirror/purchase"]["sha256"], digest(slide["parts"][0])
+            review["checks"]["strips/apart/spare"]["sha256"], digest(bare["parts"][0])
         )
         data["slides"][0]["parts"][0]["fields"][0]["key"] = 33
         write_json(old, data)
@@ -153,6 +157,58 @@ class Materials(unittest.TestCase):
         (self.raw / "work.md").write_text("Change the run.")
         materials.index(self.raw, self.cache)
         self.assertGreater(len(materials.source_map(self.project, self.cache)["issues"]), 2)
+
+    def test_key_depends_on_shared_givens_after_slide_review(self):
+        review = self.approve_starter()
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        stem = activity["slides"][0]["body"]
+        stem[0] = stem[0].replace("eight tiles", "nine tiles")
+        write_json(path, activity)
+        slides, _ = materials.review_signatures(read_course(self.project))
+        review["reviewed_slides"]["order/mirror"] = slides["order/mirror"]
+        write_json(self.cache / "coverage.json", review)
+        self.assertEqual(
+            materials.source_map(self.project, self.cache)["issues"],
+            ["Check key and givens for order/mirror/purchase"],
+        )
+
+    def test_layer_order_changes_slide_key_and_saved_work(self):
+        path = self.project / "activities" / "order.json"
+        activity = load(path)
+        activity["slides"][0]["scene"] = {
+            "alt": "The top edge spans eight tiles.",
+            "items": {
+                "tile": {"type": "box", "at": [200, 80], "size": [200, 80], "fill": "sky"},
+                "label": {"type": "text", "at": [300, 120], "text": "8 tiles"},
+            },
+        }
+        path.write_text(json.dumps(activity), encoding="utf-8")
+        self.approve_starter()
+
+        def revisions():
+            site = self.base / "site"
+            compile_course(self.project, site, strict=True)
+            page = (site / "pages" / "order.html").read_text(encoding="utf-8")
+            return re.findall('data-version="([^"]+)"', page)
+
+        before = revisions()
+        self.assertEqual(len(before), 2)
+        # Sorting moves the label behind its opaque tile. Also exercise a timed board.
+        path.write_text(json.dumps(activity, sort_keys=True), encoding="utf-8")
+        film = self.project / "activities" / "border.json"
+        film.write_text(json.dumps(load(film), sort_keys=True), encoding="utf-8")
+        self.assertEqual(
+            set(materials.source_map(self.project, self.cache)["issues"]),
+            {
+                "Review edited slide border/turn",
+                "Review edited slide order/mirror",
+                "Check key and givens for order/mirror/purchase",
+            },
+        )
+        after = revisions()
+        self.assertEqual(len(after), 2)
+        self.assertTrue(all(a != b for a, b in zip(before, after)))
 
     def test_coverage_tracks_shared_and_part_figures(self):
         catalog = self.project / "course.json"

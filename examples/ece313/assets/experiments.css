@@ -34,7 +34,7 @@
   accent-color:#006fbe;
   cursor:pointer;
 }
-.prob-controls select,.prob-controls input[type=number] {
+.prob-controls select,[data-experiment] input[type=number] {
   color:#154362;
   border:1px solid #92aabe;
   border-radius:4px;
@@ -44,7 +44,10 @@
   max-width:100%;
 }
 .prob-controls select {margin-left:auto}
-.prob-controls input[type=number] {width:90px}
+[data-experiment] input[type=number] {width:8.5em;appearance:textfield}
+[data-experiment] input[type=number]::-webkit-inner-spin-button {appearance:none}
+[data-experiment] input[aria-invalid=true] {border-color:#96321d}
+.prob-error {color:#96321d;padding:5px 16px}
 .prob-value {min-width:3em;text-align:right;color:#075d90}
 .prob-selection {display:none}
 [data-experiment] svg {
@@ -69,6 +72,8 @@
 [data-experiment] dl div + div {border-left:1px solid #d9e3eb}
 [data-experiment] dt {font-size:14px;color:#40596e}
 [data-experiment] dd {font-weight:800;color:#154562;margin:0;font-size:16px}
+[data-experiment="normal"] dd {margin-block:4px}
+[data-experiment="normal"] dt {text-wrap:balance}
 [data-experiment] figcaption {padding:10px 16px}
 [data-experiment] details {border-top:1px solid #d9e3eb}
 [data-experiment] summary {padding:10px 16px;color:#0064a9}
@@ -91,6 +96,7 @@
   [data-experiment] dl {display:block;padding-inline:16px}
   [data-experiment] dl div {display:flex;justify-content:space-between;align-items:baseline;padding:0;gap:6px}
   [data-experiment] dl div + div {border:none}
+  [data-experiment="normal"] dl div {align-items:center}
   [data-experiment] dt {text-align:left}
 }
 body.printing [data-experiment] :is(select,input[type=range],details) {display:none}

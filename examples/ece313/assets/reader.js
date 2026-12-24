@@ -4,13 +4,27 @@
   const $ = (s, el=document) => el.querySelector(s);
   const all = (s, el=document) => Array.from(el.querySelectorAll(s));
   const key = 'engineering-probability.v1.';
+  const unsaved = new Map();
   function read(name) {
+    if (unsaved.has(name)) return structuredClone(unsaved.get(name));
     try { return JSON.parse(localStorage.getItem(key+name)); }
     catch { return null; }
   }
   function save(name, value) {
-    try { localStorage.setItem(key+name, JSON.stringify(value)); }
-    catch { /* Storage may be blocked in private browsing. */ }
+    try {
+      localStorage.setItem(key+name, JSON.stringify(value));
+      unsaved.delete(name);
+    } catch {
+      unsaved.set(name, structuredClone(value));
+      if (!$('#storage-error')) {
+        const notice = document.createElement('p');
+        notice.id = 'storage-error';
+        notice.setAttribute('role','alert');
+        notice.textContent = 'Progress could not be saved. Copy your work before leaving or reloading this page.';
+        $('#main').prepend(notice);
+      }
+    }
+    if (!unsaved.size) $('#storage-error')?.remove();
   }
 
   window.CourseStorage = {read, save};
@@ -135,15 +149,32 @@
   // Retain only local question IDs when crossing pages to review a concept.
   function reviewLinks() {
     const back = $('#review-return');
+    let localReview;
     for (const link of all('.reviews a')) {
-      link.addEventListener('click',() => {
-        const from = unit+'.html#'+link.closest('form').id;
+      link.addEventListener('click',event => {
+        const id = link.closest('form').id;
+        // A query-string navigation reloads the document and loses unsaved drafts.
+        if (unsaved.size && link.pathname===location.pathname &&
+            !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+          event.preventDefault();
+          localReview = {target:link.hash, from:'#'+id, at:new URLSearchParams(link.search).get('at')};
+          location.hash = link.hash;
+          return;
+        }
+        const from = unit+'.html#'+id;
         try { sessionStorage.setItem('review',JSON.stringify([link.href,from])); }
         catch { /* Browser history is also available. */ }
       });
     }
     return () => {
       back.hidden = true;
+      const review = localReview;
+      localReview = null;
+      if (review?.target===location.hash) {
+        back.href = review.from;
+        back.hidden = false;
+        return review.at;
+      }
       try {
         const [url,from] = JSON.parse(sessionStorage.getItem('review')) || [];
         if (url===location.href && /^u\d\d\.html#[a-z0-9-]+$/.test(from)) {
@@ -191,7 +222,7 @@
         }
       }
       closeMenu();
-      showReturn();
+      const reviewAt = showReturn();
       body.dataset.stage = stage;
       body.classList.toggle('printing',printing);
       $('#answers').checked = item?.id==='worked-solution';
@@ -233,8 +264,8 @@
       if (!printing) {
         window.CoursePractice.reveal(focus);
         if ($('video',target)) {
-          const at = new URLSearchParams(location.search).get('at');
-          const seek = !current && at!==null && Number.isFinite(Number(at)) && Number(at)>=0;
+          const at = current ? reviewAt : new URLSearchParams(location.search).get('at');
+          const seek = at!=null && Number.isFinite(Number(at)) && Number(at)>=0;
           window.CoursePlayer.activate(target,seek ? Number(at) : null);
         }
         visited[stage] = target.id;

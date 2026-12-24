@@ -65,13 +65,15 @@ Copy the private `coverage-start.json` to `coverage.json` in the same work folde
 
 * In `materials`, set `use` to `adapt`, `quote` or `verify`, enter `rights` as `owned`, `licensed`, `public-domain` or `authorized` and list destinations such as `border/turn/overlap` or `order/mirror/purchase`. A missing text extraction needs a verification note in `reason`. Set `use` to `omit` with a reason and an empty destination list for a deliberate exclusion.
 * In `original` list the activity/slide IDs of independently authored slides. Source coverage is checked per slide. A single cue or part destination covers its whole slide, so review the other parts when tracing a task back to its sources. Shared homework is counted once.
-* In `checks` give the independent calculation, boundary test or second method for each graded part. Every slide review covers its stem, scene, parts and referenced figures. Each graded part also tracks the shared slide and scene images plus its own prompt and solution images.
+* In `checks` give the independent calculation, boundary test or second method for each graded part. Each key review covers the shared problem statement, the diagram and its drawing order, shared images and that part's own prompt, fields, solution and figures. If the ECE 210 follower limit changes from 0.20 to 0.25 mA, recalculate the readings even when the answer fields themselves have not changed. Renewing the slide review alone leaves the key flagged.
 
 ```sh
 python -B -m courseflow coverage ../project ../review
 ```
 
-Re-index before comparing a changed source. The command exits nonzero when a mapping is absent or obsolete, a key needs evidence or a reviewed slide changes. Replacing a figure file or editing its path, alternative text, rights or credit invalidates the affected reviews even if the figure ID stays the same. Older reviews of records with external images need a one-time recheck. Records without external images keep their previous hashes.
+Re-index before comparing a changed source. The command exits nonzero when a mapping is absent or obsolete, a key needs evidence or a reviewed slide changes. Replacing a figure file or editing its path, alternative text, rights or credit invalidates the affected reviews even if the figure ID stays the same.
+
+When upgrading from 1.0, recheck records with external images. Earlier approvals also need a one-time recheck for slides with multiple drawing items and for keys that depend on a shared `body` or `scene`. Other approvals keep their previous hashes.
 
 To obtain the current hashes without overwriting the previous review, index the same materials in a fresh work folder and run `coverage --start` there. Compare the changes, verify the affected answers and update only the relevant hashes and evidence in your private `coverage.json`. The coverage command checks declarations and consistency. It cannot determine permission or the truth of a proposed answer.
 

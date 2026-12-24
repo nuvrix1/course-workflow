@@ -6,11 +6,11 @@ from contextlib import nullcontext
 from math import isfinite
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.parse import unquote
 from zipfile import BadZipFile, ZipFile
 
 from .assets import typeface
-from .common import Problem, digest, inside, license_text, load, pairs, plain, require, save
+from .checks import check_public_credit
+from .common import Problem, digest, inside, license_text, load, pairs, require, save
 from .output import archive
 from .voice import Take, valid_take, wav
 
@@ -37,15 +37,7 @@ def notices(content_notice=None):
         )
     else:
         # Only the public course notice may accompany the fixed toolkit and model credits.
-        plain(content_notice, "course contentNotice")
-        require(
-            not re.search(
-                r"(?i)(?:file://|(?:^|[\s(])(?:[a-z]:[\\/]|(?:~|\.{1,2})?[/\\]\S)|"
-                r"https?://[^\s/]+:[^\s/]+@|[\u202a-\u202e\u2066-\u2069])",
-                unquote(content_notice),
-            ),
-            "Remove private paths, credentials or hidden formatting from contentNotice",
-        )
+        check_public_credit(content_notice, "contentNotice")
         terms = content_notice.encode("utf-8")
     credits = (
         terms + b"\n\nNarration uses Kokoro-82M v1.0 (hexgrad, ONNX Community, Apache-2.0). "

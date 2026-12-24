@@ -6,7 +6,7 @@ An independent, offline course in analog signal processing. Follow a circuit fro
 
 ## Try a lesson
 
-- **Unit 3** · A 2 V sensor reads only 1 V when a meter is connected. Watch [the voltage follower](pages/u03.html#slide-5) and predict what the meter will read with a buffer in [the checkpoint](pages/u03.html#check-1).
+- **Unit 3** · A 2 V sensor reads only 1 V when a meter is connected. Watch [the voltage follower](pages/u03.html#slide-5) and predict what the meter will read with a buffer in [the checkpoint](pages/u03.html#check-1). Then [design a feedback divider](pages/u03.html#challenge) to increase the reading.
 - **Unit 11** · In [the convolution diagram](pages/u11.html#topic-1), move the window end from 2 s to 4 s. Find the instant the signed areas cancel. Then [replace the rectangle with a ramp](pages/u11.html#guided).
 - **Unit 14** · In [the feedback diagram](pages/u14.html#topic-3), move the gain across the stability boundary. Compare the pole position with the time response.
 
@@ -22,7 +22,7 @@ Expand a section, select a unit and choose an activity. Use the links above the 
 | --- | --- |
 | Prelecture | Move between silent board animations and short questions. Select a timestamp in the transcript to revisit a step. |
 | Checkpoint | Try three multipart problems. Select a submission to review its feedback. Expand **Hint** for links to relevant lessons. |
-| Homework | Try one independently authored challenge per unit. Choose **Worked Example** or **Guided Practice** for additional help. The worksheet and solution are generated from the same practice problem. |
+| Homework | Try one independently authored challenge per unit. Open **Hint** and follow a timestamp to review a step, then choose **Return to question**. The worksheet and solution are generated from the same practice problem. |
 | Notes | Read the whole unit, follow the equations and experiment with interactive diagrams. |
 
 With focus on the video, press Space to play or pause, the left and right arrows to seek five seconds, C for captions and F for fullscreen where supported. Open the speed or caption menu with the arrow keys. Select an exercise diagram to enlarge it and press Escape to close it.
@@ -32,6 +32,8 @@ With focus on the video, press Space to play or pause, the left and right arrows
 ## Save progress on this device
 
 The site stores answers, up to 20 attempts per question, optional notes, playback preferences and the last visited topic in browser storage. Anyone with access to the same browser profile may see this work. The course has no analytics or external runtime services.
+
+If the browser blocks storage, you can still follow a timed hint within the unit and return to your draft. Copy your work before leaving or reloading the page. If you edit the same answer in two tabs, the browser keeps the most recently saved draft.
 
 Browser rules for local files differ. For reliable progress between pages, start the included local server with Python 3.11 or later.
 
@@ -58,6 +60,8 @@ Edit the source and regenerate the pages. The generated website runs without bui
 | Exercise markup, feedback and print layout | [questions.cjs](source/questions.cjs), [practice.js](assets/practice.js), [practice.css](assets/practice.css) |
 
 A choice answer is a zero-based index. A numerical answer uses the displayed unit and accepts arithmetic such as `3/4`, `sqrt(2)` and `pi/6`. The default absolute tolerance is the greater of 0.001 and 0.5% of the target magnitude. An explicit `tolerance` overrides it. Review links pick a named cue so they can move with the lesson timing.
+
+Use [Unit 3](source/units.json) as an example of feedback before the solution. Set `retry` to a question that helps a learner check their reasoning. In `mistakes`, pair a specific wrong `value` with its own `prompt`. A choice matches its index exactly. Numeric mistakes use the question’s tolerance. Keep the complete calculation in `feedback` for the worked solution. Each challenge’s `review` names a slide and cue in that unit.
 
 With Node.js 22.12+ and Python 3.11+, run these commands from the repository root. The first command installs the pinned page builder dependencies from npm. KaTeX generates native MathML during the build.
 

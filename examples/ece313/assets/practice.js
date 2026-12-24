@@ -45,6 +45,29 @@
     const solution = find('.solution'), toggle = find('[data-solution]');
     const history = read(form.id) || {answer:'', attempts:[]};
 
+    function persist(attempt) {
+      // A second tab may have submitted since this form opened. Merge the
+      // attempts without replacing the draft that the learner is editing.
+      const saved = read(form.id)?.attempts || [];
+      const byId = new Map();
+      for (const list of [saved, history.attempts]) {
+        list.forEach((item, index) => {
+          // Older editions stored a newest-first list with no identifiers.
+          item.id ??= 'legacy-' + item.time + '-' + index;
+          byId.set(item.id, item);
+        });
+      }
+      const attempts = [...byId.values()].sort((a,b) => b.time - a.time);
+      if (attempt) {
+        attempt.id = crypto.getRandomValues(new Uint32Array(3)).join('-');
+        attempts.unshift(attempt);
+      }
+      history.attempts = attempts.slice(0, 20);
+      history.answer = value();
+      history.checked = Boolean(attempt);
+      save(form.id, history);
+    }
+
     function showHint(show) {
       hint.hidden = !show;
       help.textContent = show ? 'Hide hint' : 'Hint';
@@ -84,7 +107,7 @@
       } else if (!correct) {
         const value = window.courseNumber(answer);
         const match = [...form.querySelectorAll('template[data-value]')].find(t =>
-          Math.abs(value - Number(t.dataset.value)) <= Number(t.dataset.radius));
+          window.courseNear(value, Number(t.dataset.value), Number(t.dataset.radius)));
         find('.guidance').replaceChildren((match || find('.retry')).content.cloneNode(true));
       }
       showSolution(correct);
@@ -138,9 +161,7 @@
       if (!inputs.includes(event.target)) return;
       result.hidden = records.hidden = true;
       grade(form, null);
-      history.answer = value();
-      history.checked = false;
-      save(form.id, history);
+      persist();
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -152,13 +173,10 @@
         error.textContent = 'Enter a number or expression such as 3/4 or sqrt(2). Leave out any units.';
         return;
       }
-      const delta = Math.abs(number - Number(form.dataset.correct));
-      const correct = choice ? delta === 0 : delta <= Number(form.dataset.tolerance);
-      history.answer = answer;
-      history.checked = true;
-      history.attempts.unshift({answer, correct, time: Date.now()});
-      history.attempts.length = Math.min(history.attempts.length, 20);
-      save(form.id, history);
+      const target = Number(form.dataset.correct);
+      const correct = choice ? number === target :
+        window.courseNear(number, target, Number(form.dataset.tolerance));
+      persist({answer, correct, time: Date.now()});
       showHint(false);
       grade(form, history.attempts[0]);
       showRecords();

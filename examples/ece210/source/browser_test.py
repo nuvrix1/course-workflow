@@ -92,6 +92,40 @@ def submit(form):
     form.locator(".actions button[type=submit]").click()
 
 
+def check_sensor(page, origin, video):
+    """Try an unloaded reading and the total divider resistance before solving."""
+    page.goto(origin + "pages/u03.html#check-1")
+    meter = page.locator("#check-1-1")
+    meter.locator('input[value="1"]').check()
+    submit(meter)
+    expect(meter.locator(".guidance")).to_contain_text("internal resistor")
+    expect(meter.locator(".solution")).to_be_hidden()
+    meter.locator('input[value="0"]').check()
+    submit(meter)
+    expect(meter.locator(".solution")).to_be_visible()
+
+    page.locator('.stages a[data-to="homework"]').click()
+    form = page.locator("#try")
+    answer = form.locator(".number input")
+    answer.fill("3/0.2")
+    submit(form)
+    expect(form.locator(".guidance")).to_contain_text("entire divider")
+    expect(form.locator(".solution")).to_be_hidden()
+    form.locator("[data-hint]").click()
+    form.locator('.reviews a[href*="?at="]').click()
+    expect(page.locator("#slide-gain")).to_be_visible()
+    if video:
+        wait_position(page, 26.44)
+    page.locator("#review-return").click()
+    expect(answer).to_have_value("3/0.2")
+    answer.fill("12")
+    submit(form)
+    expect(form.locator(".solution")).to_be_visible()
+    form.locator("[role=tab]").last.click()
+    expect(form.locator(".solution")).to_be_hidden()
+    expect(form.locator(".guidance")).to_contain_text("entire divider")
+
+
 def check_practice(page, video):
     page.locator('#topics a[href="#slide-2"]').click()
     form = page.locator("#q-2")
@@ -261,9 +295,54 @@ def walkthrough(browser, origin, fallback):
             expect(page.locator(".continue")).to_be_visible()
             page.locator(".continue").click()
             expect(page.locator("#topic-2")).to_be_visible()
+        check_sensor(page, origin, not fallback)
         assert not errors, errors
     finally:
         context.close()
+
+
+def check_storage(browser, origin, fallback):
+    url = origin + "pages/u01.html#check-1"
+    with browser.new_context(service_workers="block") as context:
+        context.add_init_script("""for (const key of ["localStorage", "sessionStorage"]) {
+            Object.defineProperty(window, key, {get() {throw new DOMException("Blocked","SecurityError")}});
+        }""")
+        page = context.new_page()
+        page.goto(url)
+        form = page.locator("#check-1-1")
+        form.locator(".choice input").first.check()
+        submit(form)
+        form.locator(".reasoning summary").click()
+        note = form.locator("textarea")
+        note.fill("A draft before the review.")
+        expect(page.locator("#storage-error")).to_be_visible()
+        form.locator("[data-hint]").click()
+        form.locator('.reviews a[href*="?at="]').click()
+        if not fallback:
+            wait_position(page, 19.6)
+        page.locator("#review-return").click()
+        expect(note).to_have_value("A draft before the review.")
+        expect(form.locator("[role=tab]")).to_have_count(1)
+        expect(page.locator("#storage-error")).to_have_count(1)
+
+    with browser.new_context(service_workers="block") as context:
+        first, second = context.new_page(), context.new_page()
+        first.goto(url)
+        # Both tabs start with the same attempt from an earlier edition.
+        first.evaluate("""CourseStorage.save("u01.check-1-1", {answer:"1", checked:true,
+            attempts:[{answer:"1", correct:false, time:1000}]})""")
+        first.reload()
+        second.goto(url)
+        forms = [page.locator("#check-1-1") for page in (first, second)]
+        for index, form in enumerate(forms):
+            form.locator(".choice input").nth(index).check()
+            submit(form)
+        first.reload()
+        expect(forms[0].locator("[role=tab]")).to_have_text(["B", "A", "B"])
+        expect(first.locator("#storage-error")).to_have_count(0)
+        forms[1].evaluate("form => {for (let i=0; i<21; i++) form.requestSubmit()}")
+        first.reload()
+        expect(forms[0].locator("[role=tab]")).to_have_count(20)
 
 
 def main():
@@ -277,6 +356,7 @@ def main():
         try:
             for origin in (ROOT.as_uri() + "/", address):
                 walkthrough(browser, origin, args.fallback)
+                check_storage(browser, origin, args.fallback)
                 print(args.browser, origin.split(":")[0], "transcript fallback" if args.fallback else "playback")
         finally:
             browser.close()

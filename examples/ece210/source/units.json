@@ -303,7 +303,12 @@
       "answer": -4.5,
       "tolerance": 0.01,
       "hint": "Take current into the positive terminal as positive. Multiply each signed power by the duration of that interval.",
-      "feedback": "The battery delivers 5 × 0.40 × 3 = 6 J, then absorbs 5 × 0.15 × 2 = 1.5 J. The net absorbed energy is −6 + 1.5 = −4.5 J."
+      "feedback": "The battery delivers 5 × 0.40 × 3 = 6 J, then absorbs 5 × 0.15 × 2 = 1.5 J. The net absorbed energy is −6 + 1.5 = −4.5 J.",
+      "review": {
+        "slide": "5",
+        "cue": "While charging"
+      },
+      "retry": "Which interval adds energy to the battery, and which interval takes energy away?"
     }
   },
   {
@@ -613,7 +618,12 @@
       "answer": -3.5,
       "tolerance": 0.01,
       "hint": "The meter draws no current. Use the resistor to ground in the numerator of each divider and check the order of subtraction.",
-      "feedback": "The node voltages are 12 × 1/(2 + 1) = 4 V at A and 12 × 5/(3 + 5) = 7.5 V at B. The meter reads 4 − 7.5 = −3.5 V."
+      "feedback": "The node voltages are 12 × 1/(2 + 1) = 4 V at A and 12 × 5/(3 + 5) = 7.5 V at B. The meter reads 4 − 7.5 = −3.5 V.",
+      "review": {
+        "slide": "3",
+        "cue": "Node voltage"
+      },
+      "retry": "Which junction sits closer to ground? Which meter lead is on that junction?"
     }
   },
   {
@@ -696,7 +706,17 @@
         "review": {
           "slide": "1",
           "cue": "Drawing current"
-        }
+        },
+        "mistakes": [
+          {
+            "value": 0,
+            "prompt": "A second path draws more current. What happens to the drop across the internal resistance?"
+          },
+          {
+            "value": 2,
+            "prompt": "Can a source with 2 kΩ in series maintain the same terminal voltage as its current changes?"
+          }
+        ]
       },
       "4": {
         "title": "Measuring a divider",
@@ -716,7 +736,17 @@
         "review": {
           "slide": "3",
           "cue": "A lighter load"
-        }
+        },
+        "mistakes": [
+          {
+            "value": 0,
+            "prompt": "At a fixed voltage, how much current does a low-resistance meter need?"
+          },
+          {
+            "value": 1,
+            "prompt": "If the two resistances match, what fraction of the open-circuit voltage reaches the meter?"
+          }
+        ]
       },
       "probe": {
         "prompt": "A noninverting amplifier feeds half its output back to its minus input. Its plus input is at 3 V. The output cannot exceed 5 V. What happens?",
@@ -735,7 +765,17 @@
         "review": {
           "slide": "gain",
           "cue": "How high must the output go?"
-        }
+        },
+        "mistakes": [
+          {
+            "value": 1,
+            "prompt": "Is that voltage within the output range?"
+          },
+          {
+            "value": 2,
+            "prompt": "How much of a 3 V output would reach the minus input through this divider?"
+          }
+        ]
       }
     },
     "checks": [
@@ -757,7 +797,17 @@
               "Four volts is the open-circuit reading. This meter draws current.",
               "The internal resistance takes part of the 4 V, leaving less for the meter."
             ],
-            "hint": "Trace the current path through the sensor and meter. Which resistance is the measured voltage across?"
+            "hint": "Trace the current path through the sensor and meter. Which resistance is the measured voltage across?",
+            "mistakes": [
+              {
+                "value": 1,
+                "prompt": "What current flows through the sensor’s internal resistor once the meter is attached?"
+              },
+              {
+                "value": 2,
+                "prompt": "Can either of the two series resistors have a larger voltage drop than the source provides?"
+              }
+            ]
           },
           {
             "title": "A voltage follower",
@@ -773,7 +823,17 @@
               "The meter now loads the follower. The sensor no longer drives the meter directly.",
               "The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output."
             ],
-            "hint": "How much input current does an ideal follower draw from the sensor?"
+            "hint": "How much input current does an ideal follower draw from the sensor?",
+            "mistakes": [
+              {
+                "value": 0,
+                "prompt": "Does zero input current require zero input voltage?"
+              },
+              {
+                "value": 1,
+                "prompt": "Which device supplies the meter current now?"
+              }
+            ]
           }
         ],
         "slide": [
@@ -813,6 +873,16 @@
               "Current divided by voltage is a conductance.",
               "Divide open-circuit voltage by short-circuit current. Here $R_{\\rm Th}=12\\,\\mathrm V/(4\\,\\mathrm{mA})$, which gives $3\\,\\mathrm{k}\\Omega$.",
               "Multiplying voltage by current gives units of power."
+            ],
+            "mistakes": [
+              {
+                "value": 0,
+                "prompt": "Which ratio has units of ohms?"
+              },
+              {
+                "value": 2,
+                "prompt": "What units do you get by multiplying voltage and current?"
+              }
             ]
           },
           {
@@ -820,7 +890,8 @@
             "unit": "mW",
             "answer": 12,
             "hint": "Match the source resistance. Find the load voltage before calculating power.",
-            "feedback": "The matched load is 3 kΩ. It takes 6 V at 2 mA, so $P_L=12$ mW. The internal resistance dissipates just as much."
+            "feedback": "The matched load is 3 kΩ. It takes 6 V at 2 mA, so $P_L=12$ mW. The internal resistance dissipates just as much.",
+            "retry": "At the matching resistance, how much of the open-circuit voltage reaches the load?"
           }
         ]
       },
@@ -852,6 +923,16 @@
               "A direct return wire would make this a follower. Here the feedback is divided.",
               "Three volts is the drop across the upper resistor.",
               "The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is $1+3=4$ V."
+            ],
+            "mistakes": [
+              {
+                "value": 0,
+                "prompt": "What fraction of the output reaches the minus input?"
+              },
+              {
+                "value": 1,
+                "prompt": "Is the voltage across the upper resistor the entire output voltage?"
+              }
             ]
           },
           {
@@ -859,7 +940,14 @@
             "unit": "V",
             "answer": 0.75,
             "hint": "The divider still draws no current into the op amp input. Use its actual top voltage.",
-            "feedback": "At saturation the equal-input condition fails. The divider gives $3\\times2/(6+2)=0.75$ V, below the plus input."
+            "feedback": "At saturation the equal-input condition fails. The divider gives $3\\times2/(6+2)=0.75$ V, below the plus input.",
+            "retry": "After clipping, can you still assume that both inputs have the same voltage?",
+            "mistakes": [
+              {
+                "value": 1,
+                "prompt": "With only 3 V across the two resistors, does the divider tap still reach the sensor voltage?"
+              }
+            ]
           }
         ]
       }
@@ -893,6 +981,16 @@
             "The resistor lies inside the network.",
             "The controlling resistor current can still be nonzero.",
             "Opening the external terminals removes only the load branch. The source still drives the internal branches."
+          ],
+          "mistakes": [
+            {
+              "value": 0,
+              "prompt": "Does opening the external port disconnect the resistor?"
+            },
+            {
+              "value": 1,
+              "prompt": "Does opening the port force the controlling current to vanish?"
+            }
           ]
         },
         {
@@ -900,7 +998,8 @@
           "unit": "V",
           "answer": 6,
           "hint": "The two internal branch currents sum to $3i_x$. Use that balance to find the drop across 3 kΩ.",
-          "feedback": "$6=3i_x$ in milliamps gives $i_x=2$ mA. The open-circuit voltage is $2\\times3=6$ V."
+          "feedback": "$6=3i_x$ in milliamps gives $i_x=2$ mA. The open-circuit voltage is $2\\times3=6$ V.",
+          "retry": "How does the 6 mA split between the resistor and the dependent source?"
         },
         {
           "prompt": "To measure resistance with a test source, which change is valid?",
@@ -915,6 +1014,16 @@
             "Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.",
             "Removing the diamond discards part of the test current.",
             "A short would force zero voltage at A."
+          ],
+          "mistakes": [
+            {
+              "value": 1,
+              "prompt": "Which source still responds to the test voltage?"
+            },
+            {
+              "value": 2,
+              "prompt": "What current can pass through an independent current source set to zero?"
+            }
           ]
         },
         {
@@ -922,7 +1031,14 @@
           "unit": "kΩ",
           "answer": 1,
           "hint": "Calculate both currents supplied by the test source, then use $V_t/I_t$.",
-          "feedback": "The resistor draws 1 mA and the diamond draws 2 mA. Thus $R_{\\rm Th}=3\\,\\mathrm V/(3\\,\\mathrm{mA})=1$ kΩ. A 1 kΩ load would halve the open-circuit voltage."
+          "feedback": "The resistor draws 1 mA and the diamond draws 2 mA. Thus $R_{\\rm Th}=3\\,\\mathrm V/(3\\,\\mathrm{mA})=1$ kΩ. A 1 kΩ load would halve the open-circuit voltage.",
+          "retry": "What total current must the test source supply to the two branches?",
+          "mistakes": [
+            {
+              "value": 3,
+              "prompt": "Besides the 3 kΩ resistor, which branch draws current from the test source?"
+            }
+          ]
         }
       ]
     },
@@ -933,7 +1049,22 @@
       "answer": 12,
       "tolerance": 0.01,
       "hint": "The inverting input sits at the sensor voltage. Subtract that voltage from the output to find the drop across the feedback resistor.",
-      "feedback": "The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ."
+      "feedback": "The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ.",
+      "review": {
+        "slide": "gain",
+        "cue": "Returning half the output"
+      },
+      "retry": "What current flows through the 3 kΩ resistor? Can any of it enter the minus input?",
+      "mistakes": [
+        {
+          "value": 15,
+          "prompt": "Does the full 3.0 V appear across the feedback resistor or across the entire divider?"
+        },
+        {
+          "value": 0.75,
+          "prompt": "What voltage would this feedback resistor drop at the current set by the 3 kΩ branch?"
+        }
+      ]
     }
   },
   {
@@ -1246,7 +1377,12 @@
       "answer": 11.772142117486155,
       "tolerance": 0.005,
       "hint": "The current decays with time constant L/R. Squaring that current doubles the decay rate in the power expression.",
-      "feedback": "The time constant is 0.40/8 = 0.05 s. At 25 ms the current is 2 exp(−0.5) A, so the power is 8 × [2 exp(−0.5)]² = 32/e W ≈ 11.77 W."
+      "feedback": "The time constant is 0.40/8 = 0.05 s. At 25 ms the current is 2 exp(−0.5) A, so the power is 8 × [2 exp(−0.5)]² = 32/e W ≈ 11.77 W.",
+      "review": {
+        "slide": "inductor",
+        "cue": "The inductive time constant"
+      },
+      "retry": "At 25 ms, what fraction of the initial current remains? What fraction of the initial power remains?"
     }
   },
   {
@@ -1563,7 +1699,12 @@
       "answer": 3,
       "tolerance": 0.01,
       "hint": "At t = 0, the steady cosine response equals the real part of its peak phasor. The magnitude gives the peak over a full cycle.",
-      "feedback": "The steady phasor is 10/(1 + j8 × 0.25) = 2 − 4j V. Its real part contributes 2 V at t = 0, so 2 + K = 5 and K = 3 V."
+      "feedback": "The steady phasor is 10/(1 + j8 × 0.25) = 2 − 4j V. Its real part contributes 2 V at t = 0, so 2 + K = 5 and K = 3 V.",
+      "review": {
+        "slide": "3",
+        "cue": "Check the sum at time zero"
+      },
+      "retry": "Add your transient to the steady voltage at the switching instant. Do you recover 5 V?"
     }
   },
   {
@@ -1882,7 +2023,12 @@
       "answer": 12,
       "tolerance": 0.01,
       "hint": "Subtract the capacitive reactance magnitude from the inductive reactance. The current found from a peak voltage is also a peak value.",
-      "feedback": "The impedance is 6 + j(10 − 2) = 6 + j8 Ω, with magnitude 10 Ω. The peak current is 20/10 = 2 A. Average power is ½ × 2² × 6 = 12 W."
+      "feedback": "The impedance is 6 + j(10 − 2) = 6 + j8 Ω, with magnitude 10 Ω. The peak current is 20/10 = 2 A. Average power is ½ × 2² × 6 = 12 W.",
+      "review": {
+        "slide": "5",
+        "cue": "Change the instrument"
+      },
+      "retry": "Does your current describe the peak of the sine wave or its RMS value? Which one gives the heating power?"
     }
   },
   {
@@ -2197,7 +2343,12 @@
       "answer": 30,
       "tolerance": 0.01,
       "hint": "Use the separation of the two half-power frequencies. Both readings are already in radians per second.",
-      "feedback": "For a series RLC circuit the half-power bandwidth is R/L. Thus L = 9/(500 − 200) H = 0.030 H = 30 mH."
+      "feedback": "For a series RLC circuit the half-power bandwidth is R/L. Thus L = 9/(500 − 200) H = 0.030 H = 30 mH.",
+      "review": {
+        "slide": "width",
+        "cue": "Increasing the resistance"
+      },
+      "retry": "Which frequency difference gives the bandwidth? Check the units of the inductance you get."
     }
   },
   {
@@ -2498,7 +2649,12 @@
       "answer": 2.5,
       "tolerance": 0.01,
       "hint": "Each exponential coefficient accounts for one side of the spectrum. Include its conjugate partner when finding the real sinusoid’s amplitude.",
-      "feedback": "The output coefficient has magnitude |−3 + 4j|/4 = 5/4 V. Combining the positive and negative harmonics gives a peak amplitude of 2 × 5/4 = 2.5 V."
+      "feedback": "The output coefficient has magnitude |−3 + 4j|/4 = 5/4 V. Combining the positive and negative harmonics gives a peak amplitude of 2 × 5/4 = 2.5 V.",
+      "review": {
+        "slide": "pair",
+        "cue": "The two directions"
+      },
+      "retry": "What happens to the negative-frequency partner of the second harmonic?"
     }
   },
   {
@@ -2811,7 +2967,12 @@
       "answer": 87.5,
       "tolerance": 0.01,
       "hint": "Energy uses the square of the plotted magnitude. By symmetry you can compare the tail from 3 to 6 with the full positive half.",
-      "feedback": "On the positive half, integrating (1 − ω/6)² from b to 6 gives 2(1 − b/6)³. At b = 3 the tail is 1/8 of the area at b = 0. The retained fraction is 1 − 1/8 = 87.5%."
+      "feedback": "On the positive half, integrating (1 − ω/6)² from b to 6 gives 2(1 − b/6)³. At b = 3 the tail is 1/8 of the area at b = 0. The retained fraction is 1 − 1/8 = 87.5%.",
+      "review": {
+        "slide": "3",
+        "cue": "A band centered on zero"
+      },
+      "retry": "Is the height of your energy plot proportional to the magnitude or its square?"
     }
   },
   {
@@ -3118,7 +3279,12 @@
       "answer": 2,
       "tolerance": 0.01,
       "hint": "Use the cosine product identity with both carrier phases. The lowpass keeps the difference term, whose phase is the receiver error.",
-      "feedback": "The carrier product is cos(60°) + cos(2ω₀t + 60°). The lowpass removes the copies around 40 kHz. The remaining tone has peak voltage 4 cos(60°) = 2 V."
+      "feedback": "The carrier product is cos(60°) + cos(2ω₀t + 60°). The lowpass removes the copies around 40 kHz. The remaining tone has peak voltage 4 cos(60°) = 2 V.",
+      "review": {
+        "slide": "3",
+        "cue": "The cosine product"
+      },
+      "retry": "After the second multiplication, which term is slow enough to pass the filter? Keep its phase factor."
     }
   },
   {
@@ -3432,7 +3598,12 @@
       "answer": -9.75,
       "tolerance": 0.01,
       "hint": "Solve 1 < 5.5 − τ < 3, then trim the window where the ramp ends. The overlap has a sloping top.",
-      "feedback": "The moving window covers 2.5 < τ < 4.5. The ramp ends at 4, so integrating −2τ from 2.5 to 4 gives 2.5² − 4² = −9.75."
+      "feedback": "The moving window covers 2.5 < τ < 4.5. The ramp ends at 4, so integrating −2τ from 2.5 to 4 gives 2.5² − 4² = −9.75.",
+      "review": {
+        "slide": "3",
+        "cue": "Convolution as signed area"
+      },
+      "retry": "Where does the moving window extend past the end of the ramp? Check the sign of the product inside the overlap."
     }
   },
   {
@@ -3759,7 +3930,12 @@
       "answer": 13.5,
       "tolerance": 0.01,
       "hint": "Differentiate the two steps to get weighted impulses. Convolution shifts the input by each impulse delay, preserving the sign of each jump.",
-      "feedback": "The impulse response is 3δ(t − 1) − δ(t − 4). Thus y(4.5) = 3x(3.5) − x(0.5) = 3 × 5.25 − 2.25 = 13.5."
+      "feedback": "The impulse response is 3δ(t − 1) − δ(t − 4). Thus y(4.5) = 3x(3.5) − x(0.5) = 3 × 5.25 − 2.25 = 13.5.",
+      "review": {
+        "slide": "shift",
+        "cue": "Convolving with an impulse"
+      },
+      "retry": "At 4.5 s, which two earlier values of the input contribute? Check the sign of each jump."
     }
   },
   {
@@ -4075,7 +4251,12 @@
       "answer": -2,
       "tolerance": 0.01,
       "hint": "Choose the region of convergence containing the imaginary axis. Only the right-sided mode contributes at positive times.",
-      "feedback": "Stability gives −5 < Re(s) < 2. In H(s) = −2/(s + 5) + 2/(s − 2), the pole at +2 gives a left-sided mode. For t > 0, h(t) = −2 exp(−5t), so h(0⁺) = −2."
+      "feedback": "Stability gives −5 < Re(s) < 2. In H(s) = −2/(s + 5) + 2/(s − 2), the pole at +2 gives a left-sided mode. For t > 0, h(t) = −2 exp(−5t), so h(0⁺) = −2.",
+      "review": {
+        "slide": "5",
+        "cue": "Requiring stability"
+      },
+      "retry": "Which pole gives a decaying mode for positive time? Check the sign of its partial fraction coefficient."
     }
   },
   {
@@ -4396,7 +4577,12 @@
       "answer": 4.414553294057308,
       "tolerance": 0.005,
       "hint": "The input and system share a pole. The inverse transform of the repeated pole includes a factor of t, so the peak occurs after switching.",
-      "feedback": "Y(s) = 48/(s + 4)² gives y(t) = 48t exp(−4t) V for t ≥ 0. The derivative has the sign of 1 − 4t, changing from positive to negative at 0.25 s. The maximum is 12/e V ≈ 4.41 V."
+      "feedback": "Y(s) = 48/(s + 4)² gives y(t) = 48t exp(−4t) V for t ≥ 0. The derivative has the sign of 1 − 4t, changing from positive to negative at 0.25 s. The maximum is 12/e V ≈ 4.41 V.",
+      "review": {
+        "slide": "repeat",
+        "cue": "The extra factor of time"
+      },
+      "retry": "Does the slope of your time response change from positive to negative at the time you chose?"
     }
   }
 ]

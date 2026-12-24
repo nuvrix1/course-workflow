@@ -2,6 +2,7 @@
 
 import importlib.util
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -10,7 +11,8 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 from courseflow.build import compile_course
-from courseflow.common import EXAMPLES, PACKAGE, Problem, file_hash
+from courseflow.checks import check_site, inventory
+from courseflow.common import EXAMPLES, PACKAGE, Problem, file_hash, load, write_json
 from courseflow.output import archive
 from tools.release import collect, listed, scan_text, verify, verify_editions
 
@@ -96,6 +98,49 @@ class PublicToolkit(unittest.TestCase):
         for rule in ("!/../x", "!//x", "!/x/./y", "!/x//y", "!/x/*", "!/x/.git/config"):
             with self.subTest(rule=rule), self.assertRaises(Problem):
                 listed([rule])
+
+    def test_incremental_review_target_changes_from_cue_to_part(self):
+        source = self.tmp / "project"
+        site, clean = self.tmp / "site", self.tmp / "clean"
+        shutil.copytree(EXAMPLES / "starter", source)
+        compile_course(source, site, strict=True)
+        page = site / "pages/strips.html"
+        earlier = page.read_bytes()
+        self.assertIn(b"cue=overlap#slide-turn", earlier)
+
+        # Keep the referring file and its neighboring slides unchanged.
+        path = source / "activities/border.json"
+        lesson = load(path)
+        film, final = lesson["slides"]
+        film["id"] = "demonstration"
+        question = {
+            "id": "turn",
+            "title": "The shared corner",
+            "kind": "problem",
+            "parts": [
+                {
+                    "id": "overlap",
+                    "prompt": "How many tiles belong to both runs?",
+                    "fields": [{"id": "count", "type": "number", "label": "Tiles", "key": 1}],
+                    "solution": "Only the corner tile belongs to both runs.",
+                }
+            ],
+        }
+        lesson["slides"] = [film, question, final]
+        write_json(path, lesson)
+        incremental = compile_course(source, site, strict=True)
+        self.assertEqual(incremental["totals"]["activities_built"], 2)
+        self.assertIn(b"#part-overlap", page.read_bytes())
+        compile_course(source, clean, strict=True, fresh=True)
+        self.assertEqual(inventory(site), inventory(clean))
+
+        # The old slide anchor still exists, but the cue only exists on the renamed film.
+        page.write_bytes(earlier)
+        manifest = load(site / "courseflow.json")
+        manifest["files"]["pages/strips.html"] = file_hash(page)
+        write_json(site / "courseflow.json", manifest)
+        with self.assertRaisesRegex(Problem, "review cue"):
+            check_site(site)
 
     def test_high_signal_scan(self):
         for sample in [

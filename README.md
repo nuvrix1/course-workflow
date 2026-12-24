@@ -1,19 +1,27 @@
-# Course workflow
+# Course Workflow
 
-Build an offline web course from your teaching materials. Start with the problem a learner should solve independently. Work back to a decision they might get wrong and demonstrate how to make it. Write the reasoning once. The compiler produces the outline, narrated boards, captions, transcript links, exercises, submission panels and printable sheets.
+Build offline web courses with animated lessons, interactive practice and optional narration. Write a lesson once to produce a timed board, captions, a transcript and printable sheets.
 
 ## Start with ECE 210
 
-A 2 V sensor reads just 1 V when you connect a meter. What changed? Open [the voltage follower lesson](examples/ece210/pages/u03.html#slide-5) in your local copy. Then [follow the authoring walkthrough](examples/README.md) to turn the circuit into a prediction, a checkpoint and a design decision.
+A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restores the reading. What happens if the amplifier cannot supply the meter current?
+
+| [ECE 210 · Measuring a sensor](examples/README.md) | Try the two-unit pilot |
+|---|---|
+| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | [Build the pilot](#build-the-ece-210-pilot) or check [Releases](https://github.com/nuvrix1/course-workflow/releases) for `ece210-pilot.zip`. Extract the ZIP and open `index.html`. Try the gain experiment, then [change the current limit](examples/README.md#make-one-edit-and-check-its-effect) and see how it affects the design. |
+
+The figure comes from [Circuits and Signals, Unit 3](examples/ece210/pages/u03.html#slide-5) by Circuits and Signals contributors, [CC BY 4.0](examples/ece210/LICENSE-content.txt).
+
+## Explore the complete courses
+
+On GitHub, choose **Code → Download ZIP**, then extract the folder. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Each complete course includes its own page builder and silent videos. The smaller editable pilots below use the general Course Workflow compiler.
 
 | Complete offline course | Example to study | Editable Course Workflow pilot |
 |---|---|---|
 | **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** · 14 units | [How a meter changes the circuit](examples/ece210/pages/u03.html#slide-5) | [Sensor loading and amplifier design](examples/pilots/ece210/course.json) |
 | [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) · 11 units | [What a display hides](examples/ece313/pages/u01.html#slide-spaces) | [Lamp patterns and meter readings](examples/pilots/ece313/course.json) |
 
-On GitHub, choose **Code → Download ZIP**, then extract the folder. You can also clone the repository. Open [ECE 210](examples/ece210/index.html) or [ECE 313](examples/ece313/index.html) in a browser. Both complete editions include silent animations, transcripts, interactive diagrams, practice and their own build tools.
-
-The editable pilots use the toolkit's JSON format. ECE 210 starts with a voltage follower and adds a second unit on amplifier gain and current limits. ECE 313 shows how to group lamp patterns by a meter reading.
+## Build the ECE 210 pilot
 
 To build the ECE 210 pilot, use Python 3.10 or newer with its standard SQLite module from the checkout root. Keep work and output folders beside the checkout.
 

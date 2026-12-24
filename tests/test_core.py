@@ -72,7 +72,10 @@ class Components(unittest.TestCase):
 
     def test_lab(self):
         check_expression("cos(x) + 2^a", {"x", "a"})
-        for invalid in ["x//2", "f(x)", "1+(x", "x[0]", "q+3"]:
+        check_expression("abs(i1-j2)*x + sin(pi/2)", {"i1", "j2", "x"})
+        for invalid in [
+            "x//2", "f(x)", "1+(x", "x[0]", "q+3", "sin*x", "(sin)(x)", "0xff*x", "0o7", "0b10"
+        ]:
             with self.assertRaises(Problem):
                 check_expression(invalid, {"x"})
         with self.assertRaises(Problem):

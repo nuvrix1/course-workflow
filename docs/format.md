@@ -80,7 +80,9 @@ Use `predict: true` after an actual question. A prediction holds for 5.2 seconds
 }
 ```
 
-Coordinates use a 960 × 720 board with the origin at top left. Keep labels, equations and drawings in the upper 575 units. The area below stays clear for captions and controls. `scene.alt` describes the problem without disclosing its answer. A live scene initially shows only the IDs in `start` and any graph axes. A static scene shows all items and omits `start`. Order the items from back to front. The printed lesson resolves the final state of each passage. Thumbnails use the initial state.
+Coordinates use a 960 × 720 board with the origin at top left. Keep labels, equations and drawings in the upper 575 units. The area below stays clear for captions and controls. `scene.alt` describes the problem without disclosing its answer. A live scene initially shows only the IDs in `start` and any graph axes. A static scene shows all items and omits `start`. The printed lesson resolves the final state of each passage. Thumbnails use the initial state.
+
+Order `scene.items` from back to front. Preserve that order when formatting JSON. Alphabetizing the drawing keys can put a filled shape on top of a label, hiding it. The [ECE 210 source symbol](../examples/pilots/ece210/activities/meter.json) draws its circle before its polarity marks.
 
 | Item type | Parameters |
 |---|---|
@@ -143,7 +145,7 @@ A number input supports decimals, scientific notation, parentheses, powers, comm
 
 Use `hint` for a prompt that leaves work to do. A part's `review` array contains `{"target":"activity/slide/cue","label":"Review the graph"}` records. Targets also accept `activity/slide` and `activity/slide/part`. Cue IDs resolve against the current timing. `note` gives the label for optional ungraded reasoning. A wrong or partial submission never opens the solution automatically. Success opens it if every field is automatically graded and correct. A rubric remains a self-check.
 
-Editing the title leaves saved work in place. A changed prompt, shared stem, field definition or explicit part `revision` separates incompatible drafts. The compiler also checks image pixels and alternative text for changes. Set `revision` for changes to assumptions outside the problem. Use `aliases` for old part links and keep stable IDs for saved work. Never reassign an ID to an unrelated task.
+Editing the title leaves saved work in place. A changed prompt, shared stem, field definition or explicit part `revision` separates incompatible drafts. The compiler also checks image pixels, alternative text and the drawing order of a shared diagram. When rebuilding an older problem with multiple drawing items, earlier drafts appear under **Earlier version**. Set `revision` for changes to assumptions outside the problem. Use `aliases` for old part links and keep stable IDs for saved work. Never reassign an ID to an unrelated task.
 
 ## Labs and images
 

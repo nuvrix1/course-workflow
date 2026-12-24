@@ -60,6 +60,7 @@ class Page(HTMLParser):
         self.ids, self.urls, self.articles, self.demos = set(), [], [], []
         self.videos, self.tracks, self.seeks, self.forms = {}, {}, {}, {}
         self.boards = {}
+        self.challenge_reviews = []
         self.current = None
         self.capturing = False
         self.feed(read(path))
@@ -78,6 +79,8 @@ class Page(HTMLParser):
         if tag == "article":
             self.current = a["id"]
             self.articles.append(self.current)
+        if tag == "a" and self.current == "challenge" and "?at=" in a.get("href", ""):
+            self.challenge_reviews.append(urlsplit(a["href"]))
         if tag == "video":
             require(self.current not in self.videos, f"Repeated player in {self.path}#{self.current}")
             require(re.fullmatch(r"\.\./media/u\d\d(?:-[a-z]+)?\.mp4", a["data-file"]), "Invalid video path")
@@ -191,6 +194,15 @@ def main():
         suffix = {"1": "-overview", "3": "", "5": "-summary"}
         require(page.videos == {"slide-" + s: key + suffix.get(s, "-" + s) for s in expected},
                 f"Animation links out of order in {key}")
+        review = unit["challenge"]["review"]
+        target = "slide-" + review["slide"]
+        labels = [cue["label"] for cue in films[page.videos[target]]["cues"]]
+        require(labels.count(review["cue"]) == 1 and len(page.challenge_reviews) == 1,
+                f"Expected one timed challenge review in {key}")
+        link = page.challenge_reviews[0]
+        start = page.seeks[target][labels.index(review["cue"])][0]
+        require(link.path == page.path.name and link.fragment == target and round(float(link.query[3:])*1000) == start,
+                f"Rebuild the challenge review link in {key}")
         require(page.boards == {s: f"../assets/boards/{k}-end.webp" for s, k in page.videos.items()},
                 f"Wrong printable board in {key}")
         for slide, name in page.videos.items():

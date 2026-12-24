@@ -249,7 +249,7 @@ which way will the voltage move?
 <div role="tabpanel" tabindex="0" id="record-q-2">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">A second path draws more current. What happens to the drop across the internal resistance?</template><template data-retry="2">Can a source with 2 kΩ in series maintain the same terminal voltage as its current changes?</template> <button type="button" data-solution aria-controls="solution-q-2" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-q-2" hidden><div class="mistake"></div><b>It falls</b>More current through the internal resistance leaves less voltage at the terminals.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It falls</b> More current through the internal resistance leaves less voltage at the terminals.</div></form>
@@ -478,7 +478,7 @@ the closest reading to six volts?
 <div role="tabpanel" tabindex="0" id="record-q-4">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">At a fixed voltage, how much current does a low-resistance meter need?</template><template data-retry="1">If the two resistances match, what fraction of the open-circuit voltage reaches the meter?</template> <button type="button" data-solution aria-controls="solution-q-4" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-q-4" hidden><div class="mistake"></div><b>One with high input resistance</b>A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>One with high input resistance</b> A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</div></form>
@@ -960,7 +960,7 @@ make the two input voltages equal.
 <div role="tabpanel" tabindex="0" id="record-q-probe">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">Is that voltage within the output range?</template><template data-retry="2">How much of a 3 V output would reach the minus input through this divider?</template> <button type="button" data-solution aria-controls="solution-q-probe" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-q-probe" hidden><div class="mistake"></div><b>The output stops at 5 V.</b>Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>The output stops at 5 V.</b> Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</div></form>
@@ -1434,7 +1434,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-1-1">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">What current flows through the sensor’s internal resistor once the meter is attached?</template><template data-retry="2">Can either of the two series resistors have a larger voltage drop than the source provides?</template> <button type="button" data-solution aria-controls="solution-check-1-1" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-1-1" hidden><div class="mistake"></div><b>2 V</b>The two equal resistances divide the 4 V equally.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>2 V</b> The two equal resistances divide the 4 V equally.</div></form>
@@ -1463,7 +1463,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-1-2">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Does zero input current require zero input voltage?</template><template data-retry="1">Which device supplies the meter current now?</template> <button type="button" data-solution aria-controls="solution-check-1-2" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-1-2" hidden><div class="mistake"></div><b>4 V</b>The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>4 V</b> The sensor delivers no input current, so its full 4 V reaches the follower input and appears at the output.</div></form>
@@ -1500,7 +1500,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-2-1">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Which ratio has units of ohms?</template><template data-retry="2">What units do you get by multiplying voltage and current?</template> <button type="button" data-solution aria-controls="solution-check-2-1" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-2-1" hidden><div class="mistake"></div><b>3 kΩ</b>Divide open-circuit voltage by short-circuit current. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{\rm Th}=12\,\mathrm V/(4\,\mathrm{mA})</annotation></semantics></math></span>, which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm{k}\Omega</annotation></semantics></math></span>.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>3 kΩ</b> Divide open-circuit voltage by short-circuit current. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>12</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R_{\rm Th}=12\,\mathrm V/(4\,\mathrm{mA})</annotation></semantics></math></span>, which gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">3\,\mathrm{k}\Omega</annotation></semantics></math></span>.</div></form>
@@ -1522,7 +1522,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-2-2">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
+<div class="incorrect">At the matching resistance, how much of the open-circuit voltage reaches the load? <button type="button" data-solution aria-controls="solution-check-2-2" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-2-2" hidden><div class="mistake"></div><b>12 mW</b>The matched load is 3 kΩ. It takes 6 V at 2 mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">P_L=12</annotation></semantics></math></span> mW. The internal resistance dissipates just as much.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>12 mW</b> The matched load is 3 kΩ. It takes 6 V at 2 mA, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>L</mi></msub><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">P_L=12</annotation></semantics></math></span> mW. The internal resistance dissipates just as much.</div></form>
@@ -1559,7 +1559,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-3-1">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">What fraction of the output reaches the minus input?</template><template data-retry="1">Is the voltage across the upper resistor the entire output voltage?</template> <button type="button" data-solution aria-controls="solution-check-3-1" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-3-1" hidden><div class="mistake"></div><b>4 V</b>The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1+3=4</annotation></semantics></math></span> V.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>4 V</b> The minus input is at 1 V. The lower resistor carries 0.5 mA and the upper one drops 3 V. The output is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1+3=4</annotation></semantics></math></span> V.</div></form>
@@ -1581,7 +1581,7 @@ the meter current.
 <div role="tabpanel" tabindex="0" id="record-check-3-2">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">After clipping, can you still assume that both inputs have the same voltage?</template><template data-retry="1">With only 3 V across the two resistors, does the divider tap still reach the sensor voltage?</template> <button type="button" data-solution aria-controls="solution-check-3-2" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-check-3-2" hidden><div class="mistake"></div><b>0.75 V</b>At saturation the equal-input condition fails. The divider gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">3\times2/(6+2)=0.75</annotation></semantics></math></span> V, below the plus input.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>0.75 V</b> At saturation the equal-input condition fails. The divider gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>×</mo><mn>2</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.75</mn></mrow><annotation encoding="application/x-tex">3\times2/(6+2)=0.75</annotation></semantics></math></span> V, below the plus input.</div></form>
@@ -1798,7 +1798,7 @@ junction voltage.
 <div role="tabpanel" tabindex="0" id="record-step-1">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="0">Does opening the external port disconnect the resistor?</template><template data-retry="1">Does opening the port force the controlling current to vanish?</template> <button type="button" data-solution aria-controls="solution-step-1" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-step-1" hidden><div class="mistake"></div><b>The external load current</b>Opening the external terminals removes only the load branch. The source still drives the internal branches.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>The external load current</b> Opening the external terminals removes only the load branch. The source still drives the internal branches.</div></form>
@@ -1820,7 +1820,7 @@ junction voltage.
 <div role="tabpanel" tabindex="0" id="record-step-2">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
+<div class="incorrect">How does the 6 mA split between the resistor and the dependent source? <button type="button" data-solution aria-controls="solution-step-2" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-step-2" hidden><div class="mistake"></div><b>6 V</b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>3</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">6=3i_x</annotation></semantics></math></span> in milliamps gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_x=2</annotation></semantics></math></span> mA. The open-circuit voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2\times3=6</annotation></semantics></math></span> V.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>6 V</b> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>=</mo><mn>3</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">6=3i_x</annotation></semantics></math></span> in milliamps gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_x=2</annotation></semantics></math></span> mA. The open-circuit voltage is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">2\times3=6</annotation></semantics></math></span> V.</div></form>
@@ -1849,7 +1849,7 @@ junction voltage.
 <div role="tabpanel" tabindex="0" id="record-step-3">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">Incorrect. Try again.</template><template data-retry="1">Which source still responds to the test voltage?</template><template data-retry="2">What current can pass through an independent current source set to zero?</template> <button type="button" data-solution aria-controls="solution-step-3" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-step-3" hidden><div class="mistake"></div><b>Open the independent source only.</b>Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Open the independent source only.</b> Open the 6 mA branch, keep the diamond, and drive the port with a test voltage.</div></form>
@@ -1871,7 +1871,7 @@ junction voltage.
 <div role="tabpanel" tabindex="0" id="record-step-4">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">What total current must the test source supply to the two branches?</template><template data-retry="3">Besides the 3 kΩ resistor, which branch draws current from the test source?</template> <button type="button" data-solution aria-controls="solution-step-4" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-step-4" hidden><div class="mistake"></div><b>1 kΩ</b>The resistor draws 1 mA and the diamond draws 2 mA. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{\rm Th}=3\,\mathrm V/(3\,\mathrm{mA})=1</annotation></semantics></math></span> kΩ. A 1 kΩ load would halve the open-circuit voltage.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>1 kΩ</b> The resistor draws 1 mA and the diamond draws 2 mA. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_{\rm Th}=3\,\mathrm V/(3\,\mathrm{mA})=1</annotation></semantics></math></span> kΩ. A 1 kΩ load would halve the open-circuit voltage.</div></form>
@@ -1885,7 +1885,8 @@ junction voltage.
 
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try" hidden>The inverting input sits at the sensor voltage. Subtract that voltage from the output to find the drop across the feedback resistor.</div>
+<div class="hint" id="hint-try" hidden>The inverting input sits at the sensor voltage. Subtract that voltage from the output to find the drop across the feedback resistor.<div class="reviews"><a href="u03.html?at=26.44#slide-gain">0:26 · Returning half the output</a>
+<a href="u03.html#topic-4">Unit 3 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
 <details open class="attempts" hidden>
@@ -1895,7 +1896,7 @@ junction voltage.
 <div role="tabpanel" tabindex="0" id="record-try">
 <div class="submitted"><b>Submitted:</b> <time></time></div>
 <div class="response"><b>Feedback:</b> <div>
-<div class="incorrect">Incorrect. Try again. <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
+<div class="incorrect"><span class="guidance"></span><template class="retry">What current flows through the 3 kΩ resistor? Can any of it enter the minus input?</template><template data-retry="15">Does the full 3.0 V appear across the feedback resistor or across the entire divider?</template><template data-retry="0.75">What voltage would this feedback resistor drop at the current set by the 3 kΩ branch?</template> <button type="button" data-solution aria-controls="solution-try" aria-expanded="false">Show solution</button></div>
 <div class="solution" id="solution-try" hidden><div class="mistake"></div><b>12 kΩ</b>The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ.</div>
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>12 kΩ</b> The 3 kΩ branch draws 0.60 V/3 kΩ = 0.20 mA. With zero op-amp input current, the feedback resistor supplies all of it. Its resistance is (3.0 − 0.60) V/0.20 mA = 12 kΩ.</div></form>

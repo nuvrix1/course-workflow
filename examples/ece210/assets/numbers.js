@@ -174,6 +174,15 @@
     }
 
     window.courseNumber = text => parse(text, false)?.[0] ?? NaN;
+    // Inclusive decimal endpoints can round apart on subtraction. Keep the
+    // allowance below one millionth of the band, even for large targets.
+    window.courseNear = (value, target, tolerance) => {
+        if (![value, target, tolerance].every(Number.isFinite) || tolerance < 0) return false;
+        if (tolerance === 0) return value === target;
+        const scale = Math.max(Math.abs(value), Math.abs(target), tolerance);
+        const allowance = Math.min(2 * Number.EPSILON * scale, tolerance * 1e-6);
+        return Math.abs(value - target) - tolerance <= allowance;
+    };
     window.courseComplex = text => {
         const value = parse(text, true);
         return value && [value[0] || 0, value[1] || 0];

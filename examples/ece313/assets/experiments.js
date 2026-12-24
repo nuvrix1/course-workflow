@@ -69,20 +69,26 @@
   }
 
   const density = z => Math.exp(-z*z/2) / Math.sqrt(2*Math.PI);
-  // Integrate the normal density using the power series for (Φ(z)−½)/φ(z).
-  // The control and table are restricted to |z| ≤ 4.
-  function normal(z) {
-    let term = z, total = z;
-    for (let k = 3; k <= 121; k += 2) {
-      term *= z*z/k;
-      total += term;
+  // Use the same tail function as the answer fields, even far from the mean.
+  const normal = z => window.courseNormalTail(-z);
+  function quantile(p) {
+    if (!(p>0 && p<1)) return NaN;
+    if (p===.5) return 0;
+    // Invert the smaller tail directly. Subtracting a tiny area from one loses it.
+    const area = Math.min(p,1-p);
+    let low = 0, high = 39;
+    for (let i=0; i<60; i++) {
+      const middle = (low+high)/2;
+      if (normal(-middle)>area) low = middle;
+      else high = middle;
     }
-    return .5 + density(z)*total;
+    return (p<.5 ? -1 : 1)*(low+high)/2;
   }
   function bell(z, tails, values, caption) {
     const c = chart([-4,-3,-2,-1,0,1,2,3,4],0,.4);
-    const shade = c.curve(density,-4,tails?-z:z,mint) + (tails?c.curve(density,z,4,mint):'');
-    const bounds = c.mark(z,density(z)) + (tails?c.mark(-z,density(-z)):'');
+    const visible = Math.max(-4,Math.min(4,z));
+    const shade = c.curve(density,-4,tails?-visible:visible,mint) + (tails?c.curve(density,visible,4,mint):'');
+    const bounds = Math.abs(z)>4 ? '' : c.mark(z,density(z)) + (tails?c.mark(-z,density(-z)):'');
     return result(shade + c.frame + c.curve(density) + bounds,216,values,caption);
   }
 
@@ -204,9 +210,12 @@
         jump?'At the threshold the CDF includes the entire jump.':'There is no probability mass at this threshold.');
     });
 
-  range('normal','For a standard normal variable Z, the shaded area to the left of z is Φ(z).',
-    'Cutoff z',-4,4,.01,1,z => bell(z,false,{'P(Z ≤ z)':normal(z).toFixed(5),'P(Z > z)':normal(-z).toFixed(5),
-      'Density φ(z)':density(z).toFixed(5)},'The right tail at z equals the left tail at '+fmt(-z)+' by symmetry.'));
+  // Avoid rounding a probability just below 1 to the invalid inverse input 1.
+  const decimal = n => String(n<1 && n>.999999999 ? n : Number(n.toPrecision(9)));
+  range('normal','The shaded area is Φ(z). Enter a cutoff or either probability to find the other values.',
+    'Cutoff z',-4,4,.01,1,z => bell(z,false,{'P(Z ≤ z)':decimal(normal(z)),'P(Z > z)':decimal(normal(-z)),
+      'Density φ(z)':density(z).toFixed(5)},Math.abs(z)>4 ? 'The cutoff lies outside the plotted range of −4 to 4.'
+      : 'The right tail at z equals the left tail at '+decimal(-z)+' by symmetry.'));
 
   range('clt','Standardize the number of heads in n independent fair tosses. Each bar has area equal to its probability. The curve is the standard normal density.',
     'Tosses n',2,60,2,6,n => {
@@ -491,14 +500,15 @@
     panel.innerHTML = '<summary>Standard normal table</summary>'+
       '<div class="prob-table"><table><caption>Φ(z) for z ≥ 0. Add the column to the row. For negative z, use Φ(−z) = 1 − Φ(z).</caption></table></div>';
     figure.append(panel);
-    let cells;
-    function mark() {
+    let cells, cutoff;
+    function mark(z) {
+      cutoff = z;
       if (!cells) return;
-      const index = Math.round(Math.abs(control.valueAsNumber)*100);
+      const index = Math.round(Math.abs(z)*100);
       const selected = Math.min(399,index);
       for (let i=0; i<cells.length; i++) {
         cells[i].tabIndex = i===selected ? 0 : -1;
-        cells[i].setAttribute('aria-pressed',String(i===index && control.valueAsNumber>=0));
+        cells[i].setAttribute('aria-pressed',String(i/100===z));
       }
     }
     panel.ontoggle = () => {
@@ -512,7 +522,7 @@
             normal(z).toFixed(4)+'</button></td>';
         })+'</tr>')+'</tbody>');
       cells = Array.from(table.querySelectorAll('button'));
-      mark();
+      mark(cutoff);
       cells.forEach((button,index)=>{
         button.onclick = () => {
           control.value = index/100;
@@ -531,6 +541,53 @@
       });
     };
     return mark;
+  }
+
+  function normalFields(figure, control, readout, values, update) {
+    const mark = normalTable(figure,control,update);
+    // Keep the inputs mounted so that an update cannot move focus or the caret.
+    values.innerHTML = '<div><dt>Cumulative P(Z ≤ z)</dt><dd><input></dd></div>'+
+      '<div><dt>Upper tail P(Z > z)</dt><dd><input></dd></div>'+
+      '<div><dt>Density φ(z)</dt><dd></dd></div>';
+    const [left,right] = values.querySelectorAll('input');
+    const height = values.querySelector(':scope > div:last-child dd');
+    const error = document.createElement('div');
+    error.id = control.id+'-error';
+    error.className = 'prob-error';
+    error.setAttribute('role','alert');
+    error.hidden = true;
+    values.after(error);
+    for (const field of [readout,left,right]) {
+      Object.assign(field,{type:'number',step:'any'});
+      field.setAttribute('form','');
+      field.setAttribute('aria-label',field===readout?'Cutoff z':field.closest('dd').previousElementSibling.textContent);
+      field.setAttribute('aria-describedby',error.id);
+      field.onkeydown = event => {
+        if (event.key==='Enter') event.preventDefault();
+      };
+      field.oninput = () => {
+        const n = field.valueAsNumber;
+        const z = field===readout ? n : field===left ? quantile(n) : -quantile(n);
+        if (!Number.isFinite(z)) {
+          field.setAttribute('aria-invalid','true');
+          error.textContent = field===readout ? 'Enter a finite cutoff.' : 'Enter a probability greater than 0 and less than 1.';
+          error.hidden = false;
+          return;
+        }
+        // The slider has a 0.01 grid. Plot and report the unrounded cutoff.
+        control.value = z;
+        update(z,field);
+      };
+    }
+    return (z, out, editing) => {
+      error.hidden = true;
+      for (const field of [readout,left,right]) field.removeAttribute('aria-invalid');
+      if (editing!==readout) readout.value = decimal(z);
+      if (editing!==left) left.value = out['P(Z ≤ z)'];
+      if (editing!==right) right.value = out['P(Z > z)'];
+      height.textContent = out['Density φ(z)'];
+      mark(z);
+    };
   }
 
   function mount(host, index) {
@@ -552,29 +609,7 @@
     control.id = 'experiment-'+index;
     label.htmlFor = control.id;
     const readout = document.createElement(id==='normal'?'input':'span');
-    if (id==='normal') {
-      Object.assign(readout,{type:'number',min:spec.min,max:spec.max,step:spec.step});
-      readout.setAttribute('form','');
-      readout.setAttribute('aria-label','Enter z from −4 to 4');
-      readout.oninput = () => {
-        if (!readout.value || !readout.validity.valid) return;
-        control.value = readout.value;
-        update(false);
-      };
-      readout.onchange = () => {
-        if (readout.value) control.value = readout.value;
-        update();
-      };
-      readout.onblur = () => update();
-    } else {
-      readout.className = spec.options ? 'prob-selection' : 'prob-value';
-    }
-    bar.onkeydown = e=>{
-      if (e.key==='Enter' && e.target.tagName==='INPUT') {
-        e.preventDefault();
-        e.target.blur();
-      }
-    };
+    if (id!=='normal') readout.className = spec.options ? 'prob-selection' : 'prob-value';
     bar.append(label,control,readout);
     const visual = document.createElement('div');
     const values = document.createElement('dl');
@@ -583,19 +618,15 @@
     control.setAttribute('aria-describedby',caption.id);
     figure.append(prompt,bar,visual,values,caption);
     host.append(figure);
-    const mark = id==='normal' ? normalTable(figure,control,update) : null;
-    function update(sync=true) {
-      const key = Number(control.value);
+    const fields = id==='normal' ? normalFields(figure,control,readout,values,update) : null;
+    function update(key=Number(control.value), editing) {
       const {drawing, height, values:out, caption:words} = spec.render(key);
-      const name = spec.options ? spec.options[key] : fmt(key);
-      if (!mark) readout.textContent = name;
-      else {
-        if (sync) readout.value = key.toFixed(2);
-        mark();
-      }
+      const name = spec.options ? spec.options[key] : fields ? decimal(key) : fmt(key);
+      if (fields) fields(key,out,editing);
+      else readout.textContent = name;
       visual.innerHTML = '<svg role="img" viewBox="0 0 448 '+height+'" text-anchor="middle">'+drawing+'</svg>';
       visual.firstChild.setAttribute('aria-label',spec.label+' '+name+'. '+words);
-      values.innerHTML = Object.entries(out).map(([label,value]) =>
+      if (!fields) values.innerHTML = Object.entries(out).map(([label,value]) =>
         '<div><dt>'+text(label)+'</dt><dd>'+text(value)+'</dd></div>').join('');
       caption.textContent = words;
     }
@@ -603,6 +634,6 @@
     update();
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = {experiments,normal};
+  if (typeof module !== 'undefined' && module.exports) module.exports = {experiments,normal,quantile};
   else document.querySelectorAll('[data-experiment]').forEach(mount);
 })();

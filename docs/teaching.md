@@ -4,7 +4,9 @@ A learner should be able to solve a different problem after the lesson. Decide w
 
 ## Change the assumption that mattered
 
-In the [ECE 210 pilot](../examples/README.md), a voltage follower keeps a meter from loading a sensor. A learner could finish the demonstration with the rule “always use a follower.” The [last problem](../examples/pilots/ece210/activities/limits.json) gives the amplifier a current limit. Now the learner has to check whether the meter can draw enough current to hold the desired voltage. Ask for both readings and then a choice. This separates a calculation error from a mistaken design rule.
+In the [ECE 210 pilot](../examples/README.md), a voltage follower keeps a meter from loading a sensor. A learner could finish the demonstration with the rule “always use a follower.” In the [first unit’s homework](../examples/pilots/ece210/activities/limits.json), the amplifier can supply only 0.2 mA. Which connection gets closer to the sensor’s open-circuit voltage? Ask for both readings and then a choice. This separates a calculation error from a mistaken design rule.
+
+In the [second unit’s experiment](../examples/pilots/ece210/activities/gain-notes.json), double both feedback resistances. The gain stays the same. Which branch draws less current? The [design problem](../examples/pilots/ece210/activities/design.json) asks learners to choose between two networks that give the same nominal gain. Only one can drive the meter within the current limit. Ask learners to predict the other network’s actual output to check their reasoning.
 
 Try the same move in [ECE 313](../examples/pilots/ece313/activities/packets.json). Keep the patterns that trigger a particular reading fixed and change how often the generator produces them. A learner who gets the first probability right by counting must decide whether counting alone still works.
 

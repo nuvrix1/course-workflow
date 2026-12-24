@@ -201,7 +201,7 @@ function unitPage(u) {
     });
     const practice = [clip(n,'worked'),
         {id:'guided',title:u.guided.title,body:scenario(n,u.guided,'step',art(uid(n)+'-question-guided',true))},
-        {id:'challenge',title:u.challenge.title,body:question(n,u.challenge,'try')}];
+        {id:'challenge',title:u.challenge.title,body:question(n,u.challenge,'try',u.challenge.review)}];
     const notes = u.notes.map((s,i) => ({
         id:'topic-'+(i+1),title:s.title, body:`<p>${rich(s.body)}</p>
 ${s.formula ? `<div class="math note">${formula(s.formula,equations)}</div>` : ''}

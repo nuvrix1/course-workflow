@@ -3,7 +3,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {experiments, normal} = require('../assets/experiments.js');
+global.window = {};
+require('../assets/numbers.js');
+const {experiments, normal, quantile} = require('../assets/experiments.js');
 
 // Check all controls at every legal setting, including impossible reports.
 let total = 0;
@@ -35,6 +37,17 @@ const near = (a,b) => assert.ok(Math.abs(a-b)<1e-12, a+' ≠ '+b);
 for (const [z,p] of [[0,.5],[1,.841344746068543],[1.96,.97500210485178],[4,.999968328758167]]) {
     near(normal(z),p);
     near(normal(-z),1-p);
+}
+for (const [p,z] of [[.5,0],[.90,1.2815515655446004],[.94,1.5547735945968535],
+    [.99,2.3263478740408408],[1e-10,-6.361340902404056]]) {
+    near(quantile(p),z);
+    near(normal(quantile(p)),p);
+}
+for (const p of [0, 1, -1, 1.01, NaN]) assert.ok(Number.isNaN(quantile(p)));
+for (const p of [.1,.06,.01,1e-25]) {
+    const z = -quantile(p);
+    near(normal(-z)/p,1);
+    assert.equal(Number(at('normal',z)['P(Z > z)']),p);
 }
 for (let k=-399; k<=400; k++) assert.ok(normal(k/100)>normal((k-1)/100));
 for (let cutoff=2;cutoff<=8;cutoff++) {

@@ -31,6 +31,8 @@ button, summary {cursor:pointer}
 [tabindex="-1"]:focus {outline:none}
 .skip {position:fixed;z-index:12;background:white;padding:10px;transform:translateY(-150%)}
 .skip:focus {transform:none}
+#storage-error {position:sticky;top:0;z-index:5;padding:6px 10px;background:#fff4d8;color:#633b00}
+@media print {#storage-error {display:none}}
 footer {margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;
   color:#5a6976;font-size:12px;line-height:18px;gap:4px 18px;padding-block:40px 16px}
 footer a {color:#376888}
