@@ -289,6 +289,7 @@ def compare_courses(page, base, course, width):
     def visit(href, *args):
         page.locator(f'main .actions a[href="{href}"]').click()
         pw(page).to_have_url(base + href)
+        social_preview(page, href)
         layout = course_navigation(page, width, *args)
         # Revisit with the position saved by the preceding lesson.
         page.goto(base + href)
@@ -307,21 +308,36 @@ def compare_courses(page, base, course, width):
         )
 
 
-def social_preview(page):
+def social_preview(page, href=""):
     def meta(key):
         attribute = "property" if key.startswith("og:") else "name"
         return page.locator(f'head meta[{attribute}="{key}"]').get_attribute("content")
 
     home = "https://nuvrix1.github.io/course-workflow/"
-    expect(meta("og:url") == home, "Wrong study site URL")
+    image = "social-preview.png"
+    courses = tuple(PILOTS)
+    if href:
+        path = href.rstrip("/")
+        image = f"previews/{path.replace('/', '-')}.png"
+        courses = (path.split("/")[-1],)
+        heading = page.get_by_role("heading", level=1).inner_text()
+        title = f"Course outline · {heading}" if href.startswith("pilots/") else heading
+        pw(page).to_have_title(title)
+    description = meta("description") or ""
+    labels = [f"ECE {course.removeprefix('ece')}" for course in courses]
+    for phrase in ("Independently authored", "UIUC", *labels):
+        expect(phrase in description, f"Missing {phrase!r} in description on {page.url}")
+    expect(meta("og:type") == "website", "Wrong preview type")
+    expect(meta("og:site_name") == "Course Workflow", "Wrong preview site name")
+    expect(meta("og:url") == home + href, f"Wrong preview page URL on {page.url}")
     expect(meta("twitter:card") == "summary_large_image", "Expected a large preview")
     expect(meta("og:image:type") == "image/png", "Expected a PNG preview")
     expect((meta("og:image:width"), meta("og:image:height")) == ("1280", "640"), "Preview size")
     for prefix in ("og", "twitter"):
-        expect(meta(f"{prefix}:image") == home + "social-preview.png", "Wrong preview URL")
+        expect(meta(f"{prefix}:image") == home + image, f"Wrong preview image on {page.url}")
         expect(meta(f"{prefix}:image:alt"), "Missing preview description")
         expect(meta(f"{prefix}:title") == page.title(), "Mismatched preview title")
-        expect(meta(f"{prefix}:description") == meta("description"), "Mismatched description")
+        expect(meta(f"{prefix}:description") == description, "Mismatched description")
 
 
 def walk(browser, base, size):

@@ -1,6 +1,7 @@
 """Check the exact public tree and separation from local authoring data."""
 
 import json
+import re
 import subprocess
 import sys
 import unittest
@@ -9,8 +10,10 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from courseflow.assets import FONT_FILES
+from courseflow.catalog import read_course
 from courseflow.checks import MANIFEST, check_site, inventory
 from courseflow.common import Problem, digest, file_hash, load, write_json
+from courseflow.html import outline
 from tools import pages, release
 
 
@@ -20,6 +23,24 @@ class Pages(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.work = Path(temp.name).resolve()
         self.out = self.work / "public"
+
+    def check_preview(self, key, original):
+        published = (self.out / key / "index.html").read_bytes()
+        # The only change allowed is a block of sharing tags before the closing head.
+        head, tail = original.split(b"</head>")
+        added, rest = published.split(b"</head>")
+        self.assertEqual(rest, tail)
+        self.assertTrue(added.startswith(head))
+        tags = added[len(head):].decode("utf-8")
+        self.assertRegex(
+            tags,
+            r'\A(?:<meta (?:name="(?:description|twitter:[a-z:]+)"|property="og:[a-z_:]+") '
+            r'content="[^"<>]+">\n)+\Z',
+        )
+        names = re.findall(r'(?:name|property)="([^"]+)"', tags)
+        self.assertEqual(len(names), len(set(names)))
+        self.assertIn(f'property="og:url" content="{pages.HOME}{key}/"', tags)
+        return digest(published)
 
     def test_static_site(self):
         root = pages.ROOT
@@ -38,13 +59,23 @@ class Pages(unittest.TestCase):
             for name in sources:
                 if name.startswith(prefix):
                     rel = name.removeprefix(prefix)
-                    if rel in ("index.html", "LICENSE", "LICENSE-content.txt") or rel.startswith(
+                    if rel in ("LICENSE", "LICENSE-content.txt") or rel.startswith(
                         ("pages/", "media/", "assets/")
                     ):
                         expected[f"{course}/{rel}"] = file_hash(root / name)
+            for name in (course, f"pilots-{course}"):
+                image = f"previews/{name}.png"
+                expected[image] = file_hash(root / "pages" / image)
+            original = (root / prefix / "index.html").read_bytes()
+            expected[f"{course}/index.html"] = self.check_preview(course, original)
             pilot = self.out / "pilots" / course
             record = inventory(pilot)
             self.assertEqual(record["id"], f"{course}-pilot")
+            project = read_course(root / "examples/pilots" / course)
+            original = outline(project, {}, font=True).encode("utf-8")
+            self.assertEqual(
+                record["files"]["index.html"], self.check_preview(f"pilots/{course}", original)
+            )
             stats = check_site(pilot, checked=record)
             self.assertGreater(stats["films"], 0)
             self.assertEqual(stats["voiced"], 0)
@@ -81,11 +112,22 @@ class Pages(unittest.TestCase):
         self.assertEqual(json.loads(summary), {"files": len(actual), "site_sha256": digest(actual)})
 
     def test_social_preview_requires_reviewed_bytes(self):
-        name = "pages/social-preview.png"
         files = release.collect(pages.ROOT)
-        for changed in ({**files, name: "0" * 64}, {k: v for k, v in files.items() if k != name}):
-            with self.assertRaisesRegex(Problem, "social-preview"):
-                release.verify_editions(changed)
+        images = [name for name in files if name.startswith("pages/") and name.endswith(".png")]
+        self.assertEqual(len({files[name] for name in images}), 5)
+        for name in images:
+            missing = {k: v for k, v in files.items() if k != name}
+            for changed in ({**files, name: "0" * 64}, missing):
+                with self.subTest(name=name), self.assertRaisesRegex(Problem, re.escape(name)):
+                    release.verify_editions(changed)
+
+    def test_preview_escapes_title_and_rejects_ambiguous_heads(self):
+        original = b'<head><title>"R" &amp; C</title></head><body></body>'
+        published = pages.preview_index(original, "ece210")
+        self.assertIn(b'property="og:title" content="&quot;R&quot; &amp; C"', published)
+        for invalid in (published, b"<head></head>", original + original, original[:20]):
+            with self.assertRaises(Problem):
+                pages.preview_index(invalid, "ece210")
 
     def test_new_destination_outside_checkout(self):
         self.out.mkdir()

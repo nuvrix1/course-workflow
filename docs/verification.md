@@ -12,7 +12,9 @@ A parallel job installs Playwright and its headless Chromium build. It tests bot
 
 The [live site](https://nuvrix1.github.io/course-workflow/) leads with ECE 210. The [Pages builder](../tools/pages.py) reads the source allowlist and verifies both complete course digests. It copies the landing page HTML, CSS, script and [social preview image](../pages/social-preview.png), along with the static course files and their licenses. It builds both silent pilots from reviewed project files in temporary directories. The builder checks the final file list, rejects links and reports a digest covering each path and its bytes. Source folders, server programs and working files stay outside the site.
 
-If you host a fork, update the absolute Open Graph and X card URLs in [the landing page](../pages/index.html) and the expected address in [the browser test](../tools/pages_check.py).
+The builder adds Open Graph and X card metadata to the four course and pilot outlines on Pages. It checks the [preview images](../pages/previews/) against their approved hashes and updates each staged pilot manifest to match its new outline. The offline editions keep their original HTML.
+
+If you host a fork, update the absolute URLs in [the landing page](../pages/index.html), `HOME` in [the builder](../tools/pages.py) and the expected address and project prefix in [the browser test](../tools/pages_check.py).
 
 Build into a new directory outside the checkout. The browser test uses Playwright and Chromium as described [below](#exercise-the-browser). It serves the new directory under the same project prefix as GitHub Pages and tests the animation, both courses and both pilots.
 
