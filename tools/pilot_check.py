@@ -38,7 +38,7 @@ def prediction(page, question, answer):
 
 
 def retry(page, part, wrong, correct, cue):
-    follow(page.get_by_role("link", name="Checkpoint", exact=True))
+    follow(page.locator(".stages").get_by_role("link", name="Checkpoint", exact=True))
     form = page.locator(f"#part-{part}")
     first = form.get_by_role("radio", name=wrong, exact=True)
     first.check()
@@ -72,8 +72,9 @@ def circuits(page):
     page.locator("#unit-gain > summary").click()
     follow(page.locator('a[href="pages/gain.html"]'))
     prediction(page, "Will the output rise or fall?", "value")
-    follow(page.get_by_role("link", name="Notes", exact=True))
-    page.locator('.step[href="#slide-range"]').click()
+    follow(page.locator(".stages").get_by_role("link", name="Notes", exact=True))
+    pw(page.locator("#slide-model")).to_be_visible()
+    pw(page.locator("#slide-range")).to_be_visible()
     readings = page.locator("[data-reading]")
     pw(readings).to_have_text(["6 kΩ", "0.5 V"])
     slider = page.get_by_role("slider", name="Ground resistor")
@@ -89,7 +90,7 @@ def probability(page):
     follow(page.locator('a[href="pages/patterns.html"]'))
     prediction(page, "Are its three readings equally likely?", "chance")
     retry(page, "on", "2/3", "3/4", "group")
-    follow(page.get_by_role("link", name="Homework", exact=True))
+    follow(page.locator(".stages").get_by_role("link", name="Homework", exact=True))
     for part, answer in (("uniform", "3/8"), ("weighted", "3/14")):
         form = page.locator(f"#part-{part}")
         form.locator("input").fill(answer)

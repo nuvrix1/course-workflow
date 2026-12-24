@@ -1,0 +1,129 @@
+/* Keep all controls below the SVG, including in fullscreen. Its bottom fifth
+   is reserved for captions. Navigation and the transcript use the full column. */
+[data-engineering] .player {
+  --panel:#161c18;
+  --choice:#eee;
+  --bar-height:30px;
+  --button-width:40px;
+  max-width:max(480px, (100svh / var(--zoom) - 202px)*4/3);
+  font:normal 14px/1.15 Arial,sans-serif;
+  color:white;
+}
+[data-engineering] .player:fullscreen { max-width:none; background:black }
+[data-engineering] .player:fullscreen .screen { width:min(100%,(100svh - 45px)*4/3) }
+[data-engineering] .screen { -webkit-tap-highlight-color:transparent }
+[data-engineering] .screen .start { display:none }
+[data-engineering] .caption {
+  bottom:9.5%; inset-inline:2%; overflow-wrap:anywhere;
+  font-size:clamp(3.4cqw,14px,3.95cqw); line-height:1.15
+}
+[data-engineering] .caption span { padding:0 }
+[data-engineering] .controls {
+  align-items:center; height:var(--bar-height); margin-top:5px; padding:0; background:#486d8b
+}
+[data-engineering] .controls button {
+  display:grid; place-items:center;
+  width:var(--button-width); height:var(--bar-height); font:inherit
+}
+[data-engineering] .controls button:hover { background:#315575 }
+[data-engineering] .controls .sound { display:block }
+[data-engineering] .controls :is(.play,.full)::before { content:none }
+[data-engineering] .controls svg { width:17px; height:17px }
+[data-engineering] .controls .cc[aria-pressed=false] svg { opacity:.6 }
+[data-engineering] .controls .clock {
+  margin-inline:clamp(2px,2cqw,16px) auto; gap:clamp(4px,4cqw - 10px,20px);
+  font-size:10px; white-space:nowrap
+}
+[data-engineering] .controls .speed { font-size:16px }
+[data-engineering] .seek {
+  z-index:1; top:-11px; height:17px; padding:0; border:none;
+  background:linear-gradient(to right,#494f54 var(--done,0%),#839bb5 var(--done,0%))
+    center / 100% 5px no-repeat
+}
+[data-engineering] .seek::-webkit-slider-thumb {
+  width:14px; height:14px; box-shadow:0 0 4px #354658; opacity:var(--thumb,0)
+}
+[data-engineering] .seek::-moz-range-thumb {
+  width:14px; height:14px; box-shadow:0 0 4px #354658; opacity:var(--thumb,0)
+}
+[data-engineering] .seek:is(:hover,:focus-visible,:active) { --thumb:1 }
+[data-engineering] .player :focus-visible {
+  outline:2px solid white; outline-offset:-3px; box-shadow:inset 0 0 0 4px #213647
+}
+
+[data-engineering] .player-options { position:relative }
+[data-engineering] .player-options > div {
+  position:absolute; z-index:2; bottom:100%; left:50%; transform:translateX(-50%);
+  display:grid; gap:3px; max-height:min(50vh / var(--zoom),65cqw); padding-bottom:8px; overflow:auto;
+  font-size:12px
+}
+[data-engineering] .player-options .cc + div { left:auto; right:0; transform:none }
+[data-engineering] .player-options div button {
+  width:60px; height:29px; border-radius:3px; background:var(--panel)
+}
+[data-engineering] .player-options .cc + div button { width:120px }
+[data-engineering] .player-options div button:hover { background:#415564 }
+[data-engineering] .player-options div button[aria-pressed=true] {
+  background:var(--choice); color:#223447
+}
+[data-engineering] .caption-settings {
+  width:min(440px,100vw / var(--zoom) - 24px); max-width:none;
+  max-height:calc(100dvh / var(--zoom) - 24px);
+  margin:auto; padding:clamp(6px,6vw / var(--zoom),18px);
+  border:0; border-radius:4px; color:white; background:var(--panel)
+}
+[data-engineering] .caption-settings[open] {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:14px 16px
+}
+[data-engineering] .caption-settings::backdrop { background:#0007 }
+[data-engineering] .caption-settings :is(label:last-of-type,div) { grid-column:1/-1 }
+[data-engineering] .caption-settings div { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px }
+[data-engineering] .caption-settings :is(button,select) {
+  font:inherit; color:#223447; background:var(--choice); border:0; border-radius:3px; padding:8px 15px
+}
+[data-engineering] .caption-settings select { display:block; width:100%; padding:6px; margin-top:5px }
+[data-engineering] .caption-settings button:hover { background:#c2daf0 }
+[data-engineering] .caption-settings :focus-visible { outline-offset:2px; box-shadow:none }
+
+[data-engineering] .lesson-settings { margin-top:8px }
+[data-engineering] .lesson-settings label { gap:6px; min-height:20px }
+[data-engineering] .lesson-settings input { margin:0 }
+[data-engineering] .transcript summary { line-height:20px }
+[data-engineering] .transcript ol { font-size:14px }
+[data-engineering] .transcript li {
+  display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:start;
+  padding:14px 6px; border-top:0; border-bottom:1px solid var(--line)
+}
+[data-engineering] .transcript li:has([aria-current]) { background:#f1f6fb }
+[data-engineering] .transcript [data-cue] {
+  border-radius:4px; border:1px solid #6c757d; background:#efefef; color:inherit;
+  padding:4px 8px; line-height:21px; white-space:nowrap; font-variant-numeric:tabular-nums; font-size:13px
+}
+[data-engineering] .transcript [data-cue]:hover {
+  background:#6c757d; color:white; text-decoration:none
+}
+[data-engineering] .transcript p { margin:0; font:inherit }
+
+@media (hover:hover) {
+ @container (width > 600px) {
+  [data-engineering] .idle .controls:not(:hover,:has(:focus-visible,[aria-expanded=true])) {
+    background:transparent
+  }
+  [data-engineering] .idle .controls:not(:hover,:has(:focus-visible,[aria-expanded=true])) > :not(input) {
+    opacity:0
+  }
+ }
+}
+@container (max-width:700px) {
+  [data-engineering] .caption { bottom:7% }
+}
+@container (max-width:500px) {
+  [data-engineering] .controls { --bar-height:40px; --button-width:clamp(28px,11cqw,40px) }
+  [data-engineering] .controls .speed { font-size:13px }
+}
+@container (max-width:188px) {
+  [data-engineering] .controls .clock { display:none }
+  [data-engineering] .controls .play { margin-right:auto }
+  [data-engineering] .player-options .cc + div { right:0; max-width:calc(100cqw - 28px) }
+  [data-engineering] .player-options .cc + div button { width:100%; min-height:29px; height:auto }
+}

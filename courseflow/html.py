@@ -3,6 +3,7 @@
 from html import escape
 from urllib.parse import urlencode
 
+from . import engineering
 from .boards import axes_svg, board
 from .catalog import KINDS
 from .common import digest, scene_for_digest, serial
@@ -22,9 +23,17 @@ def format_time(ms):
 def document(course, title, main, aid="", font=False, *, paper=False):
     c = course.data
     prefix = "../" if aid else ""
+    styles = layout = ""
+    if course.engineering:
+        layout = ' data-layout="engineering"'
+        styles = "".join(
+            f'<link rel="stylesheet" href="{prefix}assets/{name}">'
+            for name in engineering.STYLES
+        )
+        main += engineering.footer(course, prefix)
     scripts = ("units", *SCRIPTS) if aid else ("units", "core")
     if paper:
-        scripts = ("calculator", "lab")
+        scripts = ("core", "calculator", "lab") if course.engineering else ("calculator", "lab")
     js = "".join(f'<script defer src="{prefix}assets/{name}.js"></script>' for name in scripts)
     face = ""
     if font:
@@ -39,10 +48,10 @@ def document(course, title, main, aid="", font=False, *, paper=False):
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · {escape(c["title"])}</title>
-<link rel="stylesheet" href="{prefix}assets/course.css">
+<link rel="stylesheet" href="{prefix}assets/course.css">{styles}
 {face}{js}
 </head>
-<body data-course="{c["id"]}" data-edition="{c["edition"]}" data-activity="{aid}">
+<body data-course="{c["id"]}" data-edition="{c["edition"]}" data-activity="{aid}"{layout}>
 <a class="skip" href="#main">Skip to content</a>
 <div id="storage-error" hidden>Storage is unavailable. Keep a copy of your work before leaving this page.</div>
 {main}
@@ -58,6 +67,8 @@ def unit_links(unit):
 
 
 def outline(course, times, font):
+    if course.engineering:
+        return document(course, "Course outline", engineering.outline(course), font=font)
     parts = [
         '<main class="outline" id="main"><div class="displaybar">',
         '<button class="link" data-expand>Expand sections</button>',
@@ -258,7 +269,7 @@ def lab_content(lab):
     )
 
 
-def film_content(slide, timeline, base, voiced, paths):
+def film_content(slide, timeline, base, voiced, paths, *, engineering=False, navigation=""):
     player_id = slide["id"]
     poster = board(slide["scene"], paths)
     final = board(slide["scene"], paths, mode="final", events=timeline["events"])
@@ -270,14 +281,24 @@ def film_content(slide, timeline, base, voiced, paths):
         if voiced
         else ""
     )
-    lines = "".join(
-        f'<li><a data-cue="{c["id"]}" href="?at={c["t"] / 1000:g}#slide-{player_id}">'
-        f"{format_time(c['t'])} &nbsp; {escape(c['label'])}</a><p>{escape(c['say'])}</p></li>"
-        for c in timeline["cues"]
-    )
+
+    def passage(c):
+        link = f'<a data-cue="{c["id"]}" href="?at={c["t"] / 1000:g}#slide-{player_id}"'
+        at, label, words = format_time(c["t"]), escape(c["label"]), escape(c["say"])
+        if engineering:
+            return (
+                f'<li>{link} aria-label="Seek to {at}, {label}">{at}</a>'
+                f"<div><strong>{label}</strong><p>{words}</p></div></li>"
+            )
+        return f"<li>{link}>{at} &nbsp; {label}</a><p>{words}</p></li>"
+
+    lines = "".join(passage(c) for c in timeline["cues"])
+    end = format_time(timeline["duration"])
+    if engineering:
+        end = f"<span>{end}</span>"
     volume = '<button type="button" class="sound" aria-label="Mute"></button>' if voiced else ""
     return f"""
-<div class="film" data-film="{attr(timeline)}">
+<div class="film" data-film="{attr(timeline)}"{" data-engineering" if engineering else ""}>
 <div class="player" role="group" aria-label="{escape(slide["title"])}">
 <div class="screen">{poster}<div class="caption"><span></span></div>
 <button type="button" class="start" aria-label="Play {escape(slide["title"])}"></button></div>
@@ -285,37 +306,47 @@ def film_content(slide, timeline, base, voiced, paths):
 <div class="controls">
 <input class="seek" type="range" min="0" max="{timeline["duration"]}" value="0" step="1" aria-label="Seek">
 <button type="button" class="play" aria-label="Play"></button>{volume}
-<span class="clock"><span>0:00</span> / {format_time(timeline["duration"])}</span>
+<span class="clock"><span>0:00</span> / {end}</span>
 <button type="button" class="speed" aria-label="Playback speed">1×</button>
 <button type="button" class="cc" aria-label="Captions" aria-pressed="true">CC</button>
 <button type="button" class="full" aria-label="Fullscreen"></button></div>
 <p class="media-error" hidden>Audio could not play. Open the transcript or try the local server.</p>
 </div>
-<div class="lesson-settings">
+{navigation}<div class="lesson-settings">
 <label><input type="checkbox" class="pause-idea"> Pause after each idea</label>
 <details class="transcript"><summary>Transcript</summary><ol>{lines}</ol></details></div>
 <div class="print-board">{final}</div>
 </div>"""
 
 
-def menu_row(slide, paths, number):
+def part_links(slide):
+    if len(slide.get("parts", [])) < 2:
+        return ""
+    return (
+        '<div class="part-links">'
+        + " ".join(
+            f'<a href="#part-{p["id"]}" aria-label="Part {i}">{i}</a>'
+            for i, p in enumerate(slide["parts"], 1)
+        )
+        + "</div>"
+    )
+
+
+def menu_row(slide, paths, number, stage=None):
     sid, kind = slide["id"], slide["kind"]
     thumb, parts = "", ""
     if kind == "film":
         thumb = f'<span class="thumbnail">{board(slide["scene"], paths, mode="thumb")}</span>'
     if kind == "problem":
         thumb = '<span class="thumbnail question-mark" aria-hidden="true">?</span>'
-        if len(slide["parts"]) > 1:
-            parts = (
-                '<div class="part-links">'
-                + " ".join(
-                    f'<a href="#part-{p["id"]}" aria-label="Part {i}">{i}</a>'
-                    for i, p in enumerate(slide["parts"], 1)
-                )
-                + "</div>"
-            )
+        if stage == "prelecture":
+            thumb = '<span class="thumbnail"><span class="question-mark" aria-hidden="true">Q</span></span>'
+        if not stage:
+            parts = part_links(slide)
     if kind == "lab":
         thumb = '<span class="thumbnail mode-label">Lab</span>'
+    if stage and stage not in ("prelecture", "notes"):
+        thumb = f'<span class="problem-number">Problem {number}</span>'
     optional = "<small>Optional</small>" if slide.get("optional") else ""
     return (
         f'<li data-row="{sid}"><a class="step" href="#slide-{sid}">{thumb}'
@@ -359,6 +390,8 @@ def path_link(aid, pair, label):
 
 def activity_links(course, aid):
     unit = course.owners[aid][-1]
+    if course.engineering:
+        return engineering.activity_bar(course, aid, unit_links(unit))
     links = [
         (
             f'<a class="unit-title" href="../index.html#unit-{unit["id"]}">'
@@ -388,6 +421,9 @@ def paper_part(part, n, paths, course):
             f'<p class="blank {space}" data-kind="{f["type"]}">'
             f"{rich(f['label'])} {choices} {rich(f.get('unit', ''))}</p>"
         )
+    if course.engineering:
+        image = figure(part.get("solutionFigure"), paths, course.figures, paper=True)
+        answer.append(f'<div class="answer"><b>Solution</b><p>{rich(part["solution"])}</p>{image}</div>')
     return (
         f'<div id="part-{part["id"]}" data-question><div class="question-prompt">'
         f"{n}. {rich(part['prompt'])}</div>{figure(part.get('figure'), paths, course.figures, paper=True)}"
@@ -399,13 +435,18 @@ def paper_part(part, n, paths, course):
 def activity(course, aid, media, paths, routes, font, *, paper=False):
     info = course.activities[aid]
     role = course.kinds[aid]
-    title = escape(info["title"])
+    eng = course.engineering and not paper
+    stacked = eng and role == "notes" and not media
+    title = escape(course.owners[aid][-1]["title"] if course.engineering else info["title"])
     bar = activity_links(course, aid) if not paper else ""
     contents, menu = [], []
     heading = "Slides" if role in ("prelecture", "notes") else "Problems"
     for n, slide in enumerate(info["slides"], 1):
         sid = slide["id"]
         mode = slide["kind"]
+        sequence = ""
+        if eng and not stacked:
+            sequence = engineering.sequence(course, aid, slide, n, routes[aid, sid])
         optional = " data-practice" if slide.get("optional") else ""
         guided = " data-guided" if slide.get("guided") else ""
         contents.append(
@@ -413,6 +454,8 @@ def activity(course, aid, media, paths, routes, font, *, paper=False):
             f'{optional}{guided} tabindex="-1">'
             f'<div class="tabline"><h2>{escape(slide["title"])}</h2></div>'
         )
+        if eng:
+            contents.append(part_links(slide))
         if "body" in slide:
             intro = "".join(f"<p>{rich(p)}</p>" for p in slide["body"])
             contents.append(f'<div class="problem-base-question">{intro}</div>')
@@ -429,7 +472,10 @@ def activity(course, aid, media, paths, routes, font, *, paper=False):
                     )
             else:
                 contents.append(
-                    film_content(slide, film["timeline"], film["base"], film["voiced"], paths)
+                    film_content(
+                        slide, film["timeline"], film["base"], film["voiced"], paths,
+                        engineering=eng, navigation=sequence,
+                    )
                 )
         elif "scene" in slide:
             art = board(slide["scene"], paths, mode="still")
@@ -448,7 +494,11 @@ def activity(course, aid, media, paths, routes, font, *, paper=False):
                     contents.append(
                         question(course, aid, slide, part, i, len(slide["parts"]), paths)
                     )
-        if not paper:
+        if eng:
+            if mode != "film":
+                contents.append(sequence)
+            menu.append(menu_row(slide, paths, n, role))
+        elif not paper:
             prev, nxt = routes[aid, sid]
             contents.append(
                 '<nav class="lesson-nav" aria-label="Lesson navigation">'
@@ -459,6 +509,25 @@ def activity(course, aid, media, paths, routes, font, *, paper=False):
             )
             menu.append(menu_row(slide, paths, n))
         contents.append("</article>")
+    if course.engineering and paper:
+        links = unit_links(course.owners[aid][-1])
+        content = f"""<main id="main" class="paper" data-stage="{role}">
+{engineering.activity_bar(course, aid, links, paper=True)}
+{engineering.print_tools(aid, info["slides"])}
+<h1 class="heading"><span class="role {role}">{KINDS[role]}</span><i>{title}</i></h1>
+<div class="canvas">{"".join(contents)}</div></main>"""
+        return document(course, info["title"], content, aid, font, paper=True)
+    if eng:
+        notes = " data-notes" if stacked else ""
+        content = f"""<main id="main" class="layout" data-stage="{role}"{notes}>
+<div class="content">{bar}
+<h1 class="heading"><span class="role {role}">{KINDS[role]}</span><i>{title}</i></h1>
+<a class="back" hidden>Return to question</a>
+<div class="canvas">{"".join(contents)}</div></div>
+{engineering.sidebar(role, aid, menu)}
+<dialog class="zoom"><button type="button" aria-label="Close diagram">×</button><div></div></dialog>
+</main>"""
+        return document(course, info["title"], content, aid, font)
     closed = (
         ""
         if paper

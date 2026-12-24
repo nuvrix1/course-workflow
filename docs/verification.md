@@ -47,7 +47,7 @@ The builder checks the site before replacing an earlier edition. The separate `c
 
 ## Verify the engineering examples
 
-The [walkthrough](../examples/README.md) builds both small projects with the toolkit. The Python tests check the two builds, timing, answer values, credit notices and reuse of unchanged output. They also [recalculate the final challenges](../tests/test_challenges.py) in both complete editions using a separate set of formulas. If you change a problem, check the new givens and update its calculation independently. Run the full editions’ site checkers from the checkout root.
+The [walkthrough](../examples/README.md) builds the sensor and lamp examples from a current checkout. The v1.1.0 ZIPs retain the earlier player. The Python tests check the builds, timing, answer values, credit notices and reuse of unchanged output. They also [recalculate the final challenges](../tests/test_challenges.py) in both complete editions using a separate set of formulas. If you change a problem, check the new givens and update its calculation independently. Run the full editions’ site checkers from the checkout root.
 
 ```sh
 python -B examples/ece210/source/check.py --media
@@ -77,6 +77,8 @@ python -B tools/pilot_check.py ../sensor ../lamps
 python -B examples/ece210/source/browser_test.py
 python -B examples/ece313/source/browser_test.py
 ```
+
+Check the [engineering layout](format.md#engineering-layout) in the pilots and compare it with the complete courses. Open **Prelecture**, **Checkpoint** and **Homework** from the outline. In the sensor example, choose **Unit 2 → Prelecture → Notes** and scroll to **Sensor range at fixed gain**. The lamp example has no notes, so its lesson bar should omit that link.
 
 The pilot script accepts `--engine firefox` or `--engine webkit`. The complete editions use `--browser` and accept `--fallback` when testing the transcript in a browser without H.264 playback.
 

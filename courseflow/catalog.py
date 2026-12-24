@@ -396,6 +396,10 @@ class Course:
     warnings: list = field(default_factory=list)
 
     @property
+    def engineering(self):
+        return self.data.get("layout") == "engineering"
+
+    @property
     def figures(self):
         return self.data.get("figures", {})
 
@@ -529,7 +533,10 @@ class Course:
 
 def read_course(root):
     data = load(inside(root, "course.json"))
-    keys(data, "schema id edition title sections", "pronounce figures language contentNotice")
+    keys(data, "schema id edition title sections",
+         "pronounce figures language contentNotice layout studyNotice disclaimer")
+    require(data.get("layout", "default") in ("default", "engineering"), "Unknown course layout")
+    texts(data, "studyNotice disclaimer")
     require(type(data["schema"]) is int and data["schema"] == 1, "Expected schema version 1")
     slug(data["id"])
     slug(data["edition"])

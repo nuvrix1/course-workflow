@@ -1,6 +1,6 @@
 # Course format, version 1
 
-An edition contains `course.json` and one `activities/ID.json` per referenced activity. Use UTF-8, distinct JSON keys and ordinary files. Text is escaped. No template evaluates arbitrary HTML, Python or JavaScript. New fields and inconsistent references fail validation. Inspect the [starter](../courseflow/examples/starter) and the [four-unit example](../courseflow/examples/demo) for complete records.
+An edition contains `course.json` and one `activities/ID.json` per referenced activity. Use UTF-8, distinct JSON keys and ordinary files. Text is escaped. No template evaluates arbitrary HTML, Python or JavaScript. Unknown fields and inconsistent references fail validation. Inspect the [starter](../courseflow/examples/starter) and [Lantern Basin](../courseflow/examples/demo) for complete records.
 
 ## Identity and sequence
 
@@ -38,6 +38,18 @@ An activity has a `title`, a nonempty `slides` array and an optional estimate `s
 | `film` | A `scene` with timed `cues`, useful for calculations or changing diagrams. |
 | `problem` | Required `parts` and optional shared `body`, `figure` or static `scene`. Set `guided` on an optional slide to unfold the next step after success or a requested solution. |
 | `lab` | `body` and a bounded `lab` specification for an interactive graph. |
+
+## Engineering layout
+
+To use the [ECE 210 layout](../examples/pilots/ece210/course.json), add `"layout": "engineering"` beside `"title"` at the top level of `course.json` and rebuild from a current checkout. Omit `layout` or set it to `"default"` for the standard player. The v1.1.0 compiler predates this option.
+
+Choose a short `title`. Use `studyNotice` for a line below the outline toolbar and `disclaimer` for the footer. Adapt these optional fields to your audience or omit them. Keep credits, rights and a description of your changes in `contentNotice`.
+
+The outline links to **Prelecture**, **Checkpoint** and **Homework**. The required sequence stays the same. If a unit defines `notes`, learners can open **Notes** from the lesson bar and scroll between topics. Try **Unit 2 → Prelecture → Notes** in the [sensor example](../examples/README.md#build-the-pilot).
+
+For a worksheet, open the arrow beside the activity links and choose **Print Assignment View**. Practice questions have blank answer spaces by default. **Include answers** adds the worked solutions from the project. **Return to activity** reopens the same slide or problem.
+
+The engineering pilots use the checkout’s bundled Nunito font. With an installed CLI, pass `--font examples/ece210/assets` or `--font examples/ece313/assets` from the checkout root to include Nunito and its license. Without the bundled font, the browser uses a system font.
 
 ## A first board
 

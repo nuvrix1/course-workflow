@@ -5,7 +5,7 @@ import tarfile
 import urllib.request
 from pathlib import Path
 
-from .common import digest, file_hash, require, save
+from .common import digest, file_hash, inside, require, save
 
 REPOSITORY = "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX"
 REVISION = "1939ad2a8e416c0acfeecc08a694d14ef25f2231"
@@ -13,6 +13,10 @@ BASE = f"{REPOSITORY}/resolve/{REVISION}/"
 LEXICON = "https://raw.githubusercontent.com/cmusphinx/cmudict/74790861f652b15e4ac49015a90074ad62a27690/cmudict.dict"
 FONT = "https://registry.npmjs.org/@fontsource-variable/nunito/-/nunito-5.3.1.tgz"
 FONT_HASH = "26996c2899a4d8721da396b520605ba682a7c91b06cdd69eac0bfba4f9206c49"
+FONT_FILES = {
+    "assets/nunito.woff2": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793",
+    "assets/OFL.txt": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015",
+}
 VOICE = {
     "model.onnx": (
         BASE + "onnx/model.onnx",
@@ -66,7 +70,19 @@ def install(folder, *, voice=True, font=True):
             fetch(folder, name, url, expected)
 
 
+def typeface_files(folder):
+    """Read only the two licensed assets from a complete engineering edition."""
+    data = {
+        "assets/nunito.woff2": inside(folder, "nunito.woff2").read_bytes(),
+        "assets/OFL.txt": inside(folder, "nunito-OFL.txt").read_bytes(),
+    }
+    require({k: digest(v) for k, v in data.items()} == FONT_FILES, "Unverified Nunito files")
+    return data
+
+
 def typeface(folder):
+    if not (folder / "nunito.tar.gz").exists():
+        return typeface_files(folder)
     archive = (folder / "nunito.tar.gz").read_bytes()
     require(digest(archive) == FONT_HASH, "Verify the font with the assets command")
     with tarfile.open(fileobj=io.BytesIO(archive), mode="r:gz") as bundle:

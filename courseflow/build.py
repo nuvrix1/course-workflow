@@ -6,8 +6,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from . import html, packs
-from .assets import typeface
+from . import engineering, html, packs
+from .assets import FONT_FILES, typeface, typeface_files
 from .catalog import read_course
 from .checks import check_public_credit, check_site
 from .common import (
@@ -84,7 +84,7 @@ def static_files(output, course, font, voiced):
         "assets/units.js",
         "const CourseUnits = " + serial({"units": units, "resume": resume}) + ";\n",
     )
-    for name in STATIC:
+    for name in STATIC + (engineering.STYLES if course.engineering else ()):
         output.put("assets/" + name, (WEB / name).read_bytes())
     output.put("LICENSE.txt", license_text())
     credits = [
@@ -203,11 +203,14 @@ def compile_course(
     cache = Path(cache) if cache else dest.with_name("." + dest.name + ".work")
     require(not (voice and takes), "Use either --voice or --takes")
     separate(source, dest, cache)
-    for folder in (voice, takes, font):
+    for folder in (voice, takes, None if isinstance(font, dict) else font):
         if folder is not None:
             separate(dest, cache, folder)
     separate(PACKAGE.parent, dest, cache)
     course = read_course(source)
+    for field in ("studyNotice", "disclaimer"):
+        if field in course.data:
+            check_public_credit(course.data[field], field)
     content_notice = course.data.get("contentNotice")
     if content_notice is not None:
         check_public_credit(content_notice, "contentNotice")
@@ -220,6 +223,16 @@ def compile_course(
         require(takes.is_dir() and (takes / "speech").is_dir(), "Choose an extracted take pack")
         packs.check_extracted_notices(takes, content_notice)
         fresh = True
+    if font is None and course.engineering and (PACKAGE.parent / "convert-course").is_dir():
+        bundled = PACKAGE.parent / "examples/ece210/assets"
+        if (bundled / "nunito.woff2").is_file():
+            font = typeface_files(bundled)
+    elif isinstance(font, dict):
+        require(
+            set(font) == set(FONT_FILES)
+            and all(isinstance(font[k], bytes) and digest(font[k]) == v for k, v in FONT_FILES.items()),
+            "Use the reviewed Nunito font and license",
+        )
     dest.parent.mkdir(parents=True, exist_ok=True)
     prepare_cache(cache)
     with (
@@ -247,6 +260,10 @@ def compile_course(
                 course.data["edition"],
                 course.data["title"],
                 course.data.get("language"),
+                course.data.get("layout"),
+                course.data.get("disclaimer"),
+                # The assignment picker links every unit on every engineering page.
+                course.data["sections"] if course.engineering else None,
             ]
         )
         audit_file = cache / "page-checks.json"

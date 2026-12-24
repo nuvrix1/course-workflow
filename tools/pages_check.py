@@ -12,6 +12,11 @@ from playwright.sync_api import expect as pw
 from playwright.sync_api import sync_playwright
 
 PREFIX = "/course-workflow/"
+PILOTS = {
+    "ece210": ("unit-loading", "ECE 210 · Measuring a sensor"),
+    "ece313": ("unit-readings", "ECE 313 · Probability at the display"),
+}
+ACTIVITIES = ["Prelecture", "Checkpoint", "Homework"]
 
 
 class ProjectHandler(SimpleHTTPRequestHandler):
@@ -27,7 +32,6 @@ class ProjectHandler(SimpleHTTPRequestHandler):
 
     def list_directory(self, path):
         self.send_error(404)
-        return None
 
 
 @contextmanager
@@ -93,33 +97,194 @@ def experiments(page, base):
         page.goto(base)
 
 
-def course_navigation(page, width):
-    """Keep the compact outline and the separate activity bar inside each lesson."""
+def assignment_menu(page, pilot):
+    trigger = page.locator("details.switcher > summary" if pilot else ".switch button")
+    menu = page.locator("#assignments")
+    pw(menu).to_be_hidden()
+    trigger.click()
+    pw(menu).to_be_visible()
+    pw(menu.get_by_role("link", name="Print Assignment View")).to_be_visible()
+    for activity in ACTIVITIES:
+        pw(menu.locator(f'a[data-to="{activity.lower()}"]:visible').first).to_have_text(activity)
+    check_width(page)
+    page.keyboard.press("Escape")
+    pw(menu).to_be_hidden()
+    pw(trigger).to_be_focused()
+    trigger.click()
+    menu.locator('a[data-to="checkpoint"]').first.click()
+    pw(page.locator(".stages [aria-current]")).to_have_text("Checkpoint")
+    pw(menu).to_be_hidden()
+    check_width(page)
+
+
+def player_controls(page, pilot):
+    slide = page.locator("article:visible")
+    player = slide.locator(".film .player")
+    rate = "Playback speed" if pilot else "Playback Rate"
+    for label in ("Play", rate, "Captions", "Enter fullscreen"):
+        button = player.get_by_role("button", name=label, exact=True)
+        pw(button).to_be_visible()
+        pw(button).to_be_enabled()
+    pw(player.get_by_role("slider", name="Seek")).to_be_visible()
+    pw(slide.get_by_role("checkbox", name="Pause after each idea")).to_be_visible()
+    pw(slide.locator(".transcript summary:visible")).to_have_text("Transcript")
+    pw(slide.get_by_role("button", name="Prev", exact=True)).to_be_disabled()
+    pw(slide.get_by_role("link", name="Next", exact=True)).to_be_visible()
+
+
+def pilot_worksheet(page):
+    slide = page.locator("article:visible").get_attribute("id")
+    page.locator("details.switcher > summary").click()
+    page.locator("#assignments .print-link").click()
+    answers = page.get_by_role("checkbox", name="Include answers")
+    pw(answers).not_to_be_checked()
+    solution = page.locator(".paper .answer").first
+    pw(solution).to_be_hidden()
+    answers.check()
+    pw(solution).to_be_visible()
+    pw(page.get_by_role("button", name="Print", exact=True)).to_be_enabled()
+    check_width(page)
+    page.get_by_role("link", name="Return to activity").click()
+    pw(page.locator(f"#{slide}")).to_be_visible()
+    pw(page.locator(".stages [aria-current]")).to_have_text("Checkpoint")
+
+
+def outline(page, width, unit, pilot_title, measure):
+    pilot = bool(pilot_title)
+    notice = page.locator(".study-notice")
+    pw(notice).to_contain_text("independently authored")
+    pw(notice).to_contain_text("University of Illinois Urbana-Champaign (UIUC)")
+    pw(page.locator("footer:visible")).to_contain_text("No university affiliation or endorsement")
     pw(page.locator(".toolbar button")).to_have_text(["Expand sections", "Close sections"])
     title = pw(page.locator(".toolbar h1"))
+    if pilot:
+        title.to_have_text(pilot_title)
+        pw(page.locator('footer a[href="CREDITS.txt"]')).to_be_visible()
     if width < 768:
         title.to_be_hidden()
     else:
         title.to_be_visible()
-    activities = ["Prelecture", "Checkpoint", "Homework"]
-    pw(page.locator("#u01 nav a")).to_have_text(activities)
-    page.locator('#u01 nav a[data-to="prelecture"]').click()
-    pw(page.locator(".stages a[data-to]")).to_have_text(["Notes", *activities])
-    topics = page.locator("#topics")
+    check_width(page)
+    row = f"#catalog details#{unit} > summary." + ("unit-title-row" if pilot else "unit")
+    links = page.locator(f"#{unit} nav a")
+    pw(links).to_have_text(ACTIVITIES)
+    pw(links.first).to_have_attribute("data-to", "prelecture")
+    measure("toolbar", ".toolbar", "x y width height")
+    measure("notice", ".study-notice", "x y width")
+    measure("catalog", "#catalog", "x y width")
+    section = measure("section", "#catalog > details > summary")
+    heading = measure("unit", row, below=section)
+    measure("unit links", f"#{unit} nav", "x width height", below=heading)
+    page.locator("[data-collapse]" if pilot else "#close").click()
+    pw(page.locator(row)).to_be_hidden()
+    page.locator("[data-expand]" if pilot else "#expand").click()
+    pw(links.first).to_be_hidden()
+    page.locator(row).click()
+    links.first.click()
+
+
+def prelecture(page, width, pilot, measure):
+    stages = ACTIVITIES if pilot else ["Notes", *ACTIVITIES]
+    pw(page.locator(".stages a[data-to]:visible")).to_have_text(stages)
+    pw(page.locator(".stages [aria-current]")).to_have_text("Prelecture")
+    check_width(page)
+    player_controls(page, pilot)
+    measure("layout", ".layout" if pilot else ".reader", "x y width")
+    measure("content", ".layout > .content" if pilot else ".reader main")
+    bar = measure("activity bar", ".activity-bar" if pilot else ".top", "x y width")
+    heading = measure("heading", ".content > .heading" if pilot else ".reader h1", below=bar)
+    tab = measure("tab", "article:visible " + (".tabline" if pilot else "h2"), below=heading)
+    screen = "article:visible .film .player " + (".screen" if pilot else "video")
+    # On phones, the title and tab may wrap onto different numbers of lines.
+    measure("board", screen, "x y width height" if width >= 1200 else "x width height", below=tab)
+    player = measure("player", "article:visible .film .player")
+    controls = "article:visible .player " + (".controls" if pilot else ".playbar")
+    measure("playback controls", controls, "x width height")
+    nav = "article:visible " + (".lesson-nav" if pilot else "nav.step")
+    measure("lesson navigation", nav, below=player)
+
+
+def slide_list(page, width, pilot, measure):
+    rail = "#slides" if pilot else "#topics"
+    topics = page.locator(rail)
+    menu = page.locator("[data-menu]" if pilot else ".menu")
     if width < 576:
         pw(topics).to_be_hidden()
-        page.locator(".menu").click()
+        menu.click()
         pw(topics).to_be_visible()
+        pw(menu).to_have_attribute("aria-expanded", "true")
+        pw(topics).to_have_attribute("aria-modal", "true")
+    else:
+        pw(menu).to_be_hidden()
+    measure("rail", rail, "x y width height" if width < 576 else "x y width")
+    header = "#slides .menu-head" if pilot else "#topics .heading"
+    measure("rail header", header, "x y width height")
+    measure("thumbnail", "#slides .thumbnail" if pilot else "#topics .thumb", "x y width height")
+    if width < 576:
         page.keyboard.press("Escape")
         pw(topics).to_be_hidden()
-    elif 1200 <= width < 1400:
+        pw(menu).to_be_focused()
+        menu.click()
+        topics.locator("[data-close]" if pilot else ".dismiss").click()
+        pw(topics).to_be_hidden()
+        pw(menu).to_have_attribute("aria-expanded", "false")
+    elif not pilot and 1200 <= width < 1400:
         pw(page.locator(".reader")).to_have_css("width", "1140px")
         pw(page.locator(".reader main")).to_have_css("width", "792px")
         pw(topics).to_have_css("width", "300px")
         pw(topics.locator(".thumb").first).to_have_css("width", "60px")
         pw(topics.locator(".thumb").first).to_have_css("height", "48px")
-    page.locator('.stages a[data-to="notes"]').click()
-    pw(page.locator("#topic-1")).to_be_visible()
+
+
+def course_navigation(page, width, unit="u01", pilot_title=None):
+    """Measure both editions at the same steps, allowing different titles to wrap."""
+    pilot = bool(pilot_title)
+    layout = {}
+
+    def measure(name, selector, fields="x width", *, below=None):
+        element = page.locator(selector).first
+        pw(element).to_be_visible()
+        box = element.bounding_box()
+        for field in fields.split():
+            layout[f"{name} {field}"] = box[field]
+        if below:
+            layout[f"gap above {name}"] = box["y"] - below["y"] - below["height"]
+        return box
+
+    outline(page, width, unit, pilot_title, measure)
+    prelecture(page, width, pilot, measure)
+    slide_list(page, width, pilot, measure)
+    assignment_menu(page, pilot)
+    if pilot:
+        pilot_worksheet(page)
+    if not pilot:
+        page.locator('.stages a[data-to="notes"]').click()
+        pw(page.locator("#topic-1")).to_be_visible()
+    elif unit == "unit-loading":
+        page.locator("details.switcher > summary").click()
+        page.locator('details.switcher a[data-to="prelecture"]').nth(1).click()
+        page.locator('.stages a[data-to="notes"]').click()
+        pw(page.locator("#slide-range")).to_be_visible()
+    check_width(page)
+    return layout
+
+
+def compare_courses(page, base, course, width):
+    def visit(href, *args):
+        page.locator(f'main .actions a[href="{href}"]').click()
+        pw(page).to_have_url(base + href)
+        layout = course_navigation(page, width, *args)
+        page.goto(base)
+        return layout
+
+    full = visit(f"{course}/")
+    pilot = visit(f"pilots/{course}/", *PILOTS[course])
+    for metric, expected in full.items():
+        actual = pilot[metric]
+        expect(
+            abs(actual - expected) <= 4,
+            f"{course} at {width}px, {metric}: full {expected:.1f}px, pilot {actual:.1f}px",
+        )
 
 
 def walk(browser, base, size):
@@ -130,24 +295,16 @@ def walk(browser, base, size):
         pw(page.locator(".intro")).to_contain_text("No university affiliation or endorsement")
         check_width(page)
         animation(page)
+        for course in PILOTS:
+            compare_courses(page, base, course, size[0])
         experiments(page, base)
         for section in ("offline", "authors"):
             page.locator(f'nav a[href="#{section}"]').click()
             pw(page.locator(f"#{section} a")).to_be_in_viewport()
+        pw(page.locator("#offline a")).to_have_attribute(
+            "href", "https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip"
+        )
         page.goto(base)
-        for href in ("ece210/", "ece313/", "pilots/ece210/", "pilots/ece313/"):
-            page.locator(f'main .actions a[href="{href}"]').click()
-            pw(page).to_have_url(base + href)
-            if href.startswith("pilots/"):
-                pw(page.locator("h1")).to_contain_text("Independent study for UIUC")
-                pw(page.locator('a[href="CREDITS.txt"]')).to_be_visible()
-            else:
-                pw(page.locator(".study-notice")).to_contain_text("independently authored")
-                pw(page.locator("footer")).to_contain_text("No university affiliation or endorsement")
-                check_width(page)
-                course_navigation(page, size[0])
-            check_width(page)
-            page.goto(base)
         page.locator("#follower a").click()
         pw(page.locator("#slide-sensor .film")).to_be_visible()
 

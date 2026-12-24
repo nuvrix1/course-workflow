@@ -1,0 +1,183 @@
+/* Match the compact navigation in the independent engineering editions. */
+:root {
+  --link:#006fbe; --edge:#dce2e7; --bar:#f6f6f6; --tab:#1469ce;
+  --rail:150px; --paper:100%; --offset:0px;
+}
+body {
+  color:#212529; background:white; font:14px/20px Nunito,Arial,sans-serif;
+  display:flex; flex-direction:column; min-height:100vh; container:course / inline-size;
+}
+main, footer {width:100%;max-width:var(--paper);margin:0 auto;padding:0 12px}
+/* Measure the space after the learner's zoom setting is applied. */
+@container course (min-width:576px) {main,footer {--paper:540px}}
+@container course (min-width:768px) {main,footer {--paper:720px;--rail:200px;--offset:24px}}
+@container course (min-width:992px) {main,footer {--paper:960px;--rail:260px}}
+@container course (min-width:1200px) {main,footer {--paper:1140px;--rail:300px}}
+@container course (min-width:1400px) {main,footer {--paper:1320px}}
+:focus-visible {outline:2px solid #0264ca;outline-offset:2px}
+#storage-error {position:sticky;top:0;z-index:5;padding:6px 10px;background:#fff4d8;color:#633b00}
+footer {margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;
+  color:#5a6976;font-size:12px;line-height:18px;gap:4px 18px;padding-block:40px 16px}
+footer a {color:#376888}
+
+/* Course outline */
+.home {padding-top:16px;padding-right:calc(12px + var(--offset))}
+.toolbar {display:flex;align-items:center;flex-wrap:wrap;min-height:29.5px}
+.toolbar button {font:13px/19.5px Verdana,sans-serif;color:var(--link);padding:5px;border:0;background:none}
+.toolbar button:hover {text-decoration:underline}
+.toolbar button::before {
+  display:inline-grid;place-content:center;vertical-align:1px;
+  border-radius:50%;border:1px solid currentColor;width:11px;height:11px;
+  margin-right:4px;font:12px/11px Arial,sans-serif;content:"+"}
+.toolbar [data-collapse]::before {content:"−"}
+.toolbar h1 {margin-inline-start:auto;font:600 13px/20px Nunito,sans-serif;color:#486578}
+.study-notice {margin:4px 5px 12px;text-wrap:balance}
+.continue {display:block;width:fit-content;padding:4px 5px 8px;font-size:13px}
+#catalog, #slides {border:1px solid var(--edge);border-radius:6px;box-shadow:0 2px 4px #0001;overflow:hidden}
+#catalog details {border:0;padding:0;border-radius:0;font:inherit}
+#catalog summary {list-style:none;color:inherit;margin:0;border-radius:0}
+#catalog summary::-webkit-details-marker, .switcher summary::-webkit-details-marker {display:none}
+#catalog > details+details {border-top:1px solid var(--edge)}
+#catalog > details > summary {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:52px;padding:12px 20px;background:var(--bar);font-size:16px;font-weight:400;
+}
+#catalog > details > summary::after {
+  content:"";width:10px;height:10px;border:solid #444;border-width:0 1.4px 1.4px 0;
+  transform:translate(-4px,-2px) rotate(45deg);flex:none;margin:0;
+}
+#catalog > details[open] > summary::after {transform:translate(-4px,3px) rotate(225deg)}
+#catalog > details[open] > summary {border-bottom:1px solid var(--edge)}
+#catalog > details > summary:hover {background:#eef1f3}
+#catalog > details > div {padding:10px 20px 4px;font-size:13px;line-height:19.5px}
+#catalog .unit {margin-bottom:4px}
+#catalog .unit[open] {margin-bottom:6px}
+#catalog .unit-title-row {padding:6px 11px;display:flex;align-items:start;justify-content:space-between;
+  border-radius:5px;gap:8px;font:inherit}
+#catalog .unit-title-row::after {content:none}
+#catalog .unit-title-row:hover {background:#eef2f5}
+#catalog .unit[open] > summary {background:#566f80;color:white;border-radius:5px 5px 0 0}
+#catalog .unit[open] > summary::after {content:"×";font:18px/19px Arial,sans-serif}
+#catalog nav {background:#f8f8f8;border:1px solid #ccc;border-top:0;border-radius:0 0 5px 5px;padding:7px 23px 9px}
+#catalog nav a {display:block;padding-block:4px}
+@container course (width < 768px) {
+  .toolbar h1 {display:none}
+}
+
+/* Unit navigation */
+.layout {display:grid;grid-template-columns:minmax(0,1fr) var(--rail);gap:24px;align-items:start}
+.content {min-width:0}
+.activity-bar {display:flex;align-items:start;justify-content:space-between;padding-top:4px;
+  min-height:30.4px;line-height:18px;gap:0;margin:0}
+.activity-bar nav {flex:initial;min-width:0}
+.activity-bar a {line-height:inherit;margin:0}
+.switch {display:flex;align-items:center;position:relative;padding-left:3px;min-height:26px}
+.switch:hover, .switch:focus-within {background:#f5f5f5;box-shadow:0 0 0 3px #f5f5f5,0 0 0 4px #aaa;border-radius:3px}
+.stages {color:var(--link)}
+.stages a {white-space:nowrap}
+.stages [data-to=practice] {white-space:normal}
+.stages .unit-title {color:#171d22;font-weight:700}
+.unit-title::after {content:":"}
+.switcher {position:static;flex:none}
+.switcher summary {display:grid;place-items:center;width:26px;height:26px;margin-left:4px;
+  border:1px solid transparent;border-radius:3px;padding:0}
+.switcher summary::after {border-width:3px;margin:0}
+.switcher summary:hover, .switcher[open] summary {border-color:#aaa;background:#ddd}
+#assignments {
+  position:absolute;z-index:6;left:max(0px,100% - 258px);right:auto;top:calc(100% + 2px);
+  width:258px;max-width:calc(100vw / var(--zoom) - 24px);overflow-wrap:anywhere;
+  max-height:max(4em,100dvh / var(--zoom) - 100% - 12px);overflow:auto;overscroll-behavior:contain;
+  background:white;border:1px solid #ccc;border-radius:5px;padding:4px 9px;line-height:20px;
+}
+#assignments > a, #assignments h2 {display:block;padding:6px 11px;font-size:16px;color:inherit}
+#assignments h2 {font-size:14px;color:#505960}
+#assignments section div {position:static;width:auto;max-height:none;padding:0;border:0;background:none;overflow:visible}
+#assignments section div:hover {background:#f2f5f8}
+#assignments section a {display:inline;padding:0;font-size:inherit}
+#assignments a:hover {background:none}
+h1.heading {display:block;margin:12px 0 44px;font-size:20px;font-weight:400;line-height:30px}
+.heading .role {vertical-align:2px;margin-right:7px;border-radius:4px}
+.prelecture {background:#007ac3}
+.checkpoint {background:#28843b}
+.homework {background:#bf2626}
+.notes {background:#566f80}
+.back {display:block;width:fit-content;margin:-30px 0 6px;font-size:14px;line-height:24px}
+article {overflow-wrap:anywhere;display:flow-root}
+.tabline {display:block;border-bottom:1px solid var(--tab);padding:0;margin:0}
+.tabline h2 {display:inline-block;vertical-align:bottom;border-color:var(--tab);color:black;
+  font-weight:750;letter-spacing:normal}
+.film {margin-top:10px}
+.lesson-nav {align-items:flex-start;background:#f1f1f1;border:1px solid #ccc;
+  padding:10px;gap:4px;margin-top:15px;clear:both}
+.film .lesson-nav {margin-top:10px}
+.lesson-nav span {font-size:13px;line-height:19.5px;margin-right:auto}
+.lesson-nav b {font-size:14px}
+.lesson-nav b::before {content:":";margin-left:-.2em;margin-right:.25em;font-weight:400}
+.lesson-nav .button {white-space:nowrap;background:#efefef;color:inherit}
+.lesson-nav .button:disabled {color:#636b72;border-color:#838a90;cursor:default;opacity:1}
+.lesson-nav a:hover {background:#6c757d;color:white}
+.layout[data-notes] {display:block}
+.layout[data-notes] .canvas > [data-slide]:not([hidden]) ~ [data-slide] {display:flow-root}
+.layout[data-notes] article {scroll-margin-top:12px}
+
+/* Slide and problem navigation */
+#slides {position:static;margin-top:16px;background:white;max-height:none}
+.menu-head {background:var(--bar);border-bottom:1px solid var(--edge);padding:12px 20px;
+  display:flex;align-items:center;justify-content:space-between;min-height:57px;color:inherit}
+.menu-head h2 {font-size:16px;line-height:24px;font-weight:400}
+#slides .print-link {display:block;border-bottom:1px solid #ddd;margin:4px 4px 0;padding:6px 20px}
+#slides ol {padding:5px 14px 20px}
+[data-stage=prelecture] #slides ol {padding-top:20px}
+#slides li, #slides li.active {border:0;background:none}
+#slides .step {display:block;position:relative;color:#246998;overflow-wrap:anywhere;min-height:0;
+  padding:9px 10px;border:1px solid transparent;border-radius:5px;font-size:14px;line-height:16.5px}
+#slides .step:hover {background:#f1f4f7;text-decoration:none}
+#slides .active .step {background:#ddd;border-color:var(--tab)}
+#slides li:not(.active):not(:has(+ .active))::after {
+  content:"";display:block;height:1px;margin:-1px 10px 0;background:#ddd}
+.problem-number {display:block;color:#212529;font-size:12px;line-height:15px;font-weight:400}
+[data-stage=prelecture] #slides .step {display:flex;align-items:flex-start;gap:6px;padding-block:8px;
+  font-size:13px;line-height:20px}
+.thumbnail {border-radius:0;border:1px solid #ccc;background:white}
+.thumbnail .board {width:50px;height:38px}
+.thumbnail .question-mark {display:grid;width:50px;height:38px;place-items:center;font-size:26px;color:white;
+  background:linear-gradient(24deg,#931b22 0 45%,#b8585a 46% 100%)}
+@container course (576px <= width < 768px) {
+  [data-stage=prelecture] #slides .step {flex-direction:column;gap:0}
+}
+#slides:not(.open) {display:block}
+[data-menu], [data-close] {display:none}
+body:has(#slides.open) {overflow:hidden}
+@container course (width < 576px) {
+  .layout {display:block}
+  .activity-bar [data-menu] {display:block;margin:6px 0 0 4px;transform:translateY(6px);
+    color:var(--link);padding:4px 1px;line-height:12px;flex:none}
+  #slides:not(.open) {display:none}
+  #slides.open {display:block;position:fixed;inset:0;z-index:10;overflow:auto;overscroll-behavior:contain;
+    margin:0;scroll-padding-top:57px;width:100%;box-shadow:0 2px 4px #0001;border-radius:6px}
+  #slides [data-close] {display:block;color:#343a40;font-size:32px;line-height:32px;min-width:32px}
+  .menu-head {position:sticky;top:0;z-index:1;padding-right:16px}
+  #assignments {right:auto;left:0}
+}
+@container course (max-width:375px) {
+  .switch {padding-block:4px}
+}
+@container course (width < 260px) {
+  .lesson-nav {flex-wrap:wrap}
+  .lesson-nav span {width:100%}
+  .lesson-nav .button {white-space:normal}
+  .activity-bar {flex-wrap:wrap}
+  .activity-bar [data-menu] {transform:none}
+  .stages a {white-space:normal}
+}
+.layout[data-notes] #slides, .layout[data-notes] [data-menu] {display:none}
+#print-tools {display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:13px 0 16px;font-size:13px}
+.paper article + article {margin-top:28px}
+.paper .answer {display:none}
+.paper:has(#answers:checked) .answer {display:block;padding:10px;background:#f4f7f9}
+.paper:has(#answers:checked) .blank {min-height:0;border:0}
+@media print {
+  main, .layout {display:block;max-width:none;padding:0}
+  .skip, .toolbar button, .continue, footer, .part-links, #print-tools {display:none!important}
+  .canvas > article:first-child {break-before:auto}
+}

@@ -87,8 +87,11 @@ LAYOUT = r"""() => {
     if (el.clientWidth && el.scrollWidth>el.clientWidth+2) failures.push(el.className+' overflow');
   }
   const one = document.querySelectorAll('article:not([hidden])');
-  if (one.length !== 1 || document.querySelectorAll('#slides [aria-current]').length !== 1) failures.push('current slide');
-  const node = one[0], player = node.querySelector('.screen');
+  const stacked = document.querySelector('.layout[data-notes]');
+  const expected = stacked ? stacked.querySelectorAll('[data-slide]').length : 1;
+  if (one.length !== expected || document.querySelectorAll('#slides [aria-current]').length !== 1) failures.push('current slide');
+  const node = document.getElementById(location.hash.slice(1))?.closest('[data-slide]') || one[0];
+  const player = node.querySelector('.screen');
   if (player) {
     const r = player.getBoundingClientRect();
     if (Math.abs(r.width/r.height-4/3)>.01) failures.push('board aspect ratio');
@@ -112,7 +115,8 @@ LAYOUT = r"""() => {
 
 # Compare semantic labels, after each action settles, in board coordinates.
 GEOMETRY = r"""async () => {
-  const slide = document.querySelector('article:not([hidden])');
+  const slide = document.getElementById(location.hash.slice(1))?.closest('[data-slide]') ||
+                document.querySelector('article:not([hidden])');
   const film = slide.querySelector('.film'), failures = new Set();
   const board = slide.querySelector('svg.board:not(.final)');
   if (!board) return {states:0, errors:[]};

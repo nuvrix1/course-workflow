@@ -4,7 +4,7 @@ The engineering courses are **independently authored study resources for ECE 210
 
 Start with **ECE 210**. Watch a meter change the circuit it measures, then ask learners to choose a connection. The [sensor example](https://nuvrix1.github.io/course-workflow/pilots/ece210/) shows how to teach that decision. The [lamp example](https://nuvrix1.github.io/course-workflow/pilots/ece313/) applies the same approach to probability. These short, editable courses are called **pilots**.
 
-Lesson links open the study site. To follow along offline or edit a pilot, [download the courses and toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip) and extract the ZIP. Run the commands from the folder containing `courseflow/` and `examples/`. The editable projects are in `examples/pilots/`. The standalone pilot ZIPs are for playback.
+Lesson links open the study site. To follow along offline or edit a pilot, use a current checkout or [download and extract the source ZIP](https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip). Run the commands from the folder containing `courseflow/` and `examples/`. The editable projects are in `examples/pilots/`. The v1.1.0 release ZIPs use the earlier player.
 
 ## ECE 210 · When does a buffer help?
 
@@ -29,7 +29,9 @@ python -B -m courseflow check ../sensor
 python -B -m courseflow timeline ../sensor meter sensor
 ```
 
-Open `../sensor/index.html` in a browser. Compare what you see with the source for each activity.
+Open `../sensor/index.html` in a browser. The pilots use `"layout": "engineering"` in `course.json` to follow the complete courses’ navigation. Choose **Prelecture**, **Checkpoint** or **Homework** in the outline. Use the lesson bar to switch activities or open **Notes** in units that include them.
+
+Compare each activity in Unit 1 with its source.
 
 | Open this source | What to look for in the pilot |
 |---|---|
@@ -39,13 +41,13 @@ Open `../sensor/index.html` in a browser. Compare what you see with the source f
 
 ### Make one edit and check its effect
 
-From the toolkit folder, copy the sensor example to a new project. If you already created `../meter-lab` from the main README, use that copy.
+From the checkout root, copy the sensor example to a new project. If you already created `../meter-lab` from the main README, use that copy.
 
 ```sh
 python -B -m courseflow init ../meter-lab --template ece210
 ```
 
-1. In `../meter-lab/course.json`, give the course a new `id` so learners get separate saved work. Describe your changes in `contentNotice` and retain the credits.
+1. In `../meter-lab/course.json`, give the course a new `id` so learners get separate saved work. Choose a short `title` and adapt `studyNotice` and `disclaimer` to your course. Describe your changes in `contentNotice` and retain the credits.
 2. In `../meter-lab/activities/limits.json`, raise both occurrences of the current limit in the problem statement to **0.25 mA**. Calculate the readings before editing the answer.
 3. Check your result. The 8 kΩ meter now reads 2 V through the follower and 2 V directly. Set the key for `buffered` to `2` and the one for `closer` to `"tie"`.
 4. Move the feedback for `tie` to the newly incorrect `direct` choice, revise both distractor explanations and update the worked solution.
@@ -69,10 +71,10 @@ python -B -m courseflow timeline ../meter-site gain divider
 1. In [course.json](pilots/ece210/course.json), find `gain` and its `requires` list. The prerequisite names the earlier unit, `loading`. Each unit has its own lesson and checkpoint.
 2. Watch the divider return a quarter of the output to the amplifier. Holding the input at 0.5 V now calls for 2 V at the output. The 4 kΩ meter draws 0.5 mA and the divider draws 0.25 mA. Compare the animation with the cues in [gain.json](pilots/ece210/activities/gain.json).
 3. In **Checkpoint**, try counting only the meter current. Follow the review link in **Hint** and trace both paths to ground. Compare the feedback with [gain-check.json](pilots/ece210/activities/gain-check.json).
-4. In **Notes**, open **Sensor range at fixed gain** and double the ground resistance. Find the corresponding formula in [gain-notes.json](pilots/ece210/activities/gain-notes.json).
+4. Choose **Notes** in the lesson bar and scroll to **Sensor range at fixed gain**. Double the ground resistance and find the corresponding formula in [gain-notes.json](pilots/ece210/activities/gain-notes.json).
 5. In **Homework**, compare two dividers with the same gain. Try the design problem before using the optional guided steps. Review how [design.json](pilots/ece210/activities/design.json) links them.
 
-To extend the pilot, choose a new design decision, work out a boundary case and assign distinct activity IDs. Add the unit after `gain`, list `gain` in `requires` if you rely on the amplifier model, then inspect the new route before building. The [format guide](../docs/format.md) describes the activity records.
+To extend the pilot, choose a new design decision, work out a boundary case and assign distinct activity IDs. Add the unit after `gain`, list `gain` in `requires` if you rely on the amplifier model, then inspect the new route before building. The [format guide](../docs/format.md#engineering-layout) shows how to use the same layout in a new project.
 
 ## ECE 313 · Which outcomes share a reading?
 

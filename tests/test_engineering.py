@@ -4,13 +4,15 @@ import unittest
 from argparse import Namespace
 from itertools import product
 from pathlib import Path
+from shutil import copytree
 from tempfile import TemporaryDirectory
 
 from courseflow.__main__ import run
+from courseflow.assets import FONT_FILES, typeface
 from courseflow.build import compile_course
 from courseflow.catalog import read_course
 from courseflow.checks import Page, check_site
-from courseflow.common import PACKAGE, Problem
+from courseflow.common import PACKAGE, Problem, file_hash, load, write_json
 from courseflow.evidence import audit_timeline, route
 
 PILOTS = PACKAGE.parent / "examples" / "pilots"
@@ -27,6 +29,69 @@ def answers(name):
 
 
 class Engineering(unittest.TestCase):
+    def test_switch_layout_and_refresh_menu(self):
+        with TemporaryDirectory() as folder:
+            site = Path(folder) / "site"
+            project = copytree(PACKAGE / "examples/starter", Path(folder) / "project")
+            catalog = project / "course.json"
+            data = load(catalog)
+            lesson = site / "pages/border.html"
+
+            def rebuild():
+                write_json(catalog, data)
+                compile_course(project, site, strict=True)
+                return lesson.read_text(encoding="utf-8")
+
+            original = rebuild()
+            self.assertNotIn("engineering.css", original)
+            data["layout"] = "engineering"
+            page = rebuild()
+            self.assertIn('data-layout="engineering"', page)
+            self.assertIn('id="assignments"', page)
+            self.assertNotIn("Independent study edition", page)
+            self.assertNotIn("UIUC", page)
+            for path, pin in FONT_FILES.items():
+                self.assertEqual(file_hash(site / path), pin)
+
+            data["studyNotice"] = "For <learners> & teachers"
+            data["disclaimer"] = "A <workshop> & lab"
+            data["sections"][0]["title"] = "Shapes & sizes"
+            page = rebuild()
+            self.assertIn("Shapes &amp; sizes", page)
+            self.assertIn("A &lt;workshop&gt; &amp; lab", page)
+            outline = (site / "index.html").read_text(encoding="utf-8")
+            self.assertIn("For &lt;learners&gt; &amp; teachers", outline)
+            data["disclaimer"] = "Revised workshop"
+            self.assertIn("Revised workshop", rebuild())
+            data["sections"][0]["title"] = "New outline"
+            self.assertIn("New outline", rebuild())
+
+            data["layout"] = "default"
+            self.assertEqual(rebuild(), original)
+            self.assertFalse(list((site / "assets").glob("engineering*.css")))
+            self.assertFalse(any((site / path).exists() for path in FONT_FILES))
+
+    def test_layout_inputs(self):
+        with TemporaryDirectory() as folder:
+            project = copytree(PILOTS / "ece313", Path(folder) / "project")
+            catalog = project / "course.json"
+            data = load(catalog)
+            for field, value in (("layout", "other"), ("studyNotice", 1), ("disclaimer", "")):
+                with self.subTest(field=field), self.assertRaises(Problem):
+                    write_json(catalog, {**data, field: value})
+                    read_course(project)
+            site = Path(folder) / "site"
+            for field in ("studyNotice", "disclaimer"):
+                with self.subTest(field=field), self.assertRaisesRegex(Problem, "private paths"):
+                    write_json(catalog, {**data, field: "../notes.txt"})
+                    compile_course(project, site)
+            write_json(catalog, data)
+            font = typeface(PACKAGE.parent / "examples/ece313/assets")
+            for key in (*font, "assets/extra.txt"):
+                with self.subTest(key=key), self.assertRaisesRegex(Problem, "reviewed Nunito"):
+                    compile_course(project, site, font={**font, key: b"changed"})
+            self.assertFalse(site.exists())
+
     def test_init_engineering_template(self):
         for name in ("ece210", "ece313"):
             with self.subTest(name=name), TemporaryDirectory() as folder:

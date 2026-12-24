@@ -1,0 +1,137 @@
+/* Engineering layout. Keep part links and prompts aligned with the title tab. */
+.part-links { gap:0; margin-top:2px; padding:0 }
+.part-links a {
+  border:1px solid #1467be; border-radius:2px; min-width:23px; min-height:22px;
+  padding-inline:7px; font-size:.875em; line-height:20px; text-decoration:none
+}
+.part-links a + a { margin-left:-1px }
+.part-links a:hover { background:#e4f0ff }
+.part-links a:focus-visible { position:relative; z-index:1 }
+.problem-base-question, .question, .question-prompt { line-height:1.45 }
+.problem-base-question { margin:11px 0 0 }
+.problem-base-question > p:has(math) { overflow-x:auto }
+.problem-base-question p:last-child { margin-bottom:0 }
+.question { margin:0; padding:18px 0 0; border:0 }
+article:has(.part-links) .question { padding:20px 0 15px; border-bottom:1px dotted #bbb }
+.question-prompt { margin:0 0 6px }
+.question .enlarge { margin:12px auto 24px }
+.question fieldset { margin:0 }
+.question fieldset + fieldset { margin-top:8px }
+.question legend { margin:0; width:100% }
+.option { align-items:flex-start; max-width:100%; padding:2px 5px; min-height:26px }
+.option span { min-width:0 }
+.option input { width:14px; height:14px; margin:4px 0 0; cursor:pointer; accent-color:#146ffe }
+.option input[type=radio] { appearance:none; background:white; border:1px solid #81909c; border-radius:50% }
+.option:hover input[type=radio] { border-color:#146ffe }
+.option input[type=radio]:checked { border:4px solid #146ffe }
+.option input:focus-visible { outline-offset:2px }
+.entry-field { gap:5px 8px }
+@media screen {
+  .entry-field { flex-wrap:nowrap }
+  .entry-field > span:first-child { max-width:50% }
+  .entry-field .unit-label { max-width:25% }
+}
+.entry-field span:empty { display:none }
+.entry-field input, .question textarea, .question select {
+  min-width:0; padding:4px 8px; background:white; border:1px solid #81909c
+}
+.entry-field input { flex:1 1 0; height:31px }
+.unit-label { flex:none }
+.question textarea { margin-top:7px }
+.note { margin-top:10px }
+.response-actions { align-items:center; gap:9px; margin-top:6px }
+.note + .response-actions { margin-top:9px }
+.submit { color:inherit; background:#efefef }
+.submit:hover { background:#626b73; color:white }
+.hint summary, .reveal { font-size:13px }
+.question summary:hover { text-decoration:underline }
+.hint[open], .solution { margin:0; padding:10px 14px; background:#f4f7f9; border-left:3px solid #7194b3 }
+.solution { margin-top:10px }
+.solution p:first-child { margin-top:0 }
+.solution p:last-child { margin-bottom:0 }
+.review-links { font-size:13px }
+.review-links a { margin:8px 8px 0 0 }
+
+.history { background:#efefef; margin:10px 0 0; padding:0; border:1px solid #dce2e7; border-radius:5px }
+.history summary, .history[open] summary {
+  float:none; position:relative; width:auto; min-height:29px; padding:4px 35px 4px 10px;
+  margin:0; line-height:20px; list-style:none; border-bottom:1px solid white
+}
+.history summary::-webkit-details-marker { display:none }
+.history summary::after {
+  content:""; width:9px; height:9px; position:absolute; top:6px; right:15px;
+  border:solid #555; border-width:0 1px 1px 0; transform:rotate(45deg)
+}
+.history[open] summary::after { top:12px; transform:rotate(225deg) }
+.history [role=tablist] { margin:12px 10px 0 }
+.history [role=tab] { min-width:24px; padding:0 7px; background:#386f93; border-color:#879399 }
+.history [aria-selected=true] { color:inherit; background:white; font-weight:700 }
+.history [role=tabpanel] { margin:0 10px 9px }
+.submitted > * { min-width:0 }
+.submitted .diagnostic { margin-top:2px }
+.previous { margin-top:10px }
+
+.layout[data-stage=notes] article { font-size:16px; line-height:24px; margin-bottom:28px }
+.layout[data-stage=notes] .problem-base-question { line-height:inherit }
+.layout[data-stage=notes] .problem-base-question p { margin:12px 0 }
+
+/* Keep slide controls separate from the lab sliders. */
+.lab {
+  display:flex; flex-direction:column; container-type:inline-size; margin:1.15rem 0;
+  border:1px solid #c6d3dc; border-radius:.4rem; background:white; color:#243542;
+  font-variant-numeric:tabular-nums
+}
+.ranges {
+  display:grid; grid-template-columns:minmax(0,1fr); padding:.8rem 1rem; background:#f2f6f9;
+  border-bottom:1px solid #d9e1e6; border-radius:.4rem .4rem 0 0
+}
+.ranges label {
+  display:grid; grid-template-columns:auto minmax(6rem,1fr) auto; align-items:center;
+  gap:.3rem 1rem; font-weight:700
+}
+.ranges input { grid-column:2; grid-row:1; height:2rem; margin:0; min-width:0; accent-color:#006daa; cursor:pointer }
+.ranges output { grid-column:3; grid-row:1; min-width:5.5em; text-align:right; font-weight:800; color:#005993 }
+.lab .board { width:min(100%,32rem); margin:.6rem auto }
+.legends { padding:0 12px .6rem }
+.readings {
+  order:1; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr);
+  padding:.7rem 0; gap:0; text-align:center; font-size:.9rem; color:#405b6b;
+  background:#f8fafc; border-block:1px solid #d9e1e6
+}
+.readings:empty { display:none }
+.readings > div { padding-inline:.5rem }
+.readings > div + div { border-left:1px solid #cedae3 }
+.readings [data-reading] { display:block; color:#0d4661; font-size:1.1rem; font-weight:800 }
+.lab-data { order:2; padding:.75rem 1rem; font-size:14px }
+.lab-data table { margin-top:.5rem }
+@container (max-width:27rem) {
+  .ranges { padding:.7rem }
+  .ranges label { grid-template-columns:minmax(0,1fr) auto }
+  .ranges output { grid-column:2 }
+  .ranges input { grid-column:1 / -1; grid-row:2 }
+  .readings { grid-auto-flow:row; padding:.5rem .7rem }
+  .readings > div { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; padding:0; text-align:left }
+  .readings > div + div { border:0 }
+  .readings [data-reading] { font-size:1rem; text-align:right }
+  .lab-data { padding:.7rem }
+  .lab-data th, .lab-data td { padding:4px }
+}
+@media (max-width:767px) {
+  .option { min-height:32px; padding-block:5px }
+  .entry-field input, .question textarea, .question select { font-size:16px }
+}
+@media (forced-colors:active) {
+  .option input[type=radio] { appearance:auto }
+  .history [aria-selected=true] { outline:2px solid Highlight }
+}
+@media print {
+  /* Print prompts and answer spaces even when the learner has filled in the form. */
+  .part-links, .question :is(input, textarea, select, canvas), .ranges input { display:none }
+  .question[data-grade] > .question-prompt .part-label { color:inherit }
+  .option { display:list-item; list-style:upper-alpha; min-height:0; padding:0; margin-left:2.3em }
+  .entry-field::after { content:""; order:1; width:10em; height:1.2em; border-bottom:1px solid #777 }
+  .unit-label { order:2 }
+  .question fieldset:is([data-kind=written], [data-kind=sketch]) { min-height:8em }
+  .lab { break-inside:avoid }
+  .lab .board { max-width:11cm }
+}

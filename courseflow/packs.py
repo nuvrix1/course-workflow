@@ -8,7 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import BadZipFile, ZipFile
 
-from .assets import typeface
+from .assets import FONT_FILES, typeface
 from .checks import check_public_credit
 from .common import Problem, digest, inside, license_text, load, pairs, require, save
 from .output import archive
@@ -16,10 +16,6 @@ from .voice import Take, valid_take, wav
 
 CHECKSUM = re.compile("[a-f0-9]{64}")
 MEMBER = re.compile(r"speech/([a-f0-9]{64})\.(?:json|wav)")
-FONT_FILES = {
-    "assets/nunito.woff2": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793",
-    "assets/OFL.txt": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015",
-}
 # Preserve the original demo pack byte for byte. An edited notice uses the new format.
 DEMO_NOTICE = (
     "The original Lantern Basin text, illustrations and synthetic readings are offered under "
