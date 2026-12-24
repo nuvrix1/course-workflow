@@ -19,6 +19,12 @@ EDITIONS = {
     "examples/ece210/": "0e110e121bf2c7de45d6bbf2c210f70f6db2e5fc0e1adafeeebae19edbb826ca",
     "examples/ece313/": "8d4b521d6ea331e28f911a71642c6879209ff6087bc9fa41e19d4562ae8fa0bc",
 }
+# Keep README captures outside both the course editions and the Pages inputs.
+PREVIEWS = "docs/previews/"
+PINNED_TREES = {
+    **EDITIONS,
+    PREVIEWS: "3e529becf75eb4b2a999712b8c54ea259c07b36ab07d80e6c832d0c85b1395da",
+}
 
 
 def listed(rules):
@@ -63,9 +69,9 @@ def admitted(root):
 
 
 def verify_editions(checks):
-    for prefix, pin in EDITIONS.items():
+    for prefix, pin in PINNED_TREES.items():
         files = {k.removeprefix(prefix): v for k, v in checks.items() if k.startswith(prefix)}
-        require(digest(files) == pin, f"Review changes to the approved edition in {prefix}")
+        require(digest(files) == pin, f"Review changes to the approved files in {prefix}")
 
 
 def scan_text(name, content):
@@ -98,7 +104,11 @@ def collect(root):
     for name in sorted(names):
         source = inside(root, name)
         raw = source.read_bytes()
-        if not (name.startswith(tuple(EDITIONS)) and source.suffix in {".mp4", ".webp", ".woff2"}):
+        course_asset = name.startswith(tuple(EDITIONS)) and source.suffix in {
+            ".mp4", ".webp", ".woff2"
+        }
+        preview = name.startswith(PREVIEWS) and source.suffix == ".webp"
+        if not (course_asset or preview):
             scan_text(name, raw)
         if name.endswith(".md"):
             for link in re.findall(r"\[[^\]]*\]\(([^ )]+)\)", raw.decode()):

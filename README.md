@@ -1,55 +1,94 @@
 # Course Workflow
 
-Build offline web courses with animated lessons, interactive practice and optional narration. Write a lesson once to produce a timed board, captions, a transcript and printable sheets.
+Build offline web courses with animated diagrams, timed captions, transcripts and interactive practice. Print assignments with or without worked solutions.
 
-The engineering courses are **independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC)**. They have no official university affiliation or endorsement.
+**[Study ECE 210](https://nuvrix1.github.io/course-workflow/ece210/)** · [Study ECE 313](https://nuvrix1.github.io/course-workflow/ece313/) · [Edit a lesson](#build-the-ece-210-pilot) · [Download the toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/course-workflow.zip)
 
-[Open the study site](https://nuvrix1.github.io/course-workflow/) · [Study ECE 210](https://nuvrix1.github.io/course-workflow/ece210/) · [Study ECE 313](https://nuvrix1.github.io/course-workflow/ece313/)
+The courses are **independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC)**. They have no official university affiliation or endorsement.
 
 ## Start with ECE 210
 
-A 2 V sensor reads just 1 V when you connect a meter. A voltage follower restores the reading. What happens if the amplifier cannot supply the meter current?
+**Why does a meter read 1 V on a 2 V sensor?** The meter and sensor each have 10 kΩ of resistance, so they split the voltage evenly. A voltage follower restores the 2 V reading if the amplifier can supply 0.2 mA.
 
-| ECE 210 · Measuring a sensor | Try the sensor example |
-|---|---|
-| ![A voltage follower connects the sensor to a 10 kΩ meter. The amplifier supplies the meter current.](examples/ece210/assets/boards/u03-summary-end.webp) | **[Try the sensor example online](https://nuvrix1.github.io/course-workflow/pilots/ece210/)**. Watch the meter reading change in **Unit 1 → Prelecture**. Open **Unit 2 → Prelecture → Notes** and scroll to **Sensor range at fixed gain** to experiment with the feedback resistors. To adapt the lesson, [build the pilot](#build-the-ece-210-pilot) and [change the current limit](examples/README.md#make-one-edit-and-check-its-effect). |
+<p><a href="https://nuvrix1.github.io/course-workflow/#follower">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/previews/ece210-follower-motion.webp">
+    <img src="docs/previews/ece210-follower.webp" width="720" alt="A 10 kΩ meter reads 1 V directly across the sensor and 2 V through an ideal voltage follower.">
+  </picture>
+</a></p>
 
-The figure comes from [Circuits and Signals, Unit 3](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#slide-5) by Circuits and Signals contributors, [CC BY 4.0](examples/ece210/LICENSE-content.txt).
+[Play the animation](https://nuvrix1.github.io/course-workflow/#follower) · [Open the sensor pilot](https://nuvrix1.github.io/course-workflow/pilots/ece210/) · [View the lesson source](examples/pilots/ece210/activities/meter.json)
 
-## Explore the complete courses
+The **pilot** is a short, editable course. In [Unit 1](https://nuvrix1.github.io/course-workflow/pilots/ece210/pages/meter.html#slide-sensor), select **Pause after each idea** to predict the reading before the calculation appears.
 
-[Download the current source](https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip) and extract the ZIP. For offline study, open `examples/ece210/index.html` or `examples/ece313/index.html` in a browser. No installation is needed.
+In the [Unit 2 experiment](https://nuvrix1.github.io/course-workflow/pilots/ece210/pages/gain-notes.html#slide-range), move **Ground resistor** from 2 to 4 kΩ. How far can you raise the sensor voltage before the amplifier reaches its current limit?
 
-In the complete courses and the short examples, choose **Prelecture**, **Checkpoint** or **Homework** from the unit outline. Use the lesson bar to switch activities or open **Notes** where available.
+<details>
+<summary>Preview the Unit 2 player</summary>
 
-| Course guide | Try a lesson online | Editable example |
-|---|---|---|
-| **[ECE 210 · Circuits and Signals](examples/ece210/README.md)** | [How a meter changes the circuit](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#slide-5) | [Sensor example source](examples/pilots/ece210/) |
-| [ECE 313 · Probability with Engineering Applications](examples/ece313/README.md) | [What a display hides](https://nuvrix1.github.io/course-workflow/ece313/pages/u01.html#slide-spaces) | [Lamp example source](examples/pilots/ece313/) · [Try online](https://nuvrix1.github.io/course-workflow/pilots/ece313/) |
+<a href="https://nuvrix1.github.io/course-workflow/pilots/ece210/pages/gain.html#slide-divider">
+  <img src="docs/previews/ece210-pilot.webp" width="800" alt="The Unit 2 prelecture pauses on a 0.5 V input and a 6 kΩ and 2 kΩ feedback divider. The caption asks whether the output will rise or fall.">
+</a>
 
-The short examples are called **pilots**. The [authoring guide](examples/README.md) shows how to edit and build them with Course Workflow. Each complete course has its own page builder.
+[Play the gain lesson](https://nuvrix1.github.io/course-workflow/pilots/ece210/pages/gain.html#slide-divider) · [View the feedback diagram source](examples/pilots/ece210/activities/gain.json)
 
-For standalone examples, choose `ece210-pilot.zip` or `ece313-pilot.zip` on the [releases page](https://github.com/nuvrix1/course-workflow/releases). Extract the ZIP and open `index.html`. The engineering layout requires version 1.2 or later. The v1.1.0 downloads use the earlier player.
+</details>
 
 ## Build the ECE 210 pilot
 
-Use Python 3.10 or newer with its standard SQLite module. Run these commands from the current checkout or extracted source folder, where `courseflow/` and `examples/` sit side by side. Keep work and output folders outside it.
+Use Python 3.10 or newer with SQLite. Run the commands from the checkout or extracted [source ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/course-workflow.zip), in the folder containing `courseflow/` and `examples/`. The silent pilot needs no extra packages.
+
+**Copy the pilot** into a new folder outside the checkout.
 
 ```sh
-python -B -m courseflow build examples/pilots/ece210 ../sensor --strict
-python -B -m courseflow check ../sensor
-python -B -m courseflow serve ../sensor
+python -B -m courseflow init ../meter-lab --template ece210
 ```
 
-Open [the local pilot](http://127.0.0.1:8000/) or the generated `../sensor/index.html`. For consistent saved progress, return to the same address in the same browser profile. Stop the server with Ctrl+C. The silent build needs no external packages or accounts.
+**Change a hint.** In `../meter-lab/activities/check.json`, replace the first [`hint`](examples/pilots/ece210/activities/check.json) value with the text below. Keep the quotation marks around the value.
 
-To [adapt the sensor example](examples/README.md#make-one-edit-and-check-its-effect), run `python -B -m courseflow init ../meter-lab --template ece210` from the same folder. Use `--template ece313` with a different destination for the lamp example. In your copy of `course.json`, adapt `title`, `studyNotice` and `disclaimer` for your audience. Describe your changes in `contentNotice` and keep the original credits.
+> Both resistors carry the same current. Which has the larger voltage drop?
 
-If you keep local work under `examples/` in an older checkout, move it outside the checkout before updating. Git can overwrite ignored files that now have tracked names.
+**Build and check your copy.** Run these commands again after each edit.
+
+```sh
+python -B -m courseflow build ../meter-lab ../meter-site --strict
+python -B -m courseflow check ../meter-site
+```
+
+Open `../meter-site/index.html` and choose **Unit 1 → Checkpoint**. This time the sensor is 4 V and the resistances are unequal. Try **2 V** on the first question, select **Submit**, then open **Hint**. Your new hint appears above the feedback for that answer.
+
+<img src="docs/previews/ece210-hint.webp" width="620" alt="The edited hint links to Voltage across the meter. Feedback explains that an equal voltage split requires equal resistances.">
+
+Follow **Voltage across the meter** to revisit the divider calculation. Choose **Return to question** to try again. For a second edit, [change the current limit and test the new answer](examples/README.md#make-one-edit-and-check-its-effect).
+
+For consistent saved progress, run `python -B -m courseflow serve ../meter-site` and use [the local pilot](http://127.0.0.1:8000/) in the same browser profile. Stop the server with Ctrl+C.
+
+## Explore the complete courses
+
+Choose **Prelecture**, **Checkpoint** or **Homework** from a unit outline. To study offline, extract a course ZIP into its own folder and open `index.html` in a browser. Both courses use silent animations with captions and transcripts.
+
+**[ECE 210 · Circuits and Signals](https://nuvrix1.github.io/course-workflow/ece210/)**
+
+[Study the voltage follower in Unit 3](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#slide-5) · [Course guide](examples/ece210/README.md) · [Download ECE 210](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece210-course.zip)
+
+**[ECE 313 · Probability with Engineering Applications](https://nuvrix1.github.io/course-workflow/ece313/)**
+
+[Try the lamp pilot](https://nuvrix1.github.io/course-workflow/pilots/ece313/) · [Course guide](examples/ece313/README.md) · [Download ECE 313](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece313-course.zip)
+
+In [ECE 313 Unit 6](https://nuvrix1.github.io/course-workflow/ece313/pages/u06.html#topic-7), move the normal cutoff from −1 to 1. The shaded area grows while the probability **above** the cutoff falls from about 84% to 16%. Where are the two probabilities equal?
+
+<p><a href="https://nuvrix1.github.io/course-workflow/ece313/pages/u06.html#topic-7">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/previews/ece313-normal-motion.webp">
+    <img src="docs/previews/ece313-normal.webp" width="580" alt="At a cutoff of 1, the standard normal calculator shows 84.13% to the left and 15.87% in the upper tail.">
+  </picture>
+</a></p>
+
+The [v1.2.0 downloads](https://github.com/nuvrix1/course-workflow/releases/tag/v1.2.0) include both pilots as standalone ZIPs. The CLI builds the [sensor](examples/pilots/ece210/) and [lamp](examples/pilots/ece313/) pilots. Each complete course has its own page builder.
 
 ## Try the narration demo
 
-The fictional **Lantern Basin** course follows a ferry crew using a water clock. Predict a signal, adjust two valves, interpret a graph and decide whether a departure can be guaranteed. Use this demo to try optional speech, a second derivation and an interactive test stand.
+The fictional **Lantern Basin** course follows a ferry crew using a water clock. Adjust two valves and decide whether the ferry can leave on time. Start with the silent version.
 
 ```sh
 python -B -m courseflow demo ../basin
@@ -57,13 +96,12 @@ python -B -m courseflow check ../basin
 python -B -m courseflow serve ../basin
 ```
 
-The commands above make a silent rehearsal with a playable clock, animated boards, timed captions and every exercise. For the **spoken edition** of Lantern Basin, use one of these routes. The demo and reading ZIPs are separate build products. The repository contains the source.
+<details>
+<summary>Build the spoken edition of Lantern Basin</summary>
 
-| What you have | How to play or build |
-|---|---|
-| A generated demo site ZIP | Extract it and open `index.html`. No installation is needed. |
-| The optional demo readings ZIP | Run `python -B -m courseflow demo ../basin --takes ../demo-readings.zip --strict` to rebuild the voiced site offline with standard Python. |
-| The source alone | Install the optional voice dependencies and public assets once, then build locally as shown below. |
+If you already have a demo site ZIP, extract it and open `index.html`. With a demo readings ZIP, rebuild offline using `python -B -m courseflow demo ../basin --takes ../demo-readings.zip --strict`.
+
+To build from source, install the optional voice dependencies and public assets once.
 
 ```sh
 python -m venv ../course-env
@@ -73,9 +111,13 @@ python -B -m courseflow assets ../course-assets
 python -B -m courseflow demo ../basin --voice ../course-assets --font ../course-assets --strict
 ```
 
-Use a recent 64-bit Python with CPU wheels, preferably 3.11–3.13. On Windows use the environment's Python executable directly. The asset command downloads about 330 MB of public files, checks pinned hashes and sends no course text. Builds and playback stay local. See [narration](docs/narration.md) for the voice design, pronunciation and timing checks. The [installed CLI](docs/production.md#installing-the-command) can build an existing project. To copy an engineering pilot, run `python -B -m courseflow init` with `--template ece210` or `--template ece313` from the checkout.
+Use a recent 64-bit Python with CPU wheels, preferably 3.11–3.13. On Windows use the environment's Python executable directly. The asset command downloads about 330 MB of public files, checks pinned hashes and sends no course text. Builds and playback stay local. See [narration](docs/narration.md) for the voice design, pronunciation and timing checks.
+
+</details>
 
 ## Make your course
+
+To adapt the [ECE 313 lamp pilot](examples/pilots/ece313/), run `python -B -m courseflow init ../lamp-lab --template ece313` from the checkout. For a fresh project, start with the default template.
 
 ```sh
 python -B -m courseflow init ../workshop
@@ -83,7 +125,9 @@ python -B -m courseflow route ../workshop corners --details
 python -B -m courseflow build ../workshop ../site
 ```
 
-Edit the [starter catalog](courseflow/examples/starter/course.json) in your copy at `../workshop/course.json`. Replace the activities in `../workshop/activities/` with your own pilot. Give the project a distinct course ID before using it with learners. For Lantern Basin, pass `--template demo` to init. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) needs only spoken ideas, visible lines and their trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multi-part tasks.
+Edit the [starter catalog](courseflow/examples/starter/course.json) in `../workshop/course.json` and replace the activities in `../workshop/activities/`. Give each project a distinct course ID. When adapting a pilot, update `title`, `studyNotice` and `disclaimer` for your audience. Describe your changes in `contentNotice` and keep the original credits.
+
+To start from Lantern Basin, pass `--template demo` to `init`. For an [editable spreadsheet course](docs/spreadsheets.md), use `--template workbook`. A [short board](templates/board.json) pairs visible lines with trigger words. A [spreadsheet](templates/exercises.csv) groups fields into multipart tasks. The [installed CLI](docs/production.md#installing-the-command) can build an existing project.
 
 To use the pilots’ [engineering layout](docs/format.md#engineering-layout), add `"layout": "engineering"` alongside the course title in `course.json` and rebuild. Omit `layout` to keep the default outline.
 
@@ -103,6 +147,12 @@ Optional practice stays off the required route. The lesson menu links to each sl
 
 The site is designed for study and practice. All keys and solutions travel with the static files. Use a separate trusted assessment system for consequential scores. There is no server-side gradebook or account sync. Review rights, answer keys, spoken notation and accessibility before distribution.
 
-The [MIT license](LICENSE) covers the toolkit, fictional examples and documentation. The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for the bundled Nunito font. See [credits and reuse](docs/rights.md#engineering-courses) before adapting them.
+## Credits and reuse
+
+The README previews adapt [ECE 210](examples/ece210/README.md) by Circuits and Signals contributors and [ECE 313](examples/ece313/README.md) by Engineering Probability contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The previews use cropped screenshots, shortened animations and an example hint edit.
+
+The [MIT license](LICENSE) covers the toolkit, fictional examples and documentation text. The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for the bundled Nunito font. See [credits and reuse](docs/rights.md#engineering-courses) before adapting them.
+
+If you keep local work under `examples/` in an older checkout, move it outside the checkout before updating. Git can overwrite ignored files that now have tracked names.
 
 See [Contributing](CONTRIBUTING.md) for review, testing and packaging conventions.

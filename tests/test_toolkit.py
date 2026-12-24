@@ -104,6 +104,21 @@ class PublicToolkit(unittest.TestCase):
                 with self.subTest(notice=notice), self.assertRaises(Problem):
                     verify_editions({k: v for k, v in files.items() if k != prefix + notice})
 
+    def test_readme_previews_are_reviewed(self):
+        files = collect(ROOT)
+        previews = {name for name in files if name.startswith("docs/previews/")}
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertTrue(previews)
+        self.assertEqual(set(re.findall(r'(?:src|srcset)="([^"]+)"', readme)), previews)
+        name = min(previews)
+        for altered in (
+            {**files, name: "0" * 64},
+            {k: v for k, v in files.items() if k != name},
+            {**files, "docs/previews/extra.webp": files[name]},
+        ):
+            with self.assertRaisesRegex(Problem, "docs/previews/"):
+                verify_editions(altered)
+
     def test_allowlist_paths_are_literal_and_relative(self):
         for rule in ("!/../x", "!//x", "!/x/./y", "!/x//y", "!/x/*", "!/x/.git/config"):
             with self.subTest(rule=rule), self.assertRaises(Problem):
