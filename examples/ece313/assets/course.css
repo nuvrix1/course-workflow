@@ -51,6 +51,7 @@ footer a {color:#376888}
 .study-notice {margin:4px 5px 12px;text-wrap:balance}
 #catalog, #topics {border:1px solid var(--edge);border-radius:6px;box-shadow:0 2px 4px #0001;overflow:hidden}
 #catalog summary {list-style:none}
+#catalog > details > summary:focus-visible {outline-offset:-3px}
 #catalog summary::-webkit-details-marker {display:none}
 #catalog > details+details {border-top:1px solid var(--edge)}
 #catalog > details > summary {
@@ -74,7 +75,7 @@ footer a {color:#376888}
 #catalog nav {background:#f8f8f8;border:1px solid #ccc;border-top:0;border-radius:0 0 5px 5px;padding:7px 23px 9px}
 #catalog nav a {display:block;padding-block:4px}
 @media (max-width:767.98px) {
-  .toolbar h1 {display:none}
+  .toolbar h1 {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 
 /* Unit navigation */
@@ -148,6 +149,7 @@ article h2 > span {
   margin-block:9px;padding-block:5px;font-size:16px}
 math {font-family:"Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math}
 .katex {display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+.katex.math-fits, .math.math-fits {overflow:visible}
 article[data-stage=notes] {font-size:16px;line-height:24px}
 article[data-stage=notes] p {margin-top:12px}
 .note {margin:18px 0 14px}
@@ -176,10 +178,11 @@ body:has(#zoom[open]) {overflow:hidden}
 .items a:hover {background:#f1f4f7;text-decoration:none}
 .items a b {display:block;color:#246998;font-size:14px;line-height:16.5px}
 .items a[aria-current] {background:#ddd;border-color:var(--tab)}
+.items a[aria-current] b {color:#1f5c88}
 .items a:not([aria-current]):not(:has(+ [aria-current]))::after {
   content:"";position:absolute;height:1px;background:#ddd;inset:auto 10px -1px;
 }
-.items a.complete b::after {content:" ✓";color:#1c7335}
+.items a.complete b::after {content:" ✓";color:#185f2e}
 [data-list=prelecture] .items a {display:flex;align-items:flex-start;gap:6px;padding-block:8px}
 [data-list=prelecture] .items b {font-size:13px;line-height:20px}
 .thumb {padding:4px;border:1px solid #ccc;background:white}

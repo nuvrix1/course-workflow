@@ -6,7 +6,7 @@ Predict what a sensor will report, test your reasoning against a diagram and use
 
 **[Open ECE 313 online](https://nuvrix1.github.io/course-workflow/ece313/)** · [Try the lamp example](https://nuvrix1.github.io/course-workflow/pilots/ece313/)
 
-To study offline, [download the courses and toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip), extract the ZIP and open `examples/ece313/index.html` in a browser with JavaScript enabled. No account or installation is needed.
+To study offline, [download the current source](https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip), extract the ZIP and open `examples/ece313/index.html` in a browser with JavaScript enabled. No account or installation is needed.
 
 ## Try a lesson
 

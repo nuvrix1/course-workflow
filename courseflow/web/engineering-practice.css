@@ -1,15 +1,15 @@
 /* Engineering layout. Keep part links and prompts aligned with the title tab. */
 .part-links { gap:0; margin-top:2px; padding:0 }
 .part-links a {
-  border:1px solid #1467be; border-radius:2px; min-width:23px; min-height:22px;
-  padding-inline:7px; font-size:.875em; line-height:20px; text-decoration:none
+  border:1px solid #1467be; border-radius:2px; min-width:24px; min-height:24px;
+  padding-inline:7px; font-size:.875em; line-height:22px; text-decoration:none
 }
-.part-links a + a { margin-left:-1px }
 .part-links a:hover { background:#e4f0ff }
 .part-links a:focus-visible { position:relative; z-index:1 }
 .problem-base-question, .question, .question-prompt { line-height:1.45 }
 .problem-base-question { margin:11px 0 0 }
 .problem-base-question > p:has(math) { overflow-x:auto }
+.problem-base-question > p.math-fits:has(math) { overflow:visible }
 .problem-base-question p:last-child { margin-bottom:0 }
 .question { margin:0; padding:18px 0 0; border:0 }
 article:has(.part-links) .question { padding:20px 0 15px; border-bottom:1px dotted #bbb }

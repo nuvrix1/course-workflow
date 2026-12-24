@@ -125,7 +125,7 @@ def sidebar(role, aid, menu):
     title = "List of Slides" if lecture else "Problems"
     paper = "" if lecture else f'<a class="print-link" href="../print/{aid}.html">Print Assignment View</a>'
     return (
-        f'<aside id="slides" aria-label="{title}"><div class="menu-head"><h2>{title}</h2>'
+        f'<div id="slides" role="navigation" aria-label="{title}"><div class="menu-head"><h2>{title}</h2>'
         '<button type="button" class="link" data-close aria-label="Close menu">×</button></div>'
-        f'{paper}<ol>{"".join(menu)}</ol></aside>'
+        f'{paper}<ol>{"".join(menu)}</ol></div>'
     )

@@ -68,6 +68,18 @@
   });
 
   window.Course = {q, all, read, write, versions, prefix, part, remember, params};
+  if (document.body.dataset.layout === 'engineering') {
+    // Only long equations need a keyboard stop for horizontal scrolling.
+    const equations = new ResizeObserver(entries => {
+      for (const {target} of entries) {
+        const wide = target.scrollWidth > target.clientWidth;
+        target.classList.toggle('math-fits', !wide);
+        if (wide) target.tabIndex = 0;
+        else target.removeAttribute('tabindex');
+      }
+    });
+    for (const element of all('.problem-base-question > p:has(math)')) equations.observe(element);
+  }
   if (q('.paper')) {
     const print = q('#print');
     if (print) {
@@ -148,7 +160,7 @@
         menu.setAttribute('aria-modal','true');
         menu.scrollTop = 0;
       } else {
-        menu.removeAttribute('role');
+        menu.setAttribute('role','navigation');
         menu.removeAttribute('aria-modal');
       }
     }

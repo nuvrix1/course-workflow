@@ -133,6 +133,27 @@ class Delivery(unittest.TestCase):
         demo = load(EXAMPLES / "demo/course.json")["contentNotice"]
         self.assertEqual(packs.notices(demo), packs.notices())
 
+    def test_legacy_license_keeps_credit_checks(self):
+        notice = "Tile exercises by the workshop team."
+        current = packs.notices(notice)
+        license_bytes = current["LICENSE.txt"]
+        for credit in (b"Circuits and Signals contributors", b"Engineering Probability contributors"):
+            line = b"Copyright (c) 2026 " + credit + b"\n"
+            self.assertIn(line, license_bytes)
+            license_bytes = license_bytes.replace(line, b"")
+        self.assertEqual(digest(license_bytes), packs.LEGACY_LICENSE)
+        legacy = {**current, "LICENSE.txt": license_bytes}
+        packs.check_notices(legacy, notice)
+        self.assertEqual(legacy["LICENSE.txt"], license_bytes)
+        for change in (
+            {"LICENSE.txt": license_bytes + b"edited"},
+            {"CREDITS.txt": b"edited"},
+        ):
+            with self.assertRaisesRegex(Problem, "notices"):
+                packs.check_notices({**legacy, **change}, notice)
+        with self.assertRaisesRegex(Problem, "notices"):
+            packs.check_notices({"LICENSE.txt": license_bytes}, notice)
+
     def test_pack_notice_rejects_private_or_invalid_fields(self):
         for notice in (
             "Source file:///tmp/notes",

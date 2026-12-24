@@ -13,7 +13,7 @@ A build adds a private sibling `../.site.work` containing the dependency graph, 
 
 ## Installing the command
 
-The core runs directly from a clean checkout with `python -B -m courseflow`. For a shell command, use a virtual environment and `python -m pip install .` in a working copy. Replace `python -B -m courseflow` with `courseflow` thereafter. The `voice`, `materials`, `inspection` and `browser` extras are optional. For instance, `python -m pip install ".[materials]"` installs the PDF and raster-image readers. Use the original checkout for the skill, templates, tests and release tools.
+The core runs directly from a clean checkout with `python -B -m courseflow`. For a shell command, use a virtual environment and `python -m pip install .` in a working copy. Check the installed version with `courseflow --version`. You can use `courseflow` for builds and checks. The engineering templates ship with the repository ZIP. For `init --template ece210` and `init --template ece313`, use `python -B -m courseflow` from the checkout as shown in the [authoring guide](../examples/README.md). The `voice`, `materials`, `inspection` and `browser` extras are optional. For instance, `python -m pip install ".[materials]"` installs the PDF and raster-image readers. Use the original checkout for the skill, templates, tests and release tools.
 
 ## Inventory one edition
 

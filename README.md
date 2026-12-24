@@ -29,7 +29,7 @@ In the complete courses and the short examples, choose **Prelecture**, **Checkpo
 
 The short examples are called **pilots**. The [authoring guide](examples/README.md) shows how to edit and build them with Course Workflow. Each complete course has its own page builder.
 
-The v1.1.0 ZIPs use the earlier player. Download the [courses and toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip) or a standalone [sensor](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece210-pilot.zip) or [lamp](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/ece313-pilot.zip) example. To play a standalone example, extract its ZIP and open `index.html`.
+For standalone examples, choose `ece210-pilot.zip` or `ece313-pilot.zip` on the [releases page](https://github.com/nuvrix1/course-workflow/releases). Extract the ZIP and open `index.html`. The engineering layout requires version 1.2 or later. The v1.1.0 downloads use the earlier player.
 
 ## Build the ECE 210 pilot
 
@@ -73,7 +73,7 @@ python -B -m courseflow assets ../course-assets
 python -B -m courseflow demo ../basin --voice ../course-assets --font ../course-assets --strict
 ```
 
-Use a recent 64-bit Python with CPU wheels, preferably 3.11–3.13. On Windows use the environment's Python executable directly. The asset command downloads about 330 MB of public files, checks pinned hashes and sends no course text. Builds and playback stay local. See [narration](docs/narration.md) for the voice design, pronunciation and timing checks. The optional [installed CLI](docs/production.md#installing-the-command) exposes the same commands as `python -m courseflow`.
+Use a recent 64-bit Python with CPU wheels, preferably 3.11–3.13. On Windows use the environment's Python executable directly. The asset command downloads about 330 MB of public files, checks pinned hashes and sends no course text. Builds and playback stay local. See [narration](docs/narration.md) for the voice design, pronunciation and timing checks. The [installed CLI](docs/production.md#installing-the-command) can build an existing project. To copy an engineering pilot, run `python -B -m courseflow init` with `--template ece210` or `--template ece313` from the checkout.
 
 ## Make your course
 

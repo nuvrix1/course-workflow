@@ -1,10 +1,10 @@
 .parts, .exercise, .scenario {line-height:1.45; overflow-wrap:anywhere}
 .parts {display:flex; flex-wrap:wrap; margin-top:2px}
 .parts a {
-  border:1px solid #1467be; border-radius:2px; text-align:center; min-width:23px;
-  font-size:.875em; line-height:20px; padding-inline:7px; text-decoration:none;
+  border:1px solid #1467be; border-radius:2px; text-align:center; min-width:24px; min-height:24px;
+  font-size:.875em; line-height:22px; padding-inline:7px; text-decoration:none;
 }
-.parts a + a {margin-left:-1px}
+.parts a:focus-visible {position:relative; z-index:1}
 .parts [data-grade="correct"] {color:green}
 .parts [data-grade="incorrect"] {color:#be2416}
 .parts a:hover {background:#e4f0ff}
@@ -18,17 +18,17 @@
 .choice {display:flex; align-items:flex-start; padding:2px 5px; gap:7px; min-height:26px; cursor:pointer}
 .choice span {min-width:0}
 .choice input {
-  appearance:none; flex:none; width:14px; height:14px; margin:5px 0 0; border:1px solid #d6dfe6;
+  appearance:none; flex:none; width:14px; height:14px; margin:5px 0 0; border:1px solid #81909c;
   background:white; border-radius:50%; cursor:pointer;
 }
-.choice:hover input {border-color:#8fb8ee}
+.choice:hover input {border-color:#1467be}
 .choice input:checked {border:4px solid #146ffe}
-.choice input:focus-visible {outline:3px solid #a5caff; outline-offset:1px}
+.choice input:focus-visible {outline:3px solid #0264ca; outline-offset:1px}
 .number {display:flex; align-items:center; gap:8px; margin-top:6px}
 .number span {flex:none; white-space:nowrap}
 .number span:empty {display:none}
 .number input, .reasoning textarea {
-  display:block; width:100%; min-width:0; border:1px solid #d8e1ea; border-radius:4px;
+  display:block; width:100%; min-width:0; border:1px solid #81909c; border-radius:4px;
   background:white; font:inherit; padding:4px 8px;
 }
 .number input {height:31px}
@@ -78,7 +78,7 @@
 .tabs {gap:9px}
 .records b {font-weight:750}
 .tabs button {
-  background:#407aa0; color:white; border:1px solid #aaa; border-radius:4px;
+  background:#386f93; color:white; border:1px solid #aaa; border-radius:4px;
   padding:1px 7px; max-width:100%; overflow-wrap:anywhere; font:inherit;
 }
 .tabs button[aria-selected=true] {background:white; color:inherit}

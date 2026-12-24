@@ -5,7 +5,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from . import assets, evidence, materials, packs, templates, usage
+from . import __version__, assets, evidence, materials, packs, templates, usage
 from .build import compile_course
 from .catalog import read_course
 from .checks import MANIFEST, check_site, inventory
@@ -22,6 +22,7 @@ def directory(command, name):
 
 def options():
     parser = argparse.ArgumentParser(prog="courseflow", description=__doc__)
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     actions = parser.add_subparsers(dest="action", required=True)
     init = actions.add_parser("init", help="Copy an editable pilot into a fresh project")
     directory(init, "project")

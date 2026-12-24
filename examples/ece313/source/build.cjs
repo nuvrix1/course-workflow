@@ -223,7 +223,7 @@ function unitPage(u) {
 ${s.formula ? `<div class="math note">${formula(s.formula)}</div>` : ''}
 ${s.example ? `<p class="example">${rich(s.example)}</p>` : ''}
 ${(s.experiments || []).map(experiment).join('\n')}
-<nav class="watch" aria-label="Related animations">${s.clips.map(slug =>
+<nav class="watch" aria-label="Related animations for ${escape(s.title)}">${s.clips.map(slug =>
         `<a href="#slide-${slug}">${escape(films[clipKey(n,slug)].title)}</a>`).join(' · ')}</nav>`
     }));
     const sections = {prelecture:lessons, checkpoint:checks, homework:practice, notes};
@@ -248,9 +248,9 @@ ${switcher(n)}
 <a id="back" href="#slide-overview" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
 ${content.join('\n')}</main>
-<nav id="topics" aria-labelledby="topics-title"><div class="heading">
+<div id="topics" role="navigation" aria-labelledby="topics-title"><div class="heading">
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
-${nav}</nav></div>
+${nav}</div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
 <img alt=""></dialog>`);
 }

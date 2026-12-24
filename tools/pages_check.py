@@ -166,12 +166,15 @@ def outline(page, width, unit, pilot_title, measure):
     pw(page.locator("footer:visible")).to_contain_text("No university affiliation or endorsement")
     pw(page.locator(".toolbar button")).to_have_text(["Expand sections", "Close sections"])
     check_no_continue(page)
-    title = pw(page.locator(".toolbar h1"))
+    title = pw(page.get_by_role("heading", level=1))
+    title.to_have_count(1)
     if pilot:
         title.to_have_text(pilot_title)
         pw(page.locator('footer a[href="CREDITS.txt"]')).to_be_visible()
     if width < 768:
-        title.to_be_hidden()
+        # Keep the title accessible without taking space in the compact toolbar.
+        title.to_have_css("clip-path", "inset(50%)")
+        title.to_have_css("position", "absolute")
     else:
         title.to_be_visible()
     check_width(page)
@@ -222,6 +225,7 @@ def slide_list(page, width, pilot, measure):
         pw(topics).to_be_hidden()
         menu.click()
         pw(topics).to_be_visible()
+        pw(topics).to_have_attribute("role", "dialog")
         pw(menu).to_have_attribute("aria-expanded", "true")
         pw(topics).to_have_attribute("aria-modal", "true")
     else:
@@ -233,6 +237,7 @@ def slide_list(page, width, pilot, measure):
     if width < 576:
         page.keyboard.press("Escape")
         pw(topics).to_be_hidden()
+        pw(topics).to_have_attribute("role", "navigation")
         pw(menu).to_be_focused()
         menu.click()
         topics.locator("[data-close]" if pilot else ".dismiss").click()
@@ -244,6 +249,7 @@ def slide_list(page, width, pilot, measure):
         pw(topics).to_have_css("width", "300px")
         pw(topics.locator(".thumb").first).to_have_css("width", "60px")
         pw(topics.locator(".thumb").first).to_have_css("height", "48px")
+    pw(topics).to_have_attribute("role", "navigation")
 
 
 def course_navigation(page, width, unit="u01", pilot_title=None):

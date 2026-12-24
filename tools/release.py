@@ -16,8 +16,8 @@ from courseflow.output import archive
 
 # Each pin covers every relative filename and its SHA-256 in one independent edition.
 EDITIONS = {
-    "examples/ece210/": "113918b4bffc7f45b5648e6434178c12ba3806a54cb4c57862e954cb1e57edfc",
-    "examples/ece313/": "af203fde18b101ec3458dd820fc18d155d9efaebb5bcdf2f314f5794dc739961",
+    "examples/ece210/": "0e110e121bf2c7de45d6bbf2c210f70f6db2e5fc0e1adafeeebae19edbb826ca",
+    "examples/ece313/": "8d4b521d6ea331e28f911a71642c6879209ff6087bc9fa41e19d4562ae8fa0bc",
 }
 
 

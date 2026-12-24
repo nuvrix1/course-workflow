@@ -21,6 +21,8 @@ The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/p
 
 The Python package contains the toolkit and its small fictional examples. The engineering courses are available in the repository and source ZIP. A spoken demo built with public synthetic resources is a separate output.
 
+The shared player adapts controls and styles from both engineering editions. Retain all three copyright notices in the [toolkit license](../LICENSE) when distributing the player. Generated sites include that license in `LICENSE.txt`.
+
 ## Upstream review
 
 | Dependency or asset | Use and obligations |

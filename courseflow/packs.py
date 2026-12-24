@@ -16,6 +16,7 @@ from .voice import Take, valid_take, wav
 
 CHECKSUM = re.compile("[a-f0-9]{64}")
 MEMBER = re.compile(r"speech/([a-f0-9]{64})\.(?:json|wav)")
+LEGACY_LICENSE = "62e28730cb96354d6eececfb3b3e3771ff4e92a8c2f04b54930242e80547e7a5"
 # Preserve the original demo pack byte for byte. An edited notice uses the new format.
 DEMO_NOTICE = (
     "The original Lantern Basin text, illustrations and synthetic readings are offered under "
@@ -48,6 +49,10 @@ def notices(content_notice=None):
 
 
 def check_notices(actual, content_notice):
+    # Only the exact pre-1.2 MIT notice predates the shared player's added credits.
+    # Normalize it in memory and still require the complete, matching notice pair.
+    if "LICENSE.txt" in actual and digest(actual["LICENSE.txt"]) == LEGACY_LICENSE:
+        actual = {**actual, "LICENSE.txt": license_text()}
     # Legacy packs may omit both notices or include the original fixed pair.
     require(
         not actual or actual == notices() or actual == notices(content_notice),

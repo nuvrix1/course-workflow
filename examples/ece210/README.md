@@ -6,7 +6,7 @@ Follow a circuit from its terminal voltages to its frequency response, then use 
 
 **[Open ECE 210 online](https://nuvrix1.github.io/course-workflow/ece210/)** · [Try the sensor example](https://nuvrix1.github.io/course-workflow/pilots/ece210/)
 
-To study offline, [download the courses and toolkit](https://github.com/nuvrix1/course-workflow/releases/download/v1.1.0/course-workflow.zip), extract the ZIP and open `examples/ece210/index.html` in a browser with JavaScript enabled. No account or installation is needed.
+To study offline, [download the current source](https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip), extract the ZIP and open `examples/ece210/index.html` in a browser with JavaScript enabled. No account or installation is needed.
 
 ## Try a lesson
 

@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
+from courseflow import __version__
 from courseflow.build import compile_course
 from courseflow.checks import check_site, inventory
 from courseflow.common import EXAMPLES, PACKAGE, Problem, file_hash, load, write_json
@@ -21,6 +22,15 @@ SKILL = ROOT / "convert-course"
 
 
 class PublicToolkit(unittest.TestCase):
+    def test_cli_version_matches_package(self):
+        result = subprocess.run(
+            [sys.executable, "-B", "-m", "courseflow", "--version"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+        self.assertEqual(result.stdout.strip(), f"courseflow {__version__}")
+        metadata = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn(f'version = "{__version__}"', metadata.splitlines())
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

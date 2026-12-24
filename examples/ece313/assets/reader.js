@@ -87,7 +87,7 @@
         nav.scrollTop = 0;
         $('[aria-current]',nav)?.scrollIntoView({block:'nearest'});
       } else {
-        nav.removeAttribute('role');
+        nav.setAttribute('role','navigation');
         nav.removeAttribute('aria-modal');
         if (wasOpen && small.matches) menu.focus({preventScroll:true});
       }
@@ -174,6 +174,16 @@
 
   function lesson() {
     const articles = all('article'), body = document.body;
+    // Only long equations need a keyboard stop for horizontal scrolling.
+    const equations = new ResizeObserver(entries => {
+      for (const {target} of entries) {
+        const wide = target.scrollWidth > target.clientWidth;
+        target.classList.toggle('math-fits', !wide);
+        if (wide) target.tabIndex = 0;
+        else target.removeAttribute('tabindex');
+      }
+    });
+    for (const element of all('.katex, .math')) equations.observe(element);
     const closeMenu = mobileMenu();
     assignments();
     enlarge();
