@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://nuvrix1.github.io/course-workflow/">
-    <img src="docs/previews/gpt-dragon.svg" width="390" alt="Course Workflow’s white dragon girl reading between a signal wave and a bell curve">
+    <img src="docs/previews/gpt-dragon.webp" width="180" alt="GPT, a white dragon girl with lavender wings and a little blue companion">
   </a>
   <br>
-  <em>“I’m the dragon. <strong>GPT is the GOAT around here.</strong>”</em>
+  <em>“I’m the dragon. <strong>GPT is the GOAT.</strong>”</em>
 </p>
 
 <h1 align="center">Course Workflow</h1>
@@ -165,7 +165,9 @@ With an existing readings ZIP, use `python -B -m courseflow demo ../basin --take
 
 ## Credits and reuse
 
-The [MIT license](LICENSE) covers the toolkit, documentation and original dragon mascot. The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for Nunito. The lesson previews adapt [ECE 210](examples/ece210/README.md) by Circuits and Signals contributors and [ECE 313](examples/ece313/README.md) by Engineering Probability contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cropped screenshots, shortened animations and edited one hint.
+The [MIT license](LICENSE) covers the toolkit and documentation text. The [mascot artwork](docs/rights.md#readme-mascot) has separate terms for noncommercial use.
+
+The engineering courses use MIT for software, CC BY 4.0 for original teaching materials and SIL OFL 1.1 for Nunito. The lesson previews adapt [ECE 210](examples/ece210/README.md) by Circuits and Signals contributors and [ECE 313](examples/ece313/README.md) by Engineering Probability contributors under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We cropped screenshots, shortened animations and edited one hint.
 
 Keep personal projects outside the checkout. Updating an older checkout can overwrite ignored files under `examples/` if their names now match tracked files.
 

@@ -23,7 +23,7 @@ EDITIONS = {
 PREVIEWS = "docs/previews/"
 PINNED_TREES = {
     **EDITIONS,
-    PREVIEWS: "5e41ce3d8fafe5fc35ac0cc1f2e3e5f40a6d4a1261f4763e1adc7f0fe4f52cce",
+    PREVIEWS: "4f32999fa3311bb1890a809149cfa58931cd8df16ce31e8d20c431f95a4f5aa6",
 }
 PINNED_FILES = {
     "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",

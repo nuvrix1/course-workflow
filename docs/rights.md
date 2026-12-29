@@ -2,9 +2,15 @@
 
 ## What ships
 
-The toolkit, documentation and fictional examples under `courseflow/examples` use the [MIT license](../LICENSE). Keep the copyright and permission notice with copies and substantial portions. Sites built with Course Workflow include `LICENSE.txt` for the player and `CREDITS.txt` for the resources. Use the course-level `contentNotice` to identify your own work and preserve credit for material you adapt.
+The toolkit, documentation text and fictional examples under `courseflow/examples` use the [MIT license](../LICENSE). Keep the copyright and permission notice with copies and substantial portions. Sites built with Course Workflow include `LICENSE.txt` for the player and `CREDITS.txt` for the resources. Use the course-level `contentNotice` to identify your own work and preserve credit for material you adapt.
 
 Treat every course notice and figure credit as public text. Site builds, site checks and reading exports reject common local paths, links with embedded credentials and hidden direction changes in credits. Review the final credits and the extracted ZIP yourself. An automated check cannot recognize every private reference.
+
+## README mascot
+
+ZipZipPipe illustrated the [white dragon girl](previews/gpt-dragon.webp) as a fan interpretation of ChatGPT. She appears in the fourth image of [*AI娘化* on Pixiv](https://www.pixiv.net/artworks/148186519). We removed the white background, resized the illustration and converted it to WebP.
+
+The artist requires credit and permits only noncommercial use. This artwork is excluded from the toolkit’s MIT license and the courses’ CC BY 4.0 terms.
 
 ## Engineering courses
 
@@ -19,7 +25,7 @@ Teaching materials include text, equations as presented, practice, feedback, ill
 
 The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) pilots adapt these teaching materials under CC BY 4.0. Each catalog documents the changes in `contentNotice`, which the build copies into `CREDITS.txt`. Illustrations reproduced in the [walkthrough](../examples/README.md) retain the course content license.
 
-The [original white dragon mascot](previews/gpt-dragon.svg) uses the toolkit’s [MIT license](../LICENSE). The [README lesson previews](previews/) retain the teaching materials’ CC BY 4.0 license. The voltage follower uses selected frames from the study site’s adaptation of ECE 210 Unit 3. The sensor pilot screenshots show the player and an example hint edit with a simulated answer. The ECE 313 preview shows the Unit 6 calculator as the cutoff changes. The captures are cropped and the animations are shortened. The [social preview](../pages/social-preview.png) redraws the same ECE 210 voltage follower for the repository and study site under CC BY 4.0.
+The [README lesson previews](previews/) retain the teaching materials’ CC BY 4.0 license. The voltage follower uses selected frames from the study site’s adaptation of ECE 210 Unit 3. The sensor pilot screenshots show the player and an example hint edit with a simulated answer. The ECE 313 preview shows the Unit 6 calculator as the cutoff changes. The captures are cropped and the animations are shortened. The [social preview](../pages/social-preview.png) redraws the same ECE 210 voltage follower for the repository and study site under CC BY 4.0.
 
 The [course and pilot previews](../pages/previews/) redraw the ECE 210 low-pass filter and sensor circuit and the ECE 313 normal curve and lamp patterns. These illustrations retain the contributors’ CC BY 4.0 licenses and credits listed above.
 
