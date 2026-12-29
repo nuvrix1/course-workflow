@@ -93,9 +93,10 @@
   }
   if (!activity) {
     const sections = all('details.section');
+    const catalog = q('#catalog');
     const closeUnits = root => all('details.unit',root).forEach(unit => { unit.open = false; });
     for (const section of sections) {
-      q('summary',section).addEventListener('click', () => closeUnits(section));
+      q('summary',section).addEventListener('click', () => closeUnits(catalog || section));
     }
     q('[data-expand]').onclick = () => sections.forEach(s => { s.open = true; });
     q('[data-collapse]').onclick = () => {

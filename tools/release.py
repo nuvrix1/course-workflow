@@ -16,14 +16,14 @@ from courseflow.output import archive
 
 # Each pin covers every relative filename and its SHA-256 in one independent edition.
 EDITIONS = {
-    "examples/ece210/": "0e110e121bf2c7de45d6bbf2c210f70f6db2e5fc0e1adafeeebae19edbb826ca",
-    "examples/ece313/": "8d4b521d6ea331e28f911a71642c6879209ff6087bc9fa41e19d4562ae8fa0bc",
+    "examples/ece210/": "c0dddd5992c45051a74c5c0acc4ff39edabe390ffa71606d1b1b2fff3614e0ee",
+    "examples/ece313/": "14f158dc5c1b5f7399c6ac4878dc7d04861a137f5d806c83577e3ec17aee392a",
 }
 # Keep README captures outside both the course editions and the Pages inputs.
 PREVIEWS = "docs/previews/"
 PINNED_TREES = {
     **EDITIONS,
-    PREVIEWS: "3e529becf75eb4b2a999712b8c54ea259c07b36ab07d80e6c832d0c85b1395da",
+    PREVIEWS: "5e41ce3d8fafe5fc35ac0cc1f2e3e5f40a6d4a1261f4763e1adc7f0fe4f52cce",
 }
 PINNED_FILES = {
     "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",

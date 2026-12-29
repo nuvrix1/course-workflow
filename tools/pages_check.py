@@ -47,7 +47,49 @@ def serving(site):
             worker.join()
 
 
+def course_list(page):
+    active = page.get_by_role("tab", name="Active Courses", exact=True)
+    inactive = page.get_by_role("tab", name="Inactive Courses", exact=True)
+    names = page.locator("tbody tr:visible th a")
+    pw(active).to_have_attribute("aria-selected", "true")
+    pw(names).to_have_text(["ECE 210", "ECE 313"])
+    names.first.hover()
+    pw(page.locator("tbody tr").first).to_have_css("background-color", "rgb(242, 245, 188)")
+    active.press("ArrowRight")
+    pw(inactive).to_be_focused()
+    pw(page.locator("#empty-inactive")).to_be_visible()
+    inactive.press("Home")
+    for course in ("ECE 210", "ECE 313"):
+        page.get_by_role("button", name=f"Make inactive · {course}").click()
+        pw(active).to_be_focused()
+    pw(page.locator("#empty-active")).to_be_visible()
+    inactive.click()
+    page.reload()
+    pw(inactive).to_have_attribute("aria-selected", "true")
+    pw(names).to_have_text(["ECE 210", "ECE 313"])
+    check_width(page)
+    page.get_by_role("button", name="Make active · ECE 210").click()
+    pw(names).to_have_text(["ECE 313"])
+    page.get_by_role("button", name="Make active · ECE 313").click()
+    inactive.press("ArrowLeft")
+    pw(names).to_have_text(["ECE 210", "ECE 313"])
+
+
+def blocked_storage(browser, base):
+    with session(browser, base) as context:
+        page = context.new_page()
+        page.add_init_script("Object.defineProperty(window, 'localStorage', {value: null})")
+        page.goto(base)
+        page.get_by_role("button", name="Make inactive · ECE 313").click()
+        pw(page.locator("#storage-error")).to_be_visible()
+        page.get_by_role("tab", name="Inactive Courses", exact=True).click()
+        page.locator('tbody a[href="ece313/"]').click()
+        pw(page.locator("#catalog")).to_be_visible()
+
+
 def animation(page):
+    page.locator('nav a[href="#follower"]').click()
+    check_width(page)
     panel = page.locator("#follower")
     toggle = panel.locator(".play")
     slider = panel.get_by_role("slider")
@@ -172,7 +214,7 @@ def outline(page, width, unit, pilot_title, measure):
         title.to_have_text(pilot_title)
         pw(page.locator('footer a[href="CREDITS.txt"]')).to_be_visible()
     if width < 768:
-        # Keep the title accessible without taking space in the compact toolbar.
+        # Keep the course title available to screen readers at compact widths.
         title.to_have_css("clip-path", "inset(50%)")
         title.to_have_css("position", "absolute")
     else:
@@ -182,15 +224,31 @@ def outline(page, width, unit, pilot_title, measure):
     links = page.locator(f"#{unit} nav a")
     pw(links).to_have_text(ACTIVITIES)
     pw(links.first).to_have_attribute("data-to", "prelecture")
-    measure("toolbar", ".toolbar", "x y width height")
-    measure("notice", ".study-notice", "x y width")
-    measure("catalog", "#catalog", "x y width")
+    toolbar = measure("toolbar", ".toolbar", "x y width height")
+    catalog = measure("catalog", "#catalog", "x y width")
+    notice_box = measure("notice", ".study-notice", "x width")
+    expect(abs(catalog["y"] - toolbar["y"] - toolbar["height"]) < 1, "Gap above the outline")
+    expect(notice_box["y"] >= catalog["y"] + catalog["height"], "Notice above the outline")
     section = measure("section", "#catalog > details > summary")
     heading = measure("unit", row, below=section)
     measure("unit links", f"#{unit} nav", "x width height", below=heading)
+    sections = page.locator("#catalog > details")
+    open_units = page.locator("#catalog details details[open]")
+    expand = page.locator("[data-expand]" if pilot else "#expand")
+    pw(page.locator("#catalog > details[open]")).to_have_count(1)
+    pw(open_units).to_have_count(1)
+    if sections.count() > 1:
+        sections.nth(1).locator(":scope > summary").press("Enter")
+        pw(page.locator("#catalog > details[open]")).to_have_count(2)
+        pw(open_units).to_have_count(0)
+        page.locator(row).press("Space")
+    expand.click()
+    pw(page.locator("#catalog > details[open]")).to_have_count(sections.count())
+    pw(open_units).to_have_count(1)
     page.locator("[data-collapse]" if pilot else "#close").click()
+    pw(open_units).to_have_count(0)
     pw(page.locator(row)).to_be_hidden()
-    page.locator("[data-expand]" if pilot else "#expand").click()
+    expand.click()
     pw(links.first).to_be_hidden()
     page.locator(row).click()
     links.first.click()
@@ -287,7 +345,7 @@ def course_navigation(page, width, unit="u01", pilot_title=None):
 
 def compare_courses(page, base, course, width):
     def visit(href, *args):
-        page.locator(f'main .actions a[href="{href}"]').click()
+        page.locator(f'main tbody a[href="{href}"]').click()
         pw(page).to_have_url(base + href)
         social_preview(page, href)
         layout = course_navigation(page, width, *args)
@@ -349,6 +407,7 @@ def walk(browser, base, size):
         pw(page.locator(".intro")).to_contain_text("No university affiliation or endorsement")
         check_no_continue(page)
         check_width(page)
+        course_list(page)
         animation(page)
         for course in PILOTS:
             compare_courses(page, base, course, size[0])
@@ -359,7 +418,7 @@ def walk(browser, base, size):
         pw(page.locator("#offline a")).to_have_attribute(
             "href", "https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip"
         )
-        page.goto(base)
+        page.goto(base + "#follower")
         page.locator("#follower a").click()
         pw(page.locator("#slide-sensor .film")).to_be_visible()
 
@@ -373,6 +432,7 @@ def main():
     with serving(args.site) as base, sync_playwright() as driver:
         browser = driver.chromium.launch(headless=True)
         try:
+            blocked_storage(browser, base)
             for size in ((1280, 900), (390, 844), (320, 640)):
                 walk(browser, base, size)
         finally:

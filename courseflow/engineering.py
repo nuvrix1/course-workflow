@@ -26,14 +26,13 @@ def stages(unit, prefix=""):
 
 def outline(course):
     rows = [
-        '<main id="main" class="home" tabindex="-1"><div class="toolbar">',
+        '<main id="main" class="home" tabindex="-1">',
+        f'<h1>{escape(course.data["title"])}</h1>',
+        '<div class="toolbar">',
         '<button type="button" data-expand>Expand sections</button>',
         '<button type="button" data-collapse>Close sections</button>',
-        f'<h1>{escape(course.data["title"])}</h1></div>',
+        '</div><div id="catalog">',
     ]
-    if "studyNotice" in course.data:
-        rows.append(f'<p class="study-notice">{escape(course.data["studyNotice"])}</p>')
-    rows.append('<div id="catalog">')
     for i, section in enumerate(course.data["sections"]):
         rows.append(
             f'<details class="section" id="section-{section["id"]}"{" open" if i == 0 else ""}>'
@@ -47,7 +46,10 @@ def outline(course):
                 f'<nav aria-label="Unit {n}">{"".join(stages(unit, "pages/"))}</nav></details>'
             )
         rows.append("</div></details>")
-    return "".join(rows) + "</div></main>"
+    rows.append("</div>")
+    if "studyNotice" in course.data:
+        rows.append(f'<p class="study-notice">{escape(course.data["studyNotice"])}</p>')
+    return "".join(rows) + "</main>"
 
 
 def activity_bar(course, aid, links, *, paper=False):

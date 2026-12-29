@@ -31,19 +31,21 @@
 
   function outline() {
     const groups = all('#catalog > details');
+    const closeUnits = () => all('#catalog details[id][open]').forEach(d => { d.open = false; });
     for (const group of groups) {
-      group.addEventListener('toggle', () => {
-        if (!group.open) all('details',group).forEach(d => { d.open = false; });
-      });
+      $('summary',group).addEventListener('click', closeUnits);
     }
     $('#expand').onclick = () => groups.forEach(g => { g.open = true; });
-    $('#close').onclick = () => groups.forEach(g => { g.open = false; });
+    $('#close').onclick = () => {
+      closeUnits();
+      groups.forEach(g => { g.open = false; });
+    };
     function expandTarget() {
       const item = document.getElementById(location.hash.slice(1));
       if (!item?.matches('#catalog details[id]')) return;
       const group = item.parentElement.closest('details');
       groups.forEach(g => { g.open = g===group; });
-      all('details',group).forEach(d => { d.open = d===item; });
+      all('#catalog details[id]').forEach(d => { d.open = d===item; });
       item.scrollIntoView({block:'nearest'});
     }
     expandTarget();

@@ -266,10 +266,10 @@ function home() {
         return `<details${first===1?' open':''}><summary>${name}</summary><div>${rows}</div></details>`;
     }).join('\n');
     return page(null,`<main class="wrap home" id="main" tabindex="-1">
-<div class="toolbar"><button type="button" id="expand">Expand sections</button><button type="button" id="close">Close sections</button>
-<h1>ECE 313 · Probability with Engineering Applications</h1></div>
-<p class="study-notice">An independently authored study resource for ECE 313 at the University of Illinois Urbana-Champaign (UIUC).</p>
-<div id="catalog">${contents}</div></main>`);
+<h1>ECE 313 · Probability with Engineering Applications</h1>
+<div class="toolbar"><button type="button" id="expand">Expand sections</button><button type="button" id="close">Close sections</button></div>
+<div id="catalog">${contents}</div>
+<p class="study-notice">An independently authored study resource for ECE 313 at the University of Illinois Urbana-Champaign (UIUC).</p></main>`);
 }
 
 fs.mkdirSync(path.join(root, 'pages'), {recursive:true});

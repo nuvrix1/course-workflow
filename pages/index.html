@@ -27,33 +27,57 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to courses</a>
-  <header class="wrap">
-    <a class="brand" href="./">
-      <svg width="39" height="34" viewBox="0 0 39 34" fill="none" aria-hidden="true">
-        <path d="M2 19h6l6-15 8 26 6-19 4 8h5" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-      </svg>Course Workflow
-    </a>
-    <nav aria-label="Main">
-      <a href="ece210/">ECE 210</a>
-      <a href="ece313/">ECE 313</a>
-      <a href="#offline">Download</a>
-      <a href="#authors">Build a course</a>
-    </nav>
-    <a class="external" href="https://github.com/nuvrix1/course-workflow">GitHub <span aria-hidden="true">↗</span></a>
-  </header>
-  <main id="main" class="wrap">
-    <p class="intro">Independently authored study resources for <strong>ECE&nbsp;210 and ECE&nbsp;313</strong> at the University of Illinois Urbana-Champaign (UIUC). No university affiliation or endorsement.</p>
-    <section class="feature" aria-labelledby="circuits">
-      <div class="lead">
-        <p class="code">ECE 210</p>
-        <h1 id="circuits">Circuits and Signals</h1>
-        <p class="summary">Study circuits and filters with silent, captioned animations and practice problems. <a href="ece210/pages/u14.html#topic-3">Adjust the feedback&nbsp;gain</a> to see when a system becomes unstable.</p>
-        <div class="actions">
-          <a class="button" href="ece210/">Open ECE 210 <span aria-hidden="true">→</span></a>
-          <a class="pilot" href="pilots/ece210/">Try the sensor example</a>
-        </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <h1 class="sr-only">Course Workflow</h1>
+    <div class="courses">
+      <div role="tablist" aria-label="Courses" hidden>
+        <button id="active" role="tab" aria-controls="list" aria-selected="true">Active Courses</button>
+        <button id="inactive" role="tab" aria-controls="list" aria-selected="false" tabindex="-1">Inactive Courses</button>
       </div>
-      <figure id="follower" aria-labelledby="demo-title" data-stage="buffer">
+      <div id="list">
+        <table aria-label="Courses">
+          <thead>
+            <tr>
+              <th scope="col">Course Name</th>
+              <th scope="col">Units</th>
+              <th scope="col">Questions</th>
+              <th scope="col">Experiment</th>
+              <th scope="col">Pilot</th>
+              <th scope="col" hidden>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><a href="ece210/">ECE 210</a><small>Circuits and Signals</small></th>
+              <td data-label="Units">14</td>
+              <td data-label="Questions">196</td>
+              <td data-label="Experiment"><a href="ece210/pages/u14.html#topic-3">Feedback gain</a></td>
+              <td data-label="Pilot"><a href="pilots/ece210/">Sensor</a></td>
+              <td data-label="Action" hidden><button type="button"></button></td>
+            </tr>
+            <tr>
+              <th scope="row"><a href="ece313/">ECE 313</a><small>Probability with Engineering Applications</small></th>
+              <td data-label="Units">11</td>
+              <td data-label="Questions">316</td>
+              <td data-label="Experiment"><a href="ece313/pages/u06.html#topic-7">Normal curve</a></td>
+              <td data-label="Pilot"><a href="pilots/ece313/">Lamps</a></td>
+              <td data-label="Action" hidden><button type="button"></button></td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="empty-active" hidden>Choose <strong>Make active</strong> under Inactive Courses to add a course here.</p>
+        <p id="empty-inactive" hidden>Choose <strong>Make inactive</strong> under Active Courses to move a course here.</p>
+        <p id="storage-error" role="alert" hidden>Enable browser storage to keep your course list between visits.</p>
+      </div>
+    </div>
+    <nav aria-label="Resources">
+      <a href="#follower">Voltage follower demo</a>
+      <a href="#offline">Study offline</a>
+      <a href="#authors">Build a course</a>
+      <a href="https://github.com/nuvrix1/course-workflow">GitHub</a>
+    </nav>
+    <div class="resources">
+      <figure id="follower" tabindex="-1" aria-labelledby="demo-title" data-stage="buffer">
         <figcaption><span id="demo-title">Voltage follower</span><a href="pilots/ece210/pages/meter.html#slide-sensor">Open lesson <span aria-hidden="true">→</span></a></figcaption>
         <div class="board">
           <svg viewBox="0 0 600 270" role="img" aria-labelledby="diagram-title diagram-desc">
@@ -102,39 +126,12 @@
           </button>
         </div>
       </figure>
-    </section>
-
-    <section class="second" aria-labelledby="probability">
-      <svg class="plot" viewBox="0 0 220 148" role="img" aria-label="A normal probability density with its upper tail shaded">
-        <defs>
-          <pattern id="lines" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-            <path d="M0 0v6" stroke="currentColor" stroke-width="2.5"/>
-          </pattern>
-          <path id="density" d="M17 117C64 117 71 27 110 27S156 117 203 117"/>
-          <clipPath id="tail"><path d="M141 0h70v118h-70z"/></clipPath>
-        </defs>
-        <path d="M110 27v91m31-68v68" class="guides"/>
-        <use href="#density" fill="url(#lines)" clip-path="url(#tail)"/>
-        <use href="#density" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
-        <path class="axis" d="M13 118h194M48 118v5m31-5v5m31-5v5m31-5v5m31-5v5"/>
-      </svg>
-      <div>
-        <p class="code">ECE 313</p>
-        <h2 id="probability">Probability with Engineering Applications</h2>
-        <p>Explore probability distributions, inference and estimation. <a href="ece313/pages/u06.html#topic-7">Move the cutoff</a> on a normal curve to see how likely a sensor reading is to exceed it.</p>
-      </div>
-      <div class="actions">
-        <a class="button" href="ece313/">Open ECE 313 <span aria-hidden="true">→</span></a>
-        <a class="pilot" href="pilots/ece313/">Try the lamp example</a>
-      </div>
-    </section>
-    <div class="resources">
-      <section id="offline" aria-labelledby="download">
+      <section tabindex="-1" id="offline" aria-labelledby="download">
         <h2 id="download">Study offline</h2>
         <p>Extract the ZIP and open <code>course-workflow-main</code>, then <code>examples</code>. Choose <code>ece210</code> or <code>ece313</code> and open <code>index.html</code> in your browser.</p>
         <a href="https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip">Download courses and toolkit (ZIP) <span aria-hidden="true">↓</span></a>
       </section>
-      <section id="authors" aria-labelledby="make">
+      <section tabindex="-1" id="authors" aria-labelledby="make">
         <h2 id="make">Build your own course</h2>
         <p>Course Workflow turns lessons and practice problems into a website. Copy the sensor example from <code>examples/pilots/ece210</code> in the ZIP, edit it and rebuild it with Python.</p>
         <a href="https://github.com/nuvrix1/course-workflow/blob/main/examples/README.md">Follow the ECE 210 authoring guide <span aria-hidden="true">↗</span></a>
@@ -142,6 +139,7 @@
     </div>
   </main>
   <footer class="wrap">
+    <p class="intro">Independently authored study resources for ECE 210 and ECE 313 at the University of Illinois Urbana-Champaign (UIUC). No university affiliation or endorsement.</p>
     <p>Other sites on this GitHub Pages domain can access the same browser storage, so leave personal details out of your notes.</p>
     <details>
       <summary>Credits and licenses</summary>
