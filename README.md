@@ -1,12 +1,10 @@
-<h1 align="center"><img src="docs/previews/gpt-dragon.svg" width="64" align="absmiddle" alt="GPT, the white dragon girl"> Course&nbsp;Workflow</h1>
+<h1 align="center"><img src="docs/previews/gpt-dragon.svg" width="52" align="absmiddle" alt="GPT, the white dragon girl"> Course Workflow</h1>
 <p align="center"><strong>GPT is the GOAT</strong></p>
 
 Study circuits and probability in your browser or build an offline course with Python.
 
-| Course | Try a lesson | Offline |
-| --- | --- | --- |
-| [ECE&nbsp;210](https://nuvrix1.github.io/course-workflow/ece210/) | [Why does a 2&nbsp;V sensor read 1&nbsp;V?](https://nuvrix1.github.io/course-workflow/#follower) | [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece210-course.zip) |
-| [ECE&nbsp;313](https://nuvrix1.github.io/course-workflow/ece313/) | [Split a normal curve into equal areas](https://nuvrix1.github.io/course-workflow/ece313/pages/u06.html#topic-7) | [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece313-course.zip) |
+**[ECE 210](https://nuvrix1.github.io/course-workflow/ece210/)** · [Voltage follower](https://nuvrix1.github.io/course-workflow/#follower) · [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece210-course.zip)<br>
+**[ECE 313](https://nuvrix1.github.io/course-workflow/ece313/)** · [Normal curve](https://nuvrix1.github.io/course-workflow/ece313/pages/u06.html#topic-7) · [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece313-course.zip)
 
 To study offline, unzip the course and open `index.html`. Your browser saves your work locally.
 
