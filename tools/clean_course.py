@@ -1,8 +1,4 @@
-"""Independent reproduction from a new folder, a new subject and locked-out networking.
-
-Use a source ZIP or a fresh copy of the toolkit. The fixture does not import it.
-The optional voice mode reads only the public asset set specified on the command line.
-"""
+"""Build a sample course offline from a source ZIP or checkout."""
 
 import argparse
 import csv
@@ -200,7 +196,6 @@ def run(root, source, python, voice):
     started = perf_counter()
     kit = root / "kit"
     if source.is_dir():
-        # Only copy shipped sources. Deliberately exclude work, media and caches.
         for name in ("courseflow", "convert-course", "templates", "docs", "tests", "tools"):
             shutil.copytree(
                 source / name, kit / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc")
@@ -223,7 +218,7 @@ def run(root, source, python, voice):
         "LC_ALL": "C.UTF-8",
         "PYTHONNOUSERSITE": "1",
     }
-    # -I rules out user-site and PYTHONPATH. The no-voice path also excludes site packages.
+    # Silent builds also exclude site packages with -S.
     bootstrap = """
 import os,runpy,sys
 def isolate(event,args):

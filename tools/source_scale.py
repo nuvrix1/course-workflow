@@ -1,4 +1,4 @@
-"""Generate private test materials, request a focused packet, and measure reuse."""
+"""Measure index reuse with synthetic sources."""
 
 import argparse
 import json
@@ -48,7 +48,7 @@ def run(root, files, rows):
 
     def select(label):
         return timed(
-            label, packet, workspace, focused, f"bay{target} dispatches", limit=12000, count=3
+            label, packet, workspace, focused, f"bay{target}", limit=12000, count=3
         )
 
     first = select("selection")

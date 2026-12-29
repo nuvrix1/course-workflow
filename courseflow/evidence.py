@@ -1,11 +1,11 @@
-"""Compact private review views. Never copy these records into the site."""
+"""Private course reports. Keep them out of the site."""
 
 from .catalog import read_course
 from .common import load, require, serial
 
 
 def snapshot(course, *, include_text=False):
-    """Keep review packets small. Detailed action data stays in the cue inspector."""
+    """Summarize lessons without per-cue actions."""
     result = {}
     for key, activity in course.activities.items():
         slides = []
@@ -101,7 +101,7 @@ def audit_timeline(site, activity, slide, start=0, stop=None):
 
 
 def budget(project, cache=None):
-    """Bytes bound future inputs for byte-based tokenizers, without claiming billed tokens."""
+    """Estimate input size in bytes. Billing depends on the tokenizer."""
     course = read_course(project)
     text = []
     for activity in course.activities.values():

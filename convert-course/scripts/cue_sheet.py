@@ -1,4 +1,4 @@
-"""Print a teaching timeline from local WebVTT and optional board cues."""
+"""List WebVTT captions and optional board cues."""
 
 import argparse
 import json
@@ -39,7 +39,7 @@ def captions(text):
 
 
 def passage_description(cues, index):
-    """Describe the planned layout without guessing the renderer's choice of motion."""
+    """Describe the planned layout only."""
     cue = cues[index]
     keep = cue.get("retain", 0)
     parts = [cue["label"]]
@@ -56,7 +56,7 @@ def passage_description(cues, index):
 
 
 def board_events(lesson, stages, subtitles, min_lead=None):
-    """Pair words by position, including repeated words. Times describe the saved schedule."""
+    """Match repeated words by position in the saved schedule."""
     script = [line.split() for cue in lesson["cues"] for line in cue["lines"]]
     tokens = [word for line in script for word in line]
     if tokens != [word for _, _, words in subtitles for word in words.split()]:
@@ -162,10 +162,10 @@ def main():
     parser.add_argument("--start", type=float, default=0, help="Start time in seconds")
     parser.add_argument("--end", type=float, help="Stop before this time in seconds")
     parser.add_argument("--catalog", type=Path,
-                        help="Include board events from this JSON catalog and sibling timing files")
+                        help="Read board events from a JSON catalog and its timing files")
     parser.add_argument("--min-lead", type=float, metavar="SECONDS",
-                      help="Only list second and later board steps whose captions start at least "
-                           "this far before the reveal (word timings required)")
+                      help="Minimum caption lead after the first board step "
+                           "(requires word timings)")
     args = parser.parse_args()
     if not (math.isfinite(args.start) and args.start >= 0) or (
         args.end is not None and not (math.isfinite(args.end) and args.end > args.start)

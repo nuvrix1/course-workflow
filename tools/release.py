@@ -1,4 +1,4 @@
-"""Create or verify the toolkit and reviewed courses from explicit paths. Never publishes."""
+"""Build or verify a local source archive."""
 
 import argparse
 import hashlib
@@ -14,16 +14,14 @@ sys.path.insert(0, str(ROOT))
 from courseflow.common import Problem, digest, file_hash, inside, require
 from courseflow.output import archive
 
-# Each pin covers every relative filename and its SHA-256 in one independent edition.
+# Tree pins cover relative paths and SHA-256 hashes.
 EDITIONS = {
-    "examples/ece210/": "c0dddd5992c45051a74c5c0acc4ff39edabe390ffa71606d1b1b2fff3614e0ee",
-    "examples/ece313/": "14f158dc5c1b5f7399c6ac4878dc7d04861a137f5d806c83577e3ec17aee392a",
+    "examples/ece210/": "66fe9e73a5f0cfcc0a7627edb6e57e2a8d2f467a3f6f547655d4e76eae54e979",
+    "examples/ece313/": "28f4eb88d29a96c16fea19535f4057ef82ef57a0a3eeada614cd3a2a49af039b",
 }
-# Keep README captures outside both the course editions and the Pages inputs.
-PREVIEWS = "docs/previews/"
 PINNED_TREES = {
     **EDITIONS,
-    PREVIEWS: "4f32999fa3311bb1890a809149cfa58931cd8df16ce31e8d20c431f95a4f5aa6",
+    "docs/previews/": "26ace3f22cba92afa0c2b7c695d1ac6105472bef19ebbdf11346acb5cf62bf04",
 }
 PINNED_FILES = {
     "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",
@@ -84,7 +82,7 @@ def verify_editions(checks):
 
 
 def scan_text(name, content):
-    """High-signal checks only. A human must still review content and rights."""
+    """Flag possible secrets and private paths for review."""
     text = content.decode("utf-8")
     require(
         not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]", text),
@@ -116,8 +114,7 @@ def collect(root):
         course_asset = name.startswith(tuple(EDITIONS)) and source.suffix in {
             ".mp4", ".webp", ".woff2"
         }
-        preview = name.startswith(PREVIEWS) and source.suffix == ".webp"
-        if not (course_asset or preview or name in PINNED_FILES):
+        if not course_asset and name not in PINNED_FILES:
             scan_text(name, raw)
         if name.endswith(".md"):
             for link in re.findall(r"\[[^\]]*\]\(([^ )]+)\)", raw.decode()):
@@ -159,13 +156,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
-        "--source-zip", type=Path, help="Create a new source archive outside the tree"
+        "--source-zip", type=Path, help="Write a new ZIP outside the checkout"
     )
     group.add_argument(
-        "--verify", type=Path, help="Compare a source archive with the current allowlist"
+        "--verify", type=Path, help="Check a ZIP against approved files"
     )
     parser.add_argument(
-        "--strict", action="store_true", help="Reject unexpected local files as well"
+        "--strict", action="store_true", help="Reject unlisted files"
     )
     options = parser.parse_args()
     checks = collect(ROOT)

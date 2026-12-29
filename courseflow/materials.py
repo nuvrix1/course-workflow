@@ -1,4 +1,4 @@
-"""Private material inventory, bounded authoring packets, and source reconciliation."""
+"""Index private sources and trace them to lessons."""
 
 import re
 from collections import Counter
@@ -26,7 +26,7 @@ from .common import (
 
 
 class Prose(HTMLParser):
-    """Extract candidate teaching text without running scripts or following links."""
+    """Extract text without running scripts or following links."""
 
     omit = frozenset(
         {"script", "style", "template", "textarea", "select", "button", "noscript", "iframe", "svg"}
@@ -82,7 +82,7 @@ class Prose(HTMLParser):
 
 
 def office(path):
-    """Read normal body/slide text only. Exclude notes, revisions and embedded media."""
+    """Read only document bodies and slide text."""
     with ZipFile(path) as bundle:
         names = (
             ["word/document.xml"]
@@ -177,7 +177,7 @@ def chunks(text, size):
 
 
 def index(materials, workspace, size=3200):
-    """Cache text by content hash, keeping a distinct locator for each variant."""
+    """Cache text by hash, preserving each source location."""
     require(512 <= size <= 16000, "Use chunks between 512 and 16000 characters")
     separate(materials, workspace, PACKAGE.parent)
     require(materials.is_dir() and not materials.is_symlink(), "Choose a materials directory")
@@ -273,7 +273,7 @@ def index(materials, workspace, size=3200):
 
 
 def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
-    """Select relevant excerpts without sending a prompt to a model."""
+    """Select excerpts locally."""
     require(256 <= limit <= 10_000_000 and 1 <= count <= 1000, "Check packet bounds")
     require(
         destination.resolve().is_relative_to(workspace.resolve())
@@ -302,8 +302,7 @@ def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
     }
     for ref in ranked:
         refs = grouped[ref]
-        # One duplicated handout can have hundreds of independent source IDs.
-        # Keep the full locator set in the index and only a sample in ranked packets.
+        # Sample duplicate locations here. The index keeps them all.
         item = {"ids": refs, "text": search.verified(workspace, ref)}
         if not ids and len(refs) > 8:
             item.update(ids=refs[:8], additional_sources=len(refs) - 8)
@@ -334,7 +333,7 @@ def packet(workspace, destination, focus, *, ids=(), limit=16000, count=6):
 
 
 def review_signatures(course):
-    """Bind reviews to their givens and drawings, reading each figure file once per run."""
+    """Bind reviews to givens and drawings. Hash each figure once."""
     files = {}
 
     def figures(item):

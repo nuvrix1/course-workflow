@@ -1,57 +1,32 @@
 # Unit brief
 
-Copy this template into a private working directory. Replace the bracketed entries and keep the source map out of the learner edition.
+Keep this copy private.
 
-**Unit** [Stable ID and descriptive title]
+- **Unit** [Stable ID, title, edition and audience]
+- **Goal** [What can the learner do and justify unaided?]
+- **Scope** [Prerequisites, shared tasks and exclusions]
+- **Time** [Required viewing, optional examples and solving]
 
-**Outcome** [Given a new situation, what can the learner do and justify independently?]
+## Map sources
 
-**Scope** [Edition, prerequisites, conventions, shared activities and exclusions]
+| Source and variant | Permission and use | Destination ID | Key check or gap |
+|---|---|---|---|
+| [Page or figure] | [Reuse, adapt, create or omit] | [Activity and field] | [Evidence or conflict] |
 
-**Time** [Required viewing, optional examples, thinking and solving]
+## Plan backward
 
-## Evidence
+- **Practice** [New task, solution and second check or rubric]
+- **Help** [Optional example with different inputs]
+- **Checkpoint** [Changed condition, likely mistake and how to test it]
+- **Lesson** [Puzzle, prediction, demonstration and explanation]
 
-| Source location and variant | Key checked against | Use and rights | Destination and field ID | Missing evidence or conflict |
-|---|---|---|---|---|
-| [Item and figure] | [Matching conditions] | [Reuse, adapt, create or omit] | [Page, part and field] | [Check or assign review] |
+## Specify each slide and response
 
-**Reference path** [Explanation, immediate question, checkpoint and assigned task]
+- **Slide** [ID, title, visible evidence, spoken cue, caption break and pause]
+- **Response** [Field ID, accepted answers, feedback, hint link and solution]
 
-**Adaptation** [What the demonstration supplies and what the learner decides]
+## Record results
 
-## Work backward
-
-| Activity | Learner action | Evidence of understanding |
-|---|---|---|
-| Independent practice | [Unaided decision] | [Solution, independent check or rubric] |
-| Optional help | [Worked example and guided variation] | [Where help ends] |
-| Checkpoint | [Changed condition and prediction] | [Reason that rules out a plausible error] |
-| Lesson | [Puzzle, demonstration and short question] | [Idea the learner uses next] |
-
-## Plan the lesson
-
-| Slide ID and navigation title | Spoken explanation | Visible elements and description | Cue and caption break | Pause or decision |
-|---|---|---|---|---|
-| [Setup] | [Prerequisite] | [Known details] | [First change] | [Question] |
-| [Prediction] | [What changes?] | [Evidence available so far] | [End of prompt] | [Hold] |
-| [Reasoning] | [Why it follows] | [Earlier steps to retain] | [Trigger word] | [Check] |
-| [Result] | [Outcome] | [Completed demonstration] | [Reveal and caption] | [New case] |
-
-## Responses
-
-| Part and field | Input, variants and grading | Plausible error | Hint and return | Solution or rubric |
-|---|---|---|---|---|
-| [Stable ID] | [Check or self-review] | [Reasoning behind error] | [Passage and draft] | [Comparison criteria] |
-
-## Record the pilot
-
-| Check | Evidence, repair and retest |
-|---|---|
-| Source and destination coverage | [Mapped, missing, new and shared items] |
-| Navigation and playback | [Old link, focus, captions, transcript and seek] |
-| Readability | [Small and large viewports, zoom and print] |
-| Feedback and retry | [Right, wrong and untouched fields, previous attempt] |
-| Saved work | [Draft after a hint, concurrent edits and revision] |
-| Transfer | [Fresh case, unaided solution and observed difficulties] |
-| Delivery | [Build, entry point, rights, privacy and unverified claims] |
+- **Checks** [Coverage, links, focus, playback, print, retries and saved work]
+- **Learner trial** [Unaided attempt, difficulty, fix and retest]
+- **Delivery** [Build command, entry point, rights, privacy and remaining gaps]

@@ -1,28 +1,16 @@
-# Production guide
+# Pilot one unit
 
-## Pilot a complete route
+A machine accepts two tiles if their shapes match and their patterns differ.
 
-In this invented lesson, a machine accepts a pair of tiles if they have the same shape and different patterns.
+1. **Lesson.** Start with a striped circle and a dotted circle. Replace the second circle with a dotted square. Pause for a prediction. Which condition changed?
+2. **Checkpoint.** Would the machine accept two striped triangles? Ask why matching shapes alone are insufficient.
+3. **Practice.** Give a striped circle, a striped square and a dotted triangle. Change one feature to make exactly one valid pair. Ask the learner to check all three pairs.
 
-| Activity | Learner experience | Evidence |
-|---|---|---|
-| Lesson | Show a striped circle with a dotted circle. Change the second tile to a dotted square. Pause before showing what happens. | The learner identifies which condition changed. |
-| Checkpoint | Offer two striped triangles. Ask for a prediction and the reason. | A correct rejection mentions the matching patterns. A reason about shape alone fails to explain the result. |
-| Practice | Give three tiles with no valid pairs. Ask the learner to change a single feature to form exactly one valid pair and to justify the choice. | Check every possible pair after the change. Accept different constructions supported by a complete argument. |
+Changing the triangle to a circle works. Accept any solution that passes all three checks.
 
-Try a striped circle, a striped square and a dotted triangle in the last task. Change the triangle to a circle. The two circles now form the only valid pair. An optional hint might ask which features an accepted pair must share. A worked example should use different tiles.
+## Trace static pages
 
-After the pilot, try a second unit that changes the type of response or shares an assignment. If a method first appears in the solution, decide whether to teach it earlier. If the checkpoint duplicates the assigned task, change what the learner has to infer.
-
-## Map the inputs
-
-Create a separate output tree. Give each activity, problem, group of submitted fields and individual response its own stable identifier. Match keys to the actual inputs and figures even when numbering differs. Review the original source when text extraction loses a label or a sign. Keep a record of omitted, reconstructed, disputed and newly written items. Leave unresolved keys out of automatic grading.
-
-Build outline links, page titles, print views and transcript destinations from the same records. Treat lesson order and assignment membership as separate relationships. Count a shared set once, then list each contributing lesson. Keep term details and due dates configurable.
-
-## Trace a static unit
-
-The [tracer](../scripts/trace_unit.py) reads a local UTF-8 CSV and HTML. Place an outline such as `outline.csv` alongside the pages. Use the exact header and one row per page. Rows within a stage determine page order. Repeat the same page in another unit to represent shared practice. The final column is optional in content and required in the header.
+The [tracer](../scripts/trace_unit.py) requires `lxml` and reads HTML without running JavaScript. Save a UTF-8 `outline.csv` with one row per page in teaching order. Keep the `print` column even when empty. Repeat shared practice pages under each unit.
 
 ```csv
 unit,title,stage,page,print
@@ -31,14 +19,14 @@ tiles,Tile pairs,checkpoint,check.html,
 tiles,Tile pairs,practice,task.html,print.html
 ```
 
-Use these commands from the repository root with paths to your own files.
+Keep all files under the outline directory. Use paths relative to the CSV for pages and relative to each page for links. Run these commands from the repository root to list units and inspect one.
 
 ```sh
 python -B convert-course/scripts/trace_unit.py path/to/outline.csv
 python -B convert-course/scripts/trace_unit.py path/to/outline.csv tiles --details
 ```
 
-The first command lists units. The second prints the stages, slide titles, fields, teaching text, local review targets and caption paths. Remove `--details` to omit the teaching text and links. The tracer uses static markup and does not execute scripts. Adapt other formats to this structure before tracing.
+`--details` adds prompts, choices, review links and caption paths. Keep traces private. Visible text can contain personal details.
 
 ```html
 <section id="patterns" data-slide>
@@ -53,18 +41,13 @@ The first command lists units. The second prints the stages, slide titles, field
 </section>
 ```
 
-- Use sibling `data-slide` containers or one whole page. The first `h1` or `h2` inside gives the title. Mark optional slides with `data-practice`.
-- Give each `data-question` container a unique `id`. Mark graded fields with `data-kind` values such as `number` or `drawing`. Without those attributes, the tracer recognizes radio buttons, checkboxes, `data-numeric` and `data-written`. Use `question-prompt` for the question and `problem-base-question` for a shared stem.
-- Reference existing local files inside the directory containing the outline. Page and print paths are relative to the outline. Links inside a page are relative to that page. Check fragments separately. A paired print HTML page should use the same question IDs. Compare discrepancies by content before adapting a key.
-- Supply clean teaching pages. The tracer skips common form values, hidden markup and containers labeled `data-submission`, `data-feedback` or `data-solution`. Public-facing text can still contain private details. Treat generated traces as private working notes.
+- Use one page or sibling `data-slide` sections. The first `h1` or `h2` supplies the title. Mark optional slides with `data-practice`.
+- Give each `data-question` a unique ID. Reuse it in print to compare coverage. Verify link fragments and question content separately.
+- For multiple fields, mark each with `data-kind` such as `number` or `drawing`. Use the class `problem-base-question` for a shared prompt.
 
-## Align the explanation
+## Check caption timing
 
-Script the reasoning before recording. Speak conditions, units and grouped expressions as they appear. Establish what stays fixed, then reveal one change at a time. Keep earlier working in view while it is useful and clear it when the assumptions change. If two lines need comparison, reserve space for both. Pause between a genuine prediction and its answer, including in captions.
-
-Use authorized recordings. Listen to a difficult passage before batching. Recompute word timing after any speech or pause change. Check the explanation by ear and from the transcript independently. Update embedded caption copies when editing an external track.
-
-The [cue sheet](../scripts/cue_sheet.py) reads WebVTT. A time filter includes overlapping intervals. Times on the command line are in seconds.
+The [cue sheet](../scripts/cue_sheet.py) lists WebVTT captions overlapping a time range in seconds. Add a catalog to compare captions with scheduled reveals.
 
 ```sh
 python -B convert-course/scripts/cue_sheet.py path/to/tiles.vtt --start 1 --end 3
@@ -72,7 +55,7 @@ python -B convert-course/scripts/cue_sheet.py path/to/tiles.vtt --catalog path/t
 python -B convert-course/scripts/cue_sheet.py path/to/tiles.vtt --catalog path/to/boards.json --min-lead 1
 ```
 
-For a caption-only timeline, supply a file such as `tiles.vtt`.
+Save this as `tiles.vtt`.
 
 ```text
 WEBVTT
@@ -81,7 +64,7 @@ WEBVTT
 Compare the shapes. Compare the patterns.
 ```
 
-With `--catalog`, use a JSON object keyed by the caption filename without its extension. Each cue describes one passage. The zero-based `board_parts` and `board_words` arrays select a phrase and word per reveal. Use `board_line` for a single phrase trigger. Word positions use whitespace splitting, and the caption and script tokens must agree exactly.
+In `boards.json`, key each entry by the caption filename without its extension. Match script and caption words exactly, including punctuation. For each reveal, `board_parts` selects the line and `board_words` selects the word within it. Both count from zero and words split on whitespace.
 
 ```json
 {
@@ -95,7 +78,7 @@ With `--catalog`, use a JSON object keyed by the caption filename without its ex
 }
 ```
 
-Place `tiles.timing.json` beside the caption file. Supply one stage per cue. All timing fields below are in milliseconds from the beginning of the recording.
+Save `tiles.timing.json` beside `tiles.vtt`. Use one stage per cue and milliseconds from the start of the recording.
 
 ```json
 {
@@ -111,37 +94,11 @@ Place `tiles.timing.json` beside the caption file. Supply one stage per cue. All
 }
 ```
 
-Read a reveal's caption lead as its scheduled time minus the start time of the caption containing its trigger word. Here the second reveal has 2.4 seconds of advance text. The threshold filter lists second and later reveals within a passage that meet the chosen minimum. Inspect whether the early text gives away an answer. For a schedule without word times, omit `word_starts_ms` and the threshold filter.
+`--min-lead 1` requires word times and flags second or later reveals in each passage when the caption appears at least a second early. Here “patterns” appears 2.4 seconds early. Split the caption if it gives away the answer. Recheck playback after changing timing.
 
-Optional details include `retain` to keep one or two preceding boards, `slide_pair` for a pair within a cue and `diagram_ms` in each stage for diagram changes. Mark a term with `mark_words` on a cue, mapping its name to a phrase index, word index and duration in seconds. The timeline describes planned events. Verify motion, speech and readability in the final recording.
+## Before sharing
 
-## Check the learner experience
-
-### Navigation and media
-
-Use concise topic labels in the outline. Repeat the same title in the slide and player. Mark the current item for assistive technology and retain focus on return. Check an old link after renaming a slide. Cache progress by stable ID so a renamed slide resumes at the same position.
-
-Keep figures legible without distorting small images. Stack independent panels on narrow screens and retain shared scales. Label axes with quantities and applicable units throughout a reveal. Place a caption beside a scan if labels are missing. Check keyboard enlargement, focus restoration, narrow layouts and print.
-
-Supply captions, transcript links, playback speed and a native fallback. Test two-line captions with the controls visible. Verify seeking while paused and while playing. Switching clips should silence the previous one. Ensure annotations and thumbnails leave predictions unanswered.
-
-### Feedback and saved work
-
-Give each independent result a labeled control. Show units alongside numeric inputs and test equivalent forms, zero and tolerance boundaries. Support sketches or written arguments when a single answer would lose the reasoning. Provide comparison criteria when a reliable automatic check is unavailable.
-
-| Exercise | Expected behavior |
-|---|---|
-| Submit a mixture of correct, incorrect and blank answers. | Mark attempted fields independently. Keep the draft and hide the solution until success or a deliberate reveal. |
-| Follow a hint into an earlier lesson and return. | Restore the exact part, any sketch and unsubmitted work. |
-| Change an optional note, then a graded value. | Preserve the grade for the note edit and clear stale feedback on the graded edit. |
-| Retry, review the first submission and reload. | Show the right feedback for each attempt. Keep the latest draft. Reopening the result creates no attempt. |
-| Edit two tasks in separate isolated test tabs. | Preserve both drafts. Scope saved work to the correct course and edition. |
-| Split one response into multiple fields during a revision. | Preserve earlier work separately. Give changed meanings new keys without transferring the old score. |
-
-## Verify the delivery
-
-Reconcile requested source items with generated pages, then check the reverse mapping. Count distinct activities, questions, fields and grading methods. Follow each critical hint to a method already taught. Try a new case independently.
-
-Check links and anchors, media decoding, captions, fonts, print views and alternative text. Test the intended serving method in an isolated environment with disposable data. Check that saved work persists after restart and video seeking works. For offline delivery, verify a clean copy without outside network access.
-
-Use a reviewed list of distribution files. Exclude private inputs, identifiers, histories, grades, submissions, build logs and caches. Inspect HTML comments, embedded state, document properties, filenames and media metadata. Confirm permission for every included asset. Record the entry point, rebuild steps, tested behaviors, gaps and any dependencies supplied separately.
+- Check each source against the output and each answer against the problem. Count shared tasks once.
+- Test links, focus, zoom, print, seeking and captions with controls visible. Try an offline copy with networking disabled.
+- Check feedback on mixed attempts. A hint should return to the same field with the draft intact. Verify retries, saved work and earlier attempts after a reload.
+- Review distribution rights and inspect filenames, metadata, HTML comments and embedded data for private details.

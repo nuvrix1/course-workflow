@@ -1,17 +1,27 @@
 ---
 name: convert-course
-description: Convert teaching materials into a course website or review an existing course. Use for source mapping, lesson design, narrated slides, assessments, feedback, and revision checks.
+description: Build or review a course website from teaching materials. Map sources, design lessons and assessments, and check narration, feedback and revisions.
 ---
 
 # Convert a course
 
-Identify the task a learner should complete independently. Work backward to the decision the task requires and the experience that prepares the learner to make it.
+Start with one task the learner should solve unaided. For a review, trace the lesson, checkpoint and task, then report the difficulty and how to test a fix. For a build, test one unit before expanding it.
 
-## Work from a clean checkout
+## Plan the unit
 
-The conversion toolkit ships with a local compiler and a fictional course. In the full checkout, use the [ECE 210 walkthrough](../examples/README.md) as the primary example of a prediction, targeted feedback and an independent decision. Compare ECE 313 for a different subject. The editable projects in `examples/pilots` use the compiler. The complete offline courses in `examples/ece210` and `examples/ece313` have their own generators.
+Copy the [unit brief](assets/unit-brief.md) to a private directory. Confirm the edition, audience, permissions and output location. Map each source to a stable ID. Check figures and answer keys against the actual problem. Flag gaps and leave disputed answers ungraded.
 
-From the repository root run the following commands. In an installed environment the equivalent command is `courseflow`. If only this skill was copied, use the independent planning guide and inspection tools until the toolkit is available.
+1. **Practice.** Solve the task two ways or define a rubric. Offer optional help with different inputs.
+2. **Checkpoint.** Change one condition. Ask for a prediction and a reason that rules out a likely mistake.
+3. **Lesson.** Demonstrate the idea. Pause for a prediction, explain the result and test a boundary case.
+
+Teach in reverse order. Keep practice separate from official assessments.
+
+## Build or inspect
+
+With this skill alone, use the [guide](references/production.md) to trace static pages and compare captions with planned reveals.
+
+In a full checkout, try the starter in fresh directories from the repository root.
 
 ```sh
 python -B -m courseflow init ../project
@@ -20,37 +30,13 @@ python -B -m courseflow build ../project ../site
 python -B -m courseflow check ../site
 ```
 
-Replace the starter records with the authorized material. Read the format and production guides in the toolkit's docs directory as needed. Keep private source inventories, generated websites and readings outside the source tree. For an existing site, start with the review commands and avoid overwriting a supplied project.
+Replace the starter with authorized material. Follow the [production steps](../docs/production.md) for source indexing, rehearsal and narration. The [engineering pilots](../examples/README.md) use `courseflow`. The full offline editions have their own generators.
 
-Use `index` once per changed source set. Select a bounded `packet` for one decision. Keep stable slide and response IDs. Work on a single activity file, using `board` for regular calculations, `film` for special motion and `bank` for a spreadsheet of checked problems. Use the workbook template for live CSV inclusions. Build a silent rehearsal before using the local speech renderer. Check the result with `timeline`, `coverage` and the browser tests. Reuse the private cache between edits. Reserve model work for explanations, misconceptions, original problems and decisions a deterministic check cannot make.
+## Verify
 
-## Set the scope
+- Rehearse before recording. Check titles, units, captions, transcript and playback. Test keyboard navigation, zoom and narrow screens.
+- Submit correct, wrong and blank responses together. Follow a hint, return, retry and reload. Check drafts and earlier attempts.
+- Revise from a backup. Preserve links and IDs unless a response changes meaning. Retest shared templates and try a fresh problem unaided.
+- Distribute only approved files. Exclude private sources, account data, submissions, hidden identifiers and caches.
 
-- **Plan or review** a route through an existing course. Record the source, the decision to make, a concrete difficulty and a way to verify the proposed repair. Keep review work separate from edits.
-- **Build** one representative unit through a lesson, a checkpoint and independent practice. Test the pilot before applying its structure to the remaining requested units.
-- **Revise** from a restorable baseline. Inspect the preceding explanation, the reported issue and the next independent task. Keep existing links and saved work valid. Test other units that share any changed template.
-
-Identify the supplied edition, the intended audience, reusable material, output location and distribution rights. For an archive, preserve variants and record unknowns. For a study edition, identify new explanations, exercises and solutions. Keep practice separate from official assessment. Exclude account state, submissions, personal notes, captured sessions and hidden identifiers from any distribution.
-
-## Trace the sources
-
-Use the [unit brief](assets/unit-brief.md) to map source items to stable destination IDs. Match keys by content and conditions. Track shared work separately from lesson order. Verify prerequisites in the order a learner encounters them. Flag missing figures, inaccessible passages and unverified answers.
-
-If a teaching reference is available, follow one explanation through the question immediately after it and the independent problem that uses the same idea. Identify what the author demonstrates and what the learner must decide. Adapt that division of work to the target course. Use the [unit tracer](scripts/trace_unit.py) on compatible static pages. See the [guide](references/production.md) for a synthetic pilot and supported input formats.
-
-## Plan backward
-
-1. **Practice.** Solve the target problem independently and check the result a second way. Preserve its difficulty and the decisions the learner must make. Provide an optional worked example or guided case using different inputs. Fade guidance before the next independent attempt.
-2. **Checkpoint.** Change a single meaningful condition. Ask for a prediction and a reason. Pair a plausible wrong answer with the intended explanation. If the explanation also supports the wrong answer, refine the question.
-3. **Lesson.** Start with a concrete puzzle. Recall what learners already know. Ask them to make a prediction before revealing what changes. Explain the result and revisit the original puzzle. Test a boundary case.
-
-Teach in the reverse order, from lesson to checkpoint to practice. Keep optional help outside the required path.
-
-## Build and check
-
-- Give each slide a descriptive navigation title that distinguishes it from its neighbors without giving away the result. Link each unit to its outline and each hint back to the exact task. Check labels, browser history, keyboard focus, narrow layouts and zoom.
-- Keep the important conditions visible. Label scales and units from the first appearance of a plot. Match spoken words to changes in the diagram. Provide captions and a transcript. Use the [cue sheet](scripts/cue_sheet.py) to compare scheduled changes with caption timing. Verify the final recording separately.
-- Choose one input for each independent decision. Mark only attempted fields. Provide a rubric for drawings or explanations that need judgment. Keep draft work when opening a hint. Show the solution after success or on explicit request.
-- Try a correct, an incorrect and a blank field in one attempt. Correct the error, inspect the previous result and reload. Check that old answers stay separate from new tasks after a revision. Walk the next problem without hints.
-
-Deliver the entry point, build instructions, source coverage, assessment methods and remaining gaps. Report required viewing, optional examples and solving time separately. Distinguish file checks from observed playback, author review and learner trials.
+Report the entry point, rebuild steps, source coverage, grading and gaps. Separate automated checks from playback review and learner trials.

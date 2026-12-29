@@ -1,4 +1,4 @@
-"""Trace a unit from a local CSV outline and static HTML pages."""
+"""Trace a unit from a CSV outline and local HTML."""
 
 import argparse
 import csv
@@ -18,7 +18,7 @@ STAGES = ("lesson", "checkpoint", "practice")
 
 
 def local_path(root, path, *, base=None):
-    """Resolve a relative reference to a local file inside the outline directory."""
+    """Restrict links to files under the outline directory."""
     parsed = urlsplit(path)
     if (
         parsed.scheme or parsed.netloc or parsed.query or parsed.fragment
@@ -66,7 +66,7 @@ def read_page(path):
 
 
 def prose(node):
-    """Extract the teaching text without saved form values or duplicate math."""
+    """Skip form values and duplicate math."""
     node = deepcopy(node)
     for child in node.xpath(".//textarea|.//input|.//select|.//button|.//*[@contenteditable]"):
         child.drop_tree()
@@ -191,7 +191,7 @@ def trace(manifest, unit=None, *, details=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path, help="Path to the CSV outline")
+    parser.add_argument("manifest", type=Path, help="CSV outline")
     parser.add_argument("unit", nargs="?", help="Omit to list units")
     parser.add_argument("--details", action="store_true",
                         help="Include prompts, choices, caption paths and review links")

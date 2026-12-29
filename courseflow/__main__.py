@@ -1,4 +1,4 @@
-"""Run with python -m courseflow from a clean checkout."""
+"""Build and check offline courses."""
 
 import argparse
 import shutil
@@ -23,89 +23,85 @@ def directory(command, name):
 def options():
     parser = argparse.ArgumentParser(prog="courseflow", description=__doc__)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
-    actions = parser.add_subparsers(dest="action", required=True)
-    init = actions.add_parser("init", help="Copy an editable pilot into a fresh project")
+    actions = parser.add_subparsers(
+        dest="action", required=True, title="commands", metavar="COMMAND"
+    )
+    init = actions.add_parser("init", help="Start a project from a template")
     directory(init, "project")
     init.add_argument(
         "--template",
         choices=("starter", "demo", "workbook", *PILOTS),
         default="starter",
-        help="Choose a project to copy. The engineering pilots require a repository checkout.",
+        help="ECE templates require the repository checkout.",
     )
-    fetch = actions.add_parser("assets", help="Download pinned public speech and type assets")
+    fetch = actions.add_parser("assets", help="Download the voice and font")
     directory(fetch, "destination")
     fetch.add_argument("--only", choices=("voice", "font"))
-    for name, title in (("demo", "Build the fictional course"), ("build", "Build a local course")):
+    for name, title in (("demo", "Build the demo"), ("build", "Build a course")):
         run = actions.add_parser(name, help=title)
         if name == "build":
             directory(run, "project")
         directory(run, "destination")
         run.add_argument("--cache", type=Path, help="Private work directory")
         voice = run.add_mutually_exclusive_group()
-        voice.add_argument("--voice", type=Path, help="Use an installed public speech model")
-        voice.add_argument("--takes", type=Path, help="Reuse a complete local take pack")
-        run.add_argument("--font", type=Path, help="Use installed Nunito assets")
+        voice.add_argument("--voice", type=Path, help="Speech model directory")
+        voice.add_argument("--takes", type=Path, help="Reuse a narration ZIP")
+        run.add_argument("--font", type=Path, help="Nunito font directory")
+        run.add_argument("--strict", action="store_true", help="Fail on quality warnings")
         run.add_argument(
-            "--strict", action="store_true", help="Stop publication on quality warnings"
+            "--fresh", action="store_true", help="Rebuild pages and reuse cached speech"
         )
-        run.add_argument(
-            "--fresh", action="store_true", help="Regenerate pages, retaining the speech cache"
-        )
-    lint = actions.add_parser("lint", help="Validate content and review links")
+    lint = actions.add_parser("lint", help="Check lessons and links")
     directory(lint, "project")
-    check = actions.add_parser("check", help="Verify a generated site independently")
+    check = actions.add_parser("check", help="Verify a built site")
     directory(check, "site")
-    serve = actions.add_parser("serve", help="Serve only the generated files on loopback")
+    serve = actions.add_parser("serve", help="Serve the site locally")
     directory(serve, "site")
     serve.add_argument("--port", type=int, default=8000)
-    pack = actions.add_parser("pack", help="Create a deterministic ZIP of a verified site")
+    pack = actions.add_parser("pack", help="Verify and zip a site")
     directory(pack, "site")
     directory(pack, "archive")
-    takes = actions.add_parser("pack-takes", help="Export just the current synthetic readings")
+    takes = actions.add_parser("pack-takes", help="Export a narration ZIP")
     directory(takes, "cache")
     directory(takes, "archive")
-    takes.add_argument("--font", type=Path, help="Include pinned Nunito and its license")
-    ingest = actions.add_parser("index", help="Index private materials and cache their text")
+    takes.add_argument("--font", type=Path, help="Include Nunito and its license")
+    ingest = actions.add_parser("index", help="Index local sources")
     directory(ingest, "materials")
     directory(ingest, "workspace")
     ingest.add_argument("--size", type=int, default=3200)
-    packet = actions.add_parser("packet", help="Prepare a bounded private selection of excerpts")
+    packet = actions.add_parser("packet", help="Select source excerpts")
     directory(packet, "workspace")
     directory(packet, "destination")
     packet.add_argument("--focus", required=True)
     packet.add_argument("--ids", nargs="+", default=[])
     packet.add_argument("--bytes", type=int, default=16000)
     packet.add_argument("--count", type=int, default=6)
-    coverage = actions.add_parser("coverage", help="Reconcile sources, slides and checked keys")
+    coverage = actions.add_parser("coverage", help="Match sources to slides and answers")
     directory(coverage, "project")
     directory(coverage, "workspace")
     coverage.add_argument("--start", action="store_true")
-    bank = actions.add_parser("bank", help="Convert the exercise CSV template to an activity")
+    bank = actions.add_parser("bank", help="Convert exercise CSV to JSON")
     directory(bank, "source")
     directory(bank, "destination")
     bank.add_argument("--title", required=True)
     bank.add_argument("--minutes", type=int, default=0)
-    cost = actions.add_parser(
-        "budget", help="Measure input size and local reuse without model calls"
-    )
+    cost = actions.add_parser("budget", help="Measure input size and cache reuse")
     directory(cost, "project")
     cost.add_argument("--cache", type=Path)
-    route = actions.add_parser("route", help="Summarize a unit without opening its sources")
+    route = actions.add_parser("route", help="List units or inspect one")
     directory(route, "project")
     route.add_argument("unit", nargs="?")
     route.add_argument("--details", action="store_true")
-    timeline = actions.add_parser(
-        "timeline", help="Inspect speech, holds and reveals in a built clip"
-    )
+    timeline = actions.add_parser("timeline", help="Inspect speech, pauses and reveals")
     directory(timeline, "site")
     timeline.add_argument("activity")
     timeline.add_argument("slide")
     timeline.add_argument("--start", type=float, default=0)
     timeline.add_argument("--end", type=float)
-    costs = actions.add_parser("costs", help="Record or reserve external model usage locally")
+    costs = actions.add_parser("costs", help="Track external model usage")
     directory(costs, "ledger")
-    costs.add_argument("--target", type=int, help="Validation token target for this ledger")
-    costs.add_argument("--ceiling", type=int, help="Maximum validation tokens for reservations")
+    costs.add_argument("--target", type=int, help="Validation token target")
+    costs.add_argument("--ceiling", type=int, help="Validation token limit for reservations")
     costs.add_argument("--lane", choices=usage.LANES)
     costs.add_argument("--task")
     event = costs.add_mutually_exclusive_group()

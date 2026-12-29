@@ -1,4 +1,4 @@
-"""Repeatable synthetic load test. Never uses teaching sources or speech models."""
+"""Benchmark builds with synthetic lessons."""
 
 import argparse
 import json

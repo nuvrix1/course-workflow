@@ -1,8 +1,4 @@
-"""A small private, append-only cost ledger for optional authoring models.
-
-The toolkit never calls a language model. Record measured external usage or
-reserve a conservative upper bound before running a separate authoring tool.
-"""
+"""Track external model usage in a private append-only ledger."""
 
 import json
 from decimal import Decimal, InvalidOperation
@@ -115,7 +111,7 @@ def ledger(path, *, target=None, ceiling=None, event=None):
     path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with exclusive(path.with_suffix(".lock")):
         prior = read_events(path)
-        # Once chosen, limits travel with the log. Omitting a flag cannot reset them.
+        # Omitted flags preserve existing limits.
         limits = [e["limits"] for e in prior if isinstance(e, dict) and "limits" in e]
         if limits:
             saved = limits[0]

@@ -1,8 +1,4 @@
-"""Private per-passage term counts for choosing small authoring packets.
-
-Keep this disposable index next to the extracted material. A changed source
-invalidates only passages that gained or lost their last occurrence.
-"""
+"""Index each distinct passage once for local excerpt selection."""
 
 import re
 import sqlite3
