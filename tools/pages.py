@@ -11,10 +11,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from courseflow.assets import FONT_FILES
-from courseflow.build import compile_course
-from courseflow.checks import MANIFEST, check_site, inventory
-from courseflow.common import digest, file_hash, inside, require, save, separate, write_json
+from courseflow.common import digest, file_hash, inside, require, separate
 from tools import release
 
 COURSES = ("ece210", "ece313")
@@ -27,31 +24,14 @@ PREVIEWS = {
         "ECE 210 · Circuits and Signals. An RC low-pass filter reduces the amplitude of a "
         "sine wave and delays its peaks.",
     ),
-    "pilots/ece210": (
-        "Independently authored pilot for UIUC ECE 210. See why a meter changes a sensor "
-        "reading and how a voltage follower restores it.",
-        "ECE 210 pilot · Measuring a sensor. An ideal voltage follower delivers the sensor’s "
-        "full 2 V to a 10 kΩ meter.",
-    ),
     "ece313": (
         "Independently authored study guide for UIUC ECE 313. Explore random variables and "
         "distributions with interactive graphs, silent animations and practice problems.",
         "ECE 313 · Probability with Engineering Applications. The shaded right tail of a "
         "standard normal curve shows that the probability of exceeding 1 is about 0.159.",
     ),
-    "pilots/ece313": (
-        "Independently authored pilot for UIUC ECE 313. See how different lamp patterns "
-        "produce the same count and learn to combine their probabilities.",
-        "ECE 313 pilot · Probability at the display. The lamp patterns 01 and 10 both give "
-        "a count of one lit lamp.",
-    ),
 }
 REQUIRED = ("index.html", "LICENSE", "LICENSE-content.txt", "assets/nunito-OFL.txt")
-PILOT_STYLES = {
-    "assets/engineering.css",
-    "assets/engineering-player.css",
-    "assets/engineering-practice.css",
-}
 STATIC = re.compile(
     r"index\.html|LICENSE|LICENSE-content\.txt|pages/u[0-9]{2}\.html|"
     r"media/[a-zA-Z0-9_-]+\.(?:mp4|vtt)|assets/(?:[a-z]+\.(?:css|js)|"
@@ -68,8 +48,8 @@ def read_checked(checks, name):
     return data
 
 
-def preview_path(key):
-    return f"previews/{key.replace('/', '-')}.png"
+def preview_path(course):
+    return f"previews/{course}.png"
 
 
 def preview_index(data, key):
@@ -123,69 +103,8 @@ def copy_checked(checks, name, target, *, preview=None):
     return digest(data) if preview else checks[name]
 
 
-def pilot_font(checks, course):
-    # Reuse the reviewed edition's bytes under the names used by the player.
-    prefix = f"examples/{course}/"
-    require(prefix in release.EDITIONS, f"Missing edition pin for {course}")
-    font = {
-        "assets/nunito.woff2": read_checked(checks, prefix + "assets/nunito.woff2"),
-        "assets/OFL.txt": read_checked(checks, prefix + "assets/nunito-OFL.txt"),
-    }
-    require({name: digest(data) for name, data in font.items()} == FONT_FILES, "Unexpected font")
-    return font
-
-
-def pilot(checks, course, scratch, target):
-    # Isolate the compiler from any unlisted activity, table or figure in the checkout.
-    project = scratch / course
-    prefix = f"examples/pilots/{course}/"
-    for name in checks:
-        if name.startswith(prefix):
-            rel = name.removeprefix(prefix)
-            if rel == "course.json" or re.fullmatch(r"activities/[a-z0-9-]+\.json", rel):
-                copy_checked(checks, name, project / rel)
-
-    report = compile_course(
-        project,
-        target,
-        cache=scratch / f"{course}-cache",
-        font=pilot_font(checks, course),
-        strict=True,
-        fresh=True,
-    )
-    record = inventory(target)
-    require(record["id"] == f"{course}-pilot", "Unexpected pilot")
-    # Preserve every compiler hash except the verified index we are replacing.
-    index = inside(target, "index.html")
-    manifest = inside(target, MANIFEST)
-    for path in (index, manifest):
-        require(path.stat().st_nlink == 1, f"Hard link at {path.name}")
-    original = index.read_bytes()
-    require(digest(original) == record["files"]["index.html"], "Pilot index changed")
-    updated = preview_index(original, f"pilots/{course}")
-    save(index, updated)
-    record["files"]["index.html"] = digest(updated)
-    write_json(manifest, record)
-    require(inventory(target) == record, "Unexpected pilot manifest")
-    counts = check_site(target, checked=record)
-    require(report["voice"] == "silent" and not counts.get("voiced"), "Expected silent pilot")
-    files = {**record["files"], MANIFEST: file_hash(target / MANIFEST)}
-    require(files.get("LICENSE.txt") == checks["LICENSE"], "Missing or changed player license")
-    require(PILOT_STYLES <= files.keys(), "Missing engineering stylesheet")
-    require(FONT_FILES.items() <= files.items(), "Missing or changed pilot font or license")
-    for name, code in files.items():
-        if name == "assets/nunito.woff2":
-            continue  # The single reviewed binary was checked against the pin above.
-        require(not name.endswith((".wav", ".png", ".woff2")), f"Unexpected binary {name}")
-        if name.startswith("assets/") and name not in ("assets/units.js", "assets/OFL.txt"):
-            source = "courseflow/web/" + Path(name).name
-            require(checks.get(source) == code, f"Unreviewed player asset {name}")
-        release.scan_text(name, inside(target, name).read_bytes())
-    return files
-
-
 def verify(site, expected):
-    """Recount and hash the complete staged site, including both pilot manifests."""
+    """Check the exact set of published paths and file hashes."""
     require(site.is_dir() and not site.is_symlink(), "Expected an ordinary site directory")
     folders = {p.as_posix() for name in expected for p in Path(name).parents}
     actual = {}
@@ -220,16 +139,13 @@ def build(destination):
     checks = release.collect(ROOT)
     destination.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=destination.parent) as folder:
-        scratch = Path(folder)
-        site = scratch / "site"
+        site = Path(folder) / "site"
         expected = {name: copy_checked(checks, "pages/" + name, site / name) for name in LANDING}
         for course in COURSES:
             prefix = f"examples/{course}/"
             require(prefix in release.EDITIONS, f"Missing edition pin for {course}")
-            output = f"pilots/{course}"
-            for key in (course, output):
-                image = preview_path(key)
-                expected[image] = copy_checked(checks, "pages/" + image, site / image)
+            image = preview_path(course)
+            expected[image] = copy_checked(checks, "pages/" + image, site / image)
             for name in checks:
                 if name.startswith(prefix):
                     rel = name.removeprefix(prefix)
@@ -239,8 +155,6 @@ def build(destination):
                         expected[key] = copy_checked(checks, name, site / key, preview=preview)
             for required in REQUIRED:
                 require(f"{course}/{required}" in expected, f"Missing {required} for {course}")
-            files = pilot(checks, course, scratch, site / output)
-            expected.update({f"{output}/{name}": code for name, code in files.items()})
         result = verify(site, expected)
         new_target(destination)
         site.rename(destination)

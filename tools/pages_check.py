@@ -1,21 +1,25 @@
-"""Exercise the Pages build under its project URL in isolated browser contexts."""
+"""Exercise Pages and compare its courses with isolated local template builds."""
 
 import argparse
 import re
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from threading import Thread
 
+import pilot_check
 from browser_check import expect, session
+from browser_check import serving as serve_template
+from courseflow.build import compile_course
 from playwright.sync_api import expect as pw
 from playwright.sync_api import sync_playwright
 
 PREFIX = "/course-workflow/"
-PILOTS = {
-    "ece210": ("unit-loading", "ECE 210 · Measuring a sensor"),
-    "ece313": ("unit-readings", "ECE 313 · Probability at the display"),
+TEMPLATES = {
+    "ece210": ("unit-loading", "ECE 210 · Measuring a sensor", pilot_check.circuits),
+    "ece313": ("unit-readings", "ECE 313 · Probability at the display", pilot_check.probability),
 }
 ACTIVITIES = ["Prelecture", "Checkpoint", "Homework"]
 
@@ -48,6 +52,7 @@ def serving(site):
 
 
 def course_list(page):
+    pw(page.locator('a[href*="pilots/"]')).to_have_count(0)
     active = page.get_by_role("tab", name="Active Courses", exact=True)
     inactive = page.get_by_role("tab", name="Inactive Courses", exact=True)
     names = page.locator("tbody tr:visible th a")
@@ -343,26 +348,52 @@ def course_navigation(page, width, unit="u01", pilot_title=None):
     return layout
 
 
-def compare_courses(page, base, course, width):
-    def visit(href, *args):
-        page.locator(f'main tbody a[href="{href}"]').click()
-        pw(page).to_have_url(base + href)
-        social_preview(page, href)
-        layout = course_navigation(page, width, *args)
+@contextmanager
+def templates(browser, site):
+    """Keep template pages, caches and learner sessions separate from the public site."""
+    projects = Path(__file__).resolve().parents[1] / "examples" / "pilots"
+    with TemporaryDirectory() as tmp, ExitStack() as servers:
+        bases = {}
+        for course, (_, _, exercise) in TEMPLATES.items():
+            output = Path(tmp) / course
+            compile_course(projects / course, output, strict=True, font=site / course / "assets")
+            base = servers.enter_context(serve_template(output))
+            bases[course] = base
+            with session(browser, base) as context:
+                page = context.new_page()
+                page.goto(base)
+                exercise(page)
+        yield bases
+
+
+def compare_courses(page, base, course, size, template_base):
+    def measure_and_revisit(tab, *args):
+        url = tab.url
+        layout = course_navigation(tab, size[0], *args)
         # Revisit with the position saved by the preceding lesson.
-        page.goto(base + href)
-        pw(page.locator("#catalog")).to_be_visible()
-        check_no_continue(page)
-        page.goto(base)
+        tab.goto(url)
+        pw(tab.locator("#catalog")).to_be_visible()
+        check_no_continue(tab)
         return layout
 
-    full = visit(f"{course}/")
-    pilot = visit(f"pilots/{course}/", *PILOTS[course])
+    href = f"{course}/"
+    page.locator(f'main tbody a[href="{href}"]').click()
+    pw(page).to_have_url(base + href)
+    social_preview(page, href)
+    full = measure_and_revisit(page)
+    page.goto(base)
+
+    unit, title, _ = TEMPLATES[course]
+    with session(page.context.browser, template_base, size=size) as context:
+        template = context.new_page()
+        template.goto(template_base)
+        pw(template).to_have_title(f"Course outline · {title}")
+        pilot = measure_and_revisit(template, unit, title)
     for metric, expected in full.items():
         actual = pilot[metric]
         expect(
             abs(actual - expected) <= 4,
-            f"{course} at {width}px, {metric}: full {expected:.1f}px, pilot {actual:.1f}px",
+            f"{course} at {size[0]}px, {metric}: full {expected:.1f}px, template {actual:.1f}px",
         )
 
 
@@ -373,14 +404,12 @@ def social_preview(page, href=""):
 
     home = "https://nuvrix1.github.io/course-workflow/"
     image = "social-preview.png"
-    courses = tuple(PILOTS)
+    courses = tuple(TEMPLATES)
     if href:
-        path = href.rstrip("/")
-        image = f"previews/{path.replace('/', '-')}.png"
-        courses = (path.split("/")[-1],)
-        heading = page.get_by_role("heading", level=1).inner_text()
-        title = f"Course outline · {heading}" if href.startswith("pilots/") else heading
-        pw(page).to_have_title(title)
+        course = href.rstrip("/")
+        image = f"previews/{course}.png"
+        courses = (course,)
+        pw(page).to_have_title(page.get_by_role("heading", level=1).inner_text())
     description = meta("description") or ""
     labels = [f"ECE {course.removeprefix('ece')}" for course in courses]
     for phrase in ("Independently authored", "UIUC", *labels):
@@ -398,7 +427,7 @@ def social_preview(page, href=""):
         expect(meta(f"{prefix}:description") == description, "Mismatched description")
 
 
-def walk(browser, base, size):
+def walk(browser, base, size, template_bases):
     with session(browser, base, size=size) as context:
         page = context.new_page()
         page.goto(base)
@@ -409,8 +438,8 @@ def walk(browser, base, size):
         check_width(page)
         course_list(page)
         animation(page)
-        for course in PILOTS:
-            compare_courses(page, base, course, size[0])
+        for course, template_base in template_bases.items():
+            compare_courses(page, base, course, size, template_base)
         experiments(page, base)
         for section in ("offline", "authors"):
             page.locator(f'nav a[href="#{section}"]').click()
@@ -420,7 +449,9 @@ def walk(browser, base, size):
         )
         page.goto(base + "#follower")
         page.locator("#follower a").click()
-        pw(page.locator("#slide-sensor .film")).to_be_visible()
+        pw(page).to_have_url(base + "ece210/pages/u03.html#slide-5")
+        pw(page.locator("#slide-5 h2")).to_have_text("Op-amp voltage follower")
+        pw(page.locator("#slide-5 .film")).to_be_visible()
 
 
 def main():
@@ -433,8 +464,9 @@ def main():
         browser = driver.chromium.launch(headless=True)
         try:
             blocked_storage(browser, base)
-            for size in ((1280, 900), (390, 844), (320, 640)):
-                walk(browser, base, size)
+            with templates(browser, args.site) as template_bases:
+                for size in ((1280, 900), (390, 844), (320, 640)):
+                    walk(browser, base, size, template_bases)
         finally:
             browser.close()
 

@@ -25,7 +25,7 @@ These independent UIUC study guides have no university affiliation or endorsemen
 
 Lessons, exercises, illustrations, captions, video and lesson data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the contributors, link to the source and license, keep notices and state what changed. Retain software and font notices separately.
 
-The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) pilots describe their adaptations in `contentNotice`. The [social preview](../pages/social-preview.png) redraws the ECE 210 voltage follower. The [site previews](../pages/previews/) redraw the filter, meter, normal curve and lamp patterns under the same course credits and CC BY 4.0 terms.
+The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) templates describe their adaptations in `contentNotice`. The [social preview](../pages/social-preview.png) redraws the ECE 210 voltage follower. The [site previews](../pages/previews/) redraw the filter and normal curve under the same course credits and CC BY 4.0 terms.
 
 ## Optional resources
 

@@ -65,7 +65,7 @@ jobs:
               raise SystemExit("Checkout-only files in Python distribution")
           PY
 
-      - name: Check the installed CLI with the demo and both pilots
+      - name: Check the installed CLI with the demo and both ECE templates
         working-directory: ${{ runner.temp }}
         run: |
           python -m pip install --no-index --no-deps dist/*.whl
@@ -100,13 +100,12 @@ jobs:
             playwright==1.59.0 pyee==13.0.1 greenlet==3.5.0 typing-extensions==4.15.0
           python -m playwright install --with-deps --only-shell chromium
 
-      - name: Test the staged landing page, project URLs and both pilots
+      - name: Test the staged site and local ECE templates
         id: preview
         run: |
           site="$RUNNER_TEMP/preview"
           python tools/pages.py "$site" > "$RUNNER_TEMP/inventory.json"
           python tools/pages_check.py "$site"
-          python tools/pilot_check.py "$site/pilots/ece210" "$site/pilots/ece313"
           hash=$(jq -er '.site_sha256 | select(test("^[0-9a-f]{64}$"))' "$RUNNER_TEMP/inventory.json")
           echo "site_sha256=$hash" >> "$GITHUB_OUTPUT"
 

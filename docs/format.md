@@ -52,7 +52,7 @@ You can mix [CSV tables](spreadsheets.md) and JSON slides in one activity.
 
 Add `"layout": "engineering"` to `course.json` for the [ECE 210 layout](../examples/pilots/ece210/course.json). Omit it for the default layout. Use `studyNotice` below the outline and `disclaimer` in the footer. Both are optional.
 
-The pilots bundle Nunito. With an installed CLI, run the build from the repository root with `--font examples/ece210/assets` or `--font examples/ece313/assets` to include the font and its license.
+The engineering layout uses Nunito. With an installed CLI, run the build from the repository root with `--font examples/ece210/assets` or `--font examples/ece313/assets` to include the font and its license.
 
 ## A first board
 

@@ -30,7 +30,7 @@ python -B -m courseflow build ../project ../site
 python -B -m courseflow check ../site
 ```
 
-Replace the starter with authorized material. Follow the [production steps](../docs/production.md) for source indexing, rehearsal and narration. The [engineering pilots](../examples/README.md) use `courseflow`. The full offline editions have their own generators.
+Replace the starter with authorized material. Follow the [production steps](../docs/production.md) for source indexing, rehearsal and narration. The [engineering templates](../examples/README.md) use `courseflow`. The full offline editions have their own generators.
 
 ## Verify
 

@@ -16,8 +16,8 @@ from courseflow.output import archive
 
 # Tree pins cover relative paths and SHA-256 hashes.
 EDITIONS = {
-    "examples/ece210/": "66fe9e73a5f0cfcc0a7627edb6e57e2a8d2f467a3f6f547655d4e76eae54e979",
-    "examples/ece313/": "28f4eb88d29a96c16fea19535f4057ef82ef57a0a3eeada614cd3a2a49af039b",
+    "examples/ece210/": "367e19f75def587c09214e8a32bc498f3c30b4a903562db737e56cfc3038ad75",
+    "examples/ece313/": "f76e091d0e23e69eea65e47194595fe26aac107b668cf9c8e582dde9b654631b",
 }
 PINNED_TREES = {
     **EDITIONS,
@@ -26,9 +26,7 @@ PINNED_TREES = {
 PINNED_FILES = {
     "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",
     "pages/previews/ece210.png": "97ecd12981ea47fc6d6bef68980af1f4369f6062688551aa0af655bfbf5f259b",
-    "pages/previews/pilots-ece210.png": "086ff7778f7017d9c4ce69af3c876cdd6b22bfb33ac6e09ae5390006a914cb67",
     "pages/previews/ece313.png": "76c1b1d0de2f6dfc6c159d68501be79bd687c7a2db490a91abed804068ddadb5",
-    "pages/previews/pilots-ece313.png": "3c65d27a4e6cc0109168a114e19f541cbf7c8b2e2137484af59b88730d4435ea",
 }
 
 

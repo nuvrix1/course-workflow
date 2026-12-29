@@ -9,11 +9,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from courseflow.assets import FONT_FILES
-from courseflow.catalog import read_course
-from courseflow.checks import MANIFEST, check_site, inventory
-from courseflow.common import Problem, digest, file_hash, load, write_json
-from courseflow.html import outline
+from courseflow.common import Problem, digest, file_hash
 from tools import pages, release
 
 
@@ -40,6 +36,9 @@ class Pages(unittest.TestCase):
         names = re.findall(r'(?:name|property)="([^"]+)"', tags)
         self.assertEqual(len(names), len(set(names)))
         self.assertIn(f'property="og:url" content="{pages.HOME}{key}/"', tags)
+        image = f"{pages.HOME}previews/{key}.png"
+        self.assertIn(f'property="og:image" content="{image}"', tags)
+        self.assertIn(f'name="twitter:image" content="{image}"', tags)
         return digest(published)
 
     def test_static_site(self):
@@ -63,45 +62,15 @@ class Pages(unittest.TestCase):
                         ("pages/", "media/", "assets/")
                     ):
                         expected[f"{course}/{rel}"] = file_hash(root / name)
-            for name in (course, f"pilots-{course}"):
-                image = f"previews/{name}.png"
-                expected[image] = file_hash(root / "pages" / image)
+            image = f"previews/{course}.png"
+            expected[image] = file_hash(root / "pages" / image)
             original = (root / prefix / "index.html").read_bytes()
             expected[f"{course}/index.html"] = self.check_preview(course, original)
-            pilot = self.out / "pilots" / course
-            record = inventory(pilot)
-            self.assertEqual(record["id"], f"{course}-pilot")
-            project = read_course(root / "examples/pilots" / course)
-            original = outline(project, {}, font=True).encode("utf-8")
-            self.assertEqual(
-                record["files"]["index.html"], self.check_preview(f"pilots/{course}", original)
-            )
-            stats = check_site(pilot, checked=record)
-            self.assertGreater(stats["films"], 0)
-            self.assertEqual(stats["voiced"], 0)
-            self.assertTrue({"LICENSE.txt", "CREDITS.txt", "index.html"} <= set(record["files"]))
-            for name, source in (
-                ("assets/nunito.woff2", "assets/nunito.woff2"),
-                ("assets/OFL.txt", "assets/nunito-OFL.txt"),
-            ):
-                self.assertEqual(record["files"][name], FONT_FILES[name])
-                self.assertEqual((pilot / name).read_bytes(), (root / prefix / source).read_bytes())
-            self.assertIn("assets/OFL.txt", (pilot / "CREDITS.txt").read_text(encoding="utf-8"))
-            styles = ("engineering.css", "engineering-player.css", "engineering-practice.css")
-            for style in styles:
-                self.assertEqual(
-                    record["files"]["assets/" + style], file_hash(root / "courseflow/web" / style)
-                )
-            for name in (*record["files"], MANIFEST):
-                if name == "index.html" or name.startswith("pages/"):
-                    html = (pilot / name).read_text(encoding="utf-8")
-                    path = "assets/" if name == "index.html" else "../assets/"
-                    for asset in (*styles, "nunito.woff2"):
-                        self.assertIn(path + asset, html)
-                if name != "assets/nunito.woff2":
-                    self.assertNotIn(Path(name).suffix, (".wav", ".png", ".woff2"))
-                expected[f"pilots/{course}/{name}"] = file_hash(pilot / name)
 
+        self.assertFalse((self.out / "pilots").exists())
+        self.assertEqual(
+            {p.name for p in (self.out / "previews").iterdir()}, {"ece210.png", "ece313.png"}
+        )
         actual = {}
         for item in self.out.rglob("*"):
             self.assertFalse(item.is_symlink())
@@ -113,8 +82,12 @@ class Pages(unittest.TestCase):
 
     def test_social_preview_requires_reviewed_bytes(self):
         files = release.collect(pages.ROOT)
-        images = [name for name in files if name.startswith("pages/") and name.endswith(".png")]
-        self.assertEqual(len({files[name] for name in images}), 5)
+        images = {name for name in files if name.startswith("pages/") and name.endswith(".png")}
+        self.assertEqual(
+            images,
+            {"pages/social-preview.png", "pages/previews/ece210.png", "pages/previews/ece313.png"},
+        )
+        self.assertEqual(len({files[name] for name in images}), 3)
         for name in images:
             missing = {k: v for k, v in files.items() if k != name}
             for changed in ({**files, name: "0" * 64}, missing):
@@ -168,67 +141,37 @@ class Pages(unittest.TestCase):
                     pages.copy_checked(expected, "index.html", self.work / "copy")
                 item.unlink()
 
-    @staticmethod
-    def pilot_checks():
-        return {
-            name: file_hash(pages.ROOT / name)
-            for name in release.admitted(pages.ROOT)
-            if name.startswith(("examples/pilots/ece210/", "courseflow/web/"))
-            or name in {
-                "examples/ece210/assets/nunito.woff2",
-                "examples/ece210/assets/nunito-OFL.txt",
-                "LICENSE",
-            }
+    def test_build_without_authoring_templates(self):
+        root = self.work / "source"
+        files = [f"pages/{name}" for name in pages.LANDING]
+        for course in ("ece210", "ece313"):
+            files.append(f"pages/previews/{course}.png")
+            files.extend(f"examples/{course}/{name}" for name in pages.REQUIRED)
+        checks = {}
+        for name in files:
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((pages.ROOT / name).read_bytes())
+            checks[name] = file_hash(path)
+
+        with (
+            patch.object(pages, "ROOT", root),
+            patch.object(release, "collect", return_value=checks) as collect,
+        ):
+            result = pages.build(self.out)
+        collect.assert_called_once_with(root)
+        self.assertEqual(result["files"], len(files))
+        self.assertEqual(set(pages.PREVIEWS), {"ece210", "ece313"})
+
+    def test_changed_preview_aborts_publication(self):
+        checks = {
+            f"pages/{name}": file_hash(pages.ROOT / "pages" / name) for name in pages.LANDING
         }
-
-    def test_unlisted_pilot_dependency(self):
-        # The checkout has the lesson. The compiler must see only its reviewed subset.
-        checks = self.pilot_checks()
-        del checks["examples/pilots/ece210/activities/meter.json"]
-        with self.assertRaisesRegex(Problem, "Missing input activities/meter.json"):
-            pages.pilot(checks, "ece210", self.work, self.out)
-        self.assertFalse(self.out.exists())
-
-    def test_font_inputs_require_reviewed_bytes(self):
-        checks = self.pilot_checks()
-        folder = self.work / "examples/ece210/assets"
-        folder.mkdir(parents=True)
-        for path in ("nunito.woff2", "nunito-OFL.txt"):
-            source = pages.ROOT / "examples/ece210/assets" / path
-            (folder / path).write_bytes(source.read_bytes())
-        for name in ("nunito.woff2", "nunito-OFL.txt"):
-            source = "examples/ece210/assets/" + name
-            original = (folder / name).read_bytes()
-            (folder / name).write_bytes(b"edited")
-            with self.subTest(name=name), patch.object(pages, "ROOT", self.work):
-                with self.assertRaisesRegex(Problem, "Input changed"):
-                    pages.pilot_font(checks, "ece210")
-                with self.assertRaisesRegex(Problem, "Unexpected font"):
-                    pages.pilot_font({**checks, source: digest(b"edited")}, "ece210")
-            (folder / name).write_bytes(original)
-
-    def test_altered_pilot_assets_rejected_even_with_updated_manifest(self):
-        checks = self.pilot_checks()
-        compile_course = pages.compile_course
-
-        def altered(project, target, **options):
-            report = compile_course(project, target, **options)
-            asset = target / name
-            asset.write_bytes(asset.read_bytes() + b"edited")
-            record = load(target / MANIFEST)
-            record["files"][name] = file_hash(asset)
-            write_json(target / MANIFEST, record)
-            return report
-
-        with patch.object(pages, "compile_course", altered):
-            for name, failure in (
-                ("assets/nunito.woff2", "font or license"),
-                ("assets/OFL.txt", "font or license"),
-                ("assets/engineering.css", "Unreviewed player asset"),
-            ):
-                scratch = self.work / Path(name).name
-                with self.subTest(name=name), self.assertRaisesRegex(Problem, failure):
-                    pages.pilot(checks, "ece210", scratch, scratch / "site")
+        checks["pages/previews/ece210.png"] = digest(b"changed")
+        with patch.object(release, "collect", return_value=checks):
+            with self.assertRaisesRegex(Problem, "Input changed"):
+                pages.build(self.out)
+        self.assertFalse(any(self.work.iterdir()))
 
     def test_copies_only_reviewed_bytes(self):
         for checks in ({}, {"LICENSE": digest(b"changed")}):

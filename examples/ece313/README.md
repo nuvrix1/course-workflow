@@ -1,6 +1,6 @@
 # ECE 313 · Probability with Engineering Applications
 
-[Open the course](https://nuvrix1.github.io/course-workflow/ece313/) · [Try the lamp example](https://nuvrix1.github.io/course-workflow/pilots/ece313/)
+[Open the course](https://nuvrix1.github.io/course-workflow/ece313/)
 
 Independent study guide for UIUC ECE 313. No university affiliation or endorsement.
 
@@ -25,7 +25,7 @@ For consistent storage across pages, run `python3 -B serve.py` in `examples/ece3
 
 ## Edit a lesson
 
-For a small first edit, follow the [examples guide](../README.md) with the [lamp pilot](../pilots/ece313/). The full course has its own builder. Copy `examples/ece313/` outside the checkout and work in that copy.
+Copy `examples/ece313/` outside the checkout and work in that copy.
 
 - Edit lesson order and notes in [notes.json](source/notes.json), practice in [exercises.json](source/exercises.json) and homework challenges in [challenges.json](source/challenges.json).
 - Number choices from zero. Reviews like `01.spaces.4` link to the fourth passage of the clip. Set an absolute tolerance for each numeric answer.

@@ -1,6 +1,6 @@
 # ECE 210 · Circuits and Signals
 
-[Open the course](https://nuvrix1.github.io/course-workflow/ece210/) · [Try the sensor example](https://nuvrix1.github.io/course-workflow/pilots/ece210/)
+[Open the course](https://nuvrix1.github.io/course-workflow/ece210/)
 
 Independent study guide for UIUC ECE 210. No university affiliation or endorsement.
 
@@ -24,7 +24,7 @@ For consistent storage across pages, run `python3 -B serve.py` in `examples/ece2
 
 ## Edit a lesson
 
-For a small first edit, follow the [examples guide](../README.md) with the [sensor pilot](../pilots/ece210/). The full course has its own builder. Copy `examples/ece210/` outside the checkout and work in that copy.
+Copy `examples/ece210/` outside the checkout and work in that copy.
 
 - Edit lessons and questions in [units.json](source/units.json) and formulas in [equations.json](source/equations.json).
 - Number choices from zero. Numeric `tolerance` defaults to the larger of 0.001 and 0.5% of the target magnitude.

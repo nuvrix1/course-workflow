@@ -1,10 +1,10 @@
 # Edit a lesson
 
-A pilot is a short, editable course. Try the [ECE 210 sensor](https://nuvrix1.github.io/course-workflow/pilots/ece210/) or [ECE 313 lamps](https://nuvrix1.github.io/course-workflow/pilots/ece313/). The full [ECE 210](ece210/README.md) and [ECE 313](ece313/README.md) courses have separate build instructions.
+These templates let you practice editing without changing the full [ECE 210](ece210/README.md) and [ECE 313](ece313/README.md) courses.
 
-## Build the pilot
+## Build the sensor lesson
 
-Use Python 3.10+ with SQLite from the [repository root](../README.md). If you already built the sensor pilot, skip to the edit.
+Use Python 3.10+ with SQLite from the [repository root](../README.md). If you built this lesson from the README, skip to [changing the hint](#change-the-hint).
 
 ```sh
 python -B -m courseflow init ../meter-lab --template ece210

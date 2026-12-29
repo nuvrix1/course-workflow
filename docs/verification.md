@@ -47,12 +47,11 @@ Try a wrong answer, follow a timed hint, then reload and check the draft. Test k
 
 ## Preview and deploy the study site
 
-Use a new output directory and the [browser setup](#exercise-the-browser) above.
+Use a new output directory and the [browser setup](#exercise-the-browser) above. The browser check builds the two editable templates in a temporary folder outside the public site.
 
 ```sh
 python -B tools/pages.py ../study-site
 python -B tools/pages_check.py ../study-site
-python -B tools/pilot_check.py ../study-site/pilots/ece210 ../study-site/pilots/ece313
 ```
 
 Pushes and manual runs on `main` in `nuvrix1/course-workflow` trigger [deployment](../.github/workflows/checks.yml). Both test jobs must pass and a fresh build must match the tested site digest. Pull requests and forks only run checks.

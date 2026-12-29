@@ -78,8 +78,7 @@
   render();
 })();
 
-// A short, silent adaptation of the pilot. Resolve every frame from the playhead
-// so the feedback loop always closes before the load is connected.
+// Derive each frame from the playhead so feedback closes before the load connects.
 (() => {
   const panel = document.getElementById('follower');
   const find = selector => panel.querySelector(selector);
