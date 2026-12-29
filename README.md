@@ -3,7 +3,7 @@
 
 Study circuits and probability in your browser or build an offline course with Python.
 
-**[ECE 210](https://nuvrix1.github.io/course-workflow/ece210/)** · [Voltage follower](https://nuvrix1.github.io/course-workflow/#follower) · [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece210-course.zip)<br>
+**[ECE 210](https://nuvrix1.github.io/course-workflow/ece210/)** · [Voltage follower](https://nuvrix1.github.io/course-workflow/ece210/pages/u03.html#slide-5) · [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece210-course.zip)<br>
 **[ECE 313](https://nuvrix1.github.io/course-workflow/ece313/)** · [Normal curve](https://nuvrix1.github.io/course-workflow/ece313/pages/u06.html#topic-7) · [ZIP](https://github.com/nuvrix1/course-workflow/releases/download/v1.2.0/ece313-course.zip)
 
 To study offline, unzip the course and open `index.html`. Your browser saves your work locally.

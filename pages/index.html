@@ -41,7 +41,6 @@
               <th scope="col">Course Name</th>
               <th scope="col">Units</th>
               <th scope="col">Questions</th>
-              <th scope="col">Experiment</th>
               <th scope="col" hidden>Action</th>
             </tr>
           </thead>
@@ -50,14 +49,12 @@
               <th scope="row"><a href="ece210/">ECE 210</a><small>Circuits and Signals</small></th>
               <td data-label="Units">14</td>
               <td data-label="Questions">196</td>
-              <td data-label="Experiment"><a href="ece210/pages/u14.html#topic-3">Feedback gain</a></td>
               <td data-label="Action" hidden><button type="button"></button></td>
             </tr>
             <tr>
               <th scope="row"><a href="ece313/">ECE 313</a><small>Probability with Engineering Applications</small></th>
               <td data-label="Units">11</td>
               <td data-label="Questions">316</td>
-              <td data-label="Experiment"><a href="ece313/pages/u06.html#topic-7">Normal curve</a></td>
               <td data-label="Action" hidden><button type="button"></button></td>
             </tr>
           </tbody>
@@ -68,61 +65,11 @@
       </div>
     </div>
     <nav aria-label="Resources">
-      <a href="#follower">Voltage follower demo</a>
       <a href="#offline">Study offline</a>
       <a href="#authors">Build a course</a>
       <a href="https://github.com/nuvrix1/course-workflow">GitHub</a>
     </nav>
     <div class="resources">
-      <figure id="follower" tabindex="-1" aria-labelledby="demo-title" data-stage="buffer">
-        <figcaption><span id="demo-title">Voltage follower</span><a href="ece210/pages/u03.html#slide-5">Open lesson <span aria-hidden="true">→</span></a></figcaption>
-        <div class="board">
-          <svg viewBox="0 0 600 270" role="img" aria-labelledby="diagram-title diagram-desc">
-            <title id="diagram-title">A 2 V sensor with a 10 kΩ internal resistance and a 10 kΩ meter</title>
-            <desc id="diagram-desc">A direct connection makes a voltage divider and the meter reads 1 V. An ideal voltage follower draws no input current and drives the meter at 2 V.</desc>
-            <g class="wires">
-              <path d="M83 117V65h39l6-10 12 20 12-20 12 20 12-20 12 20 6-10h44"/>
-              <circle cx="83" cy="143" r="26"/>
-              <path d="M76 133h14m-7-7v14m-7 13h14M83 169v60h401M83 229v12m-15 0h30m-25 6h20m-15 6h10"/>
-              <circle class="node" cx="238" cy="65" r="4"/>
-              <path class="direct load" d="M238 65H484"/>
-              <g class="buffer">
-                <path d="M238 65h49"/>
-                <path class="amp" d="M287 27v144l131-72z"/>
-                <path d="M299 65h15m-7.5-7.5v15M299 133h15"/>
-                <path class="feedback" pathLength="1" d="M418 99h21v96H261v-62h26"/>
-                <circle class="node junction" cx="439" cy="99" r="4"/>
-                <path class="output load" pathLength="1" d="M439 99V65h45"/>
-              </g>
-              <g class="meter load">
-                <path d="M484 65v40l-10 6 20 12-20 12 20 12-20 12 20 12-10 6v52"/>
-                <circle class="node" cx="484" cy="65" r="4"/>
-              </g>
-            </g>
-            <g class="labels">
-              <text x="65" y="39" text-anchor="middle">Sensor</text>
-              <text x="161" y="39" text-anchor="middle">10 kΩ</text>
-              <text x="28" y="149" text-anchor="middle">2 V</text>
-              <g class="meter">
-                <text x="500" y="39" text-anchor="middle">Meter</text>
-                <text x="513" y="135">10 kΩ</text>
-                <text x="513" y="164" class="reading">2 V</text>
-              </g>
-            </g>
-          </svg>
-          <p id="caption">How does a voltage follower restore the 2 V reading?</p>
-        </div>
-        <div class="transport" hidden>
-          <button type="button" class="play" aria-label="Play voltage follower animation">
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5v15l13-7.5z"/></svg>
-          </button>
-          <input aria-label="Animation time" type="range" min="0" max="20" value="0" step="0.1">
-          <span class="time"><span id="elapsed">0:00</span> / 0:20</span>
-          <button type="button" class="replay" aria-label="Replay voltage follower animation">
-            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg>
-          </button>
-        </div>
-      </figure>
       <section tabindex="-1" id="offline" aria-labelledby="download">
         <h2 id="download">Study offline</h2>
         <p>Extract the ZIP and open <code>course-workflow-main</code>, then <code>examples</code>. Choose <code>ece210</code> or <code>ece313</code> and open <code>index.html</code> in your browser.</p>
@@ -140,7 +87,7 @@
     <p>Other sites on this GitHub Pages domain can access the same browser storage, so leave personal details out of your notes.</p>
     <details>
       <summary>Credits and licenses</summary>
-      <p><a href="ece210/">Circuits and Signals</a> by Circuits and Signals contributors and <a href="ece313/">Probability with Engineering Applications</a> by Engineering Probability contributors. The voltage follower animation adapts the sensor circuit from <a href="ece210/pages/u03.html#slide-5">ECE 210, Unit 3</a>. Teaching materials and adaptations use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+      <p><a href="ece210/">Circuits and Signals</a> by Circuits and Signals contributors and <a href="ece313/">Probability with Engineering Applications</a> by Engineering Probability contributors. Teaching materials and adaptations use <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
       <p>Original software uses the <a href="https://github.com/nuvrix1/course-workflow/blob/main/LICENSE">MIT License</a>. Nunito by the Nunito Project Authors uses the <a href="ece210/assets/nunito-OFL.txt">SIL Open Font License 1.1</a>. See the <a href="https://github.com/nuvrix1/course-workflow/blob/main/docs/rights.md">reuse guide</a> for details.</p>
     </details>
   </footer>

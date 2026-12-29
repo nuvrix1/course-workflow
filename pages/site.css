@@ -13,7 +13,7 @@
 }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
-body, p, h1, h2, figure { margin: 0 }
+body, p, h1, h2 { margin: 0 }
 body { min-height: 100vh; display: flex; flex-direction: column }
 .wrap { width: 100%; margin-inline: auto; padding-inline: 12px }
 @media (min-width: 576px) { .wrap { max-width: 540px } }
@@ -24,7 +24,7 @@ body { min-height: 100vh; display: flex; flex-direction: column }
 a, button { color: var(--link); text-decoration: none }
 button { padding: 0; background: none; border: 0; font: inherit }
 a:hover, td button:hover, summary:hover { text-decoration: underline }
-button, input, summary { cursor: pointer }
+button, summary { cursor: pointer }
 :focus-visible { outline: 2px solid #0264ca; outline-offset: 2px }
 [tabindex="-1"]:focus { outline: none }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
@@ -87,74 +87,12 @@ footer details p { margin-top: 8px }
   table { display: block; margin: 0 }
   thead { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
   tbody { display: grid; gap: 12px }
-  tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding-bottom: 6px }
+  tbody tr { display: grid; grid-template-columns: 1fr 1fr auto; padding-bottom: 6px }
   th:first-child { width: auto; grid-column: 1/-1; background: #555; color: white }
   tbody th a { display: inline-block; font-weight: 700; color: white; text-decoration: underline }
   small { font-size: 12px; color: white }
   td { padding: 6px 8px; text-align: left }
   td::before { content: attr(data-label); display: block; font-size: 12px; color: #555 }
   td button { margin: -5px 0; padding: 5px 0 }
-  nav { display: grid; grid-template-columns: auto 1fr; gap: 12px 18px; font-size: 14px }
-}
-
-figcaption, .transport { display: flex; align-items: center }
-figure {
-  --aqua: #65ead5;
-  --gold: #ffd569;
-  border-radius: 18px;
-  background: #101e37;
-  color: white;
-  box-shadow: 0 20px 45px -26px #1a326591;
-  overflow: hidden;
-}
-figure :focus-visible { outline-color: var(--gold); outline-offset: 2px }
-figcaption { padding: 17px 5%; justify-content: space-between; font-size: 1.1rem; letter-spacing: -.02em; font-weight: 800 }
-figcaption a { color: #c0d8ff; font-size: .85rem; font-weight: 700; letter-spacing: 0 }
-figcaption a span { margin-left: 3px }
-.board {
-  border-block: 1px solid #344761;
-  background-color: #142848;
-  background-image: linear-gradient(#7297cc18 1px,transparent 1px),linear-gradient(90deg,#7297cc18 1px,transparent 1px);
-  background-position: center;
-  background-size: 24px 24px;
-}
-.board svg { display: block; width: 98%; margin: 1.5% auto 0 }
-.wires { fill: none; stroke: #f5f8ff; stroke-width: 2.9; stroke-linejoin: round; stroke-linecap: round }
-.node { fill: #f5f8ff; stroke: none }
-.amp { stroke: var(--aqua); fill: #1d495a }
-.feedback { stroke: var(--aqua) }
-.junction { fill: var(--aqua) }
-.load { stroke: var(--gold) }
-.load .node, .labels .reading { fill: var(--gold) }
-.labels { fill: #fff; font-weight: 700; font-size: 20px }
-.labels .reading { font-weight: 900; font-size: 24px }
-figure:not([data-stage=direct]) .direct, figure[data-stage=direct] .buffer,
-figure[data-stage=input] .meter, figure[data-stage=input] .feedback, figure[data-stage=input] .junction,
-figure[data-stage=feedback] .meter, figure:not([data-stage=buffer]) .output { visibility: hidden }
-#caption {
-  display: grid;
-  place-items: center;
-  min-height: 3.7em;
-  padding: 3px 15px 12px;
-  font-size: clamp(.9rem, 1.3vw, 1.08rem);
-  text-align: center;
-  text-wrap: balance;
-  line-height: 1.35;
-  font-weight: 650;
-}
-.transport { gap: 16px; padding: 12px 4%; color: #c1d0ec; font: 14px/1.4 ui-monospace,"Liberation Mono",monospace }
-.transport button { border: none; width: 40px; height: 40px; background: none; color: inherit; display: grid; place-items: center; flex-shrink: 0 }
-.transport .play { fill: #102341; background: white; border-radius: 50% }
-.play:hover { background: var(--aqua) }
-.replay:hover { color: white }
-.transport input { flex: 1; margin: 0; min-width: 30px; width: 100%; height: 35px; accent-color: var(--aqua) }
-.time { white-space: nowrap }
-#elapsed { color: white }
-@media (max-width: 650px) {
-  figure { border-radius: 12px }
-  figcaption { padding-block: 12px; font-size: .98rem }
-  .labels { font-size: 23px }
-  .transport { gap: 8px; font-size: 12px; padding: 8px 3% }
-  .transport button { width: 36px; height: 36px }
-  #caption { min-height: 5em }
+  nav { font-size: 14px }
 }

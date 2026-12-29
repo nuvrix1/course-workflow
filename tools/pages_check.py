@@ -52,7 +52,9 @@ def serving(site):
 
 
 def course_list(page):
-    pw(page.locator('a[href*="pilots/"]')).to_have_count(0)
+    pw(page.locator("thead th")).to_have_text(["Course Name", "Units", "Questions", "Action"])
+    pw(page.locator("tbody a")).to_have_text(["ECE 210", "ECE 313"])
+    pw(page.locator("main nav a")).to_have_text(["Study offline", "Build a course", "GitHub"])
     active = page.get_by_role("tab", name="Active Courses", exact=True)
     inactive = page.get_by_role("tab", name="Inactive Courses", exact=True)
     names = page.locator("tbody tr:visible th a")
@@ -92,35 +94,6 @@ def blocked_storage(browser, base):
         pw(page.locator("#catalog")).to_be_visible()
 
 
-def animation(page):
-    page.locator('nav a[href="#follower"]').click()
-    check_width(page)
-    panel = page.locator("#follower")
-    toggle = panel.locator(".play")
-    slider = panel.get_by_role("slider")
-    toggle.click()
-    pw(slider).not_to_have_value("0")
-    toggle.click()
-    pw(toggle).to_have_attribute("aria-label", "Play voltage follower animation")
-
-    def seek(t):
-        slider.evaluate("(s,t) => { s.value=t; s.dispatchEvent(new Event('input')); }", t)
-
-    seek(6)
-    pw(panel.locator(".reading")).to_have_text("1 V")
-    pw(panel.locator(".direct")).to_have_css("visibility", "visible")
-    seek(14)
-    pw(panel.locator(".feedback")).to_be_visible()
-    pw(panel.locator(".output")).to_be_hidden()
-    seek(20)
-    pw(panel.locator(".reading")).to_have_text("2 V")
-    pw(panel.locator(".output")).to_be_visible()
-    pw(panel.locator("#caption")).to_contain_text("0.2 mA")
-    panel.locator(".replay").click()
-    pw(panel).to_have_attribute("data-stage", "direct")
-    toggle.click()
-
-
 def check_width(page):
     page.evaluate("document.fonts.ready")
     expect(
@@ -129,20 +102,21 @@ def check_width(page):
     )
 
 
-def experiments(page, base):
+def course_links(page, base):
+    page.goto(base + "ece210/pages/u03.html#slide-5")
+    pw(page.locator("#slide-5 h2")).to_have_text("Op-amp voltage follower")
+    pw(page.locator("#slide-5 .film")).to_be_visible()
     for link, topic in (
         ("ece210/pages/u14.html#topic-3", "#topic-3"),
         ("ece313/pages/u06.html#topic-7", "#topic-7"),
     ):
-        page.locator(f'main a[href="{link}"]').click()
-        pw(page).to_have_url(base + link)
+        page.goto(base + link)
         slider = page.locator(topic).get_by_role("slider")
         pw(slider).to_be_visible()
         initial = slider.input_value()
         slider.press("ArrowRight")
         pw(slider).not_to_have_value(initial)
         check_width(page)
-        page.goto(base)
 
 
 def assignment_menu(page, pilot):
@@ -437,21 +411,15 @@ def walk(browser, base, size, template_bases):
         check_no_continue(page)
         check_width(page)
         course_list(page)
-        animation(page)
         for course, template_base in template_bases.items():
             compare_courses(page, base, course, size, template_base)
-        experiments(page, base)
         for section in ("offline", "authors"):
             page.locator(f'nav a[href="#{section}"]').click()
             pw(page.locator(f"#{section} a")).to_be_in_viewport()
         pw(page.locator("#offline a")).to_have_attribute(
             "href", "https://github.com/nuvrix1/course-workflow/archive/refs/heads/main.zip"
         )
-        page.goto(base + "#follower")
-        page.locator("#follower a").click()
-        pw(page).to_have_url(base + "ece210/pages/u03.html#slide-5")
-        pw(page.locator("#slide-5 h2")).to_have_text("Op-amp voltage follower")
-        pw(page.locator("#slide-5 .film")).to_be_visible()
+        course_links(page, base)
 
 
 def main():
