@@ -1,0 +1,488 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-decomposition",
+      "title": "Splitting off a generalized eigenspace",
+      "body": [
+        "Let \\(T\\) act on a complex space of dimension \\(n>0\\). Fix an eigenvalue \\(\\lambda\\) and put \\(A=T-\\lambda I\\). The generalized eigenspace \\(G=\\ker A^n\\) has an invariant complement \\(W=\\operatorname{range}A^n\\). All other generalized eigenspaces lie in \\(W\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-decomposition",
+          "prompt": "If \\(x=A^ny\\) lies in \\(G\\), what lets you infer \\(x=0\\) from \\(A^{2n}y=0\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Every shifted operator is nilpotent.",
+                "b": "The kernels of the powers have stabilized by exponent \\(n\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "On an eigenvector belonging to \\(\\mu\\ne\\lambda\\), the shift acts by the nonzero scalar \\(\\mu-\\lambda\\)."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-decomposition/step-4",
+              "label": "Splitting the space by generalized eigenspaces"
+            }
+          ],
+          "solution": "Thus \\(y\\in\\ker A^n\\). Apply the definition of \\(x\\).\n\nThe kernels of successive powers increase. Equality at one stage persists by taking preimages under \\(A\\), so in dimension \\(n\\) they stabilize by \\(n\\). Thus \\(\\ker A^{2n}=\\ker A^n\\).\n\nFor \\(x=A^ny\\in G\\) we get \\(A^{2n}y=0\\), hence \\(A^ny=0\\). The intersection is zero. Rank–nullity for \\(A^n\\) now gives \\(V=G\\oplus W\\).\n\nBoth summands are invariant under \\(T\\) because \\(T\\) commutes with \\(A^n\\). On \\(G\\), the map \\(T-\\mu I=A+(\\lambda-\\mu)I\\) is injective for \\(\\mu\\ne\\lambda\\). Indeed, a kernel vector would satisfy \\(Av=(\\mu-\\lambda)v\\) and \\(A^nv=0\\), forcing \\(v=0\\).\n\nIf \\((T-\\mu I)^n(g+w)=0\\) with \\(g\\in G,\\ w\\in W\\), invariance and directness make both images zero separately. Injectivity on \\(G\\) gives \\(g=0\\). Thus every such generalized eigenvector lies in \\(W\\).\n\nToo small a power can spoil directness. For \\(T(x,y)=(y,0)\\) and \\(\\lambda=0\\), both \\(\\ker T\\) and \\(\\operatorname{range}T\\) are the horizontal axis, whereas \\(T^2=0\\) gives the desired splitting."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-blocks",
+      "title": "Recovering Jordan block counts from nullities",
+      "body": [
+        "For a matrix in Jordan form fix \\(\\lambda\\) and put \\(d_j=\\dim\\ker(T-\\lambda I)^j\\), including \\(d_0=0\\). The difference \\(d_j-d_{j-1}\\) counts the blocks at \\(\\lambda\\) of size at least \\(j\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-blocks",
+          "prompt": "For a single chain of length \\(s\\) at \\(\\lambda\\), how many chain vectors are killed by the \\(j\\)th power of the shift?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(\\min(j,s)\\)",
+                "b": "\\(s-j\\) for every \\(j\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "For \\(j=1\\) this counts remaining nonzero images. Try \\(j=s\\) and distinguish kernel dimension from rank."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-blocks/step-7",
+              "label": "Algebraic and geometric multiplicities by block"
+            }
+          ],
+          "solution": "Each application moves down one link. After the whole chain has been killed its contribution stops growing.\n\nOn a size \\(s\\) block at \\(\\lambda\\), the shift kills the first basis vector and sends each later one to its predecessor. Its \\(j\\)th power kills the first \\(\\min(j,s)\\) basis vectors and maps the rest to distinct basis vectors.\n\nOn a block at a different eigenvalue the shift is triangular with nonzero diagonal, hence invertible. It contributes zero to the kernel of every power.\n\nAdding block contributions gives \\(d_j=\\sum_s\\min(j,s)\\), with one summand per block at \\(\\lambda\\). Subtract the corresponding expression at \\(j-1\\). A block contributes one precisely when \\(s\\ge j\\).\n\nConsequently \\((d_j-d_{j-1})-(d_{j+1}-d_j)\\) counts blocks of size exactly \\(j\\).\n\nKnowing only \\(d_1\\) and the total multiplicity can leave the sizes ambiguous. Partitions \\((3,1)\\) and \\((2,2)\\) both have two blocks and four dimensions. Their values of \\(d_2\\) are three and four respectively."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-trace",
+      "title": "Cyclic trace and a forbidden swap",
+      "body": [
+        "For an \\(m\\times n\\) matrix \\(A\\) and an \\(n\\times m\\) matrix \\(B\\), \\(\\operatorname{tr}(AB)=\\operatorname{tr}(BA)\\). As a consequence, similar matrices have equal trace."
+      ],
+      "parts": [
+        {
+          "id": "proof-trace",
+          "prompt": "For three square matrices of the same size, what does grouping \\(A\\) and \\(BC\\) in the two-factor identity give?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(\\operatorname{tr}(ABC)=\\operatorname{tr}(BAC)\\)",
+                "b": "\\(\\operatorname{tr}(ABC)=\\operatorname{tr}(BCA)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "This exchanges two individual factors while keeping the third fixed. Which two blocks would the trace identity actually exchange?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-trace/step-3",
+              "label": "Cyclic trace and change of basis"
+            }
+          ],
+          "solution": "The entire block \\(BC\\) moves to the front with its internal order unchanged.\n\nExpand the diagonal of \\(AB\\) to get \\(\\operatorname{tr}(AB)=\\sum_{i=1}^m\\sum_{j=1}^n a_{ij}b_{ji}\\).\n\nReorder the finite sums and commute the two scalars in each term. The result is \\(\\sum_{j=1}^n\\sum_{i=1}^m b_{ji}a_{ij}=\\operatorname{tr}(BA)\\). The matrix sizes may differ.\n\nFor invertible \\(S\\), move the initial \\(S^{-1}\\) in \\(\\operatorname{tr}(S^{-1}AS)\\) to the end. The product becomes \\(ASS^{-1}=A\\).\n\nLet \\(E_{ij}\\) have its only one at \\((i,j)\\) and all other entries zero. In size two take \\(A=E_{12}\\), \\(B=E_{21}\\), \\(C=E_{11}\\). Then \\(ABC=E_{11}\\) but \\(BAC=0\\). A single swap can change the trace."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-product",
+      "title": "Multiplicativity without dividing by a determinant",
+      "body": [
+        "For square matrices of the same size, \\(\\det(AB)=\\det A\\det B\\) even if \\(A\\) is singular."
+      ],
+      "parts": [
+        {
+          "id": "proof-product",
+          "prompt": "Fix \\(A\\) and vary the columns of \\(B\\). Which property of \\(F(B)=\\det(AB)\\) may fail?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Normalization at the identity",
+                "b": "Multilinearity in the columns"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Replacing a column \\(b_j\\) with \\(su+tv\\) replaces its image with \\(sAu+tAv\\). The other columns stay fixed."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-product/step-2",
+              "label": "Multiplicativity and the invertibility criterion"
+            }
+          ],
+          "solution": "\\(F(I)=\\det A\\), which can be any scalar. Carry that scalar along in the uniqueness argument.\n\nThe columns of \\(AB\\) are \\(Ab_j\\). Thus \\(F\\) is multilinear in the columns of \\(B\\). Repeated columns remain repeated after applying \\(A\\), so \\(F\\) is alternating.\n\nExpand each column of \\(B\\) in the standard basis. Multilinearity reduces \\(F(B)\\) to values on lists of standard basis vectors. Any list with a repetition contributes zero.\n\nEach remaining list permutes the basis. Its value under \\(F\\) is the permutation sign times \\(F(I)\\). The coefficients and signs are the ones in the determinant expansion of \\(B\\).\n\nTherefore \\(F(B)=F(I)\\det B\\). Substitute \\(F(I)=\\det A\\). No inverse was required.\n\nDividing by \\(\\det A\\) to normalize \\(F\\) would leave the singular case unproved. When \\(A\\) is singular this argument instead gives \\(F(I)=0\\) and hence \\(F(B)=0\\) for every \\(B\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-characteristic",
+      "title": "Cayley–Hamilton along an invariant flag",
+      "body": [
+        "Let \\(T\\) be an operator on a finite-dimensional complex vector space and \\(p(z)=\\det(zI-T)\\). Then \\(p(T)=0\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-characteristic",
+          "prompt": "Take an upper triangular basis \\((v_j)\\) with diagonal entries \\(\\lambda_j\\) and set \\(U_j=\\operatorname{span}(v_1,\\ldots,v_j)\\). Which factor sends all of \\(U_j\\) into \\(U_{j-1}\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(T-\\lambda_j I\\)",
+                "b": "\\(T-\\lambda_1 I\\) for every \\(j\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "For \\(j>1\\) the coefficient of \\(v_j\\) in \\((T-\\lambda_1 I)v_j\\) is \\(\\lambda_j-\\lambda_1\\). This can be nonzero."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-characteristic/step-6",
+              "label": "Characteristic polynomial and Cayley–Hamilton"
+            }
+          ],
+          "solution": "It cancels the \\(v_j\\) coefficient of \\(Tv_j\\) and preserves the earlier span.\n\nUse triangularization over \\(\\mathbb C\\). With \\(U_0=\\{0\\}\\), each \\(U_j\\) is invariant and \\(Tv_j-\\lambda_jv_j\\) belongs to \\(U_{j-1}\\).\n\nFor \\(w\\in U_{j-1}\\) the vector \\((T-\\lambda_j I)w\\) stays in \\(U_{j-1}\\). Writing any input in \\(U_j\\) as \\(w+cv_j\\) proves the claimed drop by one level.\n\nThe determinant of a triangular matrix is the product of its diagonal entries, so \\(p(z)=\\prod_{j=1}^n(z-\\lambda_j)\\).\n\nApply the corresponding operator product to \\(U_n=V\\), starting on the right with \\(T-\\lambda_n I\\). Each step drops one level until the image is in \\(U_0\\). Thus \\(p(T)\\) kills every vector.\n\nOmitting repeated factors can break the conclusion. For a size-two Jordan block at \\(3\\), \\(T-3I\\) is nonzero but \\((T-3I)^2=0\\). Seeing only one distinct eigenvalue does not license removing the second factor."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-tensor",
+      "title": "Testing whether a tensor is a single product",
+      "body": [
+        "In the ordered coordinates \\((1,1),(1,2),(2,1),(2,2)\\), a real or complex vector \\((a,b,c,d)\\) equals \\(u\\otimes v\\) for some two-component vectors exactly when \\(ad-bc=0\\). Zero factors are permitted."
+      ],
+      "parts": [
+        {
+          "id": "proof-tensor",
+          "prompt": "If the first row \\((a,b)\\) is nonzero and the determinant vanishes, how can you recover the second row?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "It is always a multiple of the first column.",
+                "b": "It is a scalar multiple of \\((a,b)\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "For \\(a=b=1\\) and \\(c=d=2\\), compare the direction of the second row with that of the first column."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u10/film-tensor/step-4",
+              "label": "Tensor product coordinates and joint states"
+            }
+          ],
+          "solution": "The matrix has rank one, so its nonzero first row spans its row space.\n\nFor \\(u=(s,t)\\) and \\(v=(x,y)\\) the coordinate array has rows \\((sx,sy)\\) and \\((tx,ty)\\). Its determinant is \\(sxty-sytx=0\\).\n\nConversely, suppose the determinant is zero. A nonzero array then has rank one. Choose any nonzero row \\(v\\). Its rows have the form \\(sv\\) and \\(tv\\) for some scalars \\(s,t\\).\n\nReading the entries in the prescribed order gives \\((s,t)\\otimes v\\). For the zero array choose \\(u=0\\) and any \\(v\\).\n\nThe sum \\((1,0)\\otimes(1,0)+(0,1)\\otimes(0,1)\\) gives the identity array with determinant one. A sum of two single products need not be a single product."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-permutations-case",
+      "title": "Permutations, inverses and signs",
+      "body": [
+        "A permutation is a bijection on a finite set. Use the list \\((3,1,2)\\) for the images \\(\\sigma(1),\\sigma(2),\\sigma(3)\\). Our matrix \\(P\\) sends the \\(j\\)th basis vector to \\(e_{\\sigma(j)}\\).",
+        "Follow one contribution. The term \\(ae_1\\) becomes \\(ae_3\\). What happens to the other two?"
+      ],
+      "parts": [
+        {
+          "id": "extra-permutations-case-response",
+          "prompt": "In what order do the coordinates of \\(P(a,b,c)^{\\mathsf T}\\) appear?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\((c,a,b)\\)",
+                "b": "\\((b,c,a)\\)"
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "This reads the input positions in image order. Check which output position receives \\(a\\)."
+              }
+            }
+          ],
+          "solution": "The second input goes to position one, the third to position two and the first to position three."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-permutations-test",
+      "title": "Inversions after a column exchange",
+      "body": [
+        "A permutation is a bijection on a finite set. Use the list \\((3,1,2)\\) for the images \\(\\sigma(1),\\sigma(2),\\sigma(3)\\). Our matrix \\(P\\) sends the \\(j\\)th basis vector to \\(e_{\\sigma(j)}\\).",
+        "For a product, apply the right factor first. Because \\(P^2e_j=e_{\\sigma(\\sigma(j))}\\), the image list for the square is \\((2,3,1)\\). A third application returns every basis vector.",
+        "The inverse list tells us where each output came from. For instance \\(\\sigma(2)=1\\) gives \\(\\sigma^{-1}(1)=2\\). Here \\(P^{-1}=P^2\\) because \\(P^3=I\\).",
+        "An inversion is a pair \\(i<j\\) whose images are out of order. The list \\((3,1,2)\\) has two inversions, both involving \\(3\\). Sorting by adjacent swaps removes one inversion per swap. Each swap reverses determinant sign, so \\(\\det P=(-1)^2=1\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-permutations-test-response",
+          "prompt": "Exchange the last two columns of \\(P\\). What is the new sign?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(+1\\)",
+                "b": "\\(-1\\)"
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "The order of a pair changed. Count inversions again in \\((3,2,1)\\)."
+              }
+            }
+          ],
+          "solution": "All three pairs are now inversions. A single column swap reverses the sign."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-alternating-case",
+      "title": "Multilinearity and alternation",
+      "body": [
+        "For real polynomials of degree at most two, take two readings at \\(0\\) and \\(2\\). For two inputs define \\(D(p,q)=p(0)q(2)-p(2)q(0)\\).",
+        "Bilinearity means linearity in one input while the other is fixed. An alternating form vanishes whenever two inputs agree."
+      ],
+      "parts": [
+        {
+          "id": "extra-alternating-case-response",
+          "prompt": "If both inputs double, what is \\(D(2p,2q)\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(4D(p,q)\\)",
+                "b": "\\(2D(p,q)\\)"
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "This accounts for doubling just one of the two inputs. How many factors of two appear in each product?"
+              }
+            }
+          ],
+          "solution": "Pull the factor out of the first slot and then the second slot."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-alternating-test",
+      "title": "Information lost by polynomial evaluation",
+      "body": [
+        "For real polynomials of degree at most two, take two readings at \\(0\\) and \\(2\\). For two inputs define \\(D(p,q)=p(0)q(2)-p(2)q(0)\\).",
+        "For fixed \\(q\\), the expression is a linear combination of the two evaluations of \\(p\\). For fixed \\(p\\) it is linear in \\(q\\) for the same reason.",
+        "The products in \\(D(p,p)\\) cancel. Expand \\(D(p+q,p+q)=0\\) one slot at a time. The terms with equal arguments vanish, leaving \\(D(p,q)=-D(q,p)\\).",
+        "Take \\(p=1\\) and \\(q=x\\). The value \\(D(1,x)=2\\) measures a nonzero signed area in the plane of readings. Replacing \\(q\\) by \\(q+3p\\) adds only \\(3D(p,p)=0\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-alternating-test-response",
+          "prompt": "Does \\(D(p,q)=0\\) force the original polynomials to be dependent?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "Yes",
+                "b": "No"
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "The readings can lose information. Try a nonzero polynomial with roots at both sampling points."
+              }
+            }
+          ],
+          "solution": "Take \\(p=1\\) and \\(q=x(x-2)\\). Their degrees differ, so they are independent. Both readings of \\(q\\) vanish."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-frobenius-case",
+      "title": "The Frobenius inner product",
+      "body": [
+        "Think of a complex matrix as a list of entries. This course takes the first inner product slot to be linear. Set \\(\\langle A,B\\rangle=\\operatorname{tr}(B^*A)\\).",
+        "Let \\(E\\) have one entry equal to \\(1\\) in row one, column two and zeros elsewhere. Use \\(A=iE\\) and \\(B=E\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-frobenius-case-response",
+          "prompt": "What is \\(\\langle A,B\\rangle\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(-i\\)",
+                "b": "\\(0\\)",
+                "c": "\\(i\\)"
+              },
+              "key": "c",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "Check which matrix receives the conjugate transpose. Here \\(B\\) has real entries.",
+                "b": "The trace uses the diagonal of a product. Compute the entry in position \\((2,2)\\) after multiplying."
+              }
+            }
+          ],
+          "solution": "The only nonzero diagonal contribution is the product \\(\\overline{1}\\,i\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-frobenius-test",
+      "title": "Reversing the Frobenius product",
+      "body": [
+        "Think of a complex matrix as a list of entries. This course takes the first inner product slot to be linear. Set \\(\\langle A,B\\rangle=\\operatorname{tr}(B^*A)\\).",
+        "Let \\(E\\) have one entry equal to \\(1\\) in row one, column two and zeros elsewhere. Use \\(A=iE\\) and \\(B=E\\).",
+        "Read position \\((j,j)\\) of the product. It pairs column \\(j\\) of \\(A\\) with column \\(j\\) of \\(B\\), giving \\(\\sum_k\\overline{b_{kj}}a_{kj}\\).",
+        "Add over all columns. The result is \\(\\sum_{k,j}a_{kj}\\overline{b_{kj}}\\). Entries pair only with entries in the same position. This reduces calculations to the usual complex dot product.",
+        "For \\(A=B\\) the sum becomes \\(\\sum_{k,j}|a_{kj}|^2\\). For example, two entries \\(1+i\\) and \\(-2i\\) with all others zero give squared norm \\(2+4=6\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-frobenius-test-response",
+          "prompt": "What happens if you switch the order to \\(\\operatorname{tr}(A^*B)\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "The scalar is conjugated.",
+                "b": "The scalar is unchanged."
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "Cyclicity moves the factors but keeps the star on its original matrix. Try the example again."
+              }
+            }
+          ],
+          "solution": "The roles of the two matrices reverse. Our example changes from \\(i\\) to \\(-i\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-gram-case",
+      "title": "Gram matrices and unsigned volume",
+      "body": [
+        "Put \\(u=(2,1)\\) and \\(v=(1,-1)\\) in the columns of a real matrix \\(B\\). The Gram matrix \\(G=B^{\\mathsf T}B\\) records all pairwise dot products.",
+        "The parallelogram has an orientation as well as an area. Which information survives if we keep only these dot products?"
+      ],
+      "parts": [
+        {
+          "id": "extra-gram-case-response",
+          "prompt": "What is the off-diagonal entry \\(G_{12}\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(1\\)",
+                "b": "\\(5\\)",
+                "c": "\\(-3\\)"
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "This is the squared length of the first column. The two indices refer to different columns.",
+                "c": "This is the signed determinant of \\(B\\). In \\(G\\) the two column components are paired and added."
+              }
+            }
+          ],
+          "solution": "The columns have dot product \\(2(1)+1(-1)=1\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-gram-test",
+      "title": "Column operations and the Gram determinant",
+      "body": [
+        "Put \\(u=(2,1)\\) and \\(v=(1,-1)\\) in the columns of a real matrix \\(B\\). The Gram matrix \\(G=B^{\\mathsf T}B\\) records all pairwise dot products.",
+        "The squared column lengths are \\(5\\) and \\(2\\). Therefore \\(\\det G=5\\cdot2-1^2=9\\). The determinant of \\(B\\) is \\(-3\\), so the area is \\(3=\\sqrt{\\det G}\\).",
+        "Reflect the whole picture across the horizontal axis. Both second coordinates change sign, preserving every dot product. The oriented determinant changes to \\(3\\). Thus \\(G\\) cannot recover the orientation.",
+        "The nonnegativity also has a geometric explanation. For a vector of weights \\(c\\), the number \\(c^{\\mathsf T}Gc\\) equals \\(\\|Bc\\|^2\\). A nonzero weight vector giving zero would describe a dependence of the columns."
+      ],
+      "parts": [
+        {
+          "id": "extra-gram-test-response",
+          "prompt": "Replace \\(v\\) by \\(v+2u\\). What changes?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "The area doubles.",
+                "b": "The Gram matrix changes but the area stays fixed."
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "The new part of the second column is parallel to the base. What does it contribute to the height?"
+              }
+            }
+          ],
+          "solution": "The new off-diagonal entry is \\(1+2(5)=11\\). The new squared length is \\(26\\). The determinant is still \\(5(26)-11^2=9\\)."
+        }
+      ]
+    }
+  ]
+}

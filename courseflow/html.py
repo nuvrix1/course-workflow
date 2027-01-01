@@ -32,6 +32,9 @@ def document(course, title, main, aid="", font=False, *, paper=False):
         )
         main += engineering.footer(course, prefix)
     scripts = ("units", *SCRIPTS) if aid else ("units", "core")
+    if aid and not paper and "model" in course.activities[aid]:
+        scripts += ("models",)
+        styles += f'<link rel="stylesheet" href="{prefix}assets/models.css">'
     if paper:
         scripts = ("core", "calculator", "lab") if course.engineering else ("calculator", "lab")
     js = "".join(f'<script defer src="{prefix}assets/{name}.js"></script>' for name in scripts)
@@ -160,6 +163,31 @@ def control(f, part_id):
     )
 
 
+def history_templates(fields):
+    """Prepare authored math for reuse in submitted answers and diagnostics."""
+    strings = set()
+    for field in fields:
+        for name in ("label", "unit", "feedback", "rubric"):
+            if name in field:
+                strings.add(field[name])
+        for name in ("choices", "errors"):
+            strings.update(field.get(name, {}).values())
+    return "".join(
+        f'<template data-history-text="{escape(value)}">{rich(value)}</template>'
+        for value in sorted(strings) if r"\(" in value
+    )
+
+
+def solution_content(part):
+    rubric = "".join(
+        f"<p><strong>{rich(f['label'])}.</strong> {rich(f['rubric'])}</p>"
+        for f in part["fields"]
+        if "rubric" in f
+    )
+    paragraphs = part["solution"].replace("\r\n", "\n").split("\n\n")
+    return rubric + "".join(f"<p>{rich(p)}</p>" for p in paragraphs if p.strip())
+
+
 def review_link(ref, course, aid, pid):
     key, slide, *detail = ref["target"].split("/")
     params = {"back": aid, "part": pid}
@@ -171,7 +199,7 @@ def review_link(ref, course, aid, pid):
         else:
             anchor = "part-" + detail[0]
     query = escape(urlencode(params))
-    return f'<a href="{key}.html?{query}#{anchor}">{escape(ref["label"])}</a>'
+    return f'<a href="{key}.html?{query}#{anchor}">{rich(ref["label"])}</a>'
 
 
 def question(course, aid, slide, part, position, total, paths):
@@ -194,19 +222,14 @@ def question(course, aid, slide, part, position, total, paths):
         )
     notes = (
         (
-            f'<details class="note"><summary>{escape(part["note"])}</summary>'
-            f'<textarea aria-label="{escape(part["note"])}" rows="3" maxlength="12000"></textarea>'
+            f'<details class="note"><summary id="note-{pid}">{rich(part["note"])}</summary>'
+            f'<textarea aria-labelledby="note-{pid}" rows="3" maxlength="12000"></textarea>'
             "</details>"
         )
         if "note" in part
         else ""
     )
     inputs = "".join(control(f, pid) for f in part["fields"])
-    rubric = "".join(
-        f"<p><strong>{rich(f['label'])}.</strong> {rich(f['rubric'])}</p>"
-        for f in part["fields"]
-        if "rubric" in f
-    )
     referenced = [slide, part, *slide.get("scene", {}).get("items", {}).values()]
     diagram = [
         (paths[item["figure"]], course.figures[item["figure"]]["alt"])
@@ -237,9 +260,10 @@ def question(course, aid, slide, part, position, total, paths):
 <details class="history" data-feedback hidden>
 <summary>Your submissions</summary><div role="tablist" aria-label="Attempts"></div>
 <div role="tabpanel" tabindex="0"></div></details>
-<div class="solution" data-solution hidden>{rubric}<p>{rich(part["solution"])}</p>
+<div class="solution" data-solution hidden>{solution_content(part)}
 {figure(part.get("solutionFigure"), paths, course.figures)}</div>
 <details class="previous" hidden><summary>Earlier version</summary><div></div></details>
+{history_templates(part["fields"])}
 </form>"""
 
 
@@ -422,7 +446,7 @@ def paper_part(part, n, paths, course):
         )
     if course.engineering:
         image = figure(part.get("solutionFigure"), paths, course.figures, paper=True)
-        answer.append(f'<div class="answer"><b>Solution</b><p>{rich(part["solution"])}</p>{image}</div>')
+        answer.append(f'<div class="answer"><b>Solution</b>{solution_content(part)}{image}</div>')
     return (
         f'<div id="part-{part["id"]}" data-question><div class="question-prompt">'
         f"{n}. {rich(part['prompt'])}</div>{figure(part.get('figure'), paths, course.figures, paper=True)}"
@@ -518,6 +542,8 @@ def activity(course, aid, media, paths, routes, font, *, paper=False):
         return document(course, info["title"], content, aid, font, paper=True)
     if eng:
         notes = " data-notes" if stacked else ""
+        if "model" in info:
+            contents.append(f'<div data-model-unit="{info["model"]}"></div>')
         content = f"""<main id="main" class="layout" data-stage="{role}"{notes}>
 <div class="content">{bar}
 <h1 class="heading"><span class="role {role}">{KINDS[role]}</span><i>{title}</i></h1>

@@ -1,0 +1,46 @@
+{
+  "title": "Node voltages and supernodes",
+  "model": 8,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Node readings",
+      "body": [
+        "Every continuous ideal wire is one node. Choose one reference node and assign it zero volts. The voltage from \\(a\\) to \\(b\\) is \\(V_a-V_b\\). Shifting the reference subtracts the same constant from all readings and leaves branch voltages unchanged."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Branch currents",
+      "body": [
+        "A resistor from \\(b\\) to \\(a\\) contributes \\((V_b-V_a)/R\\) to the current leaving b. A current source pointing into b contributes \\(-I_s\\) to that sum. KCL sets the signed sum to zero. With volts and kilohms, each quotient is in milliamps."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Ideal sources",
+      "body": [
+        "A voltage source to ground fixes the other node directly, with the sign set by its orientation. An ideal current source fixes its branch current even with a series resistor. That resistor changes the voltage required of the source."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "A floating voltage source",
+      "body": [
+        "Enclose both terminals in a supernode. Count each branch that crosses its boundary once. Currents between member nodes cancel. Write the voltage difference fixed by the source separately, with the positive terminal first. A supernode can contain nodes at different voltages."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Checking a solution",
+      "body": [
+        "Substitute into each source constraint and into the boundary current sum. A negative result means the actual direction or polarity opposes the reference. To recover the current of a floating source, write KCL at just one of its terminals."
+      ]
+    }
+  ]
+}

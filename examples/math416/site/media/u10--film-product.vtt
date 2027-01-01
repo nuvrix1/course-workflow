@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.398
+Fix a square matrix A.
+
+00:00:02.398 --> 00:00:05.758
+View the determinant
+of the product A B
+
+00:00:05.758 --> 00:00:09.149
+as a function of the columns of B.
+
+00:00:09.149 --> 00:00:17.601
+Which determinant properties survive?
+
+00:00:17.721 --> 00:00:20.807
+The columns are sent through the same
+
+00:00:20.807 --> 00:00:24.187
+linear map before
+taking the determinant.
+
+00:00:24.187 --> 00:00:26.435
+Equal columns stay equal,
+
+00:00:26.435 --> 00:00:31.442
+and linear combinations in one
+column pass through the map.
+
+00:00:33.337 --> 00:00:37.186
+So our function is
+alternating and multilinear.
+
+00:00:37.186 --> 00:00:41.709
+Its value at the identity
+is the determinant of A.
+
+00:00:41.709 --> 00:00:44.346
+The permutation expansion now gives
+
+00:00:44.346 --> 00:00:48.319
+multiplicativity, even
+when that value is zero.
+
+00:00:50.263 --> 00:00:53.271
+An inverse forces
+a nonzero determinant
+
+00:00:53.271 --> 00:00:56.327
+because the two
+determinant factors must
+
+00:00:56.327 --> 00:00:57.959
+multiply to one.
+
+00:00:57.959 --> 00:01:01.141
+The inverse then has
+reciprocal determinant.
+
+00:01:03.425 --> 00:01:05.477
+In the opposite case,
+
+00:01:05.477 --> 00:01:09.326
+a singular square matrix
+has dependent columns.
+
+00:01:09.326 --> 00:01:13.576
+Write one column as
+a combination of the others.
+
+00:01:13.576 --> 00:01:16.584
+Each expanded term
+has repeated columns
+
+00:01:16.584 --> 00:01:17.784
+and vanishes.
+
+00:01:19.834 --> 00:01:22.988
+These two arguments
+give the invertibility
+
+00:01:22.988 --> 00:01:27.404
+criterion. Only square
+matrices are under discussion.
+
+00:01:27.404 --> 00:01:31.778
+No test on the sign
+of the determinant is needed.
+
+00:01:33.819 --> 00:01:36.457
+Change coordinates by similarity.
+
+00:01:36.457 --> 00:01:40.694
+The two basis change factors
+have reciprocal determinants
+
+00:01:40.694 --> 00:01:43.538
+and cancel. This lets us speak
+
+00:01:43.538 --> 00:01:46.378
+of the determinant of an operator.
+
+00:01:48.517 --> 00:01:50.667
+For a complex operator,
+
+00:01:50.667 --> 00:01:53.871
+choose an upper
+triangular representation.
+
+00:01:53.871 --> 00:01:55.892
+The diagonal product gives
+
+00:01:55.892 --> 00:01:57.866
+the eigenvalue product,
+
+00:01:57.866 --> 00:02:01.486
+again taking algebraic
+multiplicity into account.
+

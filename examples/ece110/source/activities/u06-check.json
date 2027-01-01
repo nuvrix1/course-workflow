@@ -1,0 +1,151 @@
+{
+  "title": "Source characteristics and signed power",
+  "slides": [
+    {
+      "id": "test",
+      "title": "The same wire with two reference arrows",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A device has +5 V from terminal A to terminal B. There is 3 mA leaving A. Redraw the current arrow so that it enters A. What pair describes the new signed current and absorbed power?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Current and power",
+              "choices": {
+                "a": "+3 mA and +15 mW",
+                "b": "−3 mA and +15 mW",
+                "c": "−3 mA and −15 mW"
+              },
+              "feedback": "Changing the drawing leaves the physical transfer of energy unchanged.",
+              "key": "c"
+            }
+          ],
+          "solution": "The actual current opposes the new arrow. It has value −3 mA, so absorbed power is 5 × (−3) = −15 mW. The device delivers 15 mW.",
+          "hint": "With an arrow entering A, absorbed power equals the voltage from A to B times the signed current.",
+          "review": [
+            {
+              "target": "u06-lesson/model/rule",
+              "label": "Terminal voltage and power direction"
+            }
+          ],
+          "note": "Which physical observation should stay the same after reversing a reference?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A shifted current intercept",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A linear source supplies \\(I=3-0.5V\\) in amps when \\(V\\) is in volts. A change raises the outward current intercept to \\(4\\,\\mathrm A\\) without changing the slope. What happens to the open voltage?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It stays at 6 V.",
+                "b": "It falls to 4 V.",
+                "c": "It rises to 8 V."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Parallel lines share a slope. Must they meet the voltage axis at the same point?",
+                "b": "What are the units on the new intercept?"
+              }
+            }
+          ],
+          "hint": "At the open voltage the outward current is zero.",
+          "solution": "Before the change \\(0=3-0.5V\\) gives \\(6\\,\\mathrm V\\). Afterward \\(0=4-0.5V\\) gives \\(8\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u06-lesson/film-line/step-5",
+              "label": "Slope and intercept of a source characteristic"
+            }
+          ],
+          "note": "Use the current condition for an open port to explain the direction of the change."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A signed test voltage",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "The current entering an adjustable source at its positive reference terminal is \\(I=1-V/4\\) in amps for volts. Set \\(V=-2\\,\\mathrm V\\). What does that source do?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It supplies 3 W.",
+                "b": "It absorbs 3 W.",
+                "c": "It supplies 1 W."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does current entering the reference plus terminal guarantee a positive product when voltage is negative?",
+                "c": "What is one minus a negative half?"
+              }
+            }
+          ],
+          "hint": "Substitute the signed voltage in the current equation before multiplying.",
+          "solution": "\\(I=1-(-2)/4=1.5\\,\\mathrm A\\). With an entering reference, \\(P_{\\rm abs}=VI=-3\\,\\mathrm W\\).",
+          "review": [
+            {
+              "target": "u06-lesson/film-boundary/step-5",
+              "label": "The interval of power absorption"
+            }
+          ],
+          "note": "State the signs of the voltage, the current and their product."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Changing the load conductance",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A positive source has a falling straight line in a plot of outward current against voltage. Two identical resistors in series are replaced by those resistors in parallel. Both operating points are in the first quadrant. Compare the currents.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The parallel current is smaller.",
+                "b": "The parallel current is larger.",
+                "c": "The currents are equal."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does reducing resistance make the load line steeper or flatter?",
+                "c": "Can two distinct positive load slopes pass through the same nonzero operating point?"
+              }
+            }
+          ],
+          "hint": "The slope of the load line is the reciprocal of its resistance.",
+          "solution": "Parallel connection lowers \\(R_L\\) and increases the load slope. The intersection moves left and up on the falling source line. Voltage falls while current rises.",
+          "review": [
+            {
+              "target": "u06-lesson/film-operating/step-6",
+              "label": "Intersection of source and load lines"
+            }
+          ],
+          "note": "Describe the rotation of the load line about the origin."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

@@ -1,0 +1,99 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.695
+Three unknowns appear
+across three equations.
+
+00:00:03.695 --> 00:00:06.149
+One row has no x term.
+
+00:00:06.149 --> 00:00:08.426
+Another has no y term.
+
+00:00:08.426 --> 00:00:13.014
+How can we keep their coefficients
+aligned during elimination?
+
+00:00:15.299 --> 00:00:17.948
+Fix the column order as x,
+
+00:00:17.948 --> 00:00:21.147
+y, z, then the right side.
+
+00:00:21.147 --> 00:00:23.844
+A missing term gets a zero.
+
+00:00:23.844 --> 00:00:27.719
+Read the first equation
+across in that order.
+
+00:00:29.711 --> 00:00:34.741
+The rectangular block of coefficients
+is the coefficient matrix.
+
+00:00:34.741 --> 00:00:39.107
+Appending the right sides
+gives this augmented matrix.
+
+00:00:39.107 --> 00:00:43.129
+Check the second row against
+the original equation.
+
+00:00:45.267 --> 00:00:48.305
+A leading entry is the first nonzero
+
+00:00:48.305 --> 00:00:51.325
+entry in a nonzero row. Can we
+
+00:00:51.325 --> 00:01:02.211
+move a leading entry into
+the first column of the top row?
+
+00:01:02.331 --> 00:01:04.609
+Swap the top two rows,
+
+00:01:04.609 --> 00:01:07.002
+including their right sides.
+
+00:01:07.002 --> 00:01:10.217
+Now the first row starts with one.
+
+00:01:10.217 --> 00:01:13.849
+That entry is our first
+pivot for elimination.
+
+00:01:16.133 --> 00:01:19.963
+Subtract twice the first
+row from the last.
+
+00:01:19.963 --> 00:01:22.131
+The third coefficient becomes
+
+00:01:22.131 --> 00:01:23.812
+three minus four.
+
+00:01:23.812 --> 00:01:27.267
+The right side becomes nine minus ten.
+
+00:01:29.162 --> 00:01:31.908
+The last two rows now match.
+
+00:01:31.908 --> 00:01:37.174
+Subtract the second from
+the third to get an all zero row.
+
+00:01:37.174 --> 00:01:39.838
+It imposes no additional condition.
+
+00:01:42.026 --> 00:01:44.497
+The two pivot columns give x
+
+00:01:44.497 --> 00:01:46.854
+and y in terms of z.
+
+00:01:46.854 --> 00:01:50.344
+With z equal to one, for instance,
+
+00:01:50.344 --> 00:01:53.604
+we get three comma zero comma one.
+

@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.836
+Approximate the point four, two
+
+00:00:02.836 --> 00:00:07.536
+by a point on the diagonal
+line in the real plane.
+
+00:00:07.536 --> 00:00:18.168
+What condition on the error
+should select the closest point?
+
+00:00:18.288 --> 00:00:22.636
+Require the error to be
+perpendicular to the line.
+
+00:00:22.636 --> 00:00:24.559
+Its two coordinates must
+
+00:00:24.559 --> 00:00:25.997
+sum to zero,
+
+00:00:25.997 --> 00:00:30.264
+forcing both coordinates
+of the closest point to equal
+
+00:00:30.264 --> 00:00:31.464
+three.
+
+00:00:32.997 --> 00:00:35.988
+The projection is three, three.
+
+00:00:35.988 --> 00:00:39.302
+The residual is one, negative one.
+
+00:00:39.302 --> 00:00:42.407
+This is the orthogonal
+decomposition into
+
+00:00:42.407 --> 00:00:46.507
+a point on the line and
+a perpendicular error.
+
+00:00:48.499 --> 00:00:51.440
+Here is the proof of optimality.
+
+00:00:51.440 --> 00:00:54.430
+For any competitor on a subspace,
+
+00:00:54.430 --> 00:00:57.195
+add and subtract the projection.
+
+00:00:57.195 --> 00:00:59.393
+This breaks the error into
+
+00:00:59.393 --> 00:01:01.363
+two perpendicular pieces.
+
+00:01:03.404 --> 00:01:04.763
+By Pythagoras,
+
+00:01:04.763 --> 00:01:09.274
+moving away from the projection
+increases the squared error
+
+00:01:09.274 --> 00:01:12.508
+by exactly the squared distance moved.
+
+00:01:12.508 --> 00:01:15.786
+Only the projection
+minimizes the error.
+
+00:01:17.779 --> 00:01:22.663
+To compute a projection onto
+any finite dimensional subspace,
+
+00:01:22.663 --> 00:01:27.918
+sum the coordinates along an
+orthonormal basis for that subspace.
+
+00:01:27.918 --> 00:01:31.178
+This formula is linear in the input.
+
+00:01:33.170 --> 00:01:34.948
+Project a second time
+
+00:01:34.948 --> 00:01:36.775
+and nothing changes.
+
+00:01:36.775 --> 00:01:39.814
+Every output lies in the subspace,
+
+00:01:39.814 --> 00:01:42.384
+every vector there is fixed,
+
+00:01:42.384 --> 00:01:45.936
+and the kernel is
+the perpendicular complement.
+
+00:01:48.172 --> 00:01:53.361
+Finally, the output can never
+be longer than the original.
+
+00:01:53.361 --> 00:01:56.222
+Equality holds exactly when there is
+
+00:01:56.222 --> 00:01:59.130
+no perpendicular component to discard.
+

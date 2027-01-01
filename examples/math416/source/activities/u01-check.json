@@ -1,0 +1,206 @@
+{
+  "title": "Linear systems and row reduction",
+  "solve": 11,
+  "slides": [
+    {
+      "id": "dependency",
+      "title": "A third equation in three variables",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "dependency",
+          "prompt": "Over the reals, impose \\(x+z=3\\), \\(y-z=2\\) and \\(x+y=5\\). How many triples solve the system? Identify the relation between the equations.",
+          "fields": [
+            {
+              "id": "count",
+              "label": "Number of real solutions",
+              "type": "choice",
+              "choices": {
+                "none": "None",
+                "one": "One",
+                "many": "Infinitely many"
+              },
+              "key": "many",
+              "errors": {
+                "none": "Try setting z to zero and check the three rows.",
+                "one": "Compare the sum of the first two equations with the third before counting pivots."
+              }
+            },
+            {
+              "id": "relation",
+              "label": "The third equation is",
+              "type": "choice",
+              "choices": {
+                "sum": "The sum of the first two",
+                "difference": "The first minus the second",
+                "extra": "An independent constraint"
+              },
+              "key": "sum",
+              "errors": {
+                "difference": "Track the signs of both z terms after subtraction.",
+                "extra": "Look for a combination that cancels z on the left. Check the constants too."
+              }
+            }
+          ],
+          "hint": "Can you choose z first and still meet all three equations?",
+          "review": [
+            {
+              "target": "u01/parallel/redundant",
+              "label": "Check a redundant row"
+            }
+          ],
+          "solution": "Adding the first two equations gives \\(x+y=5\\). The third adds no restriction. Each \\(z=t\\) gives a solution \\((3-t,2+t,t)\\). Different real values of t give different triples.",
+          "note": "Which variable can you choose freely?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A zero scale factor",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Start with \\(x-y=0,\\ x+y=6\\) over \\(\\mathbb R\\). Multiply the second row, including its right side, by zero. Which pair now satisfies the equations but failed before?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((3,3)\\)",
+                "b": "\\((2,2)\\)",
+                "c": "\\((1,5)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which equation of the original system fails for this pair?",
+                "c": "Did the operation change the equation \\(x-y=0\\)?"
+              }
+            }
+          ],
+          "hint": "Test the retained row first. Then test the original second row.",
+          "solution": "The new equations are \\(x-y=0\\) and \\(0=0\\). The pair \\((2,2)\\) satisfies both, but \\(2+2\\ne6\\). There is no reciprocal of zero to undo this operation.",
+          "review": [
+            {
+              "target": "u01/film-operations/step-5",
+              "label": "Reversible row operations"
+            }
+          ],
+          "note": "Identify the lost condition and explain why no inverse row scaling can restore it."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A pivot after the divider",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "An augmented matrix for three unknowns has echelon rows \\([1,2,0\\mid4]\\), \\([0,0,1\\mid-2]\\), \\([0,0,0\\mid1]\\). How many real solutions are there?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "None",
+                "b": "Exactly one",
+                "c": "Infinitely many"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Are all three pivots attached to variables?",
+                "c": "Is there a value of the second variable that satisfies the last row?"
+              }
+            }
+          ],
+          "hint": "Identify the first nonzero entry in each row. Which column is reserved for constants?",
+          "solution": "The final leading entry lies in column four, which holds the right sides. The last row is \\(0=1\\). A nonpivot coefficient column cannot fix that equation.",
+          "review": [
+            {
+              "target": "u01/film-consistency/step-1",
+              "label": "A pivot in the augmented column"
+            }
+          ],
+          "note": "Explain the role of the last leading entry and the nonpivot column."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Moving the divider",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Use the same numerical array as before, but make its last column a variable column. Append a new all-zero right side. The rows are now \\([1,2,0,4\\mid0]\\), \\([0,0,1,-2\\mid0]\\), \\([0,0,0,1\\mid0]\\). What is the solution dimension?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(2\\)",
+                "c": "\\(1\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can the second coordinate vary without changing the last two equations?",
+                "b": "Is the new final column a variable?"
+              }
+            }
+          ],
+          "hint": "Read the new bottom equation. Count nonpivot columns on the coefficient side only.",
+          "solution": "The last row now sets \\(x_4=0\\), then \\(x_3=0\\) and \\(x_1=-2x_2\\). Only \\(x_2\\) is free. The solutions form a line through the origin.",
+          "review": [
+            {
+              "target": "u01/film-parameters/step-1",
+              "label": "Free parameters and solution dimension"
+            }
+          ],
+          "note": "Identify the free coordinate and give the solution as a multiple of one vector."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Testing a proposed direction",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "One solution of \\(x-2y+z=7\\) is \\((7,0,0)\\). Which proposed direction can be added in any real multiple without changing the equation?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((7,0,0)\\)",
+                "b": "\\((1,1,1)\\)",
+                "c": "\\((2,-1,0)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Doubling a particular solution also doubles which quantity?",
+                "c": "Watch the two minus signs in the middle term."
+              }
+            }
+          ],
+          "hint": "Test the effect of the proposed change on the left side alone.",
+          "solution": "For \\((1,1,1)\\), the change is \\(1-2+1=0\\). Thus \\((7+t,t,t)\\) works for every real \\(t\\). This gives a line of solutions within a plane.",
+          "review": [
+            {
+              "target": "u01/film-directions/step-2",
+              "label": "A particular solution and its directions"
+            }
+          ],
+          "note": "Show algebraically why your direction works for all multiples."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "A camera flash charger",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A camera flash charger",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 0.4 F storage capacitor rises from 5 V to 10 V. A converter takes 8 W continuously from the battery and stores 75% of that power. Find the increase in stored energy and the charging time.",
+          "fields": [
+            {
+              "id": "increase",
+              "type": "number",
+              "label": "Energy added",
+              "unit": "J",
+              "feedback": "Subtract the two stored energies. Squaring the voltage difference loses the effect of the initial charge.",
+              "abs": 1e-06,
+              "key": 15
+            },
+            {
+              "id": "time",
+              "type": "number",
+              "label": "Time",
+              "unit": "s",
+              "feedback": "How many joules reach the capacitor each second?",
+              "abs": 1e-06,
+              "key": 2.5
+            }
+          ],
+          "solution": "The energies are 0.2 × 25 = 5 J and 0.2 × 100 = 20 J. The increase is 15 J. The stored power is 8 × 0.75 = 6 W. The time is 15/6 = 2.5 s. The battery loses 20 J, of which 5 J becomes heat.",
+          "hint": "Track the energy at the capacitor on both sides of the energy balance.",
+          "review": [
+            {
+              "target": "u02-lesson/model/rule",
+              "label": "Energy in a charged capacitor"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

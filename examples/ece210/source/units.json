@@ -2,6 +2,11 @@
   {
     "number": 1,
     "title": "Voltage, current and power",
+    "goal": "Use voltage and current signs to trace power from a battery.",
+    "opening": [
+      "In this unit we'll use voltage and current to tell which parts of a circuit supply power and which parts absorb it. A battery lights a lamp. Suppose we can reach only the two points marked A and B. How could we tell which way energy flows? We'll start by measuring the voltage between those points. Then we'll check the direction of the current.",
+      "Both measurements have a sign. We'll use those signs to compare the power at the lamp with the power at the battery. Then we'll use Kirchhoff's laws to check the currents at a junction and the voltages around a loop. What would change if we swapped the red and black probes?"
+    ],
     "order": [
       "start",
       "1",
@@ -31,7 +36,7 @@
         "demo": "u01"
       },
       {
-        "title": "Who supplies the power?",
+        "title": "Power absorbed and supplied",
         "body": "Measure an element’s voltage positive at one terminal. Define its current into that same terminal to compute absorbed power. A negative result means the element supplies power to the rest of the circuit.",
         "formula": "p = vi",
         "example": "In the 12 V loop, the two resistors absorb 8 mW and 16 mW. Current exits the source’s positive terminal, so its absorbed power is (12 V)(−2 mA) = −24 mW."
@@ -60,7 +65,7 @@
     },
     "questions": {
       "2": {
-        "title": "Moving the reference",
+        "title": "Meter reading with a new ground",
         "prompt": "A meter’s red lead is at 6 V and its black lead is at 2 V. You relabel the black lead’s node as ground. What does the meter read now?",
         "choices": [
           "0 V",
@@ -80,7 +85,7 @@
         }
       },
       "4": {
-        "title": "Reversing the current",
+        "title": "Absorbed power and current direction",
         "prompt": "A device has 6 V across it. A current of 2 mA now leaves its positive terminal. What is its absorbed power?",
         "choices": [
           "−12 mW",
@@ -100,6 +105,7 @@
         }
       },
       "probe": {
+        "title": "Voltage drop across a second resistor",
         "prompt": "A 9 V source drives two resistors in series. The potential falls by 5 V across the first resistor. How does it change as you follow the current through the second?",
         "choices": [
           "It rises by 4 V.",
@@ -314,6 +320,11 @@
   {
     "number": 2,
     "title": "Resistive network analysis",
+    "goal": "Find the voltage at a junction and use it to predict each branch current.",
+    "opening": [
+      "Last time we saw that all the current entering a junction must leave it. Today we'll find out how that current divides. Imagine two different resistors wired in parallel. What determines how much goes each way? We'll start by finding the voltage the two branches share.",
+      "Once we know that voltage, Ohm's law gives us both currents. We'll balance the currents at a node, first with a single source and then with a source that depends on a branch current. First we need to identify the nodes. Which points can we reach by following just a wire?"
+    ],
     "order": [
       "start",
       "1",
@@ -370,7 +381,7 @@
     },
     "questions": {
       "2": {
-        "title": "A wire across a resistor",
+        "title": "Current through a bypassed resistor",
         "prompt": "An ideal wire joins the ends of a 5 Ω resistor. How much current flows through the resistor?",
         "choices": [
           "All of the incoming current",
@@ -390,7 +401,7 @@
         }
       },
       "4": {
-        "title": "Sharing a current",
+        "title": "Current in unequal parallel resistors",
         "prompt": "A 3 kΩ and a 6 kΩ resistor are in parallel across a battery. Which carries more current?",
         "choices": [
           "The 3 kΩ resistor",
@@ -410,6 +421,7 @@
         }
       },
       "probe": {
+        "title": "Dependent current after a source change",
         "prompt": "A dependent source supplies a current $i_s=2i_x$. You switch off one independent supply, and $i_x$ changes from 2 mA to −1 mA. What is the new value of $i_s$?",
         "choices": [
           "0 mA",
@@ -629,6 +641,11 @@
   {
     "number": 3,
     "title": "Equivalent sources and ideal op-amps",
+    "goal": "Predict how a meter changes a sensor reading and choose a buffer to limit the error.",
+    "opening": [
+      "In this unit we'll see how connecting a load can change the voltage at the terminals of a source. Imagine a sensor with its two terminals open. Suppose we connect a meter. What will it read? Even a good meter can draw a little current. That current comes from the sensor and can change the very voltage we're trying to measure.",
+      "We'll replace the circuit inside the sensor with a simple model. All we need are two quantities, the Thévenin voltage and the Thévenin resistance. Together they tell us how far the voltage falls when we draw current. We'll see how a voltage follower keeps the meter from loading the sensor. Then we'll ask which load draws the most power."
+    ],
     "order": [
       "start",
       "1",
@@ -689,7 +706,7 @@
     },
     "questions": {
       "2": {
-        "title": "Adding a load",
+        "title": "Terminal voltage with a second load",
         "prompt": "A source with 2 kΩ of internal resistance supplies a resistor. You connect a second resistor in parallel with the first. What happens to the terminal voltage?",
         "choices": [
           "It rises",
@@ -719,7 +736,7 @@
         ]
       },
       "4": {
-        "title": "Measuring a divider",
+        "title": "Meter resistance and divider error",
         "prompt": "A voltmeter measures the midpoint of a voltage divider. Which meter changes the midpoint voltage the least?",
         "choices": [
           "One with low input resistance",
@@ -749,6 +766,7 @@
         ]
       },
       "probe": {
+        "title": "Amplifier gain with a limited supply",
         "prompt": "A noninverting amplifier feeds half its output back to its minus input. Its plus input is at 3 V. The output cannot exceed 5 V. What happens?",
         "choices": [
           "The output stops at 5 V.",
@@ -1070,6 +1088,11 @@
   {
     "number": 4,
     "title": "Switching in RC and RL circuits",
+    "goal": "Use the initial value, final value and time constant to predict a circuit’s response after switching.",
+    "opening": [
+      "So far we've worked with sources and resistors. In this unit we'll see how a circuit can remember what happened before a switch closed. A capacitor already holds some charge. When the switch closes, a resistor connects it to a voltage source. Can the capacitor voltage jump straight to the source voltage? That would require moving charge in no time at all.",
+      "We'll start just before switching and find the voltage the capacitor carries over into the new circuit. Then we'll find the voltage it approaches a long time later. How long does the change take? We'll see what sets the time constant for this capacitor. Then we'll follow the current in an inductor."
+    ],
     "order": [
       "start",
       "1",
@@ -1126,7 +1149,7 @@
     },
     "questions": {
       "2": {
-        "title": "At the switch",
+        "title": "Initial resistor voltage",
         "prompt": "A 5 V source starts charging a capacitor through a resistor. The capacitor already holds 1 V. What is the initial voltage across the resistor?",
         "choices": [
           "1 V",
@@ -1146,7 +1169,7 @@
         }
       },
       "4": {
-        "title": "The shrinking gap",
+        "title": "Voltage at the end of charging",
         "prompt": "A capacitor charges through a resistor from 2 V toward 8 V. Which quantity falls to zero as charging finishes?",
         "choices": [
           "The capacitor voltage",
@@ -1166,6 +1189,7 @@
         }
       },
       "probe": {
+        "title": "Resistance seen by a divider capacitor",
         "prompt": "An uncharged capacitor is connected to the midpoint of a divider with two equal resistors $R$. What resistance sets the time constant if the supply is an ideal voltage source?",
         "choices": [
           "$2R$",
@@ -1388,6 +1412,11 @@
   {
     "number": 5,
     "title": "Sinusoidal signals and first-order response",
+    "goal": "Separate a capacitor’s transient response from its steady oscillation.",
+    "opening": [
+      "Last time our source held a fixed voltage. Today we'll see how a capacitor responds when the source voltage keeps changing. Suppose the source voltage starts to fall while the capacitor is charging. Which way will charge move? We'll use the voltage across the resistor to find the direction of the current and the instant the capacitor voltage peaks.",
+      "Then we'll replace the falling voltage with a sinusoid. Once the transient dies away, the output repeats at the same frequency. But will the peaks line up? If they don't, how far behind is the output? We'll use the angle of a complex number to keep track of that timing. We call that number a phasor."
+    ],
     "order": [
       "start",
       "1",
@@ -1442,7 +1471,7 @@
     },
     "questions": {
       "2": {
-        "title": "After the peak",
+        "title": "Capacitor voltage with a falling input",
         "prompt": "A falling source voltage has just dropped below the voltage on a capacitor connected through a resistor. What happens to the capacitor voltage?",
         "choices": [
           "It rises",
@@ -1462,7 +1491,7 @@
         }
       },
       "4": {
-        "title": "Changing the sine term",
+        "title": "Peak voltage after a sign change",
         "prompt": "The peak of $3\\cos(\\omega t)+4\\sin(\\omega t)$ is 5 V. What is the peak if you reverse the sign of the sine term?",
         "choices": [
           "5 V",
@@ -1482,6 +1511,7 @@
         }
       },
       "probe": {
+        "title": "Capacitor current just past the peak",
         "prompt": "An initially uncharged capacitor has $v(t)=4te^{-t}$ volts for $t\\ge0$, with $t$ in seconds. What is the sign of its current into the positive plate just after $t=1$ s?",
         "choices": [
           "Positive",
@@ -1710,6 +1740,11 @@
   {
     "number": 6,
     "title": "AC circuits and power transfer",
+    "goal": "Use impedance to find the current and average power in an AC load.",
+    "opening": [
+      "Today we'll use phasors to find voltages and power in alternating current circuits. Let's send a sinusoidal current through an inductor and a capacitor in series. A voltmeter across either element can give a large reading. Could a meter across both give a reading of zero? To answer that, we'll need the direction of each voltage phasor as well as its length.",
+      "We'll see how changing the frequency changes both voltage drops. Then we'll return to a question we asked about resistors. Which load receives the most power? This time we'll see how the phase between voltage and current affects the average power delivered to the load."
+    ],
     "order": [
       "start",
       "1",
@@ -1772,7 +1807,7 @@
     },
     "questions": {
       "2": {
-        "title": "Equal reactances",
+        "title": "Total voltage across a series LC pair",
         "prompt": "An ideal inductor and capacitor in series carry a sinusoidal current in steady state. Their reactances have equal magnitudes. What is the total voltage across the pair?",
         "choices": [
           "Twice the inductor voltage",
@@ -1792,7 +1827,7 @@
         }
       },
       "4": {
-        "title": "Matching a capacitive source",
+        "title": "Load impedance for maximum power",
         "prompt": "A source has internal impedance $(5-j2)\\,\\Omega$. Which load receives the most average power?",
         "choices": [
           "$(5-j2)\\,\\Omega$",
@@ -1812,6 +1847,7 @@
         }
       },
       "probe": {
+        "title": "Parallel LC current after doubling frequency",
         "prompt": "At resonance, the inductor and capacitor in this ideal parallel circuit each carry 4 mA RMS. You double the frequency while keeping the source voltage amplitude fixed. What RMS current does the source meter read in steady state?",
         "choices": [
           "6 mA",
@@ -2034,6 +2070,11 @@
   {
     "number": 7,
     "title": "Frequency response and periodicity",
+    "goal": "Read the resonant peak and half-power bandwidth from a frequency sweep.",
+    "opening": [
+      "In this unit we'll see how a circuit can pass some frequencies and suppress others. Last time we saw that the voltage drops across an inductor and a capacitor can cancel. At that frequency a series RLC circuit driven by a fixed voltage amplitude draws the most current. How sharp is that peak? We'll keep the input amplitude fixed and vary the frequency on either side of resonance.",
+      "Then we'll use a filter. For each tone we'll track the change in amplitude and the shift in the time of each peak. Once we can follow one tone, we can follow two. Will their sum repeat? That will depend on how the two frequencies are related."
+    ],
     "order": [
       "start",
       "1",
@@ -2050,7 +2091,7 @@
     ],
     "notes": [
       {
-        "title": "Where does a series RLC circuit pass the most current?",
+        "title": "Peak current in a series RLC circuit",
         "body": "Apply a sinusoidal voltage and watch the current while sweeping the frequency. At low frequencies the capacitor limits the current. At high frequencies the inductor limits it. Between them, the two reactances cancel.",
         "formula": "I/V = 1/[R + j(ωL − 1/(ωC))]",
         "demo": "resonance"
@@ -2086,7 +2127,7 @@
     },
     "questions": {
       "2": {
-        "title": "Height of the resonance peak",
+        "title": "Resistance and peak current",
         "prompt": "A series RLC circuit is driven at resonance with a fixed voltage amplitude. If the resistance doubles, what happens to the current amplitude?",
         "choices": [
           "It halves",
@@ -2106,7 +2147,7 @@
         }
       },
       "4": {
-        "title": "Reading two crests",
+        "title": "Phase at the corner frequency",
         "prompt": "At the corner frequency of an RC low-pass filter, the output crest arrives one eighth of a cycle after the input crest. What does this show?",
         "choices": [
           "The output frequency is lower",
@@ -2126,6 +2167,7 @@
         }
       },
       "probe": {
+        "title": "Inductance and half-power bandwidth",
         "prompt": "You double the inductance of a series RLC circuit while keeping its resistance and capacitance fixed. What happens to the half-power bandwidth of the current response?",
         "choices": [
           "It doubles.",
@@ -2287,7 +2329,7 @@
           "cue": "The capacitive drop"
         }
       ],
-      "title": "Current or capacitor voltage?",
+      "title": "Capacitor voltage at peak current",
       "prompt": "A 6 V peak sinusoid drives a series circuit with $R=3\\,\\Omega$, $L=0.3$ H and $C=1/30$ F. The output is the voltage across the capacitor. Evaluate it at the frequency of maximum current.",
       "parts": [
         {
@@ -2354,6 +2396,11 @@
   {
     "number": 8,
     "title": "Fourier series and periodic filtering",
+    "goal": "Find the harmonics in one period and predict how a filter changes each one.",
+    "opening": [
+      "Today we'll use a Fourier series to find which tones make up a repeating signal. Last time we sent two sinusoids through a filter. Picture the flat sections and abrupt jumps in a square wave. Can we approximate those sharp corners by adding smooth sinusoids? The key is to look at one full period of the square wave.",
+      "We'll look for a constant term and for tones that fit a whole number of cycles into that period. We'll find how much of each frequency to include, then see which parts survive a filter. Let's start with the constant term. What steady voltage would give us the same area over one period?"
+    ],
     "order": [
       "start",
       "1",
@@ -2403,7 +2450,7 @@
     },
     "questions": {
       "2": {
-        "title": "A new average",
+        "title": "DC term of a two-level signal",
         "prompt": "A switch spends half of each cycle at +3 V and the other half at −1 V. What is the constant Fourier term?",
         "choices": [
           "0 V",
@@ -2423,7 +2470,7 @@
         }
       },
       "4": {
-        "title": "Passing a single harmonic",
+        "title": "Output of a low-pass filter",
         "prompt": "A square wave has zero mean and only odd harmonics. A low-pass filter passes its fundamental and blocks the third harmonic and everything above it. What comes out?",
         "choices": [
           "A sinusoid",
@@ -2443,6 +2490,7 @@
         }
       },
       "probe": {
+        "title": "Negative-frequency coefficient of a cosine",
         "prompt": "A real cosine has peak amplitude 6 and zero phase. What is the complex Fourier coefficient at its negative frequency?",
         "choices": [
           "0",
@@ -2601,7 +2649,7 @@
           "cue": "Mean square"
         }
       ],
-      "title": "What changes when a square wave moves up?",
+      "title": "Filtering a square wave with a DC offset",
       "prompt": "A two-second periodic voltage is 5 V from $t=0$ to 1 s and −1 V from 1 to 2 s. An ideal low-pass filter passes DC and the fundamental unchanged and rejects all higher harmonics.",
       "parts": [
         {
@@ -2660,6 +2708,11 @@
   {
     "number": 9,
     "title": "Fourier transforms and bandwidth",
+    "goal": "Use a pulse spectrum to calculate the fraction of energy in a frequency band.",
+    "opening": [
+      "Last time our signals repeated. In this unit we'll find the spectrum of a single pulse. Imagine sending a short pulse once every second. If we double the time between pulses, what happens to the spacing between the harmonics? The lines in the spectrum move closer together, even though the shape of each pulse stays the same.",
+      "Now separate the pulses so far that we're left with just one. We'll use the Fourier transform to describe its continuous spectrum. We'll see how the spectrum changes if we stretch or delay the pulse. Then we'll ask how much bandwidth we need to keep most of the pulse energy."
+    ],
     "order": [
       "start",
       "1",
@@ -2716,7 +2769,7 @@
     },
     "questions": {
       "2": {
-        "title": "Stretch and delay",
+        "title": "Spectrum of a stretched and delayed pulse",
         "prompt": "A pulse spectrum has a peak at 8 rad/s. You stretch the pulse to twice its duration and then delay it by 3 s. Where is that magnitude peak now?",
         "choices": [
           "4 rad/s",
@@ -2736,7 +2789,7 @@
         }
       },
       "4": {
-        "title": "A smaller window",
+        "title": "Energy in the central frequency band",
         "prompt": "A signal’s squared spectral magnitude is constant from −4 to +4 Hz and zero elsewhere. What fraction of its energy lies between −2 and +2 Hz?",
         "choices": [
           "One quarter",
@@ -2756,6 +2809,7 @@
         }
       },
       "probe": {
+        "title": "Zero-frequency value of a wider pulse",
         "prompt": "A unit-height pulse extends from −1 s to 1 s. Now double its duration without changing its height. With $X(\\omega)=\\int x(t)e^{-j\\omega t}dt$, what is the new $X(0)$?",
         "choices": [
           "1",
@@ -2978,6 +3032,11 @@
   {
     "number": 10,
     "title": "Filtering and modulation",
+    "goal": "Follow a message through mixing and filtering to predict the recovered signal.",
+    "opening": [
+      "Today we'll use what we know about frequency bands to see how a radio receiver selects one station. Think of two stations broadcasting speech at the same time. The voices can contain exactly the same audio frequencies. If we just add the two signals, how could a receiver keep the messages apart? Each station first moves its message to a different band of frequencies.",
+      "We'll see how multiplying by a cosine moves a band, and how a filter can select one of the copies. Once we've selected a station, can we bring the message back without changing its shape? We'll look at the phase of the filter's response to find out whether all the tones arrive with the same delay."
+    ],
     "order": [
       "start",
       "1",
@@ -3030,7 +3089,7 @@
     },
     "questions": {
       "2": {
-        "title": "Moving both edges",
+        "title": "Frequency range of a shifted band",
         "prompt": "A signal occupies −300 to +300 Hz. You multiply it by a 2,000 Hz cosine. Where is the positive-frequency copy?",
         "choices": [
           "1,700 to 2,300 Hz",
@@ -3050,7 +3109,7 @@
         }
       },
       "4": {
-        "title": "Selecting the upper tone",
+        "title": "Mixer output after filtering",
         "prompt": "A mixer multiplies a 3 kHz cosine by a 10 kHz cosine. A filter passes only frequencies with $12<|f|<14$ kHz. Which tone reaches the output?",
         "choices": [
           "7 kHz",
@@ -3070,6 +3129,7 @@
         }
       },
       "probe": {
+        "title": "Gain of a coherent receiver",
         "prompt": "Both multipliers use the same carrier $2\\cos(\\omega_0t)$. An ideal low-pass filter passes only the baseband copy. Which passband gain restores the original message amplitude?",
         "choices": [
           "2",
@@ -3290,6 +3350,11 @@
   {
     "number": 11,
     "title": "Convolution and signed overlap",
+    "goal": "Find the interval of overlap and integrate the signed product to predict the output.",
+    "opening": [
+      "We've used the frequency response to find a filter's output. In this unit we'll find that same output directly in time. Send in a short pulse. What remains at the output after the pulse ends? A capacitor can keep discharging long after the source has returned to zero.",
+      "For a linear time-invariant system, we can add the responses to all the little pieces of an input. The operation that does that is called convolution. At any particular instant, which earlier times actually contribute? We'll first test for linearity and time invariance. Then we'll see how the overlap of two signals sets the limits of integration."
+    ],
     "order": [
       "start",
       "tests",
@@ -3345,7 +3410,7 @@
     },
     "questions": {
       "2": {
-        "title": "A moving window",
+        "title": "Sign of the overlap integral",
         "prompt": "The signal is +1 on (0, 1), −1 on (2, 3) and zero elsewhere. A positive pulse spans (1.25, 2.25). What sign does the integral of their product have?",
         "choices": [
           "Positive",
@@ -3365,7 +3430,7 @@
         }
       },
       "4": {
-        "title": "Crossing the sign change",
+        "title": "Area in a fixed window",
         "prompt": "A signal is +1 from 0 to 1 and −1 from 1 to 2. A unit-height window covers 0.5 to 1.5. What is the signed area inside the window?",
         "choices": [
           "0",
@@ -3385,6 +3450,7 @@
         }
       },
       "probe": {
+        "title": "Rate of change of area in a moving window",
         "prompt": "A unit-height window straddles a jump from +1 to −1. Now slide it to the left at one unit per second. While the edges stay on opposite sides of the jump, how fast does the signed area inside the window change?",
         "choices": [
           "It increases by 2 units per second.",
@@ -3609,6 +3675,11 @@
   {
     "number": 12,
     "title": "Impulses, step responses, and sampling",
+    "goal": "Use impulses to model sampling and identify tones that produce the same samples.",
+    "opening": [
+      "In this unit we'll ask how often we need to sample a signal to tell which frequencies it contains. Start by measuring the height of a signal at one instant. Now repeat that measurement at equally spaced times. If we keep just the dots, could two different curves fit them exactly?",
+      "We'll use an impulse to describe a single measurement, then a row of impulses to represent sampling. That will let us ask how close the samples must be to distinguish a fast oscillation from a slow one. First we need to know what the weight of one impulse means."
+    ],
     "order": [
       "start",
       "1",
@@ -3667,7 +3738,7 @@
     },
     "questions": {
       "2": {
-        "title": "A downward jump",
+        "title": "Impulse weight at a downward jump",
         "prompt": "A step response jumps from 3 to 1. What is the weight of the impulse in its derivative at the jump?",
         "choices": [
           "+2",
@@ -3687,7 +3758,7 @@
         }
       },
       "4": {
-        "title": "A slower cosine",
+        "title": "Alias of a sampled cosine",
         "prompt": "A zero-phase 8 kHz cosine is sampled at 10 kHz. Which slower cosine with the same amplitude and initial phase gives the same samples?",
         "choices": [
           "2 kHz",
@@ -3707,6 +3778,7 @@
         }
       },
       "probe": {
+        "title": "Impulse response at a change of slope",
         "prompt": "A step response falls with slope −1 just before $t=2$ and is flat just afterward. The two pieces meet continuously. What impulse occurs at $t=2$ in the impulse response?",
         "choices": [
           "An impulse of weight −1",
@@ -3941,6 +4013,11 @@
   {
     "number": 13,
     "title": "Laplace transforms and stability",
+    "goal": "Use the region of convergence to decide whether an impulse response is stable.",
+    "opening": [
+      "Today we'll see how the Laplace transform can describe a response that grows with time. We've been taking the Fourier transform of the impulse response. For a signal that grows exponentially, the ordinary Fourier integral fails to converge. Could we weight the signal so the tail dies away?",
+      "We'll multiply by a decaying exponential before we integrate. Which weights make the integral converge? The answer gives us the region of convergence. We'll use that region to tell whether a signal extends into the future or the past, and to test a system for stability."
+    ],
     "order": [
       "start",
       "1",
@@ -3956,7 +4033,7 @@
     ],
     "notes": [
       {
-        "title": "Where does the transform converge?",
+        "title": "Region of convergence",
         "body": "Write s = σ + jω in the bilateral Laplace integral. The factor e^(−σt) weights the two tails of x(t) in opposite directions. The Fourier factor rotates without changing magnitude. Look for every σ that makes the weighted tails absolutely integrable.",
         "formula": "X(s) = ∫ (−∞ to ∞) x(t)e^(−st) dt",
         "example": "For x(t) = e^(−2t)u(t), convergence of the positive-time tail requires σ > −2. In that half-plane X(s) = 1/(s+2)."
@@ -3993,7 +4070,7 @@
     },
     "questions": {
       "2": {
-        "title": "A left-sided tail",
+        "title": "Convergence for a left-sided exponential",
         "prompt": "For $t<0$, a left-sided signal is $e^{3t}$. The Laplace weighting gives $e^{(3-\\sigma)t}$. Which values of $\\sigma$ make this decay as $t\\to-\\infty$?",
         "choices": [
           "$\\sigma<3$",
@@ -4013,7 +4090,7 @@
         }
       },
       "4": {
-        "title": "The imaginary axis",
+        "title": "Stable region for a single pole",
         "prompt": "A system has $H(s)=1/(s+2)$. Which region of convergence gives a stable system?",
         "choices": [
           "$\\operatorname{Re}(s)<-2$",
@@ -4031,6 +4108,7 @@
         }
       },
       "probe": {
+        "title": "Output bound from the impulse response",
         "prompt": "For an LTI system the integral of $|h(t)|$ over all time is 2. Every input value has magnitude at most 3. Which bound on the magnitude of the output is guaranteed by these facts alone?",
         "choices": [
           "At most 2",
@@ -4262,6 +4340,11 @@
   {
     "number": 14,
     "title": "Switched circuits and feedback in the Laplace domain",
+    "goal": "Include the initial capacitor voltage in a circuit model and predict how feedback changes its response.",
+    "opening": [
+      "In this unit we'll use the one-sided Laplace transform to solve a circuit problem we've seen before. We followed the voltage on a capacitor from its initial value to its final value after the switch closed. If the capacitor is already charged, where does its initial voltage enter the calculation?",
+      "We'll keep track of that initial voltage as we transform the derivative. Then we'll check the answer by going back to time zero. Once we have the transform, we can also ask what sets the speed of the response. We'll see how feeding part of the output back to the input moves the poles, and what that means for stability."
+    ],
     "order": [
       "start",
       "1",
@@ -4317,7 +4400,7 @@
     },
     "questions": {
       "2": {
-        "title": "A discharge in two steps",
+        "title": "Capacitor voltage later in a discharge",
         "prompt": "A capacitor discharges from 8 V through a fixed resistor. It reaches 4 V after 1 s. What voltage remains after 2 s?",
         "choices": [
           "0 V",
@@ -4337,7 +4420,7 @@
         }
       },
       "4": {
-        "title": "Moving a pole",
+        "title": "Time constant after feedback",
         "prompt": "Negative feedback moves a pole from −2 to −6 in a first-order system. How does the time constant change?",
         "choices": [
           "It becomes one third as long",
@@ -4357,6 +4440,7 @@
         }
       },
       "probe": {
+        "title": "Transform of the voltage derivative",
         "prompt": "The voltage on a capacitor just before switching is 5 V. What is the one-sided Laplace transform of its voltage derivative?",
         "choices": [
           "$sV(s)$",

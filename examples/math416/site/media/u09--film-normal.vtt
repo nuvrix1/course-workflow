@@ -1,0 +1,135 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.950
+Today we'll compare
+a map with its adjoint.
+
+00:00:03.950 --> 00:00:09.332
+We'll ask when we can find
+an orthonormal basis of eigenvectors,
+
+00:00:09.332 --> 00:00:12.224
+then use what we learn to measure
+
+00:00:12.224 --> 00:00:15.439
+how much a map stretches a vector.
+
+00:00:15.439 --> 00:00:19.835
+This shear adds the second
+coordinate to the first.
+
+00:00:19.835 --> 00:00:22.032
+In the standard real plane
+
+00:00:22.032 --> 00:00:26.478
+its adjoint adds the first
+coordinate to the second.
+
+00:00:26.478 --> 00:00:35.234
+Do they stretch every input equally?
+
+00:00:35.354 --> 00:00:37.826
+Try the first unit vector.
+
+00:00:37.826 --> 00:00:39.782
+The shear fixes it.
+
+00:00:39.782 --> 00:00:44.033
+The adjoint produces one,
+one, whose length is
+
+00:00:44.033 --> 00:00:45.988
+square root of two.
+
+00:00:45.988 --> 00:00:49.540
+One test disproves
+equality for all inputs.
+
+00:00:51.582 --> 00:00:55.656
+How does this compare
+the two possible products?
+
+00:00:55.656 --> 00:00:59.163
+Move one factor across
+an inner product.
+
+00:00:59.163 --> 00:01:02.201
+The squared length of the image uses
+
+00:01:02.201 --> 00:01:05.333
+the adjoint after
+the original operator.
+
+00:01:07.472 --> 00:01:09.573
+For the adjoint image,
+
+00:01:09.573 --> 00:01:12.612
+the order reverses. An operator is
+
+00:01:12.612 --> 00:01:16.686
+called normal when it
+commutes with its adjoint.
+
+00:01:16.686 --> 00:01:18.580
+Normality immediately gives
+
+00:01:18.580 --> 00:01:21.097
+equal lengths on each input.
+
+00:01:23.090 --> 00:01:26.696
+Conversely,
+if the lengths always agree,
+
+00:01:26.696 --> 00:01:29.558
+the difference of the products gives
+
+00:01:29.558 --> 00:01:32.274
+zero in every diagonal pairing.
+
+00:01:32.274 --> 00:01:34.814
+Both products are self-adjoint,
+
+00:01:34.814 --> 00:01:37.380
+so their difference is too.
+
+00:01:39.275 --> 00:01:43.427
+Expand that pairing on
+the sum of two vectors.
+
+00:01:43.427 --> 00:01:46.740
+With the diagonal terms gone, we get
+
+00:01:46.740 --> 00:01:52.004
+twice the real part of the mixed
+pairing, equal to zero.
+
+00:01:53.947 --> 00:01:57.258
+Take the second vector to be the image
+
+00:01:57.258 --> 00:02:00.297
+of the first under the difference.
+
+00:02:00.297 --> 00:02:03.786
+The real part is now a squared norm,
+
+00:02:03.786 --> 00:02:05.436
+forcing the difference
+
+00:02:05.436 --> 00:02:06.636
+to vanish.
+
+00:02:08.539 --> 00:02:11.529
+This test works over both fields.
+
+00:02:11.529 --> 00:02:13.679
+As a quick consequence,
+
+00:02:13.679 --> 00:02:16.394
+a normal operator and its adjoint
+
+00:02:16.394 --> 00:02:19.061
+kill exactly the same vectors,
+
+00:02:19.061 --> 00:02:21.774
+since zero length detects zero.
+

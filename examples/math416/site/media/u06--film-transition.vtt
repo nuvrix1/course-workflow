@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.210
+Today we'll change the basis
+and keep the same linear map.
+
+00:00:05.210 --> 00:00:08.589
+We'll look for directions
+the map preserves
+
+00:00:08.589 --> 00:00:12.790
+and see when we can make
+its matrix triangular.
+
+00:00:12.790 --> 00:00:16.395
+The identity sends
+every vector to itself.
+
+00:00:16.395 --> 00:00:19.384
+Can its matrix have a nonzero entry
+
+00:00:19.384 --> 00:00:24.001
+below the diagonal if we
+change just the input basis?
+
+00:00:25.994 --> 00:00:29.374
+Keep standard coordinates
+for the output.
+
+00:00:29.374 --> 00:00:30.956
+For the input use
+
+00:00:30.956 --> 00:00:33.850
+the diagonal vector one, one,
+
+00:00:33.850 --> 00:00:37.775
+followed by the vertical
+vector zero, one.
+
+00:00:39.670 --> 00:00:42.562
+Feed in the first basis vector.
+
+00:00:42.562 --> 00:00:45.876
+Its new coordinates are one, zero.
+
+00:00:45.876 --> 00:00:49.335
+What should appear
+in the first column,
+
+00:00:49.335 --> 00:00:58.384
+where we must report
+standard coordinates?
+
+00:00:58.504 --> 00:01:00.636
+We need one, one.
+
+00:01:00.636 --> 00:01:03.402
+Repeat with the vertical vector.
+
+00:01:03.402 --> 00:01:06.908
+The columns of the
+transition matrix P are
+
+00:01:06.908 --> 00:01:11.398
+the two input basis vectors
+written in standard coordinates.
+
+00:01:13.683 --> 00:01:18.451
+Read the input basis first
+and the output basis second.
+
+00:01:18.451 --> 00:01:21.713
+A copies of the diagonal and b copies
+
+00:01:21.713 --> 00:01:25.619
+of the vertical produce a, a plus b.
+
+00:01:27.417 --> 00:01:30.309
+Reverse the trip. From x equals
+
+00:01:30.309 --> 00:01:33.037
+a and y equals a plus b,
+
+00:01:33.037 --> 00:01:37.636
+we recover a equals x
+and b equals y minus x.
+
+00:01:39.433 --> 00:01:40.801
+A round trip
+
+00:01:40.801 --> 00:01:43.904
+restores every coordinate column.
+
+00:01:43.904 --> 00:01:46.489
+That gives an inverse even
+
+00:01:46.489 --> 00:01:49.362
+before computing any entries.
+
+00:01:49.362 --> 00:01:53.641
+Switching the basis labels
+reverses the conversion.
+

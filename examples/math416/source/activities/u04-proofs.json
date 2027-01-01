@@ -1,0 +1,182 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-extension",
+      "title": "Building a linear map from prescribed images",
+      "body": [
+        "Let \\((v_1,\\ldots,v_n)\\) be a basis of \\(V\\) and choose any \\(w_1,\\ldots,w_n\\) in \\(W\\). Exactly one linear map \\(T\\) satisfies \\(Tv_j=w_j\\) for each \\(j\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-extension",
+          "prompt": "Which list has to be independent for the formula \\(T(\\sum_j a_jv_j)=\\sum_j a_jw_j\\) to use unambiguous input coordinates?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The image list",
+                "b": "The input basis"
+              },
+              "key": "b",
+              "errors": {
+                "a": "A linear map can send every input to zero. What matters is whether an input offers two conflicting instructions."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u04/film-extension/step-5",
+              "label": "Specifying a map on a basis"
+            }
+          ],
+          "solution": "Two expansions of the same input differ by a zero relation among the \\(v_j\\).\n\nEvery vector of \\(V\\) has a basis expansion. Its coefficients are unique. The displayed formula therefore defines one output for every input.\n\nIf \\(u\\) and \\(v\\) have coordinates \\(a_j\\) and \\(b_j\\), then \\(su+tv\\) has coordinates \\(sa_j+tb_j\\). The formula yields \\(T(su+tv)=sTu+tTv\\), so the map is linear.\n\nThe coordinate list of \\(v_k\\) has a single one in slot \\(k\\), giving \\(Tv_k=w_k\\). Any other linear map with these images must produce the same output on every expansion.\n\nPrescribe images for \\(e_1,e_2,e_1+e_2\\) in the plane. Sending the first two to zero and the third to one is impossible. If only \\(e_1\\) is prescribed, different values at \\(e_2\\) instead give many extensions."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-null",
+      "title": "Range containment and the zero composite",
+      "body": [
+        "Let \\(T:U\\to V\\) and \\(S:V\\to W\\) be linear. Then \\(ST=0\\) exactly when \\(\\operatorname{range}T\\subseteq\\ker S\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-null",
+          "prompt": "To prove the inclusion from \\(ST=0\\), how should you introduce an arbitrary vector \\(y\\) in the range of \\(T\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Choose \\(y\\) in the kernel of \\(S\\).",
+                "b": "Write \\(y=Tx\\) for some \\(x\\in U\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "That starts at the other end of the inclusion. The claim must hold even for an output of \\(T\\) that you have never tested."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u04/film-null/step-4",
+              "label": "Null space, range and recoverability"
+            }
+          ],
+          "solution": "Now \\(Sy\\) is a value of the given composite.\n\nAssume \\(ST=0\\). Choose \\(y=Tx\\) in the range of \\(T\\). Then \\(Sy=S(Tx)=0\\), so \\(y\\in\\ker S\\).\n\nConversely, suppose the range is contained in the kernel. For any \\(x\\in U\\), the vector \\(Tx\\) is in the range of \\(T\\), hence \\(STx=0\\).\n\nThis holds on every input, so the composite equals the zero map. Both the range and the kernel in the claim are subspaces of the same middle space \\(V\\).\n\nThe two factors can both be nonzero. Take \\(T(t)=(t,0)\\) and \\(S(x,y)=y\\). The first map lands exactly on the line killed by the second."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-rank",
+      "title": "The independence step in rank–nullity",
+      "body": [
+        "Let \\(T:V\\to W\\) be linear and let \\(V\\) have finite dimension. Then \\(\\dim V=\\dim\\ker T+\\dim\\operatorname{range}T\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-rank",
+          "prompt": "Extend a basis \\((u_i)\\) of the kernel by vectors \\((v_j)\\) to a basis of \\(V\\). If \\(\\sum_j b_jTv_j=0\\), what follows immediately?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(\\sum_j b_jv_j\\) belongs to \\(\\ker T\\).",
+                "b": "\\(\\sum_j b_jv_j\\) is zero because \\(T\\) is injective."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Injectivity is not a hypothesis. The kernel may have positive dimension."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u04/film-rank/step-5",
+              "label": "Rank and nullity by basis extension"
+            }
+          ],
+          "solution": "It has zero image. Next use both parts of the extended basis.\n\nExpand any \\(x\\in V\\) in the extended basis. Applying \\(T\\) kills the \\(u_i\\) terms. Therefore the list \\((Tv_j)\\) spans the range.\n\nFor a zero relation among the \\(Tv_j\\), the vector \\(\\sum_j b_jv_j\\) belongs to the kernel, so it equals \\(\\sum_i c_i u_i\\).\n\nBring all terms to one side. Independence of the extended basis forces every \\(b_j\\) and \\(c_i\\) to vanish.\n\nThus \\((Tv_j)\\) is a basis of the range. Its length plus the number of \\(u_i\\) is the length of the original basis of \\(V\\).\n\nExtending with a merely spanning list can ruin the independence step. For \\(T(x,y)=x\\), start with \\((0,1)\\) in the kernel and append \\((1,0),(1,1)\\). The two images are both \\(1\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-quotient-case",
+      "title": "Quotient spaces and cosets",
+      "body": [
+        "A quotient treats vectors differing by a vector of a chosen subspace as equivalent. In \\(\\mathbb R^3\\) take \\(U=\\operatorname{span}\\{(1,1,0)\\}\\). Starting at \\(v=(3,1,4)\\), which points can you reach by adding elements of \\(U\\)?",
+        "That whole line is one vector of \\(\\mathbb R^3/U\\). We write it as \\([v]=v+U\\). Any point on the line is a representative."
+      ],
+      "parts": [
+        {
+          "id": "extra-quotient-case-response",
+          "prompt": "Which point also represents \\([v]\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\((2,0,5)\\)",
+                "b": "\\((5,3,4)\\)",
+                "c": "\\((3,3,4)\\)"
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "The third coordinate changed. Can adding a multiple of \\((1,1,0)\\) do that?",
+                "c": "The changes to the first two coordinates would have to agree."
+              }
+            }
+          ],
+          "solution": "The difference from \\(v\\) is \\((2,2,0)\\), twice the generator of \\(U\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-quotient-test",
+      "title": "Functions on equivalence classes",
+      "body": [
+        "A quotient treats vectors differing by a vector of a chosen subspace as equivalent. In \\(\\mathbb R^3\\) take \\(U=\\operatorname{span}\\{(1,1,0)\\}\\). Consider the class of \\(v=(3,1,4)\\).",
+        "Write \\([v]+[w]=[v+w]\\) and \\(a[v]=[av]\\). Replacing \\(v\\) by \\(v+u\\) changes these representatives by \\(u\\) and \\(au\\). Both changes lie in \\(U\\). The zero vector of the quotient is \\([0]=U\\).",
+        "Two coordinates locate the line. Adding \\((t,t,0)\\) preserves \\(x-y\\) and \\(z\\). Conversely, if those two readings agree, the difference has the form \\((t,t,0)\\).",
+        "Every class has exactly one representative with second coordinate zero. Subtract \\((y,y,0)\\) to get \\((x-y,0,z)\\). Thus \\([e_1],[e_3]\\) form a basis. The original class has coordinates \\((2,4)\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-quotient-test-response",
+          "prompt": "Could the rule \\([x,y,z]\\mapsto x+y\\) define a function on this quotient?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "No",
+                "b": "Yes"
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "Calculate the output twice, once at the origin and once at a nonzero member of \\(U\\)."
+              }
+            }
+          ],
+          "solution": "The representatives \\((0,0,0)\\) and \\((1,1,0)\\) belong to the same class but give \\(0\\) and \\(2\\)."
+        }
+      ]
+    }
+  ]
+}

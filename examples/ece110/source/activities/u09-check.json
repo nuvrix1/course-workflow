@@ -1,0 +1,151 @@
+{
+  "title": "Diodes, rectifiers and clippers",
+  "slides": [
+    {
+      "id": "check",
+      "title": "A reversed series diode",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "Turn the diode around so its cathode faces the input. Keep the 2 kΩ resistor from output to ground and the 0.6 V forward drop. The input alternates between +4 V and −4 V. Which output extremes result?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Output range",
+              "choices": {
+                "either": "−3.4 V to +3.4 V",
+                "low": "−3.4 V to 0 V",
+                "high": "0 V to +3.4 V"
+              },
+              "feedback": "Start from ground. Which source polarity draws current from the resistor into the anode?",
+              "key": "low"
+            }
+          ],
+          "solution": "At −4 V the diode conducts from the resistor toward the input, holding the output at −4 + 0.6 = −3.4 V. At +4 V it blocks current and the resistor holds the output at 0 V.",
+          "hint": "Mark the anode and cathode after the reversal.",
+          "review": [
+            {
+              "target": "u09-lesson/rectifier/conduct",
+              "label": "Tracing the conducting path"
+            }
+          ],
+          "note": "Which way does current flow through the resistor when the diode conducts?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A second path to ground",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A source feeds a node through a series resistor. A diode from that node to ground is conducting. Add a second path from the node to ground through a resistor. Assume the diode still carries positive current. What changes?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The diode current increases.",
+                "b": "The diode current decreases.",
+                "c": "The diode current stays fixed."
+              },
+              "key": "b",
+              "errors": {
+                "a": "How could more current enter the node if both ends of the series resistor stay at the same potentials as before?",
+                "c": "The diode fixes its voltage. Does it also fix its current?"
+              }
+            }
+          ],
+          "hint": "Fix the node at \\(V_{\\rm ON}>0\\). What changed in the equation for current through the series resistor?",
+          "solution": "The node voltage and source are unchanged, so the series current stays fixed. A positive current now leaves by the new path. Less remains for the diode.",
+          "review": [
+            {
+              "target": "u09-lesson/film-shunt/step-4",
+              "label": "Diode current in a loaded divider"
+            }
+          ],
+          "note": "Explain which voltage stays fixed and use the junction rule to account for the new branch."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A signal below the clipping level",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A source varies between \\(-2\\) and \\(+2\\,\\mathrm V\\). It drives an unloaded output through \\(500\\,\\Omega\\). A diode with \\(V_{\\rm ON}=0.5\\,\\mathrm V\\) has its anode at the output and cathode at \\(+2\\,\\mathrm V\\). What is the largest output?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2\\,\\mathrm V\\)",
+                "b": "\\(2.5\\,\\mathrm V\\)",
+                "c": "\\(1.5\\,\\mathrm V\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Can an upper limit force a smaller input up to that value?",
+                "c": "Which end of the diode must be higher by half a volt to conduct?"
+              }
+            }
+          ],
+          "hint": "First test the off state at the largest input. What voltage is across the diode?",
+          "solution": "The largest open state diode voltage is \\(2-2=0\\,\\mathrm V\\). No input reaches the \\(2.5\\,\\mathrm V\\) clipping level. The output follows the source throughout.",
+          "review": [
+            {
+              "target": "u09-lesson/film-clipper/step-3",
+              "label": "Upper and lower clipping levels"
+            }
+          ],
+          "note": "Compare the highest available input to the level needed for conduction."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Polarity at a rectifier load",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Apply \\(-3\\,\\mathrm V\\) to a full bridge and a resistive load. Each diode has a \\(0.5\\,\\mathrm V\\) offset. Measure output in the positive load current direction, with plus where current enters. Which voltage appears?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\,\\mathrm V\\)",
+                "b": "\\(-2\\,\\mathrm V\\)",
+                "c": "\\(+2\\,\\mathrm V\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "A bridge offers a second path. What is the forward drop along it?",
+                "b": "Did the load swap terminals when the conducting pair changed?"
+              }
+            }
+          ],
+          "hint": "Trace a loop beginning at the higher source terminal. Count all the conducting diodes.",
+          "solution": "The complementary pair conducts, maintaining the load current direction. The load sees \\(3-2(0.5)=2\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u09-lesson/film-rectifier/step-7",
+              "label": "Half-wave and bridge rectification"
+            }
+          ],
+          "note": "Explain why reversing the source need not reverse the load current."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

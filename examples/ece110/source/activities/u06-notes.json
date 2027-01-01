@@ -1,0 +1,46 @@
+{
+  "title": "Source characteristics and signed power",
+  "model": 6,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Terminal references",
+      "body": [
+        "Mark the two terminals of the port. Define \\(V=V_{\\rm top}-V_{\\rm bottom}\\) and specify where the current enters. Absorbed power is \\(VI\\) at a device with the arrow entering its positive reference terminal, and \\(-VI\\) if it leaves there."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Straight characteristics",
+      "body": [
+        "For a nonvertical straight line, \\(I=mV+b\\) with \\(m=(I_2-I_1)/(V_2-V_1)\\) in amperes per volt and \\(b=I_1-mV_1\\) in amps. Open circuit imposes \\(I=0\\). An ideal short imposes \\(V=0\\). Calculate a short using the model. Avoid shorting a physical supply."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Ideal limits",
+      "body": [
+        "On a graph with voltage horizontal, an ideal voltage source has a vertical line at its set voltage. An ideal current source has a horizontal line at its set current. To determine a more complicated line, apply the junction and loop rules while retaining symbolic port variables."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Matching two circuits",
+      "body": [
+        "Use the same reference polarity and direction on both graphs. If both currents are drawn into their respective boxes then \\(I_1+I_2=0\\) at the connection. Reverse one reference before looking for an intersection. The common voltage and current must satisfy both circuit relations."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Sign intervals",
+      "body": [
+        "For a current entering the positive terminal, solve \\(VI\\ge0\\) if no power may be supplied, and \\(VI>0\\) for strict absorption. Check both \\(V=0\\) and \\(I=0\\) and test the intervals between and beyond the zeros."
+      ]
+    }
+  ]
+}

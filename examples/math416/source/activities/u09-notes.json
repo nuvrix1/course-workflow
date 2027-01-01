@@ -1,0 +1,70 @@
+{
+  "title": "Normal operators and singular values",
+  "model": 9,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Normality",
+      "body": [
+        "\\(T\\) is normal if \\(T^*T=TT^*\\). Equivalently \\(\\|Tv\\|=\\|T^*v\\|\\) for every \\(v\\). Apply this test to a normal shift \\(T-\\lambda I\\) to relate the eigenvectors of \\(T\\) and \\(T^*\\). Distinct eigenspaces of a normal operator are perpendicular."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Spectral theorem",
+      "body": [
+        "In a finite-dimensional complex inner product space, an orthonormal eigenbasis exists exactly for normal operators. Over \\(\\mathbb R\\) it exists exactly for self-adjoint operators. A unitary diagonalization preserves inner products. An arbitrary change of basis may change coordinate dot products."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Positive operators",
+      "body": [
+        "Positive means \\(P=P^*\\) and \\(\\langle Pv,v\\rangle\\ge0\\) for all \\(v\\). Zero eigenvalues are allowed. Use the spectral theorem to take nonnegative square roots along the orthonormal eigenvectors. Any product \\(B^*B\\) is positive."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Isometry and unitarity",
+      "body": [
+        "\\(S:V\\to W\\) preserves lengths exactly when \\(S^*S=I_V\\). Its columns in orthonormal coordinates form an orthonormal list. In finite dimension an isometry \\(S:V\\to V\\) is unitary, with \\(S^{-1}=S^*\\). Taking adjoints reverses products."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Singular values",
+      "body": [
+        "Take the square roots of the eigenvalues of \\(T^*T\\) in decreasing order, with one entry per input dimension, including zeros. The positive count is the rank. The positive lists for \\(T\\) and \\(T^*\\) coincide. Their zero counts can differ."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Singular value decomposition",
+      "body": [
+        "Choose an orthonormal eigenbasis \\(T^*Te_j=s_j^2 e_j\\). For \\(s_j>0\\), set \\(f_j=Te_j/s_j\\). Then \\(Tv=\\sum_{s_j>0}s_j\\langle v,e_j\\rangle f_j\\). In the reduced factorization \\(A=BDC^*\\), \\(B\\) and \\(C\\) have orthonormal columns and \\(D\\) holds the positive entries."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Stretch bounds and polar decomposition",
+      "body": [
+        "For positive input dimension, \\(s_n\\|v\\|\\le\\|Tv\\|\\le s_1\\|v\\|\\). An operator can be factored as \\(T=U\\sqrt{T^*T}\\) with \\(U\\) unitary. The choice of \\(U\\) on a nonzero kernel is not unique."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Powers",
+      "body": [
+        "Put \\(K_j=\\ker T^j\\). These spaces are nested and \\(K_{j+1}\\) is the preimage of \\(K_j\\) under \\(T\\). In dimension \\(n\\) the chain stabilizes by \\(K_n\\). A stable kernel need not equal the entire space."
+      ]
+    }
+  ]
+}

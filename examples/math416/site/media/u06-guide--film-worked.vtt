@@ -1,0 +1,123 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.305
+Consider the reflection that sends x,
+
+00:00:03.305 --> 00:00:06.922
+y to x minus twice y, negative y.
+
+00:00:06.922 --> 00:00:09.668
+Find its matrix in a new basis
+
+00:00:09.668 --> 00:00:12.654
+and identify the lines that survive.
+
+00:00:14.744 --> 00:00:17.783
+Our ordered basis starts with one,
+
+00:00:17.783 --> 00:00:21.128
+one, and ends with one, zero.
+
+00:00:21.128 --> 00:00:23.844
+Place these vectors in columns.
+
+00:00:23.844 --> 00:00:28.656
+This gives the conversion from
+basis B to standard coordinates.
+
+00:00:30.942 --> 00:00:32.397
+A combination with
+
+00:00:32.397 --> 00:00:34.497
+coefficients a and b has
+
+00:00:34.497 --> 00:00:37.762
+standard coordinates a plus b, a.
+
+00:00:37.762 --> 00:00:46.988
+Which two coefficients
+reconstruct x, y?
+
+00:00:47.108 --> 00:00:50.226
+The second row gives a equals y.
+
+00:00:50.226 --> 00:00:53.666
+The first gives b equals x minus y.
+
+00:00:53.666 --> 00:00:56.156
+Read those coefficients to build
+
+00:00:56.156 --> 00:00:57.833
+the inverse matrix.
+
+00:00:59.874 --> 00:01:03.413
+Check the round trip with one, one.
+
+00:01:03.413 --> 00:01:06.694
+The inverse sends this
+first basis vector
+
+00:01:06.694 --> 00:01:09.518
+to one, zero, as required.
+
+00:01:11.656 --> 00:01:16.765
+In standard coordinates the columns
+of the reflection are one,
+
+00:01:16.765 --> 00:01:20.176
+zero and negative two, negative one.
+
+00:01:20.176 --> 00:01:25.566
+Multiply on the right by P
+to feed in the new basis vectors.
+
+00:01:27.656 --> 00:01:32.101
+The first column is negative
+the first basis vector.
+
+00:01:32.101 --> 00:01:36.028
+The second column is
+the second basis vector.
+
+00:01:36.028 --> 00:01:46.015
+Predict the result of the final
+coordinate conversion.
+
+00:01:46.135 --> 00:01:49.915
+Multiplying on the left
+by P inverse gives a
+
+00:01:49.915 --> 00:01:54.830
+diagonal matrix. Negative one
+acts along the first line,
+
+00:01:54.830 --> 00:01:57.396
+positive one along the second.
+
+00:01:59.437 --> 00:02:02.329
+Check a vector on neither line.
+
+00:02:02.329 --> 00:02:03.865
+Three, two has
+
+00:02:03.865 --> 00:02:06.387
+new coordinates two, one.
+
+00:02:06.387 --> 00:02:11.298
+The diagonal action changes
+those to negative two, one.
+
+00:02:13.193 --> 00:02:15.343
+Convert back. We obtain
+
+00:02:15.343 --> 00:02:17.963
+negative one, negative two,
+
+00:02:17.963 --> 00:02:21.294
+exactly what the original
+formula gives.
+
+00:02:21.294 --> 00:02:25.882
+This test checks the direction
+of both coordinate conversions.
+

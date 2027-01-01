@@ -1,0 +1,70 @@
+{
+  "title": "Fields and vector space axioms",
+  "model": 2,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Field checklist",
+      "body": [
+        "In a field \\(\\mathbb F\\), addition and multiplication are closed, associative and commutative. They have identities \\(0\\ne1\\). Every element has an additive inverse, every nonzero element a multiplicative inverse, and \\(a(b+c)=ab+ac\\). Thus nonzero pivots may be divided out. To disprove a proposed field, one explicit failure suffices."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "What the field changes",
+      "body": [
+        "The field \\(\\mathbb F_2\\) uses remainders modulo two. Here \\(1+1=0\\). A consistent system with \\(d\\) free variables has \\(2^d\\) solutions over this field. Over an infinite field such as \\(\\mathbb R\\) or \\(\\mathbb C\\), any free coordinate gives infinitely many distinct assignments."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Complex pairs",
+      "body": [
+        "Write \\(z=a+bi\\) and \\(w=c+di\\) with real coordinates. Then \\(z+w=(a+c)+(b+d)i\\) and \\(zw=(ac-bd)+(ad+bc)i\\). To check a field identity with three inputs, introduce \\(u=e+fi\\) and compare both real and imaginary parts after expanding each side."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Checking associativity from a definition",
+      "body": [
+        "Try the alternate multiplication \\((a,b)\\circ(c,d)=(ac,ad+bc)\\) on real pairs. The second coordinate of \\(((a,b)\\circ(c,d))\\circ(e,f)\\) is \\(acf+(ad+bc)e\\). With the other grouping it is \\(a(cf+de)+bce\\). Expand to see the same three terms. Both first coordinates are \\(ace\\). This proves associativity for this operation even though \\((0,1)\\) has no multiplicative inverse."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Conjugates and square roots",
+      "body": [
+        "Conjugation gives \\(\\bar z=a-bi\\) and \\(z\\bar z=a^2+b^2\\). For \\(z\\ne0\\), normalize the conjugate by this real number to divide. For \\(z^2=r+si\\), solve \\(a^2-b^2=r\\), \\(2ab=s\\). Test all candidates in the original equations after any squaring."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Vector space checklist",
+      "body": [
+        "Vector addition \\(V\\times V\\to V\\) is commutative and associative, with an identity \\(\\mathbf0\\) and additive inverses. Scalar multiplication \\(\\mathbb F\\times V\\to V\\) satisfies \\(1v=v\\), \\(a(bv)=(ab)v\\), \\(a(u+v)=au+av\\) and \\((a+b)v=av+bv\\). Check closure and both distributive laws separately."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Examples and equality",
+      "body": [
+        "For \\(\\mathbb F^n\\) compare corresponding entries. For functions \\(S\\to\\mathbb F\\) compare values at every input. For \\(P_k(\\mathbb F)\\) compare coefficients from degree zero through \\(k\\). Over finite fields, different formal polynomials may induce the same function."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Proofs from axioms",
+      "body": [
+        "Distinguish \\(0\\in\\mathbb F\\) from \\(\\mathbf0\\in V\\). The inverse of a scalar under addition belongs to the field, while the inverse of a vector under addition belongs to the vector space. In each implication of an axiom replacement, list the laws available before invoking cancellation or an inverse."
+      ]
+    }
+  ]
+}

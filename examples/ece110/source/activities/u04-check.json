@@ -1,0 +1,151 @@
+{
+  "title": "Loop equations and meters",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Measuring current in series",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A real ammeter has a positive resistance. Insert it in series with a resistor and an ideal 5 V supply. How does the current compare with the original circuit without the meter?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Current",
+              "choices": {
+                "a": "Lower",
+                "b": "Unchanged",
+                "c": "Higher"
+              },
+              "feedback": "Where in the loop is the extra voltage drop?",
+              "key": "a"
+            }
+          ],
+          "solution": "The supply voltage stays fixed. The new series resistance raises the total resistance, so current drops. The ideal ammeter limit is zero resistance.",
+          "hint": "Write the loop resistance before and after inserting the ammeter.",
+          "review": [
+            {
+              "target": "u04-lesson/model/rule",
+              "label": "Loading a voltage divider"
+            }
+          ],
+          "note": "Which term in the loop equation accounts for the meter?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Equal opposing sources",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Two ideal \\(6\\,\\mathrm V\\) sources share a bottom node and both have plus on top. A \\(2\\,\\Omega\\) resistor links their top terminals. Add a \\(3\\,\\Omega\\) load directly across the right source. What is the new current through the linking resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2\\,\\mathrm A\\)",
+                "b": "\\(0\\,\\mathrm A\\)",
+                "c": "\\(3\\,\\mathrm A\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does all current drawn by the load have to pass through the link?",
+                "c": "The left terminal is six volts above the bottom. What about the right terminal?"
+              }
+            }
+          ],
+          "hint": "Find both terminal potentials relative to the shared bottom node after connecting the load.",
+          "solution": "Both ideal sources hold their upper nodes at \\(6\\,\\mathrm V\\). The linking resistor has zero drop. The right source alone supplies the \\(2\\,\\mathrm A\\) load current.",
+          "review": [
+            {
+              "target": "u04-lesson/film-opposition/step-5",
+              "label": "Opposing supplies and a signed current"
+            }
+          ],
+          "note": "Use a loop or both node potentials to explain how the load can draw current."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Probes and a hidden midpoint",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A red probe touches node B, a black probe touches A, and the reading is \\(+9\\,\\mathrm V\\). A \\(2\\,\\Omega\\) resistor runs from A to X, then a \\(1\\,\\Omega\\) resistor from X to B. Nothing else touches X. Find \\(V_X-V_B\\).",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(+3\\,\\mathrm V\\)",
+                "b": "\\(-6\\,\\mathrm V\\)",
+                "c": "\\(-3\\,\\mathrm V\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which probe marks the positive input?",
+                "b": "Which resistance lies between X and B?"
+              }
+            }
+          ],
+          "hint": "First recover the voltage from A to B. Mark the endpoints of the requested resistor.",
+          "solution": "\\(V_A-V_B=-9\\,\\mathrm V\\). The X to B resistor takes \\(1/(2+1)\\) of this voltage, so \\(V_X-V_B=-3\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u04-lesson/film-meter/step-6",
+              "label": "Voltmeter polarity and a hidden connection"
+            }
+          ],
+          "note": "Explain the sign from probe placement and the magnitude from the divider."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A meter with finite resistance",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A voltmeter loads the lower half of a divider made of equal positive resistances. Keep the positive ideal supply fixed. If the meter resistance increases, what happens to the reading?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It rises toward half the supply voltage.",
+                "b": "It falls toward zero.",
+                "c": "It stays fixed at half the supply voltage."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Distinguish the current through the meter from the voltage across it.",
+                "c": "What path does a finite meter resistance add?"
+              }
+            }
+          ],
+          "hint": "Look at the parallel combination of the lower resistor and meter as the meter draws less current.",
+          "solution": "\\(R_{\\rm lower}=R\\parallel R_m\\) increases toward \\(R\\) as \\(R_m\\) grows. Its share of the source voltage increases toward one half.",
+          "review": [
+            {
+              "target": "u04-lesson/film-loading/step-3",
+              "label": "A real voltmeter across a divider"
+            }
+          ],
+          "note": "Compare the actual lower resistance with the unloaded value."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

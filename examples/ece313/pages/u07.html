@@ -39,11 +39,11 @@
 <h1><span class="badge">Prelecture</span><i>Processes, approximations and transformations</i></h1>
 <a id="back" href="#slide-overview" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Can a missing range disappear?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Sensor scores and gaps in the data">
+<p class="goal">Use percentile scores to estimate the chance of a batch alarm.</p><h2><span>Sensor scores and gaps in the data</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-overview.mp4" poster="../assets/boards/u07-overview-start.webp" aria-label="Can a missing range disappear?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-overview.mp4" poster="../assets/boards/u07-overview-start.webp" aria-label="Sensor scores and gaps in the data"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.456
@@ -115,9 +115,9 @@ That will tell us how often
 the instrument flags a reading.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-overview-end.webp" width="960" height="720" alt="Can a missing range disappear?" loading="lazy">
+<img class="board" src="../assets/boards/u07-overview-end.webp" width="960" height="720" alt="Sensor scores and gaps in the data" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 16 <b>Overview</b></span>
+<span>Slide 1 of 16 <b>Sensor scores and gaps in the data</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-process">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -147,11 +147,11 @@ the instrument flags a reading.
 <div>
 
 <p>Then we&#39;ll change what the instrument reports. For each possible score, we&#39;ll ask which inputs could have produced it. That will tell us how often the instrument flags a reading.</p></div></li></ol></details></article>
-<article id="slide-process" tabindex="-1" data-stage="prelecture" data-title="Who counted the same arrival twice?">
-<h2><span>Who counted the same arrival twice?</span></h2>
+<article id="slide-process" tabindex="-1" data-stage="prelecture" data-title="Overlapping Poisson counts">
+<h2><span>Overlapping Poisson counts</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-process.mp4" poster="../assets/boards/u07-process-start.webp" aria-label="Who counted the same arrival twice?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-process.mp4" poster="../assets/boards/u07-process-start.webp" aria-label="Overlapping Poisson counts"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.856
@@ -271,9 +271,9 @@ At low rates, the cameras
 probably saw the same car.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-process-end.webp" width="960" height="720" alt="Who counted the same arrival twice?" loading="lazy">
+<img class="board" src="../assets/boards/u07-process-end.webp" width="960" height="720" alt="Overlapping Poisson counts" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 2 of 16 <b>Who counted the same arrival twice?</b></span>
+<span>Slide 2 of 16 <b>Overlapping Poisson counts</b></span>
 <a class="prev" href="#slide-overview">Prev</a>
 <a class="next" href="#slide-q-process">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -303,8 +303,8 @@ probably saw the same car.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>B</mi><mo>=</mo><mn>1</mn><mo>∣</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo>=</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>λ</mi><mrow><mi>λ</mi><mo>+</mo><msup><mi>λ</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>λ</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(B=1\mid A+B=B+C=1)=\frac{\lambda}{\lambda+\lambda^2}=\frac{1}{1+\lambda}</annotation></semantics></math></span></div>
 <p>The exponential cancels from both weights. Given both reports, divide the weight for a shared car by the total. That&#39;s lambda divided by the sum of lambda and lambda squared. Divide top and bottom by lambda. We get one over the quantity one plus lambda. At low rates, the cameras probably saw the same car.</p></div></li></ol></details></article>
-<article id="slide-q-process" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-q-process" tabindex="-1" data-stage="prelecture" data-title="Counting cars in overlapping intervals">
+<h2><span>Counting cars in overlapping intervals</span></h2>
 <form class="exercise" id="q-process" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-process">One camera watches minutes 1 and 2. The other watches minutes 2 and 3 of the same stream of cars. Each reports two cars. If exactly one was shared, how many different cars passed?</legend>
 <img class="figure" src="../assets/figures/u07-cars.svg" alt="Each camera watches two of the three minutes. They share only the interval between minutes 1 and 2." loading="lazy"><label class="choice">
@@ -319,7 +319,7 @@ probably saw the same car.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-process" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-process" hidden>Split the recordings at the start and end of the overlap.<div class="reviews"><a href="u07.html?at=20.05#slide-process">0:20 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-q-process" hidden>Split the recordings at the start and end of the overlap.<div class="reviews"><a href="u07.html?at=20.05#slide-process">0:20 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -335,14 +335,14 @@ probably saw the same car.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>3</b> Each outer minute has one car and the middle has one. The four sightings include one duplicate, so there are three cars.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 16 <b>Question 1</b></span>
+<span>Slide 3 of 16 <b>Counting cars in overlapping intervals</b></span>
 <a class="prev" href="#slide-process">Prev</a>
 <a class="next" href="#slide-clt">Next</a></nav></article>
-<article id="slide-clt" tabindex="-1" data-stage="prelecture" data-title="From many small errors to a bell">
-<h2><span>From many small errors to a bell</span></h2>
+<article id="slide-clt" tabindex="-1" data-stage="prelecture" data-title="The central limit theorem for sums">
+<h2><span>The central limit theorem for sums</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-clt.mp4" poster="../assets/boards/u07-clt-start.webp" aria-label="From many small errors to a bell"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-clt.mp4" poster="../assets/boards/u07-clt-start.webp" aria-label="The central limit theorem for sums"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.821
@@ -456,9 +456,9 @@ Poisson count probability
 when possible.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-clt-end.webp" width="960" height="720" alt="From many small errors to a bell" loading="lazy">
+<img class="board" src="../assets/boards/u07-clt-end.webp" width="960" height="720" alt="The central limit theorem for sums" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 4 of 16 <b>From many small errors to a bell</b></span>
+<span>Slide 4 of 16 <b>The central limit theorem for sums</b></span>
 <a class="prev" href="#slide-q-process">Prev</a>
 <a class="next" href="#slide-q-clt">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -493,8 +493,8 @@ when possible.
 <div>
 
 <p>Skip this correction for continuous waiting times. Even with many terms, skewness can matter far from the center. For an arrival time, compare against the exact Poisson count probability when possible.</p></div></li></ol></details></article>
-<article id="slide-q-clt" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-q-clt" tabindex="-1" data-stage="prelecture" data-title="Boundary for an integer threshold">
+<h2><span>Boundary for an integer threshold</span></h2>
 <form class="exercise" id="q-clt" tabindex="-1" data-correct="0" data-tolerance="0">
 <fieldset><legend id="p-q-clt">A normal approximation replaces each integer count by a unit cell. For at least 17 successes, where does the shaded region start?</legend>
 <img class="figure" src="../assets/figures/u07-cells.svg" alt="Three adjacent unit cells centered at 16, 17 and 18. The marked cell is centered at 17." loading="lazy"><label class="choice">
@@ -509,7 +509,7 @@ when possible.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-clt" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-clt" hidden>Where is the midpoint between 16 and 17?<div class="reviews"><a href="u07.html?at=76.45#slide-clt">1:16 · From many small errors to a bell</a>
+<div class="hint" id="hint-q-clt" hidden>Where is the midpoint between 16 and 17?<div class="reviews"><a href="u07.html?at=76.45#slide-clt">1:16 · The central limit theorem for sums</a>
 <a href="u07.html#topic-2">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -525,14 +525,14 @@ when possible.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>16.5</b> The bin centered at 17 starts at 16.5. The event includes 17, so it needs the entire cell. Starting at 17.5 would model strictly more than 17.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 16 <b>Question 2</b></span>
+<span>Slide 5 of 16 <b>Boundary for an integer threshold</b></span>
 <a class="prev" href="#slide-clt">Prev</a>
 <a class="next" href="#slide-cells">Next</a></nav></article>
-<article id="slide-cells" tabindex="-1" data-stage="prelecture" data-title="What does half a count buy us?">
-<h2><span>What does half a count buy us?</span></h2>
+<article id="slide-cells" tabindex="-1" data-stage="prelecture" data-title="Continuity correction for counts">
+<h2><span>Continuity correction for counts</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-cells.mp4" poster="../assets/boards/u07-cells-start.webp" aria-label="What does half a count buy us?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-cells.mp4" poster="../assets/boards/u07-cells-start.webp" aria-label="Continuity correction for counts"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.268
@@ -687,9 +687,9 @@ about before trusting
 an approximation.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-cells-end.webp" width="960" height="720" alt="What does half a count buy us?" loading="lazy">
+<img class="board" src="../assets/boards/u07-cells-end.webp" width="960" height="720" alt="Continuity correction for counts" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 16 <b>What does half a count buy us?</b></span>
+<span>Slide 6 of 16 <b>Continuity correction for counts</b></span>
 <a class="prev" href="#slide-q-clt">Prev</a>
 <a class="next" href="#slide-fit">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -734,11 +734,11 @@ an approximation.
 <div>
 
 <p>With only one expected success the count piles up near zero. The Gaussian even assigns area to impossible negative counts. Check the shape and the tail you care about before trusting an approximation.</p></div></li></ol></details></article>
-<article id="slide-fit" tabindex="-1" data-stage="prelecture" data-title="Fit the center or the spread?">
-<h2><span>Fit the center or the spread?</span></h2>
+<article id="slide-fit" tabindex="-1" data-stage="prelecture" data-title="Gaussian likelihood for mean and variance">
+<h2><span>Gaussian likelihood for mean and variance</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-fit.mp4" poster="../assets/boards/u07-fit-start.webp" aria-label="Fit the center or the spread?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-fit.mp4" poster="../assets/boards/u07-fit-start.webp" aria-label="Gaussian likelihood for mean and variance"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.595
@@ -894,9 +894,9 @@ one gives a higher density.
 There is no maximum in this model.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-fit-end.webp" width="960" height="720" alt="Fit the center or the spread?" loading="lazy">
+<img class="board" src="../assets/boards/u07-fit-end.webp" width="960" height="720" alt="Gaussian likelihood for mean and variance" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 7 of 16 <b>Fit the center or the spread?</b></span>
+<span>Slide 7 of 16 <b>Gaussian likelihood for mean and variance</b></span>
 <a class="prev" href="#slide-cells">Prev</a>
 <a class="next" href="#slide-q-fit">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -936,8 +936,8 @@ There is no maximum in this model.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>L</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><mi>v</mi></mrow></msqrt></mfrac><mo separator="true">,</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle L(v)=\frac{1}{\sqrt{2\pi v}},</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v&gt;0</annotation></semantics></math></span></div>
 <p>The distance would be zero and the exponential would equal one. The likelihood would be one over the square root of the product of two pi and v. For any positive variance a smaller one gives a higher density. There is no maximum in this model.</p></div></li></ol></details></article>
-<article id="slide-q-fit" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-q-fit" tabindex="-1" data-stage="prelecture" data-title="A variance with an open lower bound">
+<h2><span>A variance with an open lower bound</span></h2>
 <form class="exercise" id="q-fit" tabindex="-1" data-correct="2" data-tolerance="0">
 <fieldset><legend id="p-q-fit">A Gaussian meter has known mean 6. The only reading is exactly 6. The variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> must satisfy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>v</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">1&lt;v\leq 4</annotation></semantics></math></span>. Which value maximizes the likelihood?</legend>
 <img class="figure" src="../assets/figures/u07-openlimit.svg" alt="Allowed variances extend from an open endpoint at 1 to a closed endpoint at 4." loading="lazy"><label class="choice">
@@ -952,7 +952,7 @@ There is no maximum in this model.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-fit" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-fit" hidden>Think about how the height at the center changes as the bell narrows. Which endpoints are included?<div class="reviews"><a href="u07.html?at=131.55#slide-fit">2:11 · Fit the center or the spread?</a>
+<div class="hint" id="hint-q-fit" hidden>Think about how the height at the center changes as the bell narrows. Which endpoints are included?<div class="reviews"><a href="u07.html?at=131.55#slide-fit">2:11 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -968,14 +968,14 @@ There is no maximum in this model.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>No allowed value</b> At the mean the exponential factor is one, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mrow><mn>2</mn><mi>π</mi><mi>v</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">L(v)=1/\sqrt{2\pi v}</annotation></semantics></math></span>. It increases as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> decreases. For any allowed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>, the midpoint <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>v</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">(1+v)/2</annotation></semantics></math></span> is still allowed and gives a higher likelihood. The limit at 1 is never attained.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 16 <b>Question 3</b></span>
+<span>Slide 8 of 16 <b>A variance with an open lower bound</b></span>
 <a class="prev" href="#slide-fit">Prev</a>
 <a class="next" href="#slide-endpoint">Next</a></nav></article>
-<article id="slide-endpoint" tabindex="-1" data-stage="prelecture" data-title="What does a four-second wait tell us?">
-<h2><span>What does a four-second wait tell us?</span></h2>
+<article id="slide-endpoint" tabindex="-1" data-stage="prelecture" data-title="Fitting uniform and exponential waits">
+<h2><span>Fitting uniform and exponential waits</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-endpoint.mp4" poster="../assets/boards/u07-endpoint-start.webp" aria-label="What does a four-second wait tell us?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-endpoint.mp4" poster="../assets/boards/u07-endpoint-start.webp" aria-label="Fitting uniform and exponential waits"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.712
@@ -1163,9 +1163,9 @@ Take the reciprocal to get
 the rate per second.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-endpoint-end.webp" width="960" height="720" alt="What does a four-second wait tell us?" loading="lazy">
+<img class="board" src="../assets/boards/u07-endpoint-end.webp" width="960" height="720" alt="Fitting uniform and exponential waits" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 16 <b>What does a four-second wait tell us?</b></span>
+<span>Slide 9 of 16 <b>Fitting uniform and exponential waits</b></span>
 <a class="prev" href="#slide-q-fit">Prev</a>
 <a class="next" href="#slide-transform">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1215,11 +1215,11 @@ the rate per second.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>L</mi><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>λ</mi><mn>2</mn></msup><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>λ</mi></mrow></msup><mo separator="true">,</mo><mspace width="1em"/><msup><mi mathvariant="normal">ℓ</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>λ</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mi>λ</mi><mo>−</mo><mn>6</mn><mo separator="true">,</mo><mspace width="1em"/><mover accent="true"><mi>λ</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle L(\lambda)=\lambda^2\cdot e^{-6\lambda},\quad\ell&#x27;(\lambda)=2/\lambda-6,\quad\widehat\lambda=\frac{1}{3}</annotation></semantics></math></span></div>
 <p>For the exponential model we get lambda squared times e to the negative six lambda. The log likelihood now has slope two over lambda minus six. The rate changes to one third per second. The two durations average three seconds. Take the reciprocal to get the rate per second.</p></div></li></ol></details></article>
-<article id="slide-transform" tabindex="-1" data-stage="prelecture" data-title="Move the cutoff back to the input">
-<h2><span>Move the cutoff back to the input</span></h2>
+<article id="slide-transform" tabindex="-1" data-stage="prelecture" data-title="CDF of a squared reading">
+<h2><span>CDF of a squared reading</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-transform.mp4" poster="../assets/boards/u07-transform-start.webp" aria-label="Move the cutoff back to the input"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-transform.mp4" poster="../assets/boards/u07-transform-start.webp" aria-label="CDF of a squared reading"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:05.292
@@ -1386,9 +1386,9 @@ input by two gives
 a uniform score between zero and one.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-transform-end.webp" width="960" height="720" alt="Move the cutoff back to the input" loading="lazy">
+<img class="board" src="../assets/boards/u07-transform-end.webp" width="960" height="720" alt="CDF of a squared reading" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 10 of 16 <b>Move the cutoff back to the input</b></span>
+<span>Slide 10 of 16 <b>CDF of a squared reading</b></span>
 <a class="prev" href="#slide-endpoint">Prev</a>
 <a class="next" href="#slide-q-transform">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1423,8 +1423,8 @@ a uniform score between zero and one.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msqrt><msup><mi>X</mi><mn>2</mn></msup></msqrt><mn>2</mn></mfrac><mo>=</mo><mfrac><mi>X</mi><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle F_Y(Y)=\frac{\sqrt{X^2}}{2}=\frac{X}{2}</annotation></semantics></math></span></div>
 <p>Try this with the squared readings. Evaluate the output cumulative distribution at Y itself. Substitute X squared for Y. Take the square root, then divide by two. Since X is nonnegative, the result is X over two. Dividing our original input by two gives a uniform score between zero and one.</p></div></li></ol></details></article>
-<article id="slide-q-transform" tabindex="-1" data-stage="prelecture" data-title="Question 4">
-<h2><span>Question</span></h2>
+<article id="slide-q-transform" tabindex="-1" data-stage="prelecture" data-title="Squared inputs below a cutoff">
+<h2><span>Squared inputs below a cutoff</span></h2>
 <form class="exercise" id="q-transform" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-transform">A uniform input lies between zero and four. What fraction of inputs square to at most four?</legend>
 <img class="figure" src="../assets/figures/u07-square.svg" alt="The input interval extends from 0 to 4. The output rule squares its input. The output cutoff is 4." loading="lazy"><label class="choice">
@@ -1439,7 +1439,7 @@ a uniform score between zero and one.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-transform" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-transform" hidden>Move the threshold back to the input axis.<div class="reviews"><a href="u07.html?at=20.95#slide-transform">0:20 · Move the cutoff back to the input</a>
+<div class="hint" id="hint-q-transform" hidden>Move the threshold back to the input axis.<div class="reviews"><a href="u07.html?at=20.95#slide-transform">0:20 · CDF of a squared reading</a>
 <a href="u07.html#topic-6">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1455,14 +1455,14 @@ a uniform score between zero and one.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>1/2</b> On this input range <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">X^2</annotation></semantics></math></span> increases with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span>. The condition is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>X</mi><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0\leq X\leq 2</annotation></semantics></math></span>. This interval occupies half the input length.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 16 <b>Question 4</b></span>
+<span>Slide 11 of 16 <b>Squared inputs below a cutoff</b></span>
 <a class="prev" href="#slide-transform">Prev</a>
 <a class="next" href="#slide-rank">Next</a></nav></article>
-<article id="slide-rank" tabindex="-1" data-stage="prelecture" data-title="How does a percentile cross a gap?">
-<h2><span>How does a percentile cross a gap?</span></h2>
+<article id="slide-rank" tabindex="-1" data-stage="prelecture" data-title="Percentiles across a gap in the support">
+<h2><span>Percentiles across a gap in the support</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-rank.mp4" poster="../assets/boards/u07-rank-start.webp" aria-label="How does a percentile cross a gap?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-rank.mp4" poster="../assets/boards/u07-rank-start.webp" aria-label="Percentiles across a gap in the support"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.785
@@ -1616,9 +1616,9 @@ at a single uniform draw
 won&#39;t change the output distribution.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-rank-end.webp" width="960" height="720" alt="How does a percentile cross a gap?" loading="lazy">
+<img class="board" src="../assets/boards/u07-rank-end.webp" width="960" height="720" alt="Percentiles across a gap in the support" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 16 <b>How does a percentile cross a gap?</b></span>
+<span>Slide 12 of 16 <b>Percentiles across a gap in the support</b></span>
 <a class="prev" href="#slide-q-transform">Prev</a>
 <a class="next" href="#slide-quantize">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1668,11 +1668,11 @@ won&#39;t change the output distribution.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>inf</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>x</mi><mo>:</mo><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>u</mi><mo stretchy="false">}</mo><mo separator="true">,</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(u)=\inf\{x:F_X(x)\geq u\},</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0</mn><mo>&lt;</mo><mi>u</mi><mo>&lt;</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0&lt;u&lt;1</annotation></semantics></math></span></div>
 <p>Take the first input where the cumulative probability reaches the target. At one quarter that input is minus one. The precise choice at a single uniform draw won&#39;t change the output distribution.</p></div></li></ol></details></article>
-<article id="slide-quantize" tabindex="-1" data-stage="prelecture" data-title="One output for many inputs">
-<h2><span>One output for many inputs</span></h2>
+<article id="slide-quantize" tabindex="-1" data-stage="prelecture" data-title="Two-level quantization and squared error">
+<h2><span>Two-level quantization and squared error</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-quantize.mp4" poster="../assets/boards/u07-quantize-start.webp" aria-label="One output for many inputs"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-quantize.mp4" poster="../assets/boards/u07-quantize-start.webp" aria-label="Two-level quantization and squared error"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.974
@@ -1776,9 +1776,9 @@ from zero to two.
 Choose one.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-quantize-end.webp" width="960" height="720" alt="One output for many inputs" loading="lazy">
+<img class="board" src="../assets/boards/u07-quantize-end.webp" width="960" height="720" alt="Two-level quantization and squared error" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 13 of 16 <b>One output for many inputs</b></span>
+<span>Slide 13 of 16 <b>Two-level quantization and squared error</b></span>
 <a class="prev" href="#slide-rank">Prev</a>
 <a class="next" href="#slide-q-quantize">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1808,8 +1808,8 @@ Choose one.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mi>a</mi><mo>−</mo><mn>2</mn><mi>E</mi><mo stretchy="false">[</mo><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">]</mo><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"/><msup><mi>a</mi><mo>∗</mo></msup><mo>=</mo><mi>E</mi><mo stretchy="false">[</mo><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2a-2E[\vert X\vert]=0,\quad a^*=E[\vert X\vert]</annotation></semantics></math></span></div>
 <p>Differentiate with respect to a. The slope is twice a minus twice the mean absolute input. Set that equal to zero. The best level equals the mean absolute input. For a uniform voltage from minus two to two, the magnitude is uniform from zero to two. Choose one.</p></div></li></ol></details></article>
-<article id="slide-q-quantize" tabindex="-1" data-stage="prelecture" data-title="Question 5">
-<h2><span>Question</span></h2>
+<article id="slide-q-quantize" tabindex="-1" data-stage="prelecture" data-title="Distribution of a constant output">
+<h2><span>Distribution of a constant output</span></h2>
 <form class="exercise" id="q-quantize" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-quantize">A continuous input is mapped to the same value <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> for every reading. What is the output distribution?</legend>
 <img class="figure" src="../assets/figures/u07-constant.svg" alt="The function g(x) is a horizontal line at the same height c across the input axis." loading="lazy"><label class="choice">
@@ -1824,7 +1824,7 @@ Choose one.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-quantize" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-quantize" hidden>Count distinct output values.<div class="reviews"><a href="u07.html?at=21.45#slide-quantize">0:21 · One output for many inputs</a>
+<div class="hint" id="hint-q-quantize" hidden>Count distinct output values.<div class="reviews"><a href="u07.html?at=21.45#slide-quantize">0:21 · Two-level quantization and squared error</a>
 <a href="u07.html#topic-7">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1840,14 +1840,14 @@ Choose one.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>A single atom</b> All input probability lands at one point, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">P(Y=c)=1</annotation></semantics></math></span>. A continuous input can produce a discrete output.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 14 of 16 <b>Question 5</b></span>
+<span>Slide 14 of 16 <b>Distribution of a constant output</b></span>
 <a class="prev" href="#slide-quantize">Prev</a>
 <a class="next" href="#slide-branches">Next</a></nav></article>
-<article id="slide-branches" tabindex="-1" data-stage="prelecture" data-title="What folding does to the tails">
-<h2><span>What folding does to the tails</span></h2>
+<article id="slide-branches" tabindex="-1" data-stage="prelecture" data-title="Density of an absolute value">
+<h2><span>Density of an absolute value</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-branches.mp4" poster="../assets/boards/u07-branches-start.webp" aria-label="What folding does to the tails"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-branches.mp4" poster="../assets/boards/u07-branches-start.webp" aria-label="Density of an absolute value"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.974
@@ -1930,9 +1930,9 @@ expectation is finite,
 especially for long tails.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-branches-end.webp" width="960" height="720" alt="What folding does to the tails" loading="lazy">
+<img class="board" src="../assets/boards/u07-branches-end.webp" width="960" height="720" alt="Density of an absolute value" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 15 of 16 <b>What folding does to the tails</b></span>
+<span>Slide 15 of 16 <b>Density of an absolute value</b></span>
 <a class="prev" href="#slide-q-quantize">Prev</a>
 <a class="next" href="#slide-summary">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1962,11 +1962,11 @@ especially for long tails.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo stretchy="false">[</mo><mi>g</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo stretchy="false">]</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>g</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><msub><mi>f</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E[g(X)]=\int_{-\infty}^{\infty} g(x)f_X(x)\,dx</annotation></semantics></math></span></div>
 <p>The expected value of g of X is the integral over the real line of g of x times the density of X at x. Check that the absolute expectation is finite, especially for long tails.</p></div></li></ol></details></article>
-<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="How often will a batch be flagged?">
-<h2><span>Summary</span></h2>
+<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="Batch alarms from percentile scores">
+<h2><span>Batch alarms from percentile scores</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-summary.mp4" poster="../assets/boards/u07-summary-start.webp" aria-label="How often will a batch be flagged?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-summary.mp4" poster="../assets/boards/u07-summary-start.webp" aria-label="Batch alarms from percentile scores"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.691
@@ -2115,9 +2115,9 @@ distribution is what
 made our percentile trick work.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-summary-end.webp" width="960" height="720" alt="How often will a batch be flagged?" loading="lazy">
+<img class="board" src="../assets/boards/u07-summary-end.webp" width="960" height="720" alt="Batch alarms from percentile scores" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 16 of 16 <b>Summary</b></span>
+<span>Slide 16 of 16 <b>Batch alarms from percentile scores</b></span>
 <a class="prev" href="#slide-branches">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -2180,7 +2180,7 @@ made our percentile trick work.
 <label>Which factor cancels on conditioning? Explain which pattern gains relative weight.<textarea rows="3" id="reason-check-1-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-1" hidden>Compare the powers of the rate in the one-car and two-car patterns.<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-check-1-1" hidden>Compare the powers of the rate in the one-car and two-car patterns.<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2210,7 +2210,7 @@ made our percentile trick work.
 <label>Show how both camera counts constrain the middle minute.<textarea rows="3" id="reason-check-1-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-2" hidden>Use the report from camera 2 first.<div class="reviews"><a href="u07.html?at=37.95#slide-process">0:37 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-check-1-2" hidden>Use the report from camera 2 first.<div class="reviews"><a href="u07.html?at=37.95#slide-process">0:37 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2247,7 +2247,7 @@ made our percentile trick work.
 <label>Explain how adding independent errors and then dividing by 100 affect variance and standard deviation.<textarea rows="3" id="reason-check-2-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-2-1" hidden>Find the spread of the sum first.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · From many small errors to a bell</a>
+<div class="hint" id="hint-check-2-1" hidden>Find the spread of the sum first.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · The central limit theorem for sums</a>
 <a href="u07.html#topic-2">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2284,7 +2284,7 @@ made our percentile trick work.
 <label>Check both possible inputs against the voltage range.<textarea rows="3" id="reason-check-3-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-3-1" hidden>Which preimages of two lie in the interval?<div class="reviews"><a href="u07.html?at=31.8#slide-branches">0:31 · What folding does to the tails</a>
+<div class="hint" id="hint-check-3-1" hidden>Which preimages of two lie in the interval?<div class="reviews"><a href="u07.html?at=31.8#slide-branches">0:31 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2314,7 +2314,7 @@ made our percentile trick work.
 <label>Describe how the number of contributing branches changes as the output passes one.<textarea rows="3" id="reason-check-3-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-3-2" hidden>For each output, find all original input intervals mapping to a narrow band around it.<div class="reviews"><a href="u07.html?at=17.95#slide-branches">0:17 · What folding does to the tails</a>
+<div class="hint" id="hint-check-3-2" hidden>For each output, find all original input intervals mapping to a narrow band around it.<div class="reviews"><a href="u07.html?at=17.95#slide-branches">0:17 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2333,11 +2333,11 @@ made our percentile trick work.
 <span>Problem 3 of 3 <b>Reverse the longer side</b></span>
 <a class="prev" href="#check-2">Prev</a>
 <a class="next" href="#challenge">Homework</a></nav></article></div>
-<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Why does the meter keep reading zero?">
-<h2><span>Why does the meter keep reading zero?</span></h2>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Meter readings with a dead zone">
+<h2><span>Meter readings with a dead zone</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-worked.mp4" poster="../assets/boards/u07-worked-start.webp" aria-label="Why does the meter keep reading zero?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-worked.mp4" poster="../assets/boards/u07-worked-start.webp" aria-label="Meter readings with a dead zone"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:05.524
@@ -2576,7 +2576,7 @@ probability at one from one.
 We get the same answer.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-worked-end.webp" width="960" height="720" alt="Why does the meter keep reading zero?" loading="lazy">
+<img class="board" src="../assets/boards/u07-worked-end.webp" width="960" height="720" alt="Meter readings with a dead zone" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -2657,11 +2657,11 @@ We get the same answer.
 <p>For a final check, a reading above one requires magnitude above one and a half. Only the positive side reaches that far. The probability is one and a half over four, or three eighths. Subtract the cumulative probability at one from one. We get the same answer.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice">
 <a href="#challenge">Problem 1</a>
 <a href="#slide-example">Worked Example 2</a></nav></article>
-<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Will the last seat fill in time?">
-<h2><span>Will the last seat fill in time?</span></h2>
+<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Approximating shuttle occupancy">
+<h2><span>Approximating shuttle occupancy</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-example.mp4" poster="../assets/boards/u07-example-start.webp" aria-label="Will the last seat fill in time?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-example.mp4" poster="../assets/boards/u07-example-start.webp" aria-label="Approximating shuttle occupancy"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.907
@@ -2950,7 +2950,7 @@ In a small tail even a modest
 difference can matter.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-example-end.webp" width="960" height="720" alt="Will the last seat fill in time?" loading="lazy">
+<img class="board" src="../assets/boards/u07-example-end.webp" width="960" height="720" alt="Approximating shuttle occupancy" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -3048,7 +3048,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-1" hidden>Check both signs of X.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · What folding does to the tails</a>
+<div class="hint" id="hint-step-1-1" hidden>Check both signs of X.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div><div class="probe">
 <p>Do both signs of an input give the same squared value?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Use one boundary on each side of zero and check them against the input range.</div><div class="reply" hidden>Compare the squares of one half and minus one half.<div class="probe">
 <p>At inputs −0.4 and 0.4 what does the square-law meter show?</p><div class="options"><button type="button" aria-pressed="false">0.16 at both inputs</button><button type="button" aria-pressed="false">Opposite values</button></div><div class="reply" hidden>Those readings coincide. Trace both sides of zero when you pull an interval back to possible inputs.</div><div class="reply" hidden>Multiply −0.4 by itself. How many minus signs enter this product?</div></div></div></div>
@@ -3074,7 +3074,7 @@ difference can matter.
 <template data-value="0.16666666666666666" data-radius="0.0005">One side of zero gives this much probability. Which inputs on the other side also satisfy the condition?</template><template data-value="1" data-radius="1e-9">This is the favorable length. How much probability does a unit of length carry?</template><template data-value="0.25" data-radius="0.0005">The output cutoff is in squared units. First convert it into bounds on the input.</template><template data-value="0.5" data-radius="0.0005">The root gives an endpoint. What interval length does it determine, and how is it normalized?</template><template class="retry">Measure the length of the input interval from the previous step. What is the length of the full support?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-2" hidden>Divide the preimage length by the full support length.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · Move the cutoff back to the input</a>
+<div class="hint" id="hint-step-1-2" hidden>Divide the preimage length by the full support length.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · CDF of a squared reading</a>
 <a href="u07.html#topic-6">Unit 7 notes</a></div><div class="probe">
 <p>How should an interval of possible inputs be weighted under this law?</p><div class="options"><button type="button" aria-pressed="false">By its length</button><button type="button" aria-pressed="false">By the number of endpoints</button></div><div class="reply" hidden>Divide the favorable length by the entire length of the input support.</div><div class="reply" hidden>Individual input points have zero probability. Look at all the inputs in between.<div class="probe">
 <p>Two intervals inside the support have lengths 0.2 and 0.6. Which one has more probability?</p><div class="options"><button type="button" aria-pressed="false">The longer interval</button><button type="button" aria-pressed="false">They have equal probability</button></div><div class="reply" hidden>The density is the same over both intervals. Compare the bases of the rectangles under it.</div><div class="reply" hidden>Each interval has two endpoints, yet you can pack three copies of the shorter one into the longer. What does constant density imply?</div></div></div></div>
@@ -3100,7 +3100,7 @@ difference can matter.
 <template data-value="1" data-radius="1e-9">Counting the full distance between the roots would include impossible inputs. Where does the support start?</template><template data-value="0.5" data-radius="0.0005">The inputs from zero through the positive root give this fraction. Which negative inputs also qualify?</template><template data-value="0.16666666666666666" data-radius="0.0005">That is the mass in the excluded tail. Which side of the cutoff are you counting?</template><template data-value="2.5" data-radius="0.0005">This is the surviving length. What is the density on the input support?</template><template class="retry">Intersect the interval between the two roots with the possible inputs. What is the leftmost input you can keep?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-3" hidden>Which part of the interval between the two roots is impossible?<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · What folding does to the tails</a>
+<div class="hint" id="hint-step-1-3" hidden>Which part of the interval between the two roots is impossible?<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div><div class="probe">
 <p>Does the distribution assign any weight to an input of −1.2 or below?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Check the left edge of the original timing range before using both roots.<div class="probe"><img class="figure" src="../assets/figures/u07-overlap.svg" alt="Two number lines share a scale. The candidate interval extends from −1.8 to 1.8. The support extends from −1 to 2." loading="lazy">
 <p>A calculation gives the candidate input interval [−1.8, 1.8]. Which left endpoint survives the support constraint?</p><div class="options"><button type="button" aria-pressed="false">−1.8</button><button type="button" aria-pressed="false">−1</button></div><div class="reply" hidden>Part of this candidate interval lies outside the input range. Find the first point that belongs to both intervals.</div><div class="reply" hidden>Take the later starting point of the two intervals and the earlier ending point. Now repeat the intersection with your own cutoff.</div></div></div><div class="reply" hidden>Intersect the proposed root interval with the original support.</div></div>
@@ -3133,7 +3133,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-4" hidden>Each moving endpoint contributes the same amount to the rate of change of the length.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · What folding does to the tails</a>
+<div class="hint" id="hint-step-1-4" hidden>Each moving endpoint contributes the same amount to the rate of change of the length.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div><div class="probe">
 <p>As a positive cutoff increases, how many roots remain inside the support just after one?</p><div class="options"><button type="button" aria-pressed="false">Two</button><button type="button" aria-pressed="false">One</button></div><div class="reply" hidden>Try the two signed roots of 1.21 and check each against the support.<div class="probe">
 <p>At a report of 1.21 the two algebraic roots are −1.1 and 1.1. Which root is in the input range?</p><div class="options"><button type="button" aria-pressed="false">Only 1.1</button><button type="button" aria-pressed="false">Both roots</button></div><div class="reply" hidden>Just before the negative root leaves the support, the moving endpoints contribute equally to the slope. How many contributions remain?</div><div class="reply" hidden>The meter accepts inputs starting at −1. Compare each candidate with that endpoint.</div></div></div><div class="reply" hidden>The missing root can no longer contribute a moving end to the interval.</div></div>
@@ -3160,7 +3160,7 @@ difference can matter.
 <label>Which signed inputs remain possible after imposing both cutoffs?<textarea rows="3" id="reason-step-1-5" maxlength="3000"></textarea></label></details><template data-value="0.5" data-radius="0.0005">Can the input actually reach both of the proposed intervals of length one?</template><template data-value="0.75" data-radius="0.0005">This counts inputs whose square is at most four. Which part also satisfies the strict lower bound?</template><template data-value="0" data-radius="1e-9">Which negative inputs can square into the requested range?</template><template data-value="0.3333333333333333" data-radius="0.0005">Recheck the full length of the new uniform interval, including its part to the right of zero.</template><template class="retry">Mark the inputs between the two magnitude thresholds on both sides of zero. Which intervals meet the new support?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-5" hidden>Find both signed intervals before intersecting them with the new support.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · Move the cutoff back to the input</a>
+<div class="hint" id="hint-step-1-5" hidden>Find both signed intervals before intersecting them with the new support.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · CDF of a squared reading</a>
 <a href="u07.html#topic-6">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3178,8 +3178,8 @@ difference can matter.
 <nav class="practice-links" aria-label="Practice">
 <a href="#slide-example">Worked Example 2</a>
 <a href="#guided-2">Guided Practice 2</a></nav></article>
-<article id="guided-2" tabindex="-1" data-stage="homework" data-title="Does the overflow room open?">
-<h2><span>Does the overflow room open?</span></h2>
+<article id="guided-2" tabindex="-1" data-stage="homework" data-title="Workshop attendance and capacity">
+<h2><span>Workshop attendance and capacity</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-2-1" aria-label="Part 1">1</a><a href="#step-2-2" aria-label="Part 2">2</a><a href="#step-2-3" aria-label="Part 3">3</a><a href="#step-2-4" aria-label="Part 4">4</a><a href="#step-2-5" aria-label="Part 5">5</a></nav>
 <p class="scenario">One hundred visitors independently decide whether to join a workshop. Each joins with probability 0.2. The main room has 27 seats. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> be the number who join.</p><img class="figure" src="../assets/figures/u07-room.svg" alt="Each of 100 visitors independently joins with probability 0.2. The main room has three rows of nine seats. A second room takes the overflow." loading="lazy"><details class="explore"><summary>Standard normal probabilities</summary>
 <div data-experiment="normal"></div></details><form class="exercise part" id="step-2-1" tabindex="-1" data-correct="1" data-tolerance="0">
@@ -3196,7 +3196,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-1" hidden>Find the smallest number of people who cannot all sit in the main room.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · From many small errors to a bell</a>
+<div class="hint" id="hint-step-2-1" hidden>Find the smallest number of people who cannot all sit in the main room.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · The central limit theorem for sums</a>
 <a href="u07.html#topic-2">Unit 7 notes</a></div><div class="probe">
 <p>Is the number of visitors who decide to join discrete?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>One more visitor changes the count by one.</div><div class="reply" hidden>Each visitor makes one of two decisions. List the first three possible totals.<div class="probe">
 <p>Can 16.5 people join?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>An expected value can be fractional. Each actual attendance count is integer.</div><div class="reply" hidden>Adjacent possible counts are one unit apart.</div></div></div></div>
@@ -3222,7 +3222,7 @@ difference can matter.
 <template data-value="16" data-radius="1e-9">Variance measures squared deviations. The cutoff and the desired spread are both in visitors.</template><template data-value="20" data-radius="1e-9">This is the mean. How much does a Bernoulli decision vary?</template><template data-value="4.47213595499958" data-radius="0.0005">This would use the mean as variance. Is the count Poisson or binomial?</template><template class="retry">Which factor accounts for visitors who choose to stay out?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-2" hidden>Each joining decision is a Bernoulli variable. Combine the variances before taking a square root.<div class="reviews"><a href="u07.html?at=19.1#slide-cells">0:19 · What does half a count buy us?</a>
+<div class="hint" id="hint-step-2-2" hidden>Each joining decision is a Bernoulli variable. Combine the variances before taking a square root.<div class="reviews"><a href="u07.html?at=19.1#slide-cells">0:19 · Continuity correction for counts</a>
 <a href="u07.html#topic-3">Unit 7 notes</a></div><div class="probe">
 <p>If every visitor always joined, what would happen to the spread?</p><div class="options"><button type="button" aria-pressed="false">It vanishes</button><button type="button" aria-pressed="false">It grows</button></div><div class="reply" hidden>Check your formula at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p=1</annotation></semantics></math></span>.</div><div class="reply" hidden>Every trial would have the same outcome on every repetition.<div class="probe">
 <p>What total would you get on the next repetition?</p><div class="options"><button type="button" aria-pressed="false">Exactly 100</button><button type="button" aria-pressed="false">Possibly less</button></div><div class="reply" hidden>There is no variation in this limiting case.</div><div class="reply" hidden>The probability of staying out is zero.</div></div></div></div>
@@ -3248,7 +3248,7 @@ difference can matter.
 <template data-value="28" data-radius="1e-9">This would split the first included bar. Where is its left edge?</template><template data-value="27" data-radius="1e-9">This would split the last excluded bar. Where is its right edge?</template><template data-value="28.5" data-radius="0.0005">This skips the whole bar for 28. Does the room open at that count?</template><template class="retry">Does the boundary run along an edge or through the center of a bar?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-3" hidden>Locate the shared edge of the last excluded bar and the first included bar.<div class="reviews"><a href="u07.html?at=39.05#slide-cells">0:39 · What does half a count buy us?</a>
+<div class="hint" id="hint-step-2-3" hidden>Locate the shared edge of the last excluded bar and the first included bar.<div class="reviews"><a href="u07.html?at=39.05#slide-cells">0:39 · Continuity correction for counts</a>
 <a href="u07.html#topic-3">Unit 7 notes</a></div><div class="probe">
 <p>For a bar of width one centered at 11, where is the left edge?</p><div class="options"><button type="button" aria-pressed="false">10.5</button><button type="button" aria-pressed="false">11.5</button></div><div class="reply" hidden>A half unit reaches the edge from the center.</div><div class="reply" hidden>This is the right edge of the bar.</div></div>
 <details class="explore"><summary>Find the shared edge</summary><div class="probe">
@@ -3275,7 +3275,7 @@ difference can matter.
 <template data-value="0.9696036382347386" data-radius="0.0005">This includes nearly everyone. Which side contains large attendance counts?</template><template data-value="0.02275013194817921" data-radius="0.00011375065974089604">This uses the center of the first included cell. Include its lower half.</template><template data-value="0.040059156863817114" data-radius="0.00020029578431908558">This includes the upper half of the bar for 27. Does that count need an extra seat?</template><template class="retry">How many standard deviations above the mean is the corrected threshold?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-4" hidden>Convert the distance above the mean to standard deviations. Use the upper tail of the normal distribution.<div class="reviews"><a href="u07.html?at=37#slide-clt">0:37 · From many small errors to a bell</a>
+<div class="hint" id="hint-step-2-4" hidden>Convert the distance above the mean to standard deviations. Use the upper tail of the normal distribution.<div class="reviews"><a href="u07.html?at=37#slide-clt">0:37 · The central limit theorem for sums</a>
 <a href="u07.html#topic-2">Unit 7 notes</a></div><div class="probe">
 <p>Should a boundary well above the mean give a right tail smaller than one half?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>The normal curve is symmetric around the mean.</div><div class="reply" hidden>Start the upper tail at the mean and then move it right.<div class="probe">
 <p>Does the shaded right tail grow as its boundary increases?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>The area between the old and new cutoffs is lost.</div><div class="reply" hidden>The new tail is a subset of the previous one.</div></div></div></div>
@@ -3302,7 +3302,7 @@ difference can matter.
 <label>Explain whether a continuity correction applies, then give both standardized cutoffs.<textarea rows="3" id="reason-step-2-5" maxlength="3000"></textarea></label></details><template data-value="0.040059156863817114" data-radius="0.00020029578431908558">This covers one side. Would a total error of negative eight also qualify?</template><template data-value="0.060792723530522785" data-radius="0.0003039636176526139">Are these observations continuous or integer counts? What would justify a half-unit shift?</template><template data-value="0.10416255883043912" data-radius="0.0005">Moving both boundaries inward includes errors smaller than seven seconds. Is there a bar to preserve?</template><template data-value="0.9198816862723658" data-radius="0.0005">This measures the middle interval. Where would a total error of zero belong?</template><template class="retry">Which two signed events make the absolute error large? Is there an integer bar at either limit?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-5" hidden>Find the variance of a single uniform error and combine independent contributions. Decide whether the sum has unit-width cells.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · From many small errors to a bell</a>
+<div class="hint" id="hint-step-2-5" hidden>Find the variance of a single uniform error and combine independent contributions. Decide whether the sum has unit-width cells.<div class="reviews"><a href="u07.html?at=19.2#slide-clt">0:19 · The central limit theorem for sums</a>
 <a href="u07.html#topic-2">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3320,8 +3320,8 @@ difference can matter.
 <nav class="practice-links" aria-label="Practice">
 <a href="#guided-1">Guided Practice 1</a>
 <a href="#guided-3">Guided Practice 3</a></nav></article>
-<article id="guided-3" tabindex="-1" data-stage="homework" data-title="Did both counters see the same call?">
-<h2><span>Did both counters see the same call?</span></h2>
+<article id="guided-3" tabindex="-1" data-stage="homework" data-title="Calls in overlapping time windows">
+<h2><span>Calls in overlapping time windows</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-3-1" aria-label="Part 1">1</a><a href="#step-3-2" aria-label="Part 2">2</a><a href="#step-3-3" aria-label="Part 3">3</a><a href="#step-3-4" aria-label="Part 4">4</a><a href="#step-3-5" aria-label="Part 5">5</a></nav>
 <p class="scenario">Calls follow a Poisson process at one per minute. A counter reports two calls in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(0,2]</annotation></semantics></math></span>. A second reports one in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(1,3]</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span> be the event that both reports occur. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi><mo separator="true">,</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">A,B,C</annotation></semantics></math></span> for the counts in the three successive one-minute intervals.</p><img class="figure" src="../assets/figures/u07-calls.svg" alt="The first counter reports 2 calls from minute 0 to minute 2. The second reports one call from minute 1 to minute 3." loading="lazy"><form class="exercise part" id="step-3-1" tabindex="-1" data-correct="2" data-tolerance="1e-9">
 <fieldset><legend id="p-step-3-1">1) How many different values of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> are possible under <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>?</legend>
@@ -3330,7 +3330,7 @@ difference can matter.
 <template data-value="1" data-radius="1e-9">Both counters could include the same call. Could they also count entirely different calls?</template><template data-value="3" data-radius="1e-9">Can the middle minute alone contain more calls than the second counter reports?</template><template data-value="0" data-radius="1e-9">An overlap in time need not mean a call occurred in the overlap. Try two calls early and one late.</template><template class="retry">List the middle counts that leave whole, nonnegative numbers for both outside counts.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-3-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-3-1" hidden>One unknown enters both totals. How small can it be? Which total limits how large it can be?<div class="reviews"><a href="u07.html?at=37.95#slide-process">0:37 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-step-3-1" hidden>One unknown enters both totals. How small can it be? Which total limits how large it can be?<div class="reviews"><a href="u07.html?at=37.95#slide-process">0:37 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div><div class="probe">
 <p>Which counts can you multiply probabilities for directly?</p><div class="options"><button type="button" aria-pressed="false">The two reports</button><button type="button" aria-pressed="false">The three minutes</button></div><div class="reply" hidden>Both totals include the same middle minute. Its count can affect them both.<div class="probe">
 <p>Suppose the first counter reported zero. Could the middle minute contain a call?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Read the opening and closing times of the first counter again.</div><div class="reply" hidden>The first total constrains the count in a portion of the second window.</div></div></div><div class="reply" hidden>Disjoint time intervals have independent increments in this model.</div></div>
@@ -3358,7 +3358,7 @@ difference can matter.
 <template data-value="1" data-radius="1e-9">A count of two carries a different factorial from a count of one. Did you include it?</template><template data-value="0.16666666666666666" data-radius="0.0005">A single three-minute total does not tell us where the calls fell. Use the count in each minute.</template><template data-value="0.024893534183931972" data-radius="0.00012446767091965988">This includes the common exponential. Which factor did the question already put outside the coefficient?</template><template class="retry">What denominator appears in the probability of two arrivals in one minute?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-3-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-3-2" hidden>Write the three counts in order. In the Poisson formula, each occupied interval brings its own factorial.<div class="reviews"><a href="u07.html?at=56.05#slide-process">0:56 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-step-3-2" hidden>Write the three counts in order. In the Poisson formula, each occupied interval brings its own factorial.<div class="reviews"><a href="u07.html?at=56.05#slide-process">0:56 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div><div class="probe">
 <p>If the middle minute is empty, does it still contribute a factor to the joint probability?</p><div class="options"><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Yes</button></div><div class="reply" hidden>A Poisson count can be positive. An empty minute has probability less than one.<div class="probe">
 <p>As the rate grows, does an empty minute become more or less likely?</p><div class="options"><button type="button" aria-pressed="false">More likely</button><button type="button" aria-pressed="false">Less likely</button></div><div class="reply" hidden>A higher rate brings more expected arrivals per minute.</div><div class="reply" hidden>The zero-count factor must decrease with the rate.</div></div></div><div class="reply" hidden>Include the probability of zero even though its factorial equals one.</div></div>
@@ -3384,7 +3384,7 @@ difference can matter.
 <template data-value="0.049787068367863944" data-radius="0.00024893534183931975">This gives the weight of a shared call. Can both reports also occur without any shared call?</template><template data-value="0.024893534183931972" data-radius="0.00012446767091965988">You have one pattern of calls. What if the one on the second counter is also on the first?</template><template data-value="0.07326255555493671" data-radius="0.00036631277777468356">This multiplies the probabilities of the reports as though the windows were disjoint. Where do they overlap?</template><template data-value="0.09957413673572789" data-radius="0.0004978706836786395">Check the factorial for a minute containing both calls seen by the first counter.</template><template class="retry">Compare the possible middle counts. Are the corresponding triples disjoint, independent, or both?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-3-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-3-3" hidden>Keep the first case. Add the probability of the other possible triple.<div class="reviews"><a href="u07.html?at=56.05#slide-process">0:56 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-step-3-3" hidden>Keep the first case. Add the probability of the other possible triple.<div class="reviews"><a href="u07.html?at=56.05#slide-process">0:56 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div><div class="probe">
 <p>Can two different middle counts occur in the same three minutes?</p><div class="options"><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Yes</button></div><div class="reply" hidden>The cases are disjoint. Add their joint probabilities.</div><div class="reply" hidden>The middle count refers to the same time interval in both reports.</div></div>
 <details class="explore"><summary>Try a shared call</summary><div class="probe">
@@ -3409,7 +3409,7 @@ difference can matter.
 <template data-value="0.5" data-radius="0.0005">There are two possibilities. Does the model give them equal probability?</template><template data-value="0.3333333333333333" data-radius="0.0005">Which middle count corresponds to a call appearing on both reports?</template><template data-value="0.049787068367863944" data-radius="0.00024893534183931975">That is a joint probability. How should the observation of both reports change your denominator?</template><template class="retry">Which weight belongs above the fraction bar, and which cases are already in the denominator?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-3-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-3-4" hidden>Use the cases compatible with the reports as your new sample space. Which of them includes a shared call?<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-step-3-4" hidden>Use the cases compatible with the reports as your new sample space. Which of them includes a shared call?<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div><div class="probe">
 <p>If both weights contain the same exponential, can that factor affect their normalized proportions?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Divide the numerator and denominator by the same positive number.</div><div class="reply" hidden>Work with the coefficients alone when you take the ratio.</div></div>
 <details class="explore"><summary>Check a ratio</summary><div class="probe">
@@ -3435,7 +3435,7 @@ difference can matter.
 <label>List the possible count patterns and explain how the interval lengths affect their probabilities.<textarea rows="3" id="reason-step-3-5" maxlength="3000"></textarea></label></details><template data-value="0.3333333333333333" data-radius="0.0005">This would work for equal one-minute pieces at the new rate. Measure the last piece again.</template><template data-value="0.5" data-radius="0.0005">A shared call and two separate calls have different Poisson weights. Compare the products for their occupied pieces.</template><template data-value="0.8" data-radius="0.0005">Check whether the numerator describes a shared call or two different calls.</template><template class="retry">Did the longer second window change the expected count inside the overlap, outside it, or both?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-3-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-3-5" hidden>The pieces now have different lengths. Find the Poisson mean for each piece before comparing the cases.<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Who counted the same arrival twice?</a>
+<div class="hint" id="hint-step-3-5" hidden>The pieces now have different lengths. Find the Poisson mean for each piece before comparing the cases.<div class="reviews"><a href="u07.html?at=85.35#slide-process">1:25 · Overlapping Poisson counts</a>
 <a href="u07.html#topic-1">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3453,8 +3453,8 @@ difference can matter.
 <nav class="practice-links" aria-label="Practice">
 <a href="#guided-2">Guided Practice 2</a>
 <a href="#guided-4">Guided Practice 4</a></nav></article>
-<article id="guided-4" tabindex="-1" data-stage="homework" data-title="How wide should the bell be?">
-<h2><span>How wide should the bell be?</span></h2>
+<article id="guided-4" tabindex="-1" data-stage="homework" data-title="Likelihood from one Gaussian reading">
+<h2><span>Likelihood from one Gaussian reading</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-4-1" aria-label="Part 1">1</a><a href="#step-4-2" aria-label="Part 2">2</a><a href="#step-4-3" aria-label="Part 3">3</a><a href="#step-4-4" aria-label="Part 4">4</a><a href="#step-4-5" aria-label="Part 5">5</a></nav>
 <p class="scenario">A meter gives one Gaussian reading <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">x=-2</annotation></semantics></math></span>. In each experiment, choose the unknown parameter that gives this reading the largest density. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> for the variance.</p><img class="figure" src="../assets/figures/u07-reading.svg" alt="One observation at minus two on a reading axis from minus four to four. The model is Gaussian." loading="lazy"><form class="exercise part" id="step-4-1" tabindex="-1" data-correct="-2" data-tolerance="1e-9">
 <fieldset><legend id="p-step-4-1">1) First take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">v=4</annotation></semantics></math></span> as known. What is the maximum likelihood estimate of the mean?</legend>
@@ -3463,7 +3463,7 @@ difference can matter.
 <template data-value="2" data-radius="1e-9">A Gaussian center can be negative. Which side of zero contains the actual reading?</template><template data-value="0" data-radius="1e-9">The variance is fixed, but the center is free to move. What would shifting it toward the reading do?</template><template data-value="4" data-radius="1e-9">Variance measures squared spread. Which parameter locates the peak on the reading axis?</template><template class="retry">At which center would the difference between the reading and the mean vanish?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-4-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-4-1" hidden>Imagine moving a bell of fixed width past the observed reading. Which point on the curve is highest?<div class="reviews"><a href="u07.html?at=16.9#slide-fit">0:16 · Fit the center or the spread?</a>
+<div class="hint" id="hint-step-4-1" hidden>Imagine moving a bell of fixed width past the observed reading. Which point on the curve is highest?<div class="reviews"><a href="u07.html?at=16.9#slide-fit">0:16 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div><div class="probe">
 <p>What can distinguish two means for one exact continuous reading?</p><div class="options"><button type="button" aria-pressed="false">Probability at the point</button><button type="button" aria-pressed="false">Density at the reading</button></div><div class="reply" hidden>The probability of a single point is zero under either continuous model.<div class="probe">
 <p>For a narrow bin around the reading, what approximates its probability?</p><div class="options"><button type="button" aria-pressed="false">Density times width</button><button type="button" aria-pressed="false">Density divided by width</button></div><div class="reply" hidden>Using equal tiny widths lets us compare density heights.</div><div class="reply" hidden>As the width shrinks, should the probability grow without bound?</div></div></div><div class="reply" hidden>Compare the heights at a common observation as the model parameter varies.</div></div>
@@ -3489,7 +3489,7 @@ difference can matter.
 <template data-value="4" data-radius="1e-9">This squares the distance from zero. What center was fixed in this experiment?</template><template data-value="3" data-radius="1e-9">Check the units of the quantity above the variance. Should it be a distance or a squared distance?</template><template data-value="1" data-radius="1e-9">Keep the sign on the reading as you subtract the mean. How far apart are the points on the number line?</template><template class="retry">Did you subtract the new known mean from the signed observation before squaring?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-4-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-4-2" hidden>Measure the distance from the specified center before you square.<div class="reviews"><a href="u07.html?at=33.25#slide-fit">0:33 · Fit the center or the spread?</a>
+<div class="hint" id="hint-step-4-2" hidden>Measure the distance from the specified center before you square.<div class="reviews"><a href="u07.html?at=33.25#slide-fit">0:33 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div><div class="probe">
 <p>What is allowed to move in this experiment?</p><div class="options"><button type="button" aria-pressed="false">The center</button><button type="button" aria-pressed="false">The width</button></div><div class="reply" hidden>The mean is now specified by the model. Moving it would solve the previous experiment.</div><div class="reply" hidden>The unknown variance controls both the height at the peak and the falloff away from it.</div></div>
 <details class="explore"><summary>Reflect an observation</summary><div class="probe">
@@ -3514,7 +3514,7 @@ difference can matter.
 <template data-value="0.28125" data-radius="0.0005">This includes the exponent. The factor setting the height of the bell also depends on the variance.</template><template data-value="-0.40625" data-radius="0.0005">Check the derivative of the reciprocal. What sign does the existing minus sign produce?</template><template data-value="-0.125" data-radius="0.0005">The distance from the mean is nonzero. How does the exponential factor change as the variance grows?</template><template class="retry">What does differentiating each of the two variance-dependent factors contribute?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-4-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-4-3" hidden>Keep the normalization factor when taking the log. Differentiate both the logarithm of the variance and the reciprocal of the variance.<div class="reviews"><a href="u07.html?at=85.6#slide-fit">1:25 · Fit the center or the spread?</a>
+<div class="hint" id="hint-step-4-3" hidden>Keep the normalization factor when taking the log. Differentiate both the logarithm of the variance and the reciprocal of the variance.<div class="reviews"><a href="u07.html?at=85.6#slide-fit">1:25 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div><div class="probe">
 <p>Can you drop a term of the log likelihood merely because it contains a known reading?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Look at its denominator. A fixed numerator can be part of a changing ratio.<div class="probe">
 <p>If you double a positive denominator under a fixed positive numerator, what happens to the ratio?</p><div class="options"><button type="button" aria-pressed="false">It halves</button><button type="button" aria-pressed="false">It doubles</button></div><div class="reply" hidden>The ratio depends on the parameter even when the data stay fixed.</div><div class="reply" hidden>Try dividing 1 by 2 and then by 4.</div></div></div><div class="reply" hidden>Only a term constant in the parameter has zero derivative everywhere.</div></div>
@@ -3542,7 +3542,7 @@ difference can matter.
 <template data-value="3" data-radius="1e-9">A standard deviation has the same units as a reading. What units should a variance have?</template><template data-value="4" data-radius="1e-9">This was the point where you tested the slope. Does its sign there indicate a peak?</template><template data-value="0" data-radius="1e-9">Zero is outside the model. With a nonzero residual, a very narrow bell gives almost no density at the reading.</template><template class="retry">At what positive variance does the log likelihood switch from increasing to decreasing?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-4-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-4-4" hidden>Put the derivative over a positive denominator. Which sign change identifies a maximum?<div class="reviews"><a href="u07.html?at=109.15#slide-fit">1:49 · Fit the center or the spread?</a>
+<div class="hint" id="hint-step-4-4" hidden>Put the derivative over a positive denominator. Which sign change identifies a maximum?<div class="reviews"><a href="u07.html?at=109.15#slide-fit">1:49 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div><div class="probe">
 <p>What happens to the density at a reading away from the mean as the variance grows without bound?</p><div class="options"><button type="button" aria-pressed="false">It approaches one</button><button type="button" aria-pressed="false">It approaches zero</button></div><div class="reply" hidden>The exponential approaches one, but the prefactor keeps changing.</div><div class="reply" hidden>A very wide bell spreads its unit mass thinly.</div></div>
 <details class="explore"><summary>Try an exact hit</summary><div class="probe">
@@ -3568,7 +3568,7 @@ difference can matter.
 <label>Explain how you checked both a stationary point and the boundary of the permitted interval.<textarea rows="3" id="reason-step-4-5" maxlength="3000"></textarea></label></details><template data-value="0.25" data-radius="0.0005">This is the unconstrained optimum. Is it among the permitted variances?</template><template data-value="0.5" data-radius="0.0005">The residual has the units of a reading. Check the constraint and the units on the parameter being fitted.</template><template data-value="0" data-radius="1e-9">A zero variance is below the meter&#39;s specified minimum. Locate that minimum on the variance axis.</template><template class="retry">Is the stationary point feasible? Read the restriction on the variance before choosing the estimate.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-4-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-4-5" hidden>Test the slope throughout the allowed interval. A boundary can maximize the likelihood.<div class="reviews"><a href="u07.html?at=109.15#slide-fit">1:49 · Fit the center or the spread?</a>
+<div class="hint" id="hint-step-4-5" hidden>Test the slope throughout the allowed interval. A boundary can maximize the likelihood.<div class="reviews"><a href="u07.html?at=109.15#slide-fit">1:49 · Gaussian likelihood for mean and variance</a>
 <a href="u07.html#topic-4">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3596,7 +3596,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-1" hidden>Consider both signs of the voltage.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · Move the cutoff back to the input</a>
+<div class="hint" id="hint-try-1" hidden>Consider both signs of the voltage.<div class="reviews"><a href="u07.html?at=0#slide-transform">0:00 · CDF of a squared reading</a>
 <a href="u07.html#topic-6">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3618,7 +3618,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-2" hidden>Write the length between the negative and positive square roots as a function of the threshold.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · What folding does to the tails</a>
+<div class="hint" id="hint-try-2" hidden>Write the length between the negative and positive square roots as a function of the threshold.<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3640,7 +3640,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-3" hidden>Which of the two square roots is a possible sensor voltage?<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · What folding does to the tails</a>
+<div class="hint" id="hint-try-3" hidden>Which of the two square roots is a possible sensor voltage?<div class="reviews"><a href="u07.html?at=0#slide-branches">0:00 · Density of an absolute value</a>
 <a href="u07.html#topic-8">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3662,7 +3662,7 @@ difference can matter.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-4" hidden>Map the entire quantizer bin back to the allowed input range.<div class="reviews"><a href="u07.html?at=0#slide-quantize">0:00 · One output for many inputs</a>
+<div class="hint" id="hint-try-4" hidden>Map the entire quantizer bin back to the allowed input range.<div class="reviews"><a href="u07.html?at=0#slide-quantize">0:00 · Two-level quantization and squared error</a>
 <a href="u07.html#topic-7">Unit 7 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3682,12 +3682,13 @@ difference can matter.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u08.html">Unit 8</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Counts in overlapping intervals">
-<h2><span>Counts in overlapping intervals</span></h2>
+<p>In this unit, we&#39;ll turn readings into scores and predict how often a whole batch will trigger an alarm. A lab instrument can return any value between minus two and minus one, or between one and four. Its density is one quarter throughout those two intervals, and zero elsewhere.</p>
+<p>The lab would like to report a score between zero and one, with every interval of the same width equally likely. Low readings should get low scores. Can we do it with that gap in the middle? Later the lab will use groups of sixty-four independent readings. It will flag a group if at least forty scores exceed a half. How often should we expect a flag?</p><h2><span>Counts in overlapping intervals</span></h2>
 <p>Split the time axis at every window boundary. A Poisson process gives independent counts on the resulting disjoint pieces. If two windows share a piece, its count enters both totals. Sum the probabilities of all feasible assignments to the disjoint pieces.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Cov</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo separator="true">,</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy="false">)</mo><mo>=</mo><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>B</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \operatorname{Cov}(A+B,B+C)=\operatorname{Var}(B)</annotation></semantics></math></span></div>
 <p class="example">At rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> per minute, counts in minutes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span> each have variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span>. Their shared minute contributes covariance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span>, so the correlation is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Counts in overlapping intervals"><a href="#slide-overview">Can a missing range disappear?</a> · <a href="#slide-process">Who counted the same arrival twice?</a></nav>
+<nav class="watch" aria-label="Related animations for Counts in overlapping intervals"><a href="#slide-overview">Sensor scores and gaps in the data</a> · <a href="#slide-process">Overlapping Poisson counts</a></nav>
 </article>
 <article id="topic-2" tabindex="-1" data-stage="notes" data-title="Standardizing sums">
 <h2><span>Standardizing sums</span></h2>
@@ -3695,7 +3696,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mrow><msub><mi>S</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mi>σ</mi><msqrt><mi>n</mi></msqrt></mrow></mfrac><mtext> </mtext><mover><mo stretchy="true" minsize="3.0em">→</mo><mpadded width="+0.6em" lspace="0.3em"><mi>d</mi></mpadded></mover><mtext> </mtext><mi>N</mi><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{S_n-n\mu}{\sigma\sqrt n}\ \xrightarrow{d}\ N(0,1)</annotation></semantics></math></span></div>
 <p class="example">A hundred independent measurement errors have the same distribution with mean zero and standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.3</mn></mrow><annotation encoding="application/x-tex">0.3</annotation></semantics></math></span>. Their sum has standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span>. The normal approximation puts about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>95</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">95\%</annotation></semantics></math></span> of totals within <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.88</mn></mrow><annotation encoding="application/x-tex">5.88</annotation></semantics></math></span> of zero.</p>
 <div data-experiment="clt"></div>
-<nav class="watch" aria-label="Related animations for Standardizing sums"><a href="#slide-clt">From many small errors to a bell</a></nav>
+<nav class="watch" aria-label="Related animations for Standardizing sums"><a href="#slide-clt">The central limit theorem for sums</a></nav>
 </article>
 <article id="topic-3" tabindex="-1" data-stage="notes" data-title="Approximating an integer count">
 <h2><span>Approximating an integer count</span></h2>
@@ -3703,7 +3704,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>≥</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≈</mo><mi>Q</mi><mrow><mo fence="true">(</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo>−</mo><msub><mi>μ</mi><mi>K</mi></msub></mrow><msub><mi>σ</mi><mi>K</mi></msub></mfrac><mo fence="true">)</mo></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(K\ge k)\approx Q\left(\frac{k-1/2-\mu_K}{\sigma_K}\right)</annotation></semantics></math></span></div>
 <p class="example">Among <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>144</mn></mrow><annotation encoding="application/x-tex">144</annotation></semantics></math></span> independent fair tosses, the head count has mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>72</mn></mrow><annotation encoding="application/x-tex">72</annotation></semantics></math></span> and standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span>. For at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>82</mn></mrow><annotation encoding="application/x-tex">82</annotation></semantics></math></span> heads, start at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>81.5</mn></mrow><annotation encoding="application/x-tex">81.5</annotation></semantics></math></span>. The estimated probability is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo stretchy="false">(</mo><mn>9.5</mn><mi mathvariant="normal">/</mi><mn>6</mn><mo stretchy="false">)</mo><mo>≈</mo><mn>0.057</mn></mrow><annotation encoding="application/x-tex">Q(9.5/6)\approx0.057</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Approximating an integer count"><a href="#slide-cells">What does half a count buy us?</a></nav>
+<nav class="watch" aria-label="Related animations for Approximating an integer count"><a href="#slide-cells">Continuity correction for counts</a></nav>
 </article>
 <article id="topic-4" tabindex="-1" data-stage="notes" data-title="Fitting a Gaussian model">
 <h2><span>Fitting a Gaussian model</span></h2>
@@ -3711,7 +3712,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mover accent="true"><mi>σ</mi><mo stretchy="true">^</mo></mover><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><munder><mo>∑</mo><mi>i</mi></munder><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>μ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \widehat{\sigma}^2=\frac{1}{n}\sum_i(x_i-\mu)^2</annotation></semantics></math></span></div>
 <p class="example">For observations <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3,5,7</annotation></semantics></math></span> and known mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span>, the fitted variance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>9</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>3</mn><mo>=</mo><mn>11</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">(1+1+9)/3=11/3</annotation></semantics></math></span>. If the mean can vary, the fit moves to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span> and the fitted variance falls to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">8/3</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Fitting a Gaussian model"><a href="#slide-fit">Fit the center or the spread?</a></nav>
+<nav class="watch" aria-label="Related animations for Fitting a Gaussian model"><a href="#slide-fit">Gaussian likelihood for mean and variance</a></nav>
 </article>
 <article id="topic-5" tabindex="-1" data-stage="notes" data-title="When the parameter limits the support">
 <h2><span>When the parameter limits the support</span></h2>
@@ -3719,7 +3720,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>L</mi><mo stretchy="false">(</mo><mi>b</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>b</mi><mrow><mo>−</mo><mi>n</mi></mrow></msup><msub><mn mathvariant="bold">1</mn><mrow><mo stretchy="false">{</mo><mi>b</mi><mo>≥</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">}</mo></mrow></msub><mo separator="true">,</mo><mspace width="1em"/><mi>b</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle L(b)=b^{-n}\mathbf 1_{\{b\ge\max_i x_i\}},\quad b&gt;0</annotation></semantics></math></span></div>
 <p class="example">With readings <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">1,3,5</annotation></semantics></math></span> the uniform endpoint estimate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span>. Modeling these same readings as independent exponential waits gives a different likelihood, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>3</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mn>9</mn><mi>λ</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\lambda^3 e^{-9\lambda}</annotation></semantics></math></span>, maximized at rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for When the parameter limits the support"><a href="#slide-endpoint">What does a four-second wait tell us?</a></nav>
+<nav class="watch" aria-label="Related animations for When the parameter limits the support"><a href="#slide-endpoint">Fitting uniform and exponential waits</a></nav>
 </article>
 <article id="topic-6" tabindex="-1" data-stage="notes" data-title="Moving a threshold to the input">
 <h2><span>Moving a threshold to the input</span></h2>
@@ -3727,7 +3728,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>y</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle F_Y(y)=P(g(X)\le y)</annotation></semantics></math></span></div>
 <p class="example">If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> is uniform on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,3]</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>=</mo><msup><mi>X</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">Y=X^2</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msqrt><mi>y</mi></msqrt><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">F_Y(y)=\sqrt y/3</annotation></semantics></math></span> on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>9</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,9]</annotation></semantics></math></span>. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mi>X</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">F_Y(Y)=X/3</annotation></semantics></math></span> is uniform on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span>. This percentile property can fail for an input with point masses.</p>
 
-<nav class="watch" aria-label="Related animations for Moving a threshold to the input"><a href="#slide-transform">Move the cutoff back to the input</a> · <a href="#slide-rank">How does a percentile cross a gap?</a></nav>
+<nav class="watch" aria-label="Related animations for Moving a threshold to the input"><a href="#slide-transform">CDF of a squared reading</a> · <a href="#slide-rank">Percentiles across a gap in the support</a></nav>
 </article>
 <article id="topic-7" tabindex="-1" data-stage="notes" data-title="Quantization and squared error">
 <h2><span>Quantization and squared error</span></h2>
@@ -3735,7 +3736,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msup><mi>a</mi><mo>∗</mo></msup><mo>=</mo><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo>∣</mo><mi>X</mi><mo>∈</mo><mi>C</mi><mo stretchy="false">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a^*=E[X\mid X\in C]</annotation></semantics></math></span></div>
 <p class="example">A uniform input on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>4</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-4,4]</annotation></semantics></math></span> is split at zero. The cell means are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span>. Both cells have conditional variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>4</mn><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>12</mn><mo>=</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4^2/12=4/3</annotation></semantics></math></span>, so the overall mean squared error is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">4/3</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Quantization and squared error"><a href="#slide-quantize">One output for many inputs</a></nav>
+<nav class="watch" aria-label="Related animations for Quantization and squared error"><a href="#slide-quantize">Two-level quantization and squared error</a></nav>
 </article>
 <article id="topic-8" tabindex="-1" data-stage="notes" data-title="Combining inverse branches">
 <h2><span>Combining inverse branches</span></h2>
@@ -3743,7 +3744,7 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mrow><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi></mrow></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>f</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>f</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mo>−</mo><mi>y</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="1em"/><mi>y</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_{|X|}(y)=f_X(y)+f_X(-y),\quad y&gt;0</annotation></semantics></math></span></div>
 <p class="example">Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> be uniform on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1,3]</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;y&lt;1</annotation></semantics></math></span> both roots contribute and the density of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>X</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|X|</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>y</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1&lt;y&lt;3</annotation></semantics></math></span> only the positive root remains and the density is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Combining inverse branches"><a href="#slide-branches">What folding does to the tails</a></nav>
+<nav class="watch" aria-label="Related animations for Combining inverse branches"><a href="#slide-branches">Density of an absolute value</a></nav>
 </article>
 <article id="topic-9" tabindex="-1" data-stage="notes" data-title="Counting transformed readings">
 <h2><span>Counting transformed readings</span></h2>
@@ -3751,28 +3752,28 @@ difference can matter.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>n</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><msup><mi>p</mi><mi>k</mi></msup><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(K=k)=\binom nk p^k(1-p)^{n-k}</annotation></semantics></math></span></div>
 <p class="example">Flag a uniform input on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mo>−</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[-1,3]</annotation></semantics></math></span> if its magnitude exceeds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span>. Only the interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(2,3]</annotation></semantics></math></span> triggers, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">p=1/4</annotation></semantics></math></span>. Among <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>80</mn></mrow><annotation encoding="application/x-tex">80</annotation></semantics></math></span> such readings the expected count is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>20</mn></mrow><annotation encoding="application/x-tex">20</annotation></semantics></math></span> and its variance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>15</mn></mrow><annotation encoding="application/x-tex">15</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Counting transformed readings"><a href="#slide-summary">How often will a batch be flagged?</a></nav>
+<nav class="watch" aria-label="Related animations for Counting transformed readings"><a href="#slide-summary">Batch alarms from percentile scores</a></nav>
 </article></div></main>
 <div id="topics" role="navigation" aria-labelledby="topics-title"><div class="heading">
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-overview-start.webp" alt=""></span><b>Overview</b></a>
-<a href="#slide-process"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-process-start.webp" alt=""></span><b>Who counted the same arrival twice?</b></a>
-<a href="#slide-q-process"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
-<a href="#slide-clt"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-clt-start.webp" alt=""></span><b>From many small errors to a bell</b></a>
-<a href="#slide-q-clt"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
-<a href="#slide-cells"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-cells-start.webp" alt=""></span><b>What does half a count buy us?</b></a>
-<a href="#slide-fit"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-fit-start.webp" alt=""></span><b>Fit the center or the spread?</b></a>
-<a href="#slide-q-fit"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
-<a href="#slide-endpoint"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-endpoint-start.webp" alt=""></span><b>What does a four-second wait tell us?</b></a>
-<a href="#slide-transform"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-transform-start.webp" alt=""></span><b>Move the cutoff back to the input</b></a>
-<a href="#slide-q-transform"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 4</b></a>
-<a href="#slide-rank"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-rank-start.webp" alt=""></span><b>How does a percentile cross a gap?</b></a>
-<a href="#slide-quantize"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-quantize-start.webp" alt=""></span><b>One output for many inputs</b></a>
-<a href="#slide-q-quantize"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 5</b></a>
-<a href="#slide-branches"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-branches-start.webp" alt=""></span><b>What folding does to the tails</b></a>
-<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-summary-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-overview-start.webp" alt=""></span><b>Sensor scores and gaps in the data</b></a>
+<a href="#slide-process"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-process-start.webp" alt=""></span><b>Overlapping Poisson counts</b></a>
+<a href="#slide-q-process"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Counting cars in overlapping intervals</b></a>
+<a href="#slide-clt"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-clt-start.webp" alt=""></span><b>The central limit theorem for sums</b></a>
+<a href="#slide-q-clt"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Boundary for an integer threshold</b></a>
+<a href="#slide-cells"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-cells-start.webp" alt=""></span><b>Continuity correction for counts</b></a>
+<a href="#slide-fit"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-fit-start.webp" alt=""></span><b>Gaussian likelihood for mean and variance</b></a>
+<a href="#slide-q-fit"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>A variance with an open lower bound</b></a>
+<a href="#slide-endpoint"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-endpoint-start.webp" alt=""></span><b>Fitting uniform and exponential waits</b></a>
+<a href="#slide-transform"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-transform-start.webp" alt=""></span><b>CDF of a squared reading</b></a>
+<a href="#slide-q-transform"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Squared inputs below a cutoff</b></a>
+<a href="#slide-rank"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-rank-start.webp" alt=""></span><b>Percentiles across a gap in the support</b></a>
+<a href="#slide-quantize"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-quantize-start.webp" alt=""></span><b>Two-level quantization and squared error</b></a>
+<a href="#slide-q-quantize"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Distribution of a constant output</b></a>
+<a href="#slide-branches"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-branches-start.webp" alt=""></span><b>Density of an absolute value</b></a>
+<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-summary-start.webp" alt=""></span><b>Batch alarms from percentile scores</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>One shared minute</b></a>
@@ -3780,12 +3781,12 @@ difference can matter.
 <a href="#check-3"><span>Problem 3</span><b>Reverse the longer side</b></a></div></div>
 <div data-list="homework">
 <a class="print-link" href="#print-homework">Print Assignment View</a>
-<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>Why does the meter keep reading zero?</b></a>
-<a href="#slide-example"><span>Worked Example 2</span><b>Will the last seat fill in time?</b></a>
+<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>Meter readings with a dead zone</b></a>
+<a href="#slide-example"><span>Worked Example 2</span><b>Approximating shuttle occupancy</b></a>
 <a href="#guided-1"><span>Guided Practice 1</span><b>Squared timing error</b></a>
-<a href="#guided-2"><span>Guided Practice 2</span><b>Does the overflow room open?</b></a>
-<a href="#guided-3"><span>Guided Practice 3</span><b>Did both counters see the same call?</b></a>
-<a href="#guided-4"><span>Guided Practice 4</span><b>How wide should the bell be?</b></a>
+<a href="#guided-2"><span>Guided Practice 2</span><b>Workshop attendance and capacity</b></a>
+<a href="#guided-3"><span>Guided Practice 3</span><b>Calls in overlapping time windows</b></a>
+<a href="#guided-4"><span>Guided Practice 4</span><b>Likelihood from one Gaussian reading</b></a>
 <a href="#challenge"><span>Problem 1</span><b>A square-law power meter</b></a></div></div></div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
 <img alt=""></dialog>

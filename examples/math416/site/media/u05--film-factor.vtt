@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.644
+Look at a matrix with three
+rows and four columns.
+
+00:00:04.644 --> 00:00:08.924
+Its third column is
+the sum of the first two.
+
+00:00:08.924 --> 00:00:12.060
+Its fourth column doubles the first.
+
+00:00:12.060 --> 00:00:20.640
+How many independent columns remain?
+
+00:00:20.760 --> 00:00:23.701
+Two. The first two entries alone
+
+00:00:23.701 --> 00:00:26.710
+distinguish the first two directions.
+
+00:00:26.710 --> 00:00:29.425
+Gather these basis columns into C
+
+00:00:29.425 --> 00:00:34.579
+and store the combination
+coefficients in a second matrix R.
+
+00:00:36.376 --> 00:00:40.431
+The product C R rebuilds
+A column by column.
+
+00:00:40.431 --> 00:00:45.326
+Now read the very same product
+by rows. Where does its
+
+00:00:45.326 --> 00:00:52.950
+third row come from?
+
+00:00:53.070 --> 00:00:55.895
+It adds the two rows of R.
+
+00:00:55.895 --> 00:01:00.918
+Every row of A belongs
+to the span of those two rows,
+
+00:01:00.918 --> 00:01:04.178
+so the row rank cannot exceed two.
+
+00:01:06.072 --> 00:01:09.658
+For a general matrix of column rank r,
+
+00:01:09.658 --> 00:01:12.307
+take r basis columns in C.
+
+00:01:12.307 --> 00:01:16.460
+The coefficient matrix
+R then has just r rows.
+
+00:01:16.460 --> 00:01:19.720
+Every row of A combines those rows.
+
+00:01:21.663 --> 00:01:22.923
+We have proved
+
+00:01:22.923 --> 00:01:26.041
+row rank is at most column rank.
+
+00:01:26.041 --> 00:01:36.721
+What operation can turn this
+one inequality into its reverse?
+
+00:01:36.841 --> 00:01:38.892
+Apply the result to the
+
+00:01:38.892 --> 00:01:43.016
+transpose, whose rows
+are the original columns.
+
+00:01:43.016 --> 00:01:45.879
+This gives the reverse inequality.
+
+00:01:45.879 --> 00:01:47.803
+Both dimensions agree,
+
+00:01:47.803 --> 00:01:51.112
+and we call their common value rank.
+

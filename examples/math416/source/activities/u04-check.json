@@ -1,0 +1,188 @@
+{
+  "title": "Linear maps, null spaces and ranges",
+  "solve": 11,
+  "slides": [
+    {
+      "id": "repeated",
+      "title": "A map with two output coordinates",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "repeated",
+          "prompt": "For the linear map \\(T(x,y,z)=(x-z,2x-2z)\\) from real triples to real pairs, find the rank and nullity.",
+          "fields": [
+            {
+              "id": "rank",
+              "label": "Rank",
+              "type": "number",
+              "key": 1,
+              "feedback": "Check whether the second output can change while the first stays fixed."
+            },
+            {
+              "id": "nullity",
+              "label": "Nullity",
+              "type": "number",
+              "key": 2,
+              "feedback": "Set both outputs equal to zero. How many independent restrictions do you get?"
+            }
+          ],
+          "hint": "Factor a common scalar from the output pair. Decide whether that scalar can take every real value.",
+          "review": [
+            {
+              "target": "u04/derivative/range",
+              "label": "Compare rank and output dimension"
+            }
+          ],
+          "solution": "Every output has the form \\((x-z)(1,2)\\). Any scalar occurs by setting z to zero and varying x. This is a line, of rank one. The kernel satisfies \\(x=z\\), leaving y and z free. Its dimension is two.",
+          "note": "Why might two output coordinates describe a line?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Sampling at a repeated point",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Change the sampler to \\(Tp=(p(1),p(1))\\) on \\(P_2(\\mathbb R)\\) with codomain \\(\\mathbb R^2\\). What is the nullity?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Zero",
+                "b": "One",
+                "c": "Two"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can two numbers distinguish all elements of a three-dimensional domain under a linear map?",
+                "b": "Are the two evaluation conditions independent?"
+              }
+            }
+          ],
+          "hint": "Describe the attainable pairs before counting dimensions.",
+          "solution": "The range lies on the diagonal and contains every \\((t,t)\\) by choosing a constant polynomial \\(p=t\\). Rank is one. The domain has dimension three, so nullity is two.",
+          "review": [
+            {
+              "target": "u04/film-rank/step-7",
+              "label": "Rank and nullity by basis extension"
+            }
+          ],
+          "note": "Why does the second reading impose no new condition?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A restriction of the domain",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "Now take \\(Tp=(p(-1),p(1))\\) on \\(P_1(\\mathbb R)\\), still with codomain \\(\\mathbb R^2\\). Is the map injective?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes",
+                "b": "No"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does the previous counterexample belong to the restricted space?"
+              }
+            }
+          ],
+          "hint": "Write down the most general polynomial in the smaller domain.",
+          "solution": "For \\(p=a+bx\\), zero readings give \\(a-b=a+b=0\\), hence \\(a=b=0\\). The polynomial \\(x^2-1\\) that previously caused ambiguity no longer belongs to the domain.",
+          "review": [
+            {
+              "target": "u04/film-null/step-1",
+              "label": "Null space, range and recoverability"
+            }
+          ],
+          "note": "Which inputs can now have both readings zero?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A zero composite",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Let \\(T:U\\to V\\) and \\(S:V\\to W\\) be linear with \\(ST=0\\). Which inclusion follows?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\operatorname{null}S\\subseteq\\operatorname{range}T\\)",
+                "b": "\\(\\operatorname{range}T\\subseteq\\operatorname{null}S\\)",
+                "c": "\\(\\operatorname{range}S\\subseteq\\operatorname{null}T\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Would this inclusion hold for a zero first map and a noninjective second map?",
+                "c": "Which two subspaces must live inside the same middle space?"
+              }
+            }
+          ],
+          "hint": "Pick \\(v=Tu\\) and evaluate \\(Sv\\).",
+          "solution": "\\(S(Tu)=0\\) holds for every input, so every member of the range of \\(T\\) belongs to the null space of \\(S\\). Setting both maps equal to zero on a nonzero space shows why the inclusion can be strict.",
+          "review": [
+            {
+              "target": "u04/film-algebra/step-4",
+              "label": "Addition, composition and evaluation"
+            }
+          ],
+          "note": "Where does an output of the first map go under the next map?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Dependence among rows of a product",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "In a real matrix \\(A\\), row two is three times row one. For every compatible real matrix \\(B\\) with at least two columns, which relation must hold in \\(AB\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Column two is three times column one.",
+                "b": "Row one is three times row two.",
+                "c": "Row two is three times row one."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which index is held fixed by the given relation?",
+                "b": "Try \\(B=I\\) to test which row is scaled."
+              }
+            }
+          ],
+          "hint": "Track one fixed output column through the product formula.",
+          "solution": "For every \\(k\\), \\((AB)_{2k}=\\sum_\\ell 3A_{1\\ell}B_{\\ell k}=3(AB)_{1k}\\). Since this holds in every column, the same row relation persists.",
+          "review": [
+            {
+              "target": "u04/film-entries/step-3",
+              "label": "Rows, columns and transpose in a product"
+            }
+          ],
+          "note": "Write a general entry of \\(AB\\) as a sum. Which factor carries the row relation?"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Power budget for a sensor bus",
+  "slides": [
+    {
+      "id": "design",
+      "title": "Power budget for a sensor bus",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "A CMOS output charges a 12 pF bus from 0 V to 1.5 V on each rise. Over 5 ms it makes 2,000 full rises and 2,000 full falls. Ignore leakage and overlap. Find energy drawn per rise and average switching power. A redesign doubles the load but reduces the rail to 1 V at the same transition rate. Compute its average power.",
+          "fields": [
+            {
+              "id": "energy",
+              "type": "number",
+              "label": "Energy per rise",
+              "unit": "pJ",
+              "feedback": "Use the energy drawn by the whole path, including the heat of charging.",
+              "key": 27
+            },
+            {
+              "id": "average",
+              "type": "number",
+              "label": "Original average power",
+              "unit": "µW",
+              "feedback": "Multiply pJ per rise by rises per microsecond to obtain µW.",
+              "key": 10.8
+            },
+            {
+              "id": "new",
+              "type": "number",
+              "label": "Redesigned average power",
+              "unit": "µW",
+              "feedback": "Calculate the new energy per rise with 24 pF. Keep the count of rises fixed.",
+              "key": 9.6
+            }
+          ],
+          "solution": "Each rise draws 12 × 1.5² = 27 pJ. The rate is 2,000/5,000 = 0.4 rises per microsecond. That gives 10.8 µW. The new load draws 24 × 1² = 24 pJ per rise, or 9.6 µW. The reduction in squared voltage outweighs the extra capacitance.",
+          "hint": "Convert the time window to microseconds and the transition count to a rate.",
+          "review": [
+            {
+              "target": "u13-lesson/inverter/path",
+              "label": "Two complementary paths"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

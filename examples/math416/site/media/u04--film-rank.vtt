@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.359
+Our sampler starts with three
+independent coefficients.
+
+00:00:04.359 --> 00:00:06.106
+One direction disappears
+
+00:00:06.106 --> 00:00:07.835
+and the outputs fill
+
+00:00:07.835 --> 00:00:10.776
+a plane. Why do these dimensions
+
+00:00:10.776 --> 00:00:14.261
+add up to the dimension of the domain?
+
+00:00:16.302 --> 00:00:21.167
+For a linear map with finite
+dimensional domain V, choose
+
+00:00:21.167 --> 00:00:23.816
+a basis of the null space.
+
+00:00:23.816 --> 00:00:25.868
+Call those vectors u.
+
+00:00:25.868 --> 00:00:30.193
+Extend them to a basis
+of V with vectors v.
+
+00:00:31.991 --> 00:00:35.030
+Apply T to an arbitrary expansion.
+
+00:00:35.030 --> 00:00:37.131
+Every u term vanishes.
+
+00:00:37.131 --> 00:00:41.943
+The images of the added vectors
+therefore span the range.
+
+00:00:43.936 --> 00:00:47.024
+Spanning is only half the argument.
+
+00:00:47.024 --> 00:00:50.256
+Suppose a combination
+of these images is
+
+00:00:50.256 --> 00:00:53.118
+zero. Where does the corresponding
+
+00:00:53.118 --> 00:01:01.924
+combination of the input vectors lie?
+
+00:01:02.044 --> 00:01:05.405
+That input belongs to the null space.
+
+00:01:05.405 --> 00:01:09.186
+Write it in the original
+null space basis.
+
+00:01:09.186 --> 00:01:12.498
+We now have two expansions of the same
+
+00:01:12.498 --> 00:01:15.064
+vector in our extended basis.
+
+00:01:17.056 --> 00:01:21.891
+Uniqueness forces every coefficient
+on both sides to vanish.
+
+00:01:21.891 --> 00:01:25.027
+So the added images are independent.
+
+00:01:25.027 --> 00:01:26.610
+Their number r is
+
+00:01:26.610 --> 00:01:30.194
+the rank, the dimension of the range.
+
+00:01:32.186 --> 00:01:34.061
+Counting the full basis
+
+00:01:34.061 --> 00:01:37.667
+proves rank plus nullity.
+In particular,
+
+00:01:37.667 --> 00:01:40.881
+a map into a smaller space must lose
+
+00:01:40.881 --> 00:01:43.818
+at least the difference in dimensions.
+

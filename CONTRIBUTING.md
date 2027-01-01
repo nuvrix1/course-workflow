@@ -16,4 +16,6 @@ Run the relevant [checks](docs/verification.md). Use isolated browser contexts a
 
 Review [rights and privacy](docs/rights.md). List new files and parent directories explicitly in [.gitignore](.gitignore). Describe changes to dependencies, licenses and saved work. Run `python -B tools/release.py --strict` in a clean checkout.
 
-Work on separate copies of the ECE 210 and ECE 313 snapshots. Review files, licenses and media before updating [course paths](examples/.gitignore) and [release pins](tools/release.py). Each pin is `courseflow.common.digest` of a dictionary mapping each file’s path relative to its edition to its lowercase SHA-256 hex digest.
+Work on separate copies of the four courses. For ECE 110 and MATH 416, build from `source/` in a new directory outside the checkout and compare it with `site/`. Copy only the verified offline files to `site/` after review. For ECE 210 and ECE 313, use the Node and Python builders in each course. Preserve old bookmarks, work IDs and media timing whenever possible.
+
+Review files, licenses and media before updating [course paths](examples/.gitignore) and [release pins](tools/release.py). Each pin is `courseflow.common.digest` of a dictionary mapping each file’s path relative to its edition to its lowercase SHA-256 hex digest.

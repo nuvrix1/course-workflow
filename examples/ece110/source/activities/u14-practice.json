@@ -1,0 +1,55 @@
+{
+  "title": "A solar cell under three loads",
+  "slides": [
+    {
+      "id": "design",
+      "title": "A solar cell under three loads",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "A cell receives 40 mW of light. Its open-circuit voltage is 0.60 V and short-circuit current is 20 mA. Three operating points are measured. A gives 0.20 V at 19 mA, B gives 0.40 V at 16 mA, and C gives 0.50 V at 11 mA. Select the point with the greatest measured electrical power. Find the resistance of its load and the percentage of incident optical power delivered there.",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Operating point",
+              "choices": {
+                "a": "A",
+                "b": "B",
+                "c": "C"
+              },
+              "feedback": "Compare products from the same measurement. Open-circuit voltage and short-circuit current occur under different conditions.",
+              "key": "b"
+            },
+            {
+              "id": "load",
+              "type": "number",
+              "label": "Load resistance",
+              "unit": "Ω",
+              "feedback": "Convert milliamps to amps before dividing voltage by current.",
+              "key": 25
+            },
+            {
+              "id": "efficiency",
+              "type": "number",
+              "label": "Conversion efficiency",
+              "unit": "%",
+              "feedback": "Divide the selected electrical power in mW by the incoming optical power in mW and convert to percent.",
+              "key": 16
+            }
+          ],
+          "solution": "The measured powers are 3.8, 6.4 and 5.5 mW. At B the load is 0.40/0.016 = 25 Ω. The efficiency is 100 × 6.4/40 = 16%. An unmeasured point may yield more power.",
+          "hint": "Compute power for each measured pair before using Ohm’s law.",
+          "review": [
+            {
+              "target": "u14-lesson/photocurrent/rate",
+              "label": "From power to arrival rate"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

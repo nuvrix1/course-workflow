@@ -1,0 +1,151 @@
+{
+  "title": "Resistor networks and power",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Unequal branches",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "Connect 2 kΩ and 6 kΩ in parallel. A 4 mA source supplies the pair. What fraction of the total power reaches the 2 kΩ branch?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Power share",
+              "choices": {
+                "a": "One quarter",
+                "b": "One half",
+                "c": "Three quarters"
+              },
+              "feedback": "With a shared voltage, the branch drawing more current dissipates more power.",
+              "key": "c"
+            }
+          ],
+          "solution": "The 2 kΩ path takes three times the current of the 6 kΩ path. Both see the same voltage, so the power ratio is 3 to 1. The smaller resistor gets 3/4 of the total.",
+          "hint": "Compare the currents by dividing the same voltage by each resistance.",
+          "review": [
+            {
+              "target": "u03-lesson/model/rule",
+              "label": "Power in a resistor network"
+            }
+          ],
+          "note": "Would the same resistor get the larger share in series?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A source that absorbs current",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A \\(4\\,\\mathrm V\\) ideal voltage source, positive at the top, is in parallel with a \\(1\\,\\mathrm{k\\Omega}\\) resistor. A current source injects \\(7\\,\\mathrm{mA}\\) upward across the same nodes. How much current flows upward in the voltage source?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(+3\\,\\mathrm{mA}\\)",
+                "b": "\\(+11\\,\\mathrm{mA}\\)",
+                "c": "\\(-3\\,\\mathrm{mA}\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Check which direction is called positive for the voltage source.",
+                "b": "Are both known currents leaving the top node?"
+              }
+            }
+          ],
+          "hint": "Calculate the resistor current first and write one equation for the top node.",
+          "solution": "The resistor draws \\(4\\,\\mathrm{mA}\\) downward. The balance \\(I_s+7=4\\) in milliamps gives \\(I_s=-3\\,\\mathrm{mA}\\). Current actually enters the positive terminal of the voltage source.",
+          "review": [
+            {
+              "target": "u03-lesson/film-source/step-6",
+              "label": "Ideal sources and Kirchhoff’s current law"
+            }
+          ],
+          "note": "Explain where the excess current goes and how your reference arrow affects the sign."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Replacing a parallel branch",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "An ideal nonzero voltage source feeds two parallel resistors. Replace one by twice its original resistance. What happens to the total power in the resistors?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It decreases.",
+                "b": "It remains fixed.",
+                "c": "It increases."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does a fixed voltage imply fixed current?",
+                "c": "What happens to the current in the changed resistor?"
+              }
+            }
+          ],
+          "hint": "Use the shared voltage to evaluate each resistor separately.",
+          "solution": "The unchanged branch still absorbs the same \\(V^2/R\\). Power in the changed branch falls by half, so the total decreases.",
+          "review": [
+            {
+              "target": "u03-lesson/film-heat/step-3",
+              "label": "Power absorbed by resistors and sources"
+            }
+          ],
+          "note": "State which voltage or current the source keeps fixed and compare both branch powers."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "The first resistor of a ladder",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A fixed positive voltage feeds a resistor followed by two parallel branches of finite positive resistance. One parallel branch opens. What happens to the voltage drop in the first resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It increases.",
+                "b": "It decreases.",
+                "c": "It stays the same."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does removing a path increase the current available to the entire circuit?",
+                "c": "Is the first resistor connected across both supply terminals?"
+              }
+            }
+          ],
+          "hint": "Compare the resistance seen by the supply before and after the open.",
+          "solution": "The parallel combination had less resistance than either branch. With one path gone, total resistance rises and supply current falls. The first resistor carries that current, so its \\(IR\\) drop falls.",
+          "review": [
+            {
+              "target": "u03-lesson/film-ladder/step-5",
+              "label": "Reducing a resistor ladder from the far end"
+            }
+          ],
+          "note": "Connect the new total resistance to the current in the first resistor."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

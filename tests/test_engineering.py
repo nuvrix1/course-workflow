@@ -93,19 +93,35 @@ class Engineering(unittest.TestCase):
             self.assertFalse(site.exists())
 
     def test_init_engineering_template(self):
-        for name in ("ece210", "ece313"):
+        for name in ("ece110", "ece210", "ece313", "math416"):
             with self.subTest(name=name), TemporaryDirectory() as folder:
                 project = Path(folder) / name
                 args = Namespace(action="init", project=project, template=name)
                 run(args)
-                original = read_course(PILOTS / name)
+                origin = (
+                    PILOTS / name if name in ("ece210", "ece313") else PILOTS.parent / name / "source"
+                )
+                original = read_course(origin)
                 copy = read_course(project)
                 self.assertEqual(copy.data, original.data)
                 self.assertEqual(copy.activities, original.activities)
                 self.assertEqual(
                     {p.relative_to(project).as_posix() for p in project.rglob("*") if p.is_file()},
-                    {"course.json", *(f"activities/{k}.json" for k in original.activities)},
+                    {"course.json", *(f"activities/{k}.json" for k in original.activities),
+                     *(("models.css", "models.js", "LICENSE.txt", "CREDITS.txt")
+                       if "noteModels" in copy.data else ())},
                 )
+                if "noteModels" in copy.data:
+                    for asset in ("models.js", "models.css"):
+                        self.assertEqual(file_hash(project / asset), file_hash(origin / asset))
+                    self.assertEqual(file_hash(project / "LICENSE.txt"),
+                                     file_hash(origin.parent / "site" / "LICENSE.txt"))
+                    credits = (project / "CREDITS.txt").read_text(encoding="utf-8")
+                    self.assertIn(f"examples/{name}/source", credits)
+                    self.assertIn("Code under MIT", credits)
+                    (project / "models.js").write_text("throw 1;")
+                    with self.assertRaisesRegex(Problem, "Unreviewed Notes models"):
+                        compile_course(project, Path(folder) / "site")
                 with self.assertRaises(Problem):
                     run(args)
 
@@ -231,3 +247,84 @@ class Engineering(unittest.TestCase):
                 self.assertIn(f"examples/{name}", credits)
                 repeat = compile_course(project, site, strict=True)
                 self.assertEqual(repeat["totals"]["files_written"], 0)
+
+
+class NativeMath(unittest.TestCase):
+    def test_partial_reveals_keep_operator_layout(self):
+        from courseflow.mathtext import math
+
+        partial = math(r"x\phantom{=2y}")
+        hidden = ' aria-hidden="true" style="visibility:hidden"'
+        self.assertEqual(partial.count(hidden), 3)
+        self.assertEqual(partial.replace(hidden, ""), math("x=2y"))
+        for expr in (r"\phantom", r"\phantom{", r"\phantom{}"):
+            with self.assertRaises(Problem):
+                math(expr)
+
+    def test_short_arguments_and_units(self):
+        from courseflow.mathtext import math
+
+        self.assertIn("<mfrac><mn>3</mn><mn>8</mn></mfrac>", math(r"\tfrac38"))
+        self.assertIn("<mn>120</mn>", math(r"\frac{120}5"))
+        self.assertIn("<mn>0.25</mn>", math(r"\frac{0.25}{v}"))
+        line = math(r"I'_{\rm load}=2\,\mathrm{mA/V^2}")
+        self.assertIn("<msubsup>", line)
+        self.assertIn("<mo>′</mo>", line)
+        self.assertIn('<mi mathvariant="normal">A</mi>', line)
+        self.assertIn('<msup><mi mathvariant="normal">V</mi><mn>2</mn></msup>', line)
+        self.assertIn("<mi>Ω</mi>", math(r"3\,\Omega"))
+
+    def test_matrices_and_dividers(self):
+        from courseflow.mathtext import math
+
+        augmented = math(r"\left[\begin{array}{cc|c}2&1&0\\0&1&-2\end{array}\right]")
+        self.assertEqual(augmented.count("<mtr>"), 2)
+        self.assertEqual(augmented.count("<mtd"), 6)
+        self.assertEqual(augmented.count("border-left"), 2)
+        self.assertIn('<mo stretchy="true">[</mo>', augmented)
+        matrix = math(r"\begin{pmatrix}a&\frac12\\b&\sqrt c\end{pmatrix}\binom20")
+        self.assertIn("<mrow><mo>(</mo><mtable>", matrix)
+        self.assertIn("</mtable><mo>)</mo></mrow>", matrix)
+        self.assertIn('<mfrac linethickness="0"><mn>2</mn><mn>0</mn>', matrix)
+
+    def test_notation_and_annotations(self):
+        from xml.etree.ElementTree import fromstring
+
+        from courseflow.mathtext import math
+
+        for source, readable in (
+            (r"\operatorname{span}\{a,b\}\subseteq\mathbb{R}", "span{a,b}⊆ℝ"),
+            (r"\mathcal M\in\mathbb F", "ℳ∈𝔽"),
+            (r"\langle x,y\rangle=\overline{\langle y,x\rangle}", "⟨x,y⟩=⟨y,x⟩¯"),
+            (r"A^{\mathsf T}\mathbf0=\mathbf0", "A𝖳𝟎=𝟎"),
+            (r"\|v\|\ge0\iff x\notin\varnothing", "‖v‖≥0⟺x∉∅"),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual("".join(fromstring(math(source)).itertext()), readable)
+        self.assertIn("<munder>", math(r"\underbrace{x+y}_{u}"))
+        self.assertIn('<mover accent="false">', math(r"u\xrightarrow{T}v"))
+        self.assertIn("<mo>=</mo></mrow><mrow><mo>?</mo>", math(r"a\stackrel{?}{=}b"))
+
+    def test_escaped_text_and_rejected_constructs(self):
+        from courseflow.mathtext import math
+
+        cell = math(r"\begin{pmatrix}\text{<img src=x> & y}\end{pmatrix}")
+        self.assertIn("&lt;img src=x&gt; &amp; y", cell)
+        self.assertNotIn("<img", cell)
+        for value in (
+            r"\begin{array}{cc|c}1&2\end{array}",
+            r"\begin{pmatrix}1&2\\3\end{pmatrix}",
+            r"\begin{pmatrix}1&2\end{array}",
+            r"\begin{pmatrix}x",
+            r"\begin{script}x\end{script}",
+            r"\operatorname{<img>}",
+            r"\mathbb{\input}",
+            r"\left[1",
+            r"\left\foo x\right]",
+            r"\xrightarrow{\href{a}{b}}",
+            r"\frac1",
+            r"\mathrm" * 40 + "A",
+            r"\text{" + "a" * 9000 + "}",
+        ):
+            with self.subTest(value=value[:50]), self.assertRaises(Problem):
+                math(value)

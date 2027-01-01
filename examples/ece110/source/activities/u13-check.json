@@ -1,0 +1,152 @@
+{
+  "title": "CMOS logic and switching power",
+  "slides": [
+    {
+      "id": "check",
+      "title": "Series pull-down and parallel pull-up",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "In a CMOS gate, two n-channel switches in series connect the output to ground. Two p-channel switches in parallel connect it to the positive rail. Each input controls one switch of each type. Hold A high while B changes from low to high. What happens after settling?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Output transition",
+              "choices": {
+                "rise": "Low to high",
+                "none": "Stays high",
+                "fall": "High to low",
+                "zero": "Stays low"
+              },
+              "feedback": "Both n-channel switches must conduct to reach ground. A single closed p-channel switch reaches the rail.",
+              "key": "fall"
+            }
+          ],
+          "solution": "At first the p-channel switch for B connects the output to the rail and the lower series path is broken. Once both inputs are high the p-channel paths open and both n-channel switches close. The output falls. This gate performs NAND.",
+          "hint": "List each conducting switch before and after B changes.",
+          "review": [
+            {
+              "target": "u13-lesson/inverter/path",
+              "label": "Two complementary paths"
+            }
+          ],
+          "note": "Which complete path reaches the output in each state?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "One path blocked in a series chain",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Two nMOS switches in series pull down, and two pMOS switches in parallel pull up. Initially both inputs are high. Lower A alone. What happens to the output?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It stays low.",
+                "b": "It floats.",
+                "c": "It rises."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can current bypass the open switch at A below?",
+                "b": "Check the pMOS branch controlled by A."
+              }
+            }
+          ],
+          "hint": "For each rail, trace the complete route from the output after the change.",
+          "solution": "The nMOS at A opens the series path. Its pMOS closes one upper branch and the output charges to the supply.",
+          "review": [
+            {
+              "target": "u13-lesson/film-nand/step-4",
+              "label": "Series and parallel paths in a NAND gate"
+            }
+          ],
+          "note": "Explain why the conducting nMOS at B is or is not enough to reach ground."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Two conducting networks",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A redesign puts the two pMOS switches in parallel and the two nMOS switches in parallel. At A high and B low, what prevents a valid output?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Both rails are connected.",
+                "b": "Neither rail is connected.",
+                "c": "Nothing prevents a valid output."
+              },
+              "key": "a",
+              "errors": {
+                "b": "An open switch blocks its own branch. What about the neighboring branch?",
+                "c": "After tracing one full path, test the other rail independently."
+              }
+            }
+          ],
+          "hint": "Check for a conducting branch in each parallel pair. The branches can be controlled by different inputs.",
+          "solution": "The pMOS at B conducts above and the nMOS at A conducts below. The rails compete and a direct current path exists.",
+          "review": [
+            {
+              "target": "u13-lesson/film-fault/step-2",
+              "label": "Floating outputs and competing paths"
+            }
+          ],
+          "note": "Identify a switch in each network and the path it completes or breaks."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A fixed switching power budget",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "With the same loads and activity, the supply falls to \\(0.8\\) of its former value. What clock factor would keep ideal switching power unchanged?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1.25\\)",
+                "b": "\\(1.5625\\)",
+                "c": "\\(0.64\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "That compensates a single factor of voltage. Which two quantities depend on voltage?",
+                "c": "Would lowering the clock as well offset or reinforce the reduction?"
+              }
+            }
+          ],
+          "hint": "Find the new energy per rise as a fraction of the old energy. Which multiplier cancels that fraction?",
+          "solution": "\\(E_2/E_1=0.8^2=0.64\\). Holding \\(fE\\) fixed requires \\(f_2/f_1=1/0.64=1.5625\\). This says nothing about timing feasibility.",
+          "review": [
+            {
+              "target": "u13-lesson/film-scale/step-5",
+              "label": "Activity factor and dynamic power"
+            }
+          ],
+          "note": "Explain why both the charge per rise and the energy per coulomb matter."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

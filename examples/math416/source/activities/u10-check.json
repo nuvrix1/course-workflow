@@ -1,0 +1,233 @@
+{
+  "title": "Jordan form, trace and determinant",
+  "solve": 13,
+  "slides": [
+    {
+      "id": "same-diagonal",
+      "title": "Two different shifts",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "same-diagonal",
+          "prompt": "Compare \\(A(x,y,z)=(2x+y,2y,2z)\\) and \\(B(x,y,z)=(2x,2y,2z)\\). Both have trace 6 and determinant 8. What is the dimension of the eigenspace of A for eigenvalue two? Can A and B represent the same operator in different bases?",
+          "fields": [
+            {
+              "id": "dimension",
+              "label": "Dimension for A",
+              "type": "number",
+              "key": 2,
+              "feedback": "Count the free coordinates after subtracting twice the input from its image."
+            },
+            {
+              "id": "similar",
+              "label": "Same operator in different bases",
+              "type": "choice",
+              "choices": {
+                "yes": "Possible",
+                "no": "Impossible"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "Changing coordinates preserves the dimension of each eigenspace. Compare the dimensions for eigenvalue two."
+              }
+            }
+          ],
+          "hint": "Identify which inputs satisfy Av = 2v and which satisfy Bv = 2v.",
+          "review": [
+            {
+              "target": "u10/chains/invariants",
+              "label": "Compare the diagonal data with the chain structure"
+            }
+          ],
+          "solution": "For A the only restriction is \\(y=0\\), leaving two free entries. For B all three entries are free. An invertible coordinate change carries an eigenspace to an eigenspace of the same dimension, so these matrices cannot differ only by a change of basis.",
+          "note": "What information about the eigenspaces is missing from the two shared numbers?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A broken link in Jordan form",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Start with \\(J_4(2)\\) and replace its middle superdiagonal one by zero. What are the new algebraic and geometric multiplicities of \\(2\\), in that order?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((2,2)\\)",
+                "b": "\\((4,2)\\)",
+                "c": "\\((4,1)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Did any diagonal entry change?",
+                "c": "How many chains terminate at zero after one shift?"
+              }
+            }
+          ],
+          "hint": "Separate the count of diagonal entries from the number of chains.",
+          "solution": "The new matrix is \\(J_2(2)\\oplus J_2(2)\\). Four diagonal copies persist. Two independent chain ends now lie in \\(\\ker(T-2I)\\).",
+          "review": [
+            {
+              "target": "u10/film-blocks/step-3",
+              "label": "Algebraic and geometric multiplicities by block"
+            }
+          ],
+          "note": "Identify the new block sizes and the directions in the ordinary eigenspace."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A nonunit superdiagonal link",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "The complex matrix \\(B=\\begin{pmatrix}i&2\\\\0&i\\end{pmatrix}\\) is written in the standard basis. Which statement uses the Jordan block convention in the notes?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(B\\) itself is the block \\(J_2(i)\\).",
+                "b": "\\(B\\) is similar to \\(J_2(i)\\) and differs from it.",
+                "c": "\\(B\\) is similar to the diagonal matrix \\(iI_2\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check the exact value required on the superdiagonal.",
+                "c": "How many independent vectors does the shifted kernel contain?"
+              }
+            }
+          ],
+          "hint": "Apply \\(B-iI\\) to the second basis vector. Can the second basis vector be rescaled?",
+          "solution": "Use the basis \\((e_1,e_2/2)\\). Then \\((B-iI)(e_2/2)=e_1\\), so the new matrix is \\(J_2(i)\\). The eigenspace has dimension one.",
+          "review": [
+            {
+              "target": "u10/film-chains/step-8",
+              "label": "Nilpotent chains and Jordan blocks"
+            }
+          ],
+          "note": "Distinguish the displayed matrix from a representation in another basis."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Trace and determinant for repeated eigenvalues",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Over \\(\\mathbb C\\) consider \\(A=3I_2\\) and \\(B=J_2(3)\\). Which measurement distinguishes them?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The trace",
+                "b": "The determinant",
+                "c": "The dimension of the kernel after subtracting \\(3I_2\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Every diagonal position agrees. How is the trace computed?",
+                "b": "Compare the products of the diagonal entries of the two triangular matrices."
+              }
+            }
+          ],
+          "hint": "Locate the off-diagonal entry that differs. Does it change a diagonal sum or diagonal product?",
+          "solution": "Both matrices have trace \\(6\\) and determinant \\(9\\). The shifted kernels have dimensions two and one, respectively. Equal characteristic polynomials do not imply similarity.",
+          "review": [
+            {
+              "target": "u10/film-blocks/step-4",
+              "label": "Algebraic and geometric multiplicities by block"
+            }
+          ],
+          "note": "Give both measurements of the quantity you selected."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Alternation after scaling a column",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "An invertible real matrix has columns \\((a,b,c)\\). A new matrix has columns \\((a,b,4a)\\). What is its determinant?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(4\\det(a,b,c)\\)",
+                "c": "\\(-4\\det(a,b,c)\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which column was multiplied by four to produce the new third column?",
+                "c": "A swap preserves independence. Are the new columns independent?"
+              }
+            }
+          ],
+          "hint": "Pull out four. Which pair of columns is left?",
+          "solution": "Multilinearity gives \\(4\\det(a,b,a)=0\\) by alternation. The third column has been replaced by a multiple of the first.",
+          "review": [
+            {
+              "target": "u10/film-determinant/step-3",
+              "label": "Alternation, multilinearity and normalization"
+            }
+          ],
+          "note": "Explain how to apply alternation even though the displayed columns need not be identical."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-5",
+      "kind": "problem",
+      "title": "Pairing the coordinates of a tensor",
+      "parts": [
+        {
+          "id": "extra-answer-check-5",
+          "prompt": "Use the order \\((1,1),(1,2),(2,1),(2,2)\\). Which vector in \\(\\mathbb R^4\\) cannot be expressed as \\(u\\otimes v\\) for real two-component vectors?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((1,3,2,6)\\)",
+                "b": "\\((0,0,1,2)\\)",
+                "c": "\\((1,3,2,5)\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "How many times the first row is the second?",
+                "b": "One coordinate in a tensor factor can vanish. Try a first factor with coordinates zero and one."
+              }
+            }
+          ],
+          "hint": "Place the first pair in one row of a table and the last pair in the other.",
+          "solution": "The third table has determinant \\(5-6=-1\\). The other vectors equal \\((1,2)\\otimes(1,3)\\) and \\((0,1)\\otimes(1,2)\\), respectively.",
+          "review": [
+            {
+              "target": "u10/film-tensor/step-4",
+              "label": "Tensor product coordinates and joint states"
+            }
+          ],
+          "note": "Give a test on the two rows and exhibit one factorization that passes."
+        }
+      ]
+    }
+  ]
+}

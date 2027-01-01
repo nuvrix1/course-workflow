@@ -1,0 +1,116 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-similarity",
+      "title": "The order of the change-of-basis factors",
+      "body": [
+        "For an operator \\(T\\), let \\(A\\) be its matrix in basis \\(B\\) and \\(D\\) its matrix in basis \\(C\\). If \\(P[v]_C=[v]_B\\) for every \\(v\\), then \\(D=P^{-1}AP\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-similarity",
+          "prompt": "Your input is \\([v]_C\\). Which product produces \\([Tv]_B\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(PA[v]_C\\)",
+                "b": "\\(AP[v]_C\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Although the sizes agree, \\(A\\) reads coordinates in basis \\(B\\). The vector presented to it is in basis \\(C\\)."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u06/film-similarity/step-5",
+              "label": "Similarity for the coordinate swap"
+            }
+          ],
+          "solution": "The rightmost factor translates the input into the coordinates expected by \\(A\\).\n\nThe columns of \\(P\\) are the \\(B\\) coordinates of the \\(C\\) basis vectors. Reversing the coordinate change gives \\(P^{-1}\\).\n\nThere are two paths from \\([v]_C\\) to \\([Tv]_B\\). Translate first and apply \\(A\\) to get \\(AP[v]_C\\). Apply \\(D\\) first and translate the output to get \\(PD[v]_C\\).\n\nEvery coordinate column occurs as \\([v]_C\\), so \\(AP=PD\\). Multiplying on the left by \\(P^{-1}\\) gives the formula.\n\nChange only the input basis. Now the required output already uses \\(B\\) coordinates, and the matrix is \\(AP\\). Even the identity operator can have a matrix different from \\(I\\) when the two bases differ."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-existence",
+      "title": "Extracting an eigenvector from a polynomial relation",
+      "body": [
+        "Every operator \\(T\\) on a nonzero finite-dimensional complex vector space \\(V\\) has an eigenvalue."
+      ],
+      "parts": [
+        {
+          "id": "proof-existence",
+          "prompt": "Let \\(u\\ne0\\) and let \\(p\\) be a nonzero polynomial with \\(p(T)u=0\\). Why must \\(p\\) have positive degree?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "A nonzero constant would give a nonzero multiple of \\(u\\).",
+                "b": "An annihilating polynomial must have zero constant term."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Try \\(T=I\\) and \\(p(z)=z-1\\). A nonzero constant term can cancel another term."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u06/film-existence/step-4",
+              "label": "Eigenvalue existence by polynomial factorization"
+            }
+          ],
+          "solution": "The constant term acts as a scalar times the identity, even when \\(T\\) is the zero operator.\n\nSet \\(n=\\dim V\\) and pick \\(u\\ne0\\). The \\(n+1\\) vectors \\(u,Tu,\\ldots,T^nu\\) are dependent. Their relation gives a nonzero \\(p\\) with \\(p(T)u=0\\).\n\nBy the fundamental theorem of algebra, write \\(p(z)=c\\prod_{j=1}^m(z-\\lambda_j)\\) with \\(c\\ne0\\) and \\(m\\ge1\\).\n\nApply the factors of \\(p(T)\\) to \\(u\\) from right to left. The starting vector is nonzero and the final vector is zero. The first factor to give zero acts on some nonzero \\(w\\).\n\nThat step reads \\((T-\\lambda_j I)w=0\\). Thus \\(w\\) is an eigenvector with eigenvalue \\(\\lambda_j\\).\n\nThe real map \\(T(x,y)=(-y,x)\\) satisfies \\(T^2+I=0\\). A real eigenvalue would satisfy \\(\\lambda^2+1=0\\). Over the reals that polynomial cannot be split into linear factors."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-induction",
+      "title": "Triangularization without a full eigenbasis",
+      "body": [
+        "Every operator \\(T\\) on a finite-dimensional complex vector space has an upper triangular matrix in some ordered basis."
+      ],
+      "parts": [
+        {
+          "id": "proof-induction",
+          "prompt": "Choose an eigenvalue \\(\\lambda\\) and put \\(U=\\operatorname{range}(T-\\lambda I)\\). What makes induction on \\(U\\) possible?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Every vector in \\(U\\) is an eigenvector of \\(T\\).",
+                "b": "\\(U\\) is invariant and has dimension smaller than \\(\\dim V\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "For a diagonal matrix with entries \\(1,2,3\\) and shift \\(1\\), the range contains \\((0,1,1)\\). What does \\(T\\) do to this sum?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u06/film-induction/step-4",
+              "label": "Triangularization by induction on dimension"
+            }
+          ],
+          "solution": "Invariance makes the restriction an operator. The nonzero kernel of the shift gives the dimension drop.\n\nThe zero-dimensional case has the empty basis. In positive dimension choose an eigenvalue and the shifted range \\(U\\). Rank–nullity makes \\(U\\) proper.\n\nFor \\(u\\in U\\), write \\(Tu=(T-\\lambda I)u+\\lambda u\\). Both summands lie in \\(U\\). Apply induction to the restriction of \\(T\\) to \\(U\\).\n\nExtend the resulting ordered basis by vectors \\(w_1,\\ldots,w_k\\). Each \\(Tw_j\\) lies in \\(U+\\operatorname{span}(w_j)\\), since \\(Tw_j-\\lambda w_j\\in U\\).\n\nEvery basis vector therefore maps into the span of itself and its predecessors. That is exactly upper triangular form.\n\nUpper triangular form allows entries above the diagonal. The matrix with rows \\((1,1)\\) and \\((0,1)\\) is triangular, but all its eigenvectors are along the first coordinate axis."
+        }
+      ]
+    }
+  ]
+}

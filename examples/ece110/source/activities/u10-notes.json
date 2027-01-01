@@ -1,0 +1,46 @@
+{
+  "title": "BJT bias and operating regions",
+  "model": 10,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Common emitter",
+      "body": [
+        "The arrow on an NPN symbol points out at the emitter. Define \\(V_{BE}=V_B-V_E\\) and \\(V_{CE}=V_C-V_E\\). Currents \\(I_B\\) and \\(I_C\\) enter the device and \\(I_E=I_B+I_C\\) leaves. In these circuits \\(V_E=0\\). Bias means the steady voltages and currents setting the operating point."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Base loop",
+      "body": [
+        "With a positive series \\(R_B\\), the offset model gives \\(I_B=\\max(0,(V_i-V_{BE,\\rm on})/R_B)\\). For a specified positive current, use \\(V_i=V_{BE,\\rm on}+I_BR_B\\). A microampere times a kilohm gives a millivolt. When off, the junction can have less than its specified turn-on voltage."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Collector loop",
+      "body": [
+        "For one collector resistor and no other load, \\(V_{CC}=I_CR_C+V_{CE}\\). An ideal voltmeter draws no current. A measurement of \\(V_{CE}\\) therefore determines \\(I_C\\) even when the input is unknown. Include any additional series voltage drops if a different circuit has them."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Region check",
+      "body": [
+        "Assume \\(V_{CC}>V_{CE,\\rm sat}\\) and \\(R_C>0\\). The ceiling is \\(I_{C,\\rm sat}=(V_{CC}-V_{CE,\\rm sat})/R_C\\). Cutoff gives zero base and collector currents. In active operation \\(0<\\beta I_B<I_{C,\\rm sat}\\) and \\(I_C=\\beta I_B\\). At or beyond the saturation edge \\(\\beta I_B\\ge I_{C,\\rm sat}\\) and \\(I_C=I_{C,\\rm sat}\\). Excess drive cannot reduce \\(V_{CE}\\) below the specified minimum in this model."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Graphical check",
+      "body": [
+        "For each fixed \\(I_B\\), read \\(\\beta=I_C/I_B\\) on the active segment of the collector characteristic. The external load line has slope \\(-1/R_C\\) on axes of \\(I_C\\) versus \\(V_{CE}\\). Its horizontal intercept is \\(V_{CC}\\). The vertical intercept \\(V_{CC}/R_C\\) exceeds the reachable current when \\(V_{CE,\\rm sat}>0\\). Evaluate the line at \\(V_{CE,\\rm sat}\\) for the actual ceiling."
+      ]
+    }
+  ]
+}

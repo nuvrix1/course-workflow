@@ -104,6 +104,7 @@
   // Each popup is a disclosure of ordinary buttons, usable with touch, hover or keyboard.
   function popup(container, choices, select, cycle) {
     const button = container.querySelector('button');
+    button.setAttribute('aria-keyshortcuts', 'ArrowUp ArrowDown');
     const panel = document.createElement('div');
     let clicked = false;
     container.append(panel);
@@ -163,6 +164,7 @@
     const {read, save} = window.CourseStorage;
     const player = document.createElement('div');
     player.className = 'player';
+    player.setAttribute('aria-keyshortcuts', 'Space ArrowLeft ArrowRight C F');
     player.innerHTML = `
       <div class="picture"><div class="captions"><span></span></div></div>
       <div class="playbar">
@@ -315,6 +317,7 @@
       li.querySelector('.seek').onclick = () => {
         video.currentTime = Number(li.dataset.ms) / 1000;
         player.scrollIntoView({block:'center'});
+        play.focus({preventScroll:true});
       };
     }
     video.onerror = () => {

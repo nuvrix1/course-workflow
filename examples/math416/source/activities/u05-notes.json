@@ -1,0 +1,62 @@
+{
+  "title": "Matrix representations and invertibility",
+  "model": 5,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Coordinates and columns",
+      "body": [
+        "The map \\(\\mathcal M_B:v\\mapsto[v]_B\\) records coefficients in a fixed ordered basis. Its inverse rebuilds the original linear combination. For input basis \\(B\\) and output basis \\(C\\), \\(A=\\mathcal M(T,B,C)\\) has column \\(j\\) equal to \\([Tv_j]_C\\), so \\([Tv]_C=A[v]_B\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Restriction and rank",
+      "body": [
+        "Restricting an isomorphism \\(F\\) to a subspace \\(U\\) gives an isomorphism \\(U\\to F(U)\\). For the output coordinate map and \\(U=\\operatorname{range}T\\), the target is the column space of \\(A\\). Hence rank of \\(T\\) equals column rank of \\(A\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Row rank",
+      "body": [
+        "Choose \\(r\\) basis columns of \\(A\\) and collect them in \\(C\\). Then \\(A=CR\\) for an \\(r\\)-row coefficient matrix \\(R\\). Every row of \\(A\\) combines rows of \\(R\\), so row rank is at most column rank. Apply the same argument to \\(A^{\\mathsf T}\\) for the reverse inequality."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Inverses",
+      "body": [
+        "\\(T:V\\to W\\) is invertible if a linear \\(S:W\\to V\\) satisfies \\(ST=I_V\\) and \\(TS=I_W\\). For a bijection, define \\(S\\) by sending each output to its unique preimage. If \\(S\\) is a left inverse and \\(R\\) a right inverse, then \\(S=S(TR)=(ST)R=R\\). For invertible factors, undo a product in reverse order."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Dimension hypotheses",
+      "body": [
+        "In equal finite dimensions, injectivity, surjectivity and invertibility are equivalent by rank–nullity. An injection into a larger space may miss outputs. Multiplication by \\(x\\) on all polynomials is an injective operator that misses the constant one, illustrating why finite dimension matters."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Isomorphisms",
+      "body": [
+        "Two finite-dimensional spaces over the same field are isomorphic precisely when their dimensions agree. A particular map is an isomorphism precisely when it carries a basis of the source onto a basis of the target. With bases fixed, \\(\\mathcal L(V,W)\\cong\\mathbb F^{m\\times n}\\) for \\(m=\\dim W\\) and \\(n=\\dim V\\). Its dimension is \\(mn\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Row operations and an inverse",
+      "body": [
+        "Apply each row operation to both halves of \\([A\\mid I]\\). If \\(C\\) is the product of the corresponding elementary matrices, the result is \\([CA\\mid C]\\). A square left block reduces to the identity precisely when \\(A\\) is invertible. Then \\(C=A^{-1}\\)."
+      ]
+    }
+  ]
+}

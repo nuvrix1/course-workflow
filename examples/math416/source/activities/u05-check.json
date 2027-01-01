@@ -1,0 +1,196 @@
+{
+  "title": "Matrix representations and invertibility",
+  "solve": 11,
+  "slides": [
+    {
+      "id": "collapse",
+      "title": "A dependent pair of columns",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "collapse",
+          "prompt": "The columns of a real matrix A are \\((2,-1)\\) and \\((-6,3)\\). Find the real value k for which A sends \\((k,1)\\) to zero. Can A have an inverse?",
+          "fields": [
+            {
+              "id": "weight",
+              "label": "Value of k",
+              "type": "number",
+              "key": 3,
+              "feedback": "Substitute your k in both coordinates of the weighted column sum."
+            },
+            {
+              "id": "inverse",
+              "label": "An inverse of A",
+              "type": "choice",
+              "choices": {
+                "yes": "Exists",
+                "no": "Does not exist"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "What would an inverse have to return at the zero vector?"
+              }
+            }
+          ],
+          "hint": "Look for a cancellation of the second column by a multiple of the first.",
+          "review": [
+            {
+              "target": "u05/columns/inverse",
+              "label": "Check uniqueness before claiming an inverse"
+            }
+          ],
+          "solution": "The second column equals negative three times the first. Thus \\(k=3\\) cancels both coordinates. The inputs \\((3,1)\\) and \\((0,0)\\) share output zero, so no inverse can recover both inputs.",
+          "note": "Which two inputs would an inverse need to distinguish?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A range inside a larger codomain",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "\\(T:P_2(\\mathbb R)\\to P_3(\\mathbb R)\\) is given by \\(Tp=xp\\). If the codomain is restricted to polynomials in \\(P_3(\\mathbb R)\\) vanishing at zero, what changes?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It loses injectivity.",
+                "b": "It becomes an isomorphism.",
+                "c": "It is still not onto."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Can declaring a smaller codomain make two previously different outputs equal?",
+                "c": "What is the degree after dividing an allowed target by \\(x\\)?"
+              }
+            }
+          ],
+          "hint": "Write a general target in the smaller space and factor out a power of \\(x\\).",
+          "solution": "\\(xp=0\\) forces \\(p=0\\) regardless of the codomain. Every target with zero constant term is \\(ax+bx^2+cx^3=x(a+bx+cx^2)\\), so the restriction is also surjective.",
+          "review": [
+            {
+              "target": "u05/film-isomorphic/step-6",
+              "label": "Isomorphisms and images of a basis"
+            }
+          ],
+          "note": "Which part of the inverse test depends on the choice of target space?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A product through a smaller space",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "\\(T:\\mathbb C^4\\to\\mathbb C^3\\) and \\(S:\\mathbb C^3\\to\\mathbb C^4\\) are linear. Could \\(ST=I_4\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, if \\(T\\) reaches every vector in its codomain.",
+                "b": "Yes, if \\(S\\) is injective.",
+                "c": "No choice of the maps suffices."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Is surjectivity enough to distinguish every input?",
+                "b": "Could \\(S\\) distinguish two inputs that \\(T\\) already sent to the same vector?"
+              }
+            }
+          ],
+          "hint": "Find a constraint on the null space of the first map.",
+          "solution": "Rank–nullity forces \\(\\dim\\operatorname{null}T\\ge1\\). Any nonzero vector killed by \\(T\\) is also killed by \\(ST\\), while the identity kills no such vector.",
+          "review": [
+            {
+              "target": "u05/film-onesided/step-3",
+              "label": "One-sided inverses and dimension"
+            }
+          ],
+          "note": "Explain what must happen to a nonzero vector lost at the intermediate step."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A dependent image list",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A linear operator \\(T\\) acts on a three-dimensional real space with basis \\((u,v,w)\\). You know \\(Tw=Tu+Tv\\). Which vector must lie in \\(\\operatorname{null}T\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(w-u-v\\)",
+                "b": "\\(w+u+v\\)",
+                "c": "\\(Tw-Tu\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which signs give an equality to zero?",
+                "c": "Would the relation tell you how \\(T\\) acts on \\(Tv\\)?"
+              }
+            }
+          ],
+          "hint": "Move the terms to one side and use linearity in reverse.",
+          "solution": "\\(T(w-u-v)=Tw-Tu-Tv=0\\). The vector \\(w-u-v\\) is nonzero by independence of the input basis. Thus \\(T\\) is not invertible.",
+          "review": [
+            {
+              "target": "u05/film-isomorphic/step-6",
+              "label": "Isomorphisms and images of a basis"
+            }
+          ],
+          "note": "Why is your null vector nonzero even without knowing any of the three images?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Identifying a row-operation matrix",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "For a \\(3\\times 3\\) matrix \\(A\\), an invertible matrix \\(E\\) records row operations reducing \\([A\\mid I_3]\\) to \\([B\\mid C]\\), where \\(B\\) has rank two. Which assertion holds?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(C=A^{-1}\\)",
+                "b": "\\(C=E\\) and \\(CA=B\\)",
+                "c": "\\(B=I_3\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "How many pivots could the original left block have?",
+                "c": "Compare the rank of \\(I_3\\) with the stated rank."
+              }
+            }
+          ],
+          "hint": "Apply the same left multiplication to each block.",
+          "solution": "\\(E[A\\mid I_3]=[EA\\mid E]\\), so \\(C=E\\) and \\(B=CA\\). The left block has rank two, hence \\(A\\) is singular even though \\(C\\) is invertible.",
+          "review": [
+            {
+              "target": "u05/film-elimination/step-6",
+              "label": "Inverse matrices by augmented row reduction"
+            }
+          ],
+          "note": "Which condition on \\(B\\) would justify reading \\(C\\) as the inverse of \\(A\\)?"
+        }
+      ]
+    }
+  ]
+}

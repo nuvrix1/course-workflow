@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Equivalent sources and ideal op-amps</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Can a meter change a measurement?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Sensor voltage under load">
+<p class="goal">Predict how a meter changes a sensor reading and choose a buffer to limit the error.</p><h2><span>Sensor voltage under load</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-start.mp4" poster="../assets/boards/u03-start-start.webp" aria-label="Can a meter change a measurement?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-start.mp4" poster="../assets/boards/u03-start-start.webp" aria-label="Sensor voltage under load"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.968 --&gt; 00:00:04.524
@@ -104,9 +104,9 @@ can keep the meter
 from loading the sensor.
 </template>
 </div>
-<img class="board" src="../assets/boards/u03-start-end.webp" width="960" height="720" alt="Can a meter change a measurement?" loading="lazy">
+<img class="board" src="../assets/boards/u03-start-end.webp" width="960" height="720" alt="Sensor voltage under load" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 13 <b>Overview</b></span>
+<span>Slide 1 of 13 <b>Sensor voltage under load</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -222,8 +222,8 @@ which way will the voltage move?
 <button class="seek" type="button" aria-label="Seek to 0:54, A second path">0:54</button>
 <div><strong>A second path</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>i</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">A</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i=1\,\mathrm{mA}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=4\,\mathrm V</annotation></semantics></math></span></div>
 <p>Suppose the load draws one milliamp. We lose two volts inside the source, leaving four volts at the terminals. On a graph of voltage against current, each extra milliamp costs us another two volts. If we connect a second resistor in parallel with the first, which way will the voltage move?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Terminal voltage with a second load">
+<h2><span>Terminal voltage with a second load</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-2">A source with 2 kΩ of internal resistance supplies a resistor. You connect a second resistor in parallel with the first. What happens to the terminal voltage?</legend>
 <img class="figure" src="../assets/figures/u03-question-2.svg" alt="A 2 kΩ resistor is in series with the source. Closing the switch connects a second load in parallel with the first. The voltage is measured across the parallel branches." loading="lazy"><label class="choice">
@@ -254,7 +254,7 @@ which way will the voltage move?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It falls</b> More current through the internal resistance leaves less voltage at the terminals.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 13 <b>Question 1</b></span>
+<span>Slide 3 of 13 <b>Terminal voltage with a second load</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Voltage divider loading">
@@ -451,8 +451,8 @@ the closest reading to six volts?
 <button class="seek" type="button" aria-label="Seek to 2:08, A lighter load">2:08</button>
 <div><strong>A lighter load</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_{\mathrm{load}}\to\infty</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>⇒</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>→</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Rightarrow V_{\mathrm{load}}\to6\,\mathrm{V}</annotation></semantics></math></span></div>
 <p>What if we increase the load resistance instead? Start at the point for one kilohm and three volts. As we move to the right, the load draws less current, so we lose less voltage inside the source. As the load resistance tends to infinity, the load voltage approaches six volts. Think of a voltmeter as the load. What kind of meter will give us the closest reading to six volts?</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Meter resistance and divider error">
+<h2><span>Meter resistance and divider error</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-4">A voltmeter measures the midpoint of a voltage divider. Which meter changes the midpoint voltage the least?</legend>
 <img class="figure" src="../assets/figures/u03-question-4.svg" alt="The meter connects between the junction of the two series resistors and the lower end of the divider." loading="lazy"><label class="choice">
@@ -483,7 +483,7 @@ the closest reading to six volts?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>One with high input resistance</b> A high input resistance draws very little current, so the reading stays close to the unloaded voltage.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 13 <b>Question 2</b></span>
+<span>Slide 5 of 13 <b>Meter resistance and divider error</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Op-amp voltage follower">
@@ -933,8 +933,8 @@ make the two input voltages equal.
 <button class="seek" type="button" aria-label="Seek to 1:11, Check the output limit">1:11</button>
 <div><strong>Check the output limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>&gt;</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 4\,\mathrm{V}&gt;3\,\mathrm{V}</annotation></semantics></math></span></div>
 <p>That conclusion depends on the amplifier being able to reach four volts. Suppose its highest possible output is three volts. Our required four volts exceeds that three volt limit. The output saturates. The feedback can no longer make the two input voltages equal.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Amplifier gain with a limited supply">
+<h2><span>Amplifier gain with a limited supply</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-probe">A noninverting amplifier feeds half its output back to its minus input. Its plus input is at 3 V. The output cannot exceed 5 V. What happens?</legend>
 <img class="figure" src="../assets/figures/u03-question-probe.svg" alt="The plus input is at 3 V. Equal feedback resistors connect the output to ground. Their midpoint feeds the minus input. The output is limited to 5 V." loading="lazy"><label class="choice">
@@ -965,7 +965,7 @@ make the two input voltages equal.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>The output stops at 5 V.</b> Equal input voltages would require 6 V. At the 5 V limit the minus input reaches only 2.5 V, so the amplifier is saturated.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 13 <b>Question 3</b></span>
+<span>Slide 9 of 13 <b>Amplifier gain with a limited supply</b></span>
 <a class="prev" href="#slide-gain">Prev</a>
 <a class="next" href="#slide-test">Next</a></nav></article>
 <article id="slide-test" tabindex="-1" data-stage="prelecture" data-title="Test sources for Thévenin resistance">
@@ -1325,11 +1325,11 @@ resistances must match.
 <button class="seek" type="button" aria-label="Seek to 1:17, Check the peak">1:17</button>
 <div><strong>Check the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=3\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mi>max</mi><mo>⁡</mo></msub><mo>=</mo><mn>9</mn><mtext> </mtext><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">W</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\max}=9\,\mathrm{mW}</annotation></semantics></math></span></div>
 <p>At v equal to three volts, the square vanishes. The maximum power is nine milliwatts. The load and the internal resistor have the same voltage and carry the same current. That&#39;s how we know the two resistances must match.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Measuring voltage and delivering power">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Thévenin sources and voltage followers">
+<h2><span>Thévenin sources and voltage followers</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-recap.mp4" poster="../assets/boards/u03-recap-start.webp" aria-label="Measuring voltage and delivering power"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u03-recap.mp4" poster="../assets/boards/u03-recap-start.webp" aria-label="Thévenin sources and voltage followers"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.800 --&gt; 00:00:05.040
@@ -1390,9 +1390,9 @@ The amplifier supplies
 the meter current.
 </template>
 </div>
-<img class="board" src="../assets/boards/u03-recap-end.webp" width="960" height="720" alt="Measuring voltage and delivering power" loading="lazy">
+<img class="board" src="../assets/boards/u03-recap-end.webp" width="960" height="720" alt="Thévenin sources and voltage followers" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 13 of 13 <b>Summary</b></span>
+<span>Slide 13 of 13 <b>Thévenin sources and voltage followers</b></span>
 <a class="prev" href="#slide-match">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1905,7 +1905,8 @@ junction voltage.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u04.html">Unit 4</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="What the load sees">
-<h2><span>What the load sees</span></h2>
+<p>In this unit we&#39;ll see how connecting a load can change the voltage at the terminals of a source. Imagine a sensor with its two terminals open. Suppose we connect a meter. What will it read? Even a good meter can draw a little current. That current comes from the sensor and can change the very voltage we&#39;re trying to measure.</p>
+<p>We&#39;ll replace the circuit inside the sensor with a simple model. All we need are two quantities, the Thévenin voltage and the Thévenin resistance. Together they tell us how far the voltage falls when we draw current. We&#39;ll see how a voltage follower keeps the meter from loading the sensor. Then we&#39;ll ask which load draws the most power.</p><h2><span>What the load sees</span></h2>
 <p>Disconnect the load from a linear two-terminal network. Measure the open-circuit voltage across the port. As the port delivers current, the loaded voltage changes with the slope of its current–voltage relation.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><msub><mi>V</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub><mo>−</mo><msub><mi>i</mi><mi>L</mi></msub><msub><mi>R</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">h</mi></mrow></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=V_{\mathrm{Th}}-i_L R_{\mathrm{Th}}</annotation></semantics></math></span></div>
 <p class="example">A source reads 9 V open-circuit and 6 V while delivering 1 mA. The 3 V drop corresponds to Rₜₕ = 3 kΩ. The same two numbers predict its voltage for any resistive load.</p>
@@ -1943,19 +1944,19 @@ junction voltage.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-start-start.webp" alt=""></span><b>Sensor voltage under load</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-overview-start.webp" alt=""></span><b>Thévenin voltage and resistance</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Terminal voltage with a second load</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-start.webp" alt=""></span><b>Voltage divider loading</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Meter resistance and divider error</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-summary-start.webp" alt=""></span><b>Op-amp voltage follower</b></a>
 <a href="#slide-current"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-current-start.webp" alt=""></span><b>Op-amp output current limits</b></a>
 <a href="#slide-gain"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-gain-start.webp" alt=""></span><b>Noninverting amplifier gain</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Amplifier gain with a limited supply</b></a>
 <a href="#slide-test"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-test-start.webp" alt=""></span><b>Test sources for Thévenin resistance</b></a>
 <a href="#slide-norton"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-norton-start.webp" alt=""></span><b>Norton current and load power</b></a>
 <a href="#slide-match"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-match-start.webp" alt=""></span><b>Maximum power transfer</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u03-recap-start.webp" alt=""></span><b>Thévenin sources and voltage followers</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Meter reading</b></a>

@@ -205,9 +205,20 @@ def label_mask(x,y,text,size,color,bold):
     return bounds,mask.crop(bounds),color
 
 
+@lru_cache(maxsize=1)
+def backdrop():
+    """Fade behind the last equation and leave room for two lines of captions."""
+    image = Image.new("RGB", (960, 720), "white")
+    draw = ImageDraw.Draw(image)
+    for y in range(480, 720):
+        t = (y-480) / 239
+        draw.line((0, y, 959, y), fill=(round(255-127*t), round(255-55*t), 255))
+    return image
+
+
 def frame(u,film,cue,progress,portion=0):
     """Preview one isolated illustration. See motion.Stage.render for full lessons."""
-    result=Image.new('RGB',(960,720),'white')
+    result=backdrop().copy()
     result.paste(figure(u,film,cue,progress))
     if portion and cue['eq']:
         from equations import expression, place

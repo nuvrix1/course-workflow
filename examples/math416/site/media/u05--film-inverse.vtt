@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.936
+A shear slides each horizontal
+line by twice its height.
+
+00:00:04.936 --> 00:00:08.378
+The point one, two moves to five,
+
+00:00:08.378 --> 00:00:11.222
+two. Given the end position,
+
+00:00:11.222 --> 00:00:20.496
+can we uniquely recover
+the starting point?
+
+00:00:20.616 --> 00:00:23.107
+The height survives unchanged.
+
+00:00:23.107 --> 00:00:28.040
+Subtract twice that height from
+the reported first coordinate.
+
+00:00:28.040 --> 00:00:30.606
+Call this reverse rule S.
+
+00:00:32.404 --> 00:00:34.504
+Test the trip from input
+
+00:00:34.504 --> 00:00:37.816
+to output and back. The added amount
+
+00:00:37.816 --> 00:00:42.922
+cancels the subtraction because
+both moves used the same height.
+
+00:00:44.963 --> 00:00:48.148
+Start instead at any proposed output.
+
+00:00:48.148 --> 00:00:49.505
+The reverse trip
+
+00:00:49.505 --> 00:00:52.222
+works too. This second identity
+
+00:00:52.222 --> 00:00:55.081
+proves every output actually occurs.
+
+00:00:57.122 --> 00:00:59.381
+For T from V to W,
+
+00:00:59.381 --> 00:01:02.673
+an inverse S from W to V must pass
+
+00:01:02.673 --> 00:01:06.328
+both tests. The first
+forces injectivity.
+
+00:01:06.328 --> 00:01:08.474
+The second forces surjectivity.
+
+00:01:10.808 --> 00:01:13.750
+Conversely, if T is bijective,
+
+00:01:13.750 --> 00:01:17.356
+assign to each output
+its unique preimage.
+
+00:01:17.356 --> 00:01:20.637
+Linearity of this
+reverse rule follows by
+
+00:01:20.637 --> 00:01:23.596
+applying T to the proposed combination
+
+00:01:23.596 --> 00:01:25.176
+and using uniqueness.
+
+00:01:27.412 --> 00:01:30.177
+Could two inverse maps disagree?
+
+00:01:30.177 --> 00:01:35.200
+Put T between a left inverse
+S and a right inverse R.
+
+00:01:35.200 --> 00:01:39.624
+Grouping the product in
+the two ways shows S and R
+
+00:01:39.624 --> 00:01:40.824
+coincide.
+

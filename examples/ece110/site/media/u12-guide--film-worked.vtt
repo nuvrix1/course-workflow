@@ -1,0 +1,91 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.060
+A five volt supply feeds the drain
+
+00:00:03.060 --> 00:00:06.099
+through a resistor we must choose.
+
+00:00:06.099 --> 00:00:09.588
+We want a drain voltage of one volt.
+
+00:00:09.588 --> 00:00:11.539
+The source is grounded.
+
+00:00:13.778 --> 00:00:15.038
+Our device has
+
+00:00:15.038 --> 00:00:17.413
+a threshold of one volt.
+
+00:00:17.413 --> 00:00:21.468
+At three volts on the gate,
+the overdrive is
+
+00:00:21.468 --> 00:00:31.857
+two volts. Compare the target
+voltage with this knee.
+
+00:00:31.977 --> 00:00:35.289
+One volt lies on the rising segment.
+
+00:00:35.289 --> 00:00:37.408
+A separate measurement gives
+
+00:00:37.408 --> 00:00:41.902
+a plateau of twelve milliamps
+at this same overdrive.
+
+00:00:41.902 --> 00:00:50.913
+Can we use that reading to find k?
+
+00:00:51.033 --> 00:00:55.997
+Yes. Divide twelve milliamps
+by two volts squared. That's
+
+00:00:55.997 --> 00:00:58.811
+three milliamps per volt squared.
+
+00:00:58.811 --> 00:01:03.477
+The same parameter applies
+on both sides of the knee.
+
+00:01:05.521 --> 00:01:06.781
+For the actual
+
+00:01:06.781 --> 00:01:09.722
+current, multiply k by two volts
+
+00:01:09.722 --> 00:01:14.246
+of overdrive and one volt
+at the drain. That gives
+
+00:01:14.246 --> 00:01:17.702
+six milliamps, half the plateau value.
+
+00:01:19.795 --> 00:01:22.510
+The resistor must drop five volts
+
+00:01:22.510 --> 00:01:25.629
+minus one volt, or four volts.
+
+00:01:25.629 --> 00:01:28.197
+Divide by six milliamps to get
+
+00:01:28.197 --> 00:01:31.671
+approximately six
+hundred sixty seven ohms.
+
+00:01:33.715 --> 00:01:36.949
+Check graphically. The load line joins
+
+00:01:36.949 --> 00:01:39.937
+five volts at zero current to seven
+
+00:01:39.937 --> 00:01:43.299
+and a half milliamps at zero voltage.
+
+00:01:43.299 --> 00:01:47.076
+It crosses the selected
+curve at the target.
+

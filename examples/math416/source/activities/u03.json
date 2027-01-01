@@ -1,0 +1,5645 @@
+{
+  "title": "Subspaces, independence and bases",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-closure",
+      "title": "Subspace tests on two lines",
+      "scene": {
+        "alt": "Subspace tests on two lines.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              158.6,
+              136.22
+            ],
+            "to": [
+              557.07,
+              136.22
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                565.95,
+                136.22
+              ],
+              [
+                552.29,
+                140.86
+              ],
+              [
+                552.29,
+                131.57
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              362.27,
+              250.0
+            ],
+            "to": [
+              362.27,
+              31.31
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                362.27,
+                22.43
+              ],
+              [
+                366.91,
+                36.09
+              ],
+              [
+                357.63,
+                36.09
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              584.15,
+              136.22
+            ],
+            "text": "x",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              346.34,
+              31.53
+            ],
+            "text": "y",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.91,
+            "at": [
+              254.18,
+              244.31
+            ],
+            "to": [
+              470.37,
+              28.12
+            ]
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.91,
+            "at": [
+              254.18,
+              28.12
+            ],
+            "to": [
+              470.37,
+              244.31
+            ]
+          },
+          "art-1-9": {
+            "type": "circle",
+            "at": [
+              362.27,
+              136.22
+            ],
+            "r": 4.55,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              350.89,
+              169.21
+            ],
+            "text": "0",
+            "size": 19.66,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              694.52,
+              97.53
+            ],
+            "text": "y = x",
+            "size": 31.68,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              694.52,
+              168.08
+            ],
+            "text": "y = −x",
+            "size": 31.68,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "S=\\{(x,y)\\in\\mathbb R^2:y=x\\text{ or }y=-x\\}",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a(x,\\pm x)\\phantom{=(ax,\\pm ax)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a(x,\\pm x)=(ax,\\pm ax)",
+            "size": 46
+          },
+          "art-5-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              697.94,
+              133.94
+            ],
+            "text": "y = x",
+            "size": 31.68,
+            "anchor": "middle"
+          },
+          "art-3-11": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.87,
+            "at": [
+              362.27,
+              136.22
+            ],
+            "to": [
+              437.37,
+              61.12
+            ]
+          },
+          "art-3-12": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.87,
+            "at": [
+              362.27,
+              136.22
+            ],
+            "to": [
+              437.37,
+              211.31
+            ]
+          },
+          "art-3-13": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              562.53,
+              61.12
+            ],
+            "text": "(1, 1)",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "art-3-14": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              562.53,
+              211.31
+            ],
+            "text": "(1, −1)",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+\\phantom{(1,-1)=\\;?}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+(1,-1)\\phantom{=\\;?}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+(1,-1)=\\;?",
+            "size": 46
+          },
+          "art-4-15": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 3.91,
+            "at": [
+              437.37,
+              61.12
+            ],
+            "to": [
+              512.47,
+              136.22
+            ]
+          },
+          "art-4-16": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 4.89,
+            "at": [
+              362.27,
+              136.22
+            ],
+            "to": [
+              512.47,
+              136.22
+            ]
+          },
+          "art-4-17": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              753.69,
+              136.22
+            ],
+            "text": "(2, 0)",
+            "size": 30.59,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2,0)\\notin S",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(x,x)+(t,t)\\phantom{=(x+t,x+t)}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(x,x)+(t,t)=(x+t,x+t)",
+            "size": 46
+          },
+          "art-6-11": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.87,
+            "at": [
+              362.27,
+              136.22
+            ],
+            "to": [
+              287.17,
+              211.31
+            ]
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "-(x,x)\\phantom{=(-x,-x)}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "-(x,x)=(-x,-x)",
+            "size": 46
+          },
+          "art-7-11": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.87,
+            "at": [
+              362.27,
+              136.22
+            ],
+            "to": [
+              437.37,
+              61.12
+            ]
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0\\in U\\phantom{,\\quad au+bv\\in U\\quad(u,v\\in U)}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0\\in U,\\quad au+bv\\in U\\quad(u,v\\in U)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Subspace tests on two lines",
+          "say": "In this unit we'll look for smaller vector spaces inside a space we already know. We'll test whether addition takes us outside a proposed subspace. Then we'll use a basis to measure its dimension. Take the two diagonals shown here in the real plane. Keep every point on either line. Could that set itself be a vector space?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "A subspace uses the same field and the same operations as its parent space. Our diagonals contain zero. Scaling any point keeps it on its line.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 18,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Take one step along each diagonal. Add one comma one to one comma negative one. On which diagonal will you land?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-11",
+                "art-3-12",
+                "art-3-13",
+                "art-3-14"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-11",
+                "art-1-12"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "You land on neither. Two comma zero is off both lines. Even with zero and scalar closure, a single failed sum rules out a subspace.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-15",
+                "art-4-16",
+                "art-4-17"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Keep just the rising diagonal. Every point now has equal coordinates. For any two such points, adding them keeps their coordinates equal.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-10"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-13",
+                "art-3-14",
+                "art-4-17"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8",
+                "art-3-12",
+                "art-4-15",
+                "art-4-16"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3",
+                "eq-4-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "We already have zero and closure under scaling. In particular, scaling by negative one gives additive inverses. The remaining laws hold throughout the plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-11"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-11"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "That proves the diagonal is a subspace. In general, check zero first, then check that every combination of two members stays inside.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-11"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-6-11"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-closure",
+      "kind": "problem",
+      "title": "Closure under a linear constraint",
+      "parts": [
+        {
+          "id": "extra-answer-predict-closure",
+          "prompt": "In \\(\\mathbb R^3\\), let \\(U=\\{(x,y,z):x+y=2z\\}\\). Which argument establishes that \\(U\\) is a subspace?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The origin satisfies the equation.",
+                "b": "Zero belongs to \\(U\\) and \\(au+bv\\) satisfies the equation whenever \\(u,v\\) do, for all real \\(a,b\\).",
+                "c": "The equation has infinitely many solutions."
+              },
+              "key": "b",
+              "errors": {
+                "a": "The two diagonals also contain zero. Which test failed there?",
+                "c": "The line \\(x=1\\) in the plane is infinite. Does it pass the zero test?"
+              }
+            }
+          ],
+          "hint": "Which test accounts for both addition and scalar multiplication?",
+          "solution": "Write \\(u=(x,y,z)\\) and \\(v=(s,t,r)\\). Then \\((ax+bs)+(ay+bt)\\) \\(=a(x+y)+b(s+t)\\) \\(=2(az+br)\\). Zero satisfies the equation as well.",
+          "review": [
+            {
+              "target": "u03/film-closure/step-5",
+              "label": "Subspace tests on two lines"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-span",
+      "title": "Span and the choice of scalars",
+      "scene": {
+        "alt": "Span and the choice of scalars.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              171.51,
+              165.19
+            ],
+            "to": [
+              521.02,
+              165.19
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                529.73,
+                165.19
+              ],
+              [
+                516.34,
+                169.74
+              ],
+              [
+                516.34,
+                160.63
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              281.99,
+              242.19
+            ],
+            "to": [
+              281.99,
+              28.82
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                281.99,
+                20.11
+              ],
+              [
+                286.54,
+                33.51
+              ],
+              [
+                277.43,
+                33.51
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              545.35,
+              165.19
+            ],
+            "text": "x",
+            "size": 22.5,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              261.9,
+              31.27
+            ],
+            "text": "y",
+            "size": 22.5,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              266.36,
+              181.93
+            ],
+            "text": "0",
+            "size": 17.14,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              324.39,
+              160.72
+            ],
+            "to": [
+              324.39,
+              170.77
+            ]
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              366.8,
+              160.72
+            ],
+            "to": [
+              366.8,
+              170.77
+            ]
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              409.2,
+              160.72
+            ],
+            "to": [
+              409.2,
+              170.77
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              451.61,
+              160.72
+            ],
+            "to": [
+              451.61,
+              170.77
+            ]
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              277.52,
+              122.78
+            ],
+            "to": [
+              286.45,
+              122.78
+            ]
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              277.52,
+              80.38
+            ],
+            "to": [
+              286.45,
+              80.38
+            ]
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              277.52,
+              37.97
+            ],
+            "to": [
+              286.45,
+              37.97
+            ]
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              451.61,
+              80.38
+            ],
+            "r": 6.7,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              519.68,
+              80.38
+            ],
+            "text": "(4, 2)",
+            "size": 26.78,
+            "anchor": "middle"
+          },
+          "art-1-17": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.8,
+            "at": [
+              281.99,
+              165.19
+            ],
+            "to": [
+              324.39,
+              122.78
+            ]
+          },
+          "art-1-18": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.8,
+            "at": [
+              281.99,
+              165.19
+            ],
+            "to": [
+              324.39,
+              207.59
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              666.99,
+              107.16
+            ],
+            "text": "u = (1, 1)",
+            "size": 25.71,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              666.99,
+              170.77
+            ],
+            "text": "v = (1, −1)",
+            "size": 25.71,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "u=(1,1),\\quad v=(1,-1)",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "au+bv\\phantom{=(a+b,a-b)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "au+bv=(a+b,a-b)",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a+b=4\\phantom{,\\quad a-b=2}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a+b=4,\\quad a-b=2",
+            "size": 46
+          },
+          "art-4-21": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.8,
+            "at": [
+              324.39,
+              122.78
+            ],
+            "to": [
+              366.8,
+              80.38
+            ]
+          },
+          "art-4-22": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.8,
+            "at": [
+              366.8,
+              80.38
+            ],
+            "to": [
+              409.2,
+              37.97
+            ]
+          },
+          "art-4-23": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.8,
+            "at": [
+              409.2,
+              37.97
+            ],
+            "to": [
+              451.61,
+              80.38
+            ]
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4,2)\\phantom{=3u+v}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4,2)=3u+\\phantom{v}",
+            "size": 46
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4,2)=3u+v",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)\\phantom{=\\tfrac{x+y}{2}u+\\tfrac{x-y}{2}v}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)=\\tfrac{x+y}{2}u+\\phantom{\\tfrac{x-y}{2}v}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)=\\tfrac{x+y}{2}u+\\tfrac{x-y}{2}v",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}_{\\mathbb R}(u,v)\\phantom{=\\mathbb R^2}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}_{\\mathbb R}(u,v)=\\mathbb R^2",
+            "size": 46
+          },
+          "art-7-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              113.48,
+              139.52
+            ],
+            "to": [
+              528.83,
+              139.52
+            ]
+          },
+          "art-7-2": {
+            "type": "area",
+            "points": [
+              [
+                537.54,
+                139.52
+              ],
+              [
+                524.15,
+                144.07
+              ],
+              [
+                524.15,
+                134.97
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-7-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.54,
+            "at": [
+              325.51,
+              250.0
+            ],
+            "to": [
+              325.51,
+              37.75
+            ]
+          },
+          "art-7-4": {
+            "type": "area",
+            "points": [
+              [
+                325.51,
+                29.04
+              ],
+              [
+                330.06,
+                42.43
+              ],
+              [
+                320.96,
+                42.43
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-7-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              555.39,
+              139.52
+            ],
+            "text": "Re",
+            "size": 22.5,
+            "anchor": "middle"
+          },
+          "art-7-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              309.89,
+              37.97
+            ],
+            "text": "Im",
+            "size": 22.5,
+            "anchor": "middle"
+          },
+          "art-7-7": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.8,
+            "at": [
+              127.99,
+              139.52
+            ],
+            "to": [
+              505.18,
+              139.52
+            ]
+          },
+          "art-7-8": {
+            "type": "circle",
+            "at": [
+              403.63,
+              139.52
+            ],
+            "r": 6.7,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              403.63,
+              165.19
+            ],
+            "text": "1",
+            "size": 23.57,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              735.06,
+              139.52
+            ],
+            "text": "Real scalars",
+            "size": 25.71,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\operatorname{span}_{\\mathbb R}(1)\\phantom{=\\mathbb R}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\operatorname{span}_{\\mathbb R}(1)=\\mathbb R",
+            "size": 46
+          },
+          "art-8-10": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 3.84,
+            "at": [
+              325.51,
+              139.52
+            ],
+            "to": [
+              325.51,
+              61.4
+            ]
+          },
+          "art-8-11": {
+            "type": "circle",
+            "at": [
+              325.51,
+              61.4
+            ],
+            "r": 6.7,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-8-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              345.6,
+              60.29
+            ],
+            "text": "i",
+            "size": 23.57,
+            "anchor": "middle"
+          },
+          "art-8-13": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              735.06,
+              139.52
+            ],
+            "text": "Complex scalars",
+            "size": 25.71,
+            "anchor": "middle"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}_{\\mathbb C}(1)\\phantom{=\\mathbb C}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}_{\\mathbb C}(1)=\\mathbb C",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Span and the choice of scalars",
+          "say": "Return to both diagonals. Choose one direction vector on each. If we allow scaling and addition, can we reach a point like four comma two?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Call the two scale factors a and b. Multiply each vector and add by coordinates. The second coordinate subtracts b because the second diagonal slopes down.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "The first coordinate needs to be four. The second must be two. What scale factors would you try?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Adding the equations gives twice a equals six. So a is three and b is one. This writes our target as a linear combination.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-21",
+                "art-4-22",
+                "art-4-23"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For a general target, replace four and two by x and y. Take half their sum and half their difference. That works everywhere in the plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "The span collects every linear combination. It contains zero, and adding or scaling combinations just changes their coefficients. Any subspace containing both vectors must contain this entire span.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Now consider the single vector one in the complex plane. If only real coefficients are allowed, its span is the real axis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-6",
+                "art-7-7",
+                "art-7-8",
+                "art-7-9",
+                "art-7-10"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-16",
+                "art-1-19",
+                "art-1-20"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-4",
+                "art-1-8",
+                "art-1-9",
+                "art-1-10",
+                "art-1-11",
+                "art-1-12",
+                "art-1-13",
+                "art-1-14",
+                "art-1-15",
+                "art-1-17",
+                "art-1-18",
+                "art-4-21",
+                "art-4-22",
+                "art-4-23"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Allow complex coefficients instead. The same vector generates every complex number, including the imaginary unit. Before testing span or scalar closure, identify the field.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-10",
+                "art-8-11",
+                "art-8-12",
+                "art-8-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-7-10"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-span",
+      "kind": "problem",
+      "title": "The field in a spanning list",
+      "parts": [
+        {
+          "id": "extra-answer-predict-span",
+          "prompt": "Consider \\(1\\) and \\(i\\) in \\(\\mathbb C\\). Can \\(1\\) be written as a scalar multiple of \\(i\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Over both \\(\\mathbb R\\) and \\(\\mathbb C\\)",
+                "b": "Only over \\(\\mathbb R\\)",
+                "c": "Only over \\(\\mathbb C\\)",
+                "d": "Over neither field"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Test the real part of \\(ai\\) when \\(a\\) is real.",
+                "b": "Every real coefficient is also complex. Could a real solution be lost?",
+                "d": "What happens if you multiply \\(i\\) by its complex conjugate?"
+              }
+            }
+          ],
+          "hint": "Solve \\(ai=1\\) and identify the field containing \\(a\\).",
+          "solution": "The unique solution is \\(a=-i\\) since \\((-i)i=1\\). A real coefficient times \\(i\\) always has real part zero.",
+          "review": [
+            {
+              "target": "u03/film-span/step-7",
+              "label": "Span and the choice of scalars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-direct",
+      "title": "Sums and uniqueness of decomposition",
+      "scene": {
+        "alt": "Sums and uniqueness of decomposition.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.51,
+            "at": [
+              123.47,
+              131.81
+            ],
+            "to": [
+              574.44,
+              131.81
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                582.98,
+                131.81
+              ],
+              [
+                569.85,
+                136.28
+              ],
+              [
+                569.85,
+                127.35
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.51,
+            "at": [
+              353.23,
+              241.22
+            ],
+            "to": [
+              353.23,
+              30.94
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                353.23,
+                22.41
+              ],
+              [
+                357.69,
+                35.53
+              ],
+              [
+                348.76,
+                35.53
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              600.48,
+              131.81
+            ],
+            "text": "x",
+            "size": 22.06,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              337.91,
+              31.16
+            ],
+            "text": "y",
+            "size": 22.06,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              340.1,
+              169.01
+            ],
+            "text": "0",
+            "size": 16.8,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.76,
+            "at": [
+              248.2,
+              236.84
+            ],
+            "to": [
+              458.26,
+              26.78
+            ]
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.76,
+            "at": [
+              248.2,
+              26.78
+            ],
+            "to": [
+              458.26,
+              236.84
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              224.13,
+              235.75
+            ],
+            "text": "U",
+            "size": 24.16,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              224.13,
+              32.25
+            ],
+            "text": "W",
+            "size": 24.16,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.65,
+            "at": [
+              353.23,
+              131.81
+            ],
+            "to": [
+              436.37,
+              48.66
+            ]
+          },
+          "art-1-13": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.65,
+            "at": [
+              436.37,
+              48.66
+            ],
+            "to": [
+              519.52,
+              131.81
+            ]
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              519.52,
+              131.81
+            ],
+            "r": 5.47,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              519.52,
+              158.07
+            ],
+            "text": "(2, 0)",
+            "size": 23.11,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "U+W=\\{u+w:u\\in U,\\ w\\in W\\}",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(u+w)+(s+t)\\phantom{=(u+s)+(w+t)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(u+w)+(s+t)=(u+s)+(w+t)",
+            "size": 46
+          },
+          "art-3-12": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              751.46,
+              131.81
+            ],
+            "text": "u − s = t − w",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u+w=s+t\\ \\phantom{\\Longrightarrow\\ u-s=t-w}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u+w=s+t\\ \\Longrightarrow\\ u-s\\phantom{=t-w}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u+w=s+t\\ \\Longrightarrow\\ u-s=t-w",
+            "size": 46
+          },
+          "art-4-12": {
+            "type": "circle",
+            "at": [
+              353.23,
+              131.81
+            ],
+            "r": 7.66,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-4-13": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              752.56,
+              131.81
+            ],
+            "text": "U ∩ W = {0}",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "U\\cap W\\phantom{=\\{0\\}\\Rightarrow u=s,\\ w=t}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "U\\cap W=\\{0\\}\\phantom{\\Rightarrow u=s,\\ w=t}",
+            "size": 46
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "U\\cap W=\\{0\\}\\Rightarrow u=s,\\ w=t",
+            "size": 46
+          },
+          "art-5-13": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              752.56,
+              131.81
+            ],
+            "text": "0 = 0 + 0",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0=h+(-h)\\phantom{=0+0}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0=h+(-h)=0+0",
+            "size": 46
+          },
+          "art-6-12": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 3.76,
+            "at": [
+              150.82,
+              131.81
+            ],
+            "to": [
+              547.97,
+              131.81
+            ]
+          },
+          "art-6-13": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              153.01,
+              155.88
+            ],
+            "text": "L",
+            "size": 25.21,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "L=\\{(x,0):x\\in\\mathbb R\\}",
+            "size": 46
+          },
+          "art-7-14": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.65,
+            "at": [
+              353.23,
+              131.81
+            ],
+            "to": [
+              436.37,
+              48.66
+            ]
+          },
+          "art-7-15": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.65,
+            "at": [
+              436.37,
+              48.66
+            ],
+            "to": [
+              519.52,
+              131.81
+            ]
+          },
+          "art-7-16": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 6.59,
+            "at": [
+              519.52,
+              131.81
+            ],
+            "to": [
+              353.23,
+              131.81
+            ]
+          },
+          "art-7-17": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              752.56,
+              131.81
+            ],
+            "text": "u + w + ℓ = 0",
+            "size": 25.21,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+(1,-1)+\\phantom{(-2,0)=0}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+(1,-1)+(-2,0)\\phantom{=0}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(1,1)+(1,-1)+(-2,0)=0",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\sum_j u_j=0\\ \\phantom{\\Rightarrow\\ \\text{each }u_j=0}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\sum_j u_j=0\\ \\Rightarrow\\ \\text{each }u_j=0",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Sums and uniqueness of decomposition",
+          "say": "Let U and W be the two diagonal lines. Their union missed two comma zero. Their sum allows one vector from each, so that point is included.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "The sum is a subspace. It contains zero, and adding two sums lets us group terms from the same subspace together. Scaling distributes across both terms.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Suppose a point has two decompositions. Move both terms from U to the left and both terms from W to the right. Where does this difference live?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-12"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-15"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-12",
+                "art-1-13",
+                "art-1-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "It belongs to both subspaces. The diagonals meet only at zero, so the two differences vanish. That proves uniqueness, the defining property of a direct sum.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-12",
+                "art-4-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-12"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Conversely, a shared nonzero vector h would give two decompositions of zero. The trivial intersection test is therefore exact for two subspaces.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-13"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Does it suffice to check every pair when we have three lines? Add the horizontal axis to the two diagonals. Each pair still meets only at zero.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-12",
+                "art-6-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-13"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-12"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "The two diagonal steps add to a horizontal step. Cancel that with a step on the third line and we get a second decomposition of zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-14",
+                "art-7-15",
+                "art-7-16",
+                "art-7-17"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "For any number of summands, test the full sum for uniqueness at zero. Subtracting two decompositions always turns a uniqueness question into this test.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-direct",
+      "kind": "problem",
+      "title": "Directness for three lines",
+      "parts": [
+        {
+          "id": "extra-answer-predict-direct",
+          "prompt": "In \\(\\mathbb R^3\\) take the three coordinate axes as subspaces. Without counting dimensions, which observation directly verifies uniqueness of the decomposition into axial vectors?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Every vector in \\(\\mathbb R^3\\) is a sum of three axial vectors.",
+                "b": "The equality \\((a,0,0)+(0,b,0)+(0,0,c)=0\\) forces \\(a=b=c=0\\).",
+                "c": "Every pair of axes has trivial intersection."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Spanning establishes existence. How would you check uniqueness without using the dimension of the space?",
+                "c": "Compare the three lines in a plane from the lesson. What does a pair test miss?"
+              }
+            }
+          ],
+          "hint": "Which observation rules out a second decomposition of zero involving all three axes?",
+          "solution": "In a sum giving zero, coordinate comparison forces the vector on each axis to vanish. Subtract any two decompositions of the same target to apply that conclusion. Spanning also works here if you add a dimension argument. Three spanning vectors in dimension three form a basis. Spanning alone would allow redundant summands.",
+          "review": [
+            {
+              "target": "u03/film-direct/step-6",
+              "label": "Sums and uniqueness of decomposition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-dependence",
+      "title": "Dependence and a removable vector",
+      "scene": {
+        "alt": "Dependence and a removable vector.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "e_1,\\ e_2,\\ e_1+e_2,\\ e_3",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a e_1+b e_2+c(e_1+e_2)\\phantom{=(a+c)e_1+(b+c)e_2}",
+            "size": 35
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a e_1+b e_2+c(e_1+e_2)=(a+c)e_1+(b+c)e_2",
+            "size": 35
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1+e_2-(e_1+e_2)+0e_3\\phantom{=0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1+e_2-(e_1+e_2)+0e_3=0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a_1v_1+\\cdots+a_mv_m=0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a_k\\ne0\\phantom{,\\quad a_j=0\\ \\text{for }j>k}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a_k\\ne0,\\quad a_j=0\\ \\text{for }j>k",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_k\\phantom{=-\\sum_{j<k}\\tfrac{a_j}{a_k}v_j}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_k=-\\sum_{j<k}\\tfrac{a_j}{a_k}v_j",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{span}(\\varnothing)\\phantom{=\\{0\\}}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{span}(\\varnothing)=\\{0\\}",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_{j<k} b_jv_j-\\phantom{v_k=0}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_{j<k} b_jv_j-v_k=0",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Dependence and a removable vector",
+          "say": "In real three dimensional space, take the first two coordinate vectors, their sum, and the third coordinate vector. Which entry can we remove without changing the span?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "We can remove the sum. Its coefficient can always be distributed over the first two vectors. We cannot remove the last vector because it alone contributes a third coordinate.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Move that sum to the left. This gives a linear combination equal to zero with some nonzero coefficients. Such a relation makes the list linearly dependent.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "An independent list allows only the all zero coefficients in a relation. To see what dependence buys us, take any nontrivial relation on an ordered list.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1",
+                "eq-2-2",
+                "eq-3-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Choose the last nonzero coefficient. Call its index k. Every coefficient after it vanishes. Why does choosing this index matter before we divide?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "We can divide by that coefficient, and only earlier vectors remain on the right. Any use of vector k can be replaced by this combination.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "If k equals one, the expression is an empty sum, which equals zero. That explains why a zero vector by itself already creates dependence.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -162
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Conversely, expressing any listed vector using earlier ones gives a nontrivial relation. Move the expressed vector across with coefficient negative one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-dependence",
+      "kind": "problem",
+      "title": "A zero coefficient in a relation",
+      "parts": [
+        {
+          "id": "extra-answer-predict-dependence",
+          "prompt": "In a real vector space you know \\(2u-3v+0w=0\\). Which conclusion follows from this relation alone?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(w\\) can be removed without changing the span.",
+                "b": "All three vectors are zero.",
+                "c": "\\(v\\) can be removed without changing the span."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can you divide by the coefficient of \\(w\\)?",
+                "b": "Try taking \\(u=3\\) and \\(v=2\\) in the real line."
+              }
+            }
+          ],
+          "hint": "Isolate one term by dividing by its coefficient.",
+          "solution": "Solve for \\(v=\\tfrac23u\\) and substitute into any combination. The coefficient of \\(w\\) vanishes, so the relation gives no expression for \\(w\\).",
+          "review": [
+            {
+              "target": "u03/film-dependence/step-5",
+              "label": "Dependence and a removable vector"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-basis",
+      "title": "Bases and unique coordinates",
+      "scene": {
+        "alt": "Bases and unique coordinates.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "(4,2)\\phantom{=3(1,1)+(1,-1)}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "(4,2)=3(1,1)+\\phantom{(1,-1)}",
+            "size": 50
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "(4,2)=3(1,1)+(1,-1)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(a-3)u+(b-1)v=0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "ru+sv=0\\phantom{\\Rightarrow r+s=r-s=0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "ru+sv=0\\Rightarrow r+s=r-s=0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "B=((1,1),(1,-1))",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[(4,2)]_B=(3,1)^{\\mathsf T}",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "P_2(\\mathbb R)\\phantom{,\\quad (1,x,x^2)}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "P_2(\\mathbb R),\\quad (1,x,x^2)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a+bx+cx^2\\phantom{=0\\iff a=b=c=0}",
+            "size": 49
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a+bx+cx^2=0\\phantom{\\iff a=b=c=0}",
+            "size": 49
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a+bx+cx^2=0\\iff a=b=c=0",
+            "size": 49
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\deg p_j\\le d\\phantom{\\Rightarrow x^{d+1}\\notin\\operatorname{span}(p_j)}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\deg p_j\\le d\\Rightarrow x^{d+1}\\notin\\operatorname{span}(p_j)",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Bases and unique coordinates",
+          "say": "Write the point four comma two using our diagonal vectors. We needed three copies of the rising vector and one copy of the falling vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 12,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Suppose a friend offers another pair of coefficients for the very same point. Subtract the two recipes. What condition on the directions would guarantee identical recipes?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 13,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Linear independence forces each coefficient difference to vanish. Indeed a zero combination of the diagonals gives two equations whose sum and difference force both coefficients to be zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Spanning guarantees a representation of every vector. Independence guarantees uniqueness. A list with both properties is a basis. Our two diagonal vectors form one for the real plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Coordinates record the coefficients in order. Reversing the order of the basis changes the coordinate pair even though the point in the plane stays fixed.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Consider instead the real polynomials of degree at most two. Can the three monomials one, x and x squared give every polynomial a unique recipe?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-1",
+                "eq-5-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true,
+          "speed": 0.68
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Yes. Each polynomial has constant, linear and quadratic coefficients, possibly zero. A polynomial is the zero polynomial exactly when all three vanish.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "If we drop the degree bound completely, no finite list can span. Choose a power of x larger than every degree in that list.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-exchange",
+      "title": "Exchange and the size of a basis",
+      "scene": {
+        "alt": "Exchange and the size of a basis.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "V=\\operatorname{span}(v_1,\\ldots,v_n)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u_1=a_1v_1+\\cdots+a_nv_n\\phantom{,\\quad a_1\\ne0}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u_1=a_1v_1+\\cdots+a_nv_n,\\quad a_1\\ne0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_1\\phantom{=\\tfrac1{a_1}(u_1-\\sum_{j>1}a_jv_j)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_1=\\tfrac1{a_1}(u_1-\\sum_{j>1}a_jv_j)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u_{k+1}\\phantom{=\\sum_{i\\le k}b_iu_i+\\sum_{j>k}c_jv_j}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u_{k+1}=\\sum_{i\\le k}b_iu_i+\\phantom{\\sum_{j>k}c_jv_j}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u_{k+1}=\\sum_{i\\le k}b_iu_i+\\sum_{j>k}c_jv_j",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\exists\\,j>k:\\ c_j\\ne0",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\#\\text{ independent}\\le\\#\\text{ spanning}",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|B|\\le|C|\\le|B|\\quad\\phantom{\\Rightarrow\\quad\\dim V=|B|}",
+            "size": 43
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|B|\\le|C|\\le|B|\\quad\\Rightarrow\\quad\\dim V=|B|",
+            "size": 43
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|L|=\\dim V\\phantom{:\\quad\\text{independent}\\iff\\text{spanning}}",
+            "size": 41
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|L|=\\dim V:\\quad\\text{independent}\\iff\\text{spanning}",
+            "size": 41
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Exchange and the size of a basis",
+          "say": "Could three independent vectors fit into a plane spanned by two? Start with any spanning list and try inserting independent vectors while keeping the number of places fixed.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Express the first independent vector using the spanning list. It is nonzero, so some coefficient is nonzero. Renumber the old vectors to put that coefficient first.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Solve for the old first vector. Replacing it by the new one preserves the span because the missing vector can be rebuilt.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Suppose the first k independent vectors have been inserted. When we express the next one, could every coefficient on the remaining old vectors vanish?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Then the new vector would be a combination of earlier independent vectors, contradicting independence of the full list. Another old vector must have a nonzero coefficient.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Exchange that old vector. After at most n exchanges the old list is exhausted, and any further vector would be dependent. This rules out three independent vectors in the plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Compare two bases in both directions. Each is independent and the other spans. Their lengths must therefore agree. This common length is the dimension.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -324
+                ],
+                "eq-6-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Now a spanning list of exactly that length cannot lose a vector, so it is independent. An independent list of that length cannot gain one, so it spans.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-1": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-exchange",
+      "kind": "problem",
+      "title": "Dimension and a spanning list",
+      "parts": [
+        {
+          "id": "extra-answer-predict-exchange",
+          "prompt": "A list of four polynomials spans \\(P_3(\\mathbb R)\\). What follows?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It is a basis.",
+                "b": "It must contain the constant polynomial \\(1\\).",
+                "c": "It is dependent because the degree bound is three."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Could you replace \\(1\\) in the monomial basis by \\(1+x\\)?",
+                "c": "How many coefficients does an arbitrary cubic polynomial have?"
+              }
+            }
+          ],
+          "hint": "Count the monomials starting at degree zero. Could you remove a polynomial and still span?",
+          "solution": "The monomial basis \\((1,x,x^2,x^3)\\) gives dimension four. A dependent spanning list of length four could be shortened to three, contradicting the dimension bound.",
+          "review": [
+            {
+              "target": "u03/film-exchange/step-6",
+              "label": "Exchange and the size of a basis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-extension",
+      "title": "Basis extension and complements",
+      "scene": {
+        "alt": "Basis extension and complements.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "U=\\{(s,s,t):s,t\\in\\mathbb R\\}",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(s,s,t)\\phantom{=s(1,1,0)+t(0,0,1)}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(s,s,t)=s(1,1,0)+\\phantom{t(0,0,1)}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(s,s,t)=s(1,1,0)+t(0,0,1)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u_1,\\ u_2\\phantom{,\\ e_1,\\ e_2,\\ e_3}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u_1,\\ u_2,\\ e_1,\\ e_2,\\ e_3",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1=(1\\phantom{,0,0),\\quad e_2=(0,1,0)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1=(1,0,0),\\quad e_2=(0,1,0)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_2\\phantom{=u_1-e_1,\\quad e_3=u_2}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_2=u_1-e_1\\phantom{,\\quad e_3=u_2}",
+            "size": 50
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_2=u_1-e_1,\\quad e_3=u_2",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "B=(u_1,u_2,e_1)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbb R^3=U\\oplus\\operatorname{span}(e_1)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\text{independent list}\\ \\phantom{\\subseteq\\ \\text{extended basis}}",
+            "size": 49
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\text{independent list}\\ \\subseteq\\ \\text{extended basis}",
+            "size": 49
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Basis extension and complements",
+          "say": "A subspace of real three dimensional space consists of vectors with equal first and second coordinates. Which directions could serve as a basis?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Separate the two parameters. The vectors one comma one comma zero and zero comma zero comma one span. Their coefficients are recovered from the first and third coordinates.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Extend that independent pair to the whole space. Append the three standard basis vectors. The enlarged list certainly spans, but it includes redundant directions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Proceed from left to right, keeping only directions outside the span of those already retained. Can we keep the first coordinate vector? What happens to the second?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "The first breaks the equality, so keep it. Now the second is the first basis vector of U minus that new direction. Discard the second, and discard the repeated third.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 28,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Every deletion preserved the span. A nontrivial dependence among the survivors would express a survivor using earlier ones, contradicting the rule. This is a basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "The extra direction spans a complement. Group the original terms together and the extra term separately. Unique basis coordinates give a unique decomposition.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "This works for any independent list in a finite dimensional space. Append a finite spanning list and run the same test. None of the original independent vectors can be discarded.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-1": [
+                  0,
+                  -324
+                ],
+                "eq-7-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-dimension",
+      "title": "Counting dimensions in a sum",
+      "scene": {
+        "alt": "Counting dimensions in a sum.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "area",
+            "points": [
+              [
+                235.02,
+                84.53
+              ],
+              [
+                670.83,
+                124.15
+              ],
+              [
+                484.39,
+                203.39
+              ],
+              [
+                48.57,
+                163.77
+              ]
+            ],
+            "color": "none",
+            "fill": "#e4f1fb",
+            "width": 0.58
+          },
+          "art-1-2": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.0,
+            "points": [
+              [
+                235.02,
+                84.53
+              ],
+              [
+                670.83,
+                124.15
+              ],
+              [
+                484.39,
+                203.39
+              ],
+              [
+                48.57,
+                163.77
+              ],
+              [
+                235.02,
+                84.53
+              ]
+            ]
+          },
+          "art-1-3": {
+            "type": "area",
+            "points": [
+              [
+                141.8,
+                210.38
+              ],
+              [
+                577.61,
+                250.0
+              ],
+              [
+                577.61,
+                77.54
+              ],
+              [
+                141.8,
+                37.92
+              ]
+            ],
+            "color": "none",
+            "fill": "#dcf5ee",
+            "width": 0.58
+          },
+          "art-1-4": {
+            "type": "path",
+            "color": "#007141",
+            "width": 2.0,
+            "points": [
+              [
+                141.8,
+                210.38
+              ],
+              [
+                577.61,
+                250.0
+              ],
+              [
+                577.61,
+                77.54
+              ],
+              [
+                141.8,
+                37.92
+              ],
+              [
+                141.8,
+                210.38
+              ]
+            ]
+          },
+          "art-1-5": {
+            "type": "area",
+            "points": [
+              [
+                141.8,
+                124.15
+              ],
+              [
+                577.61,
+                163.77
+              ],
+              [
+                484.39,
+                203.39
+              ],
+              [
+                48.57,
+                163.77
+              ]
+            ],
+            "color": "none",
+            "fill": "#e4f1fb",
+            "width": 0.58
+          },
+          "art-1-6": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.0,
+            "points": [
+              [
+                141.8,
+                124.15
+              ],
+              [
+                577.61,
+                163.77
+              ],
+              [
+                484.39,
+                203.39
+              ],
+              [
+                48.57,
+                163.77
+              ],
+              [
+                141.8,
+                124.15
+              ]
+            ]
+          },
+          "art-1-7": {
+            "type": "arrow",
+            "color": "#0c0c0c",
+            "width": 3.01,
+            "at": [
+              359.7,
+              143.96
+            ],
+            "to": [
+              223.6,
+              201.8
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              204.95,
+              195.98
+            ],
+            "text": "x",
+            "size": 23.49,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "arrow",
+            "color": "#0c0c0c",
+            "width": 3.01,
+            "at": [
+              359.7,
+              143.96
+            ],
+            "to": [
+              627.73,
+              168.33
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              645.21,
+              168.33
+            ],
+            "text": "y",
+            "size": 23.49,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "arrow",
+            "color": "#0c0c0c",
+            "width": 3.01,
+            "at": [
+              359.7,
+              143.96
+            ],
+            "to": [
+              359.7,
+              31.86
+            ]
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              339.89,
+              31.86
+            ],
+            "text": "z",
+            "size": 23.49,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              815.33,
+              78.7
+            ],
+            "text": "U    xy-plane",
+            "size": 25.73,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              815.33,
+              140.46
+            ],
+            "text": "W   yz-plane",
+            "size": 25.73,
+            "anchor": "middle"
+          },
+          "art-2-15": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 6.01,
+            "at": [
+              141.8,
+              124.15
+            ],
+            "to": [
+              577.61,
+              163.77
+            ]
+          },
+          "art-2-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              815.33,
+              203.39
+            ],
+            "text": "U ∩ W    y-axis",
+            "size": 25.73,
+            "anchor": "middle"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              359.7,
+              143.96
+            ],
+            "r": 5.83,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "U=\\langle e_1,e_2\\rangle,\\quad W=\\langle e_2,e_3\\rangle",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "C\\text{ a basis of }U\\cap W",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(C\\phantom{,A)\\text{ for }U,\\quad(C,B)\\text{ for }W}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(C,A)\\text{ for }U,\\quad(C,B)\\text{ for }W",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "c+a+b=0,\\quad c\\in\\operatorname{span}(C)",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b=-(c+a)",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b\\in\\operatorname{span}(C)\\cap\\operatorname{span}(B)\\phantom{=\\{0\\}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b\\in\\operatorname{span}(C)\\cap\\operatorname{span}(B)=\\{0\\}",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(C,A,B)\\text{ is a basis of }U+W",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim(U+W)=\\dim U+\\dim W-\\phantom{\\dim(U\\cap W)}",
+            "size": 38
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)",
+            "size": 38
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Counting dimensions in a sum",
+          "say": "Take the horizontal coordinate plane and the plane through the last two coordinate axes. Each has dimension two. Their sum fills three dimensional space. Where did one dimension go?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Both planes include the second coordinate axis. Counting both bases counts that direction twice. To prove the correction, start with a basis of their intersection.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-15",
+                "art-2-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "In finite dimensions, extend that shared basis separately inside each subspace. Call the new vectors A on one side and B on the other.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Combine those lists, taking the shared basis once. They certainly span the sum. For independence, take combinations from the three groups adding to zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Move the combination of B vectors to the other side. It belongs to W by construction. Why must it also belong to U?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Both c and a lie in U, so b lies in the intersection. The shared vectors alone can represent b. Uniqueness in the basis of W forces every B coefficient to vanish.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 31,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "The remaining relation uses only the basis of U, forcing every remaining coefficient to vanish. This proves the combined list is a basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Count the two dimensions and subtract the dimension of the intersection once. In the two planes we started with, two plus two minus one gives three.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-dimension",
+      "kind": "problem",
+      "title": "Intersection forced by dimension",
+      "parts": [
+        {
+          "id": "extra-answer-predict-dimension",
+          "prompt": "Two subspaces of \\(\\mathbb R^6\\) have dimensions four and five. What is the smallest possible dimension of their intersection?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(3\\)",
+                "c": "\\(4\\)",
+                "d": "\\(5\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "If they met only at zero, how many dimensions would their sum need?",
+                "c": "Must every direction of the smaller space lie in the larger one?",
+                "d": "Can an intersection have greater dimension than either of its parents?"
+              }
+            }
+          ],
+          "hint": "How large can the sum be inside the ambient space?",
+          "solution": "The sum has dimension at most six. The intersection therefore has dimension at least \\(4+5-6=3\\). This is attained by the spans of \\(e_1,\\ldots,e_4\\) and \\(e_2,\\ldots,e_6\\).",
+          "review": [
+            {
+              "target": "u03/film-dimension/step-3",
+              "label": "Counting dimensions in a sum"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roots",
+      "title": "A shared root of two polynomials",
+      "kind": "film",
+      "scene": {
+        "alt": "The line for t minus one and the parabola for t squared minus one both meet the horizontal axis at one. The equations beside the graph track a general polynomial of degree at most two.",
+        "start": [
+          "linear",
+          "quadratic",
+          "first",
+          "second"
+        ],
+        "items": {
+          "linear": {
+            "type": "curve",
+            "points": [
+              [
+                -2,
+                -3
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "color": "blue"
+          },
+          "quadratic": {
+            "type": "curve",
+            "points": [
+              [
+                -2.0,
+                3.0
+              ],
+              [
+                -1.95,
+                2.8024999999999998
+              ],
+              [
+                -1.9,
+                2.61
+              ],
+              [
+                -1.85,
+                2.4225000000000003
+              ],
+              [
+                -1.8,
+                2.24
+              ],
+              [
+                -1.75,
+                2.0625
+              ],
+              [
+                -1.7,
+                1.8899999999999997
+              ],
+              [
+                -1.65,
+                1.7224999999999997
+              ],
+              [
+                -1.6,
+                1.5600000000000005
+              ],
+              [
+                -1.55,
+                1.4025000000000003
+              ],
+              [
+                -1.5,
+                1.25
+              ],
+              [
+                -1.45,
+                1.1025
+              ],
+              [
+                -1.4,
+                0.9599999999999997
+              ],
+              [
+                -1.35,
+                0.8225000000000002
+              ],
+              [
+                -1.3,
+                0.6900000000000002
+              ],
+              [
+                -1.25,
+                0.5625
+              ],
+              [
+                -1.2,
+                0.43999999999999995
+              ],
+              [
+                -1.15,
+                0.3224999999999998
+              ],
+              [
+                -1.1,
+                0.2100000000000002
+              ],
+              [
+                -1.05,
+                0.10250000000000004
+              ],
+              [
+                -1.0,
+                0.0
+              ],
+              [
+                -0.95,
+                -0.09750000000000003
+              ],
+              [
+                -0.9,
+                -0.18999999999999995
+              ],
+              [
+                -0.85,
+                -0.2775000000000001
+              ],
+              [
+                -0.8,
+                -0.3599999999999999
+              ],
+              [
+                -0.75,
+                -0.4375
+              ],
+              [
+                -0.7,
+                -0.51
+              ],
+              [
+                -0.65,
+                -0.5774999999999999
+              ],
+              [
+                -0.6,
+                -0.64
+              ],
+              [
+                -0.55,
+                -0.6975
+              ],
+              [
+                -0.5,
+                -0.75
+              ],
+              [
+                -0.45,
+                -0.7975
+              ],
+              [
+                -0.4,
+                -0.84
+              ],
+              [
+                -0.35,
+                -0.8775000000000001
+              ],
+              [
+                -0.3,
+                -0.91
+              ],
+              [
+                -0.25,
+                -0.9375
+              ],
+              [
+                -0.2,
+                -0.96
+              ],
+              [
+                -0.15,
+                -0.9775
+              ],
+              [
+                -0.1,
+                -0.99
+              ],
+              [
+                -0.05,
+                -0.9975
+              ],
+              [
+                0.0,
+                -1.0
+              ],
+              [
+                0.05,
+                -0.9975
+              ],
+              [
+                0.1,
+                -0.99
+              ],
+              [
+                0.15,
+                -0.9775
+              ],
+              [
+                0.2,
+                -0.96
+              ],
+              [
+                0.25,
+                -0.9375
+              ],
+              [
+                0.3,
+                -0.91
+              ],
+              [
+                0.35,
+                -0.8775000000000001
+              ],
+              [
+                0.4,
+                -0.84
+              ],
+              [
+                0.45,
+                -0.7975
+              ],
+              [
+                0.5,
+                -0.75
+              ],
+              [
+                0.55,
+                -0.6975
+              ],
+              [
+                0.6,
+                -0.64
+              ],
+              [
+                0.65,
+                -0.5774999999999999
+              ],
+              [
+                0.7,
+                -0.51
+              ],
+              [
+                0.75,
+                -0.4375
+              ],
+              [
+                0.8,
+                -0.3599999999999999
+              ],
+              [
+                0.85,
+                -0.2775000000000001
+              ],
+              [
+                0.9,
+                -0.18999999999999995
+              ],
+              [
+                0.95,
+                -0.09750000000000003
+              ],
+              [
+                1.0,
+                0.0
+              ],
+              [
+                1.05,
+                0.10250000000000004
+              ],
+              [
+                1.1,
+                0.2100000000000002
+              ],
+              [
+                1.15,
+                0.3224999999999998
+              ],
+              [
+                1.2,
+                0.43999999999999995
+              ],
+              [
+                1.25,
+                0.5625
+              ],
+              [
+                1.3,
+                0.6900000000000002
+              ],
+              [
+                1.35,
+                0.8225000000000002
+              ],
+              [
+                1.4,
+                0.9599999999999997
+              ],
+              [
+                1.45,
+                1.1025
+              ],
+              [
+                1.5,
+                1.25
+              ],
+              [
+                1.55,
+                1.4025000000000003
+              ],
+              [
+                1.6,
+                1.5600000000000005
+              ],
+              [
+                1.65,
+                1.7224999999999997
+              ],
+              [
+                1.7,
+                1.8899999999999997
+              ],
+              [
+                1.75,
+                2.0625
+              ],
+              [
+                1.8,
+                2.24
+              ],
+              [
+                1.85,
+                2.4225000000000003
+              ],
+              [
+                1.9,
+                2.61
+              ],
+              [
+                1.95,
+                2.8024999999999998
+              ],
+              [
+                2.0,
+                3.0
+              ]
+            ],
+            "color": "green"
+          },
+          "dot": {
+            "type": "dot",
+            "at": [
+              1,
+              0
+            ],
+            "r": 8,
+            "color": "red"
+          },
+          "first": {
+            "type": "math",
+            "at": [
+              712,
+              66
+            ],
+            "text": "u(t)=t-1",
+            "size": 37,
+            "color": "blue"
+          },
+          "second": {
+            "type": "math",
+            "at": [
+              712,
+              132
+            ],
+            "text": "v(t)=t^2-1",
+            "size": 37,
+            "color": "green"
+          },
+          "poly": {
+            "type": "math",
+            "at": [
+              712,
+              217
+            ],
+            "text": "p(t)=a+bt+ct^2",
+            "size": 34,
+            "color": "ink"
+          },
+          "test": {
+            "type": "math",
+            "at": [
+              712,
+              302
+            ],
+            "text": "a+b+c=0",
+            "size": 37,
+            "color": "ink"
+          },
+          "const": {
+            "type": "math",
+            "at": [
+              712,
+              384
+            ],
+            "text": "a=-b-c",
+            "size": 37,
+            "color": "ink"
+          },
+          "span": {
+            "type": "math",
+            "at": [
+              712,
+              470
+            ],
+            "text": "p=bu+cv",
+            "size": 42,
+            "color": "blue"
+          }
+        },
+        "axes": {
+          "x": [
+            "Input t",
+            -2,
+            2,
+            1
+          ],
+          "y": [
+            "Polynomial value",
+            -3,
+            3,
+            1
+          ],
+          "area": [
+            118,
+            78,
+            348,
+            350
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "A shared zero",
+          "say": "In this unit we will find a basis for a space of real polynomials. Allow degree at most two, including the zero polynomial. Keep exactly the polynomials that vanish at one. A line and a parabola both pass this test.",
+          "events": [
+            {
+              "at": "vanish at one",
+              "show": [
+                "dot"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closure",
+          "label": "The subspace test",
+          "say": "The zero polynomial belongs. Whenever two polynomials vanish at one, evaluating a linear combination there gives the same combination of two zeros. The result still vanishes, so we have a subspace."
+        },
+        {
+          "id": "test",
+          "label": "The span of two candidates",
+          "say": "Call the line u and the parabola v. A basis must span the whole subspace and be linearly independent. Write a general polynomial with coefficients a, b and c. Can every polynomial in the subspace be written as a combination of u and v?",
+          "predict": true,
+          "events": [
+            {
+              "at": "general polynomial",
+              "show": [
+                "poly"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "span",
+          "label": "Elimination of the constant term",
+          "say": "At one, the coefficients sum to zero. The constant term is therefore minus b minus c. Group b with t minus one and c with t squared minus one. That gives b times u plus c times v. These two polynomials span the subspace.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "test"
+              ],
+              "answer": true
+            },
+            {
+              "at": "constant term",
+              "show": [
+                "const"
+              ]
+            },
+            {
+              "at": "That gives",
+              "show": [
+                "span"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "independent",
+          "label": "Uniqueness of the coefficients",
+          "say": "Suppose this combination is the zero polynomial. Its linear coefficient is b and its quadratic coefficient is c. Both must vanish. This proves independence, so u and v form a basis. The subspace has dimension two."
+        }
+      ]
+    },
+    {
+      "id": "coordinates",
+      "title": "Coordinates in the root basis",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "coordinates",
+          "prompt": "For \\(u=t-1\\), \\(v=t^2-1\\) and \\(p=3t^2-2t-1\\), write \\(p=bu+cv\\). What is b?",
+          "fields": [
+            {
+              "id": "b",
+              "label": "Coefficient of u",
+              "type": "number",
+              "key": -2,
+              "feedback": "Check which basis polynomial contributes the power t to the expansion."
+            }
+          ],
+          "hint": "Match the coefficients of t and its square separately. Check the constant term last.",
+          "review": [
+            {
+              "target": "u03/roots/span",
+              "label": "Group the polynomial by its free coefficients"
+            }
+          ],
+          "solution": "Only u has a linear term, so \\(b=-2\\). With \\(c=3\\) the constant term is \\(-b-c=-1\\), as required."
+        }
+      ]
+    }
+  ]
+}

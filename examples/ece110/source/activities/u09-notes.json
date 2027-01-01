@@ -1,0 +1,46 @@
+{
+  "title": "Diodes, rectifiers and clippers",
+  "model": 9,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Offset ideal model",
+      "body": [
+        "The bar is the cathode \\(K\\). Define \\(V_D=V_A-V_K\\) and \\(I_D\\) entering the anode. Off means \\(I_D=0\\) with \\(V_D<V_{\\rm ON}\\). On means \\(V_D=V_{\\rm ON}\\) with \\(I_D\\geq0\\). The corner belongs to the on branch by convention and carries zero current. Use the specified offset, which depends on the device. The model omits reverse breakdown and leakage."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Operating point",
+      "body": [
+        "Plot available \\(I_D=(V_T-V_D)/R_T\\) against \\(V_D\\) for a positive Thévenin resistance. The load line goes through \\((0,V_T/R_T)\\) and \\((V_T,0)\\). The intersection with the device curve must satisfy both laws. A conducting light emitting diode with target \\(I_D>0\\) needs \\(R=(V_S-V_{\\rm ON})/I_D\\) in a simple series path. Check \\(P_D=V_DI_D\\) and \\(P_R=I_D^2R\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Parallel paths",
+      "body": [
+        "Open only the diode. Compare its resulting anode minus cathode voltage to the offset. For a conducting trial, fix the drop and check the sign of the remaining current by KCL. A negative trial current rejects that state. For several diodes, check every assumed state together. Two oppositely oriented series diodes cannot both carry forward current."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Rectification",
+      "body": [
+        "For a forward series diode and grounded resistor, \\(v_{\\rm out}=\\max(0,v_{\\rm in}-V_{\\rm ON})\\). A four diode bridge conducts through two devices on either half cycle. With a resistive load its output is \\(\\max(0,|v_{\\rm in}|-2V_{\\rm ON})\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Clipping",
+      "body": [
+        "With a series resistor and no other load, the output follows the source while the diode is open. An anode at the output and cathode at \\(V_{\\rm ref}\\) sets an upper limit \\(V_{\\rm ref}+V_{\\rm ON}\\). The reversed diode sets a lower limit \\(V_{\\rm ref}-V_{\\rm ON}\\). Apply the actual input range. A flyback diode uses the upper limit to provide a temporary return path for winding current when a motor switch opens."
+      ]
+    }
+  ]
+}

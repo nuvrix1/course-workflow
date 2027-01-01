@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.888
+A map takes two complex
+coordinates to a single number,
+
+00:00:04.888 --> 00:00:06.440
+the first coordinate
+
+00:00:06.440 --> 00:00:08.815
+plus i times the second.
+
+00:00:08.815 --> 00:00:13.579
+Can a vector in the original
+space represent this measurement?
+
+00:00:15.864 --> 00:00:19.548
+Pair the output with
+a complex number z.
+
+00:00:19.548 --> 00:00:22.068
+With the first slot linear we
+
+00:00:22.068 --> 00:00:24.960
+multiply by the conjugate of z.
+
+00:00:24.960 --> 00:00:35.366
+Which vector in the second slot
+reproduces that expression?
+
+00:00:35.486 --> 00:00:37.830
+The second coordinate needs a
+
+00:00:37.830 --> 00:00:40.692
+negative i. Conjugating negative i
+
+00:00:40.692 --> 00:00:43.310
+times z produces the positive i
+
+00:00:43.310 --> 00:00:46.198
+times conjugate z that we need.
+
+00:00:48.142 --> 00:00:51.083
+This reverse map is the adjoint.
+
+00:00:51.083 --> 00:00:53.896
+Its defining equality must hold for
+
+00:00:53.896 --> 00:00:56.934
+every input and every test vector,
+
+00:00:56.934 --> 00:01:00.213
+in their respective
+inner product spaces.
+
+00:01:02.254 --> 00:01:05.488
+Take orthonormal bases in both spaces.
+
+00:01:05.488 --> 00:01:10.606
+The entry in row j and column
+k of the original matrix is
+
+00:01:10.606 --> 00:01:13.983
+the coefficient along output vector j.
+
+00:01:15.780 --> 00:01:20.499
+Move the operator to the other
+slot. Reverse the slots
+
+00:01:20.499 --> 00:01:21.906
+by conjugating,
+
+00:01:21.906 --> 00:01:25.881
+and the entry becomes
+the conjugate of the entry
+
+00:01:25.881 --> 00:01:29.531
+with indices exchanged
+in the adjoint matrix.
+
+00:01:31.572 --> 00:01:34.386
+So the conjugate transpose works.
+
+00:01:34.386 --> 00:01:37.296
+The identity on basis vectors extends
+
+00:01:37.296 --> 00:01:39.768
+to all pairs by expansion.
+
+00:01:39.768 --> 00:01:43.546
+And those entries fix
+the entire map uniquely.
+
+00:01:45.684 --> 00:01:47.834
+Always check the bases.
+
+00:01:47.834 --> 00:01:50.714
+In nonorthonormal
+coordinates the simple
+
+00:01:50.714 --> 00:01:53.899
+coefficient formula we used can fail,
+
+00:01:53.899 --> 00:01:56.124
+even for a real matrix.
+

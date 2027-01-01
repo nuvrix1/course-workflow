@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "id": "math416",
+  "edition": "first",
+  "title": "MATH 416 · Abstract Linear Algebra",
+  "layout": "engineering",
+  "studyNotice": "An independently authored study resource for MATH 416 at the University of Illinois Urbana-Champaign (UIUC).",
+  "disclaimer": "Independent study edition · No university affiliation or endorsement",
+  "contentNotice": "This is an independently authored study resource for MATH 416 at the University of Illinois Urbana-Champaign (UIUC). It has no official university affiliation or endorsement.\n\nOriginal lessons, illustrations, exercises and solutions by Abstract Linear Algebra contributors (https://github.com/nuvrix1/course-workflow/tree/main/examples/math416). The teaching material uses CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).\nAdapted from the contributors’ independent study lessons. The boards use new silent timing, vector drawings and MathML. The questions include revised explanations, additional examples and links to the new diagrams.",
+  "sections": [
+    {
+      "id": "spaces",
+      "title": "Systems and vector spaces",
+      "units": [
+        {
+          "id": "systems",
+          "title": "Linear systems and row reduction",
+          "goal": "Use a reversible row operation to distinguish a contradiction from a redundant equation.",
+          "prelecture": "u01",
+          "checkpoint": "u01-check",
+          "homework": "u01-homework",
+          "notes": "u01-notes",
+          "practice": [
+            "u01-guide",
+            "u01-proofs"
+          ]
+        },
+        {
+          "id": "scalars",
+          "title": "Fields and vector space axioms",
+          "goal": "Use multiplicative inverses to decide when scalar cancellation is valid.",
+          "prelecture": "u02",
+          "checkpoint": "u02-check",
+          "homework": "u02-homework",
+          "notes": "u02-notes",
+          "practice": [
+            "u02-guide",
+            "u02-proofs"
+          ]
+        },
+        {
+          "id": "subspaces",
+          "title": "Subspaces, independence and bases",
+          "goal": "Convert a vanishing condition into a basis by proving both spanning and independence.",
+          "prelecture": "u03",
+          "checkpoint": "u03-check",
+          "homework": "u03-homework",
+          "notes": "u03-notes",
+          "practice": [
+            "u03-guide",
+            "u03-proofs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maps",
+      "title": "Linear maps and coordinates",
+      "units": [
+        {
+          "id": "maps",
+          "title": "Linear maps, null spaces and ranges",
+          "goal": "Find a kernel and a range by tracking a basis, then check the dimensions by rank and nullity.",
+          "prelecture": "u04",
+          "checkpoint": "u04-check",
+          "homework": "u04-homework",
+          "notes": "u04-notes",
+          "practice": [
+            "u04-guide",
+            "u04-proofs"
+          ]
+        },
+        {
+          "id": "inverses",
+          "title": "Matrix representations and invertibility",
+          "goal": "Use the images of a basis as matrix columns and recover the input for an arbitrary output.",
+          "prelecture": "u05",
+          "checkpoint": "u05-check",
+          "homework": "u05-homework",
+          "notes": "u05-notes",
+          "practice": [
+            "u05-guide",
+            "u05-proofs"
+          ]
+        },
+        {
+          "id": "coordinates",
+          "title": "Change of basis and eigenvalues",
+          "goal": "Use an eigenbasis to predict the effect of swapping two coordinates.",
+          "prelecture": "u06",
+          "checkpoint": "u06-check",
+          "homework": "u06-homework",
+          "notes": "u06-notes",
+          "practice": [
+            "u06-guide",
+            "u06-proofs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "title": "Structure of linear operators",
+      "units": [
+        {
+          "id": "diagonalization",
+          "title": "Diagonalization and inner products",
+          "goal": "Distinguish an eigenbasis from an orthogonal eigenbasis by testing independence and dot products.",
+          "prelecture": "u07",
+          "checkpoint": "u07-check",
+          "homework": "u07-homework",
+          "notes": "u07-notes",
+          "practice": [
+            "u07-guide",
+            "u07-proofs"
+          ]
+        },
+        {
+          "id": "projection",
+          "title": "Orthogonal projections and adjoints",
+          "goal": "Find the closest point on a line and test whether a projection sends errors perpendicular to its range.",
+          "prelecture": "u08",
+          "checkpoint": "u08-check",
+          "homework": "u08-homework",
+          "notes": "u08-notes",
+          "practice": [
+            "u08-guide",
+            "u08-proofs"
+          ]
+        },
+        {
+          "id": "stretch",
+          "title": "Normal operators and singular values",
+          "goal": "Measure stretch using the adjoint product and test whether reversing the order changes that product.",
+          "prelecture": "u09",
+          "checkpoint": "u09-check",
+          "homework": "u09-homework",
+          "notes": "u09-notes",
+          "practice": [
+            "u09-guide",
+            "u09-proofs"
+          ]
+        },
+        {
+          "id": "jordan",
+          "title": "Jordan form, trace and determinant",
+          "goal": "Use kernels of successive powers to distinguish Jordan blocks that have the same trace and determinant.",
+          "prelecture": "u10",
+          "checkpoint": "u10-check",
+          "homework": "u10-homework",
+          "notes": "u10-notes",
+          "practice": [
+            "u10-guide",
+            "u10-proofs"
+          ]
+        }
+      ]
+    }
+  ],
+  "noteModels": "linear-algebra"
+}

@@ -1,0 +1,90 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.888
+A reduced matrix has one
+pivot in each variable column,
+
+00:00:04.888 --> 00:00:07.536
+and a bottom row of zeros.
+
+00:00:07.536 --> 00:00:10.379
+The first two rows give x equals
+
+00:00:10.379 --> 00:00:13.268
+two and y equals negative one.
+
+00:00:15.162 --> 00:00:19.588
+Now change just the last
+entry from zero to one.
+
+00:00:19.588 --> 00:00:23.321
+We still have a pivot
+for every variable.
+
+00:00:23.321 --> 00:00:31.237
+How many solutions remain?
+
+00:00:31.357 --> 00:00:34.493
+None. The bottom equation reads zero
+
+00:00:34.493 --> 00:00:39.585
+equals one. That final pivot
+is in the augmented column.
+
+00:00:39.585 --> 00:00:41.978
+It records an impossibility,
+
+00:00:41.978 --> 00:00:45.579
+even before we finish
+reducing above it.
+
+00:00:47.426 --> 00:00:49.106
+In any echelon form
+
+00:00:49.106 --> 00:00:51.948
+a pivot in the last column gives
+
+00:00:51.948 --> 00:00:54.666
+a contradiction. Without one,
+
+00:00:54.666 --> 00:00:58.638
+every nonzero row starts
+with a variable coefficient.
+
+00:01:00.924 --> 00:01:06.130
+Why does the absence of that
+contradiction guarantee a solution?
+
+00:01:06.130 --> 00:01:08.134
+Start at the bottom.
+
+00:01:08.134 --> 00:01:13.044
+Set every variable without
+a pivot to any convenient value.
+
+00:01:15.036 --> 00:01:17.831
+Here column two has no pivot,
+
+00:01:17.831 --> 00:01:19.865
+so set y to zero.
+
+00:01:19.865 --> 00:01:22.385
+The bottom row gives z equals
+
+00:01:22.385 --> 00:01:25.697
+three. The first then gives x equals
+
+00:01:25.697 --> 00:01:26.897
+nine.
+
+00:01:28.381 --> 00:01:31.566
+More generally each pivot is nonzero,
+
+00:01:31.566 --> 00:01:35.865
+so working upwards we can
+solve for its variable.
+
+00:01:35.865 --> 00:01:40.550
+Only after testing consistency
+should we count free choices.
+

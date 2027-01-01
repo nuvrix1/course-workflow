@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.124
+In real three space,
+
+00:00:02.124 --> 00:00:05.146
+start with one, one, zero.
+
+00:00:05.146 --> 00:00:08.442
+Follow it by two, zero, two.
+
+00:00:08.442 --> 00:00:13.304
+Can we make them orthogonal while
+keeping the first direction?
+
+00:00:15.491 --> 00:00:16.751
+The first step
+
+00:00:16.751 --> 00:00:18.382
+of Gram Schmidt is
+
+00:00:18.382 --> 00:00:22.017
+to divide the first
+vector by its norm.
+
+00:00:22.017 --> 00:00:24.586
+That gives a unit vector along
+
+00:00:24.586 --> 00:00:27.377
+the line we promised to keep.
+
+00:00:29.321 --> 00:00:32.359
+We can subtract any multiple of that
+
+00:00:32.359 --> 00:00:35.446
+unit vector from the second vector.
+
+00:00:35.446 --> 00:00:37.985
+Which multiple makes the residual
+
+00:00:37.985 --> 00:00:46.613
+perpendicular to the first direction?
+
+00:00:46.733 --> 00:00:48.834
+Expand the first slot.
+
+00:00:48.834 --> 00:00:52.664
+Since the unit vector
+has squared norm one,
+
+00:00:52.664 --> 00:00:54.734
+the required coefficient is
+
+00:00:54.734 --> 00:00:58.935
+the inner product of b
+with that vector, namely
+
+00:00:58.935 --> 00:01:00.935
+square root of two.
+
+00:01:02.831 --> 00:01:06.066
+Subtracting gives one, negative one,
+
+00:01:06.066 --> 00:01:10.786
+two. Its dot product with
+our first vector vanishes,
+
+00:01:10.786 --> 00:01:15.452
+and dividing by square root
+of six finishes the normalization.
+
+00:01:17.835 --> 00:01:19.756
+Check the plane.
+
+00:01:19.756 --> 00:01:23.157
+We built the two new vectors from
+
+00:01:23.157 --> 00:01:26.125
+the old ones. Conversely,
+
+00:01:26.125 --> 00:01:27.492
+recover b by
+
+00:01:27.492 --> 00:01:30.594
+adding back the discarded component
+
+00:01:30.594 --> 00:01:32.874
+and undoing the normalization.
+
+00:01:35.465 --> 00:01:37.145
+At every later step
+
+00:01:37.145 --> 00:01:41.560
+subtract the components along
+all earlier unit vectors.
+
+00:01:41.560 --> 00:01:44.811
+Each subtraction leaves
+the other components
+
+00:01:44.811 --> 00:01:48.607
+alone because the earlier
+directions are orthogonal.
+
+00:01:50.844 --> 00:01:53.735
+A zero residual would put the new
+
+00:01:53.735 --> 00:01:56.208
+input in the earlier span.
+
+00:01:56.208 --> 00:01:58.602
+Independence rules that out.
+
+00:01:58.602 --> 00:02:01.043
+Dividing by the residual length
+
+00:02:01.043 --> 00:02:04.145
+therefore preserves
+every initial span.
+
+00:02:06.089 --> 00:02:09.889
+That matters for triangular
+matrices. An upper
+
+00:02:09.889 --> 00:02:14.694
+triangular representation means
+each initial span is invariant.
+
+00:02:14.694 --> 00:02:17.945
+Keeping those spans
+keeps the representation
+
+00:02:17.945 --> 00:02:21.693
+upper triangular in
+the new orthonormal basis.
+

@@ -1,0 +1,55 @@
+{
+  "title": "Checking a switch design",
+  "slides": [
+    {
+      "id": "design",
+      "title": "Checking a switch design",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "A grounded-source NMOS has 3 V overdrive and a 1 kΩ drain resistor to +6 V. For drain voltage v in volts below 3 V, the transistor current in mA is 9 − (3 − v)². At and above 3 V it is 9 mA. Test the proposed drain voltages of 1 V, 2 V and 3 V. Which one satisfies both devices? Find the resulting current and transistor power.",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Drain voltage",
+              "choices": {
+                "one": "1 V",
+                "two": "2 V",
+                "three": "3 V"
+              },
+              "feedback": "At each candidate compare the device current to 6 − v in milliamps.",
+              "key": "one"
+            },
+            {
+              "id": "current",
+              "type": "number",
+              "label": "Drain current",
+              "unit": "mA",
+              "feedback": "Use the drop across the 1 kΩ resistor. Check that its current matches the model.",
+              "key": 5
+            },
+            {
+              "id": "dissipation",
+              "type": "number",
+              "label": "Transistor power",
+              "unit": "mW",
+              "feedback": "Multiply current by the voltage across the transistor alone.",
+              "key": 5
+            }
+          ],
+          "solution": "At 1 V the channel takes 9 − 4 = 5 mA and the resistor supplies 6 − 1 = 5 mA. At 2 V the two currents are 8 and 4 mA. At 3 V they are 9 and 3 mA. Only 1 V works, and 1 V × 5 mA gives 5 mW.",
+          "hint": "Make two current columns next to the proposed voltages. Check both before computing power.",
+          "review": [
+            {
+              "target": "u12-lesson/intersection/knee",
+              "label": "Overdrive and the saturation region"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

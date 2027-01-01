@@ -1,0 +1,40 @@
+{
+  "title": "Repeated addition of a vector",
+  "solve": 6,
+  "slides": [
+    {
+      "id": "annihilator",
+      "title": "Repeated addition of a vector",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "annihilator",
+          "prompt": "Let V be a vector space over the field of remainders modulo five. For a nonzero vector v, find the smallest positive integer n such that adding v to itself for a total of n copies gives zero. Prove that your answer holds for every nonzero v.",
+          "fields": [
+            {
+              "id": "copies",
+              "label": "Number of copies",
+              "type": "number",
+              "key": 5,
+              "feedback": "Keep reducing the number of copies modulo five. Which nonzero residues can send v to zero?"
+            },
+            {
+              "id": "proof",
+              "label": "Proof",
+              "type": "written",
+              "rubric": "Relate the sum to a scalar multiple by distributivity. Establish that your count works and use inverses to exclude every smaller positive count."
+            }
+          ],
+          "hint": "Each copy of v is one times v. Collect the coefficients before using the field operations.",
+          "review": [
+            {
+              "target": "u02/inverse/cancel",
+              "label": "Review cancellation on a vector"
+            }
+          ],
+          "solution": "The scalar identity and distributivity make a sum of n copies equal to the residue of n times v. Five copies give the zero scalar times v, hence zero. Each smaller positive count gives a nonzero scalar with an inverse. If the sum were zero, applying that inverse would force v to be zero, contradicting the hypothesis."
+        }
+      ]
+    }
+  ]
+}

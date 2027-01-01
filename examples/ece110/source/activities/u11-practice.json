@@ -1,0 +1,54 @@
+{
+  "title": "Signal swing and a thermal limit",
+  "slides": [
+    {
+      "id": "design",
+      "title": "Signal swing and a thermal limit",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "A grounded-emitter stage uses a 12 V rail and a 3 kΩ collector resistor. Its collector rests at 7 V and can move between 0.2 V and 12 V. The active voltage gain is −3. Find the largest symmetric input peak amplitude before clipping and the greatest instantaneous collector dissipation over that swing. Ignore base power. Would a 10 mW instantaneous limit suffice?",
+          "fields": [
+            {
+              "id": "input",
+              "type": "number",
+              "label": "Input peak",
+              "unit": "V",
+              "feedback": "Use the smaller output margin and divide by the magnitude of the gain. Enter a fraction for an exact answer.",
+              "key": 1.6666666666666667
+            },
+            {
+              "id": "peak",
+              "type": "number",
+              "label": "Largest collector loss",
+              "unit": "mW",
+              "feedback": "Check whether half the supply lies in the allowed swing.",
+              "key": 12
+            },
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Thermal limit",
+              "choices": {
+                "yes": "Sufficient",
+                "no": "Exceeded"
+              },
+              "feedback": "Compare the peak with the limit, even if the signal spends little time near the peak.",
+              "key": "no"
+            }
+          ],
+          "solution": "The upward margin is 5 V and the downward margin is 6.8 V. A peak input of 5/3 V takes the output from 2 V to 12 V. The swing crosses 6 V, where current is (12 − 6)/3 = 2 mA and power is 12 mW. That exceeds 10 mW.",
+          "hint": "Find the output extremes before looking for a power maximum. For a rail S and collector voltage V, the product V(S − V) peaks at S/2.",
+          "review": [
+            {
+              "target": "u11-lesson/swing/slope",
+              "label": "From base voltage to collector voltage"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

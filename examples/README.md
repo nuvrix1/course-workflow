@@ -2,6 +2,8 @@
 
 These templates let you practice editing without changing the full [ECE 210](ece210/README.md) and [ECE 313](ece313/README.md) courses.
 
+The [ECE 110](ece110/README.md) and [MATH 416](math416/README.md) templates include every unit of the independent editions. Use `--template ece110` or `--template math416` with a fresh project directory. The [format guide](../docs/format.md) covers timed diagrams, interactive graphs and proof rubrics.
+
 ## Build the sensor lesson
 
 Use Python 3.10+ with SQLite from the [repository root](../README.md). If you built this lesson from the README, skip to [changing the hint](#change-the-hint).

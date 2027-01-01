@@ -27,7 +27,8 @@ For consistent storage across pages, run `python3 -B serve.py` in `examples/ece3
 
 Copy `examples/ece313/` outside the checkout and work in that copy.
 
-- Edit lesson order and notes in [notes.json](source/notes.json), practice in [exercises.json](source/exercises.json) and homework challenges in [challenges.json](source/challenges.json).
+- Edit each unit’s `goal`, Notes introduction (`opening`), lesson order and notes in [notes.json](source/notes.json), practice in [exercises.json](source/exercises.json) and homework challenges in [challenges.json](source/challenges.json).
+- Give each clip in [films.json](source/films.json) and each practice slide a distinct topic `title`. Keep questions in the lesson and preserve slide IDs when renaming a topic.
 - Number choices from zero. Reviews like `01.spaces.4` link to the fourth passage of the clip. Set an absolute tolerance for each numeric answer.
 - Wrap inline math in dollar signs. Use bare TeX for display formulas.
 - Follow the [animation guide](source/boards/README.md) or [diagram guide](source/figures/README.md) for artwork.

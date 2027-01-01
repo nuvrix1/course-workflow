@@ -1,0 +1,221 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-distinct",
+      "title": "Eliminating one eigenspace at a time",
+      "body": [
+        "For distinct eigenvalues \\(\\lambda_1,\\ldots,\\lambda_m\\) of an operator \\(T\\), the sum of their eigenspaces is direct."
+      ],
+      "parts": [
+        {
+          "id": "proof-distinct",
+          "prompt": "Suppose \\(u_j\\in E(\\lambda_j,T)\\) and \\(\\sum_j u_j=0\\). Which operator removes \\(u_m\\) and rescales all earlier terms by nonzero numbers?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(T-\\lambda_m I\\)",
+                "b": "\\(T\\) alone"
+              },
+              "key": "a",
+              "errors": {
+                "b": "This multiplies \\(u_m\\) by \\(\\lambda_m\\), which may be nonzero. Choose a shift that kills the last eigenspace."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u07/film-distinct/step-6",
+              "label": "Direct sums of distinct eigenspaces"
+            }
+          ],
+          "solution": "It multiplies \\(u_j\\) by \\(\\lambda_j-\\lambda_m\\). Exactly one of these scalars is zero.\n\nFor one summand the zero decomposition is unique. Assume the result for \\(m-1\\) eigenspaces and start with a zero sum from \\(m\\) of them.\n\nApply \\(T-\\lambda_m I\\). The new relation is \\(\\sum_{j<m}(\\lambda_j-\\lambda_m)u_j=0\\). Each summand is still in its original eigenspace.\n\nInduction makes each new summand zero. Since \\(\\lambda_j\\ne\\lambda_m\\) for \\(j<m\\), each of the first \\(m-1\\) original vectors vanishes.\n\nThe original relation now gives \\(u_m=0\\). This proves uniqueness at zero and hence directness.\n\nTwo eigenvectors for the same eigenvalue need not be independent. For the identity map on a real line, \\(v\\) and \\(2v\\) for \\(v\\ne0\\) give a dependent pair. The eliminating shift would kill both."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-diagonal",
+      "title": "Counting enough independent eigenvectors",
+      "body": [
+        "In finite dimension, \\(T\\) is diagonalizable over the chosen field exactly when the dimensions of its distinct eigenspaces sum to \\(\\dim V\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-diagonal",
+          "prompt": "You have chosen one basis of each eigenspace. Which result guarantees independence of the combined list?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The sum of distinct eigenspaces is direct.",
+                "b": "Different eigenspaces have only zero in common in pairs."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Three different lines in a plane can have pairwise zero intersection. Pairwise checks alone cannot certify a combined basis."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-7",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ],
+          "solution": "Group a zero relation by eigenvalue, then use independence within each group.\n\nIf there is a diagonal matrix in some basis, each basis vector is an eigenvector. The eigenspaces therefore span \\(V\\).\n\nTheir sum is direct. Concatenating bases of the distinct eigenspaces gives an independent list, so the dimension of the sum is the sum of their dimensions.\n\nConversely, assume this count equals \\(\\dim V\\). The combined independent list has full length, hence is a basis. Each basis vector maps to a multiple of itself, producing a diagonal matrix.\n\nCounting entries on a triangular diagonal can overstate the number of directions. For the two rows \\((4,1)\\) and \\((0,4)\\), the equation for eigenvalue \\(4\\) is \\(y=0\\). One eigendirection cannot form a basis of the plane."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-inner",
+      "title": "Conjugation in the second slot",
+      "body": [
+        "Assume the inner product is linear in its first slot and has conjugate symmetry. For all complex scalars \\(a,b\\), \\(\\langle u,av+bw\\rangle=\\overline a\\langle u,v\\rangle+\\overline b\\langle u,w\\rangle\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-inner",
+          "prompt": "What is the first valid rewrite of \\(\\langle u,iv\\rangle\\) using conjugate symmetry?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(\\langle iv,u\\rangle\\)",
+                "b": "\\(\\overline{\\langle iv,u\\rangle}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Swapping the two slots can change the sign of the imaginary part. Keep the conjugation on the entire scalar."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u07/film-inner/step-6",
+              "label": "Conjugation in the second slot"
+            }
+          ],
+          "solution": "The factor \\(i\\) will come out of the first slot before you take the outer conjugate.\n\nSwap the slots to get \\(\\overline{\\langle av+bw,u\\rangle}\\). The entire expression inside the bar is a scalar.\n\nExpand the first slot to obtain \\(\\overline{a\\langle v,u\\rangle+b\\langle w,u\\rangle}\\).\n\nDistribute the conjugate across each sum and product. Conjugate symmetry changes \\(\\overline{\\langle v,u\\rangle}\\) back to \\(\\langle u,v\\rangle\\) and similarly for \\(w\\).\n\nOver the reals, conjugating a scalar leaves it unchanged. That can hide a mistake. For a unit vector \\(u\\) in a complex space, \\(\\langle u,iu\\rangle=-i\\) while \\(\\langle iu,u\\rangle=i\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-schwarz",
+      "title": "Cauchy–Schwarz through a perpendicular residual",
+      "body": [
+        "In a real or complex inner product space, \\(|\\langle v,u\\rangle|\\le\\|v\\|\\|u\\|\\). Equality holds exactly when \\(u,v\\) are linearly dependent."
+      ],
+      "parts": [
+        {
+          "id": "proof-schwarz",
+          "prompt": "Assume \\(u\\ne0\\). With the first slot linear, which coefficient makes \\(w=v-cu\\) perpendicular to \\(u\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(c=\\langle u,v\\rangle/\\|u\\|^2\\)",
+                "b": "\\(c=\\langle v,u\\rangle/\\|u\\|^2\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Take \\(v=iu\\). The proposed coefficient gives \\(-i\\), so the residual is \\(2iu\\). Test it against \\(u\\)."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u07/film-schwarz/step-3",
+              "label": "Cauchy–Schwarz and equality"
+            }
+          ],
+          "solution": "Expand \\(\\langle v-cu,u\\rangle\\) and solve for \\(c\\) in the first slot.\n\nIf \\(u=0\\) both sides vanish and the pair is dependent. Otherwise form the residual with \\(c=\\langle v,u\\rangle/\\|u\\|^2\\). Then \\(\\langle w,u\\rangle=0\\).\n\nPythagoras applied to \\(v=cu+w\\) gives \\(\\|v\\|^2=|\\langle v,u\\rangle|^2/\\|u\\|^2+\\|w\\|^2\\).\n\nDrop the nonnegative last term, multiply by \\(\\|u\\|^2\\) and take square roots. Equality requires \\(\\|w\\|^2=0\\), equivalently \\(v=cu\\). Every such multiple gives equality.\n\nEquality here allows arbitrary complex phase. For \\(u\\ne0\\) and \\(v=iu\\), Cauchy–Schwarz is sharp, while \\(\\|u+v\\|=\\sqrt2\\|u\\|<2\\|u\\|\\). The triangle inequality has a stronger equality condition."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-transition-case",
+      "title": "Transition matrices and eventual probabilities",
+      "body": [
+        "Each day a parcel in transit has a \\(1/2\\) chance to stay in transit, a \\(1/3\\) chance to arrive and a \\(1/6\\) chance to be returned. Delivered and returned parcels stay in those states.",
+        "Use a column of probabilities in the order transit, delivered, returned. A transition matrix \\(M\\) has one column per starting state. Column \\(j\\) is the distribution after one step from state \\(j\\)."
+      ],
+      "parts": [
+        {
+          "id": "extra-transition-case-response",
+          "prompt": "Which column is \\(Me_2\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\((1/3,1,0)^{\\mathsf T}\\)",
+                "b": "\\((1/2,1/3,1/6)^{\\mathsf T}\\)",
+                "c": "\\((0,1,0)^{\\mathsf T}\\)"
+              },
+              "key": "c",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "This collects all contributions to delivery. Its entries do not sum to one.",
+                "b": "This describes a parcel starting in transit, the first state."
+              }
+            }
+          ],
+          "solution": "State two is absorbing. A delivered parcel stays delivered."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-transition-test",
+      "title": "Absorbing states with a mixed initial distribution",
+      "body": [
+        "Each day a parcel in transit has a \\(1/2\\) chance to stay in transit, a \\(1/3\\) chance to arrive and a \\(1/6\\) chance to be returned. Delivered and returned parcels stay in those states.",
+        "Stack the three columns. They are \\((1/2,1/3,1/6)^{\\mathsf T}\\), \\(e_2\\) and \\(e_3\\). Starting in transit, the mass still in transit after \\(k\\) days is \\(2^{-k}\\), which tends to zero.",
+        "Let \\(d\\) be the probability of eventual delivery from transit. On day one, delivery contributes \\(1/3\\), a return contributes zero and another day in transit contributes \\(d/2\\). The same transition rule applies each day.",
+        "Solve \\(d=1/3+d/2\\) to obtain \\(d=2/3\\). The remaining \\(1/3\\) eventually returns. The daily probability and the eventual probability answer different questions."
+      ],
+      "parts": [
+        {
+          "id": "extra-transition-test-response",
+          "prompt": "Start with half the parcels in transit and half already delivered. What fraction will eventually be delivered?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(5/6\\)",
+                "b": "\\(2/3\\)",
+                "c": "\\(1/3\\)"
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "That is the result starting entirely in transit. What contribution comes from parcels already delivered?",
+                "c": "That counts only new deliveries. Include the parcels that already reached their destination."
+              }
+            }
+          ],
+          "solution": "The settled half stays delivered. Add \\((1/2)(2/3)\\) from the other half."
+        }
+      ]
+    }
+  ]
+}

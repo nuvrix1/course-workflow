@@ -1,0 +1,139 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.689
+Today we will project a vector
+
+00:00:02.689 --> 00:00:05.581
+onto a line through the origin.
+
+00:00:05.581 --> 00:00:09.265
+The blue vector ends
+at one comma three.
+
+00:00:09.265 --> 00:00:12.801
+Every point on
+the green line is a real
+
+00:00:12.801 --> 00:00:16.162
+multiple of the vector two comma one.
+
+00:00:16.162 --> 00:00:20.165
+We want the point
+closest to the blue tip.
+
+00:00:22.860 --> 00:00:25.460
+Call the point t times u.
+
+00:00:25.460 --> 00:00:29.191
+The shortest path from
+the line to the blue
+
+00:00:29.191 --> 00:00:33.051
+tip must meet the line
+at a right angle.
+
+00:00:33.051 --> 00:00:36.766
+So the residual, v minus t times u,
+
+00:00:36.766 --> 00:00:39.655
+has dot product zero with u.
+
+00:00:42.252 --> 00:00:45.594
+Take the dot product of v with u.
+
+00:00:45.594 --> 00:00:48.067
+Two plus three gives five.
+
+00:00:48.067 --> 00:00:52.767
+The dot product of u with
+itself is four plus one,
+
+00:00:52.767 --> 00:00:55.884
+also five. What value of t makes
+
+00:00:55.884 --> 00:01:04.487
+the residual
+perpendicular to the line?
+
+00:01:04.607 --> 00:01:06.982
+One is the scale factor.
+
+00:01:06.982 --> 00:01:09.259
+Our point is u itself.
+
+00:01:09.259 --> 00:01:11.585
+Subtract it from v to get
+
+00:01:11.585 --> 00:01:15.045
+the residual, negative one comma two.
+
+00:01:15.045 --> 00:01:19.471
+Its dot product with u
+is negative two plus two,
+
+00:01:19.471 --> 00:01:20.679
+which vanishes.
+
+00:01:23.618 --> 00:01:27.497
+Move the point anywhere
+else along the line.
+
+00:01:27.497 --> 00:01:30.662
+The new distance to the blue tip is
+
+00:01:30.662 --> 00:01:33.749
+the hypotenuse of a right triangle.
+
+00:01:33.749 --> 00:01:36.642
+The original residual is a leg,
+
+00:01:36.642 --> 00:01:40.149
+so every move makes
+the distance longer.
+
+00:01:40.149 --> 00:01:41.827
+This proves uniqueness.
+
+00:01:44.863 --> 00:01:48.791
+A projection fixes every
+vector in its range.
+
+00:01:48.791 --> 00:01:53.108
+An orthogonal projection
+also equals its own adjoint.
+
+00:01:53.108 --> 00:01:56.517
+The adjoint moves
+the map from the first
+
+00:01:56.517 --> 00:02:00.005
+side of a dot product to the second.
+
+00:02:00.005 --> 00:02:04.447
+In standard real coordinates
+its matrix is the transpose.
+
+00:02:07.434 --> 00:02:10.912
+For example, projection
+onto the horizontal
+
+00:02:10.912 --> 00:02:13.870
+axis leaves the first coordinate alone
+
+00:02:13.870 --> 00:02:16.616
+and sets the second to zero.
+
+00:02:16.616 --> 00:02:20.885
+Project either vector before
+taking the dot product.
+
+00:02:20.885 --> 00:02:23.454
+In both cases only the product
+
+00:02:23.454 --> 00:02:26.316
+of the first coordinates survives.
+
+00:02:26.316 --> 00:02:31.999
+This is what it means for the
+projection to equal its own adjoint.
+

@@ -1,6 +1,6 @@
 {
   "u01-overview": {
-    "title": "Can the end lamps tell us enough?",
+    "title": "Lamp patterns and event probabilities",
     "cues": [
       {
         "say": "A controller has four lamps. On each test it lights exactly two. An engineer who can only see the two ends records whether either end lights up.",
@@ -40,7 +40,7 @@
     ]
   },
   "u01-spaces": {
-    "title": "What can the display hide?",
+    "title": "Sample spaces and display readings",
     "cues": [
       {
         "say": "A tester flashes two lamps, left and right. All four light patterns have the same chance. A display reports only how many lamps lit. Which reading would you bet on, zero, one, or two?",
@@ -80,7 +80,7 @@
     ]
   },
   "u01-events": {
-    "title": "Which alarms overlap?",
+    "title": "Unions and complements of alarm events",
     "cues": [
       {
         "say": "Return to equally likely patterns. Alarm A sounds when the left lamp lights. Alarm B sounds when the right lamp lights. Each sounds half the time. Does that guarantee some alarm every time?",
@@ -127,7 +127,7 @@
     ]
   },
   "u01-unbounded": {
-    "title": "Can a counter have no upper limit?",
+    "title": "Countably infinite sample spaces",
     "cues": [
       {
         "say": "A receiver writes down how many times it tries to read a label before it succeeds. Include the successful try. There might be one try, two tries, or many more.",
@@ -188,7 +188,7 @@
     ]
   },
   "u01-count": {
-    "title": "How many ways to wire a panel?",
+    "title": "Permutations and subsets of sockets",
     "cues": [
       {
         "say": "A panel has four sockets. Put a red plug in one socket and a blue plug in another. If you swap them, does that give a different wiring?",
@@ -228,7 +228,7 @@
     ]
   },
   "u01-choose": {
-    "title": "What fixes a rectangle?",
+    "title": "Counting rectangles on a grid",
     "cues": [
       {
         "say": "A screen has two rows and three columns of pixels. Drag a rectangular selection along grid lines. If you can specify the left and right edges, what choices still remain?",
@@ -275,7 +275,7 @@
     ]
   },
   "u01-moments": {
-    "title": "Can the average hide motion?",
+    "title": "Motor displacement and its moments",
     "cues": [
       {
         "say": "A tracking motor steps two units left, stays still, or steps two units right. Half the time it stays still. The directions are equally likely. Its average displacement is zero. Is it always still?",
@@ -322,7 +322,7 @@
     ]
   },
   "u01-feasible": {
-    "title": "Which mean and variance pairs can occur?",
+    "title": "Variance bounds at a fixed mean",
     "cues": [
       {
         "say": "Return to the motor. Its possible displacements are minus two, zero and two. Suppose we want an average step of one unit to the right. Could the variance be zero?",
@@ -404,7 +404,7 @@
     ]
   },
   "u01-summary": {
-    "title": "Two controllers with the same lamp rates",
+    "title": "Comparing two lamp controllers",
     "cues": [
       {
         "say": "Here's our four lamp controller again. It lights a pair on each test. The first design makes every pair equally likely. How many different pairs are there?",
@@ -472,7 +472,7 @@
     ]
   },
   "u01-worked": {
-    "title": "Which samples need a second test?",
+    "title": "Overlapping events in chip samples",
     "cues": [
       {
         "say": "A technician has eight memory chips. Four came from each of two lots. The two with orange tags, both in the first lot, need special handling.",
@@ -587,7 +587,7 @@
     ]
   },
   "u01-example": {
-    "title": "Can the dispenser meet both targets?",
+    "title": "Mean and variance of seed counts",
     "cues": [
       {
         "say": "A seed dispenser can release zero, two, or five seeds on each press. A gardener asks for three seeds per press on average. Can the machine keep the variance as low as one?",
@@ -695,7 +695,7 @@
     ]
   },
   "u02-overview": {
-    "title": "Is the delivery schedule accurate?",
+    "title": "Delivery times and refund policies",
     "cues": [
       {
         "say": "A delivery service keeps records of how many minutes early or late each driver arrives. The manager announces that the average timing error is zero. Does that mean the deliveries are on time?",
@@ -735,7 +735,7 @@
     ]
   },
   "u02-pmf": {
-    "title": "Which scores occur most often?",
+    "title": "Probability mass of a spinner score",
     "cues": [
       {
         "say": "Two independent spinners each show one, two, or three, with equal chances. Score the first reading minus the second. Would you rather bet on a tie, or a lead of exactly two?",
@@ -775,7 +775,7 @@
     ]
   },
   "u02-recover": {
-    "title": "Recover the probabilities from overlapping counts",
+    "title": "Probabilities from overlapping counts",
     "cues": [
       {
         "say": "Every parcel goes down one of four chutes, A through D. The controller saves totals for pairs of chutes. Can we reconstruct the fraction that went down each chute?",
@@ -836,7 +836,7 @@
     ]
   },
   "u02-mean": {
-    "title": "Where does the score balance?",
+    "title": "Expected value as a balance point",
     "cues": [
       {
         "say": "Back at the spinners, imagine a weight for every ordered pair. Place each weight at its score. Where could you put one support under this board to keep it level?",
@@ -876,7 +876,7 @@
     ]
   },
   "u02-lotus": {
-    "title": "What if losing scores become zero?",
+    "title": "Expected payout from a score",
     "cues": [
       {
         "say": "Restore the original two spinners. The game now pays the score in tokens if you are ahead. Otherwise it pays zero. Does the chance of a zero payout equal the chance of a tie?",
@@ -916,7 +916,7 @@
     ]
   },
   "u02-variance": {
-    "title": "How far from the average?",
+    "title": "Variance under shifts and scaling",
     "cues": [
       {
         "say": "Two games both average zero. One always scores zero. The other gives our original spinner difference. If you average signed distances from the mean, can you distinguish them?",
@@ -963,7 +963,7 @@
     ]
   },
   "u02-shift": {
-    "title": "Can a new target improve the error?",
+    "title": "Mean squared error around a target",
     "cues": [
       {
         "say": "Suppose a measuring instrument reports X. Its mean is three, and its standard deviation is two. We want a fixed number b that stays close to the reading.",
@@ -1031,7 +1031,7 @@
     ]
   },
   "u02-games": {
-    "title": "How much should a ticket cost?",
+    "title": "Fair prices and penalties",
     "cues": [
       {
         "say": "Play the game with losses clipped to zero again. The booth charges half a token every play. You can win two tokens. Over many plays, who has the advantage?",
@@ -1071,7 +1071,7 @@
     ]
   },
   "u02-summary": {
-    "title": "What will the refund policy cost?",
+    "title": "Expected refunds under two schedules",
     "cues": [
       {
         "say": "Return to the delivery route. Use negative times for early arrivals. Two minutes early half the time cancels four minutes late a quarter of the time. The average error really is zero.",
@@ -1139,7 +1139,7 @@
     ]
   },
   "u02-worked": {
-    "title": "What will a capped display report?",
+    "title": "Distribution of a capped sum",
     "cues": [
       {
         "say": "Two counters each read zero, one or two with equal probabilities. Their readings are independent. We'd like to display the sum, X, but the display only goes up to two.",
@@ -1253,7 +1253,7 @@
     ]
   },
   "u02-example": {
-    "title": "Can a fair game pay out most of the time?",
+    "title": "Fair payouts and winning probability",
     "cues": [
       {
         "say": "Each ticket in a game has one of four letters. A loses three points. B loses one. C wins one. We can choose the score for D. Could we make the mean score zero and still have more winners than losers?",
@@ -1368,7 +1368,7 @@
     ]
   },
   "u03-overview": {
-    "title": "Can a delivery log be misleading?",
+    "title": "Packet delivery and selective logging",
     "cues": [
       {
         "say": "A transmitter sends two copies of a file, one on each of two independent links. Each link delivers its copy with probability three quarters.",
@@ -1408,7 +1408,7 @@
     ]
   },
   "u03-given": {
-    "title": "Which outcomes survive?",
+    "title": "Conditional probability in a bit pattern",
     "cues": [
       {
         "say": "A packet has three bits. Each bit is independently zero or one, with equal chances. A monitor tells you there is at least one one. Would you still give the first bit an even chance of being one?",
@@ -1455,7 +1455,7 @@
     ]
   },
   "u03-tree": {
-    "title": "Where did the warning come from?",
+    "title": "Bayes’ rule on a probability tree",
     "cues": [
       {
         "say": "Two routes carry our packets. One in five packets takes the tunnel. The others go over the hill. A warning appears on half the tunnel packets but only a quarter of the hill packets. Which route sent more warnings?",
@@ -1495,7 +1495,7 @@
     ]
   },
   "u03-pairs": {
-    "title": "Does the first report help?",
+    "title": "The product test for independence",
     "cues": [
       {
         "say": "Roll a fair four sided die twice, independently. The rows give the first roll, the columns the second. Shade the rows in which the first roll is even. Does seeing those rows make a sum of five more likely?",
@@ -1535,7 +1535,7 @@
     ]
   },
   "u03-mutual": {
-    "title": "Can a third report change everything?",
+    "title": "Pairwise and mutual independence",
     "cues": [
       {
         "say": "A machine selects one of four cards uniformly. Each card carries three lamps. They are all off, or exactly two are on. Look at any two columns. If the first lamp is on, how often is the second on?",
@@ -1582,7 +1582,7 @@
     ]
   },
   "u03-binomial": {
-    "title": "Count the positions",
+    "title": "Binomial counts of lost packets",
     "cues": [
       {
         "say": "A file uses four packets. Each is lost independently with the same probability, one quarter. How many ways can exactly two packets disappear?",
@@ -1622,7 +1622,7 @@
     ]
   },
   "u03-waiting": {
-    "title": "Stop when the target arrives",
+    "title": "Geometric and negative binomial waits",
     "cues": [
       {
         "say": "Instead of fixing the number of packets, send until the first delivery. Count the successful attempt too. Suppose independent attempts succeed with the same probability p, strictly between zero and one. Can the wait be zero?",
@@ -1669,7 +1669,7 @@
     ]
   },
   "u03-restart": {
-    "title": "Why does the waiting time have that variance?",
+    "title": "Variance of a geometric wait",
     "cues": [
       {
         "say": "A single link succeeds independently on each attempt, with the same probability p between zero and one. Let T count attempts through the first success. If the first try fails, what do we know about the rest of the wait?",
@@ -1751,7 +1751,7 @@
     ]
   },
   "u03-summary": {
-    "title": "Return to the two links",
+    "title": "Delivery counts and repeat attempts",
     "cues": [
       {
         "say": "We started with two independent links. Each delivers a copy with probability three quarters. Imagine four equally likely outcomes on each link, three deliveries and one loss.",
@@ -1819,7 +1819,7 @@
     ]
   },
   "u03-worked": {
-    "title": "Which channel delivers the message?",
+    "title": "Success on rotating radio channels",
     "cues": [
       {
         "say": "A radio tries to deliver a message on channel A. If that fails, it tries channel B, then C, then A again. It keeps cycling until the first successful delivery.",
@@ -1941,7 +1941,7 @@
     ]
   },
   "u03-example": {
-    "title": "Will the nursery fill the order?",
+    "title": "Seedling counts and stopping times",
     "cues": [
       {
         "say": "A nursery needs three seedlings. It plants five seeds in numbered pots. Each seed sprouts independently with probability two thirds. What is the chance of having enough seedlings?",
@@ -2056,7 +2056,7 @@
     ]
   },
   "u04-overview": {
-    "title": "Do 25 passes prove reliability?",
+    "title": "Connector reliability after 25 tests",
     "cues": [
       {
         "say": "A new connector passes twenty five tests in a row. The tests are independent, each with the same unknown probability of failure. A customer wants that probability below one tenth.",
@@ -2096,7 +2096,7 @@
     ]
   },
   "u04-poisson": {
-    "title": "Must every tile have a flaw?",
+    "title": "Poisson counts of surface flaws",
     "cues": [
       {
         "say": "Inspect tiles of the same size. On average, each has one tiny flaw. A technician objects to a perfectly clean tile. If the flaws land independently all over the surface, how surprising is a clean tile?",
@@ -2143,7 +2143,7 @@
     ]
   },
   "u04-likelihood": {
-    "title": "Which rate would explain the counts?",
+    "title": "Maximum likelihood for count data",
     "cues": [
       {
         "say": "The next three tiles have zero, one and eight flaws. Is it reasonable to ignore that clean tile when we estimate the mean number of flaws per tile?",
@@ -2197,7 +2197,7 @@
     ]
   },
   "u04-exposure": {
-    "title": "How much does a quiet hour tell us?",
+    "title": "Poisson rates and observation time",
     "cues": [
       {
         "say": "A monitor records three interruptions during one hour, then none in the next three hours. Use independent Poisson counts with a constant mean rate of lambda interruptions per hour.",
@@ -2272,7 +2272,7 @@
     ]
   },
   "u04-bounds": {
-    "title": "How much can hide in the tail?",
+    "title": "Markov and Chebyshev bounds",
     "cues": [
       {
         "say": "Suppose all we know is that a nonnegative count averages three. Imagine twelve equally likely cases with thirty six flaws to distribute. How many cases could carry at least nine flaws each?",
@@ -2319,7 +2319,7 @@
     ]
   },
   "u04-lln": {
-    "title": "What improves with more tiles?",
+    "title": "The weak law of large numbers",
     "cues": [
       {
         "say": "These two production runs have the same underlying flaw rate. One inspector averages four tiles. Another averages sixteen. If the tiles are independent, which average should fluctuate more?",
@@ -2359,7 +2359,7 @@
     ]
   },
   "u04-testing": {
-    "title": "Should the line stop?",
+    "title": "False alarms and missed defects",
     "cues": [
       {
         "say": "A machine produces one flaw per tile on average when calibrated, and four when misaligned. Both counts are Poisson. You find two flaws. Which model assigns that count a larger probability?",
@@ -2406,7 +2406,7 @@
     ]
   },
   "u04-interval": {
-    "title": "What does the interval promise?",
+    "title": "Confidence interval coverage",
     "cues": [
       {
         "say": "Now record only whether each tile passes inspection. We want the unknown pass probability. Imagine repeating the survey many times with independent tiles. Will every sample proportion land equally close to that probability?",
@@ -2453,7 +2453,7 @@
     ]
   },
   "u04-summary": {
-    "title": "How many clean tests would be convincing?",
+    "title": "Sample size for a failure rate test",
     "cues": [
       {
         "say": "Back to the twenty five tests. Each test has failure probability p, and no failures occurred. What's our maximum likelihood estimate if we allow every probability from zero to one?",
@@ -2521,7 +2521,7 @@
     ]
   },
   "u04-worked": {
-    "title": "How many photons signal a flash?",
+    "title": "Photon counts and detection thresholds",
     "cues": [
       {
         "say": "An optical receiver counts photons in a fixed time window. Even with the transmitter off, it picks up background light. We'd like to decide whether a flash was sent.",
@@ -2636,7 +2636,7 @@
     ]
   },
   "u04-example": {
-    "title": "Does the unfinished test count?",
+    "title": "Likelihood with an unfinished test",
     "cues": [
       {
         "say": "A device tries to connect once per second. Each try succeeds independently with the same unknown probability p, strictly between zero and one. The device stops trying as soon as it connects.",
@@ -2744,7 +2744,7 @@
     ]
   },
   "u05-overview": {
-    "title": "Could one second change the decision?",
+    "title": "Printer delays and warning thresholds",
     "cues": [
       {
         "say": "A kiosk prints one ticket in one, two, or three seconds. It usually runs at normal speed. About a quarter of the time it runs in a slow mode.",
@@ -2784,7 +2784,7 @@
     ]
   },
   "u05-bayes": {
-    "title": "Which transmitter sent the packet?",
+    "title": "Maximum likelihood and posterior odds",
     "cues": [
       {
         "say": "A packet arrives from one of two transmitters. The newer one sends a priority flag three times as often per packet as the old one. You see that flag. Should you guess the newer source?",
@@ -2824,7 +2824,7 @@
     ]
   },
   "u05-decide": {
-    "title": "Does a long wait change the guess?",
+    "title": "Likelihood ratios for waiting times",
     "cues": [
       {
         "say": "Now the receiver reports attempts until a packet arrives intact. Each independent attempt succeeds with probability one half for the new source, one eighth for the old source. Which source does a long wait favor?",
@@ -2864,7 +2864,7 @@
     ]
   },
   "u05-compress": {
-    "title": "Which readings do we need to keep?",
+    "title": "Evidence in counts and sequences",
     "cues": [
       {
         "say": "A meter can read low, medium, or high. In its usual state it gives those readings with probabilities one quarter, one half, and one quarter.",
@@ -2939,7 +2939,7 @@
     ]
   },
   "u05-risk": {
-    "title": "Which mistakes cost more in total?",
+    "title": "False alarms, misses and total error",
     "cues": [
       {
         "say": "Keep the same receiver and call the new source hypothesis one. A guess of one for an old packet is a false alarm. A guess of zero for a new packet is a miss.",
@@ -3000,7 +3000,7 @@
     ]
   },
   "u05-cdf": {
-    "title": "How much has arrived by the deadline?",
+    "title": "Cumulative distribution functions",
     "cues": [
       {
         "say": "A receiver must answer a deadline question. At time u, how likely is delivery to have occurred already? Move the deadline to the right. Could the chance of meeting it ever go down?",
@@ -3040,7 +3040,7 @@
     ]
   },
   "u05-jumps": {
-    "title": "Just before or exactly on time?",
+    "title": "Point probabilities at CDF jumps",
     "cues": [
       {
         "say": "Half our packets arrive uniformly between zero and two seconds. Half arrive at exactly three. A customer wants delays of at least three seconds counted as late. Can we just subtract the cumulative value at three from one?",
@@ -3080,7 +3080,7 @@
     ]
   },
   "u05-window": {
-    "title": "Which endpoint belongs in the answer?",
+    "title": "Endpoint rules for interval probabilities",
     "cues": [
       {
         "say": "A clock error X is measured in seconds. Its cumulative distribution has jumps at minus two and plus two. A reading is acceptable if the absolute error is at most two. Which jumps count?",
@@ -3134,7 +3134,7 @@
     ]
   },
   "u05-summary": {
-    "title": "What does the warning light tell us?",
+    "title": "Printer warnings and posterior odds",
     "cues": [
       {
         "say": "Back to our printer. The prior chance of slow operation is one quarter. With equally costly mistakes, what likelihood ratio do we need to choose slow?",
@@ -3202,7 +3202,7 @@
     ]
   },
   "u05-worked": {
-    "title": "Should two red lights send a board back?",
+    "title": "Fault detection from repeated tests",
     "cues": [
       {
         "say": "A factory tests each circuit board three times. A red light suggests a fault. This board gave two red lights and one green. Should we send it back for repair?",
@@ -3317,7 +3317,7 @@
     ]
   },
   "u05-example": {
-    "title": "Who gets the waiting credit?",
+    "title": "Waiting credits at a time limit",
     "cues": [
       {
         "say": "An order is ready for pickup. You check in at the counter. After five minutes a supervisor brings any remaining orders out to their customers. Nobody waits more than five minutes.",
@@ -3439,7 +3439,7 @@
     ]
   },
   "u06-overview": {
-    "title": "Which display should we watch?",
+    "title": "Sensor updates and waiting times",
     "cues": [
       {
         "say": "Two displays show the next update from two independent sensors. You walk in at a random time and start a clock. The mean wait for each display is five minutes.",
@@ -3479,7 +3479,7 @@
     ]
   },
   "u06-density": {
-    "title": "Can a density exceed one?",
+    "title": "Probability as area under a density",
     "cues": [
       {
         "say": "A timing error falls somewhere in the first half second. Every interval of the same length inside that window has the same chance. How tall must the density be?",
@@ -3519,7 +3519,7 @@
     ]
   },
   "u06-uniform": {
-    "title": "Cut down the sample space",
+    "title": "Conditioning a uniform arrival time",
     "cues": [
       {
         "say": "A shuttle arrives uniformly between minute two and minute ten. You reach the stop at minute six and learn it hasn't come. Does the probability of waiting past minute eight go up or down?",
@@ -3559,7 +3559,7 @@
     ]
   },
   "u06-exponential": {
-    "title": "How long until the next arrival?",
+    "title": "Exponential waits in a Poisson process",
     "cues": [
       {
         "say": "Signals arrive at a steady average rate, with independent counts in disjoint intervals. In a Poisson process, what's the connection between waiting beyond time t and seeing an empty interval?",
@@ -3606,7 +3606,7 @@
     ]
   },
   "u06-erlang": {
-    "title": "Switch between counts and waiting times",
+    "title": "Erlang waits and Poisson counts",
     "cues": [
       {
         "say": "A detector needs two hits to fire. Hits follow a Poisson process with rate one per second. Three seconds pass, and the detector is still silent. How many hits could it have received?",
@@ -3653,7 +3653,7 @@
     ]
   },
   "u06-split": {
-    "title": "Does the total change an earlier count?",
+    "title": "Poisson counts given a fixed total",
     "cues": [
       {
         "say": "A Poisson process of rate lambda per minute produces an unknown number of requests in three minutes. Separate the first minute from the other two. Call the two counts A and B.",
@@ -3721,7 +3721,7 @@
     ]
   },
   "u06-scale": {
-    "title": "Stretch a density without losing area",
+    "title": "Density under a linear change of scale",
     "cues": [
       {
         "say": "A calibration doubles every reading. Each little interval becomes twice as wide. The probability in it must travel with it. What happens to its height?",
@@ -3761,7 +3761,7 @@
     ]
   },
   "u06-normal": {
-    "title": "Measure distance in standard deviations",
+    "title": "Standardizing Gaussian readings",
     "cues": [
       {
         "say": "A sensor reading is Gaussian with mean ten and variance four. The alarm trips above fourteen. Is that threshold one standard deviation from the mean, or two?",
@@ -3808,7 +3808,7 @@
     ]
   },
   "u06-quantile": {
-    "title": "One limit or a pair of limits?",
+    "title": "One-sided and two-sided Gaussian limits",
     "cues": [
       {
         "say": "A gauge reading is Gaussian with mean thirty six and standard deviation one point five. An alarm should sound on only the highest two percent of readings. If the table gives the area to the left, which area should we look up?",
@@ -3876,7 +3876,7 @@
     ]
   },
   "u06-summary": {
-    "title": "Six minutes without an update",
+    "title": "Remaining wait after six minutes",
     "cues": [
       {
         "say": "Back to the two displays. Both started with a mean wait of five minutes. Given six minutes of silence on each, we want the chance of an update by minute eight.",
@@ -3944,7 +3944,7 @@
     ]
   },
   "u06-worked": {
-    "title": "How long until the third arrival?",
+    "title": "Time to the third request",
     "cues": [
       {
         "say": "A relay sends a report as soon as three requests arrive. Requests follow a Poisson process at an average rate of one every two seconds. The relay starts empty.",
@@ -4059,7 +4059,7 @@
     ]
   },
   "u06-example": {
-    "title": "How much cable should we stock?",
+    "title": "Gaussian quantiles for cable stock",
     "cues": [
       {
         "say": "A repair shop gets a request for two pieces of cable of exactly the same length. The customer chooses one length, X, in centimeters. The shop has a single piece of length one hundred sixty centimeters.",
@@ -4181,7 +4181,7 @@
     ]
   },
   "u07-overview": {
-    "title": "Can a missing range disappear?",
+    "title": "Sensor scores and gaps in the data",
     "cues": [
       {
         "say": "A lab instrument can return any value between minus two and minus one, or between one and four. Its density is one quarter throughout those two intervals, and zero elsewhere.",
@@ -4221,7 +4221,7 @@
     ]
   },
   "u07-process": {
-    "title": "Who counted the same arrival twice?",
+    "title": "Overlapping Poisson counts",
     "cues": [
       {
         "say": "Two cameras watch a Poisson stream of cars. One records the first two minutes, the other the last two of three. Each records exactly one car. How many different cars could they have seen?",
@@ -4261,7 +4261,7 @@
     ]
   },
   "u07-clt": {
-    "title": "From many small errors to a bell",
+    "title": "The central limit theorem for sums",
     "cues": [
       {
         "say": "One rounding error is uniform. Add many independent errors. Large totals now require many errors pointing the same way. What happens to the spread if we quadruple the number of terms?",
@@ -4308,7 +4308,7 @@
     ]
   },
   "u07-cells": {
-    "title": "What does half a count buy us?",
+    "title": "Continuity correction for counts",
     "cues": [
       {
         "say": "One hundred independent customers each pick either of two colors with equal probability. We have fifty seven green covers in stock. What is the first count that leaves us short?",
@@ -4369,7 +4369,7 @@
     ]
   },
   "u07-fit": {
-    "title": "Fit the center or the spread?",
+    "title": "Gaussian likelihood for mean and variance",
     "cues": [
       {
         "say": "We observe one Gaussian reading at three. If the standard deviation stays fixed and we slide the center, where is the density at our observation highest?",
@@ -4423,7 +4423,7 @@
     ]
   },
   "u07-endpoint": {
-    "title": "What does a four-second wait tell us?",
+    "title": "Fitting uniform and exponential waits",
     "cues": [
       {
         "say": "A timer records a wait of four seconds. Fit a uniform model on the closed interval from zero to b, with b positive. Consider three, four and eight seconds. Which values of b give a positive density at our observation?",
@@ -4491,7 +4491,7 @@
     ]
   },
   "u07-transform": {
-    "title": "Move the cutoff back to the input",
+    "title": "CDF of a squared reading",
     "cues": [
       {
         "say": "A meter squares an input X that's uniform between zero and two. Call the output Y. A uniform output from zero to four would put a quarter of the readings below one. What fraction actually lands there?",
@@ -4538,7 +4538,7 @@
     ]
   },
   "u07-rank": {
-    "title": "How does a percentile cross a gap?",
+    "title": "Percentiles across a gap in the support",
     "cues": [
       {
         "say": "Here's the lab density again. The first interval has length one, the second length three. With height one quarter, what fraction of the readings land in the first interval?",
@@ -4606,7 +4606,7 @@
     ]
   },
   "u07-quantize": {
-    "title": "One output for many inputs",
+    "title": "Two-level quantization and squared error",
     "cues": [
       {
         "say": "A recorder sends only a sign. Every positive voltage becomes the number a, every negative voltage becomes negative a. Assume a positive and take a continuous input symmetric about zero. Can the output have a density?",
@@ -4646,7 +4646,7 @@
     ]
   },
   "u07-branches": {
-    "title": "What folding does to the tails",
+    "title": "Density of an absolute value",
     "cues": [
       {
         "say": "Fold the number line at zero. An input uniform from negative one to three reports its absolute value. Which output has more nearby input length, one half or two?",
@@ -4686,7 +4686,7 @@
     ]
   },
   "u07-summary": {
-    "title": "How often will a batch be flagged?",
+    "title": "Batch alarms from percentile scores",
     "cues": [
       {
         "say": "The lab flags a group if at least forty of sixty four independent scores exceed one half. Which original readings give those high scores?",
@@ -4747,7 +4747,7 @@
     ]
   },
   "u07-worked": {
-    "title": "Why does the meter keep reading zero?",
+    "title": "Meter readings with a dead zone",
     "cues": [
       {
         "say": "A sensor voltage, X, is uniform from minus one to three volts. A meter ignores the first half volt of magnitude. Above that, it reports just the excess, whichever sign the voltage has.",
@@ -4862,7 +4862,7 @@
     ]
   },
   "u07-example": {
-    "title": "Will the last seat fill in time?",
+    "title": "Approximating shuttle occupancy",
     "cues": [
       {
         "say": "A shuttle leaves in twelve minutes or as soon as all thirty six seats are taken. Riders arrive one at a time in a Poisson process with rate four per minute. Each rider takes one seat.",
@@ -4977,7 +4977,7 @@
     ]
   },
   "u08-overview": {
-    "title": "Can two ordinary delays reveal a fault?",
+    "title": "Fault detection from paired delays",
     "cues": [
       {
         "say": "A system sends two messages. Each delay is uniform from zero to one second, whether the system is working properly or has a fault. Looking at either delay alone tells us nothing about the fault.",
@@ -5017,7 +5017,7 @@
     ]
   },
   "u08-detect": {
-    "title": "Does a larger reading always mean trouble?",
+    "title": "Likelihood ratios for sensor voltages",
     "cues": [
       {
         "say": "A sensor reports a voltage. In normal operation, hypothesis zero, it's uniform from zero to two. During a fault, hypothesis one, the density rises from zero to two over just the first volt. Would you flag a reading of one and a half?",
@@ -5064,7 +5064,7 @@
     ]
   },
   "u08-regions": {
-    "title": "How wide can the alarm region be?",
+    "title": "Alarm regions and error probabilities",
     "cues": [
       {
         "say": "Our sensor flags a fault from just above a quarter volt up to one volt. If the sensor is actually operating normally, which curve gives the chance of a false alarm?",
@@ -5111,7 +5111,7 @@
     ]
   },
   "u08-overlap": {
-    "title": "What if one density vanishes?",
+    "title": "Decisions with overlapping supports",
     "cues": [
       {
         "say": "Two filling machines produce different weights. Machine zero gives a uniform weight from one to four. Machine one gives a uniform weight from zero to two. We'll use the endpoints shown.",
@@ -5172,7 +5172,7 @@
     ]
   },
   "u08-jointcdf": {
-    "title": "Two deadlines and four corners",
+    "title": "Rectangle probabilities from a joint CDF",
     "cues": [
       {
         "say": "One sensor reports after a delay X and another after a delay Y. Plot one dot per trial, with X horizontal and Y vertical. If each sensor has a deadline, where are the trials that meet both?",
@@ -5219,7 +5219,7 @@
     ]
   },
   "u08-edges": {
-    "title": "Where does the joint CDF level off?",
+    "title": "Joint CDF at the edges of the support",
     "cues": [
       {
         "say": "Take two independent reports, each with a delay uniform from zero to one second. Their joint cumulative distribution inside the unit square is the product of the two deadlines.",
@@ -5280,7 +5280,7 @@
     ]
   },
   "u08-table": {
-    "title": "Rows of different lengths",
+    "title": "Joint mass of block and slot numbers",
     "cues": [
       {
         "say": "A message uses i blocks, each with two slots. A defect is in slot j. We record both numbers. For three blocks, which columns could hold the defect?",
@@ -5327,7 +5327,7 @@
     ]
   },
   "u08-marginal": {
-    "title": "Turn the question around",
+    "title": "Marginal and conditional probabilities",
     "cues": [
       {
         "say": "Return to the message with two slots per block. Given three blocks, each of six slots is equally likely. Now suppose instead we know the defect is in slot five. Which block counts survive?",
@@ -5381,7 +5381,7 @@
     ]
   },
   "u08-summary": {
-    "title": "How much evidence is a flash?",
+    "title": "Evidence from simultaneous arrivals",
     "cues": [
       {
         "say": "Our two delay measurements are uniform between zero and one. They are independent in normal operation. Under a fault, half the time they are independent and half the time they equal the very same uniform delay.",
@@ -5449,7 +5449,7 @@
     ]
   },
   "u08-worked": {
-    "title": "Which readings point to a loose sensor?",
+    "title": "Two-sided alarm for a loose sensor",
     "cues": [
       {
         "say": "A sensor reports a signed displacement, X, between minus one and one millimeter. A loose mounting can push the reading in either direction. We want to decide whether to inspect it.",
@@ -5564,7 +5564,7 @@
     ]
   },
   "u08-example": {
-    "title": "Which jobs finish together?",
+    "title": "Joint completion times with a shared timer",
     "cues": [
       {
         "say": "Two jobs start at the same instant. Each takes a random time between zero and one second. Their times, X and Y, are each uniform. What is the chance that both finish within half a second?",
@@ -5700,7 +5700,7 @@
     ]
   },
   "u09-overview": {
-    "title": "Will both customers be there?",
+    "title": "Waiting at a service desk",
     "cues": [
       {
         "say": "Two customers visit a desk, each at an independent, uniformly random time during one hour. The first customer to arrive needs fifteen minutes of service.",
@@ -5740,7 +5740,7 @@
     ]
   },
   "u09-support": {
-    "title": "Where can the second time fall?",
+    "title": "Joint support of ordered arrival times",
     "cues": [
       {
         "say": "Two customers arrive independently and uniformly during one hour. Record the earlier time as X and the later time as Y, in hours from opening. Does independence survive putting the times in order?",
@@ -5780,7 +5780,7 @@
     ]
   },
   "u09-conditional": {
-    "title": "Read a horizontal strip",
+    "title": "Marginal and conditional densities",
     "cues": [
       {
         "say": "Keep those ordered arrival times. To find how the later customer is distributed, trap the later time in a thin horizontal strip. Which strip has more room for the earlier customer, a low one or a high one?",
@@ -5820,7 +5820,7 @@
     ]
   },
   "u09-split": {
-    "title": "What if the height changes along a slice?",
+    "title": "Conditioning across a density boundary",
     "cues": [
       {
         "say": "Take a point in the unit square. The device that generates it favors the lower triangle. Per unit area, a point below the diagonal is twice as likely as one above it.",
@@ -5909,7 +5909,7 @@
     ]
   },
   "u09-convolve": {
-    "title": "How many ways can a total happen?",
+    "title": "Discrete convolution of two waits",
     "cues": [
       {
         "say": "Two independent waits count trials through the first success. Their total is five trials. Could either wait use all five? Which pairs can contribute?",
@@ -5984,7 +5984,7 @@
     ]
   },
   "u09-sums": {
-    "title": "Slide a diagonal across the support",
+    "title": "Density of a sum of uniform delays",
     "cues": [
       {
         "say": "Two independent uniform delays each lie between zero and one. Move a line of constant total across the square. Compare equal, narrow bands around one and around one point eight. Which band collects more probability?",
@@ -6052,7 +6052,7 @@
     ]
   },
   "u09-mapping": {
-    "title": "Where did the unit square go?",
+    "title": "Joint density of a sum and difference",
     "cues": [
       {
         "say": "A sensor sends the sum of two readings together with their difference. To recover their joint density, track what happens to a small square of input values. Is its area preserved?",
@@ -6085,7 +6085,7 @@
     ]
   },
   "u09-covariance": {
-    "title": "When does a trend cancel?",
+    "title": "Covariance of functions and sums",
     "cues": [
       {
         "say": "Plot a reading and its square for a symmetric input. Knowing the reading determines its square. Would a straight line through these points slope up, slope down, or stay flat?",
@@ -6125,7 +6125,7 @@
     ]
   },
   "u09-correlation": {
-    "title": "Can the units change the answer?",
+    "title": "Correlation under a change of units",
     "cues": [
       {
         "say": "Convert one reading from meters to centimeters. Its covariance with a second reading grows a hundredfold. Has their linear association really changed?",
@@ -6165,7 +6165,7 @@
     ]
   },
   "u09-summary": {
-    "title": "From two arrival times to one gap",
+    "title": "Distribution of the gap between arrivals",
     "cues": [
       {
         "say": "Back at the desk, the service time is fifteen minutes. Measure time in hours. The later customer waits when the gap between the two arrivals is less than one quarter of an hour.",
@@ -6247,7 +6247,7 @@
     ]
   },
   "u09-worked": {
-    "title": "Can the packet meet its deadline?",
+    "title": "Packet deadlines on a triangular support",
     "cues": [
       {
         "say": "A packet spends X milliseconds in a queue and Y milliseconds at a processor. It must finish within one and a half milliseconds. How often will it miss that deadline?",
@@ -6369,7 +6369,7 @@
     ]
   },
   "u09-example": {
-    "title": "Can the totals lose all correlation?",
+    "title": "Correlation of totals with a shared offset",
     "cues": [
       {
         "say": "Three machines each produce two readings, X and Y. Within any one machine, a high X tends to go with a high Y. We add up the three X readings and the three Y readings. Must the totals be positively correlated?",
@@ -6477,7 +6477,7 @@
     ]
   },
   "u10-overview": {
-    "title": "How much is a transfer count worth?",
+    "title": "Trip time and the number of transfers",
     "cues": [
       {
         "say": "A transit display predicts the time for a trip. Routes need zero, one, or two transfers. Each type of route is equally common. The display can see the transfer count, but nothing about today's traffic.",
@@ -6517,7 +6517,7 @@
     ]
   },
   "u10-sample": {
-    "title": "Will another reading help?",
+    "title": "Standard error of a sample mean",
     "cues": [
       {
         "say": "A scale gives a different answer each time we weigh the same parcel. We get seven, eleven and twelve grams. Should we report the last reading, or average all three?",
@@ -6557,7 +6557,7 @@
     ]
   },
   "u10-bias": {
-    "title": "Why lose a degree of freedom?",
+    "title": "Sample variance and degrees of freedom",
     "cues": [
       {
         "say": "How widely do these three readings scatter? Compare distances from a known mean of nine grams with distances from the fitted center of ten. Which choice makes the sum of squared distances smaller?",
@@ -6597,7 +6597,7 @@
     ]
   },
   "u10-mse": {
-    "title": "Can a biased rule do better?",
+    "title": "Bias, variance and mean squared error",
     "cues": [
       {
         "say": "Two scales weigh a five gram standard. One reads three or seven equally often. The other reads five or six equally often. Which would you choose if large errors cost much more?",
@@ -6665,7 +6665,7 @@
     ]
   },
   "u10-mmse": {
-    "title": "What should a display predict?",
+    "title": "Conditional mean prediction",
     "cues": [
       {
         "say": "Two independent delivery times are uniform between zero and six minutes. A display only tells you the earlier time, two minutes. What time should you predict for the later delivery to minimize average squared error?",
@@ -6713,7 +6713,7 @@
     ]
   },
   "u10-average": {
-    "title": "Whose errors should we average?",
+    "title": "Averaging conditional variances",
     "cues": [
       {
         "say": "A dispatcher learns whether a bus is running on a weekday or a weekend. Five sevenths of the trips are on weekdays. Squared prediction error is measured in minutes squared.",
@@ -6781,7 +6781,7 @@
     ]
   },
   "u10-linear": {
-    "title": "What can one straight line predict?",
+    "title": "Best linear prediction and its error",
     "cues": [
       {
         "say": "A sensor reports a displacement X, uniform between minus two and two. Positive and negative displacements of the same size are equally likely. We want to predict its square, Y. Which way should a straight prediction line tilt?",
@@ -6821,7 +6821,7 @@
     ]
   },
   "u10-slope": {
-    "title": "Why does covariance set the slope?",
+    "title": "Covariance and the regression slope",
     "cues": [
       {
         "say": "Suppose we're choosing a line with slope a and intercept b to predict Y from X. Assume both variables have finite variance and X has positive variance. For a fixed slope, where should the line go?",
@@ -6882,7 +6882,7 @@
     ]
   },
   "u10-fusion": {
-    "title": "How much weight should a sensor get?",
+    "title": "Weighting measurements by precision",
     "cues": [
       {
         "say": "Two thermometers measure one unknown constant temperature. Their independent errors have mean zero. The second has three times the variance of the first. Should we ignore the second thermometer altogether?",
@@ -6971,7 +6971,7 @@
     ]
   },
   "u10-summary": {
-    "title": "Three predictions for the same trip",
+    "title": "Three predictors of trip time",
     "cues": [
       {
         "say": "Here are our six equally likely trip times. If we can store a prediction for each transfer count, what three values should we store?",
@@ -7032,7 +7032,7 @@
     ]
   },
   "u10-worked": {
-    "title": "Should both thermometers count equally?",
+    "title": "Thermometers with correlated errors",
     "cues": [
       {
         "say": "Two thermometers measure the same unknown temperature. The first reports twenty degrees Celsius. The second reports twenty six and a half degrees. Which number would you report as your estimate?",
@@ -7147,7 +7147,7 @@
     ]
   },
   "u10-example": {
-    "title": "Why does the divisor change?",
+    "title": "Variance with a known or fitted mean",
     "cues": [
       {
         "say": "A lab checks a meter using a standard that weighs ten grams. Each reading is either eight or twelve grams, equally likely. The technician takes two independent readings. Should we divide by two when we estimate the variance?",
@@ -7255,7 +7255,7 @@
     ]
   },
   "u11-overview": {
-    "title": "Will more readings remove the error?",
+    "title": "Repeated readings with a shared offset",
     "cues": [
       {
         "say": "A lab measures the length of a part. Every reading includes a calibration offset that stays the same throughout the experiment. Each reading also has its own fresh measurement noise.",
@@ -7295,7 +7295,7 @@
     ]
   },
   "u11-confidence": {
-    "title": "How often does the interval catch the truth?",
+    "title": "Confidence intervals for proportions",
     "cues": [
       {
         "say": "A factory samples parts and reports the fraction with defects. Repeat that experiment with the same production process. Does the true fraction move around, or do the intervals move?",
@@ -7342,7 +7342,7 @@
     ]
   },
   "u11-design": {
-    "title": "Does a design target guarantee coverage?",
+    "title": "Sample size and exact coverage",
     "cues": [
       {
         "say": "A survey estimates a proportion from independent yes or no responses with the same probability p of a yes. We want a margin of five percentage points with at least ninety percent coverage.",
@@ -7417,7 +7417,7 @@
     ]
   },
   "u11-joint": {
-    "title": "Two bells and a hidden switch",
+    "title": "Gaussian marginals and joint Gaussianity",
     "cues": [
       {
         "say": "Take a standard normal reading X. An independent fair switch either copies it or reverses its sign to give Y. Both readings have normal distributions. Must their sum also be normal?",
@@ -7471,7 +7471,7 @@
     ]
   },
   "u11-separate": {
-    "title": "Can one coefficient remove dependence?",
+    "title": "Independence of Gaussian channels",
     "cues": [
       {
         "say": "Take two independent standard Gaussian signals A and B. One channel reports A plus twice B. A second reports three times A minus c times B. Can we choose c to make the channel outputs independent?",
@@ -7532,7 +7532,7 @@
     ]
   },
   "u11-regression": {
-    "title": "Predict one measurement from another",
+    "title": "Regression for jointly Gaussian readings",
     "cues": [
       {
         "say": "Two instruments report jointly Gaussian readings. The first reads well above its mean. A tilted cloud suggests the second will read high too. How far should we move our prediction?",
@@ -7572,7 +7572,7 @@
     ]
   },
   "u11-residual": {
-    "title": "What information is left?",
+    "title": "Gaussian residuals and conditional variance",
     "cues": [
       {
         "say": "Keep the same jointly Gaussian cloud in standardized units. Slide each vertical slice until its center sits on the horizontal axis. Could the remaining scatter still depend on which slice we chose?",
@@ -7626,7 +7626,7 @@
     ]
   },
   "u11-nonlinear": {
-    "title": "Should we cube the prediction?",
+    "title": "Conditional expectation of a cube",
     "cues": [
       {
         "say": "A device reports a quantity proportional to the cube of a noisy signal. After observing a sensor, the signal is conditionally normal with mean one and variance one. Is the best prediction of its cube just one?",
@@ -7694,7 +7694,7 @@
     ]
   },
   "u11-limits": {
-    "title": "Which quantity settles down?",
+    "title": "Large sample limits and error scales",
     "cues": [
       {
         "say": "Average independent Gaussian readings of a fixed temperature. We keep the same error tolerance as we collect more readings. Does the chance of exceeding it depend on the unknown temperature?",
@@ -7734,7 +7734,7 @@
     ]
   },
   "u11-summary": {
-    "title": "What averaging leaves behind",
+    "title": "Averaging and calibration errors",
     "cues": [
       {
         "say": "Back in the lab, write each length reading as the true length plus a shared offset B and a fresh error. The offset has variance one. Each fresh error has variance four. What is left in the average?",
@@ -7802,7 +7802,7 @@
     ]
   },
   "u11-worked": {
-    "title": "What power does a noisy voltage suggest?",
+    "title": "Power prediction from a noisy voltage",
     "cues": [
       {
         "say": "A meter reports five volts. Its reading, X, is the true voltage, Y, plus noise. We want to predict the power in a one ohm resistor. In watts, that's the square of the true voltage.",
@@ -7925,7 +7925,7 @@
     ]
   },
   "u11-example": {
-    "title": "How many scans are enough?",
+    "title": "Scan counts and measurement tolerance",
     "cues": [
       {
         "say": "A scanner measures the length of a steel rod. We report the average of several scans. We want the average to be within four millimeters of the true length at least ninety five percent of the time.",

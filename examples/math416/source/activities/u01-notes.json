@@ -1,0 +1,62 @@
+{
+  "title": "Linear systems and row reduction",
+  "model": 1,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Linear equations and systems",
+      "body": [
+        "In \\(a_1x_1+\\cdots+a_nx_n=b\\), all \\(a_j\\) and \\(b\\) are fixed scalars. A solution of a system must satisfy every row. Consistent means at least one solution. For two nondegenerate equations in the real plane, look for an intersection of their lines."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Augmented matrix",
+      "body": [
+        "Write \\([A\\mid b]\\) with one row per equation, coefficients in a fixed variable order and the right sides last. Insert a zero coefficient for each missing variable. In \\(Ax=b\\), the \\(i\\)th equality is \\(\\sum_j a_{ij}x_j=b_i\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Row equivalence",
+      "body": [
+        "Swap two rows, scale a row by a nonzero scalar, or replace \\(R_i\\) by \\(R_i+aR_j\\) for \\(i\\ne j\\). Apply each move through the last column. Reverse with the same swap, the reciprocal scaling, or multiplier \\(-a\\). To prove that two systems have the same solutions, account for both inclusions."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Choosing the next pivot",
+      "body": [
+        "Start with the leftmost nonzero column among the rows still to be processed. Swap a nonzero entry into the top of that block. If the pivot is \\(p\\) and the entry below is \\(d\\), subtract \\(d/p\\) times the pivot row from that lower row. Recurse below the pivot. A column of zeros in the remaining block is skipped, so pivot columns need not be consecutive."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Echelon form and reduced echelon form",
+      "body": [
+        "Place zero rows last. In echelon form (EF), leading entries move strictly to the right down the nonzero rows and have zeros below. In reduced echelon form (RREF), each leading entry equals one and is alone in its column. The reduced form is unique."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Reading the solution set",
+      "body": [
+        "A pivot in the augmented column signals an equation \\(0=b_i\\) with \\(b_i\\ne0\\). Otherwise the system is consistent. Each nonpivot variable column gives one free parameter. With \\(n\\) variables and \\(r\\) coefficient pivots, the solution dimension is \\(n-r\\). A consistent system has a unique solution when \\(n=r\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Location and directions",
+      "body": [
+        "If \\(Ap=b\\), every solution has the form \\(p+u\\) with \\(Au=0\\). Subtract two solutions to verify the direction condition, then substitute to prove the converse. A nonempty solution set may be a translated line or plane. When \\(b\\ne0\\) it excludes the origin."
+      ]
+    }
+  ]
+}

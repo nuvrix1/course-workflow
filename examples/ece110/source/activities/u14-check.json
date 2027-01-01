@@ -1,0 +1,151 @@
+{
+  "title": "Photons, photodiodes and solar cells",
+  "slides": [
+    {
+      "id": "check",
+      "title": "A change of wavelength",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "A second beam carries the same optical power as the first. Each of its photons carries twice as much energy. Both beams are above the absorption threshold and have the same collection efficiency. How does the photocurrent magnitude change?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "New photocurrent",
+              "choices": {
+                "half": "Half as large",
+                "same": "Unchanged",
+                "double": "Twice as large"
+              },
+              "feedback": "Divide the energy delivered each second by the energy per photon. Each collected electron carries the same charge.",
+              "key": "half"
+            }
+          ],
+          "solution": "Doubling energy per photon at fixed power halves the photon rate. Equal collection efficiency then gives half the charge per second.",
+          "hint": "Count particles first, then convert to charge.",
+          "review": [
+            {
+              "target": "u14-lesson/photocurrent/rate",
+              "label": "From power to arrival rate"
+            }
+          ],
+          "note": "Which quantity is fixed by equal optical power, energy per second or photons per second?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Power and wavelength both change",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Beam A delivers \\(2\\,\\mathrm{mW}\\) at \\(900\\,\\mathrm{nm}\\). Beam B delivers \\(3\\,\\mathrm{mW}\\) at \\(600\\,\\mathrm{nm}\\). Which beam emits more photons per second?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "A",
+                "b": "B",
+                "c": "They emit equal numbers per second."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Longer wavelength lowers energy per photon. What else is smaller for A?",
+                "b": "B supplies more joules each second. How many joules does one B photon require relative to A?"
+              }
+            }
+          ],
+          "hint": "Compare the products of power and wavelength in matching units.",
+          "solution": "Both products are \\(1800\\,\\mathrm{mW\\,nm}\\). B has \\(1.5\\) times the power and \\(1.5\\) times the energy per photon, so its photon rate matches A.",
+          "review": [
+            {
+              "target": "u14-lesson/film-gap/step-2",
+              "label": "Comparing sources at the absorption threshold"
+            }
+          ],
+          "note": "Explain how the different energies per photon affect a comparison based on watts alone."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "From a detector to a source",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "Use anode voltage relative to cathode and current into the anode. Move an illuminated diode from \\((-1\\,\\mathrm V,-10\\,\\mathrm{\\mu A})\\) to \\((0.2\\,\\mathrm V,-8\\,\\mathrm{\\mu A})\\). In which case does the diode deliver electrical power?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "First only",
+                "b": "Second only",
+                "c": "Both"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Multiply the signs at the first point.",
+                "c": "The current is negative at both points. Does the voltage have the same sign?"
+              }
+            }
+          ],
+          "hint": "Compute the sign of absorbed power at both points with the stated references.",
+          "solution": "The first point absorbs \\(10\\,\\mathrm{\\mu W}\\). The second absorbs \\(-1.6\\,\\mathrm{\\mu W}\\) and therefore delivers \\(1.6\\,\\mathrm{\\mu W}\\).",
+          "review": [
+            {
+              "target": "u14-lesson/film-detector/step-7",
+              "label": "Photocurrent and the direction of power flow"
+            }
+          ],
+          "note": "Explain how the unchanged current direction can coexist with reversed power flow."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Two loads on one photodiode",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A device has \\(I_{SC}V_{OC}=20\\,\\mathrm{\\mu W}\\). Two loads take \\(8\\) and \\(12\\,\\mathrm{\\mu W}\\) under the same light. No maximum search was made. What is the strongest justified claim?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Fill factor is at least 60%.",
+                "b": "Fill factor is exactly 60%.",
+                "c": "Fill factor is at most 40%."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Was the second load identified as the best possible load?",
+                "c": "A maximum must be at least as large as every observation."
+              }
+            }
+          ],
+          "hint": "Which observed power imposes the tighter constraint? Can any untested load beat it?",
+          "solution": "The best observed value is \\(12\\,\\mathrm{\\mu W}\\), so \\(P_{\\max}\\ge12\\,\\mathrm{\\mu W}\\) and \\(\\mathrm{FF}\\ge12/20=0.60\\).",
+          "review": [
+            {
+              "target": "u14-lesson/film-bound/step-4",
+              "label": "A lower bound from one load measurement"
+            }
+          ],
+          "note": "Explain why testing one more load could strengthen the bound."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

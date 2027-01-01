@@ -1,0 +1,46 @@
+{
+  "title": "Energy storage and efficiency",
+  "model": 2,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Energy and power",
+      "body": [
+        "A steady voltage transfers \\(\\Delta E=V\\Delta Q\\). Current entering the positive terminal gives absorbed power \\(P=VI\\). At a constant rate, \\(E=P\\Delta t\\). Otherwise add the signed areas under the power curve. \\(1\\,\\mathrm W=1\\,\\mathrm{J/s}\\) and \\(1\\,\\mathrm{kWh}=3.6\\times10^6\\,\\mathrm J\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Conversion losses",
+      "body": [
+        "Label the input, useful output and loss. \\(\\eta=E_{\\rm out}/E_{\\rm in}\\) also equals the ratio of average powers taken over the same time. For a target useful energy and steady input, \\(t=E_{\\rm out}/(\\eta P_{\\rm in})\\). Express a percentage as a fraction. The mechanical energy for a rise \\(h\\) is \\(mgh\\), and a speed change requires \\(\\tfrac12 m(v_f^2-v_i^2)\\) in kinetic energy. Include losses separately."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Battery capacity",
+      "body": [
+        "\\(1\\,\\mathrm{Ah}=3600\\,\\mathrm C\\). Multiply rated amp hours by the nominal voltage for a watt hour estimate. Divide available charge by steady current or available energy by steady power for the operating time. Real batteries have a limited usable range."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Capacitor storage",
+      "body": [
+        "An ideal linear capacitor has plate charges \\(\\pm Q\\), with \\(Q=CV\\) in magnitude. \\(1\\,\\mathrm F=1\\,\\mathrm{C/V}\\). Its stored energy is \\(E_C=\\tfrac12 QV=\\tfrac12 CV^2=Q^2/(2C)\\). Use farads and volts for joules. Micro means \\(10^{-6}\\) and nano means \\(10^{-9}\\). The prefix on capacitance enters once. For a partly charged capacitor use the difference between final and initial stored energies."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Energy drawn from a source",
+      "body": [
+        "Charging from empty through a resistance with a single constant supply \\(V\\) draws \\(VQ=CV^2\\) from the source after settling. Half ends up in the capacitor and half dissipates. With a specified converter efficiency use its useful output for the storage rate. A charged capacitor can retain a hazardous voltage even when disconnected."
+      ]
+    }
+  ]
+}

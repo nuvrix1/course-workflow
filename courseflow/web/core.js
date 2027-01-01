@@ -78,7 +78,8 @@
         else target.removeAttribute('tabindex');
       }
     });
-    for (const element of all('.problem-base-question > p:has(math)')) equations.observe(element);
+    const prose = '.problem-base-question > p, .solution p, .answer p, .question-prompt, .hint > div, .diagnostic';
+    for (const element of all(prose)) equations.observe(element);
   }
   if (q('.paper')) {
     const print = q('#print');

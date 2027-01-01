@@ -9,8 +9,9 @@
   font:normal 14px/1.15 Arial,sans-serif;
   color:white;
 }
-[data-engineering] .player:fullscreen { max-width:none; background:black }
-[data-engineering] .player:fullscreen .screen { width:min(100%,(100svh - 45px)*4/3) }
+/* Measure the fullscreen player after course zoom, including the taller touch controls. */
+[data-engineering] .player:fullscreen { container-type:size; max-width:none; background:black }
+[data-engineering] .player:fullscreen .screen { width:min(100%,(100cqh - 45px)*4/3) }
 [data-engineering] .screen { -webkit-tap-highlight-color:transparent }
 [data-engineering] .screen .start { display:none }
 [data-engineering] .caption {

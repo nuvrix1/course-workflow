@@ -1,0 +1,51 @@
+{
+  "title": "A resistively driven indicator switch",
+  "slides": [
+    {
+      "id": "design",
+      "title": "A resistively driven indicator switch",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "A logic output of 3.1 V drives an NPN base through 60 kΩ. Its emitter is grounded. Use 0.7 V across the conducting base junction, β = 75, and a saturation voltage of 0.2 V. A 1.5 kΩ collector load connects to 3.8 V. Find the base current, actual load current and smallest gain that would just reach saturation at this drive.",
+          "fields": [
+            {
+              "id": "drive",
+              "type": "number",
+              "label": "Base current",
+              "unit": "µA",
+              "feedback": "Only the voltage above 0.7 V falls across the base resistor. Convert mA to µA.",
+              "key": 40
+            },
+            {
+              "id": "load",
+              "type": "number",
+              "label": "Load current",
+              "unit": "mA",
+              "feedback": "Compare the active current with the current allowed by the load.",
+              "key": 2.4
+            },
+            {
+              "id": "gain",
+              "type": "number",
+              "label": "Gain at the boundary",
+              "unit": "A/A",
+              "feedback": "At the boundary the requested and available currents match. Use the same units for both currents.",
+              "key": 60
+            }
+          ],
+          "solution": "The drive gives (3.1 − 0.7)/60 = 0.04 mA, or 40 µA. The active prediction is 75 × 0.04 = 3 mA. The load limits current to (3.8 − 0.2)/1.5 = 2.4 mA. Saturation begins at a gain of 2.4/0.04 = 60.",
+          "hint": "Draw the base and collector paths separately. Link the two paths through the gain only after computing their limits.",
+          "review": [
+            {
+              "target": "u10-lesson/bias/demand",
+              "label": "Current requested by the base"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

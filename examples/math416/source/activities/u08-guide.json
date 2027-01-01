@@ -1,0 +1,1195 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Least squares by orthogonal projection",
+      "scene": {
+        "alt": "Least squares by orthogonal projection.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.99,
+            "at": [
+              129.08,
+              212.65
+            ],
+            "to": [
+              541.8,
+              212.65
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                550.81,
+                212.65
+              ],
+              [
+                536.95,
+                217.36
+              ],
+              [
+                536.95,
+                207.93
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.99,
+            "at": [
+              348.61,
+              224.2
+            ],
+            "to": [
+              348.61,
+              27.54
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                348.61,
+                18.53
+              ],
+              [
+                353.33,
+                32.4
+              ],
+              [
+                343.9,
+                32.4
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              594.72,
+              212.65
+            ],
+            "text": "time",
+            "size": 24.4,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              261.95,
+              32.4
+            ],
+            "text": "reading",
+            "size": 24.4,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              209.96,
+              236.91
+            ],
+            "text": "−1",
+            "size": 22.18,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              348.61,
+              236.91
+            ],
+            "text": "0",
+            "size": 22.18,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              487.27,
+              236.91
+            ],
+            "text": "1",
+            "size": 22.18,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.97,
+            "at": [
+              209.96,
+              212.65
+            ],
+            "to": [
+              487.27,
+              67.06
+            ]
+          },
+          "art-7-11": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.97,
+            "at": [
+              666.36,
+              131.77
+            ],
+            "to": [
+              722.98,
+              131.77
+            ]
+          },
+          "art-7-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              748.4,
+              131.77
+            ],
+            "text": "Fit",
+            "size": 26.62,
+            "anchor": "start"
+          },
+          "art-8-13": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 4.97,
+            "at": [
+              209.96,
+              188.38
+            ],
+            "to": [
+              209.96,
+              212.65
+            ]
+          },
+          "art-8-14": {
+            "type": "circle",
+            "at": [
+              348.61,
+              139.85
+            ],
+            "r": 5.78,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-8-15": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 4.97,
+            "at": [
+              348.61,
+              188.38
+            ],
+            "to": [
+              348.61,
+              139.85
+            ]
+          },
+          "art-8-16": {
+            "type": "circle",
+            "at": [
+              348.61,
+              139.85
+            ],
+            "r": 5.78,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-8-17": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 4.97,
+            "at": [
+              487.27,
+              42.8
+            ],
+            "to": [
+              487.27,
+              67.06
+            ]
+          },
+          "art-8-18": {
+            "type": "circle",
+            "at": [
+              487.27,
+              67.06
+            ],
+            "r": 5.78,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-8-19": {
+            "type": "line",
+            "color": "#a00000",
+            "width": 4.97,
+            "at": [
+              666.36,
+              193.0
+            ],
+            "to": [
+              722.98,
+              193.0
+            ]
+          },
+          "art-8-20": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              748.4,
+              193.0
+            ],
+            "text": "Error",
+            "size": 26.62,
+            "anchor": "start"
+          },
+          "art-1-10": {
+            "type": "circle",
+            "at": [
+              209.96,
+              188.38
+            ],
+            "r": 6.93,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-11": {
+            "type": "circle",
+            "at": [
+              348.61,
+              188.38
+            ],
+            "r": 6.93,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              487.27,
+              42.8
+            ],
+            "r": 6.93,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              692.93,
+              70.53
+            ],
+            "r": 6.93,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-14": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              748.4,
+              70.53
+            ],
+            "text": "Data",
+            "size": 26.62,
+            "anchor": "start"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x=(-1\\phantom{,0,1),\\quad y=(1,1,7)}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x=(-1,0,1),\\quad y=(1,1,7)",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\min_{m,b}\\sum_j(y_j-mx_j-b)^2",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p\\phantom{=mx+bu,\\quad u=(1,1,1)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=mx+\\phantom{bu,\\quad u=(1,1,1)}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=mx+bu\\phantom{,\\quad u=(1,1,1)}",
+            "size": 46
+          },
+          "eq-3-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=mx+bu,\\quad u=(1,1,1)",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "r=y-p\\phantom{,\\quad r\\perp x,\\quad r\\perp u}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "r=y-p,\\quad r\\perp x,\\quad r\\perp u",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle y,x\\rangle\\phantom{=m\\|x\\|^2}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle y,x\\rangle=m\\|x\\|^2",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "m\\phantom{=\\frac{-1+7}{1+1}=3}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "m=\\frac{-1+7}{1+1}\\phantom{=3}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "m=\\frac{-1+7}{1+1}=3",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b\\phantom{=\\frac{1+1+7}{3}=3}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b=\\frac{1+1+7}{3}\\phantom{=3}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "b=\\frac{1+1+7}{3}=3",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=(0\\phantom{,3,6),\\quad r=(1,-2,1)}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=(0,3,6),\\quad r=(1,-2,1)",
+            "size": 46
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|r\\|^2\\phantom{=1+4+1=6}",
+            "size": 46
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|r\\|^2=1+4+1\\phantom{=6}",
+            "size": 46
+          },
+          "eq-9-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|r\\|^2=1+4+1=6",
+            "size": 46
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}(x+cu,u)\\phantom{=\\operatorname{span}(x,u)}",
+            "size": 46
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{span}(x+cu,u)=\\operatorname{span}(x,u)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Least squares by orthogonal projection",
+          "say": "At times minus one, zero and one, the sensor reads one twice, then seven. Can a line fit all three?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 8,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The rises are zero and six over equal intervals. No line fits exactly. Instead, minimize the sum of the three squared errors.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 14,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The predicted readings form a vector. Its slope contribution is a multiple of the time vector. Its intercept contribution is a multiple of the all ones vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The errors form the residual vector. The closest prediction in this plane leaves a residual perpendicular to both spanning directions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-4": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "The times sum to zero, so the two spanning directions are perpendicular. Pairing with the time vector eliminates the intercept. What slope does that give?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-4"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The dot product is negative one plus seven, or six. Divide by the squared norm of the time vector, which is two. The slope is three.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-6-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Now pair with the all ones vector. The slope contribution drops out. The intercept is the average of the readings, also three.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-10",
+                "art-7-11",
+                "art-7-12"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The predicted readings are zero, three and six. Subtract them from the data. The residual is one, negative two, one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-13",
+                "art-8-15",
+                "art-8-16",
+                "art-8-17",
+                "art-8-18",
+                "art-8-19",
+                "art-8-20"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-8-14"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-8-14": [
+                  -138.65,
+                  72.8
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "The residual sums to zero and its two endpoint values agree. Those are exactly the two orthogonality tests. The minimum sum of squared errors is six.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-7-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-8-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-9-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "label": "Step 10",
+          "say": "Shift the time origin and the best predicted readings stay the same. Adding a constant vector to the time vector changes the coordinates but preserves the prediction plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-9-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "A constrained least-squares model",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "At times \\(x=(0,1,2)\\) the measurements are \\(y=(2,3,4)\\). A fit must pass through the origin. Which set contains exactly the allowed predictions?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\operatorname{span}\\{x\\}\\)",
+                "b": "\\(\\operatorname{span}\\{x,(1,1,1)\\}\\)",
+                "c": "\\(\\operatorname{span}\\{y\\}\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "What prediction does the model allow at time zero?",
+                "c": "Which vector comes from the input times rather than the measured responses?"
+              }
+            }
+          ],
+          "hint": "Write the predicted value at each time with the intercept fixed.",
+          "solution": "A line through the origin gives \\((0,m,2m)=mx\\). Only the slope varies.",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-1",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Choosing the error test",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "Keep \\(x=(0,1,2)\\) and \\(y=(2,3,4)\\), with prediction \\(mx\\). What forces the smallest sum of squared errors?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\langle y-mx,y\\rangle=0\\)",
+                "b": "\\(\\langle y-mx,x\\rangle=0\\)",
+                "c": "\\(\\langle y-mx,(1,1,1)\\rangle=0\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Can the predictions vary along the data vector?",
+                "c": "Would adding an arbitrary constant preserve the constraint at the origin?"
+              }
+            }
+          ],
+          "hint": "Identify the direction along which a competing prediction may move.",
+          "solution": "The error must be perpendicular to the prediction line. Its direction is \\(x\\), so \\(\\langle y-mx,x\\rangle=0\\).",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-4",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Slope with a nonunit direction",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "For \\(x=(0,1,2)\\) and \\(y=(2,3,4)\\), solve \\(\\langle y-mx,x\\rangle=0\\) for \\(m\\).",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(11\\)",
+                "b": "\\(11/\\sqrt{5}\\)",
+                "c": "\\(11/5\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Did you account for the length of the spanning vector?",
+                "b": "A coefficient along a unit vector differs from a coefficient along the original vector."
+              }
+            }
+          ],
+          "hint": "Expand the product before dividing. Which two copies of the time vector occur?",
+          "solution": "The equation is \\(11-5m=0\\), so \\(m=11/5\\). This is the coefficient of \\(x\\) in the projection.",
+          "review": [
+            {
+              "target": "u08/film-gram/step-3",
+              "label": "Gram–Schmidt and preservation of initial spans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "Checking the constrained residual",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "The best fit through the origin gives residual \\((2,4/5,-2/5)\\) at times \\((0,1,2)\\). Why does its nonzero sum cause no contradiction?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The intercept is fixed, so a constant shift is unavailable.",
+                "b": "The first reading has zero error.",
+                "c": "Perpendicularity only applies to exact fits."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Evaluate the predicted reading at time zero.",
+                "c": "Which vector is perpendicular to the allowed directions in the closest-point proof?"
+              }
+            }
+          ],
+          "hint": "Separate a possible change in slope from a possible change in intercept.",
+          "solution": "The residual is perpendicular to \\((0,1,2)\\) because \\(4/5-4/5=0\\). The all-ones direction is absent from the model. A zero sum would be required if the intercept could also vary.",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-5",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "A different constraint",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "Measurements at times \\(0,1,2\\) are now \\(2,2,5\\). Fit a constant function in the ordinary least-squares sense. What constant is best, and why must it minimize the squared error?",
+          "fields": [
+            {
+              "type": "number",
+              "key": 3,
+              "abs": 0.0001,
+              "rel": 0,
+              "id": "result",
+              "label": "Best constant",
+              "feedback": "The prediction at each time must be the same. Which direction changes the three predictions by equal amounts?"
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Residual test and proof of optimality",
+              "rubric": "Identify the allowed line, check orthogonality, then account for the positive extra term from moving away from the optimum."
+            }
+          ],
+          "hint": "Take the dot product of the residual with \\((1,1,1)\\). Compare any competing fit with the perpendicular one.",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-4",
+              "label": "Nearest points and orthogonality"
+            }
+          ],
+          "solution": "The prediction is \\(c(1,1,1)\\). Orthogonality requires \\((2-c)+(2-c)+(5-c)=0\\), giving \\(c=3\\). At this value the residual \\((-1,-1,2)\\) is perpendicular to the line of allowed predictions. Pythagoras gives total squared error \\(6+3(c-3)^2\\), which is strictly larger for any other constant."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "title": "Orthogonal projections and adjoints",
+  "model": 8,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Orthonormal coordinates",
+      "body": [
+        "The first slot is linear. For an orthonormal basis \\((e_j)\\), \\(v=\\sum_j\\langle v,e_j\\rangle e_j\\) and \\(\\|v\\|^2=\\sum_j|\\langle v,e_j\\rangle|^2\\). Reversing the slots conjugates a coefficient."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Gram–Schmidt",
+      "body": [
+        "For independent inputs form \\(r_j=v_j-\\sum_{k<j}\\langle v_j,e_k\\rangle e_k\\), then \\(e_j=r_j/\\|r_j\\|\\). Every initial span is unchanged. This preserves invariance of initial spans, hence upper triangular form when present. Over \\(\\mathbb C\\) it yields Schur’s orthonormal triangularization in finite dimension."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Orthogonal decomposition",
+      "body": [
+        "\\(U^\\perp\\) consists of the vectors perpendicular to every member of \\(U\\). Testing a spanning list suffices. In finite dimension \\(V=U\\oplus U^\\perp\\) and \\((U^\\perp)^\\perp=U\\). Containment reverses on taking complements."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Projection and least squares",
+      "body": [
+        "\\(P_Uv\\) is the unique \\(p\\in U\\) with \\(v-p\\perp U\\). For any \\(u\\in U\\), \\(\\|v-u\\|^2=\\|v-p\\|^2+\\|p-u\\|^2\\). The projection fixes \\(U\\) and kills \\(U^\\perp\\). An idempotent map can project along a different complement."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Invariant subspaces",
+      "body": [
+        "To test \\(T(U)\\subseteq U\\), begin with an arbitrary member of \\(U\\). To check equality of two operators, test every vector in their domain or a spanning list. Commutation with \\(P_U\\) requires preservation of both \\(U\\) and \\(U^\\perp\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Adjoints",
+      "body": [
+        "For \\(T:V\\to W\\), its adjoint \\(T^*:W\\to V\\) satisfies \\(\\langle Tv,w\\rangle_W=\\langle v,T^*w\\rangle_V\\). With orthonormal bases use the conjugate transpose. Testing against all inputs gives \\(\\ker T^*=(\\operatorname{range}T)^\\perp\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Self-adjointness",
+      "body": [
+        "\\(T=T^*\\) implies real quadratic values \\(\\langle Tv,v\\rangle\\) and real eigenvalues. For complex spaces, test \\(u+w\\) and \\(u+iw\\) to recover the mixed terms from diagonal values. For real spaces a skew-symmetric matrix can have all diagonal pairings zero."
+      ]
+    }
+  ]
+}

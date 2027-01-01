@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Resistive network analysis</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="When a current has two paths">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Current paths at a junction">
+<p class="goal">Find the voltage at a junction and use it to predict each branch current.</p><h2><span>Current paths at a junction</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-start.mp4" poster="../assets/boards/u02-start-start.webp" aria-label="When a current has two paths"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-start.mp4" poster="../assets/boards/u02-start-start.webp" aria-label="Current paths at a junction"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.895 --&gt; 00:00:05.980
@@ -92,9 +92,9 @@ Which points can we reach
 by following just a wire?
 </template>
 </div>
-<img class="board" src="../assets/boards/u02-start-end.webp" width="960" height="720" alt="When a current has two paths" loading="lazy">
+<img class="board" src="../assets/boards/u02-start-end.webp" width="960" height="720" alt="Current paths at a junction" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 11 <b>Overview</b></span>
+<span>Slide 1 of 11 <b>Current paths at a junction</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -180,8 +180,8 @@ and hence its current?
 <button class="seek" type="button" aria-label="Seek to 0:34, Bypass one resistor">0:34</button>
 <div><strong>Bypass one resistor</strong><div class="math">Resistor endpoints after adding a wire</div>
 <p>Suppose we add an ideal wire directly across the second resistor. Can you get from one end to the other by following just the wire? What does that tell you about the voltage across the resistor, and hence its current?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Current through a bypassed resistor">
+<h2><span>Current through a bypassed resistor</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-2">An ideal wire joins the ends of a 5 Ω resistor. How much current flows through the resistor?</legend>
 <img class="figure" src="../assets/figures/u02-question-2.svg" alt="The 5 Ω resistor and an ideal wire both connect nodes A and B." loading="lazy"><label class="choice">
@@ -212,7 +212,7 @@ and hence its current?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Zero</b> The wire puts both ends at the same potential. With zero voltage across 5 Ω, the current is zero.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 11 <b>Question 1</b></span>
+<span>Slide 3 of 11 <b>Current through a bypassed resistor</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Current division">
@@ -341,8 +341,8 @@ entering the node.
 <button class="seek" type="button" aria-label="Seek to 1:16, Current balance">1:16</button>
 <div><strong>Current balance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>i</mi><mn>1</mn></msub><mo>+</mo><msub><mi>i</mi><mn>2</mn></msub><mo>=</mo><msub><mi>I</mi><mi>s</mi></msub></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle i_1+i_2=I_s</annotation></semantics></math></span></div>
 <p>Six volts divided by three kilohms gives two milliamps in the first branch. Six volts divided by six kilohms gives one milliamp in the second. By Kirchhoff&#39;s current law, current one plus current two equals the source current. And two milliamps plus one milliamp accounts for all three milliamps entering the node.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Current in unequal parallel resistors">
+<h2><span>Current in unequal parallel resistors</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-4">A 3 kΩ and a 6 kΩ resistor are in parallel across a battery. Which carries more current?</legend>
 <img class="figure" src="../assets/figures/u02-question-4.svg" alt="Two parallel branches, 3 kΩ and 6 kΩ, are connected across the same battery." loading="lazy"><label class="choice">
@@ -373,7 +373,7 @@ entering the node.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>The 3 kΩ resistor</b> Both see the same voltage. Dividing by half the resistance gives twice the current.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 11 <b>Question 2</b></span>
+<span>Slide 5 of 11 <b>Current in unequal parallel resistors</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-node">Next</a></nav></article>
 <article id="slide-node" tabindex="-1" data-stage="prelecture" data-title="Nodal analysis with KCL">
@@ -609,8 +609,8 @@ follows the controlling branch.
 <button class="seek" type="button" aria-label="Seek to 1:04, Keep the control law">1:04</button>
 <div><strong>Keep the control law</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mfrac><mrow><mn>27</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mrow><mn>4</mn></mfrac><mo>=</mo><mn>6.75</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=\frac{27\,\mathrm{V}}{4}=6.75\,\mathrm{V}</annotation></semantics></math></span></div>
 <p>Collecting the four copies of v gives us v equals twenty seven volts divided by four, or six point seven five volts. If we add another independent supply, we&#39;ll be able to consider those supplies one at a time. We must keep the diamond in both calculations, because its current always follows the controlling branch.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Dependent current after a source change">
+<h2><span>Dependent current after a source change</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-probe">A dependent source supplies a current <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mn>2</mn><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_s=2i_x</annotation></semantics></math></span>. You switch off one independent supply, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>x</mi></msub></mrow><annotation encoding="application/x-tex">i_x</annotation></semantics></math></span> changes from 2 mA to −1 mA. What is the new value of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">i_s</annotation></semantics></math></span>?</legend>
 <label class="choice">
@@ -641,7 +641,7 @@ follows the controlling branch.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>−2 mA</b> The control law still holds. Twice −1 mA gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>i</mi><mi>s</mi></msub><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i_s=-2</annotation></semantics></math></span> mA. The controlled current has reversed.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 11 <b>Question 3</b></span>
+<span>Slide 8 of 11 <b>Dependent current after a source change</b></span>
 <a class="prev" href="#slide-control">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Superposition of currents">
@@ -873,11 +873,11 @@ with the voltage source.
 <button class="seek" type="button" aria-label="Seek to 1:14, The same terminal voltage">1:14</button>
 <div><strong>The same terminal voltage</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo>=</mo><mn>6</mn><mtext> </mtext><mi mathvariant="normal">V</mi><mo>−</mo><mi>i</mi><mo stretchy="false">(</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">k</mi><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v=6\,\mathrm{V}-i(3\,\mathrm{k}\Omega)</annotation></semantics></math></span></div>
 <p>Put a three kilohm resistor in series with the six volt source, with the positive terminal on top. For any load current i, the terminal voltage equals six volts minus i times three kilohms. With one milliamp flowing out, we again get three volts. With no current we get six. That&#39;s a source transformation. We keep the same resistance and move it from parallel with the current source to series with the voltage source.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="From a drawing to an equation">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Node equations for parallel branches">
+<h2><span>Node equations for parallel branches</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-recap.mp4" poster="../assets/boards/u02-recap-start.webp" aria-label="From a drawing to an equation"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u02-recap.mp4" poster="../assets/boards/u02-recap-start.webp" aria-label="Node equations for parallel branches"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.960 --&gt; 00:00:02.720
@@ -931,9 +931,9 @@ and only then square the result
 and multiply by the resistance.
 </template>
 </div>
-<img class="board" src="../assets/boards/u02-recap-end.webp" width="960" height="720" alt="From a drawing to an equation" loading="lazy">
+<img class="board" src="../assets/boards/u02-recap-end.webp" width="960" height="720" alt="Node equations for parallel branches" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 11 <b>Summary</b></span>
+<span>Slide 11 of 11 <b>Node equations for parallel branches</b></span>
 <a class="prev" href="#slide-transform">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1443,7 +1443,8 @@ opposite to the clockwise arrow.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u03.html">Unit 3</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Tracing the nodes">
-<h2><span>Tracing the nodes</span></h2>
+<p>Last time we saw that all the current entering a junction must leave it. Today we&#39;ll find out how that current divides. Imagine two different resistors wired in parallel. What determines how much goes each way? We&#39;ll start by finding the voltage the two branches share.</p>
+<p>Once we know that voltage, Ohm&#39;s law gives us both currents. We&#39;ll balance the currents at a node, first with a single source and then with a source that depends on a branch current. First we need to identify the nodes. Which points can we reach by following just a wire?</p><h2><span>Tracing the nodes</span></h2>
 <p>Trace each continuous wire as one node. Parallel elements share both endpoint nodes. Series elements share the same current because their common node has no third branch.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>R</mi><mn>1</mn></msub><mo>∥</mo><msub><mi>R</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>R</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo>+</mo><msub><mi>R</mi><mn>2</mn></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle R_1\parallel R_2=\frac{R_1 R_2}{R_1+R_2}</annotation></semantics></math></span></div>
 <p class="example">A 3 kΩ resistor and a 6 kΩ resistor share both endpoints, so they reduce to 2 kΩ. Put a 1 kΩ resistor in their common feed and the source sees 3 kΩ.</p>
@@ -1481,17 +1482,17 @@ opposite to the clockwise arrow.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-start-start.webp" alt=""></span><b>Current paths at a junction</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-overview-start.webp" alt=""></span><b>Nodes and parallel resistors</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Current through a bypassed resistor</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-start.webp" alt=""></span><b>Current division</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Current in unequal parallel resistors</b></a>
 <a href="#slide-node"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-node-start.webp" alt=""></span><b>Nodal analysis with KCL</b></a>
 <a href="#slide-control"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-control-start.webp" alt=""></span><b>Dependent current sources</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Dependent current after a source change</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-summary-start.webp" alt=""></span><b>Superposition of currents</b></a>
 <a href="#slide-transform"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-transform-start.webp" alt=""></span><b>Source transformations</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u02-recap-start.webp" alt=""></span><b>Node equations for parallel branches</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Branch current</b></a>

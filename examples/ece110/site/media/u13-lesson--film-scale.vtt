@@ -1,0 +1,107 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.305
+A chip contains many switching loads.
+
+00:00:03.305 --> 00:00:08.365
+Suppose a typical load charges
+once every four clock periods.
+
+00:00:08.365 --> 00:00:11.452
+Its activity factor is one quarter,
+
+00:00:11.452 --> 00:00:14.116
+counting rises per clock period.
+
+00:00:16.258 --> 00:00:19.668
+At a clock frequency of two gigahertz,
+
+00:00:19.668 --> 00:00:22.383
+each load averages half a billion
+
+00:00:22.383 --> 00:00:25.099
+charges per second. Multiply by
+
+00:00:25.099 --> 00:00:27.767
+the number of identical loads,
+
+00:00:27.767 --> 00:00:30.316
+n, for the total rate.
+
+00:00:32.359 --> 00:00:36.707
+Multiply that rate by
+the energy per charge cycle.
+
+00:00:36.707 --> 00:00:38.259
+Dynamic power equals
+
+00:00:38.259 --> 00:00:41.218
+n times activity times frequency times
+
+00:00:41.218 --> 00:00:44.421
+capacitance times
+supply voltage squared.
+
+00:00:44.421 --> 00:00:46.939
+Joules per second are watts.
+
+00:00:49.031 --> 00:00:50.809
+Suppose the same chip
+
+00:00:50.809 --> 00:00:52.879
+doubles its frequency while
+
+00:00:52.879 --> 00:00:56.385
+the voltage falls
+to three quarters of its
+
+00:00:56.385 --> 00:00:59.376
+old value. Keep activity fixed.
+
+00:00:59.376 --> 00:01:08.035
+Does switching power rise or fall?
+
+00:01:08.155 --> 00:01:10.969
+Divide the two power expressions.
+
+00:01:10.969 --> 00:01:14.770
+Load count, activity
+and capacitance cancel.
+
+00:01:14.770 --> 00:01:17.535
+The frequency ratio enters once.
+
+00:01:17.535 --> 00:01:20.494
+The voltage ratio enters twice because
+
+00:01:20.494 --> 00:01:23.997
+both charge and energy
+per coulomb change.
+
+00:01:26.139 --> 00:01:29.371
+Twice the square
+of three quarters gives
+
+00:01:29.371 --> 00:01:32.508
+nine eighths. Dynamic power rises by
+
+00:01:32.508 --> 00:01:34.980
+twelve and a half percent,
+
+00:01:34.980 --> 00:01:39.197
+even though each individual
+charge takes less energy.
+
+00:01:41.338 --> 00:01:45.058
+This comparison assumes
+full swings and successful
+
+00:01:45.058 --> 00:01:47.726
+operation at the faster clock.
+
+00:01:47.726 --> 00:01:50.684
+Leakage and brief current through both
+
+00:01:50.684 --> 00:01:53.993
+devices can add to actual chip power.
+

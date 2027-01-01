@@ -1,0 +1,102 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.221
+Back at the indicator,
+
+00:00:02.221 --> 00:00:05.972
+suppose the target
+current is five milliamps.
+
+00:00:05.972 --> 00:00:10.252
+With a five volt supply
+and a two volt diode,
+
+00:00:10.252 --> 00:00:18.735
+what resistance sets that current?
+
+00:00:18.855 --> 00:00:21.943
+The resistor must drop three volts.
+
+00:00:21.943 --> 00:00:26.339
+Divide by five thousandths
+of an ampere. That gives
+
+00:00:26.339 --> 00:00:30.069
+six hundred ohms,
+twice our first resistance.
+
+00:00:32.505 --> 00:00:36.061
+Multiply each drop by
+the shared current.
+
+00:00:36.061 --> 00:00:37.467
+The diode absorbs
+
+00:00:37.467 --> 00:00:39.909
+ten milliwatts and the resistor
+
+00:00:39.909 --> 00:00:42.771
+fifteen. Together they account for
+
+00:00:42.771 --> 00:00:45.953
+the full twenty five
+milliwatts delivered.
+
+00:00:48.340 --> 00:00:52.268
+A motor needs a different
+kind of protection.
+
+00:00:52.268 --> 00:00:56.019
+Current in its winding
+cannot stop instantly.
+
+00:00:56.019 --> 00:00:58.636
+What happens to that current if
+
+00:00:58.636 --> 00:01:07.246
+the switch below the motor opens?
+
+00:01:07.366 --> 00:01:11.762
+Without a return path
+the switch voltage can spike.
+
+00:01:11.762 --> 00:01:14.234
+Put a diode across the motor
+
+00:01:14.234 --> 00:01:17.126
+with its cathode at the supply.
+
+00:01:17.126 --> 00:01:20.532
+With the switch closed
+the diode blocks.
+
+00:01:22.774 --> 00:01:24.406
+Open the switch.
+
+00:01:24.406 --> 00:01:27.543
+Current still runs down the winding.
+
+00:01:27.543 --> 00:01:31.762
+It raises the lower terminal
+until the diode conducts
+
+00:01:31.762 --> 00:01:34.654
+back up to the supply terminal.
+
+00:01:34.654 --> 00:01:36.830
+Now there is a loop.
+
+00:01:38.974 --> 00:01:40.429
+That flyback diode
+
+00:01:40.429 --> 00:01:44.649
+limits the switch voltage
+while the current decays.
+
+00:01:44.649 --> 00:01:46.848
+Like our signal clipper,
+
+00:01:46.848 --> 00:01:51.270
+it sets a limit one forward
+drop above the reference.
+

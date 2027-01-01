@@ -1,0 +1,828 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "A rank-one map and its singular directions",
+      "scene": {
+        "alt": "A rank-one map and its singular directions.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A(x,y)=(3x+3y,4x+4y)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A(1,-1)\\phantom{=0}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A(1,-1)=0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1\\phantom{=(1,1)/\\sqrt2,\\quad e_2=(1,-1)/\\sqrt2}",
+            "size": 47
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1=(1\\phantom{,1)/\\sqrt2,\\quad e_2=(1,-1)/\\sqrt2}",
+            "size": 47
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_1=(1,1)/\\sqrt2,\\quad e_2=(1,-1)/\\sqrt2",
+            "size": 47
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Ae_1\\phantom{=\\sqrt2(3,4)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Ae_1=\\sqrt2(3,4)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "s_1\\phantom{=5\\sqrt2,\\quad f_1=(3,4)/5}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "s_1=5\\sqrt2\\phantom{,\\quad f_1=(3,4)/5}",
+            "size": 50
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "s_1=5\\sqrt2,\\quad f_1=(3,4)/5",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A^*A\\phantom{=\\begin{pmatrix}25&25\\\\25&25\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A^*A=\\begin{pmatrix}25&25\\\\25&25\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "s(A)\\phantom{=(\\sqrt{50},0)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "s(A)=(\\sqrt{50},0)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Av\\phantom{=5\\sqrt2\\,\\langle v,e_1\\rangle f_1}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Av=5\\sqrt2\\,\\langle v,e_1\\rangle f_1",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(2,0)\\phantom{=10(3,4)/5=(6,8)}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(2,0)=10(3,4)/5\\phantom{=(6,8)}",
+            "size": 50
+          },
+          "eq-9-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(2,0)=10(3,4)/5=(6,8)",
+            "size": 50
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(3,4)\\phantom{=7(3,4),\\quad 7^2\\ne50}",
+            "size": 50
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(3\\phantom{,4)=7(3,4),\\quad 7^2\\ne50}",
+            "size": 50
+          },
+          "eq-10-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(3,4)=7(3,4),\\quad 7^2\\ne50",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A rank-one map and its singular directions",
+          "say": "A device returns three times the sum of two inputs in its first channel and four times that same sum in its second. What information gets lost?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Every difference direction disappears. Inputs that differ by a multiple of one, negative one produce identical readings. This accounts for one zero singular value.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The surviving unit input direction is perpendicular to that kernel. Take one, one divided by square root of two. The two unit directions form an orthonormal basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Apply the matrix to the first direction. We get square root of two times the vector three, four. What is the length of that image?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "The output direction three, four has length five before scaling. Thus the positive singular value is five times square root of two. Divide the output by this stretch.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Check with the adjoint product. The two columns of the original matrix coincide. Every entry of the product is their squared length, twenty five.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Acting on the sum direction gives fifty times that direction. Acting on the difference gives zero. Taking square roots confirms the entire list.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The reduced decomposition needs only one term. Take the first input coordinate in our new basis, multiply by the stretch, then place it along the output direction.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "Try the original input two, zero. Its coefficient along the sum direction is square root of two. Scaling gives ten, and the final output is six, eight.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -324
+                ],
+                "eq-8-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-9-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "label": "Step 10",
+          "say": "Finally, the original matrix sends three, four to seven times itself. Seven differs from five times square root of two. A nonnormal map can separate eigenvalues from stretches.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-8-2": [
+                  0,
+                  -324
+                ],
+                "eq-9-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-10-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "Input directions for a rectangular map",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Let \\(A(x,y,z)=(x-y,2z)\\). Which input direction has zero stretch?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((1,-1,0)\\)",
+                "b": "\\((1,1,0)\\)",
+                "c": "\\((0,0,1)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Inspect the sign between the first two coordinates.",
+                "c": "Which input controls the second output?"
+              }
+            }
+          ],
+          "hint": "Set both output coordinates equal to zero.",
+          "solution": "The kernel equations are \\(x=y\\) and \\(z=0\\). Thus the kernel is spanned by \\((1,1,0)\\).",
+          "review": [
+            {
+              "target": "u09/film-singular/step-5",
+              "label": "Singular values, rank and rectangular maps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "The adjoint product on the difference direction",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "For \\(A(x,y,z)=(x-y,2z)\\), let \\(v=(1,-1,0)/\\sqrt2\\). Find \\(A^*Av\\).",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2v\\)",
+                "b": "\\(\\sqrt2 v\\)",
+                "c": "\\(4v\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "The singular value and the eigenvalue of the adjoint product differ by a square.",
+                "c": "Which direction is scaled by two under the original map?"
+              }
+            }
+          ],
+          "hint": "Apply \\(A\\) and then its transpose. Keep the resulting vector in the input space.",
+          "solution": "\\(Av=(\\sqrt2,0)\\). The adjoint sends \\((a,b)\\) to \\((a,-a,2b)\\), so \\(A^*Av=(\\sqrt2,-\\sqrt2,0)=2v\\).",
+          "review": [
+            {
+              "target": "u09/film-svd/step-2",
+              "label": "Singular value decomposition in two orthonormal bases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Ordering the active directions",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "For \\(A(x,y,z)=(x-y,2z)\\) the adjoint product has eigenvalues \\(2,0,4\\). Which list gives the singular values?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((4,2,0)\\)",
+                "b": "\\((2,\\sqrt2)\\)",
+                "c": "\\((2,\\sqrt2,0)\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Convert the squared stretches into lengths.",
+                "b": "How many dimensions are in the domain, including the kernel?"
+              }
+            }
+          ],
+          "hint": "Use the convention in the notes. Count input coordinates and take the relevant square roots.",
+          "solution": "The list contains three entries. Taking the nonnegative square roots and sorting gives \\((2,\\sqrt2,0)\\).",
+          "review": [
+            {
+              "target": "u09/film-singular/step-3",
+              "label": "Singular values, rank and rectangular maps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "Reconstructing the first output direction",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "For \\(A(x,y,z)=(x-y,2z)\\), choose \\(e_1=(0,0,1)\\) as the input direction of largest stretch. Which output vector pairs with \\(e_1\\) in the reduced SVD?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((0,2)\\)",
+                "b": "\\((0,1)\\)",
+                "c": "\\((1,0)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "The stretch appears separately in the decomposition. What is the norm of your direction?",
+                "c": "Which output receives the third input coordinate?"
+              }
+            }
+          ],
+          "hint": "Calculate the image, then impose the normalization of an output direction.",
+          "solution": "\\(Ae_1=(0,2)\\) and \\(s_1=2\\). Thus \\(f_1=Ae_1/s_1=(0,1)\\). The second active term acts along the first coordinate axis.",
+          "review": [
+            {
+              "target": "u09/film-svd/step-3",
+              "label": "Singular value decomposition in two orthonormal bases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "Zeros in the singular value list",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "On the standard real spaces take \\(B:\\mathbb R^2\\to\\mathbb R^3\\) with \\(B(x,y)=(3x,0,2y)\\). Count every square root from the adjoint product, including zero. How many zeros occur in the singular value list of \\(B^*\\)? Write both full lists in decreasing order and explain the difference.",
+          "fields": [
+            {
+              "type": "number",
+              "key": 1,
+              "abs": 0.0001,
+              "rel": 0,
+              "id": "result",
+              "label": "Number of zeros for the adjoint",
+              "feedback": "Check the dimension of the input space for the adjoint. Which product acts on that space?"
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Both lists and explanation",
+              "rubric": "Use the product acting on the correct domain for each list. Check the lengths before taking square roots and sorting."
+            }
+          ],
+          "hint": "Compute \\(B^*B\\) and \\(BB^*\\) on the coordinate axes. A direction killed by the map contributes a zero.",
+          "review": [
+            {
+              "target": "u09/film-singular/step-3",
+              "label": "Singular values and the domain"
+            }
+          ],
+          "solution": "\\(B^*(a,b,c)=(3a,2c)\\). Thus \\(B^*B\\) has diagonal \\(9,4\\), giving \\((3,2)\\) for \\(B\\). The diagonal of \\(BB^*\\) is \\(9,0,4\\), giving \\((3,2,0)\\) for \\(B^*\\). The middle input axis of \\(B^*\\) is its one-dimensional kernel."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Time-average and RMS power",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A shorter pulse at higher voltage",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 4 V pulse fills half of each cycle, with zero volts between pulses. Increase the pulse height to 8 V. What on fraction preserves the average power in the same resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "New on fraction",
+              "choices": {
+                "a": "One quarter",
+                "b": "One eighth",
+                "c": "One half"
+              },
+              "feedback": "Is the on power proportional to pulse height or its square?",
+              "key": "b"
+            }
+          ],
+          "solution": "The old mean square is 16/2 = 8 V². At 8 V the on level squares to 64 V². The needed fraction is 8/64 = 1/8.",
+          "hint": "Match the two mean squares.",
+          "review": [
+            {
+              "target": "u05-lesson/model/rule",
+              "label": "Heating from a pulsed voltage"
+            }
+          ],
+          "note": "What happens to the instantaneous power when the voltage doubles?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A changed return interval",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "An actuator takes \\(4\\,\\mathrm W\\) for \\(1\\,\\mathrm s\\), then returns \\(2\\,\\mathrm W\\) for \\(2\\,\\mathrm s\\). Lengthen only the return interval to \\(3\\,\\mathrm s\\). What is the new average absorbed power?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(+0.5\\,\\mathrm W\\)",
+                "b": "\\(-0.5\\,\\mathrm W\\)",
+                "c": "\\(-2\\,\\mathrm W\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which interval transfers more energy?",
+                "c": "Does this number describe joules per cycle or joules per second?"
+              }
+            }
+          ],
+          "hint": "Take positive energy in and negative energy out. Use the new period.",
+          "solution": "The net energy is \\(4-6=-2\\,\\mathrm J\\) per \\(4\\,\\mathrm s\\). Negative average absorption means net delivery.",
+          "review": [
+            {
+              "target": "u05-lesson/film-ramps/step-6",
+              "label": "Signed area under a power ramp"
+            }
+          ],
+          "note": "Explain how the unequal durations change the sign."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A shorter voltage pulse",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A fixed resistor originally sees \\(+6\\,\\mathrm V\\) continuously. It now sees \\(+12\\,\\mathrm V\\) for one quarter of the time and zero otherwise. Compare average heating.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Unchanged",
+                "b": "Half as much",
+                "c": "Twice as much"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does heating scale with voltage or with its square?",
+                "c": "Use both the new power when on and the fraction of time on."
+              }
+            }
+          ],
+          "hint": "Compare the mean squares of the voltages.",
+          "solution": "Instantaneous heating quadruples during the pulse, but the duration falls to a quarter. Both waveforms give \\(\\overline{v^2}=36\\,\\mathrm V^2\\).",
+          "review": [
+            {
+              "target": "u05-lesson/film-rms/step-6",
+              "label": "RMS voltage and resistor heating"
+            }
+          ],
+          "note": "Explain the roles of the pulse height and duration."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A reversed measurement",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Current enters the upper end of a resistor. Reverse only the voltage probes, keeping the current reference unchanged. What happens to the resistor’s physical dissipation?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It changes sign.",
+                "b": "It becomes zero.",
+                "c": "It stays positive and unchanged."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Did the actual current change?",
+                "b": "Does reversing the probes disconnect the resistor?"
+              }
+            }
+          ],
+          "hint": "Which terminal does the current enter after reversing the voltage reference?",
+          "solution": "The measured voltage reverses. The rule for absorbed power changes from \\(vi\\) to \\(-vi\\) or vice versa. The resistor still dissipates \\(i^2R\\).",
+          "review": [
+            {
+              "target": "u05-lesson/film-polarity/step-4",
+              "label": "Reference polarity and power in one branch"
+            }
+          ],
+          "note": "State which sign in the power formula compensates for the changed reading."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

@@ -1,0 +1,151 @@
+{
+  "title": "Charge, current and resistor connections",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Series connection",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "Wire 2 kΩ and 3 kΩ end to end across 10 V. Nothing else connects to their junction. Which carries more charge during the same second?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "More charge",
+              "choices": {
+                "a": "The 2 kΩ resistor",
+                "b": "The 3 kΩ resistor",
+                "c": "Both carry the same amount"
+              },
+              "feedback": "The two resistors now share just one endpoint. How many paths leave their junction?",
+              "key": "c"
+            }
+          ],
+          "solution": "The only current entering the junction must also leave it. Series resistances add because their voltage drops add at the same current. Both carry 10/(2 + 3) = 2 mA, or 2 mC each second.",
+          "hint": "Imagine a difference between the incoming and outgoing currents. Where would the excess charge go?",
+          "review": [
+            {
+              "target": "u01-lesson/model/rule",
+              "label": "Charge at a branch point"
+            }
+          ],
+          "note": "Which quantity must stay constant along a single path?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Width and peak current",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A triangular pulse starts at zero, reaches \\(6\\,\\mathrm{mA}\\) and falls to zero over a total of \\(4\\,\\mathrm{ms}\\). The next pulse has twice the peak and half the total duration, still triangular. Compare net charges.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The second is smaller.",
+                "b": "The two are equal.",
+                "c": "The second is larger."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which change increases the area?",
+                "c": "How long does the increased current last?"
+              }
+            }
+          ],
+          "hint": "Label the base and perpendicular height, even if the peak is off center.",
+          "solution": "The first charge is \\(\\tfrac12(4)(6)=12\\,\\mu\\mathrm C\\). The second is \\(\\tfrac12(2)(12)=12\\,\\mu\\mathrm C\\). Halving the width exactly cancels doubling the height.",
+          "review": [
+            {
+              "target": "u01-lesson/film-ramp/step-4",
+              "label": "Charge from a sloping current trace"
+            }
+          ],
+          "note": "Explain how the horizontal and vertical scales enter the charge."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A wire moved to another node",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "\\(P\\) runs from A to X and \\(Q\\) from X to B. A third resistor \\(T\\) initially runs from X to B. Move only its X lead to A. There are no other connections at X. How are \\(P\\) and \\(Q\\) related now?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Parallel",
+                "b": "Neither",
+                "c": "Series"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Check both endpoints of P against both endpoints of Q.",
+                "b": "Is there a third way out at the junction now?"
+              }
+            }
+          ],
+          "hint": "Write the names of the components touching X after the move.",
+          "solution": "Only \\(P\\) and \\(Q\\) touch X, so the current through one must pass through the other. \\(T\\) now parallels the series group, not either individual element.",
+          "review": [
+            {
+              "target": "u01-lesson/film-path/step-3",
+              "label": "Series elements and the shared current"
+            }
+          ],
+          "note": "Name the node where current could split before the move and explain what changed."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "An open branch in a mixed network",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A battery feeds resistor P and then two parallel branches Q and T. All three have finite positive resistance. T fails open. The battery maintains a nonzero voltage. Which resistors still carry current?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "P and Q",
+                "b": "Q alone",
+                "c": "None"
+              },
+              "key": "a",
+              "errors": {
+                "b": "How does the current get from the battery to Q?",
+                "c": "Can you get back to the battery without passing through T?"
+              }
+            }
+          ],
+          "hint": "Draw a gap only where T was. Trace a round trip from the battery.",
+          "solution": "The route through P and Q returns to the battery without crossing the gap. With the other branch open the same current goes through P and Q.",
+          "review": [
+            {
+              "target": "u01-lesson/film-branches/step-4",
+              "label": "Parallel branches and endpoint pairs"
+            }
+          ],
+          "note": "Trace the surviving route, or identify the break that interrupts every route."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

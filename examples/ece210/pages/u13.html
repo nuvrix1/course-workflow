@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Laplace transforms and stability</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="When the Fourier integral fails">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Exponential weighting in the Laplace transform">
+<p class="goal">Use the region of convergence to decide whether an impulse response is stable.</p><h2><span>Exponential weighting in the Laplace transform</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-start.mp4" poster="../assets/boards/u13-start-start.webp" aria-label="When the Fourier integral fails"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-start.mp4" poster="../assets/boards/u13-start-start.webp" aria-label="Exponential weighting in the Laplace transform"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:02.985
@@ -91,9 +91,9 @@ It also helps us decide
 whether a system is stable.
 </template>
 </div>
-<img class="board" src="../assets/boards/u13-start-end.webp" width="960" height="720" alt="When the Fourier integral fails" loading="lazy">
+<img class="board" src="../assets/boards/u13-start-end.webp" width="960" height="720" alt="Exponential weighting in the Laplace transform" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 11 <b>Overview</b></span>
+<span>Slide 1 of 11 <b>Exponential weighting in the Laplace transform</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -211,8 +211,8 @@ increasingly negative?
 <button class="seek" type="button" aria-label="Seek to 1:10, A signal extending into the past">1:10</button>
 <div><strong>A signal extending into the past</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Check the tail as </mtext><mi>t</mi><mo>→</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Check the tail as }t\to-\infty</annotation></semantics></math></span></div>
 <p>For a left-sided signal, the tail extends into the past. Now we check for decay as t approaches negative infinity. With t negative, what sign must the coefficient of t have to make the exponent increasingly negative?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Convergence for a left-sided exponential">
+<h2><span>Convergence for a left-sided exponential</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-2">For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t&lt;0</annotation></semantics></math></span>, a left-sided signal is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mn>3</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{3t}</annotation></semantics></math></span>. The Laplace weighting gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mi>σ</mi><mo stretchy="false">)</mo><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{(3-\sigma)t}</annotation></semantics></math></span>. Which values of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi></mrow><annotation encoding="application/x-tex">\sigma</annotation></semantics></math></span> make this decay as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">t\to-\infty</annotation></semantics></math></span>?</legend>
 <img class="figure" src="../assets/figures/u13-question-2.svg" alt="The original signal rises toward 1 as time approaches zero from the left. The arrow points in the opposite direction, toward the distant past." loading="lazy"><label class="choice">
@@ -243,7 +243,7 @@ increasingly negative?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>&lt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\sigma&lt;3</annotation></semantics></math></span></b> With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>−</mo><mi>σ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">3-\sigma&gt;0</annotation></semantics></math></span>, the exponent becomes increasingly negative as time goes into the past.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 11 <b>Question 1</b></span>
+<span>Slide 3 of 11 <b>Convergence for a left-sided exponential</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="One pole, two impulse responses">
@@ -385,8 +385,8 @@ answers because the regions differed.
 <button class="seek" type="button" aria-label="Seek to 1:38, Checking the magnitude">1:38</button>
 <div><strong>Checking the magnitude</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi><mo>=</mo><mi mathvariant="normal">∞</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \int_{-\infty}^\infty |h(t)|\,\mathrm{d}t=\infty</annotation></semantics></math></span></div>
 <p>As we move into the past, the magnitude grows without bound. So the integral from minus infinity to infinity of the absolute value of h of t, d t, is infinite. That confirms the system is unstable. The same pole gave us two different answers because the regions differed.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Stable region for a single pole">
+<h2><span>Stable region for a single pole</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-4">A system has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">H(s)=1/(s+2)</annotation></semantics></math></span>. Which region of convergence gives a stable system?</legend>
 <img class="figure" src="../assets/figures/u13-question-4.svg" alt="Complex s plane with the pole at −2 on the real axis." loading="lazy"><label class="choice">
@@ -414,7 +414,7 @@ answers because the regions differed.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Re</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{Re}(s)&gt;-2</annotation></semantics></math></span></b> The entire imaginary axis lies to the right of −2. The corresponding impulse response decays for positive time.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 11 <b>Question 2</b></span>
+<span>Slide 5 of 11 <b>Stable region for a single pole</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-stable">Next</a></nav></article>
 <article id="slide-stable" tabindex="-1" data-stage="prelecture" data-title="BIBO stability test">
@@ -510,8 +510,8 @@ knowing the shape of the input.
 <button class="seek" type="button" aria-label="Seek to 0:46, Bound the convolution">0:46</button>
 <div><strong>Bound the convolution</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>6</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |x(t)|\leq6</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>6</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mn>3</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |y(t)|\leq6\times\frac12=3</annotation></semantics></math></span></div>
 <p>Suppose the absolute value of the input never exceeds six. In the convolution, every piece of the impulse response gets multiplied by at most six in magnitude. So the absolute value of the output is at most six times one half, or three. We can guarantee that bound without knowing the shape of the input.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Output bound from the impulse response">
+<h2><span>Output bound from the impulse response</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-probe">For an LTI system the integral of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|h(t)|</annotation></semantics></math></span> over all time is 2. Every input value has magnitude at most 3. Which bound on the magnitude of the output is guaranteed by these facts alone?</legend>
 <label class="choice">
@@ -542,7 +542,7 @@ knowing the shape of the input.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>At most 6</b> Bounding the magnitude of the integrand gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>3</mn><mo>∫</mo><mi mathvariant="normal">∣</mi><mi>h</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi>d</mi><mi>τ</mi><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">|y(t)|\le 3\int|h(\tau)|d\tau=6</annotation></semantics></math></span>. An impulse response of one sign with a constant input can reach this bound.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 7 of 11 <b>Question 3</b></span>
+<span>Slide 7 of 11 <b>Output bound from the impulse response</b></span>
 <a class="prev" href="#slide-stable">Prev</a>
 <a class="next" href="#slide-cancel">Next</a></nav></article>
 <article id="slide-cancel" tabindex="-1" data-stage="prelecture" data-title="Pole-zero cancellation and stability">
@@ -905,11 +905,11 @@ that exponential factor.
 <button class="seek" type="button" aria-label="Seek to 0:51, Check the upper limit">0:51</button>
 <div><strong>Check the upper limit</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi></mrow><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \mathrm{Re}(s)&gt;0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>X</mi><mo>+</mo></msub><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>s</mi></mrow></msup><mi>s</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X_+(s)=\frac{e^{-2s}}{s}</annotation></semantics></math></span></div>
 <p>To make the exponential die away at infinity, we need the real part of s to be greater than zero. The antiderivative is negative e to the minus s t divided by s. Subtract its value at two from zero. So X plus of s equals e to the minus two s divided by s. The delay gives us that exponential factor.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Which transform are we using?">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Stability and the Fourier axis">
+<h2><span>Stability and the Fourier axis</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-recap.mp4" poster="../assets/boards/u13-recap-start.webp" aria-label="Which transform are we using?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u13-recap.mp4" poster="../assets/boards/u13-recap-start.webp" aria-label="Stability and the Fourier axis"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.120 --&gt; 00:00:03.600
@@ -969,9 +969,9 @@ integral instead,
 beginning just before zero.
 </template>
 </div>
-<img class="board" src="../assets/boards/u13-recap-end.webp" width="960" height="720" alt="Which transform are we using?" loading="lazy">
+<img class="board" src="../assets/boards/u13-recap-end.webp" width="960" height="720" alt="Stability and the Fourier axis" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 11 <b>Summary</b></span>
+<span>Slide 11 of 11 <b>Stability and the Fourier axis</b></span>
 <a class="prev" href="#slide-sided">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1473,8 +1473,9 @@ comes before time zero.
 <span>Problem 1 of 1 <b>The positive-time side of a stable response</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u14.html">Unit 14</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
-<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Where does the transform converge?">
-<h2><span>Where does the transform converge?</span></h2>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Region of convergence">
+<p>Today we&#39;ll see how the Laplace transform can describe a response that grows with time. We&#39;ve been taking the Fourier transform of the impulse response. For a signal that grows exponentially, the ordinary Fourier integral fails to converge. Could we weight the signal so the tail dies away?</p>
+<p>We&#39;ll multiply by a decaying exponential before we integrate. Which weights make the integral converge? The answer gives us the region of convergence. We&#39;ll use that region to tell whether a signal extends into the future or the past, and to test a system for stability.</p><h2><span>Region of convergence</span></h2>
 <p>Write s = σ + jω in the bilateral Laplace integral. The factor e^(−σt) weights the two tails of x(t) in opposite directions. The Fourier factor rotates without changing magnitude. Look for every σ that makes the weighted tails absolutely integrable.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>s</mi><mi>t</mi></mrow></msup><mtext> </mtext><mi mathvariant="normal">d</mi><mi>t</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(s)=\int_{-\infty}^\infty x(t)e^{-st}\,\mathrm{d}t</annotation></semantics></math></span></div>
 <p class="example">For x(t) = e^(−2t)u(t), convergence of the positive-time tail requires σ &gt; −2. In that half-plane X(s) = 1/(s+2).</p>
@@ -1512,17 +1513,17 @@ comes before time zero.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-start-start.webp" alt=""></span><b>Exponential weighting in the Laplace transform</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-overview-start.webp" alt=""></span><b>Region of convergence (ROC)</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Convergence for a left-sided exponential</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-start.webp" alt=""></span><b>One pole, two impulse responses</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Stable region for a single pole</b></a>
 <a href="#slide-stable"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-stable-start.webp" alt=""></span><b>BIBO stability test</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Output bound from the impulse response</b></a>
 <a href="#slide-cancel"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-cancel-start.webp" alt=""></span><b>Pole-zero cancellation and stability</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-summary-start.webp" alt=""></span><b>Causality, stability and the ROC</b></a>
 <a href="#slide-sided"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-sided-start.webp" alt=""></span><b>One-sided Laplace transform</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u13-recap-start.webp" alt=""></span><b>Stability and the Fourier axis</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Choosing a stable region</b></a>

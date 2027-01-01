@@ -1,0 +1,153 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-spectral",
+      "title": "Turning a normal triangular matrix into a diagonal one",
+      "body": [
+        "On a finite-dimensional complex inner product space, an operator has an orthonormal eigenbasis exactly when it is normal."
+      ],
+      "parts": [
+        {
+          "id": "proof-spectral",
+          "prompt": "Take an upper triangular matrix \\(A\\) in an orthonormal basis. For a normal matrix, which two lengths must agree?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The first column and the first row",
+                "b": "The first and second columns"
+              },
+              "key": "a",
+              "errors": {
+                "b": "A diagonal matrix with diagonal entries \\(2,3\\) is normal. Its two columns have different lengths."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u09/film-spectral/step-2",
+              "label": "The spectral theorem over the two fields"
+            }
+          ],
+          "solution": "Compare \\(\\|Ae_1\\|\\) with \\(\\|A^*e_1\\|\\). Conjugation preserves the magnitudes of entries.\n\nIf an orthonormal eigenbasis exists, the matrix is diagonal and commutes with its conjugate transpose. Thus \\(T\\) is normal.\n\nConversely, start with an upper triangular basis over \\(\\mathbb C\\). Gram–Schmidt preserves its invariant initial spans, so the new matrix \\(A\\) is still upper triangular and the basis is orthonormal.\n\nNormality gives \\(\\|Ae_1\\|^2=\\|A^*e_1\\|^2\\). The left side is \\(|a_{11}|^2\\) and the right side is \\(\\sum_j|a_{1j}|^2\\). Consequently all entries to the right of \\(a_{11}\\) vanish.\n\nThis leaves a one-dimensional block and a smaller normal upper triangular block. Repeat on the smaller block until every entry above the diagonal has vanished.\n\nOver the reals, the quarter turn is normal and has no real eigenvector. The step that fails is the initial triangularization over the chosen field."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-positive",
+      "title": "Uniqueness of a positive square root",
+      "body": [
+        "On a finite-dimensional real or complex inner product space, a positive operator \\(P\\) has exactly one positive square root."
+      ],
+      "parts": [
+        {
+          "id": "proof-positive",
+          "prompt": "Suppose \\(R\\) is positive and \\(R^2=P\\). If \\(Rv=sv\\) with \\(v\\ne0\\), which value of \\(s\\) is allowed when \\(Pv=9v\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Both \\(3\\) and \\(-3\\)",
+                "b": "\\(3\\) only"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Test the sign of \\(\\langle Rv,v\\rangle\\) on that eigenvector. Squaring discarded information that positivity restores."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u09/film-positive/step-5",
+              "label": "Positive operators and square roots"
+            }
+          ],
+          "solution": "An eigenvalue of a positive operator is real and nonnegative. This singles out one square root.\n\nUse the spectral theorem for \\(P\\). Each eigenvalue \\(\\lambda\\) is nonnegative. Define \\(Q\\) by multiplication by \\(\\sqrt\\lambda\\) on the entire eigenspace \\(E(\\lambda,P)\\).\n\nThe mutually perpendicular eigenspaces span the space. In an orthonormal eigenbasis, \\(Q\\) is diagonal with nonnegative real entries. Thus \\(Q\\) is positive and \\(Q^2=P\\).\n\nNow use an orthonormal eigenbasis of any positive square root \\(R\\). If \\(Rv=sv\\) there, then \\(s\\ge0\\) and \\(Pv=s^2v\\), so \\(Qv=\\sqrt{s^2}v=sv=Rv\\).\n\nThe maps agree on a basis and hence agree everywhere. Repeated eigenvalues of \\(P\\) cause no ambiguity because \\(Q\\) acts by one scalar on each entire eigenspace.\n\nWithout the positivity requirement, both \\(I\\) and \\(-I\\) square to \\(I\\) on any nonzero space. Even requiring the square root to be self-adjoint leaves both possibilities."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-svd",
+      "title": "Building orthonormal output directions in an SVD",
+      "body": [
+        "Let \\(T:V\\to W\\) be linear between finite-dimensional inner product spaces. Choose an orthonormal eigenbasis \\((e_j)\\) of \\(T^*T\\) with eigenvalues \\(s_j^2\\), \\(s_j\\ge0\\). The vectors \\(Te_j/s_j\\) for positive \\(s_j\\) form an orthonormal basis of the range."
+      ],
+      "parts": [
+        {
+          "id": "proof-svd",
+          "prompt": "When \\(s_j=0\\), why can you omit that term from the expansion of \\(Tv\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The vector \\(e_j\\) itself is zero.",
+                "b": "\\(\\|Te_j\\|^2=0\\), so \\(Te_j=0\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Each \\(e_j\\) is a unit vector. Which vector can have zero length after the map acts?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u09/film-svd/step-3",
+              "label": "Singular value decomposition in two orthonormal bases"
+            }
+          ],
+          "solution": "The adjoint identity converts the length into an expression involving \\(T^*T\\).\n\nThe operator \\(T^*T\\) is positive, so the indicated orthonormal basis exists. Compute \\(\\langle Te_j,Te_k\\rangle\\) \\(=\\langle e_j,T^*Te_k\\rangle\\) \\(=s_k^2\\langle e_j,e_k\\rangle\\).\n\nThe diagonal case gives \\(\\|Te_j\\|=s_j\\). For positive \\(s_j\\) put \\(f_j=Te_j/s_j\\). The off-diagonal case then gives orthogonality and each \\(f_j\\) has length one.\n\nExpand an arbitrary input in the \\(e_j\\) basis. Applying \\(T\\) yields \\(Tv=\\sum_{s_j>0}s_j\\langle v,e_j\\rangle f_j\\). Thus these output directions span the range, and each belongs to the range.\n\nThe output directions need not span the codomain. For \\(T(x,y)=(2x,0,0)\\), there is just one positive singular value. The range is a line in three-dimensional space."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-polar",
+      "title": "Completing the unitary factor in polar decomposition",
+      "body": [
+        "For an operator \\(T\\) on a finite-dimensional inner product space there exists a unitary \\(U\\) with \\(T=U\\sqrt{T^*T}\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-polar",
+          "prompt": "Set \\(P=\\sqrt{T^*T}\\) and use an orthonormal basis with \\(Pe_j=s_je_j\\). When \\(s_j=0\\), how does the identity \\(Te_j=UPe_j\\) constrain \\(Ue_j\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "It leaves the choice open, subject to unitarity.",
+                "b": "It forces \\(Ue_j=0\\)."
+              },
+              "key": "a",
+              "errors": {
+                "b": "A unitary map preserves the length of \\(e_j\\). It is \\(Pe_j\\) that vanishes."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u09/film-polar/step-6",
+              "label": "Eigenvalue magnitudes and polar decomposition"
+            }
+          ],
+          "solution": "Both sides are already zero. Choose the remaining images to complete an orthonormal basis.\n\nFor \\(s_j>0\\), prescribe \\(Ue_j=Te_j/s_j\\). The SVD calculation shows that these prescribed vectors are orthonormal.\n\nExtend the prescribed output list to an orthonormal basis of the same space. Match its new vectors to the remaining input basis vectors. The resulting linear map \\(U\\) takes an orthonormal basis to an orthonormal basis and is unitary.\n\nOn a positive direction, \\(UPe_j=s_jUe_j=Te_j\\). On a zero direction, \\(UPe_j=0=Te_j\\). Agreement on a basis gives \\(UP=T\\).\n\nIf \\(T\\) is invertible then \\(P\\) is invertible and \\(U=TP^{-1}\\) is forced. If \\(T(x,y)=(x,0)\\), both the identity and reflection in the horizontal axis work as \\(U\\)."
+        }
+      ]
+    }
+  ]
+}

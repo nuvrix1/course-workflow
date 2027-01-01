@@ -16,17 +16,21 @@ from courseflow.output import archive
 
 # Tree pins cover relative paths and SHA-256 hashes.
 EDITIONS = {
-    "examples/ece210/": "367e19f75def587c09214e8a32bc498f3c30b4a903562db737e56cfc3038ad75",
-    "examples/ece313/": "f76e091d0e23e69eea65e47194595fe26aac107b668cf9c8e582dde9b654631b",
+    "examples/ece110/": "0f32e77dd32ea8aec28960a0333e6d0dc17fcd2c3d9a348c5e03c094928211b1",
+    "examples/ece210/": "05c5af5503afdb81ac13f0a789ac1d00dd8205efff0d874f129ebb9b92193891",
+    "examples/ece313/": "e380fe1a1bca68724d32b9747de6bc6ef128a7c52f7b4081a8b625662dea0182",
+    "examples/math416/": "aa4aa8d0b5be80add14cf7b48cc6117966b7b6b855b003f22dd31e2f30e69b4e",
 }
 PINNED_TREES = {
     **EDITIONS,
     "docs/previews/": "26ace3f22cba92afa0c2b7c695d1ac6105472bef19ebbdf11346acb5cf62bf04",
 }
 PINNED_FILES = {
-    "pages/social-preview.png": "6f2ef6cfbf2700db59f61c06b85825e05be196e02eae1dac590e33161ea9a4c1",
+    "pages/social-preview.png": "604cd0a9b89f69ed975e223521c8c035b176e94fd03f840efbba5bbca88ff74d",
+    "pages/previews/ece110.png": "1dc81cfbb1cde0ccd688af2436651ce76a89190bee1fd47b73c4e5a8d7baa2fc",
     "pages/previews/ece210.png": "97ecd12981ea47fc6d6bef68980af1f4369f6062688551aa0af655bfbf5f259b",
     "pages/previews/ece313.png": "76c1b1d0de2f6dfc6c159d68501be79bd687c7a2db490a91abed804068ddadb5",
+    "pages/previews/math416.png": "c23808f415c6df609fe99a34f31f5a0df56816b80331222b3ef4434bee738a37",
 }
 
 

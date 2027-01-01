@@ -45,7 +45,7 @@
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
 <div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="From a pulse train to one pulse">
-<h2><span>Overview</span></h2>
+<p class="goal">Use a pulse spectrum to calculate the fraction of energy in a frequency band.</p><h2><span>From a pulse train to one pulse</span></h2>
 
 <div class="film">
 <video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-start.mp4" poster="../assets/boards/u09-start-start.webp" aria-label="From a pulse train to one pulse"></video>
@@ -97,7 +97,7 @@ of the spectrum we want to keep.
 </div>
 <img class="board" src="../assets/boards/u09-start-end.webp" width="960" height="720" alt="From a pulse train to one pulse" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 12 <b>Overview</b></span>
+<span>Slide 1 of 12 <b>From a pulse train to one pulse</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -191,8 +191,8 @@ Should the magnitude peak move?
 <button class="seek" type="button" aria-label="Seek to 0:41, Delaying the stretched pulse">0:41</button>
 <div><strong>Delaying the stretched pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mrow><mo fence="true">(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mn>3</mn></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x\left(\frac{t-3}{2}\right)</annotation></semantics></math></span></div>
 <p>Now slide the stretched pulse three seconds to the right. Replacing t by t minus three gives x of the quantity t minus three, divided by two. The spacing between cycles stays the same. Should the magnitude peak move?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Spectrum of a stretched and delayed pulse">
+<h2><span>Spectrum of a stretched and delayed pulse</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-2">A pulse spectrum has a peak at 8 rad/s. You stretch the pulse to twice its duration and then delay it by 3 s. Where is that magnitude peak now?</legend>
 <img class="figure" src="../assets/figures/u09-question-2.svg" alt="The original magnitude spectrum peaks at 8 radians per second. Only the positive-frequency side is shown." loading="lazy"><label class="choice">
@@ -223,7 +223,7 @@ Should the magnitude peak move?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>4 rad/s</b> Stretching time by two halves every frequency. The delay changes only phase.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 12 <b>Question 1</b></span>
+<span>Slide 3 of 12 <b>Spectrum of a stretched and delayed pulse</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-pulse">Next</a></nav></article>
 <article id="slide-pulse" tabindex="-1" data-stage="prelecture" data-title="Transform of a rectangular pulse">
@@ -348,8 +348,8 @@ will now fit one cycle.
 <button class="seek" type="button" aria-label="Seek to 1:10, At zero frequency">1:10</button>
 <div><strong>At zero frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(0)=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>X</mi><mo stretchy="false">(</mo><mi>π</mi><mo stretchy="false">)</mo><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle X(\pi)=0</annotation></semantics></math></span></div>
 <p>At zero frequency the exponential is one. We&#39;re just measuring the area of the pulse, so X of zero is two. At omega equals pi, a full cycle fits in the pulse and the areas cancel. That&#39;s our first positive zero, X of pi equals zero. Stretch the pulse, and a lower frequency will now fit one cycle.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Zero-frequency value of a wider pulse">
+<h2><span>Zero-frequency value of a wider pulse</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-probe">A unit-height pulse extends from −1 s to 1 s. Now double its duration without changing its height. With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mo>=</mo><mo>∫</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>t</mi></mrow></msup><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">X(\omega)=\int x(t)e^{-j\omega t}dt</annotation></semantics></math></span>, what is the new <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X(0)</annotation></semantics></math></span>?</legend>
 <img class="figure" src="../assets/figures/u09-question-probe.svg" alt="The original pulse of height one from −1 to 1 second. The question asks about a stretched pulse." loading="lazy"><label class="choice">
@@ -380,7 +380,7 @@ will now fit one cycle.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>4</b> At zero frequency the transform is the signed area. The pulse is now four seconds wide and one unit high.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 12 <b>Question 2</b></span>
+<span>Slide 5 of 12 <b>Zero-frequency value of a wider pulse</b></span>
 <a class="prev" href="#slide-pulse">Prev</a>
 <a class="next" href="#slide-inverse">Next</a></nav></article>
 <article id="slide-inverse" tabindex="-1" data-stage="prelecture" data-title="Inverse Fourier transform">
@@ -785,8 +785,8 @@ a narrower band keep?
 <button class="seek" type="button" aria-label="Seek to 1:23, Checking the two ends">1:23</button>
 <div><strong>Checking the two ends</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>B</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle B=3\,\mathrm{Hz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>A</mi><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">u</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle A_{\mathrm{outside}}=2</annotation></semantics></math></span></div>
 <p>That leaves one strip of width one and height one at each end. So B equals three hertz, and the area outside is one plus one, or two. Two out of eight is the missing quarter. What fraction would a narrower band keep?</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Energy in the central frequency band">
+<h2><span>Energy in the central frequency band</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-4">A signal’s squared spectral magnitude is constant from −4 to +4 Hz and zero elsewhere. What fraction of its energy lies between −2 and +2 Hz?</legend>
 <img class="figure" src="../assets/figures/u09-question-4.svg" alt="The squared magnitude is flat from −4 Hz to 4 Hz. A narrower interval from −2 Hz to 2 Hz is highlighted." loading="lazy"><label class="choice">
@@ -817,7 +817,7 @@ a narrower band keep?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>One half</b> The window covers 4 of the 8 Hz. Equal widths contain equal energy in this flat spectrum.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 12 <b>Question 3</b></span>
+<span>Slide 9 of 12 <b>Energy in the central frequency band</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-tails">Next</a></nav></article>
 <article id="slide-tails" tabindex="-1" data-stage="prelecture" data-title="95% energy bandwidth">
@@ -1026,11 +1026,11 @@ stays at three kilohertz.
 <button class="seek" type="button" aria-label="Seek to 0:35, What sets the bandwidth?">0:35</button>
 <div><strong>What sets the bandwidth?</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Width</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>6.5</mn><mo>−</mo><mn>3.5</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Width}=(6.5-3.5)\,\mathrm{kHz}=3\,\mathrm{kHz}</annotation></semantics></math></span></div>
 <p>Subtracting the two frequencies gives a width of six point five minus three point five, or three kilohertz. Now shift the whole triangle one kilohertz to the right. Both crossings move by the same amount, so their separation stays at three kilohertz.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What does bandwidth measure?">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Energy bandwidth and half-power bandwidth">
+<h2><span>Energy bandwidth and half-power bandwidth</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-recap.mp4" poster="../assets/boards/u09-recap-start.webp" aria-label="What does bandwidth measure?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u09-recap.mp4" poster="../assets/boards/u09-recap-start.webp" aria-label="Energy bandwidth and half-power bandwidth"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.880 --&gt; 00:00:03.520
@@ -1075,9 +1075,9 @@ you need a single edge
 or the distance between both edges.
 </template>
 </div>
-<img class="board" src="../assets/boards/u09-recap-end.webp" width="960" height="720" alt="What does bandwidth measure?" loading="lazy">
+<img class="board" src="../assets/boards/u09-recap-end.webp" width="960" height="720" alt="Energy bandwidth and half-power bandwidth" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 12 <b>Summary</b></span>
+<span>Slide 12 of 12 <b>Energy bandwidth and half-power bandwidth</b></span>
 <a class="prev" href="#slide-5">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1569,7 +1569,8 @@ the area smaller, as it should.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u10.html">Unit 10</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Move a pulse in time">
-<h2><span>Move a pulse in time</span></h2>
+<p>Last time our signals repeated. In this unit we&#39;ll find the spectrum of a single pulse. Imagine sending a short pulse once every second. If we double the time between pulses, what happens to the spacing between the harmonics? The lines in the spectrum move closer together, even though the shape of each pulse stays the same.</p>
+<p>Now separate the pulses so far that we&#39;re left with just one. We&#39;ll use the Fourier transform to describe its continuous spectrum. We&#39;ll see how the spectrum changes if we stretch or delay the pulse. Then we&#39;ll ask how much bandwidth we need to keep most of the pulse energy.</p><h2><span>Move a pulse in time</span></h2>
 <p>Stretch a pulse about the origin. Its spectral features move toward zero frequency. Delaying the stretched pulse changes the phase at each frequency by an amount proportional to that frequency.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mrow><mo fence="true">(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mi>d</mi></mrow><mi>a</mi></mfrac><mo fence="true">)</mo></mrow><mo>↔</mo><mi>a</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>j</mi><mi>ω</mi><mi>d</mi></mrow></msup><mi>X</mi><mo stretchy="false">(</mo><mi>a</mi><mi>ω</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x\left(\frac{t-d}{a}\right)\leftrightarrow a e^{-j\omega d}X(a\omega)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>a</mi><mo>&gt;</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a&gt;0</annotation></semantics></math></span></div>
 
@@ -1607,18 +1608,18 @@ the area smaller, as it should.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-start-start.webp" alt=""></span><b>From a pulse train to one pulse</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-overview-start.webp" alt=""></span><b>Time scaling and spectral peaks</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Spectrum of a stretched and delayed pulse</b></a>
 <a href="#slide-pulse"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-pulse-start.webp" alt=""></span><b>Transform of a rectangular pulse</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Zero-frequency value of a wider pulse</b></a>
 <a href="#slide-inverse"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-inverse-start.webp" alt=""></span><b>Inverse Fourier transform</b></a>
 <a href="#slide-duality"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-duality-start.webp" alt=""></span><b>Fourier transform duality</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-start.webp" alt=""></span><b>Energy in a frequency band</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Energy in the central frequency band</b></a>
 <a href="#slide-tails"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-tails-start.webp" alt=""></span><b>95% energy bandwidth</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-summary-start.webp" alt=""></span><b>3 dB bandwidth</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u09-recap-start.webp" alt=""></span><b>Energy bandwidth and half-power bandwidth</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Half-power width</b></a>

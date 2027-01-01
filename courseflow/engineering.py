@@ -17,11 +17,17 @@ def footer(course, prefix):
     )
 
 
-def stages(unit, prefix=""):
-    return [
+def stages(course, unit, prefix=""):
+    links = [
         f'<a data-to="{kind}" href="{prefix}{unit[kind]}.html">{KINDS[kind]}</a>'
         for kind in STAGES
     ]
+    if "notes" in unit:
+        links.append(f'<a data-to="notes" href="{prefix}{unit["notes"]}.html">Notes</a>')
+    for aid in unit.get("practice", []):
+        title = escape(course.activities[aid]["title"])
+        links.append(f'<a data-to="practice" href="{prefix}{aid}.html">{title}</a>')
+    return links
 
 
 def outline(course):
@@ -43,7 +49,7 @@ def outline(course):
             rows.append(
                 f'<details class="unit" id="unit-{unit["id"]}"{" open" if n == 1 else ""}>'
                 f'<summary class="unit-title-row">{n}. {escape(unit["title"])}</summary>'
-                f'<nav aria-label="Unit {n}">{"".join(stages(unit, "pages/"))}</nav></details>'
+                f'<nav aria-label="Unit {n}">{"".join(stages(course, unit, "pages/"))}</nav></details>'
             )
         rows.append("</div></details>")
     rows.append("</div>")
@@ -72,7 +78,7 @@ def activity_bar(course, aid, links, *, paper=False):
         menu.append(f'<section><h2>{escape(section["title"])}</h2>')
         for item in section["units"]:
             n = course.unit_numbers[item["id"]]
-            menu.append(f'<div><b>Unit {n}</b> {" / ".join(stages(item))}</div>')
+            menu.append(f'<div><b>Unit {n}</b> {" / ".join(stages(course, item))}</div>')
         menu.append("</section>")
     return (
         bar + '<details class="switcher"><summary aria-label="Assignments"></summary>'

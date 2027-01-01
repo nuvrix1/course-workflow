@@ -1,0 +1,191 @@
+{
+  "title": "Orthogonal projections and adjoints",
+  "solve": 10,
+  "slides": [
+    {
+      "id": "tilted",
+      "title": "A projection along a slanted line",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "tilted",
+          "prompt": "The map \\(Q(x,y)=(x+y,0)\\) satisfies \\(Q^2=Q\\) and its range is the horizontal axis. Is Q an orthogonal projection for the usual dot product?",
+          "fields": [
+            {
+              "id": "orthogonal",
+              "label": "Orthogonal projection",
+              "type": "choice",
+              "choices": {
+                "yes": "Yes",
+                "no": "No"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "Applying Q twice tests whether it is a projection. Check the direction of the error for a point above the axis."
+              }
+            }
+          ],
+          "hint": "Subtract the image of (0, 1) from the original vector. Is this difference vertical?",
+          "review": [
+            {
+              "target": "u08/closest/normal",
+              "label": "Test the residual against a direction in the range"
+            }
+          ],
+          "solution": "For \\(v=(0,1)\\), the image is \\((1,0)\\), so \\(v-Qv=(-1,1)\\). Its dot product with \\((1,0)\\) is negative one. This single nonperpendicular residual rules out an orthogonal projection.",
+          "note": "Which additional test distinguishes an orthogonal projection from a general projection?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Ordering the inputs to Gram–Schmidt",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "In standard \\(\\mathbb R^3\\) let \\(a=(1,1,0)\\) and \\(b=(1,0,0)\\). Compare Gram–Schmidt on \\((a,b)\\) with Gram–Schmidt on \\((b,a)\\). How do the output pairs compare?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The same two directions in reverse order",
+                "b": "Different first lines and the same final plane",
+                "c": "The same first line and different final planes"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Compare each first direction with both directions in the other output.",
+                "c": "Compare the first input vectors. Can one be a scalar multiple of the other?"
+              }
+            }
+          ],
+          "hint": "Which part of the construction depends on the first input alone?",
+          "solution": "The first lines are distinct. The first pair has directions \\((1,1,0)\\) and \\((1,-1,0)\\), the second has coordinate directions. Both pairs span \\(z=0\\).",
+          "review": [
+            {
+              "target": "u08/film-gram/step-6",
+              "label": "Gram–Schmidt and preservation of initial spans"
+            }
+          ],
+          "note": "Describe how the first line and the final plane depend on the order."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A projection with a different kernel",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "In the standard real plane let \\(Q(x,y)=(x+y,0)\\). It satisfies \\(Q^2=Q\\). Is \\(Q\\) the orthogonal projection onto the horizontal axis?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, by idempotence.",
+                "b": "Yes, because it fixes the horizontal axis.",
+                "c": "No, the residual need not be vertical."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Test a perpendicular input before applying the map a second time.",
+                "b": "Fixing the range describes only part of the domain. Test the other axis."
+              }
+            }
+          ],
+          "hint": "Check where the vector \\((0,1)\\) lands.",
+          "solution": "\\(Q(0,1)=(1,0)\\), so the residual is \\((-1,1)\\). Its dot product with \\((1,0)\\) is nonzero. The kernel is the oblique line \\(x+y=0\\).",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-7",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ],
+          "note": "Explain what must happen to vectors perpendicular to the range."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Invariance of the perpendicular line",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "In the standard real plane, let \\(T(x,y)=(2x+3y,4y)\\) and let \\(U\\) be the horizontal axis. Which map preserves \\(U^\\perp\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(T\\) only",
+                "b": "\\(T^*\\) only",
+                "c": "Both maps",
+                "d": "Neither map"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check which column contains the horizontal contribution.",
+                "c": "Is the image of the vertical unit vector vertical for each map?",
+                "d": "Which column of the transpose is the second row of the original matrix?"
+              }
+            }
+          ],
+          "hint": "Compare the second columns of the matrix and its transpose in the standard basis.",
+          "solution": "\\(T(0,1)=(3,4)\\) while \\(T^*(0,1)=(0,4)\\). Testing this one spanning vector suffices by linearity. The zero below the diagonal in \\(T\\) moves above it in \\(T^*\\).",
+          "review": [
+            {
+              "target": "u08/film-adjoint/step-6",
+              "label": "The adjoint and its conjugate transpose matrix"
+            }
+          ],
+          "note": "Give the images of a spanning vector under both maps."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Surjectivity after adding an output coordinate",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "With the standard inner products, \\(S:\\mathbb C^2\\to\\mathbb C^3\\) sends \\((x,y)\\) to \\((x,y,ix)\\). Which nonzero vector lies in \\(\\ker S^*\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((-i,0,1)\\)",
+                "b": "\\((i,0,1)\\)",
+                "c": "\\((0,1,0)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Conjugate the first coordinate of the test vector before multiplying.",
+                "c": "Try an input with nonzero second coordinate."
+              }
+            }
+          ],
+          "hint": "Pair the general output with each candidate in the second slot.",
+          "solution": "\\(\\langle(x,y,ix),(i,0,1)\\rangle=-ix+ix=0\\) for every input. Thus \\((i,0,1)\\) lies in the kernel of the adjoint. This also certifies that \\(S\\) misses a direction.",
+          "review": [
+            {
+              "target": "u08/film-tests/step-3",
+              "label": "Adjoint tests for the range and its complement"
+            }
+          ],
+          "note": "Show a pairing that vanishes for every input."
+        }
+      ]
+    }
+  ]
+}

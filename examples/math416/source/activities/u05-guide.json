@@ -1,0 +1,709 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "An isomorphism from two evaluations and a derivative",
+      "scene": {
+        "alt": "An isomorphism from two evaluations and a derivative.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "Tp=\\big(p(-1),p(1),p^\\prime(1)\\big)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "T:P_2(\\mathbb R)\\to\\mathbb R^3",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(-1)=p(1)=0\\phantom{\\implies p=c(x^2-1)}",
+            "size": 47
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(-1)=p(1)=0\\implies p=c(x^2-1)",
+            "size": 47
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p^\\prime(1)\\phantom{=2c=0\\implies c=0}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p^\\prime(1)=2c\\phantom{=0\\implies c=0}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p^\\prime(1)=2c=0\\phantom{\\implies c=0}",
+            "size": 50
+          },
+          "eq-4-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p^\\prime(1)=2c=0\\implies c=0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "p=a+bx+cx^2\\phantom{,\\qquad Tp=(3,7,6)}",
+            "size": 47
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "p=a+bx+cx^2,\\qquad Tp=(3,7,6)",
+            "size": 47
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a-b+c=3\\phantom{,\\qquad a+b+c=7}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a-b+c=3,\\qquad a+b+c=7",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2b=4\\phantom{,\\quad b+2c=6\\implies b=c=2}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2b=4,\\quad b+2c=6\\phantom{\\implies b=c=2}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2b=4,\\quad b+2c=6\\implies b=c=2",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p\\phantom{=3+2x+2x^2,\\qquad p^\\prime=2+4x}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p=3+2x+2x^2\\phantom{,\\qquad p^\\prime=2+4x}",
+            "size": 50
+          },
+          "eq-8-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p=3+2x+2x^2,\\qquad p^\\prime=2+4x",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "G(p)=(p(-1),p(1),p^\\prime(0))",
+            "size": 50
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "G(x^2-1)\\phantom{=(0,0,0)}",
+            "size": 50
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "G(x^2-1)=(0,0,0)",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "An isomorphism from two evaluations and a derivative",
+          "say": "Two readings of a quadratic lost information. We sampled at minus one and at plus one. Will adding the derivative at one distinguish every quadratic?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Work with real polynomials of degree at most two. The domain and codomain each have dimension three. It will suffice to check injectivity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "If both ordinary readings vanish, the polynomial must be a multiple of x squared minus one. This includes the zero polynomial.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Differentiate. At one we get twice c. A third zero reading forces c to be zero, so the new map is injective and therefore an isomorphism.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-4"
+              ]
+            }
+          ],
+          "speed": 0.6
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Now reconstruct the polynomial that gives readings three, seven and six. Write its coefficients in increasing degree as a, b and c.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1",
+                "eq-3-2",
+                "eq-4-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "The value equations are a minus b plus c equals three, and a plus b plus c equals seven. Which coefficient can we read from their difference?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Twice b is four, so b is two. The derivative at one gives b plus twice c equals six. This fixes c at two as well.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Recover a from the first equation. We obtain three plus twice x plus twice x squared. The derivative is two plus four x, giving six at one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -162
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Prediction 9",
+          "say": "Change just the derivative point to zero. Would this third reading still detect the missing direction x squared minus one?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2",
+                "eq-7-3",
+                "eq-8-3"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-10",
+          "label": "Result 10",
+          "say": "No. Its derivative is twice x, which vanishes at zero. Three reported numbers need not supply three independent pieces of information.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "An inverse from two output equations",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Consider \\(T:\\mathbb R^2\\to\\mathbb R^2\\) with \\(T(x,y)=(2x+y,x+y)=(r,s)\\). Which expression isolates \\(x\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(s-r\\)",
+                "b": "\\(r-s\\)",
+                "c": "\\(r+s\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which equation contains the larger coefficient of \\(x\\)?",
+                "c": "Do the terms in \\(y\\) cancel?"
+              }
+            }
+          ],
+          "hint": "Eliminate the repeated term in the two rows.",
+          "solution": "Subtract the second equation from the first to get \\(r-s=(2x+y)-(x+y)=x\\).",
+          "review": [
+            {
+              "target": "u05/film-inverse/step-2",
+              "label": "Two inverse identities for a shear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Recovery of the second variable",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "For \\((r,s)=(2x+y,x+y)\\) we found \\(x=r-s\\). What is \\(y\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(r-2s\\)",
+                "b": "\\(s-r\\)",
+                "c": "\\(2s-r\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Test the sign with \\(x=0,y=1\\).",
+                "b": "Have you included the original term \\(s\\) outside the parentheses?"
+              }
+            }
+          ],
+          "hint": "Begin with \\(y=s-x\\) and substitute the full expression for \\(x\\).",
+          "solution": "\\(y=s-(r-s)=2s-r\\). Thus the reverse map sends \\((r,s)\\) to \\((r-s,2s-r)\\).",
+          "review": [
+            {
+              "target": "u05/film-inverse/step-3",
+              "label": "Two inverse identities for a shear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "A matrix for the reverse rule",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "Which matrix represents \\(S(r,s)=(r-s,2s-r)\\) with standard bases?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\begin{pmatrix}1&-1\\\\-1&2\\end{pmatrix}\\)",
+                "b": "\\(\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\)",
+                "c": "\\(\\begin{pmatrix}1&-1\\\\1&2\\end{pmatrix}\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which map generated the columns of your matrix?",
+                "c": "Check the coefficient of \\(r\\) in the second component."
+              }
+            }
+          ],
+          "hint": "Test both standard coordinate columns.",
+          "solution": "The images are \\((1,-1)\\) and \\((-1,2)\\). Multiplying this matrix by the forward matrix \\(\\begin{pmatrix}2&1\\\\1&1\\end{pmatrix}\\) gives \\(I_2\\).",
+          "review": [
+            {
+              "target": "u05/film-range/step-2",
+              "label": "Image coordinates and column rank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "A change that collapses rank",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "Replace the first component of the forward map by \\(2x+2y\\). Could \\(T(x,y)=(2x+2y,x+y)\\) still be inverted?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, because it has two output components.",
+                "b": "No, because its rank is one.",
+                "c": "No, because its rank is zero."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Are the two conditions on the input independent?",
+                "c": "Find a single nonzero output."
+              }
+            }
+          ],
+          "hint": "Compare the output components for an arbitrary input.",
+          "solution": "All outputs lie on the line spanned by \\((2,1)\\), and this vector itself occurs at \\((1,0)\\). Rank is one. The inputs \\((1,0)\\) and \\((0,1)\\) also give the same result.",
+          "review": [
+            {
+              "target": "u05/film-range/step-6",
+              "label": "Image coordinates and column rank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "One inverse identity",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "Let \\(T:\\mathbb R^2\\to\\mathbb R^3\\) send \\((x,y)\\) to \\((x,x+y,y)\\) and \\(S:\\mathbb R^3\\to\\mathbb R^2\\) send \\((a,b,c)\\) to \\((a,c)\\). Which composites are identities on their domains? Decide if \\(T\\) is invertible.",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\(ST\\) only",
+                "b": "\\(TS\\) only",
+                "c": "Both",
+                "d": "Neither"
+              },
+              "key": "a",
+              "id": "result",
+              "label": "Identities",
+              "feedback": "Keep track of the input length in each order. Can \\((0,1,0)\\) be an output of \\(T\\)?"
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Both composites and consequence for invertibility",
+              "rubric": "Exhibit the working identity on all inputs and a failed identity on a specific input. Explain why no other candidate inverse could restore surjectivity."
+            }
+          ],
+          "hint": "Evaluate the two composites on arbitrary vectors, including the middle coordinate of a three-vector.",
+          "review": [
+            {
+              "target": "u05/film-inverse/step-5",
+              "label": "Two-sided inverses"
+            }
+          ],
+          "solution": "\\(ST(x,y)=(x,y)\\) for every input. But \\(TS(a,b,c)=(a,a+c,c)\\), which sends \\((0,1,0)\\) to zero. The range of \\(T\\) consists of triples with middle coordinate equal to the sum of the other two, so \\(T\\) is not onto \\(\\mathbb R^3\\). It has no two-sided inverse."
+        }
+      ]
+    }
+  ]
+}

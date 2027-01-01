@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.096
+Suppose we can measure
+only the drain voltage.
+
+00:00:04.096 --> 00:00:07.165
+It reads five and a half volts.
+
+00:00:07.165 --> 00:00:10.399
+The supply and resistor are unchanged.
+
+00:00:10.399 --> 00:00:19.155
+Can we reconstruct the gate setting?
+
+00:00:19.275 --> 00:00:21.474
+Start with the resistor.
+
+00:00:21.474 --> 00:00:24.365
+The missing four and a half volts
+
+00:00:24.365 --> 00:00:28.263
+appears across five hundred
+ohms. Dividing gives
+
+00:00:28.263 --> 00:00:30.877
+nine milliamps of drain current.
+
+00:00:33.067 --> 00:00:38.158
+On the graph, our point lies
+between two printed curves.
+
+00:00:38.158 --> 00:00:41.861
+We can find the missing
+curve algebraically.
+
+00:00:41.861 --> 00:00:44.059
+Try the active relation,
+
+00:00:44.059 --> 00:00:48.111
+with k equal to two
+milliamps per volt squared.
+
+00:00:50.301 --> 00:00:54.453
+Divide current by k.
+Nine divided by two gives
+
+00:00:54.453 --> 00:00:57.249
+four and a half square volts.
+
+00:00:57.249 --> 00:01:02.159
+Take the positive square root
+because the channel is conducting.
+
+00:01:04.495 --> 00:01:08.696
+The overdrive is about
+two point one two volts.
+
+00:01:08.696 --> 00:01:19.504
+Does the measured drain voltage
+allow us to use this result?
+
+00:01:19.624 --> 00:01:23.759
+Yes. Five and a half
+is beyond the knee.
+
+00:01:23.759 --> 00:01:28.088
+Now add the threshold
+of one and a half volts.
+
+00:01:28.088 --> 00:01:31.076
+The gate to source voltage is about
+
+00:01:31.076 --> 00:01:33.496
+three point six two volts.
+
+00:01:35.589 --> 00:01:38.628
+For an ohmic point, divide current
+
+00:01:38.628 --> 00:01:42.780
+by the product of k and
+drain voltage instead.
+
+00:01:42.780 --> 00:01:45.368
+Check that the recovered overdrive
+
+00:01:45.368 --> 00:01:48.178
+exceeds that positive drain voltage.
+

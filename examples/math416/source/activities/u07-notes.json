@@ -1,0 +1,70 @@
+{
+  "title": "Diagonalization and inner products",
+  "model": 7,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Eigenspaces",
+      "body": [
+        "\\(E(\\lambda,T)=\\operatorname{null}(T-\\lambda I)\\) contains zero. Its nonzero elements are the eigenvectors for \\(\\lambda\\). In finite dimensions its dimension is \\(\\dim V-\\operatorname{rank}(T-\\lambda I)\\). Test each distinct eigenvalue separately."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Direct sums for distinct eigenvalues",
+      "body": [
+        "A shortest nontrivial zero sum with vectors from distinct eigenspaces would give a shorter one after applying \\(T-\\lambda I\\), where \\(\\lambda\\) is the last eigenvalue in the relation. Every other summand remains a nonzero multiple of itself. Thus their sum is direct and combining bases of the eigenspaces yields an independent list."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Diagonalization",
+      "body": [
+        "The combined list is an eigenbasis exactly when the eigenspace dimensions sum to \\(\\dim V\\). With the eigenvectors in columns of \\(P\\), \\(AP=PD\\), where \\(D\\) lists matching eigenvalues in order. It follows that \\(A^k=PD^kP^{-1}\\) for nonnegative integers \\(k\\). For an invertible operator, no eigenvalue is zero and applying the inverse undoes the scaling on each eigenline."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Complex inner products",
+      "body": [
+        "Use linearity in the first slot and \\(\\langle u,v\\rangle=\\overline{\\langle v,u\\rangle}\\). Thus \\(\\langle au,bv\\rangle=a\\bar b\\langle u,v\\rangle\\). Require \\(\\langle v,v\\rangle\\ge0\\) with equality precisely at \\(v=0\\). On \\(\\mathbb C^n\\) use \\(\\langle u,v\\rangle=\\sum_j u_j\\bar v_j\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Norm and orthogonality",
+      "body": [
+        "\\(\\|v\\|^2=\\langle v,v\\rangle\\) and \\(\\|av\\|=|a|\\|v\\|\\). The equation \\(\\langle u,v\\rangle=0\\) means \\(u\\perp v\\). The cross terms in \\(\\|u+v\\|^2\\) sum to \\(2\\operatorname{Re}\\langle u,v\\rangle\\). Pythagoras follows for orthogonal pairs. Adding the expansions for \\(u+v\\) and \\(u-v\\) proves the parallelogram identity."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Perpendicular residual",
+      "body": [
+        "If \\(u\\ne0\\), choose \\(c=\\langle v,u\\rangle/\\|u\\|^2\\) to get \\(v=cu+w\\) with \\(w\\perp u\\). Then \\(\\|v-du\\|^2=\\|w\\|^2+|c-d|^2\\|u\\|^2\\). Treat \\(u=0\\) separately before dividing."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Two equality tests",
+      "body": [
+        "Cauchy–Schwarz gives \\(|\\langle u,v\\rangle|\\le\\|u\\|\\|v\\|\\) with equality exactly for a dependent pair. The triangle inequality \\(\\|u+v\\|\\le\\|u\\|+\\|v\\|\\) also requires alignment for equality. For two nonzero vectors one must be a positive real multiple of the other. Either zero vector gives equality."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Orthonormal lists",
+      "body": [
+        "For pairwise orthogonal unit vectors \\(e_j\\), put \\(p=\\sum_j\\langle v,e_j\\rangle e_j\\). The residual \\(v-p\\) is orthogonal to every listed vector, so \\(\\|v\\|^2=\\sum_j|\\langle v,e_j\\rangle|^2+\\|v-p\\|^2\\). Check whether the list spans before discarding the last term."
+      ]
+    }
+  ]
+}

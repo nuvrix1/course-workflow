@@ -1,0 +1,103 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.884
+An output can reach ground through
+
+00:00:02.884 --> 00:00:05.874
+two n channel switches in series.
+
+00:00:05.874 --> 00:00:10.008
+One is controlled by
+A and the other by B.
+
+00:00:10.008 --> 00:00:18.861
+Which inputs complete the entire path?
+
+00:00:18.981 --> 00:00:20.839
+Both must be one.
+
+00:00:20.839 --> 00:00:24.699
+We write A times B
+for this logical and.
+
+00:00:24.699 --> 00:00:27.640
+It describes the path to ground.
+
+00:00:27.640 --> 00:00:30.257
+A complete path there makes the
+
+00:00:30.257 --> 00:00:31.515
+output zero.
+
+00:00:33.559 --> 00:00:36.129
+Now build the upper network.
+
+00:00:36.129 --> 00:00:40.555
+Either low input must
+give a path to the supply,
+
+00:00:40.555 --> 00:00:43.673
+even if the other input is high.
+
+00:00:43.673 --> 00:00:46.193
+Put the p channel switches in
+
+00:00:46.193 --> 00:00:47.393
+parallel.
+
+00:00:49.171 --> 00:00:51.576
+Try A low and B high.
+
+00:00:51.576 --> 00:00:55.181
+The upper branch
+controlled by A conducts.
+
+00:00:55.181 --> 00:00:59.206
+The lower switch controlled
+by B also conducts.
+
+00:00:59.206 --> 00:01:07.523
+Do we have a short circuit?
+
+00:01:07.643 --> 00:01:10.389
+No. The open lower switch at
+
+00:01:10.389 --> 00:01:13.507
+A breaks the path to ground. The
+
+00:01:13.507 --> 00:01:15.803
+output reaches the supply.
+
+00:01:15.803 --> 00:01:18.664
+Exchanging the inputs gives the same
+
+00:01:18.664 --> 00:01:21.797
+output through the other upper branch.
+
+00:01:23.938 --> 00:01:27.494
+At zero zero both
+upper branches conduct.
+
+00:01:27.494 --> 00:01:32.018
+At one one both open and
+the lower chain conducts.
+
+00:01:32.018 --> 00:01:35.844
+Read the four outputs
+in binary input order.
+
+00:01:37.937 --> 00:01:40.635
+Three ones and a zero. This
+
+00:01:40.635 --> 00:01:44.739
+gate is called NAND,
+the complement of AND.
+
+00:01:44.739 --> 00:01:48.569
+To write the output
+from the lower network,
+
+00:01:48.569 --> 00:01:51.848
+invert the condition
+for reaching ground.
+

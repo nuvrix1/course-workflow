@@ -14,10 +14,23 @@ sys.path.insert(0, str(ROOT))
 from courseflow.common import digest, file_hash, inside, require, separate
 from tools import release
 
-COURSES = ("ece210", "ece313")
+COURSES = ("ece210", "ece313", "ece110", "math416")
+COMPILED = {"ece110", "math416"}
 LANDING = ("index.html", "site.css", "site.js", "social-preview.png")
 HOME = "https://nuvrix1.github.io/course-workflow/"
 PREVIEWS = {
+    "ece110": (
+        "Independently authored study guide for UIUC ECE 110. Explore electronics with "
+        "circuit diagrams, interactive graphs and practice problems.",
+        "ECE 110 · Introduction to Electronics. A 9 V supply drives 3 mA through a "
+        "1 kΩ and a 2 kΩ resistor in series. The output across the second resistor is 6 V.",
+    ),
+    "math416": (
+        "Independently authored study guide for UIUC MATH 416. Study linear algebra with "
+        "vector diagrams, calculations and proofs to compare with worked solutions.",
+        "MATH 416 · Abstract Linear Algebra. Projecting the vector (3, 4) onto the x-axis "
+        "gives (3, 0) and a perpendicular residual of length 4.",
+    ),
     "ece210": (
         "Independently authored study guide for UIUC ECE 210. Explore circuits, signals and "
         "filters with silent animations, interactive experiments and practice problems.",
@@ -32,6 +45,14 @@ PREVIEWS = {
     ),
 }
 REQUIRED = ("index.html", "LICENSE", "LICENSE-content.txt", "assets/nunito-OFL.txt")
+# Serve the reader, printable lessons, captions and notices only. The Pages
+# index gets sharing tags, so the offline build manifest would be invalid here.
+COMPILED_REQUIRED = ("index.html", "LICENSE.txt", "CREDITS.txt", "assets/OFL.txt", "assets/nunito.woff2")
+COMPILED_STATIC = re.compile(
+    r"index\.html|LICENSE\.txt|CREDITS\.txt|(?:pages|print)/[a-z0-9-]+\.html|"
+    r"media/[a-z0-9-]+\.vtt|assets/(?:(?:units|calculator|core|lab|player|practice)\.js|"
+    r"course\.css|models\.(?:js|css)|engineering(?:-player|-practice)?\.css|nunito\.woff2|OFL\.txt)"
+)
 STATIC = re.compile(
     r"index\.html|LICENSE|LICENSE-content\.txt|pages/u[0-9]{2}\.html|"
     r"media/[a-zA-Z0-9_-]+\.(?:mp4|vtt)|assets/(?:[a-z]+\.(?:css|js)|"
@@ -144,16 +165,21 @@ def build(destination):
         for course in COURSES:
             prefix = f"examples/{course}/"
             require(prefix in release.EDITIONS, f"Missing edition pin for {course}")
+            if course in COMPILED:
+                prefix += "site/"
+                allowed, notices = COMPILED_STATIC, COMPILED_REQUIRED
+            else:
+                allowed, notices = STATIC, REQUIRED
             image = preview_path(course)
             expected[image] = copy_checked(checks, "pages/" + image, site / image)
             for name in checks:
                 if name.startswith(prefix):
                     rel = name.removeprefix(prefix)
-                    if STATIC.fullmatch(rel):
+                    if allowed.fullmatch(rel):
                         key = f"{course}/{rel}"
                         preview = course if rel == "index.html" else None
                         expected[key] = copy_checked(checks, name, site / key, preview=preview)
-            for required in REQUIRED:
+            for required in notices:
                 require(f"{course}/{required}" in expected, f"Missing {required} for {course}")
         result = verify(site, expected)
         new_target(destination)

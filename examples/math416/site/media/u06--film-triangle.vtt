@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.755
+Return to the swap
+in our tilted basis.
+
+00:00:03.755 --> 00:00:07.488
+Its matrix has a zero
+below the diagonal.
+
+00:00:07.488 --> 00:00:10.105
+The first column says the first
+
+00:00:10.105 --> 00:00:12.994
+basis vector stays on its line.
+
+00:00:14.938 --> 00:00:16.442
+In three dimensions
+
+00:00:16.442 --> 00:00:21.550
+an upper triangular matrix has
+three zeros below its diagonal.
+
+00:00:21.550 --> 00:00:24.218
+Which plane must be invariant,
+
+00:00:24.218 --> 00:00:33.589
+regardless of the entries
+above the diagonal?
+
+00:00:33.709 --> 00:00:37.685
+The first two columns
+have no third component.
+
+00:00:37.685 --> 00:00:41.467
+The images of the first
+two basis vectors,
+
+00:00:41.467 --> 00:00:44.037
+and hence their entire span,
+
+00:00:44.037 --> 00:00:45.939
+stay in that plane.
+
+00:00:47.931 --> 00:00:49.612
+In any dimension,
+
+00:00:49.612 --> 00:00:53.685
+column j has zeros below
+the diagonal exactly when
+
+00:00:53.685 --> 00:00:56.527
+the image of basis vector j uses
+
+00:00:56.527 --> 00:00:59.191
+only vectors one through j.
+
+00:01:00.989 --> 00:01:03.187
+Thus every initial span is
+
+00:01:03.187 --> 00:01:05.210
+invariant. Conversely,
+
+00:01:05.210 --> 00:01:09.899
+invariance of every initial
+span forces those same zeros,
+
+00:01:09.899 --> 00:01:12.124
+one column at a time.
+
+00:01:14.068 --> 00:01:16.960
+How do we find the eigenvalues?
+
+00:01:16.960 --> 00:01:19.872
+Subtract lambda along the diagonal.
+
+00:01:19.872 --> 00:01:23.203
+If every diagonal
+entry remains nonzero,
+
+00:01:23.203 --> 00:01:28.357
+back substitution gives a unique
+solution for every right side.
+
+00:01:30.300 --> 00:01:32.821
+At the first diagonal zero,
+
+00:01:32.821 --> 00:01:36.085
+say position j, the first j columns
+
+00:01:36.085 --> 00:01:39.495
+fit into just j minus one coordinates.
+
+00:01:39.495 --> 00:01:41.026
+They are dependent.
+
+00:01:43.214 --> 00:01:47.483
+So the eigenvalues are
+exactly the diagonal entries.
+
+00:01:47.483 --> 00:01:50.325
+In the tilted basis the swap has
+
+00:01:50.325 --> 00:01:53.139
+eigenvalues one and negative one.
+
+00:01:53.139 --> 00:01:57.532
+Its vertical basis vector
+still moves off its line.
+

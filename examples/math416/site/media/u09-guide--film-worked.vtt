@@ -1,0 +1,146 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.158
+A device returns three times the sum
+
+00:00:03.158 --> 00:00:06.098
+of two inputs in its first channel
+
+00:00:06.098 --> 00:00:10.104
+and four times that
+same sum in its second.
+
+00:00:10.104 --> 00:00:18.069
+What information gets lost?
+
+00:00:18.189 --> 00:00:20.034
+Every difference direction
+
+00:00:20.034 --> 00:00:24.754
+disappears. Inputs that
+differ by a multiple of one,
+
+00:00:24.754 --> 00:00:27.909
+negative one produce
+identical readings.
+
+00:00:27.909 --> 00:00:31.461
+This accounts for one
+zero singular value.
+
+00:00:33.454 --> 00:00:36.042
+The surviving unit input direction
+
+00:00:36.042 --> 00:00:38.806
+is perpendicular to that kernel.
+
+00:00:38.806 --> 00:00:43.136
+Take one, one divided
+by square root of two.
+
+00:00:43.136 --> 00:00:47.255
+The two unit directions
+form an orthonormal basis.
+
+00:00:49.248 --> 00:00:53.449
+Apply the matrix to the
+first direction. We get
+
+00:00:53.449 --> 00:00:57.230
+square root of two
+times the vector three,
+
+00:00:57.230 --> 00:01:06.760
+four. What is the length
+of that image?
+
+00:01:06.880 --> 00:01:09.225
+The output direction three,
+
+00:01:09.225 --> 00:01:12.361
+four has length five before scaling.
+
+00:01:12.361 --> 00:01:15.174
+Thus the positive singular value is
+
+00:01:15.174 --> 00:01:18.018
+five times square root of two.
+
+00:01:18.018 --> 00:01:20.906
+Divide the output by this stretch.
+
+00:01:22.996 --> 00:01:25.712
+Check with the adjoint product.
+
+00:01:25.712 --> 00:01:29.786
+The two columns of the
+original matrix coincide.
+
+00:01:29.786 --> 00:01:34.182
+Every entry of the product
+is their squared length,
+
+00:01:34.182 --> 00:01:35.440
+twenty five.
+
+00:01:37.384 --> 00:01:42.444
+Acting on the sum direction
+gives fifty times that direction.
+
+00:01:42.444 --> 00:01:45.580
+Acting on the difference gives zero.
+
+00:01:45.580 --> 00:01:47.699
+Taking square roots confirms
+
+00:01:47.699 --> 00:01:49.328
+the entire list.
+
+00:01:51.272 --> 00:01:55.072
+The reduced decomposition
+needs only one term.
+
+00:01:55.072 --> 00:01:59.371
+Take the first input
+coordinate in our new basis,
+
+00:01:59.371 --> 00:02:01.570
+multiply by the stretch,
+
+00:02:01.570 --> 00:02:04.878
+then place it along
+the output direction.
+
+00:02:07.066 --> 00:02:09.587
+Try the original input two,
+
+00:02:09.587 --> 00:02:12.675
+zero. Its coefficient along the sum
+
+00:02:12.675 --> 00:02:15.616
+direction is square root of two.
+
+00:02:15.616 --> 00:02:19.397
+Scaling gives ten,
+and the final output is
+
+00:02:19.397 --> 00:02:20.832
+six, eight.
+
+00:02:22.825 --> 00:02:24.701
+Finally, the original
+
+00:02:24.701 --> 00:02:26.900
+matrix sends three, four
+
+00:02:26.900 --> 00:02:29.001
+to seven times itself.
+
+00:02:29.001 --> 00:02:33.300
+Seven differs from five
+times square root of two.
+
+00:02:33.300 --> 00:02:37.516
+A nonnormal map can separate
+eigenvalues from stretches.
+

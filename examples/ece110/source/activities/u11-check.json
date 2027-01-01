@@ -1,0 +1,151 @@
+{
+  "title": "BJT transfer curves and dissipation",
+  "slides": [
+    {
+      "id": "check",
+      "title": "A change of supply",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "Keep a 2 kΩ load and grounded emitter. Reduce the rail to 8 V and adjust the drive so the collector is at 5 V. Now lower the collector to 4 V. How does the collector contribution to transistor dissipation change?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Dissipation",
+              "choices": {
+                "less": "Decreases",
+                "same": "Stays fixed",
+                "more": "Increases"
+              },
+              "feedback": "Recompute the resistor current at both output voltages with the new rail.",
+              "key": "more"
+            }
+          ],
+          "solution": "At 5 V the transistor dissipates 5 × (8 − 5)/2 = 7.5 mW. At 4 V it dissipates 4 × (8 − 4)/2 = 8 mW. The new midpoint is 4 V.",
+          "hint": "Find the collector current from the voltage left across the load.",
+          "review": [
+            {
+              "target": "u11-lesson/swing/slope",
+              "label": "From base voltage to collector voltage"
+            }
+          ],
+          "note": "Why can moving to a lower collector voltage increase the transistor’s power?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "An input displaced toward cutoff",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "An inverter is linear from \\(1\\) to \\(3\\,\\mathrm V\\) of input. Bias it at \\(1.2\\,\\mathrm V\\) and add a sinusoid of peak amplitude \\(0.4\\,\\mathrm V\\). Which regions does it visit?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Active only",
+                "b": "Active and saturation",
+                "c": "Cutoff and active"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Is the bias exactly in the center of the linear interval?",
+                "b": "Which side of the transfer curve corresponds to saturation?"
+              }
+            }
+          ],
+          "hint": "Write the lowest and highest input voltages. Locate them on the horizontal axis.",
+          "solution": "The range is \\(0.8\\) to \\(1.6\\,\\mathrm V\\). It crosses the lower corner only, so the device cuts off during the low input and the output clips high.",
+          "review": [
+            {
+              "target": "u11-lesson/film-waveform/step-6",
+              "label": "Amplified waveforms and one-sided clipping"
+            }
+          ],
+          "note": "Name the input extreme that crosses a corner and say which output extreme flattens."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A higher flat output level",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "The input corners stay at \\(1\\) and \\(3\\,\\mathrm V\\). The high output level increases from \\(6\\) to \\(8\\,\\mathrm V\\) and the low level stays at \\(0\\,\\mathrm V\\). Keep the input bias at \\(2\\,\\mathrm V\\). What changes?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The gain magnitude increases and the input swing limit stays fixed.",
+                "b": "Both the gain magnitude and the input swing limit increase.",
+                "c": "The gain magnitude decreases and the input swing limit stays fixed."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Did either horizontal corner move?",
+                "c": "For a fixed horizontal run, what does a larger vertical drop do to the magnitude of the slope?"
+              }
+            }
+          ],
+          "hint": "Separate a vertical change on the graph from the available horizontal distances.",
+          "solution": "The active slope changes from \\(-6/2=-3\\) to \\(-8/2=-4\\). The input still has \\(1\\,\\mathrm V\\) of room either way.",
+          "review": [
+            {
+              "target": "u11-lesson/film-gain/step-7",
+              "label": "Active voltage gain from two circuit loops"
+            }
+          ],
+          "note": "Use the two endpoint slopes and the distances from the input bias to support your claim."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Collector power in the ideal saturation limit",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "In a saturated circuit the model uses \\(V_{CE,\\rm sat}=0\\). The base junction takes \\(0.8\\,\\mathrm V\\) at \\(1\\,\\mathrm{mA}\\). A \\(5\\,\\mathrm V\\) supply delivers \\(20\\,\\mathrm{mA}\\) through the collector resistor. What power does the transistor absorb?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(0.8\\,\\mathrm{mW}\\)",
+                "c": "\\(100.8\\,\\mathrm{mW}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does a zero collector voltage also make the base junction voltage zero?",
+                "c": "How much of the five volt supply drops across the collector resistor?"
+              }
+            }
+          ],
+          "hint": "Which two power terms cross the boundary of the transistor itself?",
+          "solution": "The collector contribution is zero. The base contribution is \\((0.8\\,\\mathrm V)(1\\,\\mathrm{mA})=0.8\\,\\mathrm{mW}\\). The collector resistor absorbs the \\(100\\,\\mathrm{mW}\\) delivered by its supply.",
+          "review": [
+            {
+              "target": "u11-lesson/film-power/step-2",
+              "label": "Power absorbed at the base and collector"
+            }
+          ],
+          "note": "Account separately for the power entering the two transistor terminals and the collector resistor."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

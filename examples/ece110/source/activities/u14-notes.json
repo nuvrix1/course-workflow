@@ -1,0 +1,54 @@
+{
+  "title": "Photons, photodiodes and solar cells",
+  "model": 14,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Flux and energy",
+      "body": [
+        "Use \\(\\Phi\\) for photons per second. At wavelength \\(\\lambda\\) in nanometers, each photon carries \\(E_\\gamma=(1240/\\lambda)\\,\\mathrm{eV}\\). Use \\(1\\,\\mathrm{eV}=1.6\\times10^{-19}\\,\\mathrm J\\) and \\(\\Phi=P/E_\\gamma\\) with power in watts and energy in joules. Rank monochromatic sources directly by \\(P\\lambda\\) in consistent units."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Band gap",
+      "body": [
+        "A photon can generate an electron–hole pair when \\(E_\\gamma\\ge E_g\\) in the simple threshold model. The longest usable wavelength in nanometers is \\(1240/E_g\\) for \\(E_g\\) in electron volts. Real materials can reflect light or fail to collect carriers even above threshold."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Detector conventions",
+      "body": [
+        "Use \\(V=V_A-V_K\\) and count current entering the anode as positive. A negative reading means that conventional current leaves the anode. Illumination shifts the dark curve down by \\(I_{\\mathrm{ph}}=q\\eta\\Phi\\) for collection yield \\(\\eta\\) and \\(q=1.6\\times10^{-19}\\,\\mathrm C\\). Under reverse bias, \\(I\\approx-I_{\\mathrm{ph}}\\) if dark current is negligible. With a resistor and no external bias, \\(I=-V/R\\). For \\(V>0\\), the diode supplies power."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Maximum power",
+      "body": [
+        "Using positive output magnitudes, \\(P_{\\max}=V_m I_m=\\mathrm{FF}\\,V_{OC}I_{SC}\\). Neither endpoint delivers power. A measured load gives \\(\\mathrm{FF}\\ge P_{\\mathrm{load}}/(V_{OC}I_{SC})\\) unless a sweep establishes the maximum and hence equality. For ordinary cells the ratio cannot exceed one. Convert to percent only at the end."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Power prefixes",
+      "body": [
+        "\\(1\\,\\mathrm{\\mu A}\\times1\\,\\mathrm V=1\\,\\mathrm{\\mu W}\\) and \\(1\\,\\mathrm{\\mu A}\\times1\\,\\mathrm{mV}=1\\,\\mathrm{nW}\\). A resistance in kilohms multiplied by microamps gives millivolts. Preserve extra digits while computing ratios."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Solar energy",
+      "body": [
+        "For uniform irradiance \\(G\\) in \\(\\mathrm{W/m^2}\\) over area \\(A\\), optical power is \\(GA\\). If \\(\\eta\\) denotes panel conversion efficiency, ideal electrical output at the best load is \\(\\eta GA\\). For hours of steady output, multiply kilowatts by hours to obtain kilowatt-hours, then multiply by the applicable energy price."
+      ]
+    }
+  ]
+}

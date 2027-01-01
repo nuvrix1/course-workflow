@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import engineering, html, packs
-from .assets import FONT_FILES, typeface, typeface_files
+from .assets import FONT_FILES, model_files, typeface, typeface_files
 from .catalog import read_course
 from .checks import check_public_credit, check_site
 from .common import (
@@ -51,6 +51,32 @@ def safe_picture(source):
     return result.getvalue()
 
 
+def project_notices(course):
+    """Keep teaching credits and the model code license with every copy."""
+    family = course.data.get("noteModels")
+    license_data = license_text()
+    if family:
+        author = "Introduction to Electronics" if family == "electronics" else "Abstract Linear Algebra"
+        attribution = f"Copyright (c) 2026 {author} contributors\n"
+        license_data = license_data.replace(
+            b"\n\nPermission is hereby", b"\n" + attribution.encode() + b"\nPermission is hereby"
+        )
+    credits = [
+        "The course player uses the MIT License in LICENSE.txt.",
+        course.data.get(
+            "contentNotice", "Course content and third-party material retain their own rights."
+        ),
+    ]
+    if family:
+        project = "ece110" if family == "electronics" else "math416"
+        credits.append(
+            f"Notes models by {author} contributors. Code under MIT. Original examples "
+            "and illustrations under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\n"
+            f"Source https://github.com/nuvrix1/course-workflow/tree/main/examples/{project}/source"
+        )
+    return license_data, credits
+
+
 def static_files(output, course, font, voiced):
     outline = io.StringIO()
     rows = csv.writer(outline, lineterminator="\n")
@@ -71,13 +97,10 @@ def static_files(output, course, font, voiced):
     output.put("assets/units.js", "const CourseUnits = " + serial({"units": units}) + ";\n")
     for name in STATIC + (engineering.STYLES if course.engineering else ()):
         output.put("assets/" + name, (WEB / name).read_bytes())
-    output.put("LICENSE.txt", license_text())
-    credits = [
-        "The course player uses the MIT License in LICENSE.txt.",
-        course.data.get(
-            "contentNotice", "Course content and third-party material retain their own rights."
-        ),
-    ]
+    for name, data in model_files(course.root, course.data.get("noteModels")).items():
+        output.put("assets/" + name, data)
+    license_data, credits = project_notices(course)
+    output.put("LICENSE.txt", license_data)
     if voiced:
         credits.append(
             "Synthetic narration created locally with Kokoro-82M v1.0 "
@@ -246,9 +269,15 @@ def compile_course(
                 course.data["title"],
                 course.data.get("language"),
                 course.data.get("layout"),
+                course.data.get("noteModels"),
                 course.data.get("disclaimer"),
                 # The assignment picker links every unit on every engineering page.
                 course.data["sections"] if course.engineering else None,
+                {
+                    key: course.activities[key]["title"]
+                    for key, role in course.kinds.items()
+                    if role == "practice"
+                } if course.engineering else None,
             ]
         )
         audit_file = cache / "page-checks.json"

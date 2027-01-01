@@ -1,0 +1,46 @@
+{
+  "title": "Charge, current and resistor connections",
+  "model": 1,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Current and reference direction",
+      "body": [
+        "Choose an arrow. A positive charge crossing with the arrow counts positively. An electron has charge \\(-1.60\\times10^{-19}\\,\\mathrm C\\), so its motion against the arrow counts positively. Average current is \\(\\Delta Q/\\Delta t\\) and instantaneous current is \\(dq/dt\\). A constant direct current gives a straight horizontal trace. An alternating current can reverse direction."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Pulse area and prefixes",
+      "body": [
+        "Compute \\(\\Delta Q=\\int_a^b i(t)\\,dt\\) over the requested interval. For a straight segment, multiply its width by the average of its endpoint currents. Count area below the axis negatively. \\(1\\,\\mathrm A=1\\,\\mathrm{C/s}\\) and \\(1\\,\\mathrm{mA}\\cdot1\\,\\mathrm{ms}=1\\,\\mu\\mathrm C=10^{-3}\\,\\mathrm{mC}\\). Milli, micro and nano mean \\(10^{-3}\\), \\(10^{-6}\\) and \\(10^{-9}\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Voltage references",
+      "body": [
+        "\\(V_{AB}=V_A-V_B\\) is the potential at A relative to B. One volt is one joule per coulomb. A component voltage always has two endpoints, even if one is an implied reference node. In the lumped model an unbroken ideal wire has zero voltage drop."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Connection tests",
+      "body": [
+        "Mark each entire node with one letter. Two resistors are parallel when both endpoint labels match as a pair. In a series path the intermediate junctions have no additional branches. For a mixed network, test individual elements separately from whole groups. State why each test passes or fails."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Reporting a measurement",
+      "body": [
+        "Sketch your actual connections, mark the reference directions and retain the measured data with units. When a partner’s trace disagrees, compare instrument settings and wiring before repeating the test. Keep both observations, describe any correction and credit the people who made it."
+      ]
+    }
+  ]
+}

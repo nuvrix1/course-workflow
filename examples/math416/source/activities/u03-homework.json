@@ -1,0 +1,40 @@
+{
+  "title": "Equal values at opposite inputs",
+  "solve": 8,
+  "slides": [
+    {
+      "id": "symmetry",
+      "title": "Equal values at opposite inputs",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "symmetry",
+          "prompt": "Let W consist of the real polynomials of degree at most three with \\(p(2)=p(-2)\\). Determine its dimension. Prove it is a subspace and give a basis, justifying spanning and independence.",
+          "fields": [
+            {
+              "id": "dimension",
+              "label": "Dimension of W",
+              "type": "number",
+              "key": 3,
+              "feedback": "Compare the two evaluations term by term. How many coefficients can be chosen freely?"
+            },
+            {
+              "id": "proof",
+              "label": "Subspace and basis proof",
+              "type": "written",
+              "rubric": "Check zero and closure under linear combinations. Derive the coefficient relation in both directions. Show your proposed generators span W and have no nontrivial relation."
+            }
+          ],
+          "hint": "Write out four coefficients. In the difference of the two evaluations, which powers disappear?",
+          "review": [
+            {
+              "target": "u03/roots/independent",
+              "label": "Prove independence by matching coefficients"
+            }
+          ],
+          "solution": "Zero satisfies the condition. Evaluating a linear combination preserves equality of the two values, proving closure. For \\(p=a+bt+ct^2+dt^3\\) the condition is equivalent to \\(4b+16d=0\\), so \\(b=-4d\\). Thus W consists of all \\(a+ct^2+d(t^3-4t)\\). The polynomials \\(1\\), \\(t^2\\) and \\(t^3-4t\\) span W. In a zero combination the constant, quadratic and cubic coefficients force all three weights to vanish. This basis gives dimension three."
+        }
+      ]
+    }
+  ]
+}

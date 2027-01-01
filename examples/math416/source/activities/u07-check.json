@@ -1,0 +1,191 @@
+{
+  "title": "Diagonalization and inner products",
+  "solve": 10,
+  "slides": [
+    {
+      "id": "shear",
+      "title": "A repeated diagonal entry",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "shear",
+          "prompt": "The map \\(B(x,y)=(3x+y,3y)\\) on the real plane has only the eigenvalue three. Does it have an eigenbasis?",
+          "fields": [
+            {
+              "id": "basis",
+              "label": "Eigenbasis",
+              "type": "choice",
+              "choices": {
+                "yes": "Yes",
+                "no": "No"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "An eigenbasis of the plane needs two independent vectors. Check how many directions solve the eigenvector equation."
+              }
+            }
+          ],
+          "hint": "Set \\(B(x,y)=3(x,y)\\) and simplify the first entry.",
+          "review": [
+            {
+              "target": "u07/oblique/diagonal",
+              "label": "Review the role of independent directions"
+            }
+          ],
+          "solution": "The first equation gives \\(3x+y=3x\\), so \\(y=0\\). Every eigenvector lies on the horizontal line. Only one independent eigenvector is available, so B has no eigenbasis.",
+          "note": "Which equation restricts the possible eigenvectors?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "An entry above the diagonal",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "On \\(\\mathbb R^2\\), \\(A_t=\\begin{pmatrix}4&t\\\\0&5\\end{pmatrix}\\). For which real \\(t\\) is this matrix diagonalizable?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Only \\(t=0\\)",
+                "b": "All \\(t\\)",
+                "c": "Only \\(t\\ne0\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does the current basis have to be the diagonalizing basis?",
+                "c": "What does the matrix already look like at \\(t=0\\)?"
+              }
+            }
+          ],
+          "hint": "Compare the diagonal values before testing any special entry above them.",
+          "solution": "The distinct eigenvalues \\(4\\) and \\(5\\) give two independent eigenvectors. In fact \\((1,0)\\) and \\((t,1)\\) work for every \\(t\\).",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-2",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ],
+          "note": "Which hypothesis changed from the example with a repeated four?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "An inverse acting on an eigenline",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "Let \\(Tv=-3v\\) for \\(v\\ne0\\) and \\(T\\) invertible. What is \\(T^{-1}(6v)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-2v\\)",
+                "b": "\\(-18v\\)",
+                "c": "\\(2v\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Did you apply \\(T\\) or undo its effect?",
+                "c": "What sign does \\(T\\) give a positive multiple of \\(v\\)?"
+              }
+            }
+          ],
+          "hint": "Find the input \\(av\\) for which \\(T(av)=6v\\).",
+          "solution": "\\(T(av)=-3av\\) by linearity, so the required input has \\(a=-2\\). Applying \\(T\\) verifies the sign and magnitude.",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-3",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ],
+          "note": "Why can there be no second preimage off this line?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A norm test over complex scalars",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Let \\(u,v\\) be nonzero vectors in a complex inner product space. You know \\(\\|u\\|^2+\\|v\\|^2=\\|u+v\\|^2\\). What must hold?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\langle u,v\\rangle=0\\)",
+                "b": "\\(\\operatorname{Im}\\langle u,v\\rangle=0\\)",
+                "c": "\\(\\operatorname{Re}\\langle u,v\\rangle=0\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can a nonzero complex number cancel with its own conjugate when added?",
+                "b": "What part of \\(z\\) appears in \\(z+\\bar z\\)?"
+              }
+            }
+          ],
+          "hint": "Expand the square and combine the conjugate pair.",
+          "solution": "Only \\(2\\operatorname{Re}\\langle u,v\\rangle\\) appears alongside the two squared norms. Taking \\(u=1,v=i\\) gives equality with a nonzero imaginary inner product.",
+          "review": [
+            {
+              "target": "u07/film-norm/step-5",
+              "label": "Lengths, orthogonality and eigenvalue bounds"
+            }
+          ],
+          "note": "What additional information would the same test with \\(iv\\) supply?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Equality in two norm bounds",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "For \\(u\\ne0\\) take \\(v=-2u\\). Which inequalities hold with equality?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Both Cauchy–Schwarz and the triangle inequality",
+                "b": "Only Cauchy–Schwarz",
+                "c": "Only the triangle inequality",
+                "d": "Neither"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Do the steps reinforce each other?",
+                "c": "Compare the two lengths when \\(u+v=-u\\).",
+                "d": "Which bound uses the modulus of the inner product?"
+              }
+            }
+          ],
+          "hint": "Check dependence and the sign of the inner product separately.",
+          "solution": "The vectors are dependent so Cauchy–Schwarz is sharp. Yet \\(\\|u+v\\|=\\|u\\|\\) while \\(\\|u\\|+\\|v\\|=3\\|u\\|\\).",
+          "review": [
+            {
+              "target": "u07/film-triangle/step-4",
+              "label": "Triangle inequality and the parallelogram identity"
+            }
+          ],
+          "note": "How does the sign affect the two tests differently?"
+        }
+      ]
+    }
+  ]
+}

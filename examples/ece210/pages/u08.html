@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Fourier series and periodic filtering</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What tones make a square wave?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Harmonics of a square wave">
+<p class="goal">Find the harmonics in one period and predict how a filter changes each one.</p><h2><span>Harmonics of a square wave</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-start.mp4" poster="../assets/boards/u08-start-start.webp" aria-label="What tones make a square wave?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-start.mp4" poster="../assets/boards/u08-start-start.webp" aria-label="Harmonics of a square wave"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.903 --&gt; 00:00:04.840
@@ -92,9 +92,9 @@ is the constant term.
 All we have to do is measure an area.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-start-end.webp" width="960" height="720" alt="What tones make a square wave?" loading="lazy">
+<img class="board" src="../assets/boards/u08-start-end.webp" width="960" height="720" alt="Harmonics of a square wave" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 11 <b>Overview</b></span>
+<span>Slide 1 of 11 <b>Harmonics of a square wave</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -182,8 +182,8 @@ Where would you draw the new mean?
 <button class="seek" type="button" aria-label="Seek to 0:37, Change the levels">0:37</button>
 <div><strong>Change the levels</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +3\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>−</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle -1\,\mathrm V</annotation></semantics></math></span></div>
 <p>Now let the switch spend one second at plus three volts and one second at minus one volt. The area below zero counts as negative. Where would you draw the new mean?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="DC term of a two-level signal">
+<h2><span>DC term of a two-level signal</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-2">A switch spends half of each cycle at +3 V and the other half at −1 V. What is the constant Fourier term?</legend>
 <img class="figure" src="../assets/figures/u08-question-2.svg" alt="Over two cycles the voltage alternates between +3 V and −1 V. The high and low intervals are equally long." loading="lazy"><label class="choice">
@@ -214,7 +214,7 @@ Where would you draw the new mean?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>+1 V</b> The mean is the signed average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>3</mn><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">(3-1)/2=1</annotation></semantics></math></span> V.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 11 <b>Question 1</b></span>
+<span>Slide 3 of 11 <b>DC term of a two-level signal</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Filtering a bipolar square wave">
@@ -372,8 +372,8 @@ used to bring the sum down to one.
 <button class="seek" type="button" aria-label="Seek to 1:42, Filtered waveform">1:42</button>
 <div><strong>Filtered waveform</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>4</mn><mi>π</mi></mfrac><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\frac4\pi\sin(\omega_0 t)</annotation></semantics></math></span></div>
 <p>Only the fundamental gets through, so the square wave becomes a single sine wave. The output y of t equals four over pi times the sine of omega naught times t. Four over pi is about one point two seven, so the crest actually rises above the original plateau. At that point, the harmonics we removed used to bring the sum down to one.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Output of a low-pass filter">
+<h2><span>Output of a low-pass filter</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-4">A square wave has zero mean and only odd harmonics. A low-pass filter passes its fundamental and blocks the third harmonic and everything above it. What comes out?</legend>
 <img class="figure" src="../assets/figures/u08-question-4.svg" alt="Odd harmonics at the fundamental, three times the fundamental and higher. The filter passes the shaded band that contains only the fundamental." loading="lazy"><label class="choice">
@@ -404,7 +404,7 @@ used to bring the sum down to one.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>A sinusoid</b> Only the fundamental survives, so the output contains a single sinusoid.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 11 <b>Question 2</b></span>
+<span>Slide 5 of 11 <b>Output of a low-pass filter</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-coeff">Next</a></nav></article>
 <article id="slide-coeff" tabindex="-1" data-stage="prelecture" data-title="First Fourier sine coefficient">
@@ -747,8 +747,8 @@ would lose part of the power.
 <button class="seek" type="button" aria-label="Seek to 0:45, Power from the coefficients">0:45</button>
 <div><strong>Power from the coefficients</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>c</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>c</mi><mn>0</mn></msub><mo>=</mo><msub><mi>c</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle c_{-1}=c_0=c_1=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>2</mn><mn>2</mn></msup><mo>=</mo><mn>12</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P=2^2+2^2+2^2=12</annotation></semantics></math></span></div>
 <p>Reading from left to right, c sub minus one, c sub zero and c sub one all equal two. Parseval&#39;s relation says the mean square is the sum of the squared magnitudes of all the coefficients. So the mean square is two squared plus two squared plus two squared, or twelve. Leaving out the negative frequency would lose part of the power.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Negative-frequency coefficient of a cosine">
+<h2><span>Negative-frequency coefficient of a cosine</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-probe">A real cosine has peak amplitude 6 and zero phase. What is the complex Fourier coefficient at its negative frequency?</legend>
 <label class="choice">
@@ -779,7 +779,7 @@ would lose part of the power.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>3</b> Each exponential gets half the peak amplitude. With zero phase both coefficients are positive real numbers.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 11 <b>Question 3</b></span>
+<span>Slide 9 of 11 <b>Negative-frequency coefficient of a cosine</b></span>
 <a class="prev" href="#slide-pair">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Mean-square output voltage">
@@ -882,11 +882,11 @@ mean square is six volts squared.
 <button class="seek" type="button" aria-label="Seek to 0:43, Change the filter">0:43</button>
 <div><strong>Change the filter</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>H</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle H(0)=1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>H</mi><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |H(\omega)|=\frac12</annotation></semantics></math></span></div>
 <p>Now let H at zero equal one, so the constant passes unchanged. At frequency omega, the magnitude of H is one half. That cuts the cosine amplitude from four volts to two. Squaring that factor leaves a quarter of the cosine&#39;s original contribution, or two volts squared. Add the unchanged four from the constant and our new mean square is six volts squared.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What survives the filter?">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Fourier coefficients after filtering">
+<h2><span>Fourier coefficients after filtering</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-recap.mp4" poster="../assets/boards/u08-recap-start.webp" aria-label="What survives the filter?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-recap.mp4" poster="../assets/boards/u08-recap-start.webp" aria-label="Fourier coefficients after filtering"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:04.880
@@ -940,9 +940,9 @@ of the surviving complex
 coefficients to get the mean square.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-recap-end.webp" width="960" height="720" alt="What survives the filter?" loading="lazy">
+<img class="board" src="../assets/boards/u08-recap-end.webp" width="960" height="720" alt="Fourier coefficients after filtering" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 11 <b>Summary</b></span>
+<span>Slide 11 of 11 <b>Fourier coefficients after filtering</b></span>
 <a class="prev" href="#slide-5">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1289,8 +1289,8 @@ flatten the pulse have been removed.
 <button class="seek" type="button" aria-label="Seek to 1:41, Rebuild the output">1:41</button>
 <div><strong>Rebuild the output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">[</mo><mn>1</mn><mo>+</mo><mfrac><mn>4</mn><mi>π</mi></mfrac><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>π</mi><mi>t</mi><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\left[1+\frac4{\pi}\cos(\pi t)\right]\mathrm{V}</annotation></semantics></math></span></div>
 <p>The positive and negative frequency components of the first harmonic combine to give this one cosine. Adding back the mean gives y of t equals one plus four over pi times cosine pi t, in volts. Notice that its peak is higher than two volts. The higher harmonics that would flatten the pulse have been removed.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
-<article id="guided" tabindex="-1" data-stage="homework" data-title="What changes when a square wave moves up?">
-<h2><span>What changes when a square wave moves up?</span></h2>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Filtering a square wave with a DC offset">
+<h2><span>Filtering a square wave with a DC offset</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
 <p class="scenario">A two-second periodic voltage is 5 V from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math></span> to 1 s and −1 V from 1 to 2 s. An ideal low-pass filter passes DC and the fundamental unchanged and rejects all higher harmonics.</p><img class="figure" src="../assets/figures/u08-question-guided.svg" alt="Over one period the voltage equals 5 V for one second and −1 V for the next second. The pattern repeats." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-step-1">1) What is the mean voltage?</legend>
@@ -1417,7 +1417,8 @@ flatten the pulse have been removed.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u09.html">Unit 9</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Build a periodic waveform one harmonic at a time">
-<h2><span>Build a periodic waveform one harmonic at a time</span></h2>
+<p>Today we&#39;ll use a Fourier series to find which tones make up a repeating signal. Last time we sent two sinusoids through a filter. Picture the flat sections and abrupt jumps in a square wave. Can we approximate those sharp corners by adding smooth sinusoids? The key is to look at one full period of the square wave.</p>
+<p>We&#39;ll look for a constant term and for tones that fit a whole number of cycles into that period. We&#39;ll find how much of each frequency to include, then see which parts survive a filter. Let&#39;s start with the constant term. What steady voltage would give us the same area over one period?</p><h2><span>Build a periodic waveform one harmonic at a time</span></h2>
 <p>The constant coefficient sets the mean. The first harmonic repeats once in each period and the second repeats twice. Increase the number of terms and compare the approximation near a jump and between jumps.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><msub><mi>a</mi><mn>0</mn></msub><mn>2</mn></mfrac><mo>+</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></munderover><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">[</mo><msub><mi>a</mi><mi>n</mi></msub><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>b</mi><mi>n</mi></msub><mi>sin</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>n</mi><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">]</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)=\frac{a_0}{2}+\sum_{n=1}^\infty\bigl[a_n\cos(n\omega_0 t)+b_n\sin(n\omega_0 t)\bigr]</annotation></semantics></math></span></div>
 
@@ -1448,17 +1449,17 @@ flatten the pulse have been removed.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-start-start.webp" alt=""></span><b>Harmonics of a square wave</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overview-start.webp" alt=""></span><b>Mean value and the DC term</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>DC term of a two-level signal</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-start.webp" alt=""></span><b>Filtering a bipolar square wave</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Output of a low-pass filter</b></a>
 <a href="#slide-coeff"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-coeff-start.webp" alt=""></span><b>First Fourier sine coefficient</b></a>
 <a href="#slide-harmonics"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-harmonics-start.webp" alt=""></span><b>Symmetry and even harmonics</b></a>
 <a href="#slide-pair"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-pair-start.webp" alt=""></span><b>Complex Fourier coefficients</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Negative-frequency coefficient of a cosine</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-summary-start.webp" alt=""></span><b>Mean-square output voltage</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-recap-start.webp" alt=""></span><b>Fourier coefficients after filtering</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Mean voltage</b></a>
@@ -1467,7 +1468,7 @@ flatten the pulse have been removed.
 <div data-list="homework">
 <a class="print-link" href="#print-homework">Print Assignment View</a>
 <div class="items"><a href="#slide-worked"><span>Worked Example</span><b>A pulse train through a low-pass filter</b></a>
-<a href="#guided"><span>Guided Practice</span><b>What changes when a square wave moves up?</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Filtering a square wave with a DC offset</b></a>
 <a href="#challenge"><span>Problem 1</span><b>Recombining a filtered harmonic pair</b></a></div></div></div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
 <img alt=""></dialog>

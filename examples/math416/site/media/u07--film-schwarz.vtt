@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.206
+The inner product of two real vectors
+
+00:00:03.206 --> 00:00:06.440
+measures how much they point together.
+
+00:00:06.440 --> 00:00:09.106
+How large can its absolute value
+
+00:00:09.106 --> 00:00:17.765
+become if their lengths are fixed?
+
+00:00:17.885 --> 00:00:21.893
+If u is zero,
+the inner product vanishes.
+
+00:00:21.893 --> 00:00:23.719
+Otherwise split v into
+
+00:00:23.719 --> 00:00:25.204
+a multiple of u
+
+00:00:25.204 --> 00:00:27.920
+and a perpendicular residual w,
+
+00:00:27.920 --> 00:00:29.403
+just as before.
+
+00:00:31.444 --> 00:00:32.852
+Use Pythagoras.
+
+00:00:32.852 --> 00:00:34.903
+The squared norm of the
+
+00:00:34.903 --> 00:00:39.445
+first term contains a fourth
+power in the denominator,
+
+00:00:39.445 --> 00:00:43.643
+canceled in part by
+the squared length of u.
+
+00:00:45.440 --> 00:00:48.496
+Dropping the nonnegative
+last term gives
+
+00:00:48.496 --> 00:00:52.454
+a lower bound for
+the squared length of v.
+
+00:00:52.454 --> 00:00:57.491
+Multiply by the squared length
+of u and take square roots.
+
+00:00:59.484 --> 00:01:02.718
+This is the Cauchy Schwarz inequality,
+
+00:01:02.718 --> 00:01:05.805
+valid over real and complex fields.
+
+00:01:05.805 --> 00:01:08.326
+Which step could be strict,
+
+00:01:08.326 --> 00:01:16.663
+and when does equality survive?
+
+00:01:16.783 --> 00:01:19.451
+Only the dropped term matters.
+
+00:01:19.451 --> 00:01:21.874
+Equality means w is zero,
+
+00:01:21.874 --> 00:01:24.602
+so v is a multiple of u.
+
+00:01:24.602 --> 00:01:28.822
+Including the zero case,
+equality holds exactly for
+
+00:01:28.822 --> 00:01:30.225
+dependent pairs.
+
+00:01:32.218 --> 00:01:33.577
+In particular,
+
+00:01:33.577 --> 00:01:36.292
+multiplying a nonzero vector by i
+
+00:01:36.292 --> 00:01:39.106
+preserves equality in this bound.
+
+00:01:39.106 --> 00:01:43.254
+But the inner product itself
+can then be imaginary.
+

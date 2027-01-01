@@ -1,0 +1,718 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Trace of two projections in different directions",
+      "scene": {
+        "alt": "Trace of two projections in different directions.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u=(1\\phantom{,0),\\quad v=(3,4)/5}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u=(1,0),\\quad v=(3,4)/5",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "P=uu^*\\phantom{,\\quad Q=vv^*}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "P=uu^*,\\quad Q=vv^*",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Q\\phantom{=\\frac1{25}\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Q=\\frac1{25}\\begin{pmatrix}9&12\\\\12&16\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "PQ\\phantom{=\\frac1{25}\\begin{pmatrix}9&12\\\\0&0\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "PQ=\\frac1{25}\\begin{pmatrix}9&12\\\\0&0\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{tr}(PQ)\\phantom{=9/25}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{tr}(PQ)=9/25",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\operatorname{tr}(P^2Q)\\phantom{=\\operatorname{tr}(PQP)}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\operatorname{tr}(P^2Q)=\\operatorname{tr}(PQP)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "PQP\\phantom{=\\frac1{25}\\begin{pmatrix}9&0\\\\0&0\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "PQP=\\frac1{25}\\begin{pmatrix}9&0\\\\0&0\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "PQP\\,u\\phantom{=\\langle u,v\\rangle\\langle v,u\\rangle u}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "PQP\\,u=\\langle u,v\\rangle\\langle v,u\\rangle u",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{tr}(PQ)\\phantom{=|\\langle u,v\\rangle|^2}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{tr}(PQ)=|\\langle u,v\\rangle|^2",
+            "size": 50
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\phantom{\\le\\operatorname{tr}(PQ)\\le1}",
+            "size": 50
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\le\\operatorname{tr}(PQ)\\le1",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Trace of two projections in different directions",
+          "say": "Project onto the horizontal axis and onto the line through three, four. Both projections are positive. What happens to the trace if we compose them?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 5,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Call the horizontal projection P and the other Q. Each fixes its unit direction and discards the perpendicular component. Their matrices are outer products of the unit columns.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The second projection has entries nine, twelve, twelve and sixteen, all divided by twenty five. Check the diagonal sum. It is one, the same as the horizontal projection.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Apply the horizontal projection last. Only the top row survives. Is the product self-adjoint? Is its trace negative, zero or positive?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "The off diagonal entries disagree, so this product is not self-adjoint. Yet the diagonal sum is positive, nine twenty fifths. Why is that a square?",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Use the fact that projection twice equals projection once. Inside the trace, replace the first projection by its square and move one copy to the end.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Multiplying on the right by the horizontal projection keeps just the first column. The new matrix is diagonal and positive. Its trace is unchanged.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Follow the horizontal unit vector through the three projections. The middle step takes a component along v. The last step takes a component back along u.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "The two inner products are conjugates, producing the squared magnitude. The same computation works for any pair of unit directions in finite dimension.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -162
+                ],
+                "eq-8-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "label": "Step 10",
+          "say": "If the lines agree this trace is one. If they are perpendicular the trace drops to zero. The trace records how much of the first direction survives the round trip.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-8-2": [
+                  0,
+                  -324
+                ],
+                "eq-9-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "Reading a block sum",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Consider \\(B=J_2(-2)\\oplus J_1(3)\\oplus J_1(-2)\\). How many independent eigenvectors for \\(-2\\) can be selected?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1\\)",
+                "b": "\\(2\\)",
+                "c": "\\(3\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "A block of size one still has a first vector.",
+                "c": "Does a block of size two supply two independent ordinary eigenvectors?"
+              }
+            }
+          ],
+          "hint": "Count the blocks for the requested eigenvalue, including separated blocks.",
+          "solution": "Each of the two blocks at \\(-2\\) contributes its first coordinate direction. The block at \\(3\\) contributes none to this eigenspace.",
+          "review": [
+            {
+              "target": "u10/film-blocks/step-2",
+              "label": "Algebraic and geometric multiplicities by block"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Characteristic factors from repeated entries",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "For \\(B=J_2(-2)\\oplus J_1(3)\\oplus J_1(-2)\\), which polynomial is \\(\\det(zI-B)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((z+2)^3(z-3)\\)",
+                "b": "\\((z+2)^2(z-3)\\)",
+                "c": "\\((z-2)^3(z+3)\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Check the degree against the size of the matrix.",
+                "c": "Test the proposed polynomial at the first diagonal value."
+              }
+            }
+          ],
+          "hint": "Count positions rather than blocks when forming the product.",
+          "solution": "All three diagonal copies of \\(-2\\) give \\(z+2\\). The remaining entry gives \\(z-3\\). The total degree is four.",
+          "review": [
+            {
+              "target": "u10/film-characteristic/step-4",
+              "label": "Characteristic polynomial and Cayley–Hamilton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Trace from the cubic coefficient",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "For \\(p(z)=(z+2)^3(z-3)\\), what is the trace of a matrix with characteristic polynomial \\(p\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1\\)",
+                "b": "\\(3\\)",
+                "c": "\\(-3\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Count each root with its full multiplicity.",
+                "b": "How is the trace related to the sign of this coefficient?"
+              }
+            }
+          ],
+          "hint": "Take the constant from one factor and the leading term from every other factor.",
+          "solution": "The coefficient of \\(z^3\\) is \\(2+2+2-3=3\\). Its negative is \\(-3\\). Directly, \\(3(-2)+3=-3\\).",
+          "review": [
+            {
+              "target": "u10/film-characteristic/step-5",
+              "label": "Characteristic polynomial and Cayley–Hamilton"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "Determinant from the same data",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "A matrix has \\(p(z)=(z+2)^3(z-3)\\) with \\(p(z)=\\det(zI-B)\\). Find \\(\\det(B^{-1})\\).",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-24\\)",
+                "b": "\\(-1/24\\)",
+                "c": "\\(1/24\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "You computed a determinant. Which matrix does the question ask about?",
+                "c": "Count the negative factors in the original diagonal product."
+              }
+            }
+          ],
+          "hint": "Check the dimension parity and then use the product with the inverse.",
+          "solution": "\\(p(0)=2^3(-3)=-24=\\det B\\) because the dimension is even. The inverse exists and has determinant \\(-1/24\\).",
+          "review": [
+            {
+              "target": "u10/film-product/step-4",
+              "label": "Multiplicativity and the invertibility criterion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "Recovering a chain length",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "A seven-dimensional nilpotent operator \\(N\\) satisfies \\(\\dim\\ker N=3\\), \\(\\dim\\ker N^2=5\\), \\(\\dim\\ker N^3=6\\) and \\(\\dim\\ker N^4=7\\). How large is the largest Jordan block? Recover every block size and justify uniqueness.",
+          "fields": [
+            {
+              "type": "number",
+              "key": 4,
+              "abs": 0.0001,
+              "rel": 0,
+              "id": "result",
+              "label": "Largest block size",
+              "feedback": "Look for the first power that kills all seven dimensions. A kernel dimension itself counts vectors in a basis, not the length of a single chain."
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "All block sizes and justification",
+              "rubric": "Distinguish the count reaching a length from the count ending there. Recompute the four kernel dimensions from your proposed blocks."
+            }
+          ],
+          "hint": "Compare successive increases starting at \\(\\dim\\ker I=0\\). Each block contributes one new dimension until its length is exhausted.",
+          "review": [
+            {
+              "target": "u10/film-blocks/step-7",
+              "label": "Block lengths from kernel dimensions"
+            }
+          ],
+          "solution": "The increases are \\(3,2,1,1,0\\). So three chains reach length one, two reach length two and one reaches both lengths three and four. Subtracting consecutive counts leaves one block of each size \\(1,2,4\\). These lengths sum to seven. The differences determine each count, leaving no other partition."
+        }
+      ]
+    }
+  ]
+}

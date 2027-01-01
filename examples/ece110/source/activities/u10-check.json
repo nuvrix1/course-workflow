@@ -1,0 +1,151 @@
+{
+  "title": "BJT bias and operating regions",
+  "slides": [
+    {
+      "id": "check",
+      "title": "A smaller collector resistor",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "A grounded-emitter NPN has a 6.2 V supply and 40 µA of base current. Use β = 100 and a saturation voltage of 0.2 V. Reduce the collector resistor from 2 kΩ to 1 kΩ. Which region describes the new operating point?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Region",
+              "choices": {
+                "cutoff": "Cutoff",
+                "active": "Active",
+                "saturated": "Saturation"
+              },
+              "feedback": "Recalculate the load limit. Did the base current change when the resistor changed?",
+              "key": "active"
+            }
+          ],
+          "solution": "The supply can now furnish 6 mA through the resistor at saturation. The base asks for 4 mA, so the transistor remains above the saturation voltage at 6.2 − 4 = 2.2 V.",
+          "hint": "Try 4 mA in the new resistor and compare the resulting collector voltage with 0.2 V.",
+          "review": [
+            {
+              "target": "u10-lesson/bias/demand",
+              "label": "Current requested by the base"
+            }
+          ],
+          "note": "Why can the same base current put two circuits in different regions?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Input below turn-on",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "An input source gives \\(0.4\\,\\mathrm V\\) through a positive base resistor. The grounded emitter model uses \\(V_{BE,\\rm on}=0.7\\,\\mathrm V\\). The collector connects through \\(1\\,\\mathrm{k}\\Omega\\) to \\(5\\,\\mathrm V\\). What is \\(V_{CE}\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\,\\mathrm V\\)",
+                "b": "\\(5\\,\\mathrm V\\)",
+                "c": "\\(0.7\\,\\mathrm V\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does an open collector path place the collector at ground?",
+                "c": "Across which terminals does the stated turn-on voltage apply?"
+              }
+            }
+          ],
+          "hint": "Decide whether the base draws current before writing a collector equation.",
+          "solution": "The base junction is off. With \\(I_B=0\\), the model gives \\(I_C=0\\). No resistor drop leaves \\(V_{CE}=V_{CC}=5\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u10-lesson/film-base/step-7",
+              "label": "Base drive and the input loop"
+            }
+          ],
+          "note": "Account for the voltage across each resistor in this state."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A different transistor in the same circuit",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A circuit holds \\(I_B=60\\,\\mu\\mathrm A\\) and limits \\(I_C\\) to \\(5\\,\\mathrm{mA}\\). Swap a transistor with \\(\\beta=50\\) for one with \\(\\beta=100\\). Keep all other parameters fixed. How does \\(I_C\\) change?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "From \\(3\\) to \\(5\\,\\mathrm{mA}\\)",
+                "b": "From \\(3\\) to \\(6\\,\\mathrm{mA}\\)",
+                "c": "It stays at \\(5\\,\\mathrm{mA}\\)."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Can the unchanged collector loop support the new active prediction?",
+                "c": "Does the first device have enough base drive to reach the limit?"
+              }
+            }
+          ],
+          "hint": "Compare the requested current with the circuit limit twice.",
+          "solution": "The first request is \\(3\\,\\mathrm{mA}\\), below the limit. The second is \\(6\\,\\mathrm{mA}\\), above it. Only the replacement saturates.",
+          "review": [
+            {
+              "target": "u10-lesson/film-saturation/step-4",
+              "label": "The collector current limit and saturation"
+            }
+          ],
+          "note": "Identify the operating region before and after the swap. Explain what limits each current."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Two possible sensor settings",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A grounded emitter device reads exactly \\(V_{CE,\\rm sat}\\). The collector loop limits current to \\(4\\,\\mathrm{mA}\\) and \\(\\beta=80\\). Which base currents could produce that reading in this model?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Only \\(50\\,\\mu\\mathrm A\\)",
+                "b": "Any positive value up to \\(50\\,\\mu\\mathrm A\\)",
+                "c": "Any value at or above \\(50\\,\\mu\\mathrm A\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "What happens to collector voltage beyond the edge?",
+                "b": "Try half the boundary drive. Does the active current reach the limit?"
+              }
+            }
+          ],
+          "hint": "Distinguish the minimum drive required from the actual drive.",
+          "solution": "The boundary is \\(4\\,\\mathrm{mA}/80=50\\,\\mu\\mathrm A\\). Stronger drive still leaves the collector at the same limit. An output measurement alone cannot resolve the extra drive.",
+          "review": [
+            {
+              "target": "u10-lesson/film-saturation/step-5",
+              "label": "The collector current limit and saturation"
+            }
+          ],
+          "note": "Give two base currents consistent with the same reading and check both active predictions."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

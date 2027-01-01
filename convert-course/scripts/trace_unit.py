@@ -1,4 +1,4 @@
-"""Trace a unit from a CSV outline and local HTML."""
+"""Trace local course pages or inspect unit openings from an outline."""
 
 import argparse
 import csv
@@ -7,6 +7,8 @@ import re
 from copy import deepcopy
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from cue_sheet import captions
 
 try:
     from lxml import html
@@ -52,17 +54,48 @@ def catalog(manifest):
     return entries
 
 
-def read_page(path):
+def read_page(path, *, opening=False):
     if path.suffix.lower() not in (".html", ".htm"):
         raise ValueError("Expected an HTML file")
     parser = html.HTMLParser(no_network=True)
     page = html.document_fromstring(path.read_text(encoding="utf-8-sig"), parser=parser)
+    omit = "//template"
+    if opening:
+        # The standalone editions embed WebVTT beside their video elements.
+        omit = "//template[not(@class='vtt') or *]|//*[@data-practice]"
     for node in page.xpath(
-        "//script|//style|//template|//*[@hidden]|//*[@aria-hidden='true']|"
+        f"//script|//style|{omit}|//*[@hidden]|//*[@aria-hidden='true']|"
         "//*[@data-submission]|//*[@data-feedback]|//*[@data-solution]"
     ):
         node.drop_tree()
     return page
+
+
+def opening_catalog(manifest):
+    """Read only the first prelecture link in each unit of an engineering outline."""
+    if manifest.is_symlink():
+        raise ValueError("Expected a regular course index")
+    index = read_page(manifest)
+    entries = {}
+    for unit in index.xpath("//*[@id='catalog']//details[@id][nav/a[@data-to='prelecture']]"):
+        key = unit.get("id")
+        if "unit" in unit.classes:
+            key = key.removeprefix("unit-")
+        if not key or key in entries:
+            raise ValueError("Missing or duplicate unit id in the course index")
+        link = unit.xpath("(nav/a[@data-to='prelecture'])[1]")[0]
+        path, _, fragment = link.get("href", "").partition("#")
+        if not re.fullmatch(r"(?:[\w.-]+/)*[\w.-]+\.html?", path) or ".." in path.split("/"):
+            raise ValueError("Expected a relative HTML page in the course index")
+        heading = unit.find("summary")
+        entries[key] = {
+            "title": prose(heading) if heading is not None else key,
+            "stages": {"lesson": [(path, "")]},
+            "fragment": unquote(fragment),
+        }
+    if not entries:
+        raise ValueError("No unit prelectures found under #catalog")
+    return entries
 
 
 def prose(node):
@@ -129,6 +162,76 @@ def describe(root, path, form):
             yield "Review: " + link
 
 
+def rehearsal_track(root, raw):
+    # Silent courseflow builds still ship WebVTT for the board.
+    film = json.loads(raw)
+    base = film.get("base") if isinstance(film, dict) else None
+    if isinstance(base, str) and re.fullmatch(r"[a-z0-9-]+--[a-z0-9-]+", base):
+        return local_path(root, f"media/{base}.vtt")
+
+
+def opening_text(root, path, clip):
+    embedded = clip.xpath("following-sibling::*[1][self::template and @class='vtt']/text()")
+    if embedded:
+        return embedded[0]
+    tracks = clip.xpath(".//track[not(@kind) or @kind='captions' or @kind='subtitles']/@src")
+    track = None
+    if tracks:
+        track = local_path(root, tracks[0], base=path.parent)
+    elif "data-film" in clip.attrib:
+        track = rehearsal_track(root, clip.get("data-film"))
+    if track is not None:
+        if track.suffix.lower() != ".vtt":
+            raise ValueError("Expected a WebVTT caption file")
+        return track.read_text(encoding="utf-8-sig")
+
+
+def opening_lines(root, path, clip, seconds):
+    slides = clip.xpath("ancestor-or-self::*[@data-slide or @data-stage][1]")
+    anchor = slides[0].get("id") if slides else None
+    yield f"  {path.relative_to(root).as_posix()}" + (f"#{anchor}" if anchor else "")
+    if slides:
+        goals = slides[0].find_class("goal")
+        if goals:
+            yield f"    Goal: {prose(goals[0])}"
+    text = opening_text(root, path, clip)
+    shown = False
+    if text:
+        for start, end, words in captions(text):
+            if start < seconds * 1000:
+                shown = True
+                yield f"    {start/1000:.3f}–{end/1000:.3f}  {words}"
+    if not shown:
+        yield "    No opening captions in this interval"
+
+
+def opening_rows(root, pages, seconds, fragment=""):
+    found = False
+    for name, _ in pages:
+        path = local_path(root, name)
+        page = read_page(path, opening=True)
+        if fragment and not page.xpath("//*[@id=$anchor]", anchor=fragment):
+            raise ValueError(f"Missing prelecture anchor in {name}")
+        for node in page.xpath(
+            "//*[@data-film or self::video or self::audio or @data-question or "
+            "self::form[@class='exercise']]"
+            "[not(ancestor-or-self::*[@data-stage][@data-stage!='prelecture' and @data-stage!='lesson'])]"
+            "[not($anchor) or ancestor-or-self::*[@id=$anchor] or preceding::*[@id=$anchor]]",
+            anchor=fragment,
+        ):
+            question = "data-question" in node.attrib or node.tag == "form"
+            if found and question:
+                prompts = node.find_class("question-prompt") or node.xpath(".//legend")
+                prompt = prose(prompts[0]) if prompts else ""
+                anchor = f"#{node.get('id')}" if node.get("id") else ""
+                yield f"  Next question: {name}{anchor}  {prompt}".rstrip()
+                return
+            if not found and not question:
+                found = True
+                yield from opening_lines(root, path, node, seconds)
+    yield "  No following lesson question" if found else "  No assigned lesson clip"
+
+
 def page_rows(root, path, paper, details):
     page = read_page(path)
     seen = set()
@@ -142,12 +245,9 @@ def page_rows(root, path, paper, details):
         if details:
             tracks = list(targets(root, path, slide, ".//track/@src"))
             if not tracks:
-                # Rehearsals have timed captions without an audio player.
                 for raw in slide.xpath(".//@data-film"):
-                    film = json.loads(raw)
-                    base = film.get("base") if isinstance(film, dict) else None
-                    if isinstance(base, str) and re.fullmatch(r"[a-z0-9-]+--[a-z0-9-]+", base):
-                        track = local_path(root, f"media/{base}.vtt")
+                    track = rehearsal_track(root, raw)
+                    if track is not None:
                         tracks.append(track.relative_to(root).as_posix())
             for track in tracks:
                 yield "    Captions: " + track
@@ -171,15 +271,28 @@ def page_rows(root, path, paper, details):
             yield "    Page only: " + ", ".join(sorted(seen - ids))
 
 
-def trace(manifest, unit=None, *, details=False):
+def trace(manifest, unit=None, *, details=False, openings=None):
     root = manifest.resolve().parent
-    entries = catalog(manifest)
+    if manifest.suffix.lower() in (".htm", ".html"):
+        if openings is None:
+            raise ValueError("Use --openings SECONDS with a course index")
+        entries = opening_catalog(manifest)
+    else:
+        entries = catalog(manifest)
+    if unit is not None and unit not in entries:
+        raise ValueError("Unknown unit")
+    if openings is not None:
+        selected = entries if unit is None else {unit: entries[unit]}
+        for key, entry in selected.items():
+            yield f'{key}  {entry["title"]}'
+            yield from opening_rows(
+                root, entry["stages"].get("lesson", []), openings, entry.get("fragment", "")
+            )
+        return
     if unit is None:
         for key, entry in entries.items():
             yield f'{key}  {entry["title"]}  ({len(entry["stages"])}/{len(STAGES)} stages)'
         return
-    if unit not in entries:
-        raise ValueError("Unknown unit")
     selected = entries[unit]
     yield f'{unit}  {selected["title"]}'
     for stage in STAGES:
@@ -191,15 +304,20 @@ def trace(manifest, unit=None, *, details=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("manifest", type=Path, help="CSV outline")
+    parser.add_argument("manifest", type=Path, help="CSV outline or local engineering index for --openings")
     parser.add_argument("unit", nargs="?", help="Omit to list units")
-    parser.add_argument("--details", action="store_true",
-                        help="Include prompts, choices, caption paths and review links")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--details", action="store_true",
+                      help="Include prompts, choices, caption paths and review links")
+    mode.add_argument("--openings", type=int, metavar="SECONDS",
+                      help="Show the first assigned clip's opening captions and next lesson question")
     args = parser.parse_args()
     if args.details and args.unit is None:
         parser.error("Choose a unit to trace")
+    if args.openings is not None and args.openings < 1:
+        parser.error("Choose a positive number of seconds")
     try:
-        print("\n".join(trace(args.manifest, args.unit, details=args.details)))
+        print("\n".join(trace(args.manifest, args.unit, details=args.details, openings=args.openings)))
     except (OSError, ValueError, csv.Error, html.etree.ParserError) as exc:
         parser.error(f"Check the outline and pages ({exc})")
 

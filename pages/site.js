@@ -4,7 +4,13 @@
   const list = document.getElementById('list');
   const table = list.querySelector('table');
   const rows = [...table.tBodies[0].rows];
-  const storageKey = row => 'course-workflow.inactive.' + row.querySelector('a').getAttribute('href');
+  const storageKey = row => 'course-workflow.inactive.' + row.querySelector('a').getAttribute('href').replace(/index\.html$/, '');
+  // A browser opened from disk may show a directory listing for a folder URL.
+  if (location.protocol === 'file:') {
+    for (const link of document.querySelectorAll('a[href$="/"]')) {
+      if (link.protocol === 'file:') link.setAttribute('href', link.getAttribute('href') + 'index.html');
+    }
+  }
   const inactive = new Set();
   for (const row of rows) {
     try {

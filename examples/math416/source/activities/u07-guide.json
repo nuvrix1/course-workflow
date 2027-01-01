@@ -1,0 +1,747 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Diagonalizing a swap with a sign change",
+      "scene": {
+        "alt": "Diagonalizing a swap with a sign change.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y,z)=(y,x,-z)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "T^2\\phantom{=I}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "T^2=I",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\lambda^2\\phantom{=1\\implies\\lambda\\in\\{1,-1\\}}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\lambda^2=1\\phantom{\\implies\\lambda\\in\\{1,-1\\}}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\lambda^2=1\\implies\\lambda\\in\\{1,-1\\}",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(1,T)\\phantom{=\\{(a,a,0):a\\in\\mathbb C\\}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(1,T)=\\{(a,a,0):a\\in\\mathbb C\\}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(y,x,-z)\\phantom{=(-x,-y,-z)}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(y,x,-z)=(-x,-y,-z)",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(-1,T)\\phantom{=\\operatorname{span}\\{(1,-1,0),(0,0,1)\\}}",
+            "size": 45
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(-1,T)=\\operatorname{span}\\{(1,-1,0),(0,0,1)\\}",
+            "size": 45
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D\\phantom{=\\operatorname{diag}(1,-1,-1)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=\\operatorname{diag}(1,-1,-1)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}\\phantom{=T,\\qquad D^{101}=D}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}=T\\phantom{,\\qquad D^{101}=D}",
+            "size": 50
+          },
+          "eq-8-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}=T,\\qquad D^{101}=D",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}\\phantom{=(T^2)^{50}T=T}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}=(T^2)^{50}T\\phantom{=T}",
+            "size": 50
+          },
+          "eq-9-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^{101}=(T^2)^{50}T=T",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Diagonalizing a swap with a sign change",
+          "say": "In complex three space, exchange the first two coordinates and negate the third. Find an eigenbasis and use it to compute a large power without repeated multiplication.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Apply T twice. The exchange reverses itself and so does the sign change. What possibilities remain for the eigenvalues?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Any eigenvalue must square to one, so the candidates are one and negative one. We still have to check whether each candidate occurs.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "For a fixed vector the first two entries must agree. The last entry equals its negative, forcing zero over the complex field. This gives one independent direction.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Now require the output to equal negative the input. The first two entries have opposite signs. Does the last entry satisfy a new restriction?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The last equation is automatic, so we have two free coordinates. A basis consists of one, negative one, zero and the third standard basis vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "One plus two gives three. Combine the two eigenspace bases. Distinct eigenvalues ensure this sum is direct. In the resulting basis the matrix is diagonal.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Raise that diagonal to the hundred and first power. Each diagonal entry returns unchanged because the exponent is odd. Thus the original operator returns as well.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "Check against the first observation. Fifty pairs of applications give identity, leaving one extra application. The same shortcut works even without writing the change of basis matrix.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -324
+                ],
+                "eq-8-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-9-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "A repeated application",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Use \\(T(x,y,z)=(0,x+y,0)\\) over \\(\\mathbb R\\) throughout this example. Which operator equals \\(T^2\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(T\\)",
+                "c": "\\(I\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does a second application necessarily erase the middle coordinate?",
+                "c": "Is the original third coordinate recovered?"
+              }
+            }
+          ],
+          "hint": "Use \\((0,x+y,0)\\) as the input on the second pass.",
+          "solution": "\\(T(0,x+y,0)\\) \\(=(0,0+(x+y),0)\\) \\(=T(x,y,z)\\). The output remains fixed.",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-4",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Fixed vectors of the map",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "For \\(T(x,y,z)=(0,x+y,0)\\), which is \\(E(1,T)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\{(0,y,0):y\\in\\mathbb R\\}\\)",
+                "b": "\\(\\{(x,-x,z):x,z\\in\\mathbb R\\}\\)",
+                "c": "\\(\\{(x,y,0):x,y\\in\\mathbb R\\}\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "What image does your set give under the map?",
+                "c": "Test whether a vector with \\(x=1\\) can stay fixed."
+              }
+            }
+          ],
+          "hint": "Set each component of the image equal to the matching input component.",
+          "solution": "The first and third equalities force \\(x=z=0\\). The middle equality then holds for every \\(y\\).",
+          "review": [
+            {
+              "target": "u07/film-shift/step-6",
+              "label": "Eigenspaces with a repeated diagonal value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "The zero eigenspace",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "Which pair is a basis for the zero eigenspace of \\(T(x,y,z)=(0,x+y,0)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((1,1,0),(0,0,1)\\)",
+                "b": "\\((1,-1,0),(-1,1,0)\\)",
+                "c": "\\((1,-1,0),(0,0,1)\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Check the first proposed vector directly.",
+                "b": "Do the two proposed vectors generate the third coordinate direction?"
+              }
+            }
+          ],
+          "hint": "Describe all vectors sent to zero using their independent parameters.",
+          "solution": "\\(x+y=0\\) and \\(z\\) is free. Thus \\((x,y,z)=x(1,-1,0)+z(0,0,1)\\), and the coefficients are unique.",
+          "review": [
+            {
+              "target": "u07/film-shift/step-4",
+              "label": "Eigenspaces with a repeated diagonal value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "An eigenbasis and its geometry",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "For \\(T(x,y,z)=(0,x+y,0)\\) use \\(B=((0,1,0),(1,-1,0),(0,0,1))\\). Under the standard real inner product, what describes this basis?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "An orthogonal eigenbasis",
+                "b": "An eigenbasis that is not orthogonal",
+                "c": "A basis that is not an eigenbasis"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Compute the first two vectors’ dot product before concluding orthogonality.",
+                "c": "Can a nonzero vector killed by an operator be an eigenvector?"
+              }
+            }
+          ],
+          "hint": "Check both the images and the inner product of the first two vectors.",
+          "solution": "The first vector is fixed and the other two are killed. Thus the matrix in \\(B\\) is \\(\\operatorname{diag}(1,0,0)\\). The first two vectors have inner product \\(-1\\). Distinct eigenvalues alone do not ensure orthogonality.",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-5",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "A second iterate",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "The operator \\(S(x,y,z)=(y,0,z)\\) on \\(\\mathbb R^3\\) satisfies \\(S^3=S^2\\). Does it have an eigenbasis? Justify your decision by analyzing its eigenspaces.",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "Yes",
+                "b": "No"
+              },
+              "key": "b",
+              "id": "result",
+              "label": "Eigenbasis?",
+              "feedback": "Compare \\(S^3=S^2\\) with \\(S^2=S\\). An identity for higher powers alone does not count eigenvectors."
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Eigenspaces and dimension count",
+              "rubric": "Explain why the list of eigenvalues is complete and why the repeated zero supplies only one eigendirection."
+            }
+          ],
+          "hint": "Write the standard matrix, then solve the eigenvector equation for each possible diagonal value.",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-7",
+              "label": "Eigenspaces and diagonalization"
+            }
+          ],
+          "solution": "The standard matrix is upper triangular with diagonal \\(0,0,1\\). The zero eigenspace is the \\(x\\) axis, since \\(y=z=0\\). For eigenvalue one, \\(y=x\\) and \\(y=0\\) leave only the \\(z\\) axis. The sum has dimension two, so the operator has no eigenbasis of \\(\\mathbb R^3\\)."
+        }
+      ]
+    }
+  ]
+}

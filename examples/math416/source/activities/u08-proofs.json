@@ -1,0 +1,153 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-gram",
+      "title": "Nonzero residuals in Gram–Schmidt",
+      "body": [
+        "For independent inputs \\(v_1,\\ldots,v_m\\), Gram–Schmidt produces orthonormal vectors \\(e_1,\\ldots,e_m\\) with the same span at every initial length."
+      ],
+      "parts": [
+        {
+          "id": "proof-gram",
+          "prompt": "At step \\(j\\), suppose the residual is zero. What would contradict independence?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(v_j\\) is perpendicular to every previous input.",
+                "b": "\\(v_j\\) lies in the span of the previous inputs."
+              },
+              "key": "b",
+              "errors": {
+                "a": "An orthogonal nonzero input would survive subtraction unchanged. Think instead about a vector entirely accounted for by earlier directions."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u08/film-gram/step-7",
+              "label": "Gram–Schmidt and preservation of initial spans"
+            }
+          ],
+          "solution": "The residual subtracts a combination of earlier \\(e_k\\). Their span already equals that of earlier \\(v_k\\) by induction.\n\nAt the first step normalize \\(v_1\\ne0\\). Assume the first \\(j-1\\) outputs are orthonormal and span the first \\(j-1\\) inputs.\n\nForm \\(r_j=v_j-\\sum_{k<j}\\langle v_j,e_k\\rangle e_k\\). Pairing with any earlier \\(e_i\\) cancels exactly one coefficient, so \\(r_j\\perp e_i\\).\n\nIf \\(r_j=0\\), the induction hypothesis puts \\(v_j\\) in the previous input span. Independence rules this out. Divide by \\(\\|r_j\\|\\) to obtain \\(e_j\\).\n\nThe formula puts \\(e_j\\) in the new input span. Solving it for \\(v_j\\) puts \\(v_j\\) in the new output span. These two inclusions complete the induction.\n\nFor the dependent inputs \\((1,1)\\) and \\((2,2)\\), the second subtraction produces zero. Skipping a zero residual can produce a basis of the span, but the output list then has fewer entries."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-nearest",
+      "title": "A closest point and the cost of moving it",
+      "body": [
+        "Let \\(U\\) be a finite-dimensional subspace of an inner product space and \\(v\\) any vector. There is exactly one point \\(p\\in U\\) minimizing \\(\\|v-u\\|\\) over \\(u\\in U\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-nearest",
+          "prompt": "If \\(v-p\\perp U\\), what justifies Pythagoras for \\(v-u=(v-p)+(p-u)\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(p-u\\in U\\) because \\(p,u\\in U\\).",
+                "b": "Both \\(v-p\\) and \\(p-u\\) belong to \\(U\\)."
+              },
+              "key": "a",
+              "errors": {
+                "b": "The residual need not be in \\(U\\). Also, membership of two vectors in one subspace does not imply that they are perpendicular."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-4",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ],
+          "solution": "The residual is perpendicular to every vector of \\(U\\), including this particular difference.\n\nChoose an orthonormal basis \\((e_j)\\) of \\(U\\) and put \\(p=\\sum_j\\langle v,e_j\\rangle e_j\\). For the zero subspace this is the empty sum, zero.\n\nTesting against each \\(e_j\\) gives \\(\\langle v-p,e_j\\rangle=0\\). Since the list spans \\(U\\), the residual is perpendicular to all of \\(U\\).\n\nFor any competing \\(u\\in U\\), Pythagoras gives \\(\\|v-u\\|^2=\\|v-p\\|^2+\\|p-u\\|^2\\).\n\nThe extra term is positive unless \\(u=p\\). This supplies both minimality and uniqueness.\n\nAn idempotent map need not give a closest point. The map \\(Q(x,y)=(x+y,0)\\) fixes the horizontal axis. It sends \\((0,1)\\) to \\((1,0)\\) at distance \\(\\sqrt2\\), although the origin is only one unit away."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-adjoint",
+      "title": "Finding an adjoint in orthonormal coordinates",
+      "body": [
+        "For \\(T:V\\to W\\) on finite-dimensional inner product spaces with orthonormal bases, the adjoint is represented by the conjugate transpose of the matrix of \\(T\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-adjoint",
+          "prompt": "Write \\(Te_k=\\sum_j A_{jk}f_j\\). Which scalar occurs at row \\(k\\), column \\(j\\) in the matrix of \\(T^*\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(\\overline{A_{jk}}\\)",
+                "b": "\\(A_{jk}\\) in every field"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Test the one-dimensional operator \\(Tz=iz\\). Compute \\(\\langle i,1\\rangle\\) and \\(\\langle1,i\\rangle\\) before deciding whether a transpose alone works."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u08/film-adjoint/step-5",
+              "label": "The adjoint and its conjugate transpose matrix"
+            }
+          ],
+          "solution": "The entry \\(\\langle Te_k,f_j\\rangle\\) equals \\(\\langle e_k,T^*f_j\\rangle\\). Reading off a coordinate of \\(T^*f_j\\) requires reversing the slots.\n\nSince the \\(f_j\\) are orthonormal, \\(A_{jk}=\\langle Te_k,f_j\\rangle\\). An adjoint must satisfy \\(\\langle e_k,T^*f_j\\rangle=A_{jk}\\).\n\nDefine \\(S:W\\to V\\) on the basis by \\(Sf_j=\\sum_k\\overline{A_{jk}}e_k\\) and extend linearly. Then \\(\\langle e_k,Sf_j\\rangle=A_{jk}\\) for all \\(k,j\\).\n\nExpanding \\(v\\) and \\(w\\) in their bases and using first-slot linearity and second-slot conjugate linearity gives \\(\\langle Tv,w\\rangle=\\langle v,Sw\\rangle\\). Thus \\(S\\) is the adjoint.\n\nKeep the usual inner product on \\(\\mathbb R\\). Write the identity map using input basis \\((2)\\) and output basis \\((1)\\). Its matrix is \\([2]\\), but the identity in the reverse coordinates has matrix \\([1/2]\\). The orthonormality hypothesis matters."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-hermitian",
+      "title": "Recovering mixed terms from quadratic values",
+      "body": [
+        "Let \\(T\\) be an operator on a finite-dimensional complex inner product space. If \\(\\langle Tv,v\\rangle\\) is real for every \\(v\\), then \\(T=T^*\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-hermitian",
+          "prompt": "Put \\(D=T-T^*\\). Once \\(\\langle Dv,v\\rangle=0\\) is known, testing \\(u+w\\) gives the sum of two mixed terms. Which second test distinguishes them?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(u-w\\)",
+                "b": "\\(u+iw\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Both cross terms change sign. This repeats the same relation, leaving their difference unknown."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u08/film-hermitian/step-7",
+              "label": "Self-adjoint operators and real quadratic values"
+            }
+          ],
+          "solution": "The two cross terms gain opposite factors of \\(i\\) because the slots have different scalar rules.\n\nThe identity \\(\\langle T^*v,v\\rangle=\\overline{\\langle Tv,v\\rangle}\\) makes \\(\\langle Dv,v\\rangle=0\\) for every \\(v\\).\n\nSet \\(a=\\langle Du,w\\rangle\\) and \\(b=\\langle Dw,u\\rangle\\). Expanding at \\(u+w\\) and cancelling the diagonal terms gives \\(a+b=0\\).\n\nExpand at \\(u+iw\\). Conjugating the second-slot factor gives \\(-ia+ib=0\\). Together the equations imply \\(a=b=0\\).\n\nThus \\(\\langle Du,w\\rangle=0\\) for all \\(w\\). In particular \\(w=Du\\) gives \\(\\|Du\\|^2=0\\). This holds for each \\(u\\), so \\(D=0\\).\n\nOver \\(\\mathbb R\\), the quarter turn \\(R(x,y)=(-y,x)\\) satisfies \\(\\langle Rv,v\\rangle=0\\) for every \\(v\\), but \\(R^*=-R\\ne R\\). The test with \\(iw\\) is unavailable."
+        }
+      ]
+    }
+  ]
+}

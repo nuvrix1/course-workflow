@@ -16,7 +16,7 @@ python -B -m courseflow lint ../project
 python -B -m courseflow route ../project corners --details
 ```
 
-For a [sensor](../examples/pilots/ece210/) or [lamp](../examples/pilots/ece313/) lesson, add `--template ece210` or `--template ece313` to `init` with a new destination.
+For a full study guide, use `--template ece110` for [electronics](../examples/ece110/README.md) or `--template math416` for [linear algebra](../examples/math416/README.md). For a [sensor](../examples/pilots/ece210/) or [lamp](../examples/pilots/ece313/) lesson, add `--template ece210` or `--template ece313` to `init` with a new destination.
 
 1. Edit `course.json`. Give the course a unique ID, title and goal. Preserve required attribution and describe changes in `contentNotice`.
 2. Replace the activities. Solve the homework first, build a checkpoint around a likely mistake and teach the step that prevents it.

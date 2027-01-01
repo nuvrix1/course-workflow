@@ -1,0 +1,47 @@
+{
+  "title": "A map specified on a slanted basis",
+  "solve": 6,
+  "slides": [
+    {
+      "id": "recover",
+      "title": "A map specified on a slanted basis",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "recover",
+          "prompt": "A linear map on the real plane satisfies \\(Tp=2p\\) and \\(Tq=-q\\), where \\(p=(1,0)\\) and \\(q=(1,1)\\). Find the usual coordinates of \\(T(5,2)\\). Prove that every eigenvector lies on one of the two lines spanned by p and q.",
+          "fields": [
+            {
+              "id": "x",
+              "label": "First entry",
+              "type": "number",
+              "key": 4,
+              "feedback": "Both basis vectors contribute to this entry. Reconstruct it after scaling."
+            },
+            {
+              "id": "y",
+              "label": "Second entry",
+              "type": "number",
+              "key": -2,
+              "feedback": "Only q contributes to this entry. Track its sign."
+            },
+            {
+              "id": "proof",
+              "label": "Proof about eigenvectors",
+              "type": "written",
+              "rubric": "Express an arbitrary nonzero vector in this basis. Compare coefficients for a possible eigenvalue and rule out two nonzero coefficients."
+            }
+          ],
+          "hint": "Write \\((x,y)=ap+bq\\). Recover b from the second entry first. For the proof, compare \\(T(ap+bq)\\) with \\(\\lambda(ap+bq)\\).",
+          "review": [
+            {
+              "target": "u06/swap/split",
+              "label": "Separate the coordinates from the vector"
+            }
+          ],
+          "solution": "We have \\((5,2)=3p+2q\\), so the image is \\(6p-2q=(4,-2)\\). The independent vectors p and q form a basis. If \\(ap+bq\\) is an eigenvector, uniqueness of coefficients gives \\(2a=\\lambda a\\) and \\(-b=\\lambda b\\). Nonzero a would force the eigenvalue two and nonzero b would force negative one. Both cannot hold at once. Exactly one coefficient is nonzero."
+        }
+      ]
+    }
+  ]
+}

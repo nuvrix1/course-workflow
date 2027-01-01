@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.464
+Suppose a normal operator has
+
+00:00:02.464 --> 00:00:04.612
+eigenvectors u and v with
+
+00:00:04.612 --> 00:00:06.361
+different eigenvalues.
+
+00:00:06.361 --> 00:00:09.400
+Can the two directions be oblique?
+
+00:00:09.400 --> 00:00:19.026
+Start by asking what
+the adjoint does to v.
+
+00:00:19.146 --> 00:00:21.941
+Shift by the eigenvalue of v.
+
+00:00:21.941 --> 00:00:24.335
+This preserves normality. In
+
+00:00:24.335 --> 00:00:27.100
+either product with the adjoint,
+
+00:00:27.100 --> 00:00:29.912
+the added scalar terms commute with
+
+00:00:29.912 --> 00:00:33.337
+everything and the original
+products agree.
+
+00:00:35.330 --> 00:00:37.479
+Our vector belongs to the
+
+00:00:37.479 --> 00:00:40.195
+kernel of the shifted operator.
+
+00:00:40.195 --> 00:00:43.604
+The normality test
+puts it in the kernel
+
+00:00:43.604 --> 00:00:46.492
+of the shifted adjoint as well.
+
+00:00:48.436 --> 00:00:50.020
+Undo the shift.
+
+00:00:50.020 --> 00:00:53.380
+The adjoint acts on
+that same vector by
+
+00:00:53.380 --> 00:00:55.451
+the conjugate eigenvalue.
+
+00:00:55.451 --> 00:01:00.458
+This is precisely the information
+needed in the second slot.
+
+00:01:02.402 --> 00:01:05.276
+Pair the image of u with v.
+
+00:01:05.276 --> 00:01:07.668
+Expanding the first slot gives
+
+00:01:07.668 --> 00:01:10.013
+lambda times their pairing.
+
+00:01:10.013 --> 00:01:12.503
+Moving the operator across gives
+
+00:01:12.503 --> 00:01:15.343
+the same number with the adjoint.
+
+00:01:17.433 --> 00:01:21.458
+The second slot conjugates
+the conjugate of mu.
+
+00:01:21.458 --> 00:01:25.403
+Subtracting gives lambda
+minus mu times the pairing
+
+00:01:25.403 --> 00:01:29.572
+equal to zero. Different
+eigenvalues force perpendicularity.
+
+00:01:31.954 --> 00:01:36.028
+Drop normality and
+the conclusion can fail. This
+
+00:01:36.028 --> 00:01:39.328
+triangular map fixes
+the horizontal direction
+
+00:01:39.328 --> 00:01:42.239
+and doubles the diagonal direction.
+
+00:01:42.239 --> 00:01:44.708
+Their dot product is one.
+
+00:01:46.603 --> 00:01:49.642
+The two eigenvectors form a basis.
+
+00:01:49.642 --> 00:01:52.649
+Thus even diagonalizability
+alone does not
+
+00:01:52.649 --> 00:01:56.562
+supply perpendicular eigenvectors
+for distinct eigenvalues.
+

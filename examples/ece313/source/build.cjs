@@ -170,7 +170,7 @@ ${prev ? `<a href="#${prev.id}">${prev.tag}</a>` : '<a href="#challenge">Problem
         text = n<units.length ? 'Unit '+(n+1) : 'Home';
     }
     return `<nav class="step" aria-label="Sequence">
-<span>${lesson ? 'Slide' : 'Problem'} ${challenge ? 1 : i+1} of ${challenge ? 1 : slides.length} <b>${escape(slides[i].name)}</b></span>
+<span>${lesson ? 'Slide' : 'Problem'} ${challenge ? 1 : i+1} of ${challenge ? 1 : slides.length} <b>${escape(slides[i].title)}</b></span>
 ${i && !challenge ? `<a class="prev" href="#${slides[i-1].id}">Prev</a>` : '<button type="button" class="prev" disabled>Prev</button>'}
 <a class="next" href="${href}">${text}</a></nav>` + (challenge ?
         `<nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav>` : '');
@@ -178,7 +178,12 @@ ${i && !challenge ? `<a class="prev" href="#${slides[i-1].id}">Prev</a>` : '<but
 
 function contents(stage, slides) {
     const list = stage === 'prelecture';
+    const titles = new Set();
     const items = slides.map((s,i) => {
+        assert(s.title?.trim() && !/\?|^(Overview|Summary|Question(?: \d+)?)$/i.test(s.title),
+            'Give slide ' + s.id + ' a descriptive topic title');
+        assert(!titles.has(s.title), 'Repeated slide title ' + s.title);
+        titles.add(s.title);
         let lead;
         if (list) {
             const mark = s.key ? `<img width="50" height="38" src="../assets/boards/${s.key}-start.webp" alt="">` :
@@ -188,7 +193,7 @@ function contents(stage, slides) {
             const tag = stage === 'checkpoint' ? 'Problem '+(i+1) : s.tag;
             lead = `<span>${tag}</span>`;
         }
-        return `<a href="#${s.id}">${lead}<b>${escape(s.name)}</b></a>`;
+        return `<a href="#${s.id}">${lead}<b>${escape(s.title)}</b></a>`;
     });
     return `<div data-list="${stage}">
 ${list ? '' : `<a class="print-link" href="#print-${stage}">Print Assignment View</a>`}
@@ -203,7 +208,10 @@ function unitPage(u) {
         lessons.push(clip(n,slug));
         const id = 'q-'+slug;
         const q = u.questions[id];
-        if (q) lessons.push({id:'slide-'+id, title:'Question '+(++quiz), body:question(q,id)});
+        if (q) {
+            lessons.push({id:'slide-'+id, title:q.title, body:question(q,id)});
+            quiz++;
+        }
     }
     assert.equal(quiz,Object.keys(u.questions).length);
     const checks = u.checks.map((s,i) => {
@@ -218,7 +226,9 @@ function unitPage(u) {
         })),
         {id:'challenge',tag:'Problem 1',title:u.challenge.title,body:scenario(u.challenge,'try')}
     ];
+    const opening = u.opening.map(text => `<p>${escape(text)}</p>`).join('\n');
     const notes = u.notes.map((s,i) => ({
+        intro:i === 0 ? opening : '',
         id:'topic-'+(i+1),title:s.title,body:`<p>${rich(s.body)}</p>
 ${s.formula ? `<div class="math note">${formula(s.formula)}</div>` : ''}
 ${s.example ? `<p class="example">${rich(s.example)}</p>` : ''}
@@ -226,14 +236,14 @@ ${(s.experiments || []).map(experiment).join('\n')}
 <nav class="watch" aria-label="Related animations for ${escape(s.title)}">${s.clips.map(slug =>
         `<a href="#slide-${slug}">${escape(films[clipKey(n,slug)].title)}</a>`).join(' · ')}</nav>`
     }));
+    assert(u.goal?.trim(), 'Missing learning goal for ' + uid(n));
     const sections = {prelecture:lessons, checkpoint:checks, homework:practice, notes};
     const content = Object.entries(sections).map(([stage,slides]) => {
         const entries = slides.map((s,i) => {
-            s.name = s.id==='slide-overview' ? 'Overview' : s.id==='slide-summary' ? 'Summary' : s.title;
-            const question = stage==='prelecture' && !s.key;
+            const goal = stage==='prelecture' && i===0 ? `<p class="goal">${escape(u.goal)}</p>` : '';
             const step = sequence(n,stage,slides,i);
             return `<article id="${s.id}" tabindex="-1" data-stage="${stage}" data-title="${escape(s.title)}">
-<h2><span>${question ? 'Question' : escape(s.name)}</span></h2>
+${goal}${s.intro || ''}<h2><span>${escape(s.title)}</span></h2>
 ${s.body}
 ${stage==='homework' ? (s.tools || '') + step : step + (s.tools || '')}</article>`;
         });

@@ -9,6 +9,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
+from courseflow.build import compile_course
+from courseflow.checks import check_site, inventory
 from courseflow.common import Problem, digest, file_hash
 from tools import pages, release
 
@@ -67,9 +69,19 @@ class Pages(unittest.TestCase):
             original = (root / prefix / "index.html").read_bytes()
             expected[f"{course}/index.html"] = self.check_preview(course, original)
 
+        for course in ("ece110", "math416"):
+            source = root / "examples" / course / "site"
+            for name in inventory(source)["files"]:
+                if name not in ("index.html", "outline.csv"):
+                    expected[f"{course}/{name}"] = file_hash(source / name)
+            image = f"previews/{course}.png"
+            expected[image] = file_hash(root / "pages" / image)
+            original = (source / "index.html").read_bytes()
+            expected[f"{course}/index.html"] = self.check_preview(course, original)
+
         self.assertFalse((self.out / "pilots").exists())
         self.assertEqual(
-            {p.name for p in (self.out / "previews").iterdir()}, {"ece210.png", "ece313.png"}
+            {p.name for p in (self.out / "previews").iterdir()}, {f"{c}.png" for c in pages.COURSES}
         )
         actual = {}
         for item in self.out.rglob("*"):
@@ -80,14 +92,44 @@ class Pages(unittest.TestCase):
         self.assertEqual(actual, expected)
         self.assertEqual(json.loads(summary), {"files": len(actual), "site_sha256": digest(actual)})
 
+    def test_reproduce_compiled_editions(self):
+        for course, units, activities, questions, fields in (
+            ("ece110", 14, 70, 182, 208), ("math416", 10, 60, 233, 267)
+        ):
+            with self.subTest(course=course):
+                edition = pages.ROOT / "examples" / course
+                output = self.work / course
+                compile_course(edition / "source", output, strict=True)
+                self.assertEqual(inventory(output), inventory(edition / "site"))
+                result = check_site(output)
+                self.assertEqual(result["activities"], activities)
+                self.assertEqual(result["films"], 93 + units)
+                self.assertEqual(result["questions"], questions)
+                self.assertEqual(result["fields"], fields)
+                self.assertEqual(result["voiced"], 0)
+                for i in range(1, units + 1):
+                    notes = (output / f"pages/u{i:02}-notes.html").read_text(encoding="utf-8")
+                    self.assertIn(f'data-model-unit="{i}"', notes)
+                    self.assertIn('src="../assets/models.js"', notes)
+                    self.assertIn('href="../assets/models.css"', notes)
+                self.assertIn("CC BY 4.0", (output / "CREDITS.txt").read_text(encoding="utf-8"))
+                for path in inventory(output)["files"]:
+                    self.assertFalse(path.endswith((".wav", ".mp4", ".png")))
+
+    def test_compiled_editions_exclude_sources_and_recordings(self):
+        self.assertEqual(pages.COMPILED, {"ece110", "math416"})
+        for path in ("courseflow.json", "outline.csv", "source/course.json", "assets/profile.js",
+                     "media/intro.wav", "media/intro.mp4", "figures/scan.png", "exam.pdf"):
+            self.assertIsNone(pages.COMPILED_STATIC.fullmatch(path))
+
     def test_social_preview_requires_reviewed_bytes(self):
         files = release.collect(pages.ROOT)
         images = {name for name in files if name.startswith("pages/") and name.endswith(".png")}
         self.assertEqual(
             images,
-            {"pages/social-preview.png", "pages/previews/ece210.png", "pages/previews/ece313.png"},
+            {"pages/social-preview.png", *(f"pages/previews/{c}.png" for c in pages.COURSES)},
         )
-        self.assertEqual(len({files[name] for name in images}), 3)
+        self.assertEqual(len({files[name] for name in images}), 5)
         for name in images:
             missing = {k: v for k, v in files.items() if k != name}
             for changed in ({**files, name: "0" * 64}, missing):
@@ -147,6 +189,9 @@ class Pages(unittest.TestCase):
         for course in ("ece210", "ece313"):
             files.append(f"pages/previews/{course}.png")
             files.extend(f"examples/{course}/{name}" for name in pages.REQUIRED)
+        for course in ("ece110", "math416"):
+            files.append(f"pages/previews/{course}.png")
+            files.extend(f"examples/{course}/site/{name}" for name in pages.COMPILED_REQUIRED)
         checks = {}
         for name in files:
             path = root / name
@@ -161,7 +206,7 @@ class Pages(unittest.TestCase):
             result = pages.build(self.out)
         collect.assert_called_once_with(root)
         self.assertEqual(result["files"], len(files))
-        self.assertEqual(set(pages.PREVIEWS), {"ece210", "ece313"})
+        self.assertEqual(set(pages.PREVIEWS), {"ece110", "ece210", "ece313", "math416"})
 
     def test_changed_preview_aborts_publication(self):
         checks = {

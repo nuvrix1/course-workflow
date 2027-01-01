@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Switched circuits and feedback in the Laplace domain</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How does stored charge enter the transform?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Stored charge in the Laplace domain">
+<p class="goal">Include the initial capacitor voltage in a circuit model and predict how feedback changes its response.</p><h2><span>Stored charge in the Laplace domain</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-start.mp4" poster="../assets/boards/u14-start-start.webp" aria-label="How does stored charge enter the transform?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-start.mp4" poster="../assets/boards/u14-start-start.webp" aria-label="Stored charge in the Laplace domain"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:04.080
@@ -97,9 +97,9 @@ when we feed part
 of its output back to the input.
 </template>
 </div>
-<img class="board" src="../assets/boards/u14-start-end.webp" width="960" height="720" alt="How does stored charge enter the transform?" loading="lazy">
+<img class="board" src="../assets/boards/u14-start-end.webp" width="960" height="720" alt="Stored charge in the Laplace domain" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 11 <b>Overview</b></span>
+<span>Slide 1 of 11 <b>Stored charge in the Laplace domain</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -199,8 +199,8 @@ or the same fraction?
 <button class="seek" type="button" aria-label="Seek to 0:46, Discharging through a fixed resistor">0:46</button>
 <div><strong>Discharging through a fixed resistor</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mn>8</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0)=8\,\mathrm V</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mn>1</mn><mtext> </mtext><mi mathvariant="normal">s</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(1\,\mathrm s)=4\,\mathrm V</annotation></semantics></math></span></div>
 <p>Now remove the source and start a separate discharge with eight volts at time zero. After one second, the capacitor voltage is four volts. In the next second, does it lose the same number of volts or the same fraction?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Capacitor voltage later in a discharge">
+<h2><span>Capacitor voltage later in a discharge</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-2">A capacitor discharges from 8 V through a fixed resistor. It reaches 4 V after 1 s. What voltage remains after 2 s?</legend>
 <img class="figure" src="../assets/figures/u14-question-2.svg" alt="The discharge starts at 8 volts. After one second the voltage has fallen to 4 volts. The second one-second interval is left open." loading="lazy"><label class="choice">
@@ -231,7 +231,7 @@ or the same fraction?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>2 V</b> The voltage halves every second, going from 8 V to 4 V to 2 V.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 11 <b>Question 1</b></span>
+<span>Slide 3 of 11 <b>Capacitor voltage later in a discharge</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Closing a negative-feedback loop">
@@ -401,8 +401,8 @@ minus two thirds, or one third.
 <button class="seek" type="button" aria-label="Seek to 1:50, One time constant later">1:50</button>
 <div><strong>One time constant later</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>1</mn><mn>6</mn></mfrac></mstyle><mo stretchy="false">)</mo><mo>=</mo><mstyle scriptlevel="0" displaystyle="false"><mfrac><mn>2</mn><mn>3</mn></mfrac></mstyle><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo><mo>≈</mo><mn>0.42</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(\tfrac16)=\tfrac23(1-e^{-1})\approx0.42</annotation></semantics></math></span></div>
 <p>At one sixth of a second, the exponent is minus one. So y at one sixth equals two thirds times the quantity one minus e to the minus one, or about zero point four two. That’s about sixty-three percent of the way to the final value of two thirds. Since the reference stays at one, the final error is one minus two thirds, or one third.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Time constant after feedback">
+<h2><span>Time constant after feedback</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-4">Negative feedback moves a pole from −2 to −6 in a first-order system. How does the time constant change?</legend>
 <img class="figure" src="../assets/figures/u14-question-4.svg" alt="A pole on the real axis moves from −2 to −6 under feedback." loading="lazy"><label class="choice">
@@ -433,7 +433,7 @@ minus two thirds, or one third.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It becomes one third as long</b> The decay changes from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-2t}</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>6</mn><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-6t}</annotation></semantics></math></span>. The time constant drops from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span> s to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">1/6</annotation></semantics></math></span> s.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 11 <b>Question 2</b></span>
+<span>Slide 5 of 11 <b>Time constant after feedback</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Feedback sign and pole location">
@@ -670,8 +670,8 @@ the initial value in the derivative.
 <button class="seek" type="button" aria-label="Seek to 1:37, Return to time">1:37</button>
 <div><strong>Return to time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>9</mn><mo>−</mo><mn>6</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(t)=(9-6e^{-2t})\,\mathrm{V}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq0</annotation></semantics></math></span></div>
 <p>So v of t equals nine minus six times e to the minus two t volts for t greater than or equal to zero. Now check the curve. At zero we recover the original three volts. Long after switching we approach nine volts. Both checks work because we kept the initial value in the derivative.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Transform of the voltage derivative">
+<h2><span>Transform of the voltage derivative</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-probe">The voltage on a capacitor just before switching is 5 V. What is the one-sided Laplace transform of its voltage derivative?</legend>
 <label class="choice">
@@ -702,7 +702,7 @@ the initial value in the derivative.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">sV(s)-5</annotation></semantics></math></span></b> For the one-sided transform starting at zero minus, the derivative transforms to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mi>V</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>−</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">sV(s)-v(0^-)</annotation></semantics></math></span>. The stored voltage enters with a minus sign.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 11 <b>Question 3</b></span>
+<span>Slide 8 of 11 <b>Transform of the voltage derivative</b></span>
 <a class="prev" href="#slide-initial">Prev</a>
 <a class="next" href="#slide-transfer">Next</a></nav></article>
 <article id="slide-transfer" tabindex="-1" data-stage="prelecture" data-title="RC transfer function">
@@ -946,7 +946,7 @@ and both terms die away.
 <div><strong>The extra factor of time</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>≥</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t\geq 0</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2e^{-2t}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>+</mo><mi>t</mi><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle +te^{-2t}</annotation></semantics></math></span></div>
 <p>For time greater than or equal to zero, the first fraction gives two times e to the minus two t. To get y of t we add the response from the repeated power, t times e to the minus two t. That second contribution starts at zero and initially rises. In the long run the exponential wins, and both terms die away.</p></div></li></ol></details></article>
 <article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Initial values and feedback">
-<h2><span>Summary</span></h2>
+<h2><span>Initial values and feedback</span></h2>
 
 <div class="film">
 <video controls playsinline preload="none" width="960" height="720" data-file="../media/u14-recap.mp4" poster="../assets/boards/u14-recap-start.webp" aria-label="Initial values and feedback"></video>
@@ -1009,7 +1009,7 @@ a disturbance dies away or grows.
 </div>
 <img class="board" src="../assets/boards/u14-recap-end.webp" width="960" height="720" alt="Initial values and feedback" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 11 <b>Summary</b></span>
+<span>Slide 11 of 11 <b>Initial values and feedback</b></span>
 <a class="prev" href="#slide-repeat">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1522,7 +1522,8 @@ before we applied the step.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="../index.html">Home</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Carry the stored energy across the switch">
-<h2><span>Carry the stored energy across the switch</span></h2>
+<p>In this unit we&#39;ll use the one-sided Laplace transform to solve a circuit problem we&#39;ve seen before. We followed the voltage on a capacitor from its initial value to its final value after the switch closed. If the capacitor is already charged, where does its initial voltage enter the calculation?</p>
+<p>We&#39;ll keep track of that initial voltage as we transform the derivative. Then we&#39;ll check the answer by going back to time zero. Once we have the transform, we can also ask what sets the speed of the response. We&#39;ll see how feeding part of the output back to the input moves the poles, and what that means for stability.</p><h2><span>Carry the stored energy across the switch</span></h2>
 <p>A 250 μF capacitor starts at 3 V. At t = 0 a 9 V source drives it through 2 kΩ. Finite resistor current keeps the capacitor voltage continuous. The source sets the final voltage and RC sets the time scale.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>0.5</mn><mfrac><mrow><mi mathvariant="normal">d</mi><mi>v</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac><mo>+</mo><mi>v</mi><mo>=</mo><mn>9</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 0.5\frac{\mathrm{d}v}{\mathrm{d}t}+v=9</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>v</mi><mo stretchy="false">(</mo><msup><mn>0</mn><mo>+</mo></msup><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">V</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle v(0^+)=3\,\mathrm{V}</annotation></semantics></math></span></div>
 <p class="example">Immediately after switching, v′(0⁺) = (9 − 3)/0.5 = 12 V/s.</p>
@@ -1560,17 +1561,17 @@ before we applied the step.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-start-start.webp" alt=""></span><b>Stored charge in the Laplace domain</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-overview-start.webp" alt=""></span><b>Initial voltage in an RC circuit</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Capacitor voltage later in a discharge</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-start.webp" alt=""></span><b>Closing a negative-feedback loop</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Time constant after feedback</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-summary-start.webp" alt=""></span><b>Feedback sign and pole location</b></a>
 <a href="#slide-initial"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-initial-start.webp" alt=""></span><b>Initial conditions in the s-domain</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Transform of the voltage derivative</b></a>
 <a href="#slide-transfer"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-transfer-start.webp" alt=""></span><b>RC transfer function</b></a>
 <a href="#slide-repeat"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-repeat-start.webp" alt=""></span><b>Repeated poles</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u14-recap-start.webp" alt=""></span><b>Initial values and feedback</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Subtracting the feedback</b></a>

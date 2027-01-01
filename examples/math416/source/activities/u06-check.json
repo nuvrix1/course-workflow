@@ -1,0 +1,190 @@
+{
+  "title": "Change of basis and eigenvalues",
+  "solve": 10,
+  "slides": [
+    {
+      "id": "order",
+      "title": "Reversing the basis order",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "order",
+          "prompt": "Let \\(T(x,y)=(y,x)\\), \\(u=(1,1)\\) and \\(v=(1,-1)\\). In the ordered basis \\((v,u)\\), a vector has coordinates \\((4,-2)\\). What are the coordinates of its image in this same basis?",
+          "fields": [
+            {
+              "id": "first",
+              "label": "Coefficient of v",
+              "type": "number",
+              "key": -4,
+              "feedback": "Which multiplier belongs to the first basis vector now?"
+            },
+            {
+              "id": "second",
+              "label": "Coefficient of u",
+              "type": "number",
+              "key": -2,
+              "feedback": "Apply the swap to u before changing its coefficient."
+            }
+          ],
+          "hint": "Write the input as a linear combination, keeping the displayed basis order.",
+          "review": [
+            {
+              "target": "u06/swap/scale",
+              "label": "Follow the multipliers by vector name"
+            }
+          ],
+          "solution": "The input is \\(4v-2u\\). The swap sends v to its negative and leaves u fixed. Thus the image is \\(-4v-2u\\), with coefficients \\((-4,-2)\\).",
+          "note": "Why would swapping the two coefficients give the wrong result?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Changing only the input basis",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "For the identity on \\(\\mathbb R^2\\), keep the standard output basis \\(S\\) and reverse the standard input basis to get \\(B=(e_2,e_1)\\). Which pair gives \\(\\mathcal M(I,B,S)\\) followed by \\(\\mathcal M(I,B,B)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(I_2,\\ I_2\\)",
+                "b": "\\(\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\ I_2\\)",
+                "c": "\\(\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\ \\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does an unchanged vector imply unchanged coordinates in two different bases?",
+                "c": "Compare the first input and first output vectors in the second conversion."
+              }
+            }
+          ],
+          "hint": "Write the first input vector in each output basis.",
+          "solution": "\\(Ie_2=e_2\\) has coordinates \\((0,1)\\) in \\(S\\) and \\((1,0)\\) in \\(B\\). Doing the same for \\(e_1\\) gives the exchange matrix and the identity matrix, respectively.",
+          "review": [
+            {
+              "target": "u06/film-transition/step-4",
+              "label": "The identity map between two bases"
+            }
+          ],
+          "note": "Which vector is the first input, and which coordinate is its coefficient on the output side?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Eigenvalues and the scalar field",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "The real operator \\(T\\) on \\(\\mathbb R^4\\) satisfies \\(T^2=-4I\\). Can it have an invariant real line?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, with eigenvalue \\(-2\\)",
+                "b": "Yes, with eigenvalue \\(0\\)",
+                "c": "No"
+              },
+              "key": "c",
+              "errors": {
+                "a": "What sign does the square of a negative real number have?",
+                "b": "Can a nonzero vector in the null space satisfy the given identity?"
+              }
+            }
+          ],
+          "hint": "On a real line \\(Tv=av\\) for some real \\(a\\). Apply \\(T\\) again.",
+          "solution": "An invariant real line would have a nonzero generator \\(v\\) satisfying \\(a^2v=-4v\\). No real scalar solves \\(a^2=-4\\).",
+          "review": [
+            {
+              "target": "u06/film-rotation/step-3",
+              "label": "A quarter turn over two fields"
+            }
+          ],
+          "note": "Where does the field enter your argument?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Initial spans and triangular form",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "In a basis \\((v_1,v_2,v_3)\\), the plane spanned by the first two vectors is invariant under \\(T\\). No other invariance is given. Which entries of \\(A=\\mathcal M(T)\\) must vanish?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(a_{31},a_{32}\\)",
+                "b": "\\(a_{13},a_{23}\\)",
+                "c": "\\(a_{21},a_{31},a_{32}\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does invariance say anything about inputs outside the plane?",
+                "c": "Does preservation of this plane require preservation of the line through \\(v_1\\)?"
+              }
+            }
+          ],
+          "hint": "Which columns represent images of vectors lying in that plane?",
+          "solution": "The first two columns must have zero third component. The plane may be rotated internally, so there is no restriction on \\(a_{21}\\). Taking \\(Tv_1=v_2\\) shows why.",
+          "review": [
+            {
+              "target": "u06/film-triangle/step-2",
+              "label": "Upper triangular matrices and invariant spans"
+            }
+          ],
+          "note": "Describe how \\(Tv_1\\) could move while staying inside the plane."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Restriction to a shifted range",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "Let \\(T\\) act on a complex space of dimension five and let \\(\\lambda\\) be an eigenvalue. Suppose the rank of \\(T-\\lambda I\\) is three. After choosing a triangular basis for its range, how many basis vectors must be appended, and what new diagonal entries appear?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Three, each \\(\\lambda\\)",
+                "b": "Two, each zero",
+                "c": "Two, each \\(\\lambda\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Does rank give the number already in the list or the number to add?",
+                "b": "Are you writing the matrix of \\(T\\) or of \\(T-\\lambda I\\)?"
+              }
+            }
+          ],
+          "hint": "For each appended \\(w\\), locate the vector \\((T-\\lambda I)w\\).",
+          "solution": "The range uses three places, leaving two. For each new \\(w\\), the term \\((T-\\lambda I)w\\) uses only the first three basis vectors, leaving \\(\\lambda w\\) to supply the diagonal entry.",
+          "review": [
+            {
+              "target": "u06/film-induction/step-5",
+              "label": "Triangularization by induction on dimension"
+            }
+          ],
+          "note": "Why are no later basis vectors needed in either new column?"
+        }
+      ]
+    }
+  ]
+}

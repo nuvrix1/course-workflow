@@ -1,0 +1,6770 @@
+{
+  "title": "BJT bias and operating regions",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-terminals",
+      "title": "The common-emitter NPN transistor",
+      "scene": {
+        "alt": "A small sensor current is available at the left. A separate supply and resistor are on the right. The shared emitter connection will link their current paths.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "area",
+            "points": [
+              [
+                299.14,
+                69.67
+              ],
+              [
+                303.3,
+                70.49
+              ],
+              [
+                306.83,
+                72.86
+              ],
+              [
+                309.19,
+                76.38
+              ],
+              [
+                310.01,
+                80.55
+              ],
+              [
+                310.01,
+                183.89
+              ],
+              [
+                309.19,
+                188.05
+              ],
+              [
+                306.83,
+                191.58
+              ],
+              [
+                303.3,
+                193.94
+              ],
+              [
+                299.14,
+                194.76
+              ],
+              [
+                82.66,
+                194.76
+              ],
+              [
+                78.5,
+                193.94
+              ],
+              [
+                74.97,
+                191.58
+              ],
+              [
+                72.61,
+                188.05
+              ],
+              [
+                71.79,
+                183.89
+              ],
+              [
+                71.79,
+                80.55
+              ],
+              [
+                72.61,
+                76.38
+              ],
+              [
+                74.97,
+                72.86
+              ],
+              [
+                78.5,
+                70.49
+              ],
+              [
+                82.66,
+                69.67
+              ]
+            ],
+            "color": "#2857b9",
+            "fill": "none",
+            "width": 3.26
+          },
+          "art-1-2": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              190.36,
+              134.94
+            ],
+            "text": "Sensor",
+            "size": 30.92,
+            "anchor": "middle"
+          },
+          "art-1-3": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.74,
+            "at": [
+              310.01,
+              133.85
+            ],
+            "to": [
+              440.55,
+              133.85
+            ]
+          },
+          "art-1-4": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              375.28,
+              103.39
+            ],
+            "text": "50 μA",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              826.72,
+              80.55
+            ],
+            "to": [
+              826.72,
+              215.43
+            ]
+          },
+          "art-1-6": {
+            "type": "circle",
+            "at": [
+              826.72,
+              147.99
+            ],
+            "r": 27.19,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-7": {
+            "type": "circle",
+            "at": [
+              826.72,
+              147.99
+            ],
+            "r": 23.93,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              819.65,
+              136.84
+            ],
+            "to": [
+              833.79,
+              136.84
+            ]
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              826.72,
+              129.77
+            ],
+            "to": [
+              826.72,
+              143.91
+            ]
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              819.65,
+              159.14
+            ],
+            "to": [
+              833.79,
+              159.14
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              864.79,
+              147.99
+            ],
+            "text": "Supply",
+            "size": 23.45,
+            "anchor": "start"
+          },
+          "art-1-12": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.81,
+            "points": [
+              [
+                826.72,
+                80.55
+              ],
+              [
+                751.12,
+                80.55
+              ],
+              [
+                745.68,
+                69.67
+              ],
+              [
+                734.8,
+                91.42
+              ],
+              [
+                723.92,
+                69.67
+              ],
+              [
+                713.04,
+                91.42
+              ],
+              [
+                702.17,
+                69.67
+              ],
+              [
+                691.29,
+                91.42
+              ],
+              [
+                680.41,
+                69.67
+              ],
+              [
+                669.53,
+                91.42
+              ],
+              [
+                664.09,
+                80.55
+              ],
+              [
+                588.49,
+                80.55
+              ]
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              707.6,
+              50.09
+            ],
+            "text": "Load",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              826.72,
+              215.43
+            ],
+            "to": [
+              588.49,
+              215.43
+            ]
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              588.49,
+              80.55
+            ],
+            "r": 7.61,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-16": {
+            "type": "circle",
+            "at": [
+              588.49,
+              80.55
+            ],
+            "r": 4.35,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-17": {
+            "type": "circle",
+            "at": [
+              588.49,
+              215.43
+            ],
+            "r": 7.61,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-18": {
+            "type": "circle",
+            "at": [
+              588.49,
+              215.43
+            ],
+            "r": 4.35,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              513.43,
+              136.02
+            ],
+            "text": "?",
+            "size": 49.04,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{\\rm sensor}=50\\,\\mu\\mathrm A,\\qquad I_{\\rm load}=4\\,\\mathrm{mA}\\ {?}",
+            "size": 46
+          },
+          "art-2-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              140.32,
+              130.58
+            ],
+            "to": [
+              140.32,
+              221.96
+            ]
+          },
+          "art-2-2": {
+            "type": "circle",
+            "at": [
+              140.32,
+              176.27
+            ],
+            "r": 27.19,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-2-3": {
+            "type": "circle",
+            "at": [
+              140.32,
+              176.27
+            ],
+            "r": 23.93,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-2-4": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              133.25,
+              165.12
+            ],
+            "to": [
+              147.39,
+              165.12
+            ]
+          },
+          "art-2-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              140.32,
+              158.05
+            ],
+            "to": [
+              140.32,
+              172.19
+            ]
+          },
+          "art-2-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              133.25,
+              187.42
+            ],
+            "to": [
+              147.39,
+              187.42
+            ]
+          },
+          "art-2-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              102.24,
+              176.27
+            ],
+            "text": "Sensor",
+            "size": 23.45,
+            "anchor": "end"
+          },
+          "art-2-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.81,
+            "points": [
+              [
+                140.32,
+                130.58
+              ],
+              [
+                220.27,
+                130.58
+              ],
+              [
+                225.71,
+                141.46
+              ],
+              [
+                236.59,
+                119.71
+              ],
+              [
+                247.47,
+                141.46
+              ],
+              [
+                258.34,
+                119.71
+              ],
+              [
+                269.22,
+                141.46
+              ],
+              [
+                280.1,
+                119.71
+              ],
+              [
+                290.98,
+                141.46
+              ],
+              [
+                301.86,
+                119.71
+              ],
+              [
+                307.29,
+                130.58
+              ],
+              [
+                387.25,
+                130.58
+              ]
+            ]
+          },
+          "art-2-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              263.78,
+              100.13
+            ],
+            "text": "Rʙ",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-2-10": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              140.32,
+              221.96
+            ],
+            "to": [
+              800.61,
+              221.96
+            ]
+          },
+          "art-2-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              800.61,
+              68.58
+            ],
+            "to": [
+              800.61,
+              221.96
+            ]
+          },
+          "art-2-12": {
+            "type": "circle",
+            "at": [
+              800.61,
+              145.27
+            ],
+            "r": 27.19,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-2-13": {
+            "type": "circle",
+            "at": [
+              800.61,
+              145.27
+            ],
+            "r": 23.93,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-2-14": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              793.54,
+              134.12
+            ],
+            "to": [
+              807.68,
+              134.12
+            ]
+          },
+          "art-2-15": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              800.61,
+              127.05
+            ],
+            "to": [
+              800.61,
+              141.19
+            ]
+          },
+          "art-2-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.62,
+            "at": [
+              793.54,
+              156.42
+            ],
+            "to": [
+              807.68,
+              156.42
+            ]
+          },
+          "art-2-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              838.68,
+              145.27
+            ],
+            "text": "Supply",
+            "size": 23.45,
+            "anchor": "start"
+          },
+          "art-2-18": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.81,
+            "points": [
+              [
+                449.25,
+                68.58
+              ],
+              [
+                581.42,
+                68.58
+              ],
+              [
+                586.86,
+                79.46
+              ],
+              [
+                597.74,
+                57.7
+              ],
+              [
+                608.61,
+                79.46
+              ],
+              [
+                619.49,
+                57.7
+              ],
+              [
+                630.37,
+                79.46
+              ],
+              [
+                641.25,
+                57.7
+              ],
+              [
+                652.13,
+                79.46
+              ],
+              [
+                663.0,
+                57.7
+              ],
+              [
+                668.44,
+                68.58
+              ],
+              [
+                800.61,
+                68.58
+              ]
+            ]
+          },
+          "art-2-19": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              624.93,
+              38.12
+            ],
+            "text": "Load",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-2-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 4.68,
+            "at": [
+              387.25,
+              95.78
+            ],
+            "to": [
+              387.25,
+              165.39
+            ]
+          },
+          "art-2-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              387.25,
+              114.27
+            ],
+            "to": [
+              449.25,
+              83.81
+            ]
+          },
+          "art-2-22": {
+            "type": "arrow",
+            "color": "#111111",
+            "width": 3.74,
+            "at": [
+              387.25,
+              146.9
+            ],
+            "to": [
+              449.25,
+              177.36
+            ]
+          },
+          "art-2-23": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              449.25,
+              83.81
+            ],
+            "to": [
+              449.25,
+              68.58
+            ]
+          },
+          "art-2-24": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              449.25,
+              177.36
+            ],
+            "to": [
+              449.25,
+              221.96
+            ]
+          },
+          "art-2-25": {
+            "type": "circle",
+            "at": [
+              449.25,
+              221.96
+            ],
+            "r": 5.44,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-2-26": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              428.58,
+              230.66
+            ],
+            "to": [
+              469.92,
+              230.66
+            ]
+          },
+          "art-2-27": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              435.11,
+              237.19
+            ],
+            "to": [
+              463.39,
+              237.19
+            ]
+          },
+          "art-2-28": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              441.64,
+              243.72
+            ],
+            "to": [
+              456.87,
+              243.72
+            ]
+          },
+          "art-2-29": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.81,
+            "at": [
+              449.25,
+              221.96
+            ],
+            "to": [
+              449.25,
+              230.66
+            ]
+          },
+          "art-2-30": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              347.0,
+              104.48
+            ],
+            "text": "B",
+            "size": 25.59,
+            "anchor": "middle"
+          },
+          "art-2-31": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              403.56,
+              63.14
+            ],
+            "text": "C",
+            "size": 25.59,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "B:\\ \\text{base}\\qquad C:\\ \\text{collector}",
+            "size": 46
+          },
+          "art-3-32": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              406.83,
+              196.94
+            ],
+            "text": "E",
+            "size": 25.59,
+            "anchor": "middle"
+          },
+          "art-3-33": {
+            "type": "arrow",
+            "color": "#cd151c",
+            "width": 3.74,
+            "at": [
+              387.25,
+              146.9
+            ],
+            "to": [
+              449.25,
+              177.36
+            ]
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E:\\ \\text{emitter},\\qquad V_E=0",
+            "size": 46
+          },
+          "art-4-30": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.74,
+            "at": [
+              311.1,
+              130.58
+            ],
+            "to": [
+              368.76,
+              130.58
+            ]
+          },
+          "art-4-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              330.68,
+              100.13
+            ],
+            "text": "I",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-4-32": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              342.65,
+              105.57
+            ],
+            "text": "B",
+            "size": 17.06,
+            "anchor": "middle"
+          },
+          "art-4-33": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.74,
+            "at": [
+              561.3,
+              68.58
+            ],
+            "to": [
+              476.45,
+              68.58
+            ]
+          },
+          "art-4-34": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              492.76,
+              40.3
+            ],
+            "text": "I",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-4-35": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              504.73,
+              45.74
+            ],
+            "text": "C",
+            "size": 17.06,
+            "anchor": "middle"
+          },
+          "art-4-36": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 2.81,
+            "at": [
+              401.39,
+              178.45
+            ],
+            "to": [
+              401.39,
+              208.8
+            ]
+          },
+          "art-4-37": {
+            "type": "area",
+            "points": [
+              [
+                401.39,
+                218.7
+              ],
+              [
+                394.99,
+                203.47
+              ],
+              [
+                407.79,
+                203.47
+              ]
+            ],
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-4-38": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              362.23,
+              195.85
+            ],
+            "text": "I",
+            "size": 23.45,
+            "anchor": "middle"
+          },
+          "art-4-39": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              374.19,
+              201.29
+            ],
+            "text": "E",
+            "size": 17.06,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_E\\phantom{=I_B+I_C}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_E=I_B+I_C",
+            "size": 46
+          },
+          "art-5-40": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              661.37,
+              134.94
+            ],
+            "text": "β = 80",
+            "size": 26.65,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C\\phantom{=\\beta I_B,\\qquad \\beta=80}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\beta I_B,\\qquad \\beta\\phantom{=80}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\beta I_B,\\qquad \\beta=80",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=80(50\\,\\mu\\mathrm A)\\phantom{=4\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=80(50\\,\\mu\\mathrm A)=4\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-7-41": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              283.91,
+              176.27
+            ],
+            "text": "Vʙᴇ",
+            "size": 24.52,
+            "anchor": "middle"
+          },
+          "art-7-42": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              543.89,
+              138.2
+            ],
+            "text": "Vᴄᴇ",
+            "size": 24.52,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{BE}=V_B-V_E,\\qquad V_{CE}=V_C-V_E",
+            "size": 43
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The common-emitter NPN transistor",
+          "say": "Today we'll find out how a small current can control a much larger one. Start with a sensor that can spare just fifty microamps. Can it control four milliamps through a load?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Connect the sensor to the base of an N P N bipolar junction transistor, or B J T. A separate supply feeds the load and the collector.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-1",
+                "art-2-2",
+                "art-2-3",
+                "art-2-4",
+                "art-2-5",
+                "art-2-6",
+                "art-2-7",
+                "art-2-9",
+                "art-2-10",
+                "art-2-11",
+                "art-2-12",
+                "art-2-13",
+                "art-2-14",
+                "art-2-15",
+                "art-2-16",
+                "art-2-17",
+                "art-2-19",
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "art-2-23",
+                "art-2-24",
+                "art-2-25",
+                "art-2-26",
+                "art-2-27",
+                "art-2-28",
+                "art-2-29",
+                "art-2-30",
+                "art-2-31"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-2-8",
+                "art-2-18"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-2",
+                "art-1-4",
+                "art-1-11",
+                "art-1-13",
+                "art-1-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-3",
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-8",
+                "art-1-9",
+                "art-1-10",
+                "art-1-12",
+                "art-1-14",
+                "art-1-15",
+                "art-1-16",
+                "art-1-17",
+                "art-1-18"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The arrow points out along the emitter. That terminal is shared by the input and output circuits, so we call this a common emitter connection.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-32",
+                "art-3-33"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Take both base and collector currents into the device. The sum must leave through the emitter. The extra current comes from the collector supply.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-30",
+                "art-4-31",
+                "art-4-32",
+                "art-4-33",
+                "art-4-34",
+                "art-4-35",
+                "art-4-36",
+                "art-4-37",
+                "art-4-38",
+                "art-4-39"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-30",
+                "art-2-31",
+                "art-3-32"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-33"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "In the active region the collector current equals a gain called beta times the base current. With beta equal to eighty, how much collector current does our sensor request?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-40"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-5-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Eighty times fifty microamps gives four thousand microamps, or four milliamps. The emitter would carry four point zero five milliamps. But can the collector circuit actually deliver that much?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "We need two checks. The base circuit must provide that drive, and the collector circuit must leave enough voltage across the transistor. Measure both voltages relative to the emitter.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-41",
+                "art-7-42"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 22,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-terminals",
+      "kind": "problem",
+      "title": "Current at the shared terminal",
+      "parts": [
+        {
+          "id": "extra-answer-predict-terminals",
+          "prompt": "In a grounded emitter NPN circuit, \\(40\\,\\mu\\mathrm A\\) enters the base and \\(2\\,\\mathrm{mA}\\) enters the collector. What leaves the emitter?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1.96\\,\\mathrm{mA}\\)",
+                "b": "\\(2\\,\\mathrm{mA}\\)",
+                "c": "\\(2.04\\,\\mathrm{mA}\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which two terminal arrows point into the device?",
+                "b": "Through which lead can the base current return?"
+              }
+            }
+          ],
+          "hint": "Draw a boundary around the transistor and count all the currents crossing it.",
+          "solution": "The two given currents both enter, so \\(I_E=I_C+I_B=2+0.04=2.04\\,\\mathrm{mA}\\). This junction rule holds even when the active gain law fails.",
+          "review": [
+            {
+              "target": "u10-lesson/film-terminals/step-4",
+              "label": "The common-emitter NPN transistor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-base",
+      "title": "Base drive and the input loop",
+      "scene": {
+        "alt": "A sensor voltage drives the transistor base through 20 kilohms. The emitter is grounded. The collector supply and resistor form a separate loop.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              130.94,
+              130.39
+            ],
+            "to": [
+              130.94,
+              227.0
+            ]
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              130.94,
+              178.69
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              130.94,
+              178.69
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-4": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              123.47,
+              166.9
+            ],
+            "to": [
+              138.42,
+              166.9
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              130.94,
+              159.43
+            ],
+            "to": [
+              130.94,
+              174.38
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              123.47,
+              190.48
+            ],
+            "to": [
+              138.42,
+              190.48
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              90.69,
+              178.69
+            ],
+            "text": "Vᵢ",
+            "size": 24.8,
+            "anchor": "end"
+          },
+          "art-6-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              90.69,
+              178.69
+            ],
+            "text": "0.5 V",
+            "size": 24.8,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                130.94,
+                130.39
+              ],
+              [
+                215.48,
+                130.39
+              ],
+              [
+                221.23,
+                141.89
+              ],
+              [
+                232.73,
+                118.89
+              ],
+              [
+                244.23,
+                141.89
+              ],
+              [
+                255.73,
+                118.89
+              ],
+              [
+                267.23,
+                141.89
+              ],
+              [
+                278.73,
+                118.89
+              ],
+              [
+                290.23,
+                141.89
+              ],
+              [
+                301.73,
+                118.89
+              ],
+              [
+                307.48,
+                130.39
+              ],
+              [
+                392.02,
+                130.39
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              261.48,
+              98.19
+            ],
+            "text": "20 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              130.94,
+              227.0
+            ],
+            "to": [
+              829.06,
+              227.0
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              829.06,
+              64.83
+            ],
+            "to": [
+              829.06,
+              227.0
+            ]
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              829.06,
+              145.92
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              829.06,
+              145.92
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              821.58,
+              134.13
+            ],
+            "to": [
+              836.53,
+              134.13
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              829.06,
+              126.65
+            ],
+            "to": [
+              829.06,
+              141.6
+            ]
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              821.58,
+              157.7
+            ],
+            "to": [
+              836.53,
+              157.7
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              869.31,
+              145.92
+            ],
+            "text": "8.2 V",
+            "size": 24.8,
+            "anchor": "start"
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                457.57,
+                64.83
+              ],
+              [
+                597.31,
+                64.83
+              ],
+              [
+                603.06,
+                76.33
+              ],
+              [
+                614.56,
+                53.33
+              ],
+              [
+                626.06,
+                76.33
+              ],
+              [
+                637.56,
+                53.33
+              ],
+              [
+                649.07,
+                76.33
+              ],
+              [
+                660.57,
+                53.33
+              ],
+              [
+                672.07,
+                76.33
+              ],
+              [
+                683.57,
+                53.33
+              ],
+              [
+                689.32,
+                64.83
+              ],
+              [
+                829.06,
+                64.83
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              643.32,
+              32.63
+            ],
+            "text": "1 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 4.95,
+            "at": [
+              392.02,
+              93.59
+            ],
+            "to": [
+              392.02,
+              167.19
+            ]
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              392.02,
+              113.14
+            ],
+            "to": [
+              457.57,
+              80.93
+            ]
+          },
+          "art-1-22": {
+            "type": "arrow",
+            "color": "#111111",
+            "width": 3.96,
+            "at": [
+              392.02,
+              147.64
+            ],
+            "to": [
+              457.57,
+              179.84
+            ]
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              457.57,
+              80.93
+            ],
+            "to": [
+              457.57,
+              64.83
+            ]
+          },
+          "art-1-24": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              457.57,
+              179.84
+            ],
+            "to": [
+              457.57,
+              227.0
+            ]
+          },
+          "art-1-25": {
+            "type": "circle",
+            "at": [
+              457.57,
+              227.0
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-26": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              435.72,
+              236.2
+            ],
+            "to": [
+              479.42,
+              236.2
+            ]
+          },
+          "art-1-27": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              442.62,
+              243.1
+            ],
+            "to": [
+              472.52,
+              243.1
+            ]
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              449.52,
+              250.0
+            ],
+            "to": [
+              465.62,
+              250.0
+            ]
+          },
+          "art-1-29": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              457.57,
+              227.0
+            ],
+            "to": [
+              457.57,
+              236.2
+            ]
+          },
+          "art-1-30": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.96,
+            "at": [
+              311.51,
+              130.39
+            ],
+            "to": [
+              372.47,
+              130.39
+            ]
+          },
+          "art-1-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              331.06,
+              53.33
+            ],
+            "text": "50 μA",
+            "size": 23.67,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R_B=20\\,\\mathrm{k}\\Omega,\\quad I_B=50\\,\\mu\\mathrm A",
+            "size": 46
+          },
+          "art-2-32": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              297.71,
+              178.69
+            ],
+            "text": "Vʙᴇ",
+            "size": 23.67,
+            "anchor": "middle"
+          },
+          "art-2-33": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              355.21,
+              155.69
+            ],
+            "text": "+",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-2-34": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              355.21,
+              201.7
+            ],
+            "text": "−",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{BE,\\rm on}\\phantom{=0.7\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{BE,\\rm on}=0.7\\,\\mathrm V",
+            "size": 46
+          },
+          "art-3-35": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              193.05,
+              101.64
+            ],
+            "text": "+",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-3-36": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              318.41,
+              101.64
+            ],
+            "text": "−",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-3-37": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.97,
+            "points": [
+              [
+                179.25,
+                206.3
+              ],
+              [
+                179.25,
+                162.59
+              ],
+              [
+                202.25,
+                162.59
+              ],
+              [
+                233.19,
+                162.59
+              ]
+            ]
+          },
+          "art-3-38": {
+            "type": "area",
+            "points": [
+              [
+                243.65,
+                162.59
+              ],
+              [
+                227.55,
+                169.35
+              ],
+              [
+                227.55,
+                155.83
+              ]
+            ],
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i-\\phantom{I_BR_B-V_{BE}=0}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i-I_BR_B-\\phantom{V_{BE}=0}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i-I_BR_B-V_{BE}\\phantom{=0}",
+            "size": 46
+          },
+          "eq-3-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i-I_BR_B-V_{BE}=0",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_BR_B=(50)(20)\\,\\mathrm{mV}\\phantom{=1\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_BR_B=(50)(20)\\,\\mathrm{mV}=1\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i=I_BR_B+V_{BE,\\rm on}\\phantom{=1.7\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_i=I_BR_B+V_{BE,\\rm on}=1.7\\,\\mathrm V",
+            "size": 46
+          },
+          "art-6-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              332.21,
+              98.19
+            ],
+            "text": "I",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-6-32": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              344.86,
+              103.94
+            ],
+            "text": "B",
+            "size": 18.03,
+            "anchor": "middle"
+          },
+          "art-6-33": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              327.61,
+              183.29
+            ],
+            "text": "Iʙ ≥ 0",
+            "size": 27.05,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{B,\\rm trial}=\\frac{0.5-0.7}{20}\\,\\mathrm{mA}\\phantom{=-10\\,\\mu\\mathrm A}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{B,\\rm trial}=\\frac{0.5-0.7}{20}\\,\\mathrm{mA}=-10\\,\\mu\\mathrm A",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_B=0,\\qquad V_{BE}\\phantom{=0.5\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_B=0,\\qquad V_{BE}=0.5\\,\\mathrm V",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Base drive and the input loop",
+          "say": "Model the sensor by a voltage source and a twenty kilohm series resistance. We'll vary the source voltage until the base draws fifty microamps.",
+          "hold": 1.9,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Use the offset diode model between base and emitter. Below seven tenths of a volt the base draws no current. With positive base current that junction takes seven tenths.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-32",
+                "art-2-33",
+                "art-2-34"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Follow the input loop from ground. Rise through the source. Drop the product of base current and base resistance. Then drop the base to emitter voltage to return to ground.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-35",
+                "art-3-36",
+                "art-3-38"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-3-37"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            },
+            {
+              "at": 27,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 27,
+              "show": [
+                "eq-3-4"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The resistor alone needs fifty microamps times twenty kilohms. Micro times kilo gives a thousandth, so one thousand millivolts is one volt.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-4": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Add the junction drop. The sensor source must supply one point seven volts. Its terminal at the transistor base sits at just seven tenths of a volt.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-4"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Now lower the source to half a volt. If you subtract seven tenths and divide by twenty kilohms, you get negative ten microamps. What's wrong with that prediction?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-7",
+                "art-6-31",
+                "art-6-32",
+                "art-6-33"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-7",
+                "art-1-31",
+                "art-2-32",
+                "art-2-33",
+                "art-2-34",
+                "art-3-35",
+                "art-3-36"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-37",
+                "art-3-38"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "A conducting base junction requires forward current. Instead the junction is off. No current means no resistor drop. Half a volt appears across the junction, consistent with cutoff.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "art-6-31",
+                "art-6-32"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-30"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-base",
+      "kind": "problem",
+      "title": "A fixed input with a larger base resistor",
+      "parts": [
+        {
+          "id": "extra-answer-predict-base",
+          "prompt": "A \\(1.9\\,\\mathrm V\\) input drives the grounded emitter circuit through \\(20\\,\\mathrm{k}\\Omega\\). Keep \\(V_{BE,\\rm on}=0.7\\,\\mathrm V\\) and double the base resistance. What is the new base current?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(30\\,\\mu\\mathrm A\\)",
+                "b": "\\(47.5\\,\\mu\\mathrm A\\)",
+                "c": "\\(60\\,\\mu\\mathrm A\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does the entire source voltage appear across the resistor?",
+                "c": "Did you use the resistance after the change?"
+              }
+            }
+          ],
+          "hint": "Which part of the applied voltage appears across the resistor?",
+          "solution": "The resistor gets \\(1.9-0.7=1.2\\,\\mathrm V\\). Dividing by \\(40\\,\\mathrm{k}\\Omega\\) gives \\(0.030\\,\\mathrm{mA}\\), or \\(30\\,\\mu\\mathrm A\\).",
+          "review": [
+            {
+              "target": "u10-lesson/film-base/step-3",
+              "label": "Base drive and the input loop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-collector",
+      "title": "Collector voltage and an independent current measurement",
+      "scene": {
+        "alt": "An NPN collector receives current through one kilohm from an 8.2 volt source. Current enters the base through 20 kilohms. Both loops share the grounded emitter.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "art-1-32",
+          "art-1-33",
+          "art-1-34",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              127.22,
+              130.39
+            ],
+            "to": [
+              127.22,
+              227.0
+            ]
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              127.22,
+              178.69
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              127.22,
+              178.69
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-4": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              119.75,
+              166.9
+            ],
+            "to": [
+              134.7,
+              166.9
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              127.22,
+              159.43
+            ],
+            "to": [
+              127.22,
+              174.38
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              119.75,
+              190.48
+            ],
+            "to": [
+              134.7,
+              190.48
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              86.97,
+              178.69
+            ],
+            "text": "1.7 V",
+            "size": 24.8,
+            "anchor": "end"
+          },
+          "art-5-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              86.97,
+              178.69
+            ],
+            "text": "Vᵢ",
+            "size": 24.8,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                127.22,
+                130.39
+              ],
+              [
+                211.76,
+                130.39
+              ],
+              [
+                217.51,
+                141.89
+              ],
+              [
+                229.01,
+                118.89
+              ],
+              [
+                240.51,
+                141.89
+              ],
+              [
+                252.01,
+                118.89
+              ],
+              [
+                263.51,
+                141.89
+              ],
+              [
+                275.01,
+                118.89
+              ],
+              [
+                286.51,
+                141.89
+              ],
+              [
+                298.01,
+                118.89
+              ],
+              [
+                303.76,
+                130.39
+              ],
+              [
+                388.3,
+                130.39
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              257.76,
+              98.19
+            ],
+            "text": "20 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              127.22,
+              227.0
+            ],
+            "to": [
+              825.34,
+              227.0
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              825.34,
+              64.83
+            ],
+            "to": [
+              825.34,
+              227.0
+            ]
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              825.34,
+              145.92
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              825.34,
+              145.92
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              817.86,
+              134.13
+            ],
+            "to": [
+              832.81,
+              134.13
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              825.34,
+              126.65
+            ],
+            "to": [
+              825.34,
+              141.6
+            ]
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              817.86,
+              157.7
+            ],
+            "to": [
+              832.81,
+              157.7
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              865.59,
+              145.92
+            ],
+            "text": "8.2 V",
+            "size": 24.8,
+            "anchor": "start"
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                453.85,
+                64.83
+              ],
+              [
+                593.59,
+                64.83
+              ],
+              [
+                599.34,
+                76.33
+              ],
+              [
+                610.84,
+                53.33
+              ],
+              [
+                622.34,
+                76.33
+              ],
+              [
+                633.85,
+                53.33
+              ],
+              [
+                645.35,
+                76.33
+              ],
+              [
+                656.85,
+                53.33
+              ],
+              [
+                668.35,
+                76.33
+              ],
+              [
+                679.85,
+                53.33
+              ],
+              [
+                685.6,
+                64.83
+              ],
+              [
+                825.34,
+                64.83
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              639.6,
+              32.63
+            ],
+            "text": "1 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 4.95,
+            "at": [
+              388.3,
+              93.59
+            ],
+            "to": [
+              388.3,
+              167.19
+            ]
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              388.3,
+              113.14
+            ],
+            "to": [
+              453.85,
+              80.93
+            ]
+          },
+          "art-1-22": {
+            "type": "arrow",
+            "color": "#111111",
+            "width": 3.96,
+            "at": [
+              388.3,
+              147.64
+            ],
+            "to": [
+              453.85,
+              179.84
+            ]
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              453.85,
+              80.93
+            ],
+            "to": [
+              453.85,
+              64.83
+            ]
+          },
+          "art-1-24": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              453.85,
+              179.84
+            ],
+            "to": [
+              453.85,
+              227.0
+            ]
+          },
+          "art-1-25": {
+            "type": "circle",
+            "at": [
+              453.85,
+              227.0
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-26": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              432.0,
+              236.2
+            ],
+            "to": [
+              475.71,
+              236.2
+            ]
+          },
+          "art-1-27": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              438.9,
+              243.1
+            ],
+            "to": [
+              468.8,
+              243.1
+            ]
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              445.8,
+              250.0
+            ],
+            "to": [
+              461.9,
+              250.0
+            ]
+          },
+          "art-1-29": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              453.85,
+              227.0
+            ],
+            "to": [
+              453.85,
+              236.2
+            ]
+          },
+          "art-1-30": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.96,
+            "at": [
+              307.79,
+              130.39
+            ],
+            "to": [
+              368.75,
+              130.39
+            ]
+          },
+          "art-1-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              327.34,
+              53.33
+            ],
+            "text": "50 μA",
+            "size": 23.67,
+            "anchor": "middle"
+          },
+          "art-5-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              328.49,
+              98.19
+            ],
+            "text": "I",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-5-32": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              341.14,
+              103.94
+            ],
+            "text": "B",
+            "size": 18.03,
+            "anchor": "middle"
+          },
+          "art-1-32": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.96,
+            "at": [
+              572.31,
+              64.83
+            ],
+            "to": [
+              482.61,
+              64.83
+            ]
+          },
+          "art-1-33": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              499.86,
+              34.93
+            ],
+            "text": "I",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-34": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              512.51,
+              40.68
+            ],
+            "text": "C",
+            "size": 18.03,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{CC}=8.2\\,\\mathrm V,\\quad R_C=1\\,\\mathrm{k}\\Omega",
+            "size": 46
+          },
+          "art-2-35": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              584.97,
+              103.94
+            ],
+            "text": "−",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-2-36": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              733.33,
+              103.94
+            ],
+            "text": "+",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-2-37": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              504.46,
+              109.69
+            ],
+            "text": "+",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-2-38": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              561.96,
+              147.64
+            ],
+            "text": "Vᴄᴇ",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-2-39": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              504.46,
+              186.74
+            ],
+            "text": "−",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CC}\\phantom{=I_CR_C+V_{CE}}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CC}=I_CR_C+\\phantom{V_{CE}}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CC}=I_CR_C+V_{CE}",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CE}=(8.2-4)\\,\\mathrm V\\phantom{=4.2\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CE}=(8.2-4)\\,\\mathrm V=4.2\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "4.2\\,\\mathrm V>V_{CE,\\rm sat}=0.2\\,\\mathrm V",
+            "size": 46
+          },
+          "art-5-36": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.97,
+            "at": [
+              579.22,
+              64.83
+            ],
+            "to": [
+              579.22,
+              227.0
+            ]
+          },
+          "art-5-37": {
+            "type": "circle",
+            "at": [
+              579.22,
+              64.83
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-5-38": {
+            "type": "circle",
+            "at": [
+              579.22,
+              227.0
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-5-39": {
+            "type": "circle",
+            "at": [
+              579.22,
+              140.74
+            ],
+            "r": 33.35,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-5-40": {
+            "type": "circle",
+            "at": [
+              579.22,
+              140.74
+            ],
+            "r": 29.9,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-5-41": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              579.22,
+              140.74
+            ],
+            "text": "V",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-5-42": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              635.57,
+              108.54
+            ],
+            "text": "+",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-5-43": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              635.57,
+              175.24
+            ],
+            "text": "−",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "art-5-44": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              724.13,
+              143.04
+            ],
+            "text": "6.2 V",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{CE}\\phantom{=6.2\\,\\mathrm V,\\quad I_C\\ {?}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{CE}=6.2\\,\\mathrm V,\\quad I_C\\ {?}",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\frac{V_{CC}-V_{CE}}{R_C}\\phantom{=2\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\frac{V_{CC}-V_{CE}}{R_C}=2\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-7-44": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              724.13,
+              143.04
+            ],
+            "text": "Vᴄᴇ",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=0\\quad\\Rightarrow\\quad V_{CE}\\phantom{=V_{CC}}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=0\\quad\\Rightarrow\\quad V_{CE}=V_{CC}",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Collector voltage and an independent current measurement",
+          "say": "Restore fifty microamps of base drive. With beta equal to eighty, the active model requests four milliamps. The collector supply is eight point two volts and the load is one kilohm.",
+          "hold": 1.9,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Trace the other loop. The collector supply equals the drop across the load plus the voltage from collector to emitter. This equation holds in every operating region.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-35",
+                "art-2-36",
+                "art-2-37",
+                "art-2-38",
+                "art-2-39"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Four milliamps through one kilohm drops four volts. Subtract that drop from eight point two. The collector sits four point two volts above the emitter.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Our model requires at least two tenths of a volt across the collector and emitter. Four point two exceeds that minimum, so the active solution works.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Now someone changes the sensor setting. An ideal voltmeter reads six point two volts from collector to emitter. Can you recover collector current without knowing the new base current?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-7",
+                "art-5-31",
+                "art-5-32",
+                "art-5-36",
+                "art-5-37",
+                "art-5-38",
+                "art-5-39",
+                "art-5-40",
+                "art-5-41",
+                "art-5-42",
+                "art-5-43",
+                "art-5-44"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-7",
+                "art-1-31",
+                "art-2-35",
+                "art-2-36",
+                "art-2-37",
+                "art-2-38",
+                "art-2-39"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Yes. The load now drops eight point two minus six point two, or two volts. Divide that drop by one kilohm. The collector current is two milliamps.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Check the direction of the change. Less collector current means a smaller resistor drop, leaving a larger voltage at the collector. At zero current the meter would read the full supply.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-44"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-44"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 28,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 28,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-collector",
+      "kind": "problem",
+      "title": "Voltage across the collector resistor",
+      "parts": [
+        {
+          "id": "extra-answer-predict-collector",
+          "prompt": "The emitter is grounded. The collector is at \\(3\\,\\mathrm V\\) and a \\(2\\,\\mathrm{k}\\Omega\\) resistor connects it to \\(9\\,\\mathrm V\\). With an ideal meter and no other collector load, what is \\(I_C\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1.5\\,\\mathrm{mA}\\)",
+                "b": "\\(3\\,\\mathrm{mA}\\)",
+                "c": "\\(4.5\\,\\mathrm{mA}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "What two terminals does the \\(3\\,\\mathrm V\\) reading span?",
+                "c": "Would a \\(9\\,\\mathrm V\\) resistor drop leave any voltage for the transistor?"
+              }
+            }
+          ],
+          "hint": "Mark both potentials at the ends of the resistor.",
+          "solution": "The drop along the current arrow is \\(9-3=6\\,\\mathrm V\\). All the resistor current enters the collector, giving \\(6\\,\\mathrm V/(2\\,\\mathrm{k}\\Omega)=3\\,\\mathrm{mA}\\).",
+          "review": [
+            {
+              "target": "u10-lesson/film-collector/step-6",
+              "label": "Collector voltage and an independent current measurement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-saturation",
+      "title": "The collector current limit and saturation",
+      "scene": {
+        "alt": "Base drive is 150 microamps. A one kilohm collector load draws from the unchanged 8.2 volt supply.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "art-1-32",
+          "art-1-33",
+          "art-1-34",
+          "art-1-35",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              115.32,
+              130.39
+            ],
+            "to": [
+              115.32,
+              227.0
+            ]
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              115.32,
+              178.69
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              115.32,
+              178.69
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-4": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              107.85,
+              166.9
+            ],
+            "to": [
+              122.8,
+              166.9
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              115.32,
+              159.43
+            ],
+            "to": [
+              115.32,
+              174.38
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              107.85,
+              190.48
+            ],
+            "to": [
+              122.8,
+              190.48
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              75.07,
+              178.69
+            ],
+            "text": "Vᵢ",
+            "size": 24.8,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                115.32,
+                130.39
+              ],
+              [
+                199.85,
+                130.39
+              ],
+              [
+                205.6,
+                141.89
+              ],
+              [
+                217.11,
+                118.89
+              ],
+              [
+                228.61,
+                141.89
+              ],
+              [
+                240.11,
+                118.89
+              ],
+              [
+                251.61,
+                141.89
+              ],
+              [
+                263.11,
+                118.89
+              ],
+              [
+                274.61,
+                141.89
+              ],
+              [
+                286.11,
+                118.89
+              ],
+              [
+                291.86,
+                130.39
+              ],
+              [
+                376.4,
+                130.39
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              245.86,
+              98.19
+            ],
+            "text": "20 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              115.32,
+              227.0
+            ],
+            "to": [
+              813.44,
+              227.0
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              813.44,
+              64.83
+            ],
+            "to": [
+              813.44,
+              227.0
+            ]
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              813.44,
+              145.92
+            ],
+            "r": 28.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              813.44,
+              145.92
+            ],
+            "r": 25.3,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              805.96,
+              134.13
+            ],
+            "to": [
+              820.91,
+              134.13
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              813.44,
+              126.65
+            ],
+            "to": [
+              813.44,
+              141.6
+            ]
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.77,
+            "at": [
+              805.96,
+              157.7
+            ],
+            "to": [
+              820.91,
+              157.7
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              853.69,
+              145.92
+            ],
+            "text": "8.2 V",
+            "size": 24.8,
+            "anchor": "start"
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.97,
+            "points": [
+              [
+                441.95,
+                64.83
+              ],
+              [
+                581.69,
+                64.83
+              ],
+              [
+                587.44,
+                76.33
+              ],
+              [
+                598.94,
+                53.33
+              ],
+              [
+                610.44,
+                76.33
+              ],
+              [
+                621.94,
+                53.33
+              ],
+              [
+                633.44,
+                76.33
+              ],
+              [
+                644.95,
+                53.33
+              ],
+              [
+                656.45,
+                76.33
+              ],
+              [
+                667.95,
+                53.33
+              ],
+              [
+                673.7,
+                64.83
+              ],
+              [
+                813.44,
+                64.83
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              627.69,
+              32.63
+            ],
+            "text": "1 kΩ",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 4.95,
+            "at": [
+              376.4,
+              93.59
+            ],
+            "to": [
+              376.4,
+              167.19
+            ]
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              376.4,
+              113.14
+            ],
+            "to": [
+              441.95,
+              80.93
+            ]
+          },
+          "art-1-22": {
+            "type": "arrow",
+            "color": "#111111",
+            "width": 3.96,
+            "at": [
+              376.4,
+              147.64
+            ],
+            "to": [
+              441.95,
+              179.84
+            ]
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              441.95,
+              80.93
+            ],
+            "to": [
+              441.95,
+              64.83
+            ]
+          },
+          "art-1-24": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              441.95,
+              179.84
+            ],
+            "to": [
+              441.95,
+              227.0
+            ]
+          },
+          "art-1-25": {
+            "type": "circle",
+            "at": [
+              441.95,
+              227.0
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-26": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              420.1,
+              236.2
+            ],
+            "to": [
+              463.8,
+              236.2
+            ]
+          },
+          "art-1-27": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              427.0,
+              243.1
+            ],
+            "to": [
+              456.9,
+              243.1
+            ]
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              433.9,
+              250.0
+            ],
+            "to": [
+              450.0,
+              250.0
+            ]
+          },
+          "art-1-29": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.97,
+            "at": [
+              441.95,
+              227.0
+            ],
+            "to": [
+              441.95,
+              236.2
+            ]
+          },
+          "art-1-30": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.96,
+            "at": [
+              295.89,
+              130.39
+            ],
+            "to": [
+              356.84,
+              130.39
+            ]
+          },
+          "art-1-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              315.44,
+              53.33
+            ],
+            "text": "150 μA",
+            "size": 23.67,
+            "anchor": "middle"
+          },
+          "art-5-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              316.59,
+              98.19
+            ],
+            "text": "I",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-5-32": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              329.24,
+              103.94
+            ],
+            "text": "B",
+            "size": 18.03,
+            "anchor": "middle"
+          },
+          "art-1-32": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.96,
+            "at": [
+              560.41,
+              64.83
+            ],
+            "to": [
+              470.7,
+              64.83
+            ]
+          },
+          "art-1-33": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              487.96,
+              34.93
+            ],
+            "text": "I",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-1-34": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              500.61,
+              40.68
+            ],
+            "text": "C",
+            "size": 18.03,
+            "anchor": "middle"
+          },
+          "art-1-35": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              252.18,
+              180.99
+            ],
+            "text": "β = 80",
+            "size": 25.92,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\beta I_B=80(150\\,\\mu\\mathrm A)=12\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-2-36": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              644.37,
+              125.79
+            ],
+            "text": "Vᴄᴇ ≥ 0.2 V",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "art-2-37": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              644.37,
+              178.69
+            ],
+            "text": "Trial",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CE,\\rm trial}=(8.2-12)\\,\\mathrm V\\phantom{=-3.8\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{CE,\\rm trial}=(8.2-12)\\,\\mathrm V=-3.8\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{V_{CC}-V_{CE,\\rm sat}}{R_C}\\phantom{=8\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{V_{CC}-V_{CE,\\rm sat}}{R_C}=8\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-4-37": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              644.37,
+              178.69
+            ],
+            "text": "Iᴄ ≤ 8 mA",
+            "size": 24.8,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\min(\\beta I_B,I_{C,\\rm sat})\\phantom{=8\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_C=\\min(\\beta I_B,I_{C,\\rm sat})=8\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta I_{B,\\rm edge}\\phantom{=I_{C,\\rm sat}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta I_{B,\\rm edge}=I_{C,\\rm sat}",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{B,\\rm edge}=\\frac{8\\,\\mathrm{mA}}{80}\\phantom{=100\\,\\mu\\mathrm A}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{B,\\rm edge}=\\frac{8\\,\\mathrm{mA}}{80}=100\\,\\mu\\mathrm A",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{i,\\rm edge}=0.7\\,\\mathrm V+I_{B,\\rm edge}R_B\\phantom{=2.7\\,\\mathrm V}",
+            "size": 45
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{i,\\rm edge}=0.7\\,\\mathrm V+I_{B,\\rm edge}R_B=2.7\\,\\mathrm V",
+            "size": 45
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The collector current limit and saturation",
+          "say": "Our sensor now drives one hundred fifty microamps into the base. Beta is eighty. Can we get twelve milliamps from the same eight point two volt supply and one kilohm load?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Twelve milliamps would require twelve volts across the load. The collector voltage would be negative three point eight volts. That violates our minimum of two tenths of a volt.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-36",
+                "art-2-37"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Set the transistor voltage to its minimum. This leaves eight volts across one kilohm. The largest possible collector current is eight milliamps. We call this region saturation.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "art-2-37",
+                "eq-1-1",
+                "eq-2-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Compare the active prediction to that ceiling. The actual current in this model is the smaller of twelve and eight milliamps. More base drive won't change the load current.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-37",
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Back off the drive. Right at the edge, beta times base current just equals the ceiling. How much base current is needed there?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-31",
+                "art-5-32"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-31"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Eight milliamps divided by eighty gives one tenth of a milliamp, or one hundred microamps. A smaller positive drive gives active operation. Zero drive gives cutoff.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Through twenty kilohms, that boundary current drops two volts. Add the seven tenths volt junction drop. The input reaches the edge of saturation at two point seven volts.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 24,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-saturation",
+      "kind": "problem",
+      "title": "A change in collector resistance",
+      "parts": [
+        {
+          "id": "extra-answer-predict-saturation",
+          "prompt": "The active prediction is \\(6\\,\\mathrm{mA}\\) and the original collector limit is \\(8\\,\\mathrm{mA}\\). Double only \\(R_C\\). What current and region result?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(6\\,\\mathrm{mA}\\), active",
+                "b": "\\(3\\,\\mathrm{mA}\\), active",
+                "c": "\\(4\\,\\mathrm{mA}\\), saturated"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Recalculate the collector limit after changing the load.",
+                "b": "Which resistance sets the base current?"
+              }
+            }
+          ],
+          "hint": "Determine separately which expression changes, \\(\\beta I_B\\) or \\((V_{CC}-V_{CE,\\rm sat})/R_C\\).",
+          "solution": "The input still requests \\(6\\,\\mathrm{mA}\\). The larger resistance halves the ceiling to \\(4\\,\\mathrm{mA}\\). The lower value wins, placing the transistor in saturation.",
+          "review": [
+            {
+              "target": "u10-lesson/film-saturation/step-3",
+              "label": "The collector current limit and saturation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-family",
+      "title": "Output characteristics and the load line",
+      "scene": {
+        "alt": "Four collector curves use fixed base currents from 20 to 80 microamps. The horizontal axis gives collector to emitter voltage in volts and the vertical axis gives collector current in milliamps.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "art-1-32",
+          "art-1-33",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              147.26,
+              214.0
+            ],
+            "to": [
+              811.99,
+              214.0
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                822.42,
+                214.0
+              ],
+              [
+                806.37,
+                220.74
+              ],
+              [
+                806.37,
+                207.26
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              147.26,
+              214.0
+            ],
+            "to": [
+              147.26,
+              35.29
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                147.26,
+                24.86
+              ],
+              [
+                154.0,
+                40.91
+              ],
+              [
+                140.52,
+                40.91
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              132.36,
+              34.03
+            ],
+            "text": "Iᴄ (mA)",
+            "size": 21.34,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              827.0,
+              215.14
+            ],
+            "text": "Vᴄᴇ (V)",
+            "size": 21.34,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              147.26,
+              209.41
+            ],
+            "to": [
+              147.26,
+              219.73
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              147.26,
+              238.07
+            ],
+            "text": "0",
+            "size": 20.22,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              191.39,
+              209.41
+            ],
+            "to": [
+              191.39,
+              219.73
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              191.39,
+              238.07
+            ],
+            "text": "0.5",
+            "size": 20.22,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              323.79,
+              209.41
+            ],
+            "to": [
+              323.79,
+              219.73
+            ]
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              323.79,
+              238.07
+            ],
+            "text": "2",
+            "size": 20.22,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              500.31,
+              209.41
+            ],
+            "to": [
+              500.31,
+              219.73
+            ]
+          },
+          "art-1-14": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              500.31,
+              238.07
+            ],
+            "text": "4",
+            "size": 20.22,
+            "anchor": "middle"
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              676.84,
+              209.41
+            ],
+            "to": [
+              676.84,
+              219.73
+            ]
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              676.84,
+              238.07
+            ],
+            "text": "6",
+            "size": 20.22,
+            "anchor": "middle"
+          },
+          "art-1-17": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              142.67,
+              177.32
+            ],
+            "to": [
+              151.84,
+              177.32
+            ]
+          },
+          "art-1-18": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              133.5,
+              177.32
+            ],
+            "text": "1",
+            "size": 20.22,
+            "anchor": "end"
+          },
+          "art-1-19": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              142.67,
+              140.64
+            ],
+            "to": [
+              151.84,
+              140.64
+            ]
+          },
+          "art-1-20": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              133.5,
+              140.64
+            ],
+            "text": "2",
+            "size": 20.22,
+            "anchor": "end"
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              142.67,
+              103.95
+            ],
+            "to": [
+              151.84,
+              103.95
+            ]
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              133.5,
+              103.95
+            ],
+            "text": "3",
+            "size": 20.22,
+            "anchor": "end"
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.97,
+            "at": [
+              142.67,
+              67.27
+            ],
+            "to": [
+              151.84,
+              67.27
+            ]
+          },
+          "art-1-24": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              133.5,
+              67.27
+            ],
+            "text": "4",
+            "size": 20.22,
+            "anchor": "end"
+          },
+          "art-1-25": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              797.2,
+              30.59
+            ],
+            "text": "Iʙ (μA)",
+            "size": 21.34,
+            "anchor": "middle"
+          },
+          "art-1-26": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                177.32
+              ],
+              [
+                725.39,
+                177.32
+              ]
+            ]
+          },
+          "art-1-27": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              177.32
+            ],
+            "text": "20",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-1-28": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                140.64
+              ],
+              [
+                725.39,
+                140.64
+              ]
+            ]
+          },
+          "art-1-29": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              140.64
+            ],
+            "text": "40",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-2-28": {
+            "type": "path",
+            "color": "#00703c",
+            "width": 3.94,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                140.64
+              ],
+              [
+                725.39,
+                140.64
+              ]
+            ]
+          },
+          "art-2-29": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              796.05,
+              140.64
+            ],
+            "text": "40",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-4-28": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                140.64
+              ],
+              [
+                725.39,
+                140.64
+              ]
+            ]
+          },
+          "art-4-29": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              140.64
+            ],
+            "text": "40",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-7-28": {
+            "type": "path",
+            "color": "#00703c",
+            "width": 3.94,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                140.64
+              ],
+              [
+                725.39,
+                140.64
+              ]
+            ]
+          },
+          "art-7-29": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              796.05,
+              140.64
+            ],
+            "text": "40",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-1-30": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                103.95
+              ],
+              [
+                725.39,
+                103.95
+              ]
+            ]
+          },
+          "art-1-31": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              103.95
+            ],
+            "text": "60",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-8-28": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                140.64
+              ],
+              [
+                725.39,
+                140.64
+              ]
+            ]
+          },
+          "art-8-29": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              140.64
+            ],
+            "text": "40",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-8-30": {
+            "type": "path",
+            "color": "#00703c",
+            "width": 3.94,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                103.95
+              ],
+              [
+                725.39,
+                103.95
+              ]
+            ]
+          },
+          "art-8-31": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              796.05,
+              103.95
+            ],
+            "text": "60",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "art-1-32": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.46,
+            "points": [
+              [
+                191.39,
+                214.0
+              ],
+              [
+                191.39,
+                67.27
+              ],
+              [
+                725.39,
+                67.27
+              ]
+            ]
+          },
+          "art-1-33": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              796.05,
+              67.27
+            ],
+            "text": "80",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_B\\in\\{20,40,60,80\\}\\,\\mu\\mathrm A",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta=\\frac{I_C}{I_B}\\phantom{=\\frac{2000\\,\\mu\\mathrm A}{40\\,\\mu\\mathrm A}}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta=\\frac{I_C}{I_B}=\\frac{2000\\,\\mu\\mathrm A}{40\\,\\mu\\mathrm A}",
+            "size": 46
+          },
+          "art-3-34": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 3.94,
+            "at": [
+              191.39,
+              214.0
+            ],
+            "to": [
+              191.39,
+              67.27
+            ]
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta\\phantom{=50,\\quad V_{CE,\\rm sat}=0.5\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta=50,\\quad V_{CE,\\rm sat}\\phantom{=0.5\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta=50,\\quad V_{CE,\\rm sat}=0.5\\,\\mathrm V",
+            "size": 46
+          },
+          "art-4-35": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.94,
+            "at": [
+              147.26,
+              103.95
+            ],
+            "to": [
+              676.84,
+              214.0
+            ]
+          },
+          "art-4-36": {
+            "type": "circle",
+            "at": [
+              676.84,
+              214.0
+            ],
+            "r": 5.73,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-4-37": {
+            "type": "circle",
+            "at": [
+              676.84,
+              214.0
+            ],
+            "r": 5.73,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{CC}\\phantom{=6\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{CC}=6\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_C=\\frac{6\\,\\mathrm V}{3\\,\\mathrm{mA}}\\phantom{=2\\,\\mathrm{k}\\Omega}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_C=\\frac{6\\,\\mathrm V}{3\\,\\mathrm{mA}}=2\\,\\mathrm{k}\\Omega",
+            "size": 46
+          },
+          "art-6-38": {
+            "type": "circle",
+            "at": [
+              191.39,
+              113.13
+            ],
+            "r": 9.17,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-6-39": {
+            "type": "arrow",
+            "color": "#cd151c",
+            "width": 2.96,
+            "at": [
+              295.54,
+              84.15
+            ],
+            "to": [
+              199.41,
+              107.39
+            ]
+          },
+          "art-6-40": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              302.6,
+              83.41
+            ],
+            "text": "Limit",
+            "size": 21.34,
+            "anchor": "start"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{6-0.5}{2}\\,\\mathrm{mA}\\phantom{=2.75\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{6-0.5}{2}\\,\\mathrm{mA}=2.75\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-7-38": {
+            "type": "circle",
+            "at": [
+              323.79,
+              140.64
+            ],
+            "r": 9.17,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-7-39": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.97,
+            "at": [
+              323.79,
+              214.0
+            ],
+            "to": [
+              323.79,
+              205.93
+            ]
+          },
+          "art-7-40": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.97,
+            "at": [
+              323.79,
+              199.33
+            ],
+            "to": [
+              323.79,
+              191.26
+            ]
+          },
+          "art-7-41": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.97,
+            "at": [
+              323.79,
+              184.65
+            ],
+            "to": [
+              323.79,
+              176.58
+            ]
+          },
+          "art-7-42": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.97,
+            "at": [
+              323.79,
+              169.98
+            ],
+            "to": [
+              323.79,
+              161.91
+            ]
+          },
+          "art-7-43": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.97,
+            "at": [
+              323.79,
+              155.31
+            ],
+            "to": [
+              323.79,
+              147.24
+            ]
+          },
+          "art-7-44": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              353.59,
+              121.15
+            ],
+            "text": "Q",
+            "size": 23.59,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(V_{CE},I_C)\\phantom{=(2\\,\\mathrm V,2\\,\\mathrm{mA})}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(V_{CE},I_C)=(2\\,\\mathrm V,2\\,\\mathrm{mA})",
+            "size": 46
+          },
+          "art-8-38": {
+            "type": "circle",
+            "at": [
+              191.39,
+              113.13
+            ],
+            "r": 9.17,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-8-39": {
+            "type": "arrow",
+            "color": "#cd151c",
+            "width": 2.96,
+            "at": [
+              295.54,
+              84.15
+            ],
+            "to": [
+              199.41,
+              107.39
+            ]
+          },
+          "art-8-40": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              302.6,
+              83.41
+            ],
+            "text": "Limit",
+            "size": 21.34,
+            "anchor": "start"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(V_{CE},I_C)\\phantom{=(0.5\\,\\mathrm V,2.75\\,\\mathrm{mA})}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(V_{CE},I_C)=(0.5\\,\\mathrm V,2.75\\,\\mathrm{mA})",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Output characteristics and the load line",
+          "say": "Each trace here describes a different fixed base current. Read collector current vertically and collector to emitter voltage horizontally. The labels at the right give the drive in microamps.",
+          "hold": 1.9,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Pick the forty microamp curve. Its flat active segment sits at two milliamps. Convert to the same units and divide. What value of beta does that imply?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-28",
+                "art-2-29",
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "The ratio is fifty. The curves bend near half a volt in this model. That's the saturation voltage. Read gain out on the flat section, away from the bend.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-34"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Add a load line with intercepts of six volts and three milliamps. At zero current the full supply appears across the transistor. So the supply must be six volts.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-28",
+                "art-4-29",
+                "art-4-35",
+                "art-4-37"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-4-36"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-4-36": [
+                  -529.58,
+                  -110.05
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2",
+                "eq-3-3"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 27,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 27,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Extend the line to zero collector voltage. Its three milliamp intercept gives the resistance. Divide six volts by three milliamps for two kilohms. Is three milliamps actually attainable?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 12,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "No. At half a volt the line already meets the saturation boundary. Five and a half volts across two kilohms limits the current to two point seven five milliamps.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-38",
+                "art-6-39",
+                "art-6-40"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 24,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Return to forty microamps of base drive. The horizontal segment intersects the load line at two volts and two milliamps. Increasing the drive slides that point up and left.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-28",
+                "art-7-29",
+                "art-7-38",
+                "art-7-39",
+                "art-7-40",
+                "art-7-41",
+                "art-7-42",
+                "art-7-43",
+                "art-7-44"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-29",
+                "art-6-40"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-28",
+                "art-6-38",
+                "art-6-39"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "At sixty microamps the active prediction reaches three milliamps. Instead, the operating point stops at half a volt and two point seven five milliamps. More drive keeps it there.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-28",
+                "art-8-29",
+                "art-8-30",
+                "art-8-31",
+                "art-8-38",
+                "art-8-39",
+                "art-8-40"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-7-29",
+                "art-1-31",
+                "art-7-44"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-7-28",
+                "art-1-30",
+                "art-7-38",
+                "art-7-39",
+                "art-7-40",
+                "art-7-41",
+                "art-7-42",
+                "art-7-43"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2",
+                "eq-7-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bias",
+      "title": "Collector load limit in a grounded-emitter stage",
+      "kind": "film",
+      "scene": {
+        "alt": "A current source drives the base of an NPN transistor with a grounded emitter. Its collector connects to a 6.2 V supply through 2 kΩ.",
+        "items": {
+          "rail": {
+            "type": "line",
+            "at": [
+              550,
+              52
+            ],
+            "to": [
+              650,
+              52
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "supply": {
+            "type": "text",
+            "at": [
+              726,
+              52
+            ],
+            "text": "+6.2 V",
+            "size": 32,
+            "color": "ink"
+          },
+          "load": {
+            "type": "path",
+            "points": [
+              [
+                600,
+                52
+              ],
+              [
+                600,
+                69
+              ],
+              [
+                583,
+                78
+              ],
+              [
+                617,
+                96
+              ],
+              [
+                583,
+                114
+              ],
+              [
+                617,
+                132
+              ],
+              [
+                583,
+                150
+              ],
+              [
+                600,
+                159
+              ],
+              [
+                600,
+                177
+              ]
+            ],
+            "color": "ink",
+            "width": 3
+          },
+          "resistance": {
+            "type": "text",
+            "at": [
+              714,
+              116
+            ],
+            "text": "2 kΩ",
+            "size": 32,
+            "color": "ink"
+          },
+          "connector": {
+            "type": "path",
+            "points": [
+              [
+                600,
+                177
+              ],
+              [
+                600,
+                194
+              ],
+              [
+                496,
+                240
+              ]
+            ],
+            "color": "ink",
+            "width": 3
+          },
+          "collector": {
+            "type": "text",
+            "at": [
+              672,
+              194
+            ],
+            "text": "C",
+            "size": 32,
+            "color": "ink"
+          },
+          "stem": {
+            "type": "line",
+            "at": [
+              496,
+              204
+            ],
+            "to": [
+              496,
+              316
+            ],
+            "color": "ink",
+            "width": 7
+          },
+          "emitter": {
+            "type": "path",
+            "points": [
+              [
+                600,
+                329
+              ],
+              [
+                600,
+                360
+              ]
+            ],
+            "color": "ink",
+            "width": 3
+          },
+          "lead": {
+            "type": "arrow",
+            "at": [
+              496,
+              282
+            ],
+            "to": [
+              600,
+              329
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "ename": {
+            "type": "text",
+            "at": [
+              669,
+              300
+            ],
+            "text": "E",
+            "size": 32,
+            "color": "ink"
+          },
+          "base": {
+            "type": "line",
+            "at": [
+              192,
+              260
+            ],
+            "to": [
+              496,
+              260
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "bname": {
+            "type": "text",
+            "at": [
+              440,
+              299
+            ],
+            "text": "B",
+            "size": 32,
+            "color": "ink"
+          },
+          "drive": {
+            "type": "arrow",
+            "at": [
+              253,
+              260
+            ],
+            "to": [
+              362,
+              260
+            ],
+            "color": "green",
+            "width": 4
+          },
+          "current": {
+            "type": "text",
+            "at": [
+              302,
+              211
+            ],
+            "text": "40 µA",
+            "size": 32,
+            "color": "green"
+          },
+          "model": {
+            "type": "text",
+            "at": [
+              277,
+              90
+            ],
+            "text": "NPN     β = 100",
+            "size": 32,
+            "color": "ink"
+          },
+          "lower": {
+            "type": "text",
+            "at": [
+              277,
+              136
+            ],
+            "text": "Saturation at 0.2 V",
+            "size": 29,
+            "color": "ink"
+          },
+          "ground": {
+            "type": "line",
+            "at": [
+              554,
+              360
+            ],
+            "to": [
+              646,
+              360
+            ],
+            "color": "ink",
+            "width": 4
+          },
+          "zero": {
+            "type": "text",
+            "at": [
+              728,
+              360
+            ],
+            "text": "0 V",
+            "size": 32,
+            "color": "ink"
+          },
+          "request": {
+            "type": "math",
+            "at": [
+              480,
+              425
+            ],
+            "text": "100\\times 40\\text{ µA} = 4\\text{ mA}",
+            "size": 36,
+            "color": "green"
+          },
+          "limit": {
+            "type": "math",
+            "at": [
+              480,
+              517
+            ],
+            "text": "I_C = \\frac{6.2-0.2}{2}\\text{ mA} = 3\\text{ mA}",
+            "size": 36,
+            "color": "blue"
+          },
+          "flow": {
+            "type": "arrow",
+            "at": [
+              549,
+              70
+            ],
+            "to": [
+              549,
+              166
+            ],
+            "color": "blue",
+            "width": 4
+          }
+        },
+        "start": [
+          "rail",
+          "supply",
+          "load",
+          "resistance",
+          "connector",
+          "collector",
+          "stem",
+          "emitter",
+          "lead",
+          "ename",
+          "base",
+          "bname",
+          "drive",
+          "current",
+          "model",
+          "lower",
+          "ground",
+          "zero"
+        ]
+      },
+      "cues": [
+        {
+          "id": "start",
+          "label": "A model for the transistor switch",
+          "say": "Today we will test whether base current sets the collector current. In this simplified model, zero base drive means cutoff. A positive base current asks for a collector current equal to beta times the base current. That rule works in the active region.",
+          "events": [
+            {
+              "at": "beta",
+              "focus": [
+                "model"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "demand",
+          "label": "Current requested by the base",
+          "say": "Take forty microamps into the base. With a gain of one hundred, the active model requests four milliamps. To supply that current, the two kilohm resistor would need eight volts across it.",
+          "events": [
+            {
+              "at": "forty",
+              "focus": [
+                "current"
+              ]
+            },
+            {
+              "at": "one hundred",
+              "show": [
+                "request"
+              ]
+            },
+            {
+              "at": "two kilohm",
+              "focus": [
+                "load"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "headroom",
+          "label": "Available voltage",
+          "say": "The supply is only six point two volts. The collector can fall to two tenths of a volt in saturation. How much collector current can the circuit actually supply?",
+          "events": [
+            {
+              "at": "six",
+              "focus": [
+                "supply"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "limit",
+          "label": "Collector current at saturation",
+          "say": "Three milliamps. The resistor has six volts across it. Dividing by two kilohms gives the current limit. The transistor is saturated. More base drive cannot increase the load current in this model.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "limit",
+                "flow"
+              ],
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "title": "Lower base drive",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "predict-result",
+          "prompt": "Keep the 6.2 V supply, grounded emitter, 2 kΩ collector resistor, gain of 100 and saturation voltage of 0.2 V. With 10 µA into the base, what is the collector voltage?",
+          "fields": [
+            {
+              "id": "collector",
+              "type": "number",
+              "label": "Collector voltage",
+              "unit": "V",
+              "feedback": "Subtract the resistor drop from the rail voltage.",
+              "key": 4.2
+            }
+          ],
+          "solution": "The requested 1 mA fits below the 3 mA limit, so the transistor is active. The resistor drops 2 V, leaving 4.2 V at the collector.",
+          "hint": "Convert the requested collector current to milliamps before multiplying by kilohms.",
+          "review": [
+            {
+              "target": "u10-lesson/bias/demand",
+              "label": "Current requested by the base"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "lab",
+      "id": "lab",
+      "title": "Base drive and the current ceiling",
+      "body": [
+        "Use the 6.2 V rail, 2 kΩ load and 0.2 V saturation model. The requested current continues rising even when the actual current stops.",
+        "Double the gain from 100 to 200. Predict the base current where the curves split, then compare with the reading."
+      ],
+      "lab": {
+        "x": [
+          "Base current (µA)",
+          0,
+          60,
+          10
+        ],
+        "y": [
+          "Collector current (mA)",
+          0,
+          12,
+          2
+        ],
+        "controls": [
+          {
+            "id": "b",
+            "label": "Current gain",
+            "min": 50,
+            "max": 200,
+            "step": 10,
+            "value": 100
+          }
+        ],
+        "curves": [
+          {
+            "label": "Active prediction",
+            "expr": "b*x/1000"
+          },
+          {
+            "label": "With saturation",
+            "expr": "(b*x/1000+3-abs(b*x/1000-3))/2"
+          }
+        ],
+        "readings": [
+          {
+            "label": "Base drive at saturation",
+            "expr": "3000/b",
+            "unit": "µA"
+          }
+        ]
+      }
+    }
+  ]
+}

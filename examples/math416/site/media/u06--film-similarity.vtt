@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.481
+Swap the two coordinates of a vector.
+
+00:00:03.481 --> 00:00:08.072
+In the standard basis this
+exchanges the basis vectors,
+
+00:00:08.072 --> 00:00:12.319
+so both diagonal entries
+of the matrix are zero.
+
+00:00:14.262 --> 00:00:16.137
+Use the diagonal vector
+
+00:00:16.137 --> 00:00:18.804
+and the vertical vector again.
+
+00:00:18.804 --> 00:00:22.087
+Swapping leaves
+the first vector fixed.
+
+00:00:22.087 --> 00:00:24.851
+Predict the first column when both
+
+00:00:24.851 --> 00:00:33.412
+input and output use this basis.
+
+00:00:33.532 --> 00:00:36.327
+One copy of the first vector,
+
+00:00:36.327 --> 00:00:38.282
+zero of the second.
+
+00:00:38.282 --> 00:00:41.711
+The vertical vector
+turns horizontal. That
+
+00:00:41.711 --> 00:00:46.407
+takes one copy of the first
+minus one of the second.
+
+00:00:48.448 --> 00:00:49.982
+The new matrix D
+
+00:00:49.982 --> 00:00:54.262
+has a one and a negative
+one on its diagonal.
+
+00:00:54.262 --> 00:00:57.174
+Same operator, different entries.
+
+00:00:57.174 --> 00:01:06.996
+Can we reproduce this
+matrix using the old one?
+
+00:01:07.116 --> 00:01:10.185
+Start with a column in basis B.
+
+00:01:10.185 --> 00:01:12.997
+The transition matrix P converts it
+
+00:01:12.997 --> 00:01:16.182
+to standard coordinates. Only now can
+
+00:01:16.182 --> 00:01:19.394
+the standard matrix A act on it.
+
+00:01:21.240 --> 00:01:23.469
+To finish in basis B,
+
+00:01:23.469 --> 00:01:26.508
+convert the output with P inverse.
+
+00:01:26.508 --> 00:01:29.642
+Reading the product from right to left
+
+00:01:29.642 --> 00:01:33.694
+gives D equals P
+inverse times A times P.
+
+00:01:35.491 --> 00:01:38.725
+Matrices related this way are similar.
+
+00:01:38.725 --> 00:01:41.617
+For a check without an inverse,
+
+00:01:41.617 --> 00:01:44.266
+multiply on the left by P.
+
+00:01:44.266 --> 00:01:46.883
+Column j on either side reports
+
+00:01:46.883 --> 00:01:49.821
+the same image in
+standard coordinates.
+

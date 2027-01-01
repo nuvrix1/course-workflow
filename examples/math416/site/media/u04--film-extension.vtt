@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.709
+Imagine programming the sampler.
+
+00:00:02.709 --> 00:00:05.278
+We can supply two readings for
+
+00:00:05.278 --> 00:00:06.860
+each of the three
+
+00:00:06.860 --> 00:00:10.028
+monomials one, x and x squared.
+
+00:00:10.028 --> 00:00:19.838
+Would these instructions
+determine all other readings?
+
+00:00:19.958 --> 00:00:23.026
+Write the input as a plus b times
+
+00:00:23.026 --> 00:00:25.626
+x plus c times x squared.
+
+00:00:25.626 --> 00:00:28.584
+Linearity forces the output to combine
+
+00:00:28.584 --> 00:00:32.800
+the three programmed pairs with
+exactly those coefficients.
+
+00:00:35.134 --> 00:00:36.962
+Collect the entries.
+
+00:00:36.962 --> 00:00:40.724
+The first reading is a minus b plus c.
+
+00:00:40.724 --> 00:00:43.920
+The second is a plus b plus c.
+
+00:00:43.920 --> 00:00:47.375
+The two identical pairs
+caused no conflict.
+
+00:00:49.514 --> 00:00:52.182
+More generally, start with any
+
+00:00:52.182 --> 00:00:54.185
+basis of the domain.
+
+00:00:54.185 --> 00:00:58.825
+Choose an arbitrary output
+vector for each basis vector.
+
+00:00:58.825 --> 00:01:02.555
+Those outputs can repeat,
+or even vanish.
+
+00:01:04.596 --> 00:01:05.856
+Each input has
+
+00:01:05.856 --> 00:01:08.104
+a unique expansion. Using
+
+00:01:08.104 --> 00:01:10.916
+the same coefficients on the chosen
+
+00:01:10.916 --> 00:01:13.875
+outputs defines a function without any
+
+00:01:13.875 --> 00:01:16.491
+ambiguity. This gives existence.
+
+00:01:18.678 --> 00:01:21.736
+Adding inputs adds their coefficients,
+
+00:01:21.736 --> 00:01:24.793
+and scaling scales those coefficients.
+
+00:01:24.793 --> 00:01:28.027
+The output formula follows both rules.
+
+00:01:28.027 --> 00:01:30.760
+Uniqueness follows because any linear
+
+00:01:30.760 --> 00:01:33.893
+extension must obey
+that exact formula.
+
+00:01:35.983 --> 00:01:39.118
+What if we prescribe another value for
+
+00:01:39.118 --> 00:01:42.881
+one plus x? It is already forced to be
+
+00:01:42.881 --> 00:01:46.785
+the sum of the readings for one and x.
+

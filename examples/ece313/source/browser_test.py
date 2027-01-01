@@ -75,20 +75,50 @@ def check_player(page):
     rate.click()
     expect(video).to_have_js_property("playbackRate", 1.25)
     rate.press("Escape")
+    for speed in (1.5, 1.75, 2, 0.5, 0.75, 1, 1.25):
+        rate.press("Enter")
+        expect(video).to_have_js_property("playbackRate", speed)
     if page.evaluate("document.fullscreenEnabled"):
+        size = page.viewport_size
+        page.set_viewport_size({"width": 844, "height": 390})
+        two_lines = video.evaluate(r"""v => {
+            const cue = Array.from(v.textTracks[0].cues).find(c => c.text.includes('\n'));
+            v.currentTime = (cue.startTime + cue.endTime) / 2;
+            return cue.text;
+        }""")
+        expect(captions).to_have_text(two_lines)
         article.get_by_role("button", name="Enter fullscreen").click()
+        expect(article.get_by_role("button", name="Exit fullscreen")).to_be_visible()
+        assert article.evaluate("""a => {
+            const box = s => a.querySelector(s).getBoundingClientRect();
+            const text = box('.captions span');
+            return text.height > 0 && text.bottom <= box('.playbar input').top &&
+                box('.playbar').bottom <= innerHeight + 1;
+        }""")
         article.get_by_role("button", name="Exit fullscreen").click()
         expect(article.get_by_role("button", name="Enter fullscreen")).to_be_visible()
+        page.set_viewport_size(size)
 
     article.locator(".transcript summary").click()
     second = article.locator("li[data-ms]").nth(1)
     at = int(second.get_attribute("data-ms")) / 1000
     second.locator(".seek").click()
     wait_position(page, at)
+    expect(article.locator(".play")).to_be_focused()
     article.get_by_role("slider", name="Seek").press("ArrowRight")
     wait_position(page, at + 5)
+    article.locator(".play").click()
+    second.locator(".seek").click()
+    expect(article.locator(".play")).to_be_focused()
+    expect(video).to_have_js_property("paused", False)
+    article.locator(".play").press("c")
     article.locator(".pause").check()
     article.locator(".step .next").click()
+    expect(video).to_have_js_property("paused", True)
+    next_cc = page.locator("article:visible .cc button").first
+    next_cc.press("ArrowUp")
+    expect(page.get_by_role("button", name="captions off")).to_have_attribute("aria-pressed", "true")
+    page.get_by_role("button", name="English", exact=True).click()
     expect(page.locator("#slide-spaces .pause")).to_be_checked()
     expect(page.locator("#slide-spaces video")).to_have_js_property("playbackRate", 1.25)
 

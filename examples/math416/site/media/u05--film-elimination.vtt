@@ -1,0 +1,86 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.189
+Take a square matrix A. To find
+
+00:00:03.189 --> 00:00:06.178
+an inverse we need a column solving
+
+00:00:06.178 --> 00:00:09.344
+A x equals the first unit vector,
+
+00:00:09.344 --> 00:00:19.118
+and another for the second.
+Why solve twice?
+
+00:00:19.238 --> 00:00:22.082
+Put both right sides beside A.
+
+00:00:22.082 --> 00:00:26.350
+Perform every row operation
+across the entire array.
+
+00:00:26.350 --> 00:00:31.583
+Start by subtracting three times
+the first row from the second.
+
+00:00:33.624 --> 00:00:36.984
+The first two entries
+of row two become
+
+00:00:36.984 --> 00:00:40.424
+zero and one. On the right the same
+
+00:00:40.424 --> 00:00:43.995
+subtraction produces
+negative three and one.
+
+00:00:45.890 --> 00:00:49.251
+Clear the two above the second pivot.
+
+00:00:49.251 --> 00:00:52.191
+Predict the first row of the right
+
+00:00:52.191 --> 00:01:01.934
+block after subtracting
+twice the new second row.
+
+00:01:02.054 --> 00:01:04.446
+One minus twice negative three
+
+00:01:04.446 --> 00:01:09.215
+gives seven. Zero minus
+twice one gives negative two.
+
+00:01:09.215 --> 00:01:12.280
+The left block is now the identity.
+
+00:01:14.419 --> 00:01:16.745
+Call the right block C.
+
+00:01:16.745 --> 00:01:21.415
+The two solved systems give
+A C equals identity. Also
+
+00:01:21.415 --> 00:01:25.020
+each row operation
+multiplies on the left,
+
+00:01:25.020 --> 00:01:30.077
+and applying the whole sequence
+to identity records its product.
+
+00:01:32.167 --> 00:01:33.555
+So C A equals
+
+00:01:33.555 --> 00:01:38.499
+identity too. If the square
+left block lacks a pivot,
+
+00:01:38.499 --> 00:01:42.153
+its homogeneous system
+has a free variable.
+
+00:01:42.153 --> 00:01:45.042
+No inverse exists in that case.
+

@@ -1,0 +1,1352 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "A clipper with a finite load",
+      "scene": {
+        "alt": "A one kilohm series input and a three kilohm load meet at the output. The diode cathode is biased to one volt and its anode is at the output.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "art-1-32",
+          "art-1-33",
+          "art-1-34",
+          "art-1-35",
+          "art-1-36",
+          "art-1-37",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              118.73,
+              69.08
+            ],
+            "to": [
+              118.73,
+              238.27
+            ]
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              118.73,
+              153.67
+            ],
+            "r": 29.17,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              118.73,
+              153.67
+            ],
+            "r": 25.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-4": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              111.14,
+              141.71
+            ],
+            "to": [
+              126.31,
+              141.71
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              118.73,
+              134.13
+            ],
+            "to": [
+              118.73,
+              149.3
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              111.14,
+              165.63
+            ],
+            "to": [
+              126.31,
+              165.63
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              77.89,
+              153.67
+            ],
+            "text": "Input",
+            "size": 25.16,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.01,
+            "points": [
+              [
+                118.73,
+                69.08
+              ],
+              [
+                191.65,
+                69.08
+              ],
+              [
+                197.49,
+                80.75
+              ],
+              [
+                209.16,
+                57.41
+              ],
+              [
+                220.82,
+                80.75
+              ],
+              [
+                232.49,
+                57.41
+              ],
+              [
+                244.16,
+                80.75
+              ],
+              [
+                255.83,
+                57.41
+              ],
+              [
+                267.5,
+                80.75
+              ],
+              [
+                279.16,
+                57.41
+              ],
+              [
+                285.0,
+                69.08
+              ],
+              [
+                357.92,
+                69.08
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              238.33,
+              36.41
+            ],
+            "text": "1 kΩ",
+            "size": 25.16,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              632.12,
+              69.08
+            ]
+          },
+          "art-1-11": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.01,
+            "points": [
+              [
+                632.12,
+                69.08
+              ],
+              [
+                632.12,
+                107.0
+              ],
+              [
+                620.45,
+                112.83
+              ],
+              [
+                643.79,
+                124.5
+              ],
+              [
+                620.45,
+                136.17
+              ],
+              [
+                643.79,
+                147.84
+              ],
+              [
+                620.45,
+                159.51
+              ],
+              [
+                643.79,
+                171.17
+              ],
+              [
+                620.45,
+                182.84
+              ],
+              [
+                643.79,
+                194.51
+              ],
+              [
+                632.12,
+                200.34
+              ],
+              [
+                632.12,
+                238.27
+              ]
+            ]
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              608.79,
+              153.67
+            ],
+            "text": "3 kΩ",
+            "size": 24.01,
+            "anchor": "end"
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              632.12,
+              238.27
+            ],
+            "to": [
+              118.73,
+              238.27
+            ]
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              703.3,
+              69.08
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              632.12,
+              238.27
+            ],
+            "to": [
+              703.3,
+              238.27
+            ]
+          },
+          "art-1-16": {
+            "type": "circle",
+            "at": [
+              703.3,
+              69.08
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-17": {
+            "type": "circle",
+            "at": [
+              703.3,
+              69.08
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-18": {
+            "type": "circle",
+            "at": [
+              703.3,
+              238.27
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-19": {
+            "type": "circle",
+            "at": [
+              703.3,
+              238.27
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-20": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              733.63,
+              85.41
+            ],
+            "text": "+",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              737.13,
+              155.42
+            ],
+            "text": "Vₒ",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              733.63,
+              223.1
+            ],
+            "text": "−",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              357.92,
+              92.3
+            ]
+          },
+          "art-1-24": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.51,
+            "points": [
+              [
+                375.66,
+                92.3
+              ],
+              [
+                340.19,
+                92.3
+              ],
+              [
+                357.92,
+                123.1
+              ],
+              [
+                375.66,
+                92.3
+              ]
+            ]
+          },
+          "art-1-25": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.01,
+            "at": [
+              377.53,
+              124.04
+            ],
+            "to": [
+              338.32,
+              124.04
+            ]
+          },
+          "art-1-26": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.01,
+            "at": [
+              357.92,
+              124.04
+            ],
+            "to": [
+              357.92,
+              147.26
+            ]
+          },
+          "art-3-23": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              357.92,
+              90.08
+            ]
+          },
+          "art-3-24": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              130.92
+            ],
+            "to": [
+              357.92,
+              147.26
+            ]
+          },
+          "art-3-25": {
+            "type": "circle",
+            "at": [
+              357.92,
+              90.08
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-3-26": {
+            "type": "circle",
+            "at": [
+              357.92,
+              90.08
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-3-27": {
+            "type": "circle",
+            "at": [
+              357.92,
+              130.92
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-3-28": {
+            "type": "circle",
+            "at": [
+              357.92,
+              130.92
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-5-23": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              357.92,
+              92.3
+            ]
+          },
+          "art-5-24": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.51,
+            "points": [
+              [
+                375.66,
+                92.3
+              ],
+              [
+                340.19,
+                92.3
+              ],
+              [
+                357.92,
+                123.1
+              ],
+              [
+                375.66,
+                92.3
+              ]
+            ]
+          },
+          "art-5-25": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.01,
+            "at": [
+              377.53,
+              124.04
+            ],
+            "to": [
+              338.32,
+              124.04
+            ]
+          },
+          "art-5-26": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.01,
+            "at": [
+              357.92,
+              124.04
+            ],
+            "to": [
+              357.92,
+              147.26
+            ]
+          },
+          "art-7-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              69.08
+            ],
+            "to": [
+              357.92,
+              90.08
+            ]
+          },
+          "art-7-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              130.92
+            ],
+            "to": [
+              357.92,
+              147.26
+            ]
+          },
+          "art-7-22": {
+            "type": "circle",
+            "at": [
+              357.92,
+              90.08
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-7-23": {
+            "type": "circle",
+            "at": [
+              357.92,
+              90.08
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-7-24": {
+            "type": "circle",
+            "at": [
+              357.92,
+              130.92
+            ],
+            "r": 8.17,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-7-25": {
+            "type": "circle",
+            "at": [
+              357.92,
+              130.92
+            ],
+            "r": 4.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-27": {
+            "type": "circle",
+            "at": [
+              357.92,
+              69.08
+            ],
+            "r": 5.83,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.01,
+            "at": [
+              357.92,
+              147.26
+            ],
+            "to": [
+              357.92,
+              238.27
+            ]
+          },
+          "art-1-29": {
+            "type": "circle",
+            "at": [
+              357.92,
+              192.76
+            ],
+            "r": 29.17,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-30": {
+            "type": "circle",
+            "at": [
+              357.92,
+              192.76
+            ],
+            "r": 25.67,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-31": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              350.34,
+              180.8
+            ],
+            "to": [
+              365.51,
+              180.8
+            ]
+          },
+          "art-1-32": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              357.92,
+              173.22
+            ],
+            "to": [
+              357.92,
+              188.38
+            ]
+          },
+          "art-1-33": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.81,
+            "at": [
+              350.34,
+              204.72
+            ],
+            "to": [
+              365.51,
+              204.72
+            ]
+          },
+          "art-1-34": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              317.09,
+              192.76
+            ],
+            "text": "1 V",
+            "size": 25.16,
+            "anchor": "end"
+          },
+          "art-1-35": {
+            "type": "circle",
+            "at": [
+              357.92,
+              238.27
+            ],
+            "r": 5.83,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-36": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              398.76,
+              107.58
+            ],
+            "text": "A",
+            "size": 22.87,
+            "anchor": "middle"
+          },
+          "art-1-37": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              398.76,
+              150.76
+            ],
+            "text": "K",
+            "size": 22.87,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R_S=1\\,\\mathrm{k}\\Omega,\\quad R_L=3\\,\\mathrm{k}\\Omega",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm limit}=1\\,\\mathrm V+0.5\\,\\mathrm V\\phantom{=1.5\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm limit}=1\\,\\mathrm V+0.5\\,\\mathrm V=1.5\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm out,off}=\\frac{3}{1+3}V_{\\rm in}",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm in,corner}=\\frac{1.5\\,\\mathrm V}{0.75}\\phantom{=2\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm in,corner}=\\frac{1.5\\,\\mathrm V}{0.75}=2\\,\\mathrm V",
+            "size": 46
+          },
+          "art-5-38": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.01,
+            "at": [
+              402.26,
+              69.08
+            ],
+            "to": [
+              492.11,
+              69.08
+            ]
+          },
+          "art-5-39": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              443.1,
+              38.74
+            ],
+            "text": "Load",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "art-5-40": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 4.01,
+            "at": [
+              264.58,
+              106.42
+            ],
+            "to": [
+              264.58,
+              140.14
+            ]
+          },
+          "art-5-41": {
+            "type": "area",
+            "points": [
+              [
+                264.58,
+                150.76
+              ],
+              [
+                257.72,
+                134.42
+              ],
+              [
+                271.44,
+                134.42
+              ]
+            ],
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-5-42": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              230.74,
+              125.09
+            ],
+            "text": "Iᴅ",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{\\rm in}=3\\,\\mathrm V,\\quad V_{\\rm out}=1.5\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_D=\\left(\\frac{3-1.5}{1}-\\frac{1.5}{3}\\right)\\mathrm{mA}\\phantom{=1\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_D=\\left(\\frac{3-1.5}{1}-\\frac{1.5}{3}\\right)\\mathrm{mA}=1\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "art-7-37": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              895.82,
+              150.76
+            ],
+            "text": "No load",
+            "size": 26.3,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R_L\\to\\infty\\quad\\Rightarrow\\quad V_{\\rm in,corner}\\phantom{=1.5\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R_L\\to\\infty\\quad\\Rightarrow\\quad V_{\\rm in,corner}=1.5\\,\\mathrm V",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A clipper with a finite load",
+          "say": "A signal source drives a node through one kilohm. Add a three kilohm load from that node to ground. A diode can drain current to a one volt reference.",
+          "hold": 1.9,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The anode connects to the output. With a half volt offset, conduction holds the node at one and a half volts. Is that also the required input?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Open the diode. The load still draws current. The divider delivers only three quarters of the input to the node.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-23",
+                "art-3-24",
+                "art-3-25",
+                "art-3-26",
+                "art-3-27",
+                "art-3-28"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-23",
+                "art-1-24",
+                "art-1-25",
+                "art-1-26"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Set three quarters of the input equal to one and a half volts. Divide by three quarters to get a two volt input at the corner.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Test a three volt input. The conducting diode holds one and a half volts. What part of the series current enters the diode?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-23",
+                "art-5-25",
+                "art-5-26",
+                "art-5-38",
+                "art-5-39",
+                "art-5-40",
+                "art-5-41",
+                "art-5-42"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-5-24"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-23",
+                "art-3-24",
+                "art-3-25",
+                "art-3-26",
+                "art-3-27",
+                "art-3-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The series resistor carries one and a half milliamps. The load draws half a milliamp. Subtracting leaves one milliamp for the diode, so the conducting assumption works.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Remove the load. Now the entire input reaches the output while the diode is off. The input corner falls to one and a half volts. The output limit stays put.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-20",
+                "art-7-21",
+                "art-7-22",
+                "art-7-23",
+                "art-7-24",
+                "art-7-25",
+                "art-7-37",
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-12",
+                "art-5-39",
+                "art-5-42",
+                "eq-5-1",
+                "eq-6-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-10",
+                "art-1-11",
+                "art-5-23",
+                "art-5-24",
+                "art-5-25",
+                "art-5-26",
+                "art-5-38",
+                "art-5-40",
+                "art-5-41"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 20,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "The unloaded diode branch",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "A \\(2\\,\\mathrm{k}\\Omega\\) series resistor feeds an output with a \\(2\\,\\mathrm{k}\\Omega\\) load to ground. A diode from output anode to a \\(1.4\\,\\mathrm V\\) reference has \\(V_{\\rm ON}=0.6\\,\\mathrm V\\). With only the diode removed, what is the output?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(V_{\\rm in}\\)",
+                "b": "\\(V_{\\rm in}/2\\)",
+                "c": "\\(0\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Is the series resistor carrying current through another path?",
+                "c": "Is the load shorted when the diode opens?"
+              }
+            }
+          ],
+          "hint": "Trace the remaining path from the input to ground.",
+          "solution": "Two equal resistors divide the input equally. The load still draws current whenever the input is nonzero.",
+          "review": [
+            {
+              "target": "u09-lesson/film-shunt/step-2",
+              "label": "Diode current in a loaded divider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Input at the corner",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "Two equal resistors divide the input voltage. An upper limiting diode spans the output and a fixed reference. The output first reaches its \\(2\\,\\mathrm V\\) limit at what input?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(4\\,\\mathrm V\\)",
+                "b": "\\(2\\,\\mathrm V\\)",
+                "c": "\\(1\\,\\mathrm V\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "What voltage does a two volt input actually put across the load?",
+                "c": "Should the divider input be larger or smaller than its output?"
+              }
+            }
+          ],
+          "hint": "Set the divider output equal to the conducting node voltage.",
+          "solution": "At the corner \\(V_{\\rm in}/2=2\\,\\mathrm V\\). The required input is \\(4\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u09-lesson/film-clipper/step-3",
+              "label": "Upper and lower clipping levels"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Current at a higher input",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "Apply \\(6\\,\\mathrm V\\) to a divider with two \\(2\\,\\mathrm{k}\\Omega\\) resistors. A conducting diode takes current from the tap. The node holds at \\(2\\,\\mathrm V\\). How much current now enters the diode?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2\\,\\mathrm{mA}\\)",
+                "b": "\\(3\\,\\mathrm{mA}\\)",
+                "c": "\\(1\\,\\mathrm{mA}\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Did all the current through the series resistor go into the diode?",
+                "b": "Which current enters the node, and which two leave it?"
+              }
+            }
+          ],
+          "hint": "Subtract the load current from the series current.",
+          "solution": "The input provides \\((6-2)/2=2\\,\\mathrm{mA}\\) using volts and kilohms. The load takes \\(2/2=1\\,\\mathrm{mA}\\). That leaves \\(1\\,\\mathrm{mA}\\) for the diode.",
+          "review": [
+            {
+              "target": "u09-lesson/film-shunt/step-4",
+              "label": "Diode current in a loaded divider"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

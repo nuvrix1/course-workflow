@@ -1,0 +1,51 @@
+{
+  "title": "A voltage limiter for a recorder",
+  "slides": [
+    {
+      "id": "design",
+      "title": "A voltage limiter for a recorder",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "design-result",
+          "prompt": "An input drives an unloaded output through 1.5 kΩ. A diode has its anode on the output and cathode at a stiff +1.8 V reference. Its forward drop is 0.6 V. Find the output for inputs of +1 V and +5.4 V. At the higher input, find the current entering the reference.",
+          "fields": [
+            {
+              "id": "low",
+              "type": "number",
+              "label": "Output at +1 V",
+              "unit": "V",
+              "feedback": "If the diode is open, what current passes through the resistor?",
+              "key": 1
+            },
+            {
+              "id": "high",
+              "type": "number",
+              "label": "Output at +5.4 V",
+              "unit": "V",
+              "feedback": "While conducting, the anode sits one forward drop above the reference.",
+              "key": 2.4
+            },
+            {
+              "id": "current",
+              "type": "number",
+              "label": "Current into reference",
+              "unit": "mA",
+              "feedback": "Use the voltage difference across the resistor.",
+              "key": 2
+            }
+          ],
+          "solution": "At +1 V the cathode is higher, so the diode is off. With no drop across the resistor, the output is +1 V. At +5.4 V the diode conducts and limits the output to 1.8 + 0.6 = 2.4 V. The resistor carries (5.4 − 2.4)/1.5 = 2 mA into the reference.",
+          "hint": "First find the output with an open diode. Check whether that anode voltage would turn the diode on.",
+          "review": [
+            {
+              "target": "u09-lesson/rectifier/conduct",
+              "label": "Tracing the conducting path"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

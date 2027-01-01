@@ -1,0 +1,4632 @@
+{
+  "title": "Matrix representations and invertibility",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-coordinates",
+      "title": "A coordinate map for polynomials",
+      "scene": {
+        "alt": "A coordinate map for polynomials.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "p(x)=3+2x+x^2",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "B\\phantom{=\\big(1,x-1,(x-1)^2\\big)}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "B=\\big(1,x-1,(x-1)^2\\big)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+b(x-1)+c(x-1)^2\\phantom{=0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+b(x-1)+c(x-1)^2=0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(x)\\phantom{=6+4(x-1)+(x-1)^2}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(x)=6+4(x-1)+(x-1)^2",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M_B(p)\\phantom{=[p]_B=(6,4,1)^{\\mathsf T}}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M_B(p)=[p]_B\\phantom{=(6,4,1)^{\\mathsf T}}",
+            "size": 50
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M_B(p)=[p]_B=(6,4,1)^{\\mathsf T}",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[p]_B=(a,b,c)^{\\mathsf T}\\phantom{\\iff p=a+b(x-1)+c(x-1)^2}",
+            "size": 35
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[p]_B=(a,b,c)^{\\mathsf T}\\iff p=a+b(x-1)+c(x-1)^2",
+            "size": 35
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[sp+tq]_B\\phantom{=s[p]_B+t[q]_B}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[sp+\\phantom{tq]_B=s[p]_B+t[q]_B}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[sp+tq]_B=s[p]_B+t[q]_B",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A coordinate map for polynomials",
+          "say": "Last time we wrote a linear map as a matrix. In this unit we'll use that matrix to decide whether we can recover the input. First we have to agree on coordinates. Suppose two people describe the same polynomial with different triples of numbers. One reports three, two, one. The other reports six, four, one. Could both be right?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The first uses the familiar monomials in increasing degree. The second uses one, x minus one, and the square of x minus one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "These three polynomials are independent. In a zero combination, read the quadratic coefficient first, then the linear coefficient, then the constant. All three must vanish.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 7,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Three independent vectors in dimension three give a basis. Replace x by one plus the quantity x minus one. Expanding the polynomial gives the second triple.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "The coordinate map sends each vector to its ordered list of coefficients. Why can we recover the vector from this column?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Rebuild the combination using the specified basis. Spanning gives an expansion and independence makes it unique. A column of zeros therefore represents only the zero polynomial.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "To see why this map is linear, add two expansions. Coefficients of each basis vector add separately, and scaling the input scales every coefficient.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-coordinates",
+      "kind": "problem",
+      "title": "Order in a coordinate column",
+      "parts": [
+        {
+          "id": "extra-answer-predict-coordinates",
+          "prompt": "Use \\(B=(1,x-1,(x-1)^2)\\). Which coordinate column represents \\(x^2-1\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((-1,0,1)^{\\mathsf T}\\)",
+                "b": "\\((0,2,1)^{\\mathsf T}\\)",
+                "c": "\\((0,1,1)^{\\mathsf T}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which basis would make those three entries the original coefficients?",
+                "c": "Check the coefficient of \\(x\\) after expanding the proposed combination."
+              }
+            }
+          ],
+          "hint": "Set \\(h=x-1\\) and express the polynomial using \\(x=1+h\\).",
+          "solution": "With \\(h=x-1\\), we have \\(x^2-1=(1+h)^2-1=2h+h^2\\). Equivalently, expand \\(2(x-1)+(x-1)^2\\) to check the original polynomial.",
+          "review": [
+            {
+              "target": "u05/film-coordinates/step-4",
+              "label": "A coordinate map for polynomials"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-range",
+      "title": "Image coordinates and column rank",
+      "scene": {
+        "alt": "Image coordinates and column rank.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "D:P_2(\\mathbb R)\\longrightarrow P_2(\\mathbb R)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A=\\mathcal M(D)\\phantom{=\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}}",
+            "size": 24
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A=\\mathcal M(D)=\\begin{pmatrix}0&1&0\\\\0&0&2\\\\0&0&0\\end{pmatrix}",
+            "size": 24
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(a,b,c)^{\\mathsf T}\\phantom{=(b,2c,0)^{\\mathsf T}}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A(a,b,c)^{\\mathsf T}=(b,2c,0)^{\\mathsf T}",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}D\\phantom{=\\operatorname{span}\\{1,x\\}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}D=\\operatorname{span}\\{1,x\\}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r+sx\\ \\phantom{\\longleftrightarrow\\ (r,s,0)^{\\mathsf T}}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r+sx\\ \\longleftrightarrow\\ (r,s,0)^{\\mathsf T}",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T\\left(\\sum_j a_jv_j\\right)\\phantom{=\\sum_j a_jTv_j}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T\\left(\\sum_j a_jv_j\\right)=\\sum_j a_jTv_j",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "[Tv]_C\\phantom{=\\sum_j a_j[Tv_j]_C=A[v]_B}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "[Tv]_C=\\sum_j a_j[Tv_j]_C\\phantom{=A[v]_B}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "[Tv]_C=\\sum_j a_j[Tv_j]_C=A[v]_B",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Image coordinates and column rank",
+          "say": "Differentiate a real quadratic and keep the codomain large enough for quadratics. The derivative always loses its quadratic term. Where will that fact show up in the matrix?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Use one, x and x squared on both sides. Their derivatives are zero, one and twice x. Write their three coordinate columns in order.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The bottom row vanishes. The last two columns span the plane of triples ending in zero. Every triple there occurs, since we can divide the second entry by two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "The output polynomials of degree at most one form a two dimensional space. So does that plane of columns. What identifies these two spaces?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Restrict the output coordinate map to the range. Each polynomial goes to its unique column and each column in the plane reconstructs one such polynomial.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "For a general linear map, expand any input in its basis. The image is a combination of basis images, with the very same coefficients.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Taking output coordinates turns basis images into columns. Their span therefore records the entire range. Its dimension is the column rank of the matrix.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-range",
+      "kind": "problem",
+      "title": "A matrix with repeated columns",
+      "parts": [
+        {
+          "id": "extra-answer-predict-range",
+          "prompt": "A linear map \\(T:P_2(\\mathbb R)\\to\\mathbb R^2\\) sends \\(1,x,x^2\\) to \\((1,2),(2,4),(1,2)\\) respectively. What is \\(\\dim\\operatorname{range}T\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "One",
+                "b": "Two",
+                "c": "Three"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Is the second column independent of the first?",
+                "c": "Count independent directions after taking the span."
+              }
+            }
+          ],
+          "hint": "Find the smallest list of columns whose span contains all three.",
+          "solution": "Every column is a multiple of \\((1,2)\\), which is nonzero. The column space is exactly the line it generates. The range therefore has dimension one.",
+          "review": [
+            {
+              "target": "u05/film-range/step-6",
+              "label": "Image coordinates and column rank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-factor",
+      "title": "Equality of row rank and column rank",
+      "scene": {
+        "alt": "Equality of row rank and column rank.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A=\\begin{pmatrix}1&0&1&2\\\\0&1&1&0\\\\1&1&2&2\\end{pmatrix}",
+            "size": 24
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "C=\\begin{pmatrix}1&0\\\\0&1\\\\1&1\\end{pmatrix}\\phantom{,\\quad R=\\begin{pmatrix}1&0&1&2\\\\0&1&1&0\\end{pmatrix}}",
+            "size": 24
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "C=\\begin{pmatrix}1&0\\\\0&1\\\\1&1\\end{pmatrix},\\quad R=\\begin{pmatrix}1&0&1&2\\\\0&1&1&0\\end{pmatrix}",
+            "size": 24
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A=CR\\phantom{,\\qquad C_{3,\\cdot}=(1,1)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A=CR,\\qquad C_{3,\\cdot}=(1,1)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "A_{3,\\cdot}=R_{1,\\cdot}+R_{2,\\cdot}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A_{j,\\cdot}\\phantom{=\\sum_{k=1}^r C_{jk}R_{k,\\cdot}}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A_{j,\\cdot}=\\sum_{k=1}^r C_{jk}R_{k,\\cdot}",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\operatorname{rowrank} A\\phantom{\\le\\operatorname{colrank} A}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\operatorname{rowrank} A\\le\\operatorname{colrank} A",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{colrank} A\\phantom{=\\operatorname{rowrank} A}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{colrank} A=\\operatorname{rowrank} A",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Equality of row rank and column rank",
+          "say": "Look at a matrix with three rows and four columns. Its third column is the sum of the first two. Its fourth column doubles the first. How many independent columns remain?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Two. The first two entries alone distinguish the first two directions. Gather these basis columns into C and store the combination coefficients in a second matrix R.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "The product C R rebuilds A column by column. Now read the very same product by rows. Where does its third row come from?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "It adds the two rows of R. Every row of A belongs to the span of those two rows, so the row rank cannot exceed two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For a general matrix of column rank r, take r basis columns in C. The coefficient matrix R then has just r rows. Every row of A combines those rows.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2",
+                "eq-3-2",
+                "eq-4-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "We have proved row rank is at most column rank. What operation can turn this one inequality into its reverse?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Apply the result to the transpose, whose rows are the original columns. This gives the reverse inequality. Both dimensions agree, and we call their common value rank.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 5,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-factor",
+      "kind": "problem",
+      "title": "A rank bound from a factorization",
+      "parts": [
+        {
+          "id": "extra-answer-predict-factor",
+          "prompt": "An \\(8\\times 5\\) matrix factors as \\(CR\\), with \\(C\\) of size \\(8\\times 2\\) and \\(R\\) of size \\(2\\times 5\\). Which bound is guaranteed?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Rank equals two.",
+                "b": "Rank is at least two.",
+                "c": "Rank is at most two."
+              },
+              "key": "c",
+              "errors": {
+                "a": "What happens if all the entries of the first factor vanish?",
+                "b": "Can two available rows generate a space of dimension less than two?"
+              }
+            }
+          ],
+          "hint": "How many rows of \\(R\\) can be used to build the rows of \\(CR\\)?",
+          "solution": "The row space of \\(CR\\) is contained in the span of the two rows of \\(R\\). These rows may be dependent, and \\(C\\) may even be zero, so the bound need not be attained.",
+          "review": [
+            {
+              "target": "u05/film-factor/step-5",
+              "label": "Equality of row rank and column rank"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-inverse",
+      "title": "Two inverse identities for a shear",
+      "scene": {
+        "alt": "Two inverse identities for a shear.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              63.69,
+              202.38
+            ],
+            "to": [
+              646.38,
+              202.38
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                655.9,
+                202.38
+              ],
+              [
+                641.25,
+                207.36
+              ],
+              [
+                641.25,
+                197.4
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              176.03,
+              250.0
+            ],
+            "to": [
+              176.03,
+              27.52
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                176.03,
+                18.0
+              ],
+              [
+                181.01,
+                32.65
+              ],
+              [
+                171.04,
+                32.65
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              677.88,
+              202.38
+            ],
+            "text": "x",
+            "size": 24.62,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              162.59,
+              32.65
+            ],
+            "text": "y",
+            "size": 24.62,
+            "anchor": "end"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 3.15,
+            "at": [
+              176.03,
+              68.06
+            ],
+            "to": [
+              608.28,
+              68.06
+            ]
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              243.18,
+              197.49
+            ],
+            "to": [
+              243.18,
+              208.48
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              243.18,
+              229.24
+            ],
+            "text": "1",
+            "size": 23.44,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              310.34,
+              197.49
+            ],
+            "to": [
+              310.34,
+              208.48
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              310.34,
+              229.24
+            ],
+            "text": "2",
+            "size": 23.44,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              377.5,
+              197.49
+            ],
+            "to": [
+              377.5,
+              208.48
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              377.5,
+              229.24
+            ],
+            "text": "3",
+            "size": 23.44,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              444.66,
+              197.49
+            ],
+            "to": [
+              444.66,
+              208.48
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              444.66,
+              229.24
+            ],
+            "text": "4",
+            "size": 23.44,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              511.82,
+              197.49
+            ],
+            "to": [
+              511.82,
+              208.48
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              511.82,
+              229.24
+            ],
+            "text": "5",
+            "size": 23.44,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              171.14,
+              135.22
+            ],
+            "to": [
+              182.13,
+              135.22
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              150.38,
+              135.22
+            ],
+            "text": "1",
+            "size": 22.27,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.69,
+            "at": [
+              171.14,
+              68.06
+            ],
+            "to": [
+              182.13,
+              68.06
+            ]
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              150.38,
+              68.06
+            ],
+            "text": "2",
+            "size": 22.27,
+            "anchor": "middle"
+          },
+          "art-1-22": {
+            "type": "circle",
+            "at": [
+              243.18,
+              68.06
+            ],
+            "r": 6.11,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-23": {
+            "type": "circle",
+            "at": [
+              511.82,
+              68.06
+            ],
+            "r": 6.11,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-1-24": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              243.18,
+              38.76
+            ],
+            "text": "(1, 2)",
+            "size": 26.96,
+            "anchor": "middle"
+          },
+          "art-1-25": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              511.82,
+              38.76
+            ],
+            "text": "(5, 2)",
+            "size": 26.96,
+            "anchor": "middle"
+          },
+          "art-1-26": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.2,
+            "at": [
+              243.18,
+              68.06
+            ],
+            "to": [
+              511.82,
+              68.06
+            ]
+          },
+          "art-1-27": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              832.95,
+              80.27
+            ],
+            "text": "T at y = 2",
+            "size": 26.96,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "T(x,y)=(x+2y,y)",
+            "size": 46
+          },
+          "art-2-28": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.2,
+            "at": [
+              511.82,
+              88.82
+            ],
+            "to": [
+              243.18,
+              88.82
+            ]
+          },
+          "art-2-29": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              832.95,
+              160.86
+            ],
+            "text": "S at y = 2",
+            "size": 26.96,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S(r,s)\\phantom{=(r-2s,s)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S(r,s)=(r-2s,s)",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "ST(x,y)\\phantom{=(x+2y-2y,y)=(x,y)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "ST(x,y)=(x+2y-2y,y)\\phantom{=(x,y)}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "ST(x,y)=(x+2y-2y,y)=(x,y)",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TS(r,s)\\phantom{=(r-2s+2s,s)=(r,s)}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TS(r,s)=(r-2s+2s,s)\\phantom{=(r,s)}",
+            "size": 46
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TS(r,s)=(r-2s+2s,s)=(r,s)",
+            "size": 46
+          },
+          "art-5-1": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              167.48,
+              140.11
+            ],
+            "text": "V",
+            "size": 46.89,
+            "anchor": "middle"
+          },
+          "art-5-2": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              745.04,
+              140.11
+            ],
+            "text": "W",
+            "size": 46.89,
+            "anchor": "middle"
+          },
+          "art-5-3": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.2,
+            "at": [
+              223.65,
+              110.8
+            ],
+            "to": [
+              687.65,
+              110.8
+            ]
+          },
+          "art-5-4": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.2,
+            "at": [
+              687.65,
+              170.63
+            ],
+            "to": [
+              223.65,
+              170.63
+            ]
+          },
+          "art-5-5": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              458.09,
+              71.73
+            ],
+            "text": "T",
+            "size": 35.17,
+            "anchor": "middle"
+          },
+          "art-5-6": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              458.09,
+              210.93
+            ],
+            "text": "S",
+            "size": 35.17,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "ST=I_V\\phantom{,\\qquad TS=I_W}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "ST=I_V,\\qquad TS=I_W",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(aSu+bSv)\\phantom{=au+bv}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(aSu+bSv)=au+bv",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TR)\\phantom{=(ST)R=R}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TR)=(ST)R\\phantom{=R}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TR)=(ST)R=R",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Two inverse identities for a shear",
+          "say": "A shear slides each horizontal line by twice its height. The point one, two moves to five, two. Given the end position, can we uniquely recover the starting point?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The height survives unchanged. Subtract twice that height from the reported first coordinate. Call this reverse rule S.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-28",
+                "art-2-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Test the trip from input to output and back. The added amount cancels the subtraction because both moves used the same height.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Start instead at any proposed output. The reverse trip works too. This second identity proves every output actually occurs.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For T from V to W, an inverse S from W to V must pass both tests. The first forces injectivity. The second forces surjectivity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-1",
+                "art-5-2",
+                "art-5-3",
+                "art-5-4",
+                "art-5-5",
+                "art-5-6"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-5",
+                "art-1-6",
+                "art-1-9",
+                "art-1-11",
+                "art-1-13",
+                "art-1-15",
+                "art-1-17",
+                "art-1-19",
+                "art-1-21",
+                "art-1-24",
+                "art-1-25",
+                "art-1-27",
+                "art-2-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-4",
+                "art-1-7",
+                "art-1-8",
+                "art-1-10",
+                "art-1-12",
+                "art-1-14",
+                "art-1-16",
+                "art-1-18",
+                "art-1-20",
+                "art-1-22",
+                "art-1-23",
+                "art-1-26",
+                "art-2-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3",
+                "eq-4-3"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Conversely, if T is bijective, assign to each output its unique preimage. Linearity of this reverse rule follows by applying T to the proposed combination and using uniqueness.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 19,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Could two inverse maps disagree? Put T between a left inverse S and a right inverse R. Grouping the product in the two ways shows S and R coincide.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 28,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-inverse",
+      "kind": "problem",
+      "title": "A reversed shear",
+      "parts": [
+        {
+          "id": "extra-answer-predict-inverse",
+          "prompt": "The map \\(T(x,y)=(x,y-3x)\\) outputs \\((2,1)\\). What was its input?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((2,-5)\\)",
+                "b": "\\((2,7)\\)",
+                "c": "\\((5,1)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Did you undo the displacement or apply the same displacement again?",
+                "c": "Which input coordinate does this shear preserve?"
+              }
+            }
+          ],
+          "hint": "Identify the coordinate that survives unchanged and substitute it into the other equation.",
+          "solution": "\\(x=2\\) is unchanged and \\(y-3(2)=1\\) forces \\(y=7\\). Check \\(T(2,7)=(2,1)\\).",
+          "review": [
+            {
+              "target": "u05/film-inverse/step-2",
+              "label": "Two inverse identities for a shear"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-onesided",
+      "title": "One-sided inverses and dimension",
+      "scene": {
+        "alt": "One-sided inverses and dimension.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.68,
+            "at": [
+              138.04,
+              196.55
+            ],
+            "to": [
+              601.07,
+              196.55
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                610.54,
+                196.55
+              ],
+              [
+                595.96,
+                201.51
+              ],
+              [
+                595.96,
+                191.6
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.68,
+            "at": [
+              327.52,
+              250.0
+            ],
+            "to": [
+              327.52,
+              27.47
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                327.52,
+                18.0
+              ],
+              [
+                332.48,
+                32.58
+              ],
+              [
+                322.57,
+                32.58
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              632.4,
+              196.55
+            ],
+            "text": "x",
+            "size": 24.49,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              314.16,
+              32.58
+            ],
+            "text": "y",
+            "size": 24.49,
+            "anchor": "end"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 5.22,
+            "at": [
+              163.55,
+              196.55
+            ],
+            "to": [
+              571.67,
+              196.55
+            ]
+          },
+          "art-1-8": {
+            "type": "circle",
+            "at": [
+              458.71,
+              196.55
+            ],
+            "r": 6.07,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              458.71,
+              228.14
+            ],
+            "text": "(2, 0)",
+            "size": 27.99,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "circle",
+            "at": [
+              458.71,
+              65.37
+            ],
+            "r": 6.07,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              527.94,
+              65.37
+            ],
+            "text": "(2, 2)",
+            "size": 27.99,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              836.47,
+              88.45
+            ],
+            "text": "J(t) = (t, 0)",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              836.47,
+              164.97
+            ],
+            "text": "P(x, y) = x",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "J(t)=(t\\phantom{,0),\\qquad P(x,y)=x}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "J(t)=(t,0),\\qquad P(x,y)=x",
+            "size": 46
+          },
+          "art-2-14": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 4.18,
+            "at": [
+              458.71,
+              65.37
+            ],
+            "to": [
+              458.71,
+              196.55
+            ]
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PJ(t)\\phantom{=t,\\qquad JP(x,y)=(x,0)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PJ(t)=t\\phantom{,\\qquad JP(x,y)=(x,0)}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PJ(t)=t,\\qquad JP(x,y)\\phantom{=(x,0)}",
+            "size": 46
+          },
+          "eq-2-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PJ(t)=t,\\qquad JP(x,y)=(x,0)",
+            "size": 46
+          },
+          "art-3-1": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              142.9,
+              139.47
+            ],
+            "text": "V",
+            "size": 41.98,
+            "anchor": "middle"
+          },
+          "art-3-2": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              509.72,
+              139.47
+            ],
+            "text": "W",
+            "size": 41.98,
+            "anchor": "middle"
+          },
+          "art-3-3": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              874.12,
+              139.47
+            ],
+            "text": "V",
+            "size": 41.98,
+            "anchor": "middle"
+          },
+          "art-3-4": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.18,
+            "at": [
+              201.2,
+              139.47
+            ],
+            "to": [
+              453.85,
+              139.47
+            ]
+          },
+          "art-3-5": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.18,
+            "at": [
+              563.17,
+              139.47
+            ],
+            "to": [
+              815.82,
+              139.47
+            ]
+          },
+          "art-3-6": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              327.52,
+              101.81
+            ],
+            "text": "T",
+            "size": 32.65,
+            "anchor": "middle"
+          },
+          "art-3-7": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              689.49,
+              101.81
+            ],
+            "text": "S",
+            "size": 32.65,
+            "anchor": "middle"
+          },
+          "art-3-8": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              508.51,
+              215.99
+            ],
+            "text": "ST = I",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "Tu=Tv\\ \\phantom{\\Longrightarrow\\ STu=STv\\ \\Longrightarrow\\ u=v}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "Tu=Tv\\ \\Longrightarrow\\ STu=STv\\ \\phantom{\\Longrightarrow\\ u=v}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "Tu=Tv\\ \\Longrightarrow\\ STu=STv\\ \\Longrightarrow\\ u=v",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v\\phantom{=S(Tv)\\in\\operatorname{range}S}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=S(Tv)\\phantom{\\in\\operatorname{range}S}",
+            "size": 46
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=S(Tv)\\in\\operatorname{range}S",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim V=\\dim W=n\\phantom{,\\qquad \\operatorname{rank}T=n-0}",
+            "size": 44
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim V=\\dim W=n,\\qquad \\operatorname{rank}T\\phantom{=n-0}",
+            "size": 44
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim V=\\dim W=n,\\qquad \\operatorname{rank}T=n-0",
+            "size": 44
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\text{injective}\\phantom{\\iff\\text{surjective}\\iff\\text{invertible}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\text{injective}\\iff\\text{surjective}\\phantom{\\iff\\text{invertible}}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\text{injective}\\iff\\text{surjective}\\iff\\text{invertible}",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S\\phantom{=S(TT^{-1})=(ST)T^{-1}=T^{-1}}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TT^{-1})\\phantom{=(ST)T^{-1}=T^{-1}}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TT^{-1})=(ST)T^{-1}\\phantom{=T^{-1}}",
+            "size": 46
+          },
+          "eq-7-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "S=S(TT^{-1})=(ST)T^{-1}=T^{-1}",
+            "size": 46
+          },
+          "art-8-1": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              206.06,
+              60.51
+            ],
+            "text": "1",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-2": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.13,
+            "at": [
+              215.78,
+              90.88
+            ],
+            "to": [
+              344.53,
+              180.76
+            ]
+          },
+          "art-8-3": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              206.06,
+              217.2
+            ],
+            "text": "?",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-9-3": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              206.06,
+              217.2
+            ],
+            "text": "1",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-4": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              357.89,
+              60.51
+            ],
+            "text": "x",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-5": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.13,
+            "at": [
+              367.61,
+              90.88
+            ],
+            "to": [
+              496.36,
+              180.76
+            ]
+          },
+          "art-8-6": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              357.89,
+              217.2
+            ],
+            "text": "x",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              509.72,
+              60.51
+            ],
+            "text": "x²",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.13,
+            "at": [
+              519.44,
+              90.88
+            ],
+            "to": [
+              648.19,
+              180.76
+            ]
+          },
+          "art-8-9": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              509.72,
+              217.2
+            ],
+            "text": "x²",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              661.56,
+              60.51
+            ],
+            "text": "x³",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-11": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.13,
+            "at": [
+              671.27,
+              90.88
+            ],
+            "to": [
+              800.03,
+              180.76
+            ]
+          },
+          "art-8-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              661.56,
+              217.2
+            ],
+            "text": "x³",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-13": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              813.39,
+              217.2
+            ],
+            "text": "…",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-14": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              44.51,
+              60.51
+            ],
+            "text": "p",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "art-8-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              44.51,
+              217.2
+            ],
+            "text": "xp",
+            "size": 31.48,
+            "anchor": "middle"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "Mp=xp\\quad\\text{on }\\mathbb R[x]",
+            "size": 46
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Lq\\phantom{=\\frac{q(x)-q(0)}x,\\qquad LM=I}",
+            "size": 46
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Lq=\\frac{q(x)-q(0)}x\\phantom{,\\qquad LM=I}",
+            "size": 46
+          },
+          "eq-9-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Lq=\\frac{q(x)-q(0)}x,\\qquad LM=I",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "One-sided inverses and dimension",
+          "say": "Embed the real line in the plane by appending zero. Project back by dropping the second coordinate. The line survives a round trip. Does the plane?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 10,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "On the line, projection after inclusion is the identity. In the other order every point lands on the horizontal axis, so the vertical coordinate is lost.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-14"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "In general, if S T is the identity on V, then T must be injective. Equal images under T stay equal when we apply S.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-1",
+                "art-3-2",
+                "art-3-3",
+                "art-3-4",
+                "art-3-5",
+                "art-3-6",
+                "art-3-7",
+                "art-3-8"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-5",
+                "art-1-6",
+                "art-1-9",
+                "art-1-11",
+                "art-1-12",
+                "art-1-13"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-4",
+                "art-1-7",
+                "art-1-8",
+                "art-1-10",
+                "art-2-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2",
+                "eq-2-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Also S must be surjective, since every vector v equals S applied to T v. The line and plane example shows that we cannot simply reverse the product.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 6,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Now require equal finite dimensions n. If T is injective, nullity is zero, so its rank is n. How much room is left outside its range?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "None. A subspace of dimension n in W equals W. Conversely, rank n gives zero nullity. So either injectivity or surjectivity suffices for invertibility here.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "In that setting a left inverse S already equals the unique inverse. Multiply S T on the right by T inverse and use associativity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-7-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-4"
+              ]
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-8",
+          "label": "Prediction 8",
+          "say": "Drop finite dimension and even an operator on one space can fail. Multiplying by x on all real polynomials is injective, but can it produce the constant one?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-1",
+                "art-8-2",
+                "art-8-3",
+                "art-8-4",
+                "art-8-5",
+                "art-8-6",
+                "art-8-7",
+                "art-8-8",
+                "art-8-9",
+                "art-8-10",
+                "art-8-11",
+                "art-8-12",
+                "art-8-13",
+                "art-8-14",
+                "art-8-15"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-1",
+                "art-3-2",
+                "art-3-3",
+                "art-3-6",
+                "art-3-7",
+                "art-3-8"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-4",
+                "art-3-5"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3",
+                "eq-7-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-9",
+          "label": "Result 9",
+          "say": "No. Every output vanishes at zero. There is even a left inverse, obtained by removing the constant term and then dividing by x.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-9-3"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-8-3"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-9-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-onesided",
+      "kind": "problem",
+      "title": "A left inverse with extra output coordinates",
+      "parts": [
+        {
+          "id": "extra-answer-predict-onesided",
+          "prompt": "Linear maps \\(T:\\mathbb R^3\\to\\mathbb R^5\\) and \\(S:\\mathbb R^5\\to\\mathbb R^3\\) satisfy \\(ST=I_3\\). What is the rank of \\(TS\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Five",
+                "b": "Zero",
+                "c": "Three"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can every intermediate vector fit into a space of dimension three if five independent directions must survive?",
+                "b": "Try applying \\(TS\\) to a vector of the form \\(Tx\\) with \\(x\\) nonzero."
+              }
+            }
+          ],
+          "hint": "Which vectors can \\(S\\) produce before \\(T\\) acts?",
+          "solution": "\\(S\\) reaches all of \\(\\mathbb R^3\\) since \\(S(Tx)=x\\). Thus \\(\\operatorname{range}(TS)=\\operatorname{range}T\\), and \\(T\\) has rank three by injectivity.",
+          "review": [
+            {
+              "target": "u05/film-onesided/step-3",
+              "label": "One-sided inverses and dimension"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-isomorphic",
+      "title": "Isomorphisms and images of a basis",
+      "scene": {
+        "alt": "Isomorphisms and images of a basis.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "P_2(\\mathbb R)\\longleftrightarrow\\mathbb R^3",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\dim V\\phantom{=0+\\dim\\operatorname{range}T=\\dim W}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\dim V=0+\\dim\\operatorname{range}T\\phantom{=\\dim W}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\dim V=0+\\dim\\operatorname{range}T=\\dim W",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_j\\longmapsto w_j\\phantom{,\\qquad 1\\le j\\le n}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v_j\\longmapsto w_j,\\qquad 1\\le j\\le n",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_j a_jv_j\\phantom{\\longleftrightarrow\\sum_j a_jw_j}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_j a_jv_j\\longleftrightarrow\\sum_j a_jw_j",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "0:V\\to V,\\qquad \\dim V>0",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\sum_j a_jTv_j=0\\phantom{\\iff\\sum_j a_jv_j\\in\\operatorname{null}T}",
+            "size": 48
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\sum_j a_jTv_j=0\\iff\\sum_j a_jv_j\\in\\operatorname{null}T",
+            "size": 48
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}T\\phantom{=\\operatorname{span}(Tv_1,\\ldots,Tv_n)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}T=\\operatorname{span}(Tv_1,\\ldots,Tv_n)",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Isomorphisms and images of a basis",
+          "say": "A quadratic polynomial and a column of three numbers look different. Yet the coefficient map converts either one to the other and respects all linear combinations.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "An invertible linear map is an isomorphism. If such a map exists between two finite dimensional spaces, rank plus nullity shows their dimensions agree.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Does equal dimension guarantee an isomorphism over the same field? Choose an ordered basis on each side. Send basis vector j to basis vector j.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 12,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Extend linearly using coefficients in the first basis. The reverse assignment extends too. Both round trips fix their basis vectors and hence every vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "What if a particular linear map has already been specified? Equal dimensions alone cannot force that map to work. For example the zero map fails in every positive dimension.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 22,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Test its basis images. If two inputs have the same image, subtract their expansions. A nonzero difference would create a dependence among the basis images.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Thus independence detects injectivity. Spanning the target detects surjectivity. In equal finite dimensions, either property makes this full list a basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-isomorphic",
+      "kind": "problem",
+      "title": "Isomorphic spaces and a chosen map",
+      "parts": [
+        {
+          "id": "extra-answer-predict-isomorphic",
+          "prompt": "Which statement about \\(P_2(\\mathbb R)\\) and \\(\\mathbb R^3\\) is correct?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "There exists an isomorphism between them.",
+                "b": "Every linear map between them is invertible.",
+                "c": "There is only one isomorphism between them."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does the zero map satisfy this statement?",
+                "c": "Could the output basis vectors be assigned in a different order?"
+              }
+            }
+          ],
+          "hint": "Choose bases. How many different assignments of basis vectors are possible?",
+          "solution": "Both dimensions are three over \\(\\mathbb R\\). The coefficient map works, as does twice that map. The zero map fails, so an existence claim does not establish invertibility of every candidate.",
+          "review": [
+            {
+              "target": "u05/film-isomorphic/step-3",
+              "label": "Isomorphisms and images of a basis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-maps",
+      "title": "The space of matrices as a model for maps",
+      "scene": {
+        "alt": "The space of matrices as a model for maps.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\mathcal L(P_2(\\mathbb R),\\mathbb R^2)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A\\phantom{=\\begin{pmatrix}a&b&c\\\\d&e&f\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "A=\\begin{pmatrix}a&b&c\\\\d&e&f\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T(r+sx+tx^2)\\phantom{=(ar+bs+ct,dr+es+ft)}",
+            "size": 36
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T(r+sx+tx^2)=(ar+bs+ct,dr+es+ft)",
+            "size": 36
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M(aS+bT)\\phantom{=a\\mathcal M(S)+b\\mathcal M(T)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M(aS+bT)=a\\mathcal M(S)+b\\mathcal M(T)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\mathcal L(V,W)\\phantom{\\cong\\mathbb F^{m\\times n}}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\mathcal L(V,W)\\cong\\mathbb F^{m\\times n}",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E_{ij}\\qquad 1\\le i\\le m,\\quad 1\\le j\\le n",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\dim\\mathcal L(V,W)\\phantom{=(\\dim W)(\\dim V)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\dim\\mathcal L(V,W)=(\\dim W)(\\dim V)",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The space of matrices as a model for maps",
+          "say": "How many independent numbers specify a linear map from real quadratics to the real plane? There are infinitely many inputs. Only the values on three basis vectors are free.",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Each value needs two numbers. That gives six entries, the size of a two by three matrix. Can every matrix of this size really occur?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Yes. Use its columns as the images of one, x and x squared. The basis extension rule gives a unique linear map with these instructions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The map assigning matrices to linear maps is itself linear. Adding maps adds the images of each basis vector, which adds the corresponding columns.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Two maps with identical matrices agree on a basis and hence everywhere. Every correctly sized matrix occurs. This makes the matrix assignment an isomorphism once bases are fixed.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "For an input dimension n and output dimension m, use the elementary matrices. Each has just one entry equal to one, with zeros elsewhere.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 11,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "These matrices form a basis because every entry serves as its own unique coefficient. Counting their positions gives m times n as the dimension of the map space.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 16,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-elimination",
+      "title": "Inverse matrices by augmented row reduction",
+      "scene": {
+        "alt": "Inverse matrices by augmented row reduction.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A=\\begin{pmatrix}1&2\\\\3&7\\end{pmatrix}\\phantom{,\\qquad AX=I_2}",
+            "size": 32
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A=\\begin{pmatrix}1&2\\\\3&7\\end{pmatrix},\\qquad AX=I_2",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\left[\\begin{array}{cc|cc}1&2&1&0\\\\3&7&0&1\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{cc|cc}1&2&1&0\\\\0&1&-3&1\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_1\\gets R_1-2R_2",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{cc|cc}1&0&7&-2\\\\0&1&-3&1\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "[A\\mid I]\\phantom{\\longrightarrow[CA\\mid C]}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "[A\\mid I]\\longrightarrow[CA\\mid C]",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "CA=AC=I\\phantom{\\implies C=A^{-1}}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "CA=AC=I\\implies C=A^{-1}",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Inverse matrices by augmented row reduction",
+          "say": "Take a square matrix A. To find an inverse we need a column solving A x equals the first unit vector, and another for the second. Why solve twice?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 8,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Put both right sides beside A. Perform every row operation across the entire array. Start by subtracting three times the first row from the second.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The first two entries of row two become zero and one. On the right the same subtraction produces negative three and one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Clear the two above the second pivot. Predict the first row of the right block after subtracting twice the new second row.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "One minus twice negative three gives seven. Zero minus twice one gives negative two. The left block is now the identity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -324
+                ],
+                "eq-4-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Call the right block C. The two solved systems give A C equals identity. Also each row operation multiplies on the left, and applying the whole sequence to identity records its product.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1",
+                "eq-4-1",
+                "eq-5-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "So C A equals identity too. If the square left block lacks a pivot, its homogeneous system has a free variable. No inverse exists in that case.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "columns",
+      "title": "A map from its matrix columns",
+      "kind": "film",
+      "scene": {
+        "alt": "The first coordinate vector maps to the blue arrow ending at two, one. The second maps to the green arrow ending at one, two. The parallelogram combines them in the output plane.",
+        "start": [
+          "first",
+          "second",
+          "xb",
+          "yb",
+          "u",
+          "v"
+        ],
+        "items": {
+          "first": {
+            "type": "arrow",
+            "at": [
+              116,
+              452
+            ],
+            "to": [
+              300,
+              360
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "second": {
+            "type": "arrow",
+            "at": [
+              116,
+              452
+            ],
+            "to": [
+              208,
+              268
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "xb": {
+            "type": "math",
+            "at": [
+              330,
+              385
+            ],
+            "text": "(2,1)",
+            "size": 30,
+            "color": "blue"
+          },
+          "yb": {
+            "type": "math",
+            "at": [
+              176,
+              232
+            ],
+            "text": "(1,2)",
+            "size": 30,
+            "color": "green"
+          },
+          "u": {
+            "type": "math",
+            "at": [
+              709,
+              62
+            ],
+            "text": "T(1,0)=(2,1)",
+            "size": 37,
+            "color": "blue"
+          },
+          "v": {
+            "type": "math",
+            "at": [
+              709,
+              124
+            ],
+            "text": "T(0,1)=(1,2)",
+            "size": 37,
+            "color": "green"
+          },
+          "diagonal": {
+            "type": "arrow",
+            "at": [
+              116,
+              452
+            ],
+            "to": [
+              392,
+              176
+            ],
+            "color": "red",
+            "width": 4
+          },
+          "sidea": {
+            "type": "line",
+            "at": [
+              208,
+              268
+            ],
+            "to": [
+              392,
+              176
+            ],
+            "color": "blue",
+            "width": 3,
+            "dash": true
+          },
+          "sideb": {
+            "type": "line",
+            "at": [
+              300,
+              360
+            ],
+            "to": [
+              392,
+              176
+            ],
+            "color": "green",
+            "width": 3,
+            "dash": true
+          },
+          "sum": {
+            "type": "math",
+            "at": [
+              392,
+              140
+            ],
+            "text": "(3,3)",
+            "size": 30,
+            "color": "red"
+          },
+          "combination": {
+            "type": "math",
+            "at": [
+              709,
+              227
+            ],
+            "text": "(u,v)=x(2,1)+y(1,2)",
+            "size": 31,
+            "color": "ink"
+          },
+          "firstrow": {
+            "type": "math",
+            "at": [
+              709,
+              304
+            ],
+            "text": "u=2x+y",
+            "size": 36,
+            "color": "ink"
+          },
+          "secondrow": {
+            "type": "math",
+            "at": [
+              709,
+              369
+            ],
+            "text": "v=x+2y",
+            "size": 36,
+            "color": "ink"
+          },
+          "x": {
+            "type": "math",
+            "at": [
+              600,
+              480
+            ],
+            "text": "x=\\frac{2u-v}{3}",
+            "size": 35,
+            "color": "blue"
+          },
+          "y": {
+            "type": "math",
+            "at": [
+              835,
+              480
+            ],
+            "text": "y=\\frac{2v-u}{3}",
+            "size": 35,
+            "color": "green"
+          }
+        },
+        "axes": {
+          "x": [
+            "First output u",
+            0,
+            4,
+            1
+          ],
+          "y": [
+            "Second output v",
+            0,
+            4,
+            1
+          ],
+          "area": [
+            116,
+            84,
+            368,
+            368
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "Images of the standard basis",
+          "say": "Today we will build and invert a matrix from two arrows. A linear map T sends the first standard basis vector to two, one and the second to one, two. These images are the first and second columns of its matrix."
+        },
+        {
+          "id": "predict",
+          "label": "The image of a sum",
+          "say": "The input one, one is the sum of the two basis vectors. Where does its image land in the output plane?",
+          "predict": true
+        },
+        {
+          "id": "add",
+          "label": "Combining columns",
+          "say": "Add the arrows tip to tail. Both orders give the same corner, three, three. For input x, y, scale the first column by x and the second by y. Call the resulting output u, v.",
+          "events": [
+            {
+              "at": "Add",
+              "trace": [
+                "sidea",
+                "sideb"
+              ],
+              "answer": true
+            },
+            {
+              "at": "same corner",
+              "show": [
+                "diagonal",
+                "sum"
+              ]
+            },
+            {
+              "at": "For input",
+              "show": [
+                "combination"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "label": "Reversing the map",
+          "say": "Read each output coordinate separately. We get u equal to twice x plus y, and v equal to x plus twice y. Double the first equation and subtract the second. The y terms cancel. So x is twice u minus v, all divided by three.",
+          "events": [
+            {
+              "at": "u equal",
+              "show": [
+                "firstrow"
+              ]
+            },
+            {
+              "at": "v equal",
+              "show": [
+                "secondrow"
+              ]
+            },
+            {
+              "at": "So x",
+              "show": [
+                "x"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "inverse",
+          "label": "Uniqueness and existence",
+          "say": "Exchanging the roles gives y equal to twice v minus u, all divided by three. These formulas force a unique input. Substitution returns u and v for every output, so this is an inverse. If both output coordinates are three, both input coordinates are one.",
+          "events": [
+            {
+              "at": "y equal",
+              "show": [
+                "y"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "title": "The difference of the two columns",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "difference",
+          "prompt": "For the linear map with \\(T(1,0)=(2,1)\\) and \\(T(0,1)=(1,2)\\), where does \\(T(1,-1)\\) land?",
+          "fields": [
+            {
+              "id": "image",
+              "label": "Output",
+              "type": "choice",
+              "choices": {
+                "reversed": "\\((-1,1)\\)",
+                "sum": "\\((3,3)\\)",
+                "difference": "\\((1,-1)\\)"
+              },
+              "key": "difference",
+              "errors": {
+                "reversed": "Which column has the negative weight?",
+                "sum": "Check the sign of the coefficient on the second column."
+              }
+            }
+          ],
+          "hint": "Scale the first column by one and the second by negative one, then add.",
+          "review": [
+            {
+              "target": "u05/columns/add",
+              "label": "Follow the two column weights"
+            }
+          ],
+          "solution": "Linearity gives \\(T(1,-1)=(2,1)-(1,2)=(1,-1)\\). The map fixes this nonzero vector."
+        }
+      ]
+    }
+  ]
+}

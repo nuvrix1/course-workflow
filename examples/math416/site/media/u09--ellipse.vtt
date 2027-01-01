@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.382
+In this unit we will find the largest
+
+00:00:03.382 --> 00:00:06.744
+and smallest stretch of a linear map.
+
+00:00:06.744 --> 00:00:10.848
+Start with the unit
+circle in the real plane.
+
+00:00:10.848 --> 00:00:14.756
+The blue vector is
+one step to the right.
+
+00:00:14.756 --> 00:00:17.874
+The green vector is one step up.
+
+00:00:17.874 --> 00:00:20.196
+Use the usual dot product.
+
+00:00:23.086 --> 00:00:25.606
+The map sends the blue vector
+
+00:00:25.606 --> 00:00:29.515
+to one step up.
+It sends the green vector
+
+00:00:29.515 --> 00:00:31.470
+to two steps right.
+
+00:00:31.470 --> 00:00:34.137
+The circle becomes an ellipse.
+
+00:00:34.137 --> 00:00:38.804
+To verify these extreme lengths
+we will use the adjoint.
+
+00:00:41.694 --> 00:00:44.313
+The adjoint is the transpose,
+
+00:00:44.313 --> 00:00:48.026
+sending x comma y to y comma twice x.
+
+00:00:48.026 --> 00:00:53.165
+Apply the original map first
+and the adjoint second. We get
+
+00:00:53.165 --> 00:00:56.234
+x comma four y. The dot product
+
+00:00:56.234 --> 00:00:59.076
+of this result with the input is
+
+00:00:59.076 --> 00:01:02.066
+the squared length of the output.
+
+00:01:02.066 --> 00:01:05.623
+The product has
+eigenvalues one and four.
+
+00:01:05.623 --> 00:01:14.986
+Which lengths do these
+squared stretches represent?
+
+00:01:15.106 --> 00:01:17.968
+Take the nonnegative square roots.
+
+00:01:17.968 --> 00:01:19.844
+The singular values are
+
+00:01:19.844 --> 00:01:23.138
+two and one. For a unit input,
+
+00:01:23.138 --> 00:01:26.256
+x squared plus y squared is one.
+
+00:01:26.256 --> 00:01:28.825
+The squared output length is x
+
+00:01:28.825 --> 00:01:31.864
+squared plus four times y squared.
+
+00:01:31.864 --> 00:01:34.658
+That ranges from one to four,
+
+00:01:34.658 --> 00:01:37.967
+with both ends attained by our arrows.
+
+00:01:40.808 --> 00:01:42.909
+Now reverse the order.
+
+00:01:42.909 --> 00:01:46.642
+Apply the adjoint
+first and then the map.
+
+00:01:46.642 --> 00:01:49.096
+We get four x comma y.
+
+00:01:49.096 --> 00:01:52.456
+A map is normal when
+these two products
+
+00:01:52.456 --> 00:01:55.348
+agree on every input. Here they
+
+00:01:55.348 --> 00:01:58.533
+differ on the horizontal unit vector,
+
+00:01:58.533 --> 00:02:01.276
+so this map fails that test.
+

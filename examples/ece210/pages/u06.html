@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>AC circuits and power transfer</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What can cancel in an AC circuit?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Voltage phasors in a series LC circuit">
+<p class="goal">Use impedance to find the current and average power in an AC load.</p><h2><span>Voltage phasors in a series LC circuit</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-start.mp4" poster="../assets/boards/u06-start-start.webp" aria-label="What can cancel in an AC circuit?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-start.mp4" poster="../assets/boards/u06-start-start.webp" aria-label="Voltage phasors in a series LC circuit"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:05.040
@@ -95,9 +95,9 @@ This time we&#39;ll have to account
 for the phase of the current.
 </template>
 </div>
-<img class="board" src="../assets/boards/u06-start-end.webp" width="960" height="720" alt="What can cancel in an AC circuit?" loading="lazy">
+<img class="board" src="../assets/boards/u06-start-end.webp" width="960" height="720" alt="Voltage phasors in a series LC circuit" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 11 <b>Overview</b></span>
+<span>Slide 1 of 11 <b>Voltage phasors in a series LC circuit</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -200,8 +200,8 @@ the voltage across the pair?
 <button class="seek" type="button" aria-label="Seek to 0:42, The crossing">0:42</button>
 <div><strong>The crossing</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>L</mi></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mi mathvariant="normal">∣</mi><msub><mi>X</mi><mi>C</mi></msub><mi mathvariant="normal">∣</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |X_L|=|X_C|</annotation></semantics></math></span></div>
 <p>At the crossing, the magnitude of X sub L equals the magnitude of X sub C. The same current flows through both, so their voltage amplitudes match. But the inductor voltage leads the current by ninety degrees, and the capacitor voltage lags by ninety degrees. What does that tell us about the voltage across the pair?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Total voltage across a series LC pair">
+<h2><span>Total voltage across a series LC pair</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-2">An ideal inductor and capacitor in series carry a sinusoidal current in steady state. Their reactances have equal magnitudes. What is the total voltage across the pair?</legend>
 <img class="figure" src="../assets/figures/u06-question-2.svg" alt="An inductor and a capacitor are connected in series. The same current passes through both." loading="lazy"><label class="choice">
@@ -232,7 +232,7 @@ the voltage across the pair?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Zero</b> The inductor voltage leads the current by 90° and the capacitor voltage lags by 90°. Equal, opposite voltages cancel.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 11 <b>Question 1</b></span>
+<span>Slide 3 of 11 <b>Total voltage across a series LC pair</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-impedance">Next</a></nav></article>
 <article id="slide-impedance" tabindex="-1" data-stage="prelecture" data-title="Series RLC impedance">
@@ -506,8 +506,8 @@ need for the load reactance?
 <button class="seek" type="button" aria-label="Seek to 1:37, Average load power">1:37</button>
 <div><strong>Average load power</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1.25</mn><mtext> </mtext><mi mathvariant="normal">A</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">(</mo><mn>4</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi><mo stretchy="false">)</mo><mo>=</mo><mn>6.25</mn><mtext> </mtext><mi mathvariant="normal">W</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\mathrm{load}}=(1.25\,\mathrm A)^2(4\,\Omega)=6.25\,\mathrm W</annotation></semantics></math></span></div>
 <p>To find the average power in the load, multiply its resistance by the square of that RMS current. One point two five amps squared times four ohms gives six point two five watts. If the source were capacitive instead, what sign would you need for the load reactance?</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Load impedance for maximum power">
+<h2><span>Load impedance for maximum power</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-4">A source has internal impedance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>−</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5-j2)\,\Omega</annotation></semantics></math></span>. Which load receives the most average power?</legend>
 <img class="figure" src="../assets/figures/u06-question-4.svg" alt="The source has a 5 Ω resistor and a capacitive reactance of −2 Ω in series. The load connects across the two output terminals." loading="lazy"><label class="choice">
@@ -538,7 +538,7 @@ need for the load reactance?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>5</mn><mo>+</mo><mi>j</mi><mn>2</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">(5+j2)\,\Omega</annotation></semantics></math></span></b> The load cancels the source reactance and matches its resistance.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 11 <b>Question 2</b></span>
+<span>Slide 6 of 11 <b>Load impedance for maximum power</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Peak and RMS current">
@@ -866,8 +866,8 @@ the currents that cancel.
 <button class="seek" type="button" aria-label="Seek to 0:50, What the source supplies">0:50</button>
 <div><strong>What the source supplies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><msub><mi>I</mi><mi>L</mi></msub><mo>+</mo><msub><mi>I</mi><mi>C</mi></msub><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle I_s=I_L+I_C=0</annotation></semantics></math></span></div>
 <p>At the top node the source current equals the inductor current plus the capacitor current, which adds up to zero. Each branch can carry a substantial current even though the ideal combination draws no net current from the source. In series the voltages canceled. In parallel it&#39;s the currents that cancel.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Parallel LC current after doubling frequency">
+<h2><span>Parallel LC current after doubling frequency</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-probe">At resonance, the inductor and capacitor in this ideal parallel circuit each carry 4 mA RMS. You double the frequency while keeping the source voltage amplitude fixed. What RMS current does the source meter read in steady state?</legend>
 <img class="figure" src="../assets/figures/u06-question-probe.svg" alt="An ammeter in the source lead measures the total current before the branches separate. The ideal inductor and capacitor are in parallel." loading="lazy"><label class="choice">
@@ -898,11 +898,11 @@ the currents that cancel.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>6 mA</b> Doubling the frequency doubles the capacitor current to 8 mA and halves the inductor current to 2 mA. Their phasors point in opposite directions, so the meter reads the difference, 6 mA.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 10 of 11 <b>Question 3</b></span>
+<span>Slide 10 of 11 <b>Parallel LC current after doubling frequency</b></span>
 <a class="prev" href="#slide-parallel">Prev</a>
 <a class="next" href="#slide-recap">Next</a></nav></article>
 <article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Phase, matching and average power">
-<h2><span>Summary</span></h2>
+<h2><span>Phase, matching and average power</span></h2>
 
 <div class="film">
 <video controls playsinline preload="none" width="960" height="720" data-file="../media/u06-recap.mp4" poster="../assets/boards/u06-recap-start.webp" aria-label="Phase, matching and average power"></video>
@@ -969,7 +969,7 @@ to get RMS.
 </div>
 <img class="board" src="../assets/boards/u06-recap-end.webp" width="960" height="720" alt="Phase, matching and average power" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 11 <b>Summary</b></span>
+<span>Slide 11 of 11 <b>Phase, matching and average power</b></span>
 <a class="prev" href="#slide-probe">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1466,7 +1466,8 @@ Even the resistor would stop heating.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u07.html">Unit 7</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Replacing elements by impedances">
-<h2><span>Replacing elements by impedances</span></h2>
+<p>Today we&#39;ll use phasors to find voltages and power in alternating current circuits. Let&#39;s send a sinusoidal current through an inductor and a capacitor in series. A voltmeter across either element can give a large reading. Could a meter across both give a reading of zero? To answer that, we&#39;ll need the direction of each voltage phasor as well as its length.</p>
+<p>We&#39;ll see how changing the frequency changes both voltage drops. Then we&#39;ll return to a question we asked about resistors. Which load receives the most power? This time we&#39;ll see how the phase between voltage and current affects the average power delivered to the load.</p><h2><span>Replacing elements by impedances</span></h2>
 <p>In sinusoidal steady state at angular frequency ω, write voltage and current as peak cosine phasors. KCL and KVL still apply. A capacitor contributes negative reactance and an inductor contributes positive reactance.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>R</mi></msub><mo>=</mo><mi>R</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_R=R</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>L</mi></msub><mo>=</mo><mi>j</mi><mi>ω</mi><mi>L</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_L=j\omega L</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>Z</mi><mi>C</mi></msub><mo>=</mo><mfrac><mn>1</mn><mrow><mi>j</mi><mi>ω</mi><mi>C</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle Z_C=\frac{1}{j\omega C}</annotation></semantics></math></span></div>
 <p class="example">At 1000 rad/s a 10 mH inductor has impedance j10 Ω. A 100 µF capacitor has impedance −j10 Ω. In series their reactive voltage drops have opposite phase.</p>
@@ -1511,17 +1512,17 @@ Even the resistor would stop heating.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-start-start.webp" alt=""></span><b>Voltage phasors in a series LC circuit</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-overview-start.webp" alt=""></span><b>Reactance and frequency</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Total voltage across a series LC pair</b></a>
 <a href="#slide-impedance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-impedance-start.webp" alt=""></span><b>Series RLC impedance</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-start.webp" alt=""></span><b>Maximum AC power transfer</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Load impedance for maximum power</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-summary-start.webp" alt=""></span><b>Peak and RMS current</b></a>
 <a href="#slide-phase"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-phase-start.webp" alt=""></span><b>Phase and average AC power</b></a>
 <a href="#slide-parallel"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-parallel-start.webp" alt=""></span><b>Parallel LC resonance</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Parallel LC current after doubling frequency</b></a>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u06-recap-start.webp" alt=""></span><b>Phase, matching and average power</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Resistor heating</b></a>

@@ -1,0 +1,196 @@
+{
+  "title": "Fields and vector space axioms",
+  "solve": 11,
+  "slides": [
+    {
+      "id": "collision",
+      "title": "Distinct multipliers with equal products",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "collision",
+          "prompt": "Use multiplication modulo eight. The multipliers one and five give the same product when multiplied by a common factor of two. Find that product as a remainder. Can two have a multiplicative inverse modulo eight?",
+          "fields": [
+            {
+              "id": "value",
+              "label": "Common remainder",
+              "type": "number",
+              "key": 2,
+              "feedback": "Subtract a multiple of eight from each product to obtain a value between zero and seven."
+            },
+            {
+              "id": "inverse",
+              "label": "An inverse for two",
+              "type": "choice",
+              "choices": {
+                "yes": "Exists",
+                "no": "Does not exist"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "Try multiplying the equality of the two products by your proposed inverse."
+              }
+            }
+          ],
+          "hint": "If an inverse existed, what would that inverse do to the two equal products?",
+          "review": [
+            {
+              "target": "u02/inverse/compare",
+              "label": "Check which remainders occur"
+            }
+          ],
+          "solution": "Two times one gives two. Two times five gives ten, also two modulo eight. An inverse for two would turn the equal products back into one and five. Those have distinct remainders, so no inverse exists.",
+          "note": "How does a collision rule out an inverse?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "The field in a solution count",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "For \\(x+y+z=0\\), compare the solution counts over \\(\\mathbb R\\) and \\(\\mathbb F_2\\). Keep all three variables in the chosen field.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Infinitely many in each",
+                "b": "Infinitely many over \\(\\mathbb R\\) and four over \\(\\mathbb F_2\\)",
+                "c": "Infinitely many over \\(\\mathbb R\\) and two over \\(\\mathbb F_2\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Can a subset of \\(\\mathbb F_2^3\\) have more than eight elements?",
+                "c": "Count assignments to two free variables, rather than assignments to one."
+              }
+            }
+          ],
+          "hint": "Choose any two coordinates independently. Can the last coordinate be recovered?",
+          "solution": "For each pair \\((y,z)\\) there is exactly one \\(x=-(y+z)\\). The real field permits infinitely many pairs, while \\(\\mathbb F_2\\) permits \\((0,0),(0,1),(1,0),(1,1)\\).",
+          "review": [
+            {
+              "target": "u02/film-finite/step-4",
+              "label": "Free parameters over a finite field"
+            }
+          ],
+          "note": "Name the two free coordinates and explain how the field changes their available values."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Signs of a complex square root",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "Let \\(a,b\\) be real and \\((a+bi)^2=-8+6i\\). Which relation must hold?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(ab<0\\) and \\(|a|<|b|\\)",
+                "b": "\\(ab>0\\) and \\(|a|>|b|\\)",
+                "c": "\\(ab>0\\) and \\(|a|<|b|\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which part of the square fixes the sign of \\(ab\\)?",
+                "b": "Which squared coordinate is being subtracted in the real part?"
+              }
+            }
+          ],
+          "hint": "Identify the real coordinate of a square and the coefficient of \\(i\\).",
+          "solution": "Matching coordinates gives \\(a^2-b^2=-8\\) and \\(2ab=6\\). The first yields \\(|a|<|b|\\) and the second gives \\(ab=3>0\\). One check is \\((1+3i)^2=-8+6i\\).",
+          "review": [
+            {
+              "target": "u02/film-roots/step-2",
+              "label": "Finding both complex square roots"
+            }
+          ],
+          "note": "Write the two real equations that justify both comparisons."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Cancellation in a degree constraint",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "Let \\(V\\) consist of the zero polynomial and all real polynomials of degree exactly two. Which test fails?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Closure under addition",
+                "b": "Closure under real scaling",
+                "c": "Existence of an additive identity"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which polynomial is produced by scalar zero? What happens when the scalar is nonzero?",
+                "c": "Check whether zero was expressly included in the set."
+              }
+            }
+          ],
+          "hint": "Can you cancel just the quadratic terms of two polynomials while retaining a lower term?",
+          "solution": "The polynomials \\(x^2+1\\) and \\(-x^2\\) belong to \\(V\\), but their sum \\(1\\) does not. A nonzero scalar keeps the degree of a quadratic, and scaling by zero gives the included zero polynomial.",
+          "review": [
+            {
+              "target": "u02/film-functions/step-5",
+              "label": "Function spaces and bounded degree"
+            }
+          ],
+          "note": "Exhibit a specific failure of your chosen test. What role does the zero polynomial play in the other tests?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Identity and inverse in a transported sum",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "On the real line set \\(x\\oplus y=x+y+3\\). Using only this addition, which element acts as the identity, and what is the inverse of \\(2\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Identity \\(0\\), inverse \\(-2\\)",
+                "b": "Identity \\(-3\\), inverse \\(-8\\)",
+                "c": "Identity \\(-3\\), inverse \\(-5\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Try \\(x\\oplus0\\) for a general \\(x\\).",
+                "c": "What is the required output of the inverse equation, in this addition law?"
+              }
+            }
+          ],
+          "hint": "Solve \\(x\\oplus e=x\\) for all \\(x\\). Then solve \\(2\\oplus w=e\\) using that identity.",
+          "solution": "\\(x+e+3=x\\) forces \\(e=-3\\), which acts on both sides. Now \\(2+w+3=-3\\) gives \\(w=-8\\). This uses only the addition law and does not assert a vector space structure.",
+          "review": [
+            {
+              "target": "u02/film-inverse/step-1",
+              "label": "Cancellation and uniqueness of inverses"
+            }
+          ],
+          "note": "Check both equations using \\(\\oplus\\)."
+        }
+      ]
+    }
+  ]
+}

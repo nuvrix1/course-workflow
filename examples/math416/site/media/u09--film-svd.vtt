@@ -1,0 +1,123 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.012
+Send x, y to negative y, twice x.
+
+00:00:04.012 --> 00:00:07.490
+Horizontal inputs double
+and turn vertical.
+
+00:00:07.490 --> 00:00:10.079
+Vertical inputs turn horizontal.
+
+00:00:10.079 --> 00:00:13.068
+Can we describe any linear map with
+
+00:00:13.068 --> 00:00:21.696
+separate input and output directions?
+
+00:00:21.816 --> 00:00:25.050
+In the input space, choose orthonormal
+
+00:00:25.050 --> 00:00:28.010
+eigenvectors of the adjoint product.
+
+00:00:28.010 --> 00:00:29.611
+Their eigenvalues are
+
+00:00:29.611 --> 00:00:31.634
+squared singular values.
+
+00:00:31.634 --> 00:00:35.606
+Here the directions are
+the two standard axes.
+
+00:00:37.550 --> 00:00:41.898
+Each image has length equal
+to its singular value.
+
+00:00:41.898 --> 00:00:43.626
+For a positive value
+
+00:00:43.626 --> 00:00:45.726
+divide the image by that
+
+00:00:45.726 --> 00:00:48.889
+length to get a unit output vector.
+
+00:00:50.930 --> 00:00:53.665
+Different images are perpendicular.
+
+00:00:53.665 --> 00:00:56.704
+Move one operator across, then use
+
+00:00:56.704 --> 00:01:00.406
+the eigenvector equation
+in the second slot.
+
+00:01:00.406 --> 00:01:03.490
+The squared singular value is real.
+
+00:01:05.434 --> 00:01:10.220
+A zero singular value means
+its input direction disappears.
+
+00:01:10.220 --> 00:01:14.099
+Keep the other terms
+of the input expansion.
+
+00:01:14.099 --> 00:01:16.266
+Each surviving coefficient is
+
+00:01:16.266 --> 00:01:20.190
+stretched and sent along
+its own output direction.
+
+00:01:22.378 --> 00:01:27.018
+This is the singular value
+decomposition. In our example
+
+00:01:27.018 --> 00:01:30.203
+the first output direction points up,
+
+00:01:30.203 --> 00:01:33.144
+the second left. The unit circle
+
+00:01:33.144 --> 00:01:37.117
+becomes an ellipse with
+semiaxes two and one.
+
+00:01:39.012 --> 00:01:41.162
+In matrix language, put
+
+00:01:41.162 --> 00:01:44.218
+the active input
+directions into columns
+
+00:01:44.218 --> 00:01:49.308
+of C and the matching output
+directions into columns of B.
+
+00:01:49.308 --> 00:01:53.524
+The middle diagonal matrix
+holds the positive stretches.
+
+00:01:55.712 --> 00:01:58.087
+Read from right to left.
+
+00:01:58.087 --> 00:02:00.482
+Take coordinates, stretch,
+
+00:02:00.482 --> 00:02:03.344
+and rebuild. Reversing those steps
+
+00:02:03.344 --> 00:02:04.702
+with the adjoint
+
+00:02:04.702 --> 00:02:07.936
+exchanges the two lists of directions,
+
+00:02:07.936 --> 00:02:11.087
+preserving every
+positive singular value.
+

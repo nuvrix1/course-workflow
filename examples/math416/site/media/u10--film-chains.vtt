@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.091
+A nilpotent map sends c to b,
+
+00:00:03.091 --> 00:00:05.996
+b to a, and a to zero.
+
+00:00:05.996 --> 00:00:09.504
+Suppose these three
+vectors are a basis.
+
+00:00:09.504 --> 00:00:20.360
+In which order should we list
+them for upper triangular form?
+
+00:00:20.480 --> 00:00:22.824
+Place the vector killed first
+
+00:00:22.824 --> 00:00:24.310
+at the front.
+
+00:00:24.310 --> 00:00:26.734
+The first column is zero.
+
+00:00:26.734 --> 00:00:30.564
+Each later vector maps
+to the previous one,
+
+00:00:30.564 --> 00:00:33.989
+producing ones immediately
+above the diagonal.
+
+00:00:36.128 --> 00:00:38.618
+Restore the original operator by
+
+00:00:38.618 --> 00:00:41.432
+adding lambda times the identity.
+
+00:00:41.432 --> 00:00:43.728
+Only the diagonal changes.
+
+00:00:43.728 --> 00:00:47.213
+This is a Jordan block of size three.
+
+00:00:49.206 --> 00:00:50.564
+The chain forces
+
+00:00:50.564 --> 00:00:55.428
+independence. Apply the square
+of the shift to a proposed
+
+00:00:55.428 --> 00:00:58.516
+relation. Only the coefficient on c
+
+00:00:58.516 --> 00:01:01.356
+can survive because a is nonzero.
+
+00:01:03.446 --> 00:01:06.614
+Remove c, apply the shift once,
+
+00:01:06.614 --> 00:01:10.024
+and the coefficient on b vanishes too.
+
+00:01:10.024 --> 00:01:14.191
+What remains forces the first
+coefficient to vanish.
+
+00:01:16.232 --> 00:01:18.917
+The nilpotent chain theorem supplies
+
+00:01:18.917 --> 00:01:22.132
+a basis made of chains like these.
+
+00:01:22.132 --> 00:01:25.706
+On each complex generalized
+eigenspace apply it
+
+00:01:25.706 --> 00:01:29.161
+to the restriction
+of the shifted operator.
+
+00:01:31.300 --> 00:01:33.741
+Put the ordered chains together
+
+00:01:33.741 --> 00:01:36.135
+and restore each eigenvalue.
+
+00:01:36.135 --> 00:01:38.802
+This gives Jordan normal form,
+
+00:01:38.802 --> 00:01:44.005
+with zero entries between blocks
+even if their eigenvalues coincide.
+
+00:01:46.144 --> 00:01:49.504
+A different nonzero
+link in a chain can
+
+00:01:49.504 --> 00:01:52.396
+often be rescaled. If the shift
+
+00:01:52.396 --> 00:01:54.996
+sends b to three times a,
+
+00:01:54.996 --> 00:01:59.723
+replace b by one third
+of b to get a unit link.
+

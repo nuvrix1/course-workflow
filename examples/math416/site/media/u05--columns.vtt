@@ -1,0 +1,93 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.112
+Today we will build and invert
+a matrix from two arrows.
+
+00:00:05.112 --> 00:00:07.858
+A linear map T sends the first
+
+00:00:07.858 --> 00:00:10.476
+standard basis vector to two,
+
+00:00:10.476 --> 00:00:13.125
+one and the second to one,
+
+00:00:13.125 --> 00:00:16.018
+two. These images are the first
+
+00:00:16.018 --> 00:00:18.906
+and second columns of its matrix.
+
+00:00:21.748 --> 00:00:27.143
+The input one, one is the sum
+of the two basis vectors.
+
+00:00:27.143 --> 00:00:36.616
+Where does its image
+land in the output plane?
+
+00:00:36.736 --> 00:00:40.791
+Add the arrows tip to tail.
+Both orders give
+
+00:00:40.791 --> 00:00:44.008
+the same corner, three, three.
+
+00:00:44.008 --> 00:00:46.044
+For input x, y,
+
+00:00:46.044 --> 00:00:50.646
+scale the first column
+by x and the second by y.
+
+00:00:50.646 --> 00:00:53.956
+Call the resulting output u, v.
+
+00:00:56.554 --> 00:01:00.354
+Read each output coordinate
+separately. We get
+
+00:01:00.354 --> 00:01:03.179
+u equal to twice x plus y,
+
+00:01:03.179 --> 00:01:06.375
+and v equal to x plus twice y.
+
+00:01:06.375 --> 00:01:09.334
+Double the first equation and subtract
+
+00:01:09.334 --> 00:01:12.502
+the second. The y terms cancel.
+
+00:01:12.502 --> 00:01:15.229
+So x is twice u minus v,
+
+00:01:15.229 --> 00:01:17.229
+all divided by three.
+
+00:01:20.022 --> 00:01:22.043
+Exchanging the roles gives
+
+00:01:22.043 --> 00:01:24.917
+y equal to twice v minus u,
+
+00:01:24.917 --> 00:01:26.970
+all divided by three.
+
+00:01:26.970 --> 00:01:30.106
+These formulas force a unique input.
+
+00:01:30.106 --> 00:01:34.082
+Substitution returns u
+and v for every output,
+
+00:01:34.082 --> 00:01:36.360
+so this is an inverse.
+
+00:01:36.360 --> 00:01:39.544
+If both output coordinates are three,
+
+00:01:39.544 --> 00:01:42.306
+both input coordinates are one.
+

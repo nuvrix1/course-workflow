@@ -1,0 +1,113 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.981
+Can every complex operator in finite
+
+00:00:02.981 --> 00:00:06.088
+dimensions acquire
+a triangular matrix?
+
+00:00:06.088 --> 00:00:09.625
+In dimension zero or one we are done.
+
+00:00:09.625 --> 00:00:11.501
+In higher dimensions,
+
+00:00:11.501 --> 00:00:13.794
+choose an eigenvalue lambda.
+
+00:00:15.835 --> 00:00:20.730
+Take the range U of T minus
+lambda times the identity.
+
+00:00:20.730 --> 00:00:23.816
+Why does this give a strictly smaller
+
+00:00:23.816 --> 00:00:32.377
+space on which to try induction?
+
+00:00:32.497 --> 00:00:35.115
+An eigenvector lies in the null
+
+00:00:35.115 --> 00:00:38.105
+space of the shifted operator, so
+
+00:00:38.105 --> 00:00:42.889
+rank plus nullity forces its
+range to have dimension strictly
+
+00:00:42.889 --> 00:00:44.469
+less than n.
+
+00:00:46.267 --> 00:00:48.143
+Before restricting T,
+
+00:00:48.143 --> 00:00:51.213
+check invariance. For u in U,
+
+00:00:51.213 --> 00:00:52.552
+write T u as
+
+00:00:52.552 --> 00:00:54.555
+the shifted image of u
+
+00:00:54.555 --> 00:00:56.558
+plus lambda times u.
+
+00:00:56.558 --> 00:00:59.027
+Both terms belong to U.
+
+00:01:00.825 --> 00:01:02.475
+Induction now provides
+
+00:01:02.475 --> 00:01:06.354
+a triangular basis for
+the restriction to U.
+
+00:01:06.354 --> 00:01:09.373
+Extend this list to a basis of V
+
+00:01:09.373 --> 00:01:11.987
+with new vectors called w.
+
+00:01:13.785 --> 00:01:16.629
+Pick a newly added vector. Its
+
+00:01:16.629 --> 00:01:20.976
+shifted image belongs to U
+by definition of range.
+
+00:01:20.976 --> 00:01:31.266
+What can appear in its column
+below its own position?
+
+00:01:31.386 --> 00:01:32.598
+Only zeros.
+
+00:01:32.598 --> 00:01:36.380
+The first term uses
+the old basis vectors.
+
+00:01:36.380 --> 00:01:39.887
+The second uses just
+the current vector.
+
+00:01:39.887 --> 00:01:42.750
+All old columns remain triangular,
+
+00:01:42.750 --> 00:01:44.994
+which completes the induction.
+
+00:01:47.181 --> 00:01:49.976
+If the shifted range is zero,
+
+00:01:49.976 --> 00:01:53.210
+every vector already scales by lambda.
+
+00:01:53.210 --> 00:01:56.845
+Over the reals
+the first step may fail,
+
+00:01:56.845 --> 00:01:59.265
+as the quarter turn showed.
+

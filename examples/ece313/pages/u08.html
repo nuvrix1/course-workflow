@@ -39,11 +39,11 @@
 <h1><span class="badge">Prelecture</span><i>Detection and joint laws</i></h1>
 <a id="back" href="#slide-overview" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Can two ordinary delays reveal a fault?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Fault detection from paired delays">
+<p class="goal">Use two message delays to assess the evidence for a fault.</p><h2><span>Fault detection from paired delays</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-overview.mp4" poster="../assets/boards/u08-overview-start.webp" aria-label="Can two ordinary delays reveal a fault?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-overview.mp4" poster="../assets/boards/u08-overview-start.webp" aria-label="Fault detection from paired delays"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.749
@@ -121,9 +121,9 @@ That&#39;s what we&#39;ll need
 to evaluate the monitor.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-overview-end.webp" width="960" height="720" alt="Can two ordinary delays reveal a fault?" loading="lazy">
+<img class="board" src="../assets/boards/u08-overview-end.webp" width="960" height="720" alt="Fault detection from paired delays" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 13 <b>Overview</b></span>
+<span>Slide 1 of 13 <b>Fault detection from paired delays</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-detect">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -153,11 +153,11 @@ to evaluate the monitor.
 <div>
 
 <p>Then we&#39;ll give probabilities to pairs. We&#39;ll use a joint cumulative distribution for two deadlines, and a table when both measurements are discrete. That&#39;s what we&#39;ll need to evaluate the monitor.</p></div></li></ol></details></article>
-<article id="slide-detect" tabindex="-1" data-stage="prelecture" data-title="Does a larger reading always mean trouble?">
-<h2><span>Does a larger reading always mean trouble?</span></h2>
+<article id="slide-detect" tabindex="-1" data-stage="prelecture" data-title="Likelihood ratios for sensor voltages">
+<h2><span>Likelihood ratios for sensor voltages</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-detect.mp4" poster="../assets/boards/u08-detect-start.webp" aria-label="Does a larger reading always mean trouble?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-detect.mp4" poster="../assets/boards/u08-detect-start.webp" aria-label="Likelihood ratios for sensor voltages"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.713
@@ -268,9 +268,9 @@ and the range of the ratio
 before solving for a crossing.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-detect-end.webp" width="960" height="720" alt="Does a larger reading always mean trouble?" loading="lazy">
+<img class="board" src="../assets/boards/u08-detect-end.webp" width="960" height="720" alt="Likelihood ratios for sensor voltages" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 2 of 13 <b>Does a larger reading always mean trouble?</b></span>
+<span>Slide 2 of 13 <b>Likelihood ratios for sensor voltages</b></span>
 <a class="prev" href="#slide-overview">Prev</a>
 <a class="next" href="#slide-q-detect">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -305,8 +305,8 @@ before solving for a crossing.
 <div>
 
 <p>No. The biggest ratio is four, so it can never overcome five to one prior odds. Always check support and the range of the ratio before solving for a crossing.</p></div></li></ol></details></article>
-<article id="slide-q-detect" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-q-detect" tabindex="-1" data-stage="prelecture" data-title="Density comparison at half a volt">
+<h2><span>Density comparison at half a volt</span></h2>
 <form class="exercise" id="q-detect" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-detect">Under normal operation the voltage is uniform from 0 to 2. Under a fault its density is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0\leq x\leq 1</annotation></semantics></math></span> and zero elsewhere. At half a volt, which density is larger?</legend>
 <img class="figure" src="../assets/figures/u08-detect.svg" alt="Normal operation has constant density one half on 0 to 2 volts. The fault density increases linearly from 0 to 2 over the first volt and vanishes beyond 1." loading="lazy"><label class="choice">
@@ -321,7 +321,7 @@ before solving for a crossing.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-detect" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-detect" hidden>Read both heights at the same voltage.<div class="reviews"><a href="u08.html?at=44.3#slide-detect">0:44 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-q-detect" hidden>Read both heights at the same voltage.<div class="reviews"><a href="u08.html?at=44.3#slide-detect">0:44 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -337,14 +337,14 @@ before solving for a crossing.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Fault</b> At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math></span> the rising fault density has height 1, while the uniform density has height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math></span>. This compares probabilities of very short, equally wide intervals at that voltage.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 13 <b>Question 1</b></span>
+<span>Slide 3 of 13 <b>Density comparison at half a volt</b></span>
 <a class="prev" href="#slide-detect">Prev</a>
 <a class="next" href="#slide-regions">Next</a></nav></article>
-<article id="slide-regions" tabindex="-1" data-stage="prelecture" data-title="How wide can the alarm region be?">
-<h2><span>How wide can the alarm region be?</span></h2>
+<article id="slide-regions" tabindex="-1" data-stage="prelecture" data-title="Alarm regions and error probabilities">
+<h2><span>Alarm regions and error probabilities</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-regions.mp4" poster="../assets/boards/u08-regions-start.webp" aria-label="How wide can the alarm region be?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-regions.mp4" poster="../assets/boards/u08-regions-start.webp" aria-label="Alarm regions and error probabilities"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.133
@@ -451,9 +451,9 @@ Fewer false alarms
 can cost many more misses.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-regions-end.webp" width="960" height="720" alt="How wide can the alarm region be?" loading="lazy">
+<img class="board" src="../assets/boards/u08-regions-end.webp" width="960" height="720" alt="Alarm regions and error probabilities" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 4 of 13 <b>How wide can the alarm region be?</b></span>
+<span>Slide 4 of 13 <b>Alarm regions and error probabilities</b></span>
 <a class="prev" href="#slide-q-detect">Prev</a>
 <a class="next" href="#slide-q-regions">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -488,8 +488,8 @@ can cost many more misses.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>a</mi><mo>=</mo><mn>0.8</mn><mo separator="true">,</mo><mspace width="1em"/><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow><mo stretchy="false">)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>=</mo><mn>0.64</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle a=0.8,\quad P_1(\mathrm{miss})=a^2=0.64</annotation></semantics></math></span></div>
 <p>To hold false alarms at ten percent, use a width of two tenths. Choose a equal to eight tenths. The area under the rising density up to a is a squared. The miss probability is now sixty four hundredths. Fewer false alarms can cost many more misses.</p></div></li></ol></details></article>
-<article id="slide-q-regions" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-q-regions" tabindex="-1" data-stage="prelecture" data-title="Misses with a wider alarm region">
+<h2><span>Misses with a wider alarm region</span></h2>
 <form class="exercise" id="q-regions" tabindex="-1" data-correct="2" data-tolerance="0">
 <fieldset><legend id="p-q-regions">Expand the alarm region while keeping both sensor models fixed. What must be true of the miss probability?</legend>
 <img class="figure" src="../assets/figures/u08-alarm.svg" alt="Every reading that triggered an alarm before also triggers one now. The expanded interval adds readings on its left and right." loading="lazy"><label class="choice">
@@ -504,7 +504,7 @@ can cost many more misses.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-regions" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-regions" hidden>Which measurements now count as detections under the fault model?<div class="reviews"><a href="u08.html?at=32.3#slide-regions">0:32 · How wide can the alarm region be?</a>
+<div class="hint" id="hint-q-regions" hidden>Which measurements now count as detections under the fault model?<div class="reviews"><a href="u08.html?at=32.3#slide-regions">0:32 · Alarm regions and error probabilities</a>
 <a href="u08.html#topic-2">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -520,14 +520,14 @@ can cost many more misses.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It decreases or stays fixed.</b> Adding readings to the alarm region takes them out of the miss region. The miss probability falls by their mass under the fault model. If that mass is zero, there is no change.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 13 <b>Question 2</b></span>
+<span>Slide 5 of 13 <b>Misses with a wider alarm region</b></span>
 <a class="prev" href="#slide-regions">Prev</a>
 <a class="next" href="#slide-overlap">Next</a></nav></article>
-<article id="slide-overlap" tabindex="-1" data-stage="prelecture" data-title="What if one density vanishes?">
-<h2><span>What if one density vanishes?</span></h2>
+<article id="slide-overlap" tabindex="-1" data-stage="prelecture" data-title="Decisions with overlapping supports">
+<h2><span>Decisions with overlapping supports</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-overlap.mp4" poster="../assets/boards/u08-overlap-start.webp" aria-label="What if one density vanishes?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-overlap.mp4" poster="../assets/boards/u08-overlap-start.webp" aria-label="Decisions with overlapping supports"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.622
@@ -658,9 +658,9 @@ Check the measurement
 and the model assumptions.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-overlap-end.webp" width="960" height="720" alt="What if one density vanishes?" loading="lazy">
+<img class="board" src="../assets/boards/u08-overlap-end.webp" width="960" height="720" alt="Decisions with overlapping supports" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 13 <b>What if one density vanishes?</b></span>
+<span>Slide 6 of 13 <b>Decisions with overlapping supports</b></span>
 <a class="prev" href="#slide-q-regions">Prev</a>
 <a class="next" href="#slide-jointcdf">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -705,11 +705,11 @@ and the model assumptions.
 <div>
 
 <p>What about a weight of five? Both models rule out a whole neighborhood of that observation. A forced choice would tell us nothing. Check the measurement and the model assumptions.</p></div></li></ol></details></article>
-<article id="slide-jointcdf" tabindex="-1" data-stage="prelecture" data-title="Two deadlines and four corners">
-<h2><span>Two deadlines and four corners</span></h2>
+<article id="slide-jointcdf" tabindex="-1" data-stage="prelecture" data-title="Rectangle probabilities from a joint CDF">
+<h2><span>Rectangle probabilities from a joint CDF</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-jointcdf.mp4" poster="../assets/boards/u08-jointcdf-start.webp" aria-label="Two deadlines and four corners"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-jointcdf.mp4" poster="../assets/boards/u08-jointcdf-start.webp" aria-label="Rectangle probabilities from a joint CDF"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:05.521
@@ -812,9 +812,9 @@ equals the joint distribution function
 at u and infinity, meaning a limit.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-jointcdf-end.webp" width="960" height="720" alt="Two deadlines and four corners" loading="lazy">
+<img class="board" src="../assets/boards/u08-jointcdf-end.webp" width="960" height="720" alt="Rectangle probabilities from a joint CDF" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 7 of 13 <b>Two deadlines and four corners</b></span>
+<span>Slide 7 of 13 <b>Rectangle probabilities from a joint CDF</b></span>
 <a class="prev" href="#slide-overlap">Prev</a>
 <a class="next" href="#slide-q-jointcdf">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -849,8 +849,8 @@ at u and infinity, meaning a limit.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi mathvariant="normal">∞</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle F_X(u)=F(u,\infty)</annotation></semantics></math></span></div>
 <p>Let the second deadline grow without bound. All heights qualify. The marginal distribution function of X at u equals the joint distribution function at u and infinity, meaning a limit.</p></div></li></ol></details></article>
-<article id="slide-q-jointcdf" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-q-jointcdf" tabindex="-1" data-stage="prelecture" data-title="Joint probability at later deadlines">
+<h2><span>Joint probability at later deadlines</span></h2>
 <form class="exercise" id="q-jointcdf" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-jointcdf">For the same pair of report times, move both deadlines later. What can happen to the probability of meeting both?</legend>
 <img class="figure" src="../assets/figures/u08-deadlines.svg" alt="Increasing both time limits moves the deadline corner up and to the right. The original and new rectangles have the same lower left origin." loading="lazy"><label class="choice">
@@ -862,7 +862,7 @@ at u and infinity, meaning a limit.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-jointcdf" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-jointcdf" hidden>Track a point that met both earlier deadlines.<div class="reviews"><a href="u08.html?at=20.6#slide-jointcdf">0:20 · Two deadlines and four corners</a>
+<div class="hint" id="hint-q-jointcdf" hidden>Track a point that met both earlier deadlines.<div class="reviews"><a href="u08.html?at=20.6#slide-jointcdf">0:20 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -878,14 +878,14 @@ at u and infinity, meaning a limit.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It can only increase or stay fixed.</b> The old rectangle lies inside the new one. Every old success remains a success. Equality is possible if the added area has no probability mass.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 13 <b>Question 3</b></span>
+<span>Slide 8 of 13 <b>Joint probability at later deadlines</b></span>
 <a class="prev" href="#slide-jointcdf">Prev</a>
 <a class="next" href="#slide-edges">Next</a></nav></article>
-<article id="slide-edges" tabindex="-1" data-stage="prelecture" data-title="Where does the joint CDF level off?">
-<h2><span>Where does the joint CDF level off?</span></h2>
+<article id="slide-edges" tabindex="-1" data-stage="prelecture" data-title="Joint CDF at the edges of the support">
+<h2><span>Joint CDF at the edges of the support</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-edges.mp4" poster="../assets/boards/u08-edges-start.webp" aria-label="Where does the joint CDF level off?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-edges.mp4" poster="../assets/boards/u08-edges-start.webp" aria-label="Joint CDF at the edges of the support"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:02.500
@@ -1013,9 +1013,9 @@ of the overlap instead of multiplying
 the marginal probabilities.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-edges-end.webp" width="960" height="720" alt="Where does the joint CDF level off?" loading="lazy">
+<img class="board" src="../assets/boards/u08-edges-end.webp" width="960" height="720" alt="Joint CDF at the edges of the support" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 13 <b>Where does the joint CDF level off?</b></span>
+<span>Slide 9 of 13 <b>Joint CDF at the edges of the support</b></span>
 <a class="prev" href="#slide-q-jointcdf">Prev</a>
 <a class="next" href="#slide-table">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1060,11 +1060,11 @@ the marginal probabilities.
 <div>
 
 <p>The event descriptions work for dependent delays too. For those, we have to use the actual joint probability of the overlap instead of multiplying the marginal probabilities.</p></div></li></ol></details></article>
-<article id="slide-table" tabindex="-1" data-stage="prelecture" data-title="Rows of different lengths">
-<h2><span>Rows of different lengths</span></h2>
+<article id="slide-table" tabindex="-1" data-stage="prelecture" data-title="Joint mass of block and slot numbers">
+<h2><span>Joint mass of block and slot numbers</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-table.mp4" poster="../assets/boards/u08-table-start.webp" aria-label="Rows of different lengths"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-table.mp4" poster="../assets/boards/u08-table-start.webp" aria-label="Joint mass of block and slot numbers"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.231
@@ -1159,9 +1159,9 @@ though every cell probability
 must stay below it here.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-table-end.webp" width="960" height="720" alt="Rows of different lengths" loading="lazy">
+<img class="board" src="../assets/boards/u08-table-end.webp" width="960" height="720" alt="Joint mass of block and slot numbers" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 10 of 13 <b>Rows of different lengths</b></span>
+<span>Slide 10 of 13 <b>Joint mass of block and slot numbers</b></span>
 <a class="prev" href="#slide-edges">Prev</a>
 <a class="next" href="#slide-q-table">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1196,8 +1196,8 @@ must stay below it here.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>1</mn><mo>=</mo><mn>2</mn><mi>c</mi><mo>⋅</mo><mfrac><mn>4</mn><mn>9</mn></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>c</mi><mo>=</mo><mfrac><mn>9</mn><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 1=2c\cdot\frac{4}{9},\quad c=\frac{9}{8}</annotation></semantics></math></span></div>
 <p>At one quarter, that sum is four ninths. Total probability gives one equals twice c times four ninths. So c equals nine eighths. A scale factor can exceed one even though every cell probability must stay below it here.</p></div></li></ol></details></article>
-<article id="slide-q-table" tabindex="-1" data-stage="prelecture" data-title="Question 4">
-<h2><span>Question</span></h2>
+<article id="slide-q-table" tabindex="-1" data-stage="prelecture" data-title="Block counts for a given defect slot">
+<h2><span>Block counts for a given defect slot</span></h2>
 <form class="exercise" id="q-table" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-table">A message has two slots per block. Defect positions are numbered from one across the whole message. The defect is in slot eight. What is the smallest possible block count?</legend>
 <img class="figure" src="../assets/figures/u08-blocks.svg" alt="Each row represents a possible number of blocks, starting at 1. Each additional block adds 2 new defect positions. Higher rows continue in the same pattern." loading="lazy"><label class="choice">
@@ -1212,7 +1212,7 @@ must stay below it here.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-table" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-table" hidden>Each block adds two slots.<div class="reviews"><a href="u08.html?at=17.6#slide-table">0:17 · Rows of different lengths</a>
+<div class="hint" id="hint-q-table" hidden>Each block adds two slots.<div class="reviews"><a href="u08.html?at=17.6#slide-table">0:17 · Joint mass of block and slot numbers</a>
 <a href="u08.html#topic-6">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1228,14 +1228,14 @@ must stay below it here.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>4</b> Four blocks have eight slots. Three blocks have only six. Counts greater than four are possible, but the question asks for the smallest one.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 13 <b>Question 4</b></span>
+<span>Slide 11 of 13 <b>Block counts for a given defect slot</b></span>
 <a class="prev" href="#slide-table">Prev</a>
 <a class="next" href="#slide-marginal">Next</a></nav></article>
-<article id="slide-marginal" tabindex="-1" data-stage="prelecture" data-title="Turn the question around">
-<h2><span>Turn the question around</span></h2>
+<article id="slide-marginal" tabindex="-1" data-stage="prelecture" data-title="Marginal and conditional probabilities">
+<h2><span>Marginal and conditional probabilities</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-marginal.mp4" poster="../assets/boards/u08-marginal-start.webp" aria-label="Turn the question around"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-marginal.mp4" poster="../assets/boards/u08-marginal-start.webp" aria-label="Marginal and conditional probabilities"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.189
@@ -1382,9 +1382,9 @@ Both rules work even when
 the delays are dependent.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-marginal-end.webp" width="960" height="720" alt="Turn the question around" loading="lazy">
+<img class="board" src="../assets/boards/u08-marginal-end.webp" width="960" height="720" alt="Marginal and conditional probabilities" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 13 <b>Turn the question around</b></span>
+<span>Slide 12 of 13 <b>Marginal and conditional probabilities</b></span>
 <a class="prev" href="#slide-q-table">Prev</a>
 <a class="next" href="#slide-summary">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1424,11 +1424,11 @@ the delays are dependent.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>c</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(\min(X,Y)\leq c)=F_X(c)+F_Y(c)-F(c,c)</annotation></semantics></math></span></div>
 <p>The smaller delay meets the deadline if either report is on time. Add the marginal probability for the first report to the marginal probability for the second. Then subtract the overlap once. Both rules work even when the delays are dependent.</p></div></li></ol></details></article>
-<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="How much evidence is a flash?">
-<h2><span>Summary</span></h2>
+<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="Evidence from simultaneous arrivals">
+<h2><span>Evidence from simultaneous arrivals</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-summary.mp4" poster="../assets/boards/u08-summary-start.webp" aria-label="How much evidence is a flash?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-summary.mp4" poster="../assets/boards/u08-summary-start.webp" aria-label="Evidence from simultaneous arrivals"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.846
@@ -1586,9 +1586,9 @@ Looking at either one
 alone discarded it.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-summary-end.webp" width="960" height="720" alt="How much evidence is a flash?" loading="lazy">
+<img class="board" src="../assets/boards/u08-summary-end.webp" width="960" height="720" alt="Evidence from simultaneous arrivals" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 13 of 13 <b>Summary</b></span>
+<span>Slide 13 of 13 <b>Evidence from simultaneous arrivals</b></span>
 <a class="prev" href="#slide-marginal">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1655,7 +1655,7 @@ alone discarded it.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-1" hidden>Check which densities are positive.<div class="reviews"><a href="u08.html?at=23.75#slide-detect">0:23 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-check-1-1" hidden>Check which densities are positive.<div class="reviews"><a href="u08.html?at=23.75#slide-detect">0:23 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1685,7 +1685,7 @@ alone discarded it.
 <label>Explain how support and the prior odds enter the two decisions.<textarea rows="3" id="reason-check-1-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-2" hidden>Find the largest possible fault-to-normal likelihood ratio on the sensor range.<div class="reviews"><a href="u08.html?at=85.35#slide-detect">1:25 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-check-1-2" hidden>Find the largest possible fault-to-normal likelihood ratio on the sensor range.<div class="reviews"><a href="u08.html?at=85.35#slide-detect">1:25 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1722,7 +1722,7 @@ alone discarded it.
 <label>Explain which trials are included twice when you add the probabilities.<textarea rows="3" id="reason-check-2-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-2-1" hidden>Count the trials where both arrived on time just once.<div class="reviews"><a href="u01.html?at=35.5#slide-events">0:35 · Which alarms overlap?</a>
+<div class="hint" id="hint-check-2-1" hidden>Count the trials where both arrived on time just once.<div class="reviews"><a href="u01.html?at=35.5#slide-events">0:35 · Unions and complements of alarm events</a>
 <a href="u01.html#topic-2">Unit 1 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1752,7 +1752,7 @@ alone discarded it.
 <label>Identify the denominator and compare your conditional result with the original chance for B.<textarea rows="3" id="reason-check-2-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-2-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-2-2" hidden>Keep the trials where A succeeded. Which of those contain a B success?<div class="reviews"><a href="u03.html?at=49.05#slide-given">0:49 · Which outcomes survive?</a>
+<div class="hint" id="hint-check-2-2" hidden>Keep the trials where A succeeded. Which of those contain a B success?<div class="reviews"><a href="u03.html?at=49.05#slide-given">0:49 · Conditional probability in a bit pattern</a>
 <a href="u03.html#topic-1">Unit 3 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1786,7 +1786,7 @@ alone discarded it.
 <label>Compare the information from a single edge with the information from all four corners.<textarea rows="3" id="reason-check-3-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-3-1" hidden>Combine all four corners with their correct signs.<div class="reviews"><a href="u08.html?at=55.8#slide-jointcdf">0:55 · Two deadlines and four corners</a>
+<div class="hint" id="hint-check-3-1" hidden>Combine all four corners with their correct signs.<div class="reviews"><a href="u08.html?at=55.8#slide-jointcdf">0:55 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1816,7 +1816,7 @@ alone discarded it.
 <label>Explain the sign of the lower left term.<textarea rows="3" id="reason-check-3-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-3-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-3-2" hidden>Start from the new upper right value. When you remove two strips, which part is removed twice?<div class="reviews"><a href="u08.html?at=37.2#slide-jointcdf">0:37 · Two deadlines and four corners</a>
+<div class="hint" id="hint-check-3-2" hidden>Start from the new upper right value. When you remove two strips, which part is removed twice?<div class="reviews"><a href="u08.html?at=37.2#slide-jointcdf">0:37 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1853,7 +1853,7 @@ alone discarded it.
 <label>Describe the difference between fixing a row and fixing a column.<textarea rows="3" id="reason-check-4-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-4-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-4-1" hidden>Which messages actually contain slot seven?<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Turn the question around</a>
+<div class="hint" id="hint-check-4-1" hidden>Which messages actually contain slot seven?<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Marginal and conditional probabilities</a>
 <a href="u08.html#topic-7">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1872,11 +1872,11 @@ alone discarded it.
 <span>Problem 4 of 4 <b>Three slots per block</b></span>
 <a class="prev" href="#check-3">Prev</a>
 <a class="next" href="#challenge">Homework</a></nav></article></div>
-<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Which readings point to a loose sensor?">
-<h2><span>Which readings point to a loose sensor?</span></h2>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Two-sided alarm for a loose sensor">
+<h2><span>Two-sided alarm for a loose sensor</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-worked.mp4" poster="../assets/boards/u08-worked-start.webp" aria-label="Which readings point to a loose sensor?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-worked.mp4" poster="../assets/boards/u08-worked-start.webp" aria-label="Two-sided alarm for a loose sensor"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.238
@@ -2130,7 +2130,7 @@ Only then did we average
 the two errors.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-worked-end.webp" width="960" height="720" alt="Which readings point to a loose sensor?" loading="lazy">
+<img class="board" src="../assets/boards/u08-worked-end.webp" width="960" height="720" alt="Two-sided alarm for a loose sensor" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -2211,11 +2211,11 @@ the two errors.
 <p>The weighted heights told us where to put the boundaries. For each type of error we went back to the original density and measured an area. Only then did we average the two errors.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice">
 <a href="#challenge">Problem 1</a>
 <a href="#slide-example">Worked Example 2</a></nav></article>
-<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Which jobs finish together?">
-<h2><span>Which jobs finish together?</span></h2>
+<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Joint completion times with a shared timer">
+<h2><span>Joint completion times with a shared timer</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-example.mp4" poster="../assets/boards/u08-example-start.webp" aria-label="Which jobs finish together?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u08-example.mp4" poster="../assets/boards/u08-example-start.webp" aria-label="Joint completion times with a shared timer"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.379
@@ -2539,7 +2539,7 @@ one half, even though each time
 by itself is continuous.
 </template>
 </div>
-<img class="board" src="../assets/boards/u08-example-end.webp" width="960" height="720" alt="Which jobs finish together?" loading="lazy">
+<img class="board" src="../assets/boards/u08-example-end.webp" width="960" height="720" alt="Joint completion times with a shared timer" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -2635,8 +2635,8 @@ by itself is continuous.
 <p>Only the independent timers give a tie probability of zero. With a shared timer, a tie is certain. Weight those by the fair coin. The probability of a tie is one half, even though each time by itself is continuous.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice">
 <a href="#slide-worked">Worked Example 1</a>
 <a href="#guided-1">Guided Practice 1</a></nav></article>
-<article id="guided-1" tabindex="-1" data-stage="homework" data-title="When does low pressure suggest a fault?">
-<h2><span>When does low pressure suggest a fault?</span></h2>
+<article id="guided-1" tabindex="-1" data-stage="homework" data-title="Fault detection from pump pressure">
+<h2><span>Fault detection from pump pressure</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-1-1" aria-label="Part 1">1</a><a href="#step-1-2" aria-label="Part 2">2</a><a href="#step-1-3" aria-label="Part 3">3</a><a href="#step-1-4" aria-label="Part 4">4</a><a href="#step-1-5" aria-label="Part 5">5</a></nav>
 <p class="scenario">A pump reports a normalized pressure <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> between 0 and 1. During normal operation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f_0(x)=1</annotation></semantics></math></span>. During a fault <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f_1(x)=2(1-x)</annotation></semantics></math></span>. Both densities vanish outside the unit interval. Declare normal operation in a tie.</p><img class="figure" src="../assets/figures/u08-pressure.svg" alt="From zero to one, the density under normal operation is flat at one. The dashed fault density falls linearly from two to zero." loading="lazy"><form class="exercise part" id="step-1-1" tabindex="-1" data-correct="0.5" data-tolerance="0.0005">
 <fieldset><legend id="p-step-1-1">1) The maximum likelihood rule flags pressures <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x&lt;a</annotation></semantics></math></span>. Find <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>.</legend>
@@ -2645,7 +2645,7 @@ by itself is continuous.
 <template data-value="0" data-radius="1e-9">At zero, the fault density is twice the normal one. At what pressure will that advantage disappear?</template><template data-value="1" data-radius="1e-9">The normal density equals one. On which axis should you look for the threshold?</template><template data-value="2" data-radius="1e-9">The likelihood ratio starts at two. What is the largest possible pressure?</template><template class="retry">At your threshold, do the two densities have the same height?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-1" hidden>Compare <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">f_1</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span> on the shared support. Try a very small pressure to check the direction.<div class="reviews"><a href="u08.html?at=65.35#slide-detect">1:05 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-step-1-1" hidden>Compare <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">f_1</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">f_0</annotation></semantics></math></span> on the shared support. Try a very small pressure to check the direction.<div class="reviews"><a href="u08.html?at=65.35#slide-detect">1:05 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div><div class="probe">
 <p>Which evidence favors a fault under maximum likelihood?</p><div class="options"><button type="button" aria-pressed="false">The fault density is higher at the observed pressure</button><button type="button" aria-pressed="false">The fault density has more total area</button></div><div class="reply" hidden>The comparison uses the same narrow interval around the reading in each model.</div><div class="reply" hidden>Each density integrates to one.<div class="probe">
 <p>If you know the pressure is between zero and one, can that fact alone distinguish the two states?</p><div class="options"><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Yes</button></div><div class="reply" hidden>That whole interval is possible under either model.</div><div class="reply" hidden>The distributions have a common support.</div></div></div></div>
@@ -2671,7 +2671,7 @@ by itself is continuous.
 <template data-value="0.5" data-radius="0.0005">The flat curve gives the same mass to either half. Is that the model when the pump has a fault?</template><template data-value="0.75" data-radius="0.0005">This is the probability of detecting the fault. Which part of the area remains?</template><template data-value="1" data-radius="1e-9">A miss requires a normal declaration even though there is a fault. Will every low reading be called normal?</template><template class="retry">Which curve are you integrating, and over which side of the crossing?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-2" hidden>Assume a fault is present. Identify the side where the rule would call the pressure normal.<div class="reviews"><a href="u08.html?at=32.3#slide-regions">0:32 · How wide can the alarm region be?</a>
+<div class="hint" id="hint-step-1-2" hidden>Assume a fault is present. Identify the side where the rule would call the pressure normal.<div class="reviews"><a href="u08.html?at=32.3#slide-regions">0:32 · Alarm regions and error probabilities</a>
 <a href="u08.html#topic-2">Unit 8 notes</a></div><div class="probe">
 <p>Which state do we assume when computing a miss probability?</p><div class="options"><button type="button" aria-pressed="false">Fault</button><button type="button" aria-pressed="false">Normal</button></div><div class="reply" hidden>Integrate the fault density over the part where the decision is normal.</div><div class="reply" hidden>A wrong declaration in that state is a false alarm.</div></div>
 <details class="explore"><summary>Read an area</summary><div class="probe">
@@ -2696,7 +2696,7 @@ by itself is continuous.
 <template data-value="0.5" data-radius="0.0005">This is the unweighted crossing. How should the prior probabilities affect the heights?</template><template data-value="1.5" data-radius="0.0005">This is the target likelihood ratio. Which pressure gives that height?</template><template data-value="0.6666666666666666" data-radius="0.0005">Check the order of the priors when the fault density forms the numerator of your ratio.</template><template data-value="0.75" data-radius="0.0005">Check the direction of the falling line. The ratio must exceed one at the new crossing.</template><template class="retry">Since normal operation has the larger prior, should the fault region expand or contract?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-3" hidden>Multiply each density by its own prior and set the resulting heights equal.<div class="reviews"><a href="u08.html?at=85.35#slide-detect">1:25 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-step-1-3" hidden>Multiply each density by its own prior and set the resulting heights equal.<div class="reviews"><a href="u08.html?at=85.35#slide-detect">1:25 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div><div class="probe">
 <p>What happens to the fault region if faults become rarer and the observations have the same conditional distributions?</p><div class="options"><button type="button" aria-pressed="false">It shrinks or stays empty</button><button type="button" aria-pressed="false">It grows</button></div><div class="reply" hidden>More evidence is needed before a fault is the more likely state.</div><div class="reply" hidden>A lower prior reduces the weighted height of the fault density.</div></div>
 <details class="explore"><summary>Check the range</summary><div class="probe">
@@ -2723,7 +2723,7 @@ by itself is continuous.
 <template data-value="0.25" data-radius="0.0005">That is the conditional false alarm probability. Which other state can produce errors?</template><template data-value="0.5625" data-radius="0.0005">This is the conditional chance of a miss. How often are faults present?</template><template data-value="0.40625" data-radius="0.0005">An unweighted average assumes equally frequent states. Compare their priors.</template><template data-value="0.4" data-radius="0.0005">This is the risk of always declaring normal operation. What changes when very low readings trigger an alarm?</template><template class="retry">A false alarm and a miss occur in different states. What fraction of periods belongs to each state?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-4" hidden>Find both conditional error areas. Multiply each by the probability of the corresponding true state.<div class="reviews"><a href="u08.html?at=18.2#slide-regions">0:18 · How wide can the alarm region be?</a>
+<div class="hint" id="hint-step-1-4" hidden>Find both conditional error areas. Multiply each by the probability of the corresponding true state.<div class="reviews"><a href="u08.html?at=18.2#slide-regions">0:18 · Alarm regions and error probabilities</a>
 <a href="u08.html#topic-2">Unit 8 notes</a></div><div class="probe">
 <p>Which factor weights the probability of a false alarm?</p><div class="options"><button type="button" aria-pressed="false">The normal prior</button><button type="button" aria-pressed="false">The fault prior</button></div><div class="reply" hidden>False alarms require normal operation.</div><div class="reply" hidden>That prior weights the contribution from misses.<div class="probe">
 <p>Can a false alarm happen while the pump really is faulty?</p><div class="options"><button type="button" aria-pressed="false">No</button><button type="button" aria-pressed="false">Yes</button></div><div class="reply" hidden>An alarm then counts as a detection.</div><div class="reply" hidden>A false alarm requires a mismatch between the decision and the true state.</div></div></div></div>
@@ -2750,7 +2750,7 @@ by itself is continuous.
 <label>Name the two integration regions. Explain why moving the threshold in either direction cannot improve on your choice under this constraint.<textarea rows="3" id="reason-step-1-5" maxlength="3000"></textarea></label></details><template data-value="0.9" data-radius="0.0005">This is the normal CDF at the limiting cutoff. Does the fault CDF have the same shape?</template><template data-value="0.9486832980505138" data-radius="0.0005">This is a pressure threshold. What fraction of the fault density lies below it?</template><template data-value="0.14618503175453756" data-radius="0.0005">That is the probability of detecting a fault. A miss lies on the other side of the cutoff.</template><template data-value="0.7290000000000001" data-radius="0.0005">Check how you turned a false alarm constraint into a pressure. The normal density varies across the interval.</template><template class="retry">First find the cutoff using the normal state. Then evaluate the error under the fault state.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-5" hidden>Write the two conditional probabilities as integrals. Check how each changes when the threshold rises.<div class="reviews"><a href="u08.html?at=67.05#slide-regions">1:07 · How wide can the alarm region be?</a>
+<div class="hint" id="hint-step-1-5" hidden>Write the two conditional probabilities as integrals. Check how each changes when the threshold rises.<div class="reviews"><a href="u08.html?at=67.05#slide-regions">1:07 · Alarm regions and error probabilities</a>
 <a href="u08.html#topic-2">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2778,7 +2778,7 @@ by itself is continuous.
 <template data-value="0.5" data-radius="0.0005">This is the whole first row. One cell in that row has Y equal to zero. Where is its mass given?</template><template data-value="0.2" data-radius="0.0005">The counters are ordered as X, then Y. Which row do you need, and which column?</template><template data-value="0.1" data-radius="0.0005">Subtracting the two different margins compares a row to a column. Which smaller rectangle lies inside the first row?</template><template class="retry">List every cell included in the reported CDF at (0, 1). Which part must be removed to isolate the requested corner?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-1" hidden>From the row with X zero, remove the cell with Y zero.<div class="reviews"><a href="u08.html?at=0#slide-jointcdf">0:00 · Two deadlines and four corners</a>
+<div class="hint" id="hint-step-2-1" hidden>From the row with X zero, remove the cell with Y zero.<div class="reviews"><a href="u08.html?at=0#slide-jointcdf">0:00 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div><div class="probe">
 <p>Which coordinates are included in F(0, 1)?</p><div class="options"><button type="button" aria-pressed="false">Both cells with X zero</button><button type="button" aria-pressed="false">Only the cell (0, 1)</button></div><div class="reply" hidden>Together they include both possible values of Y. Remove the part lying at the origin.</div><div class="reply" hidden>A cumulative probability also includes outcomes with smaller coordinates.<div class="probe">
 <p>Does the pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span> satisfy both <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">X\le0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">Y\le1</annotation></semantics></math></span>?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Go through all four cells with the same two tests. Use the corner height to remove the cells you do not want.</div><div class="reply" hidden>The second coordinate can be strictly below its cutoff. Check the inequality for zero against one.</div></div></div></div>
@@ -2804,7 +2804,7 @@ by itself is continuous.
 <template data-value="0.09999999999999998" data-radius="0.0004999999999999999">The first cell appears in both subtracted probabilities. How many times did it need to be removed?</template><template data-value="0.8" data-radius="0.0005">The entire region outside (0, 0) also includes two off-diagonal cells. Which have to be excluded?</template><template data-value="0.5" data-radius="0.0005">That is the mass of the entire second row. What portion of that row has Y equal to zero?</template><template data-value="0.6" data-radius="0.0005">That is the second column total. Which part of the column belongs to X equal to zero?</template><template class="retry">Shade both zero margins. How often was the shared corner removed when you subtracted their probabilities?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-2" hidden>Keep track of the corner removed twice when subtracting the zero row and zero column.<div class="reviews"><a href="u08.html?at=55.8#slide-jointcdf">0:55 · Two deadlines and four corners</a>
+<div class="hint" id="hint-step-2-2" hidden>Keep track of the corner removed twice when subtracting the zero row and zero column.<div class="reviews"><a href="u08.html?at=55.8#slide-jointcdf">0:55 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div><div class="probe">
 <p>Which cell lies in both the zero row and the zero column?</p><div class="options"><button type="button" aria-pressed="false">(0, 0)</button><button type="button" aria-pressed="false">(1, 1)</button></div><div class="reply" hidden>Track how many times it disappears if you remove both totals from one.</div><div class="reply" hidden>Neither coordinate of that cell is zero. Check the corner opposite it.<div class="probe"><img class="figure" src="../assets/figures/u08-paint.svg" alt="In a two by two table, the horizontal band covers X = 0 and the vertical band covers Y = 0. A solid border identifies the row and a dashed border identifies the column." loading="lazy">
 <p>Imagine painting the row X = 0 and then painting the column Y = 0. How many cells receive paint twice?</p><div class="options"><button type="button" aria-pressed="false">One</button><button type="button" aria-pressed="false">Two</button></div><div class="reply" hidden>Use the two labels of the cell where the bands cross. Inspect the sign of its correction when subtracting the two bands.</div><div class="reply" hidden>Each band covers two cells. Count only those touched by both bands.</div></div></div></div>
@@ -2834,7 +2834,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-3" hidden>Compare every cell to its row sum times its column sum.<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Turn the question around</a>
+<div class="hint" id="hint-step-2-3" hidden>Compare every cell to its row sum times its column sum.<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Marginal and conditional probabilities</a>
 <a href="u08.html#topic-7">Unit 8 notes</a></div><div class="probe">
 <p>What does each conditional row need to match if the variables are independent?</p><div class="options"><button type="button" aria-pressed="false">The marginal distribution of Y</button><button type="button" aria-pressed="false">The joint probabilities</button></div><div class="reply" hidden>Normalize the row by its total before comparing.</div><div class="reply" hidden>Conditioning restricts the outcomes. A conditional row sums to one, unlike a joint row of mass less than one.<div class="probe">
 <p>You keep only the trials where X is zero. If a particular cell held a quarter of those trials, which probability is one quarter?</p><div class="options"><button type="button" aria-pressed="false">The joint probability</button><button type="button" aria-pressed="false">The conditional probability</button></div><div class="reply" hidden>This fraction used only the retained trials in its denominator. What fraction of all trials was retained?</div><div class="reply" hidden>Dividing a cell by its row total puts the conditional and marginal distributions on the same scale.</div></div></div></div>
@@ -2864,7 +2864,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-4" hidden>Use the product test at the modified cell.<div class="reviews"><a href="u08.html?at=0#slide-table">0:00 · Rows of different lengths</a>
+<div class="hint" id="hint-step-2-4" hidden>Use the product test at the modified cell.<div class="reviews"><a href="u08.html?at=0#slide-table">0:00 · Joint mass of block and slot numbers</a>
 <a href="u08.html#topic-6">Unit 8 notes</a></div><div class="probe">
 <p>If F(0, 1) and F(1, 0) are fixed, what can still change?</p><div class="options"><button type="button" aria-pressed="false">The marginal probabilities</button><button type="button" aria-pressed="false">The mass at their common corner</button></div><div class="reply" hidden>For binary variables these two cumulative probabilities already give the zero probabilities for X and Y.<div class="probe">
 <p>If a binary Y can never exceed one, what does <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mn>0</mn><mo separator="true">,</mo><mi>Y</mi><mo>≤</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P(X\le0,Y\le1)</annotation></semantics></math></span> count?</p><div class="options"><button type="button" aria-pressed="false">Just the outcomes with both zeros</button><button type="button" aria-pressed="false">All the outcomes with X equal to zero</button></div><div class="reply" hidden>A one also passes the test on Y. List both cells with X equal to zero.</div><div class="reply" hidden>This is a fixed marginal. Repeat the argument with X and Y interchanged before adjusting any cell.</div></div></div><div class="reply" hidden>Any change in that corner needs compensating changes in the other cells.</div></div>
@@ -2891,7 +2891,7 @@ by itself is continuous.
 <label>Which outcomes count as agreement, and how do you recover their masses?<textarea rows="3" id="reason-step-2-5" maxlength="3000"></textarea></label></details><template data-value="0.15" data-radius="0.0005">Agreement can occur at zero or at one. Which case remains to be counted?</template><template data-value="0.24999999999999997" data-radius="0.0005">This is the mass where both counters return one. When else do they agree?</template><template data-value="0.09999999999999998" data-radius="0.0004999999999999999">The two reported margins share a corner. How often was its probability subtracted, and does the corner itself represent agreement?</template><template data-value="0.6000000000000001" data-radius="0.0005">That is the total in the off-diagonal cells. Do the two counters agree there?</template><template data-value="0.48500000000000004" data-radius="0.0005">Multiplying marginal probabilities assumes independence. Does the given first cell satisfy that test?</template><template class="retry">Write the two agreement cells separately. Use the reported cumulative probabilities to find each mass.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-5" hidden>Identify the two diagonal cells before calculating.<div class="reviews"><a href="u08.html?at=0#slide-jointcdf">0:00 · Two deadlines and four corners</a>
+<div class="hint" id="hint-step-2-5" hidden>Identify the two diagonal cells before calculating.<div class="reviews"><a href="u08.html?at=0#slide-jointcdf">0:00 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2914,7 +2914,7 @@ by itself is continuous.
 <label>Give a valid joint mass table attaining your minimum and explain why a smaller value is impossible.<textarea rows="3" id="reason-step-2-6" maxlength="3000"></textarea></label></details><template data-value="0.4" data-radius="0.0005">This agrees with the previous table. Does fixing the margins still fix the mass in the first cell?</template><template data-value="0.48500000000000004" data-radius="0.0005">This uses independence. Could a different dependence reduce agreement?</template><template data-value="0" data-radius="1e-9">Try putting all the mass in the two off-diagonal cells. Can their total reach one with these margins?</template><template data-value="0.8" data-radius="0.0005">Aligning as many outcomes as possible maximizes agreement. Try moving the two zero events apart.</template><template class="retry">What is left in the bottom right cell if the top left cell is empty? Can moving mass to the top left reduce their sum?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-6" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-6" hidden>Call the mass of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span> t. Fill in the other cells from the margins, keeping all four masses nonnegative.<div class="reviews"><a href="u08.html?at=70.05#slide-jointcdf">1:10 · Two deadlines and four corners</a>
+<div class="hint" id="hint-step-2-6" hidden>Call the mass of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0)</annotation></semantics></math></span> t. Fill in the other cells from the margins, keeping all four masses nonnegative.<div class="reviews"><a href="u08.html?at=70.05#slide-jointcdf">1:10 · Rectangle probabilities from a joint CDF</a>
 <a href="u08.html#topic-4">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2942,7 +2942,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-1" hidden>First remove the distinction between the two possible values of the second flag.<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Turn the question around</a>
+<div class="hint" id="hint-try-1" hidden>First remove the distinction between the two possible values of the second flag.<div class="reviews"><a href="u08.html?at=0#slide-marginal">0:00 · Marginal and conditional probabilities</a>
 <a href="u08.html#topic-7">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2964,7 +2964,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-2" hidden>Normalize the failure and survival masses in the double-flag cell.<div class="reviews"><a href="u08.html?at=0#slide-table">0:00 · Rows of different lengths</a>
+<div class="hint" id="hint-try-2" hidden>Normalize the failure and survival masses in the double-flag cell.<div class="reviews"><a href="u08.html?at=0#slide-table">0:00 · Joint mass of block and slot numbers</a>
 <a href="u08.html#topic-6">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2986,7 +2986,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-3" hidden>Equal costs make the more probable state the best decision in each cell.<div class="reviews"><a href="u08.html?at=0#slide-regions">0:00 · How wide can the alarm region be?</a>
+<div class="hint" id="hint-try-3" hidden>Equal costs make the more probable state the best decision in each cell.<div class="reviews"><a href="u08.html?at=0#slide-regions">0:00 · Alarm regions and error probabilities</a>
 <a href="u08.html#topic-2">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3008,7 +3008,7 @@ by itself is continuous.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-4" hidden>Sum the smaller prior-weighted mass in each cell.<div class="reviews"><a href="u08.html?at=0#slide-detect">0:00 · Does a larger reading always mean trouble?</a>
+<div class="hint" id="hint-try-4" hidden>Sum the smaller prior-weighted mass in each cell.<div class="reviews"><a href="u08.html?at=0#slide-detect">0:00 · Likelihood ratios for sensor voltages</a>
 <a href="u08.html#topic-1">Unit 8 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -3028,12 +3028,13 @@ by itself is continuous.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u09.html">Unit 9</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Detection with continuous measurements">
-<h2><span>Detection with continuous measurements</span></h2>
+<p>Today we&#39;ll ask what a pair of measurements can tell us about a fault. A system sends two messages. Each delay is uniform from zero to one second, whether the system is working properly or has a fault. Looking at either delay alone tells us nothing about the fault.</p>
+<p>A monitor flashes if both messages arrive within a fifth of a second. A colleague thinks a flash suggests a fault. Could that be right if the individual delays have exactly the same distributions either way?</p><h2><span>Detection with continuous measurements</span></h2>
 <p>At a given reading, compare the two densities weighted by their prior probabilities. Under equal error costs, choose the hypothesis with the larger weighted density. The set where the second model wins can be bounded or split into several intervals.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>D</mi><mn>1</mn></msub><mo>=</mo><mo stretchy="false">{</mo><mi>x</mi><mo>:</mo><msub><mi>π</mi><mn>1</mn></msub><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>&gt;</mo><msub><mi>π</mi><mn>0</mn></msub><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle D_1=\{x:\pi_1 f_1(x)&gt;\pi_0 f_0(x)\}</annotation></semantics></math></span></div>
 <p class="example">With equal priors, compare a uniform density on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">f_1(x)=3x^2</annotation></semantics></math></span> there. The second density wins when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">x&gt;1/\sqrt3</annotation></semantics></math></span>. Either decision gives the same risk at a tie.</p>
 
-<nav class="watch" aria-label="Related animations for Detection with continuous measurements"><a href="#slide-overview">Can two ordinary delays reveal a fault?</a> · <a href="#slide-detect">Does a larger reading always mean trouble?</a></nav>
+<nav class="watch" aria-label="Related animations for Detection with continuous measurements"><a href="#slide-overview">Fault detection from paired delays</a> · <a href="#slide-detect">Likelihood ratios for sensor voltages</a></nav>
 </article>
 <article id="topic-2" tabindex="-1" data-stage="notes" data-title="Integrating over the decision region">
 <h2><span>Integrating over the decision region</span></h2>
@@ -3041,7 +3042,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><mrow><mi mathvariant="normal">F</mi><mi mathvariant="normal">A</mi></mrow></msub><mo>=</mo><msub><mo>∫</mo><msub><mi>D</mi><mn>1</mn></msub></msub><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi><mo separator="true">,</mo><mspace width="1em"/><msub><mi>P</mi><mi mathvariant="normal">M</mi></msub><mo>=</mo><msub><mo>∫</mo><msubsup><mi>D</mi><mn>1</mn><mi>c</mi></msubsup></msub><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>d</mi><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{\rm FA}=\int_{D_1}f_0(x)\,dx,\quad P_{\rm M}=\int_{D_1^c}f_1(x)\,dx</annotation></semantics></math></span></div>
 <p class="example">For a uniform null on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span> and alternative density <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3x^2</annotation></semantics></math></span> there, alarming above <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.9</mn></mrow><annotation encoding="application/x-tex">0.9</annotation></semantics></math></span> gives false alarm probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.1</mn></mrow><annotation encoding="application/x-tex">0.1</annotation></semantics></math></span>. The miss probability is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.9</mn><mn>3</mn></msup><mo>=</mo><mn>0.729</mn></mrow><annotation encoding="application/x-tex">0.9^3=0.729</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Integrating over the decision region"><a href="#slide-regions">How wide can the alarm region be?</a></nav>
+<nav class="watch" aria-label="Related animations for Integrating over the decision region"><a href="#slide-regions">Alarm regions and error probabilities</a></nav>
 </article>
 <article id="topic-3" tabindex="-1" data-stage="notes" data-title="Evidence outside the common support">
 <h2><span>Evidence outside the common support</span></h2>
@@ -3049,7 +3050,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msubsup><mi>P</mi><mi>e</mi><mo>∗</mo></msubsup><mo>=</mo><mo>∫</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">{</mo><msub><mi>π</mi><mn>0</mn></msub><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><msub><mi>π</mi><mn>1</mn></msub><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mtext> </mtext><mi>d</mi><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_e^*=\int\min\{\pi_0f_0(x),\pi_1f_1(x)\}\,dx</annotation></semantics></math></span></div>
 <p class="example">For equally likely uniform laws on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,4]</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">,</mo><mn>5</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[3,5]</annotation></semantics></math></span>, only <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[3,4]</annotation></semantics></math></span> overlaps. Its length is one and the smaller weighted density is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></span>, so the lowest error probability is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Evidence outside the common support"><a href="#slide-overlap">What if one density vanishes?</a></nav>
+<nav class="watch" aria-label="Related animations for Evidence outside the common support"><a href="#slide-overlap">Decisions with overlapping supports</a></nav>
 </article>
 <article id="topic-4" tabindex="-1" data-stage="notes" data-title="Rectangles from a joint CDF">
 <h2><span>Rectangles from a joint CDF</span></h2>
@@ -3057,7 +3058,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo><mo>+</mo><mi>F</mi><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle F(b,d)-F(a,d)-F(b,c)+F(a,c)</annotation></semantics></math></span></div>
 <p class="example">For two independent fair four-sided dice numbered one to four, the rectangle <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>&lt;</mo><mi>X</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1&lt;X\le3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>&lt;</mo><mi>Y</mi><mo>≤</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2&lt;Y\le4</annotation></semantics></math></span> contains four pairs. The four CDF terms give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>12</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>6</mn><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>16</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">(12-4-6+2)/16=1/4</annotation></semantics></math></span>.</p>
 <div data-experiment="jointcdf"></div>
-<nav class="watch" aria-label="Related animations for Rectangles from a joint CDF"><a href="#slide-jointcdf">Two deadlines and four corners</a></nav>
+<nav class="watch" aria-label="Related animations for Rectangles from a joint CDF"><a href="#slide-jointcdf">Rectangle probabilities from a joint CDF</a></nav>
 </article>
 <article id="topic-5" tabindex="-1" data-stage="notes" data-title="One deadline or two">
 <h2><span>One deadline or two</span></h2>
@@ -3065,7 +3066,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>F</mi><mi>min</mi><mo>⁡</mo></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>F</mi><mi>X</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>F</mi><mi>Y</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle F_{\min}(t)=F_X(t)+F_Y(t)-F(t,t)</annotation></semantics></math></span></div>
 <p class="example">For independent uniform readings on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span>, the chance both finish by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn></mrow><annotation encoding="application/x-tex">0.4</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.16</mn></mrow><annotation encoding="application/x-tex">0.16</annotation></semantics></math></span>. The chance at least one finishes by then is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.4</mn><mo>+</mo><mn>0.4</mn><mo>−</mo><mn>0.16</mn><mo>=</mo><mn>0.64</mn></mrow><annotation encoding="application/x-tex">0.4+0.4-0.16=0.64</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for One deadline or two"><a href="#slide-edges">Where does the joint CDF level off?</a></nav>
+<nav class="watch" aria-label="Related animations for One deadline or two"><a href="#slide-edges">Joint CDF at the edges of the support</a></nav>
 </article>
 <article id="topic-6" tabindex="-1" data-stage="notes" data-title="Normalizing a joint mass table">
 <h2><span>Normalizing a joint mass table</span></h2>
@@ -3073,7 +3074,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>p</mi><mi>I</mi></msub><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>:</mo><mtext> </mtext><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo><mtext> feasible</mtext></mrow></munder><msub><mi>p</mi><mrow><mi>I</mi><mo separator="true">,</mo><mi>J</mi></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle p_I(i)=\sum_{j:\,(i,j)\text{ feasible}}p_{I,J}(i,j)</annotation></semantics></math></span></div>
 <p class="example">For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i\ge1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">1\le j\le i</annotation></semantics></math></span>, assign each entry <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mtext> </mtext><msup><mn>2</mn><mrow><mo>−</mo><mi>i</mi></mrow></msup></mrow><annotation encoding="application/x-tex">c\,2^{-i}</annotation></semantics></math></span>. The row total is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>i</mi><mtext> </mtext><msup><mn>2</mn><mrow><mo>−</mo><mi>i</mi></mrow></msup></mrow><annotation encoding="application/x-tex">ci\,2^{-i}</annotation></semantics></math></span>. Since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>i</mi><mtext> </mtext><msup><mn>2</mn><mrow><mo>−</mo><mi>i</mi></mrow></msup><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\sum_{i=1}^\infty i\,2^{-i}=2</annotation></semantics></math></span>, normalization gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">c=1/2</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Normalizing a joint mass table"><a href="#slide-table">Rows of different lengths</a></nav>
+<nav class="watch" aria-label="Related animations for Normalizing a joint mass table"><a href="#slide-table">Joint mass of block and slot numbers</a></nav>
 </article>
 <article id="topic-7" tabindex="-1" data-stage="notes" data-title="Reading down a column">
 <h2><span>Reading down a column</span></h2>
@@ -3081,7 +3082,7 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo>=</mo><mi>i</mi><mo>∣</mo><mi>J</mi><mo>=</mo><mi>j</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msub><mi>p</mi><mrow><mi>I</mi><mo separator="true">,</mo><mi>J</mi></mrow></msub><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><mrow><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>p</mi><mrow><mi>I</mi><mo separator="true">,</mo><mi>J</mi></mrow></msub><mo stretchy="false">(</mo><mi>k</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(I=i\mid J=j)=\frac{p_{I,J}(i,j)}{\sum_k p_{I,J}(k,j)}</annotation></semantics></math></span></div>
 <p class="example">For masses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{-i-1}</annotation></semantics></math></span> on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>≤</mo><mi>i</mi></mrow><annotation encoding="application/x-tex">1\le j\le i</annotation></semantics></math></span>, column <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=3</annotation></semantics></math></span> starts at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">i=3</annotation></semantics></math></span>. Its first mass is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math></span> and its total is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></span>. Hence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>I</mi><mo>=</mo><mn>3</mn><mo>∣</mo><mi>J</mi><mo>=</mo><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">P(I=3\mid J=3)=1/2</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Reading down a column"><a href="#slide-marginal">Turn the question around</a></nav>
+<nav class="watch" aria-label="Related animations for Reading down a column"><a href="#slide-marginal">Marginal and conditional probabilities</a></nav>
 </article>
 <article id="topic-8" tabindex="-1" data-stage="notes" data-title="Detecting dependence with a joint event">
 <h2><span>Detecting dependence with a joint event</span></h2>
@@ -3089,25 +3090,25 @@ by itself is continuous.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≤</mo><mi>t</mi><mo separator="true">,</mo><mi>Y</mi><mo>≤</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>F</mi><mo stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(X\le t,Y\le t)=F(t,t)</annotation></semantics></math></span></div>
 <p class="example">Two independent uniform readings on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math></span> are both below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span> with probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>16</mn></mrow><annotation encoding="application/x-tex">1/16</annotation></semantics></math></span>. If a fault makes them identical, that probability rises to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span>. Observing both below threshold multiplies the fault odds by four.</p>
 
-<nav class="watch" aria-label="Related animations for Detecting dependence with a joint event"><a href="#slide-summary">How much evidence is a flash?</a></nav>
+<nav class="watch" aria-label="Related animations for Detecting dependence with a joint event"><a href="#slide-summary">Evidence from simultaneous arrivals</a></nav>
 </article></div></main>
 <div id="topics" role="navigation" aria-labelledby="topics-title"><div class="heading">
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overview-start.webp" alt=""></span><b>Overview</b></a>
-<a href="#slide-detect"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-detect-start.webp" alt=""></span><b>Does a larger reading always mean trouble?</b></a>
-<a href="#slide-q-detect"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
-<a href="#slide-regions"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-regions-start.webp" alt=""></span><b>How wide can the alarm region be?</b></a>
-<a href="#slide-q-regions"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
-<a href="#slide-overlap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overlap-start.webp" alt=""></span><b>What if one density vanishes?</b></a>
-<a href="#slide-jointcdf"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-jointcdf-start.webp" alt=""></span><b>Two deadlines and four corners</b></a>
-<a href="#slide-q-jointcdf"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
-<a href="#slide-edges"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-edges-start.webp" alt=""></span><b>Where does the joint CDF level off?</b></a>
-<a href="#slide-table"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-table-start.webp" alt=""></span><b>Rows of different lengths</b></a>
-<a href="#slide-q-table"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 4</b></a>
-<a href="#slide-marginal"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-marginal-start.webp" alt=""></span><b>Turn the question around</b></a>
-<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-summary-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overview-start.webp" alt=""></span><b>Fault detection from paired delays</b></a>
+<a href="#slide-detect"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-detect-start.webp" alt=""></span><b>Likelihood ratios for sensor voltages</b></a>
+<a href="#slide-q-detect"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Density comparison at half a volt</b></a>
+<a href="#slide-regions"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-regions-start.webp" alt=""></span><b>Alarm regions and error probabilities</b></a>
+<a href="#slide-q-regions"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Misses with a wider alarm region</b></a>
+<a href="#slide-overlap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-overlap-start.webp" alt=""></span><b>Decisions with overlapping supports</b></a>
+<a href="#slide-jointcdf"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-jointcdf-start.webp" alt=""></span><b>Rectangle probabilities from a joint CDF</b></a>
+<a href="#slide-q-jointcdf"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Joint probability at later deadlines</b></a>
+<a href="#slide-edges"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-edges-start.webp" alt=""></span><b>Joint CDF at the edges of the support</b></a>
+<a href="#slide-table"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-table-start.webp" alt=""></span><b>Joint mass of block and slot numbers</b></a>
+<a href="#slide-q-table"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Block counts for a given defect slot</b></a>
+<a href="#slide-marginal"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-marginal-start.webp" alt=""></span><b>Marginal and conditional probabilities</b></a>
+<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u08-summary-start.webp" alt=""></span><b>Evidence from simultaneous arrivals</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>A different sensor</b></a>
@@ -3116,9 +3117,9 @@ by itself is continuous.
 <a href="#check-4"><span>Problem 4</span><b>Three slots per block</b></a></div></div>
 <div data-list="homework">
 <a class="print-link" href="#print-homework">Print Assignment View</a>
-<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>Which readings point to a loose sensor?</b></a>
-<a href="#slide-example"><span>Worked Example 2</span><b>Which jobs finish together?</b></a>
-<a href="#guided-1"><span>Guided Practice 1</span><b>When does low pressure suggest a fault?</b></a>
+<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>Two-sided alarm for a loose sensor</b></a>
+<a href="#slide-example"><span>Worked Example 2</span><b>Joint completion times with a shared timer</b></a>
+<a href="#guided-1"><span>Guided Practice 1</span><b>Fault detection from pump pressure</b></a>
 <a href="#guided-2"><span>Guided Practice 2</span><b>Locating joint mass</b></a>
 <a href="#challenge"><span>Problem 1</span><b>Two flags for one failing disk</b></a></div></div></div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>

@@ -1,0 +1,46 @@
+{
+  "title": "CMOS logic and switching power",
+  "model": 13,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Ideal switches",
+      "body": [
+        "For rail inputs, an nMOS conducts at logic \\(1\\), a pMOS with a bubble at its gate at logic \\(0\\). Follow the drain and source connections. The gate controls a switch without providing a conducting route to the output. A CMOS inverter gives \\(Z=\\overline A\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Truth tables",
+      "body": [
+        "List \\(2^m\\) input rows for \\(m\\) independent bits. Within each network a series path needs every switch, and parallel branches need at least one complete branch. Boolean multiplication means AND, and \\(+\\) means OR, so \\(1+1=1\\). If the lower path condition is \\(D\\), a complementary network gives \\(Z=\\overline D\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Check both rails",
+      "body": [
+        "For every row, determine whether a full path connects the output to the positive supply and whether one connects it to ground. Upper only gives \\(1\\), lower only gives \\(0\\), both give contention and neither leaves a floating node. An extra inverter reverses any valid output."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Energy balance",
+      "body": [
+        "For a full rise from zero to \\(V\\), the supply transfers \\(Q=CV\\) at fixed voltage \\(V\\) and delivers \\(VQ=CV^2\\). Half is stored. The charging path dissipates the other half. A fall dissipates the stored energy. One full cycle therefore dissipates \\(CV^2\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Comparing chip settings",
+      "body": [
+        "Use \\(P_{\\mathrm{dyn}}=nafCV^2\\), with \\(n\\) identical switching loads, \\(a\\) mean rises per clock period per load, \\(f\\) in hertz, \\(C\\) in farads and \\(V\\) in volts. Cancel only unchanged factors in a ratio. If a rate already counts rises per second, it equals \\(af\\). This model neglects leakage and overlap current."
+      ]
+    }
+  ]
+}

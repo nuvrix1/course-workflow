@@ -1,0 +1,196 @@
+{
+  "title": "Normal operators and singular values",
+  "solve": 11,
+  "slides": [
+    {
+      "id": "collapsed",
+      "title": "A collapsed direction",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "collapsed",
+          "prompt": "On the usual real plane, \\(B(x,y)=(3y,0)\\) has adjoint \\(B^*(x,y)=(0,3x)\\). Is B normal? Give its smallest singular value, counting zero values.",
+          "fields": [
+            {
+              "id": "normal",
+              "label": "Normal operator",
+              "type": "choice",
+              "choices": {
+                "yes": "Yes",
+                "no": "No"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "Compare the products on (1, 0). Equal lists of eigenvalues alone do not give equal maps."
+              }
+            },
+            {
+              "id": "smallest",
+              "label": "Smallest singular value",
+              "type": "number",
+              "key": 0,
+              "feedback": "Is there a unit vector that B sends to zero?"
+            }
+          ],
+          "hint": "Apply the two maps in both orders. Track which coordinate survives.",
+          "review": [
+            {
+              "target": "u09/ellipse/order",
+              "label": "Test both orders on one input"
+            }
+          ],
+          "solution": "We get \\(B^*B(x,y)=(0,9y)\\) and \\(BB^*(x,y)=(9x,0)\\). They differ on (1, 0), so B is not normal. The adjoint product has eigenvalues zero and nine. The singular values are three and zero.",
+          "note": "Why can two products have the same eigenvalues and still differ as maps?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Normality and the scalar field",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Let \\(A=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}\\) act on \\(\\mathbb C^2\\) with its standard inner product. Which type of eigenbasis exists?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "An orthonormal eigenbasis with real eigenvalues",
+                "b": "An orthonormal eigenbasis with nonreal eigenvalues",
+                "c": "No eigenbasis"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Can the square of a real eigenvalue be negative?",
+                "c": "The failure of a real eigenbasis concerns a different field. Is the complex operator normal?"
+              }
+            }
+          ],
+          "hint": "Compute the adjoint and the square. Which theorem applies over the specified field?",
+          "solution": "\\(A^*=-A\\) commutes with \\(A\\), so the complex spectral theorem gives an orthonormal eigenbasis. Since \\(A^2=-I\\), the eigenvalues satisfy \\(\\lambda^2=-1\\). Both \\(i\\) and \\(-i\\) occur.",
+          "review": [
+            {
+              "target": "u09/film-spectral/step-5",
+              "label": "The spectral theorem over the two fields"
+            }
+          ],
+          "note": "Explain where the field enters and how the square restricts the eigenvalues."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Repeated eigenvalues and orthogonality",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "\\(T\\) is normal. The independent unit vectors \\(u,v\\) satisfy \\(Tu=2u\\) and \\(Tv=2v\\). Must \\(\\|T(u+v)\\|^2=8\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, normality is sufficient.",
+                "b": "Yes, since the two vectors are independent.",
+                "c": "No, the inner product can contribute."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can you divide by the difference of these eigenvalues?",
+                "b": "Can two independent directions have an acute angle?"
+              }
+            }
+          ],
+          "hint": "Which factor multiplied the inner product in the orthogonality argument?",
+          "solution": "With \\(T=2I\\) in \\(\\mathbb R^2\\), take \\(u=(1,0)\\) and \\(v=(3/5,4/5)\\). Then \\(\\|T(u+v)\\|^2=4(2+6/5)=64/5\\). The eigenvalue difference is zero, so orthogonality is not forced.",
+          "review": [
+            {
+              "target": "u09/film-orthogonal/step-6",
+              "label": "Distinct eigenvalues of a normal operator"
+            }
+          ],
+          "note": "State the hypotheses of the orthogonality result you use, or exhibit a pair of vectors that settles the question."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Range information from the singular list",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A map \\(\\mathbb C^4\\to\\mathbb C^3\\) has singular values \\(6,2,1,0\\). Which conclusion is correct?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It is onto with a one-dimensional kernel.",
+                "b": "It is injective and misses one output direction.",
+                "c": "It has rank two."
+              },
+              "key": "a",
+              "errors": {
+                "b": "What happens to a unit input direction with zero stretch?",
+                "c": "Where does the singular value one contribute?"
+              }
+            }
+          ],
+          "hint": "Count all positive singular values including repetitions, then compare with each dimension.",
+          "solution": "Three positive entries give rank three, the entire codomain. There are four input directions, with one zero stretch.",
+          "review": [
+            {
+              "target": "u09/film-singular/step-6",
+              "label": "Singular values, rank and rectangular maps"
+            }
+          ],
+          "note": "Account for both the rank and the nullity."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "An unchanged kernel dimension",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "For \\(A\\) on a six-dimensional space, \\(\\dim\\ker A^2=\\dim\\ker A^3=4\\). What is \\(\\operatorname{rank} A^5\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(0\\)",
+                "b": "\\(2\\)",
+                "c": "\\(4\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "A power need not kill every direction. What equality already occurred?",
+                "c": "Is four the dimension of the kernel or the image?"
+              }
+            }
+          ],
+          "hint": "Decide whether equal dimensions here imply equal subspaces. Then use the membership test.",
+          "solution": "The kernels are nested, so equal dimensions give equality. The next kernels repeat by taking preimages under \\(A\\). The fifth nullity is four, leaving rank \\(6-4=2\\).",
+          "review": [
+            {
+              "target": "u09/film-powers/step-4",
+              "label": "Stabilization of kernels of powers"
+            }
+          ],
+          "note": "Explain why later kernels cannot start growing again."
+        }
+      ]
+    }
+  ]
+}

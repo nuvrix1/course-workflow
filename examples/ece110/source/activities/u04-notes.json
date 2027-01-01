@@ -1,0 +1,46 @@
+{
+  "title": "Loop equations and meters",
+  "model": 4,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "A signed walk",
+      "body": [
+        "For any closed path, \\(\\sum \\Delta V=0\\). Add the marked voltage when crossing from \\(-\\) to \\(+\\) and subtract it going from \\(+\\) to \\(-\\). A resistor traversed with its current arrow contributes \\(-IR\\) to the sum of changes. A negative current means the physical direction opposes your arrow."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Voltage division",
+      "body": [
+        "When resistors carry the same current, their drops in that direction are proportional to resistance. \\(V_k=V_{\\rm total}R_k/\\sum R_j\\). Identify the voltage across the entire series group first. A tapped midpoint may introduce a branch, so check the shared current again."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Current division",
+      "body": [
+        "Parallel resistors with common voltage \\(V\\) draw \\(I_k=V/R_k=I_{\\rm total}R_{\\rm eq}/R_k\\). For two paths, \\(I_1=I_{\\rm total}R_2/(R_1+R_2)\\). The lower resistance takes the larger current."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Meters",
+      "body": [
+        "A voltmeter reads \\(V_{\\rm red}-V_{\\rm black}\\) and connects in parallel. An ideal voltmeter draws zero current. A real one adds its input resistance in parallel. An ammeter connects in series and ideally drops zero volts. A shunt inside the instrument bypasses part of the current around the sensing element. Never place a current meter directly across a voltage supply."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Working backward from a reading",
+      "body": [
+        "Mark exactly the measured nodes. Work from that voltage to a branch current or a series group drop. At each junction use current balance, and around each loop check the signed drops. An ideal voltage source can fix a voltage even if its current changes when a new load is connected."
+      ]
+    }
+  ]
+}

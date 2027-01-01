@@ -1,0 +1,81 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.375
+Take two perpendicular unit vectors
+in a three dimensional space.
+
+00:00:05.375 --> 00:00:10.094
+If we know the components
+of v along these directions,
+
+00:00:10.094 --> 00:00:18.752
+do we necessarily know its length?
+
+00:00:18.872 --> 00:00:21.606
+A perpendicular third component could
+
+00:00:21.606 --> 00:00:24.256
+be hidden. To detect it,
+
+00:00:24.256 --> 00:00:26.630
+form the vector p from our
+
+00:00:26.630 --> 00:00:30.126
+measured coefficients.
+Such pairwise orthogonal
+
+00:00:30.126 --> 00:00:33.356
+unit vectors form an orthonormal list.
+
+00:00:35.300 --> 00:00:38.289
+Compute the inner product of p with
+
+00:00:38.289 --> 00:00:41.650
+the first vector. Only the first term
+
+00:00:41.650 --> 00:00:46.854
+survives. The same argument recovers
+our second measured coefficient.
+
+00:00:49.139 --> 00:00:52.499
+So the residual v
+minus p is orthogonal
+
+00:00:52.499 --> 00:00:56.749
+to each listed vector and
+therefore to p itself.
+
+00:00:56.749 --> 00:00:59.951
+Pythagoras separates
+the measured part from
+
+00:00:59.951 --> 00:01:01.629
+the missing part.
+
+00:01:03.573 --> 00:01:05.947
+The squared length of p is
+
+00:01:05.947 --> 00:01:10.665
+the sum of the squared moduli
+of the two coefficients.
+
+00:01:10.665 --> 00:01:13.575
+Which condition makes these two terms
+
+00:01:13.575 --> 00:01:21.863
+account for the entire length?
+
+00:01:21.983 --> 00:01:26.184
+Only a zero residual.
+In that case the original
+
+00:01:26.184 --> 00:01:28.949
+vector equals the measured part.
+
+00:01:28.949 --> 00:01:31.714
+For any longer orthonormal list,
+
+00:01:31.714 --> 00:01:36.204
+the same cancellation works
+one coordinate at a time.
+

@@ -1,0 +1,54 @@
+{
+  "title": "Two measurements of a charging port",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Two measurements of a charging port",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A linear source reads 7 V when delivering 2 mA and 4 V when delivering 5 mA. Model it with an ideal voltage and a positive series resistance. Find both model parameters, then find the signed power absorbed at the port when 3 mA enters the positive terminal.",
+          "fields": [
+            {
+              "id": "open",
+              "type": "number",
+              "label": "Open voltage",
+              "unit": "V",
+              "feedback": "Extend the line back to zero outgoing current.",
+              "abs": 1e-06,
+              "key": 9
+            },
+            {
+              "id": "series",
+              "type": "number",
+              "label": "Series resistance",
+              "unit": "kΩ",
+              "feedback": "The slope of voltage against outgoing current is negative. Use its magnitude.",
+              "abs": 1e-06,
+              "key": 1
+            },
+            {
+              "id": "port",
+              "type": "number",
+              "label": "Absorbed power",
+              "unit": "mW",
+              "feedback": "Charging reverses the direction of current. Check which side of the open voltage the terminal reaches.",
+              "abs": 1e-06,
+              "key": 36
+            }
+          ],
+          "solution": "Voltage falls by 3 V over a 3 mA rise in outgoing current. The series resistance is 1 kΩ, and E = 7 + 1 × 2 = 9 V. With −3 mA outgoing, V = 9 + 3 = 12 V. The port absorbs 12 × 3 = 36 mW.",
+          "hint": "Write V = E − RI with outgoing current positive. Subtract the two measured equations.",
+          "review": [
+            {
+              "target": "u06-lesson/model/rule",
+              "label": "Terminal voltage and power direction"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

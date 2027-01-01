@@ -129,7 +129,8 @@ article { font-size:14px; line-height:20px }
   max-width:max(240px, (100svh / var(--zoom) - 214px)*4/3) }
 .player:fullscreen { display:flex; align-items:stretch; flex-direction:column; justify-content:center;
   max-width:none; width:100%; height:100%; background:#111 }
-.screen { background:linear-gradient(white 84%, #80c8ff); position:relative; aspect-ratio:4/3;
+.screen, .board.thumb { background:linear-gradient(white 66.67%, #80c8ff) }
+.screen { position:relative; aspect-ratio:4/3;
   margin-inline:auto; cursor:pointer; width:100%; overflow:hidden; container-type:inline-size }
 .player:fullscreen .screen { width:min(100%,(100svh - 40px)*4/3); flex:none }
 .board { display:block; width:100%; height:auto; font-family:Arial,sans-serif }

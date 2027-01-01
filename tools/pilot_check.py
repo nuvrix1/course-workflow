@@ -37,6 +37,36 @@ def prediction(page, question, answer):
     pw(caption).to_have_text(question)
 
 
+def engineering_player(page):
+    """Check touch speed and the usable fullscreen height after course zoom."""
+    film = page.locator("article:visible .film")
+    speed = film.locator(".speed")
+    for value in ("1.25", "1.5", "1.75", "2", "0.5", "0.75", "1"):
+        speed.dispatch_event("pointerdown", {"pointerType": "touch"})
+        speed.dispatch_event("click", {"detail": 1})
+        pw(speed).to_have_text(value + "x")
+        pw(speed).to_have_attribute("aria-expanded", "false")
+    if not page.evaluate("document.fullscreenEnabled"):
+        return
+    size = page.viewport_size
+    page.set_viewport_size({"width": 844, "height": 390})
+    for _ in range(5):
+        page.keyboard.press("Control+=")
+    full = film.locator(".full")
+    full.click()
+    pw(full).to_have_attribute("aria-label", "Exit fullscreen")
+    expect(film.evaluate("""f => {
+        const box = s => f.querySelector(s).getBoundingClientRect();
+        const board = box('.screen'), controls = box('.controls');
+        return board.top >= -1 && board.bottom <= controls.top &&
+            controls.bottom <= innerHeight + 1;
+    }"""), "Zoom clipped the fullscreen player")
+    full.click()
+    pw(full).to_have_attribute("aria-label", "Enter fullscreen")
+    page.keyboard.press("Control+0")
+    page.set_viewport_size(size)
+
+
 def retry(page, part, wrong, correct, cue):
     follow(page.locator(".stages").get_by_role("link", name="Checkpoint", exact=True))
     form = page.locator(f"#part-{part}")
@@ -61,6 +91,7 @@ def retry(page, part, wrong, correct, cue):
 
 def circuits(page):
     follow(page.locator('a[href="pages/meter.html"]'))
+    engineering_player(page)
     prediction(page, "What voltage will it read?", "reading")
     # In SVG drawing order both polarity marks must follow the opaque source circle.
     for polarity, sign in (("positive", "+"), ("negative", "−")):

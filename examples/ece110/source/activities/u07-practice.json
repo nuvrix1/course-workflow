@@ -1,0 +1,54 @@
+{
+  "title": "A replacement supply",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A replacement supply",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A linear supply reads 15 V unloaded and 9 V with a 3 kΩ load. Determine its Thévenin resistance and Norton current. Predict the power delivered to a 4 kΩ load connected in place of the original.",
+          "fields": [
+            {
+              "id": "series",
+              "type": "number",
+              "label": "Thévenin resistance",
+              "unit": "kΩ",
+              "feedback": "Divide the internal voltage drop by the measured load current.",
+              "abs": 1e-06,
+              "key": 2
+            },
+            {
+              "id": "short",
+              "type": "number",
+              "label": "Norton current",
+              "unit": "mA",
+              "feedback": "Find the current the model gives at zero terminal voltage.",
+              "abs": 1e-06,
+              "key": 7.5
+            },
+            {
+              "id": "load",
+              "type": "number",
+              "label": "New load power",
+              "unit": "mW",
+              "feedback": "The current changes with the new load. Use only the external resistor for its power.",
+              "abs": 1e-06,
+              "key": 25
+            }
+          ],
+          "solution": "The original load takes 9/3 = 3 mA. The missing 6 V appears across 6/3 = 2 kΩ internally. Norton current is 15/2 = 7.5 mA. The new current is 15/(2 + 4) = 2.5 mA, giving 2.5² × 4 = 25 mW. Check with current division. The 4 kΩ path takes one third of 7.5 mA.",
+          "hint": "The original 3 kΩ load reveals one point on the source line. Use the unloaded reading as the other.",
+          "review": [
+            {
+              "target": "u07-lesson/model/rule",
+              "label": "Two models of one source"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

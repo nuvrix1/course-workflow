@@ -1,0 +1,47 @@
+{
+  "title": "Exceptional parameters of a symmetric map",
+  "solve": 8,
+  "slides": [
+    {
+      "id": "exception",
+      "title": "Exceptional parameters of a symmetric map",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "exception",
+          "prompt": "For real a define \\(T_a(x,y)=(ax+y,x+ay)\\) on the real plane. Find the smaller and larger values of a for which this map has no inverse. Prove both failures and give an inverse formula valid for every other a.",
+          "fields": [
+            {
+              "id": "low",
+              "label": "Smaller exceptional value",
+              "type": "number",
+              "key": -1,
+              "feedback": "Try the input with both coordinates one."
+            },
+            {
+              "id": "high",
+              "label": "Larger exceptional value",
+              "type": "number",
+              "key": 1,
+              "feedback": "Try an input whose coordinates sum to zero."
+            },
+            {
+              "id": "proof",
+              "label": "Proof and inverse",
+              "type": "written",
+              "rubric": "Exhibit a nonzero kernel vector at each exceptional value. Solve for both input coordinates otherwise, and check the inverse by substitution."
+            }
+          ],
+          "hint": "Multiply the first output by a and subtract the second. Examine the coefficient of x before dividing by it.",
+          "review": [
+            {
+              "target": "u05/columns/recover",
+              "label": "Eliminate a coordinate from the output equations"
+            }
+          ],
+          "solution": "At \\(a=-1\\), the vector \\((1,1)\\) maps to zero. At \\(a=1\\), the same holds for \\((1,-1)\\). Thus both maps fail injectivity. For output \\((u,v)\\) we must have \\((a^2-1)x=au-v\\) and \\((a^2-1)y=av-u\\). For every other a these identities uniquely give \\(x=(au-v)/(a^2-1)\\) and \\(y=(av-u)/(a^2-1)\\). Substitution gives \\(ax+y=u\\) and \\(x+ay=v\\) as the cross terms cancel. The formulas therefore define the inverse."
+        }
+      ]
+    }
+  ]
+}

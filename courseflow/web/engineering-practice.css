@@ -8,8 +8,12 @@
 .part-links a:focus-visible { position:relative; z-index:1 }
 .problem-base-question, .question, .question-prompt { line-height:1.45 }
 .problem-base-question { margin:11px 0 0 }
-.problem-base-question > p:has(math) { overflow-x:auto }
-.problem-base-question > p.math-fits:has(math) { overflow:visible }
+:is(.problem-base-question > p, .solution p, .answer p, .question-prompt, .hint > div, .diagnostic):has(math) {
+  overflow-x:auto
+}
+:is(.problem-base-question > p, .solution p, .answer p, .question-prompt, .hint > div, .diagnostic).math-fits {
+  overflow:visible
+}
 .problem-base-question p:last-child { margin-bottom:0 }
 .question { margin:0; padding:18px 0 0; border:0 }
 article:has(.part-links) .question { padding:20px 0 15px; border-bottom:1px dotted #bbb }

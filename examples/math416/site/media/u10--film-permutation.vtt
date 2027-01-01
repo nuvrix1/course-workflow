@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.738
+In a three by three determinant
+
+00:00:02.738 --> 00:00:05.630
+choose row two from column one,
+
+00:00:05.630 --> 00:00:08.102
+row three from column two,
+
+00:00:08.102 --> 00:00:10.946
+and row one from column three.
+
+00:00:10.946 --> 00:00:19.526
+Which sign accompanies this product?
+
+00:00:19.646 --> 00:00:22.734
+The chosen rows form a permutation.
+
+00:00:22.734 --> 00:00:25.205
+Moving the last entry to the
+
+00:00:25.205 --> 00:00:27.921
+front takes two adjacent swaps,
+
+00:00:27.921 --> 00:00:30.097
+so the sign is positive.
+
+00:00:32.236 --> 00:00:34.581
+Why do permutations appear?
+
+00:00:34.581 --> 00:00:36.456
+Expand each column into
+
+00:00:36.456 --> 00:00:38.430
+standard basis vectors.
+
+00:00:38.430 --> 00:00:41.388
+Multilinearity gives one term for each
+
+00:00:41.388 --> 00:00:44.405
+choice of a row in every column.
+
+00:00:46.446 --> 00:00:49.016
+If two chosen rows coincide,
+
+00:00:49.016 --> 00:00:53.431
+the determinant of the selected
+basis columns vanishes.
+
+00:00:53.431 --> 00:00:55.970
+The surviving choices are exactly
+
+00:00:55.970 --> 00:00:58.810
+those that use every row once.
+
+00:01:00.754 --> 00:01:04.456
+Reorder those basis
+columns to the identity.
+
+00:01:04.456 --> 00:01:07.544
+Each swap contributes a minus sign.
+
+00:01:07.544 --> 00:01:10.553
+Normalization supplies the final one.
+
+00:01:10.553 --> 00:01:13.314
+This gives the permutation formula.
+
+00:01:15.404 --> 00:01:17.376
+This argument also proves
+
+00:01:17.376 --> 00:01:20.306
+uniqueness.
+Any alternating multilinear
+
+00:01:20.306 --> 00:01:24.332
+function on the columns
+has the same expansion,
+
+00:01:24.332 --> 00:01:27.445
+scaled by its value on the identity.
+
+00:01:29.584 --> 00:01:32.202
+Transpose a matrix and a choice
+
+00:01:32.202 --> 00:01:35.464
+of one position per row and column is
+
+00:01:35.464 --> 00:01:37.955
+reflected across the diagonal.
+
+00:01:37.955 --> 00:01:41.654
+The row assignment becomes
+the inverse permutation.
+
+00:01:43.939 --> 00:01:45.668
+Undoing the swaps in
+
+00:01:45.668 --> 00:01:47.074
+reverse order has
+
+00:01:47.074 --> 00:01:50.240
+the same parity. So each term has
+
+00:01:50.240 --> 00:01:54.168
+a matching sign and
+product in the transpose.
+
+00:01:54.168 --> 00:01:58.511
+This explains the symmetry
+of row and column expansions.
+

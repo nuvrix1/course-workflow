@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.914
+The determinant of a one by one
+
+00:00:02.914 --> 00:00:05.435
+matrix is its single entry.
+
+00:00:05.435 --> 00:00:08.668
+For larger sizes a row
+expansion reduces
+
+00:00:08.668 --> 00:00:11.755
+each term to a smaller determinant.
+
+00:00:11.755 --> 00:00:14.644
+Start with the middle row here.
+
+00:00:16.588 --> 00:00:19.676
+Only the entry four can contribute.
+
+00:00:19.676 --> 00:00:23.116
+Its row is two and column is three.
+
+00:00:23.116 --> 00:00:25.636
+What sign goes with the minor
+
+00:00:25.636 --> 00:00:34.343
+after deleting that row and column?
+
+00:00:34.463 --> 00:00:38.177
+Two plus three is odd, so the sign is
+
+00:00:38.177 --> 00:00:41.039
+negative. The surviving minor uses
+
+00:00:41.039 --> 00:00:45.462
+the first and third rows
+and the first two columns.
+
+00:00:47.552 --> 00:00:49.007
+Its determinant is
+
+00:00:49.007 --> 00:00:53.744
+six minus ten. Multiplying by
+negative four gives positive
+
+00:00:53.744 --> 00:00:57.301
+sixteen. The sign
+comes from the original
+
+00:00:57.301 --> 00:01:00.112
+position, before removing anything.
+
+00:01:02.251 --> 00:01:03.463
+In general,
+
+00:01:03.463 --> 00:01:04.803
+fix a row.
+
+00:01:04.803 --> 00:01:07.665
+Sum each entry times the determinant
+
+00:01:07.665 --> 00:01:10.703
+after deleting its row and column,
+
+00:01:10.703 --> 00:01:13.321
+with a plus sign precisely when
+
+00:01:13.321 --> 00:01:16.210
+the two indices have even sum.
+
+00:01:18.105 --> 00:01:20.919
+To prove properties by induction,
+
+00:01:20.919 --> 00:01:24.407
+follow one column at a time. If that
+
+00:01:24.407 --> 00:01:26.137
+column is deleted,
+
+00:01:26.137 --> 00:01:29.274
+its entry appears outside the minor.
+
+00:01:29.274 --> 00:01:32.699
+Otherwise a shortened
+column remains inside.
+
+00:01:34.740 --> 00:01:39.976
+For equal columns compare the two
+terms deleting one of them.
+
+00:01:39.976 --> 00:01:44.099
+Those smaller matrices
+can differ by swaps. Count
+
+00:01:44.099 --> 00:01:48.090
+the intervening columns
+before combining the signs.
+
+00:01:50.082 --> 00:01:52.798
+For an upper triangular matrix,
+
+00:01:52.798 --> 00:01:55.271
+expand along the last row.
+
+00:01:55.271 --> 00:01:58.181
+Only the diagonal term can contribute
+
+00:01:58.181 --> 00:02:02.967
+and the smaller matrix is
+triangular again. Induction gives
+
+00:02:02.967 --> 00:02:04.693
+the diagonal product.
+

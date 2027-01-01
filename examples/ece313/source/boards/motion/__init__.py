@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from board import figure, label_mask
+from board import backdrop, figure, label_mask
 from equations import expression, layout, place, box, MATCH, MID
 
 FPS=20
@@ -387,7 +387,7 @@ class Stage:
         if not self.start<=at<self.end:raise ValueError(f"{self.name} outside passage at {at}")
         if at<self.turn:
             return self.prev.render(self.prev.end-1)
-        img=Image.new("RGB",(960,720),"white")
+        img=backdrop().copy()
         if diagram is None:
             progress=self.draws[max(j for j in self.draws if j<=at)]
             diagram=figure(self.unit,self.film,self.cue,progress,[])

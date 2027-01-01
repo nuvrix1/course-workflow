@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.052
+Suppose a self-adjoint operator
+has eigenvalues nine and zero.
+
+00:00:05.052 --> 00:00:09.966
+Can it be positive even if
+an entire direction disappears?
+
+00:00:09.966 --> 00:00:19.064
+This guide uses
+the nonnegative convention.
+
+00:00:19.184 --> 00:00:22.484
+In an orthonormal
+eigenbasis every coordinate
+
+00:00:22.484 --> 00:00:25.315
+contributes its
+squared magnitude times
+
+00:00:25.315 --> 00:00:28.890
+the corresponding eigenvalue.
+Here that gives
+
+00:00:28.890 --> 00:00:33.430
+nine times the first squared
+magnitude, always nonnegative.
+
+00:00:35.715 --> 00:00:40.226
+In general a self-adjoint
+operator is positive exactly when
+
+00:00:40.226 --> 00:00:42.815
+every eigenvalue is nonnegative.
+
+00:00:42.815 --> 00:00:45.970
+Testing an eigenvector
+proves necessity,
+
+00:00:45.970 --> 00:00:50.107
+and summing the coordinate
+contributions proves sufficiency.
+
+00:00:52.393 --> 00:00:56.338
+Keep the same eigenvectors
+and take the nonnegative
+
+00:00:56.338 --> 00:00:59.054
+square root of each eigenvalue.
+
+00:00:59.054 --> 00:01:01.691
+This constructs a positive operator
+
+00:01:01.691 --> 00:01:04.725
+whose square is the original operator.
+
+00:01:06.864 --> 00:01:09.805
+Why is the positive root unique?
+
+00:01:09.805 --> 00:01:12.912
+Diagonalize any
+proposed positive root.
+
+00:01:12.912 --> 00:01:15.158
+Each of its eigenvectors is
+
+00:01:15.158 --> 00:01:17.776
+an eigenvector of the square,
+
+00:01:17.776 --> 00:01:21.749
+and nonnegativity fixes
+the root on each eigenspace.
+
+00:01:23.985 --> 00:01:28.655
+Negative three would square
+to nine as well. It gives
+
+00:01:28.655 --> 00:01:31.743
+another square root in the example,
+
+00:01:31.743 --> 00:01:35.393
+but its negative eigenvalue
+rules out positivity.
+
+00:01:37.629 --> 00:01:42.590
+Another way to certify positivity
+is to factor an operator as
+
+00:01:42.590 --> 00:01:44.917
+an adjoint times a map.
+
+00:01:44.917 --> 00:01:49.184
+The product is self-adjoint
+and its quadratic value is
+
+00:01:49.184 --> 00:01:50.764
+a squared length.
+
+00:01:52.805 --> 00:01:56.185
+For example, take
+a self-adjoint operator
+
+00:01:56.185 --> 00:01:59.321
+and subtract two times the identity.
+
+00:01:59.321 --> 00:02:01.714
+Its square is positive because
+
+00:02:01.714 --> 00:02:04.797
+the shifted operator
+is still self-adjoint.
+

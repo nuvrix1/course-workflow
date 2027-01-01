@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.888
+So far we've found one
+conducting network for each row.
+
+00:00:04.888 --> 00:00:07.749
+Suppose someone wires both the upper
+
+00:00:07.749 --> 00:00:10.319
+and lower pairs in parallel.
+
+00:00:10.319 --> 00:00:12.769
+Test A low and B high.
+
+00:00:14.812 --> 00:00:19.804
+The upper branch at A connects
+the output to the supply.
+
+00:00:19.804 --> 00:00:23.860
+The lower branch at B
+connects it to ground.
+
+00:00:23.860 --> 00:00:33.534
+Can we give this row
+a definite logic value?
+
+00:00:33.654 --> 00:00:36.030
+No. The paths compete.
+
+00:00:36.030 --> 00:00:38.618
+Real devices pass current directly
+
+00:00:38.618 --> 00:00:41.559
+from the supply to ground. Their
+
+00:00:41.559 --> 00:00:44.245
+resistances determine the voltage,
+
+00:00:44.245 --> 00:00:48.443
+and the ideal switch model
+gives no valid output.
+
+00:00:50.584 --> 00:00:53.349
+Try the opposite wiring mistake.
+
+00:00:53.349 --> 00:00:56.064
+Put both upper switches in series
+
+00:00:56.064 --> 00:00:59.103
+and both lower switches in series.
+
+00:00:59.103 --> 00:01:09.004
+Keep A low and B high.
+Which path survives?
+
+00:01:09.124 --> 00:01:12.389
+Neither. B breaks the upper path.
+
+00:01:12.389 --> 00:01:16.494
+A breaks the lower path.
+The output floats.
+
+00:01:16.494 --> 00:01:19.306
+A charged output capacitor may hold
+
+00:01:19.306 --> 00:01:21.854
+an old value for a while.
+
+00:01:23.946 --> 00:01:28.294
+A floating output differs
+from a driven zero. Only
+
+00:01:28.294 --> 00:01:31.800
+a conducting lower
+path with no upper path
+
+00:01:31.800 --> 00:01:34.760
+guarantees zero. Check both networks
+
+00:01:34.760 --> 00:01:37.472
+before completing a truth table.
+

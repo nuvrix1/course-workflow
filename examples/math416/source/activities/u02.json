@@ -1,0 +1,5875 @@
+{
+  "title": "Fields and vector space axioms",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-field",
+      "title": "Division and the field axioms",
+      "scene": {
+        "alt": "Division and the field axioms.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "2x=1,\\qquad x\\in\\mathbb Z",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\tfrac12\\phantom{\\notin\\mathbb Z,\\qquad\\tfrac12\\in\\mathbb R}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\tfrac12\\notin\\mathbb Z\\phantom{,\\qquad\\tfrac12\\in\\mathbb R}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\tfrac12\\notin\\mathbb Z,\\qquad\\tfrac12\\in\\mathbb R",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+b=b+a\\phantom{,\\qquad (ab)c=a(bc)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+b=b+a,\\qquad (ab)c=a(bc)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+0=a\\phantom{,\\qquad a\\cdot1=a,\\qquad a+(-a)=0}",
+            "size": 42
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+0=a,\\qquad a\\cdot1=a\\phantom{,\\qquad a+(-a)=0}",
+            "size": 42
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a+0=a,\\qquad a\\cdot1=a,\\qquad a+(-a)=0",
+            "size": 42
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\ne0\\phantom{\\Rightarrow\\exists\\,b:\\ ab=1}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\ne0\\Rightarrow\\exists\\,b:\\ ab=1",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0\\phantom{=a(0+0)=a\\cdot0+a\\cdot0}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0=a(0+0)\\phantom{=a\\cdot0+a\\cdot0}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0=a(0+0)=a\\cdot0+a\\cdot0",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0\\phantom{=0\\ne1}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0=0\\phantom{\\ne1}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\cdot0=0\\ne1",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2\\in\\mathbb Z\\phantom{,\\quad 2^{-1}\\notin\\mathbb Z}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2\\in\\mathbb Z,\\quad 2^{-1}\\notin\\mathbb Z",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Division and the field axioms",
+          "say": "Last time we divided by a nonzero pivot. Today we'll ask what makes that step legal. That question leads us to a field, the system of scalars we need for a vector space. Suppose we agree to use integers only. What becomes of a row that says twice x equals one?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The real solution is one half. No integer works. Dividing by two takes us outside the integers. Our elimination procedure depends on what counts as a scalar.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "A field supplies two operations, addition and multiplication. Both stay in the field. Each is commutative and associative, so order and grouping can change within either operation.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "There are distinct identities zero and one. Adding zero fixes every element. Multiplying by one does the same. Each element has an additive inverse.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Every nonzero element has a multiplicative inverse. This is the guarantee we need to scale a nonzero pivot to one, including when the pivot is negative.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Distributivity connects the operations. To see why zero is excluded from division, expand a times zero plus zero, with the sum grouped first.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Add the additive inverse of a times zero to each side. The result says a times zero is zero. No multiplier can turn it into one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The rationals and the reals are fields. The integers are closed under addition and multiplication, yet the first equation showed exactly which field requirement fails.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -324
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-field",
+      "kind": "problem",
+      "title": "A set of rational scalars",
+      "parts": [
+        {
+          "id": "extra-answer-predict-field",
+          "prompt": "Consider \\(S=\\{m/2^n:m\\in\\mathbb Z,\\ n\\ge0\\text{ an integer}\\}\\) with the usual arithmetic. Which field requirement fails?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Closure under addition",
+                "b": "Existence of a multiplicative identity",
+                "c": "Existence of multiplicative inverses for all nonzero elements"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Does adding two such fractions require a denominator other than a power of two?",
+                "b": "Try \\(m=1,n=0\\)."
+              }
+            }
+          ],
+          "hint": "Check common denominators, then test the element \\(3\\).",
+          "solution": "The element \\(3\\) belongs to \\(S\\), but \\(1/3\\) does not. The equation \\(1/3=m/2^n\\) would force \\(2^n=3m\\), impossible since no power of two is divisible by three. Addition uses a common power of two as denominator, and \\(1=1/2^0\\).",
+          "review": [
+            {
+              "target": "u02/film-field/step-4",
+              "label": "Division and the field axioms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-finite",
+      "title": "Free parameters over a finite field",
+      "scene": {
+        "alt": "Free parameters over a finite field.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              180.79,
+              75.23
+            ],
+            "text": "+",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-2": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.05,
+            "at": [
+              145.37,
+              108.29
+            ],
+            "to": [
+              385.09,
+              108.29
+            ]
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.05,
+            "at": [
+              220.94,
+              43.34
+            ],
+            "to": [
+              220.94,
+              238.19
+            ]
+          },
+          "art-1-4": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              261.09,
+              75.23
+            ],
+            "text": "0",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              180.79,
+              140.18
+            ],
+            "text": "0",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              261.09,
+              140.18
+            ],
+            "text": "0",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              261.09,
+              205.13
+            ],
+            "text": "1",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              341.39,
+              75.23
+            ],
+            "text": "1",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              180.79,
+              205.13
+            ],
+            "text": "1",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              341.39,
+              140.18
+            ],
+            "text": "1",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              341.39,
+              205.13
+            ],
+            "text": "?",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-2-11": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              341.39,
+              205.13
+            ],
+            "text": "0",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              598.83,
+              75.23
+            ],
+            "text": "×",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.05,
+            "at": [
+              563.4,
+              108.29
+            ],
+            "to": [
+              803.13,
+              108.29
+            ]
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.05,
+            "at": [
+              638.98,
+              43.34
+            ],
+            "to": [
+              638.98,
+              238.19
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              679.13,
+              75.23
+            ],
+            "text": "0",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              598.83,
+              140.18
+            ],
+            "text": "0",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              679.13,
+              140.18
+            ],
+            "text": "0",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              679.13,
+              205.13
+            ],
+            "text": "0",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              759.43,
+              75.23
+            ],
+            "text": "1",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-20": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              598.83,
+              205.13
+            ],
+            "text": "1",
+            "size": 27.21,
+            "anchor": "middle"
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              759.43,
+              140.18
+            ],
+            "text": "0",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              759.43,
+              205.13
+            ],
+            "text": "1",
+            "size": 29.48,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\mathbb F_2=\\{0\\phantom{,1\\},\\quad 1+1=\\;?}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\mathbb F_2=\\{0,1\\},\\quad 1+1=\\;?",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "1+1\\phantom{=0,\\quad1\\cdot1=1}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "1+1=0\\phantom{,\\quad1\\cdot1=1}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "1+1=0,\\quad1\\cdot1=1",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(a+2k)b\\phantom{=ab+2kb}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(a+2k)b=ab+2kb",
+            "size": 46
+          },
+          "art-4-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.83,
+            "at": [
+              194.96,
+              202.76
+            ],
+            "to": [
+              465.63,
+              202.76
+            ]
+          },
+          "art-4-2": {
+            "type": "area",
+            "points": [
+              [
+                474.84,
+                202.76
+              ],
+              [
+                460.67,
+                207.58
+              ],
+              [
+                460.67,
+                197.95
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-4-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.83,
+            "at": [
+              241.02,
+              250.0
+            ],
+            "to": [
+              241.02,
+              30.12
+            ]
+          },
+          "art-4-4": {
+            "type": "area",
+            "points": [
+              [
+                241.02,
+                20.91
+              ],
+              [
+                245.84,
+                35.08
+              ],
+              [
+                236.2,
+                35.08
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-4-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              493.73,
+              202.76
+            ],
+            "text": "x",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "art-4-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              177.25,
+              32.71
+            ],
+            "text": "y",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "art-4-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              219.76,
+              227.56
+            ],
+            "text": "0",
+            "size": 22.67,
+            "anchor": "middle"
+          },
+          "art-4-8": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              378.0,
+              231.11
+            ],
+            "text": "1",
+            "size": 22.67,
+            "anchor": "middle"
+          },
+          "art-4-9": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              215.04,
+              65.78
+            ],
+            "text": "1",
+            "size": 22.67,
+            "anchor": "middle"
+          },
+          "art-4-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              713.38,
+              94.12
+            ],
+            "text": "x + y = 1",
+            "size": 32.88,
+            "anchor": "middle"
+          },
+          "art-4-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              713.38,
+              186.23
+            ],
+            "text": "Binary field",
+            "size": 28.34,
+            "anchor": "middle"
+          },
+          "art-4-12": {
+            "type": "circle",
+            "at": [
+              241.02,
+              202.76
+            ],
+            "r": 5.9,
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-4-13": {
+            "type": "circle",
+            "at": [
+              241.02,
+              65.78
+            ],
+            "r": 5.9,
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-4-14": {
+            "type": "circle",
+            "at": [
+              378.0,
+              202.76
+            ],
+            "r": 5.9,
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-5-13": {
+            "type": "circle",
+            "at": [
+              241.02,
+              65.78
+            ],
+            "r": 9.45,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-5-14": {
+            "type": "circle",
+            "at": [
+              378.0,
+              202.76
+            ],
+            "r": 9.45,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-4-15": {
+            "type": "circle",
+            "at": [
+              378.0,
+              65.78
+            ],
+            "r": 5.9,
+            "color": "none",
+            "fill": "#171717"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=1\\phantom{,\\quad x,y\\in\\mathbb F_2}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=1,\\quad x,y\\in\\mathbb F_2",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)\\phantom{\\in\\{(1,0),(0,1)\\}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)\\in\\{(1,0),(0,1)\\}",
+            "size": 46
+          },
+          "art-6-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              713.38,
+              186.23
+            ],
+            "text": "Real field",
+            "size": 28.34,
+            "anchor": "middle"
+          },
+          "art-6-12": {
+            "type": "line",
+            "color": "#007141",
+            "width": 4.06,
+            "at": [
+              212.68,
+              37.44
+            ],
+            "to": [
+              408.71,
+              233.47
+            ]
+          },
+          "art-6-13": {
+            "type": "circle",
+            "at": [
+              378.0,
+              202.76
+            ],
+            "r": 8.27,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(x\\phantom{,y)=(1-t,t),\\qquad t\\in\\mathbb R}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(x,y)=(1-t,t),\\qquad t\\in\\mathbb R",
+            "size": 46
+          },
+          "art-7-1": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              189.06,
+              140.18
+            ],
+            "text": "(s, t)",
+            "size": 32.88,
+            "anchor": "middle"
+          },
+          "art-7-2": {
+            "type": "circle",
+            "at": [
+              363.83,
+              140.18
+            ],
+            "r": 53.14,
+            "color": "none",
+            "fill": "#c5d3dc"
+          },
+          "art-7-3": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              363.83,
+              140.18
+            ],
+            "text": "(0, 0)",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "art-7-4": {
+            "type": "circle",
+            "at": [
+              497.27,
+              140.18
+            ],
+            "r": 53.14,
+            "color": "none",
+            "fill": "#c5d3dc"
+          },
+          "art-7-5": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              497.27,
+              140.18
+            ],
+            "text": "(0, 1)",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "art-7-6": {
+            "type": "circle",
+            "at": [
+              630.71,
+              140.18
+            ],
+            "r": 53.14,
+            "color": "none",
+            "fill": "#c5d3dc"
+          },
+          "art-7-7": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              630.71,
+              140.18
+            ],
+            "text": "(1, 0)",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "art-7-8": {
+            "type": "circle",
+            "at": [
+              764.16,
+              140.18
+            ],
+            "r": 53.14,
+            "color": "none",
+            "fill": "#c5d3dc"
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              764.16,
+              140.18
+            ],
+            "text": "(1, 1)",
+            "size": 24.94,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "s,t\\in\\mathbb F_2\\phantom{:\\quad 2^2=4\\ \\text{choices}}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "s,t\\in\\mathbb F_2:\\quad 2^2\\phantom{=4\\ \\text{choices}}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "s,t\\in\\mathbb F_2:\\quad 2^2=4\\ \\text{choices}",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Free parameters over a finite field",
+          "say": "Take a field with just zero and one. Add and multiply ordinary integers, then keep only the remainder on division by two. What is one plus one?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 22,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "It is zero. One is its own additive inverse and its own multiplicative inverse. Zero is its own additive inverse. The two identities are still distinct.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-11",
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-11"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 2,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Replacing any integer by another of the same parity leaves the parity of sums and products unchanged. That lets the associative, commutative and distributive laws pass to remainders.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Return to a familiar equation, x plus y equals one. Take y as the free variable. Over this field, how many distinct solutions can there be?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-1",
+                "art-4-2",
+                "art-4-3",
+                "art-4-4",
+                "art-4-5",
+                "art-4-6",
+                "art-4-7",
+                "art-4-8",
+                "art-4-9",
+                "art-4-10",
+                "art-4-11",
+                "art-4-12",
+                "art-4-13",
+                "art-4-14",
+                "art-4-15"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-4",
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-8",
+                "art-1-9",
+                "art-1-10",
+                "art-2-11",
+                "art-1-12",
+                "art-1-15",
+                "art-1-16",
+                "art-1-17",
+                "art-1-18",
+                "art-1-19",
+                "art-1-20",
+                "art-1-21",
+                "art-1-22"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-2",
+                "art-1-3",
+                "art-1-13",
+                "art-1-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Just two. If y is zero, x must be one. If y is one, x must be zero. We have exhausted all values of the parameter.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-13",
+                "art-5-14",
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-13",
+                "art-4-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 2,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Keep the equation but switch to the real field. The same free coordinate can now take infinitely many values. Each gives a distinct pair because we can read that coordinate back.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-11",
+                "art-6-12"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-6-13"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-6-13": [
+                  -136.98,
+                  -136.98
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-11"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-12",
+                "art-5-13",
+                "art-5-14",
+                "art-4-15"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Separate the pivot argument from the counting argument. A consistent system with two free coordinates over the two element field has two times two choices, giving four solutions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-6",
+                "art-7-7",
+                "art-7-8",
+                "art-7-9"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-5",
+                "art-4-6",
+                "art-4-7",
+                "art-4-8",
+                "art-4-9",
+                "art-4-10",
+                "art-6-11"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-1",
+                "art-4-2",
+                "art-4-3",
+                "art-4-4",
+                "art-6-12",
+                "art-6-13"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-finite",
+      "kind": "problem",
+      "title": "Three binary parameters",
+      "parts": [
+        {
+          "id": "extra-answer-predict-finite",
+          "prompt": "A consistent reduced system over \\(\\mathbb F_2\\) has five variable columns and two pivots. How many solutions are there?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(3\\)",
+                "b": "\\(6\\)",
+                "c": "\\(8\\)",
+                "d": "Infinitely many"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Are you counting parameters or parameter assignments?",
+                "b": "List the pairs of binary values first. How many triples extend each pair?",
+                "d": "Which field supplies the possible values of each parameter?"
+              }
+            }
+          ],
+          "hint": "How many choices are there for each free coordinate? Are they independent choices?",
+          "solution": "There are three free coordinates and two choices per coordinate. Every one of the \\(2^3=8\\) triples determines a distinct solution because those three entries remain recoverable.",
+          "review": [
+            {
+              "target": "u02/film-finite/step-4",
+              "label": "Free parameters over a finite field"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-complex",
+      "title": "Multiplication in the complex plane",
+      "scene": {
+        "alt": "Multiplication in the complex plane.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.64,
+            "at": [
+              152.11,
+              142.92
+            ],
+            "to": [
+              497.37,
+              142.92
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                506.65,
+                142.92
+              ],
+              [
+                492.37,
+                147.78
+              ],
+              [
+                492.37,
+                138.07
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.64,
+            "at": [
+              329.38,
+              250.0
+            ],
+            "to": [
+              329.38,
+              41.56
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                329.38,
+                32.28
+              ],
+              [
+                334.23,
+                46.55
+              ],
+              [
+                324.52,
+                46.55
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              536.39,
+              142.92
+            ],
+            "text": "Re",
+            "size": 23.99,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              297.26,
+              32.28
+            ],
+            "text": "Im",
+            "size": 23.99,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              315.1,
+              177.43
+            ],
+            "text": "0",
+            "size": 19.42,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.12,
+            "at": [
+              329.38,
+              142.92
+            ],
+            "to": [
+              412.66,
+              101.28
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              713.67,
+              56.07
+            ],
+            "text": "z = 2 + i",
+            "size": 28.55,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "z=2+i\\phantom{,\\qquad i^2=-1}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "z=2+i,\\qquad i^2=-1",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "i(2+i)=\\;?",
+            "size": 46
+          },
+          "art-3-10": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.12,
+            "at": [
+              329.38,
+              142.92
+            ],
+            "to": [
+              287.74,
+              59.64
+            ]
+          },
+          "art-3-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              713.67,
+              127.46
+            ],
+            "text": "iz = −1 + 2i",
+            "size": 28.55,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "i(2+i)\\phantom{=-1+2i}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "i(2+i)=-1+2i",
+            "size": 46
+          },
+          "art-4-12": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 5.12,
+            "at": [
+              329.38,
+              142.92
+            ],
+            "to": [
+              246.1,
+              184.56
+            ]
+          },
+          "art-4-13": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              713.67,
+              198.84
+            ],
+            "text": "−z = −2 − i",
+            "size": 28.55,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "i(a+bi)\\phantom{=-b+ai}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "i(a+bi)=-b+ai",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(c+di)z\\phantom{=cz+d(iz)}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(c+\\phantom{di)z=cz+d(iz)}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(c+di)z=cz+d(iz)",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(a+bi)(c+di)\\phantom{=(ac-bd)+(ad+bc)i}",
+            "size": 41
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(a+\\phantom{bi)(c+di)=(ac-bd)+(ad+bc)i}",
+            "size": 41
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(a+bi)(c+di)=(ac-bd)+(ad+bc)i",
+            "size": 41
+          },
+          "art-7-12": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.09,
+            "at": [
+              412.66,
+              101.28
+            ],
+            "to": [
+              371.02,
+              18.0
+            ]
+          },
+          "art-7-13": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 5.12,
+            "at": [
+              329.38,
+              142.92
+            ],
+            "to": [
+              371.02,
+              18.0
+            ]
+          },
+          "art-7-14": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              713.67,
+              198.84
+            ],
+            "text": "z + iz = 1 + 3i",
+            "size": 28.55,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2+i)(1+i)\\phantom{=(2+i)+(-1+2i)=1+3i}",
+            "size": 40
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2+\\phantom{i)(1+i)=(2+i)+(-1+2i)=1+3i}",
+            "size": 40
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2+i)(1+i)=(2+i)+(-1+2i)\\phantom{=1+3i}",
+            "size": 40
+          },
+          "eq-7-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2+i)(1+i)=(2+i)+(-1+2i)=1+3i",
+            "size": 40
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "ac-bd=ca-db\\phantom{,\\quad ad+bc=cb+da}",
+            "size": 42
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "ac-bd=ca-db,\\quad ad+bc=cb+da",
+            "size": 42
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Multiplication in the complex plane",
+          "say": "In the real plane, the pair two comma one represents the complex number two plus i. We want multiplication by i twice to send every number to its negative.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 18,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Predict where two plus i lands after one multiplication by i. Which part becomes the new real part, and with what sign?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Distribute. Twice i contributes the imaginary coordinate two. The square of i contributes negative one to the real coordinate. The point turns a quarter turn counterclockwise.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-10",
+                "art-3-11"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Do it again. We get negative two minus i, the negative of the original number. In general multiplication by i turns a comma b into negative b comma a.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-12",
+                "art-4-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Complex addition simply adds the coordinates. To multiply by c plus d times i, combine c copies of the original with d copies of its quarter turn.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "The result has real part a c minus b d, and imaginary part a d plus b c. We can take this coordinate formula as the definition of multiplication.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "For example, multiply two plus i by one plus i. Add the original point to its quarter turn. We get one plus three i.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-12",
+                "art-7-13",
+                "art-7-14"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-13"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-12"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-7-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "To prove a product identity from the definition, compare the real and imaginary parts separately. Swapping factors leaves both coordinates unchanged by the real number laws.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-4": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-complex",
+      "kind": "problem",
+      "title": "A negative imaginary multiplier",
+      "parts": [
+        {
+          "id": "extra-answer-predict-complex",
+          "prompt": "What complex number is \\(-i(3-2i)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-2-3i\\)",
+                "b": "\\(2+3i\\)",
+                "c": "\\(2-3i\\)",
+                "d": "\\(-2+3i\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Did you apply the initial minus sign to both coordinates?",
+                "c": "What real contribution comes from \\((-i)(-2i)\\)?",
+                "d": "Check the product of \\(-i\\) and \\(3\\)."
+              }
+            }
+          ],
+          "hint": "Find \\(i(3-2i)\\), then negate the entire result.",
+          "solution": "\\(i(3-2i)=3i-2i^2=2+3i\\). Negating both parts gives \\(-2-3i\\), a clockwise quarter turn of \\((3,-2)\\).",
+          "review": [
+            {
+              "target": "u02/film-complex/step-3",
+              "label": "Multiplication in the complex plane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-conjugate",
+      "title": "Complex conjugation and division",
+      "scene": {
+        "alt": "Complex conjugation and division.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              137.81,
+              136.24
+            ],
+            "to": [
+              498.86,
+              136.24
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                507.83,
+                136.24
+              ],
+              [
+                494.04,
+                140.93
+              ],
+              [
+                494.04,
+                131.55
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              322.82,
+              250.0
+            ],
+            "to": [
+              322.82,
+              31.44
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                322.82,
+                22.48
+              ],
+              [
+                327.51,
+                36.26
+              ],
+              [
+                318.13,
+                36.26
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              538.85,
+              136.24
+            ],
+            "text": "Re",
+            "size": 23.17,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              290.64,
+              31.67
+            ],
+            "text": "Im",
+            "size": 23.17,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              307.88,
+              155.77
+            ],
+            "text": "0",
+            "size": 18.75,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.95,
+            "at": [
+              322.82,
+              136.24
+            ],
+            "to": [
+              395.21,
+              39.71
+            ]
+          },
+          "art-1-9": {
+            "type": "circle",
+            "at": [
+              395.21,
+              39.71
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              735.35,
+              67.29
+            ],
+            "text": "3 + 4i",
+            "size": 30.89,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\frac{1}{3+4i}",
+            "size": 46
+          },
+          "art-2-11": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              39.71
+            ],
+            "to": [
+              395.21,
+              46.61
+            ]
+          },
+          "art-2-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              53.5
+            ],
+            "to": [
+              395.21,
+              60.4
+            ]
+          },
+          "art-2-13": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              67.29
+            ],
+            "to": [
+              395.21,
+              74.19
+            ]
+          },
+          "art-2-14": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              81.08
+            ],
+            "to": [
+              395.21,
+              87.97
+            ]
+          },
+          "art-2-15": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              94.87
+            ],
+            "to": [
+              395.21,
+              101.76
+            ]
+          },
+          "art-2-16": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              108.66
+            ],
+            "to": [
+              395.21,
+              115.55
+            ]
+          },
+          "art-2-17": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              122.45
+            ],
+            "to": [
+              395.21,
+              129.34
+            ]
+          },
+          "art-2-18": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              136.24
+            ],
+            "to": [
+              395.21,
+              143.13
+            ]
+          },
+          "art-2-19": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              150.03
+            ],
+            "to": [
+              395.21,
+              156.92
+            ]
+          },
+          "art-2-20": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              163.82
+            ],
+            "to": [
+              395.21,
+              170.71
+            ]
+          },
+          "art-2-21": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              177.61
+            ],
+            "to": [
+              395.21,
+              184.5
+            ]
+          },
+          "art-2-22": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              191.4
+            ],
+            "to": [
+              395.21,
+              198.29
+            ]
+          },
+          "art-2-23": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              205.18
+            ],
+            "to": [
+              395.21,
+              212.08
+            ]
+          },
+          "art-2-24": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              395.21,
+              218.97
+            ],
+            "to": [
+              395.21,
+              225.87
+            ]
+          },
+          "art-2-25": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 3.95,
+            "at": [
+              322.82,
+              136.24
+            ],
+            "to": [
+              395.21,
+              232.76
+            ]
+          },
+          "art-2-26": {
+            "type": "circle",
+            "at": [
+              395.21,
+              39.71
+            ],
+            "r": 5.75,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-2-27": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              735.35,
+              206.33
+            ],
+            "text": "3 − 4i",
+            "size": 30.89,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)(3-4i)=\\;?",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)(3-4i)\\phantom{=9-16i^2=25}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)(3-4i)=9-16i^2\\phantom{=25}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)(3-4i)=9-16i^2=25",
+            "size": 46
+          },
+          "art-4-28": {
+            "type": "circle",
+            "at": [
+              325.71,
+              140.1
+            ],
+            "r": 3.45,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-4-29": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              735.35,
+              136.24
+            ],
+            "text": "(3 − 4i) / 25",
+            "size": 26.48,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)^{-1}\\phantom{=\\tfrac{3-4i}{25}}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(3+4i)^{-1}=\\tfrac{3-4i}{25}",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "z\\overline z\\phantom{=a^2+b^2\\quad(z=a+bi)}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "z\\overline z=a^2+\\phantom{b^2\\quad(z=a+bi)}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "z\\overline z=a^2+b^2\\quad(z=a+bi)",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "z\\ne0\\Rightarrow a^2+b^2>0",
+            "size": 46
+          },
+          "art-7-1": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              255.02,
+              58.1
+            ],
+            "text": "First pair",
+            "size": 25.37,
+            "anchor": "middle"
+          },
+          "art-7-2": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              255.02,
+              128.19
+            ],
+            "text": "1",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-3": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              255.02,
+              205.18
+            ],
+            "text": "0",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-4": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              476.8,
+              58.1
+            ],
+            "text": "Second pair",
+            "size": 25.37,
+            "anchor": "middle"
+          },
+          "art-7-5": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              476.8,
+              128.19
+            ],
+            "text": "c",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-6": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              476.8,
+              205.18
+            ],
+            "text": "d",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-7": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              714.67,
+              58.1
+            ],
+            "text": "Product",
+            "size": 25.37,
+            "anchor": "middle"
+          },
+          "art-7-8": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              714.67,
+              128.19
+            ],
+            "text": "c",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              714.67,
+              205.18
+            ],
+            "text": "0",
+            "size": 29.79,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              365.33,
+              128.19
+            ],
+            "text": "×",
+            "size": 28.68,
+            "anchor": "middle"
+          },
+          "art-7-11": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              596.31,
+              128.19
+            ],
+            "text": "=",
+            "size": 28.68,
+            "anchor": "middle"
+          },
+          "art-7-12": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              365.33,
+              205.18
+            ],
+            "text": "×",
+            "size": 28.68,
+            "anchor": "middle"
+          },
+          "art-7-13": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              596.31,
+              205.18
+            ],
+            "text": "=",
+            "size": 28.68,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(1,0)\\cdot(c,d)\\phantom{=(c,0)}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(1,0)\\cdot(c,d)=(c,0)",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(c,0)\\phantom{\\ne(1,1)}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(c,0)\\ne(1,1)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Complex conjugation and division",
+          "say": "How do we divide by three plus four i, using just real division? Look for a factor that will make the denominator real.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Reflect the point across the real axis. This gives its conjugate, three minus four i. Before multiplying, predict what will happen to the cross terms.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-11",
+                "art-2-12",
+                "art-2-13",
+                "art-2-14",
+                "art-2-15",
+                "art-2-16",
+                "art-2-17",
+                "art-2-18",
+                "art-2-19",
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "art-2-23",
+                "art-2-24",
+                "art-2-25",
+                "art-2-27"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-2-26"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-2-26": [
+                  0.0,
+                  193.05
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "The imaginary terms cancel. Subtracting sixteen times i squared adds sixteen. Nine plus sixteen is twenty five, so we have a nonzero real denominator.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Divide the conjugate by twenty five. Multiplying the result by the original number gives one. Notice that the conjugate alone would have given twenty five.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-28",
+                "art-4-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "In general the conjugate of a plus b times i is a minus b times i. Multiplying the two gives a squared plus b squared.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "This is positive whenever at least one real coordinate is nonzero. In particular, the argument still works when the real coordinate vanishes.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Prediction 7",
+          "say": "By contrast, consider pairs with coordinate by coordinate multiplication. Could one comma zero have an inverse if the multiplicative identity is one comma one?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-6",
+                "art-7-7",
+                "art-7-8",
+                "art-7-9",
+                "art-7-10",
+                "art-7-11",
+                "art-7-12",
+                "art-7-13"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-10",
+                "art-2-27",
+                "art-4-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-4",
+                "art-1-8",
+                "art-1-9",
+                "art-2-11",
+                "art-2-12",
+                "art-2-13",
+                "art-2-14",
+                "art-2-15",
+                "art-2-16",
+                "art-2-17",
+                "art-2-18",
+                "art-2-19",
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "art-2-23",
+                "art-2-24",
+                "art-2-25",
+                "art-2-26",
+                "art-4-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3",
+                "eq-6-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-8",
+          "label": "Result 8",
+          "say": "The second coordinate stays zero for every partner. A pair of real coordinates supports different multiplication laws, and this choice fails a field axiom.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-conjugate",
+      "kind": "problem",
+      "title": "The normalization in a reciprocal",
+      "parts": [
+        {
+          "id": "extra-answer-predict-conjugate",
+          "prompt": "Which expression is the multiplicative inverse of \\(1-2i\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1+2i\\)",
+                "b": "\\((1+2i)/5\\)",
+                "c": "\\((1-2i)/5\\)",
+                "d": "\\((1+2i)/3\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "The conjugate gives a real product. Does that product equal one?",
+                "c": "Which sign in the numerator makes the imaginary contributions cancel?",
+                "d": "Does the denominator come from the sum of absolute values or from multiplying the two factors?"
+              }
+            }
+          ],
+          "hint": "Multiply your candidate by \\(1-2i\\). What should the real and imaginary parts of the product be?",
+          "solution": "The product with \\(1+2i\\) is \\(1+4=5\\). Dividing the conjugate by five makes the product exactly one.",
+          "review": [
+            {
+              "target": "u02/film-conjugate/step-2",
+              "label": "Complex conjugation and division"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-roots",
+      "title": "Finding both complex square roots",
+      "scene": {
+        "alt": "Finding both complex square roots.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "(a+bi)^2=3-4i",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a^2-b^2=3\\phantom{,\\qquad 2ab=-4}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a^2-b^2=3,\\qquad 2ab=-4",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a^2-b^2)^2+4a^2b^2\\phantom{=9+16}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a^2-b^2)^2+4a^2b^2=9+16",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a^2+b^2)^2\\phantom{=25}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a^2+b^2)^2=25",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2+b^2\\phantom{=5,\\qquad a^2-b^2=3}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2+b^2=5\\phantom{,\\qquad a^2-b^2=3}",
+            "size": 50
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2+b^2=5,\\qquad a^2-b^2=3",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2\\phantom{=4,\\quad b^2=1,\\quad ab=-2}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2=4\\phantom{,\\quad b^2=1,\\quad ab=-2}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2=4,\\quad b^2\\phantom{=1,\\quad ab=-2}",
+            "size": 50
+          },
+          "eq-6-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2=4,\\quad b^2=1\\phantom{,\\quad ab=-2}",
+            "size": 50
+          },
+          "eq-6-5": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a^2=4,\\quad b^2=1,\\quad ab=-2",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "z\\phantom{=2-i\\quad\\text{or}\\quad z=-2+i}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "z=2-i\\phantom{\\quad\\text{or}\\quad z=-2+i}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "z=2-i\\quad\\text{or}\\quad z=-2+i",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(2+i)^2=3+4i\\phantom{\\ne3-4i}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(2+i)^2=3+4i\\ne3-4i",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Finding both complex square roots",
+          "say": "Find every complex number whose square is three minus four i. Write a possible root as a plus b times i, with a and b real.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Expand the square. The real part is a squared minus b squared, and the imaginary part is twice a b. Which sign combinations can survive?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Their product is negative two. They must have opposite signs, and neither is zero. To determine their sizes, square each coordinate equation and add.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 18,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "The middle terms combine into positive twice a squared b squared. We have the square of a squared plus b squared. Which square root of twenty five applies?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "The sum of real squares cannot be negative, so it equals five. Pair that sum with the original difference of three.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Add and subtract these equations. We get a squared equals four and b squared equals one. The original product selects the opposite sign pairs.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-4"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-6-4"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "The candidates are two minus i and negative two plus i. Squaring the first gives three minus four i. Negating it gives the same square.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-5": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Squaring our equations could have introduced extra candidates. Checking the original product ruled them out. Every root had to survive these steps, so our list is complete.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-5": [
+                  0,
+                  -324
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-vectors",
+      "title": "Scalars, vectors and two distributive laws",
+      "scene": {
+        "alt": "Scalars, vectors and two distributive laws.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "2u+(-3)v",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "V\\times V\\to V\\phantom{,\\qquad\\mathbb F\\times V\\to V}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "V\\times V\\to V,\\qquad\\mathbb F\\times V\\to V",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u+v=v+u\\phantom{,\\quad v+(-v)=\\mathbf0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "u+v=v+u,\\quad v+(-v)=\\mathbf0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "1v=v\\phantom{,\\qquad a(bv)=(ab)v}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "1v=v,\\qquad a(bv)\\phantom{=(ab)v}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "1v=v,\\qquad a(bv)=(ab)v",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a(u+v)=au+av\\phantom{,\\qquad(a+b)v=av+bv}",
+            "size": 40
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a(u+v)=au+av,\\qquad(a+b)v=av+bv",
+            "size": 40
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a\\star(x,y)\\phantom{=(ax,y)}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a\\star(x,y)=(ax,y)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "2\\star(1,1)\\ \\phantom{\\stackrel{?}{=}\\ 1\\star(1,1)+1\\star(1,1)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "2\\star(1,1)\\ \\stackrel{?}{=}\\ 1\\star(1,1)+1\\star(1,1)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(2,1)\\phantom{\\ne(2,2)}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(2,1)\\ne(2,2)",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Scalars, vectors and two distributive laws",
+          "say": "A vector can have two coordinates without supporting division. What operations actually let us form a linear combination? Look at twice one vector minus three times another.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "We need vector addition, taking two vectors to a vector. We also need scalar multiplication, taking a field element and a vector to another vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Vector addition must be commutative and associative. There must be a zero vector, and each vector must have an additive inverse. No multiplication of two vectors is required.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The scalar one acts as the identity. Consecutive scalings multiply their factors. Applying b and then a produces the same vector as scaling once by their product.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Distributivity appears twice. We can scale a sum of vectors, or apply a sum of scalars to a single vector. Which addition occurs inside each pair of parentheses?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The first adds vectors, the second adds scalars. Try replacing ordinary scaling on real pairs by a rule that scales only their first coordinate.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-3",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Prediction 7",
+          "say": "Apply two to one comma one using this rule. Compare the result with adding two ordinary copies of that vector. Do we still have both distributive laws?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-8",
+          "label": "Result 8",
+          "say": "The left side is two comma one. The right side is two comma two. Distribution over scalar addition fails, even though the scalar one still acts correctly.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-vectors",
+      "kind": "problem",
+      "title": "Testing scalar compatibility",
+      "parts": [
+        {
+          "id": "extra-answer-predict-vectors",
+          "prompt": "Keep ordinary vector addition on \\(\\mathbb R\\) and set \\(a\\star x=a^2x\\). Which identity fails?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1\\star x=x\\)",
+                "b": "\\(a\\star(b\\star x)=(ab)\\star x\\)",
+                "c": "\\((a+b)\\star x=a\\star x+b\\star x\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Compute \\(1^2\\) first.",
+                "b": "How does the square of a real product compare with the product of squares?"
+              }
+            }
+          ],
+          "hint": "Test \\(a=b=x=1\\). Evaluate each side using the definition of \\(\\star\\).",
+          "solution": "\\((1+1)\\star1=4\\) while \\(1\\star1+1\\star1=2\\). The others hold since \\(1^2=1\\) and \\(a^2b^2=(ab)^2\\).",
+          "review": [
+            {
+              "target": "u02/film-vectors/step-5",
+              "label": "Scalars, vectors and two distributive laws"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-functions",
+      "title": "Function spaces and bounded degree",
+      "scene": {
+        "alt": "Function spaces and bounded degree.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "f,g:S\\to\\mathbb R",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(f+g)(t)\\phantom{=f(t)+g(t),\\quad(af)(t)=af(t)}",
+            "size": 40
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(f+g)(t)=f(t)+g(t)\\phantom{,\\quad(af)(t)=af(t)}",
+            "size": 40
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "(f+g)(t)=f(t)+g(t),\\quad(af)(t)=af(t)",
+            "size": 40
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a(f(t)+g(t))\\phantom{=af(t)+ag(t)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a(f(t)+g(t))=af(t)+ag(t)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbf0(t)=0\\phantom{,\\quad(-f)(t)=-f(t)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbf0(t)=0,\\quad(-f)(t)=-f(t)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "p=x^2+1\\phantom{,\\qquad q=-x^2+x}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "p=x^2+1,\\qquad q=-x^2+x",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "p+q\\phantom{=x+1}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "p+q=x+1",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P_2(\\mathbb F)\\phantom{=\\{a+bx+cx^2:a,b,c\\in\\mathbb F\\}}",
+            "size": 48
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P_2(\\mathbb F)=\\{a+bx+cx^2:a,b,c\\in\\mathbb F\\}",
+            "size": 48
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x^2-x\\ne0\\text{ in }\\mathbb F_2[x]\\phantom{,\\quad t^2-t=0\\ (t\\in\\mathbb F_2)}",
+            "size": 41
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x^2-x\\ne0\\text{ in }\\mathbb F_2[x],\\quad t^2-t=0\\ (t\\in\\mathbb F_2)",
+            "size": 41
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Function spaces and bounded degree",
+          "say": "Take two temperature records, each a real number at every time in a common set. Can a whole record count as one vector?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Define addition point by point. At time t, the new record has value f of t plus g of t. Scaling changes every reading by the same factor.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "To verify a vector identity, evaluate both sides at an arbitrary time. For example, scaling a sum distributes because ordinary real multiplication distributes at that time.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 5,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The zero vector is the constant zero record. Negate each reading to produce an additive inverse. The other axioms follow from the corresponding field laws at every input.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Now treat polynomials as formal coefficient lists. Suppose we take only polynomials of degree exactly two. What happens if two leading terms cancel?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The sum is x plus one. It has degree one, so the proposed set fails closure under addition. Even the zero polynomial was missing.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Allow all polynomials of degree at most two, including zero. Add and scale each of the three coefficients. No higher degree term can appear.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The vector laws follow coordinate by coordinate. This description still works over a finite field, where different formal polynomials can give identical values on all field elements.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -162
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-inverse",
+      "title": "Cancellation and uniqueness of inverses",
+      "scene": {
+        "alt": "Cancellation and uniqueness of inverses.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "v+w=\\mathbf0,\\qquad v+u=\\mathbf0",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "w\\phantom{=w+\\mathbf0=w+(v+u)}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "w=w+\\mathbf0\\phantom{=w+(v+u)}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "w=w+\\mathbf0=w+(v+u)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "w=(w+v)+u\\phantom{=\\mathbf0+u=u}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "w=(w+v)+u=\\mathbf0+u\\phantom{=u}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "w=(w+v)+u=\\mathbf0+u=u",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v+w=v+u\\phantom{\\Rightarrow w=u}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v+w=v+u\\Rightarrow w=u",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a\\mathbf0\\phantom{=a(\\mathbf0+\\mathbf0)}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a\\mathbf0=a(\\mathbf0+\\mathbf0)",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a\\mathbf0=a\\mathbf0+a\\mathbf0\\phantom{\\Rightarrow a\\mathbf0=\\mathbf0}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a\\mathbf0=a\\mathbf0+a\\mathbf0\\Rightarrow a\\mathbf0\\phantom{=\\mathbf0}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a\\mathbf0=a\\mathbf0+a\\mathbf0\\Rightarrow a\\mathbf0=\\mathbf0",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\mathbf0\\quad\\text{and}\\quad 0v",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\text{Seek }w\\in V\\text{ with }v+w\\phantom{=\\mathbf0}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\text{Seek }w\\in V\\text{ with }v+w=\\mathbf0",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Cancellation and uniqueness of inverses",
+          "say": "Suppose two vectors each undo the same vector v under addition. Must they agree? We have no coordinates available. Which vector space laws settle this?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Start with w. Add the zero vector. Since v plus u is zero, we can put that sum in place of zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Regroup by associativity. By commutativity the first pair adds to zero. This leaves u, proving the additive inverse is unique.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "This also explains cancellation. When the same vector appears on both sides, add its inverse to both sides and regroup. That step presupposes the existence of an inverse.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Apply this to a familiar looking claim. Take any scalar a and multiply the zero vector by it. How can distributivity tell us the result?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-3",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Expand the right side. The same vector appears twice. Add its inverse to both sides and simplify. Scaling the zero vector gives the zero vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Keep the two zeros separate. Scaling a vector by the scalar zero uses the other distributive law. In either argument, check whether cancellation is available.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "If a problem removes the inverse axiom, cancellation needs justification. A proposed inverse should be an actual vector built from allowed operations. Add it back and check the sum.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -162
+                ],
+                "eq-7-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 28,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-inverse",
+      "kind": "problem",
+      "title": "A step that uses additive inverses",
+      "parts": [
+        {
+          "id": "extra-answer-predict-inverse",
+          "prompt": "Assume the vector space laws except for the existence of additive inverses. You have derived \\(u=u+u\\). Which step needs additional justification?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Writing \\(u+\\mathbf0=u+u\\)",
+                "b": "Cancelling \\(u\\) from both sides",
+                "c": "Replacing \\(u+u\\) by \\((1+1)u\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Is the additive identity still among the assumptions?",
+                "c": "Check which law combines the scalar coefficients."
+              }
+            }
+          ],
+          "hint": "Which operation would you perform to cancel \\(u\\)?",
+          "solution": "The ordinary cancellation proof adds an inverse of \\(u\\). Its existence is exactly what has been withdrawn. Adding zero uses the identity axiom, and combining two copies uses scalar distributivity and \\(1u=u\\).",
+          "review": [
+            {
+              "target": "u02/film-inverse/step-3",
+              "label": "Cancellation and uniqueness of inverses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "title": "Scalar multiplication modulo a prime",
+      "kind": "film",
+      "scene": {
+        "alt": "The columns list integer multipliers starting at zero. Two rows display the remainders of three times each multiplier modulo five and modulo six. The row for five uses only the first five columns.",
+        "start": [
+          "input",
+          "five",
+          "rule",
+          "a-0",
+          "a-1",
+          "a-2",
+          "a-3",
+          "a-4"
+        ],
+        "items": {
+          "input": {
+            "type": "text",
+            "at": [
+              172,
+              80
+            ],
+            "text": "Multiplier a",
+            "size": 32,
+            "color": "ink"
+          },
+          "five": {
+            "type": "text",
+            "at": [
+              172,
+              201
+            ],
+            "text": "3a mod 5",
+            "size": 34,
+            "color": "blue"
+          },
+          "six": {
+            "type": "text",
+            "at": [
+              172,
+              337
+            ],
+            "text": "3a mod 6",
+            "size": 34,
+            "color": "red"
+          },
+          "rule": {
+            "type": "line",
+            "at": [
+              58,
+              136
+            ],
+            "to": [
+              897,
+              136
+            ],
+            "color": "gray",
+            "width": 2
+          },
+          "a-0": {
+            "type": "math",
+            "at": [
+              346,
+              80
+            ],
+            "text": "0",
+            "size": 40,
+            "color": "ink"
+          },
+          "five-0": {
+            "type": "math",
+            "at": [
+              346,
+              201
+            ],
+            "text": "0",
+            "size": 42,
+            "color": "blue"
+          },
+          "six-0": {
+            "type": "math",
+            "at": [
+              346,
+              337
+            ],
+            "text": "0",
+            "size": 42,
+            "color": "red"
+          },
+          "a-1": {
+            "type": "math",
+            "at": [
+              447,
+              80
+            ],
+            "text": "1",
+            "size": 40,
+            "color": "ink"
+          },
+          "five-1": {
+            "type": "math",
+            "at": [
+              447,
+              201
+            ],
+            "text": "3",
+            "size": 42,
+            "color": "blue"
+          },
+          "six-1": {
+            "type": "math",
+            "at": [
+              447,
+              337
+            ],
+            "text": "3",
+            "size": 42,
+            "color": "red"
+          },
+          "a-2": {
+            "type": "math",
+            "at": [
+              548,
+              80
+            ],
+            "text": "2",
+            "size": 40,
+            "color": "ink"
+          },
+          "five-2": {
+            "type": "math",
+            "at": [
+              548,
+              201
+            ],
+            "text": "1",
+            "size": 42,
+            "color": "blue"
+          },
+          "six-2": {
+            "type": "math",
+            "at": [
+              548,
+              337
+            ],
+            "text": "0",
+            "size": 42,
+            "color": "red"
+          },
+          "a-3": {
+            "type": "math",
+            "at": [
+              649,
+              80
+            ],
+            "text": "3",
+            "size": 40,
+            "color": "ink"
+          },
+          "five-3": {
+            "type": "math",
+            "at": [
+              649,
+              201
+            ],
+            "text": "4",
+            "size": 42,
+            "color": "blue"
+          },
+          "six-3": {
+            "type": "math",
+            "at": [
+              649,
+              337
+            ],
+            "text": "3",
+            "size": 42,
+            "color": "red"
+          },
+          "a-4": {
+            "type": "math",
+            "at": [
+              750,
+              80
+            ],
+            "text": "4",
+            "size": 40,
+            "color": "ink"
+          },
+          "five-4": {
+            "type": "math",
+            "at": [
+              750,
+              201
+            ],
+            "text": "2",
+            "size": 42,
+            "color": "blue"
+          },
+          "six-4": {
+            "type": "math",
+            "at": [
+              750,
+              337
+            ],
+            "text": "0",
+            "size": 42,
+            "color": "red"
+          },
+          "a-5": {
+            "type": "math",
+            "at": [
+              851,
+              80
+            ],
+            "text": "5",
+            "size": 40,
+            "color": "ink"
+          },
+          "six-5": {
+            "type": "math",
+            "at": [
+              851,
+              337
+            ],
+            "text": "3",
+            "size": 42,
+            "color": "red"
+          },
+          "inverse": {
+            "type": "circle",
+            "at": [
+              548,
+              201
+            ],
+            "r": 40,
+            "color": "blue",
+            "fill": "none"
+          },
+          "repeat": {
+            "type": "box",
+            "at": [
+              302,
+              294
+            ],
+            "size": [
+              594,
+              87
+            ],
+            "color": "red",
+            "width": 3
+          },
+          "example": {
+            "type": "math",
+            "at": [
+              480,
+              461
+            ],
+            "text": "3 \\cdot 2=6=1+5",
+            "size": 38,
+            "color": "blue"
+          },
+          "zero": {
+            "type": "math",
+            "at": [
+              480,
+              461
+            ],
+            "text": "3 \\cdot 2=6=0+6",
+            "size": 38,
+            "color": "red"
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "Division by a scalar",
+          "say": "Today we will test when division by a nonzero scalar makes sense. A vector space uses scalars from a field. In a field each nonzero scalar has an inverse, a multiplier that gives one."
+        },
+        {
+          "id": "five",
+          "label": "Arithmetic modulo five",
+          "say": "Work modulo five. Replace each integer by its remainder from zero through four. Multiply by three and read across the blue row. The multiplier two gives six, which leaves remainder one. So two is the inverse of three.",
+          "events": [
+            {
+              "at": "blue",
+              "show": [
+                "five-0",
+                "five-1",
+                "five-2",
+                "five-3",
+                "five-4"
+              ]
+            },
+            {
+              "at": "multiplier two",
+              "show": [
+                "inverse"
+              ]
+            },
+            {
+              "at": "six",
+              "show": [
+                "example"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "change",
+          "label": "A different modulus",
+          "say": "Switch to remainders modulo six. Now five is also a possible multiplier. Does three still have an inverse among these six choices?",
+          "predict": true,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "example",
+                "inverse"
+              ]
+            },
+            {
+              "at": "modulo six",
+              "show": [
+                "six",
+                "a-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compare",
+          "label": "A missing product",
+          "say": "Only zero and three appear. No multiplier gives one. In fact, three times two now gives zero even though both factors are nonzero. The remainders modulo six cannot form a field under these operations.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "six-0",
+                "six-1",
+                "six-2",
+                "six-3",
+                "six-4",
+                "six-5"
+              ],
+              "answer": true
+            },
+            {
+              "at": "No multiplier",
+              "show": [
+                "repeat"
+              ]
+            },
+            {
+              "at": "three times two",
+              "show": [
+                "zero"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "cancel",
+          "label": "Cancellation in a field",
+          "say": "In a vector space, suppose a nonzero scalar sends a vector to zero. Multiply again by the inverse scalar. The scalar product is one, which leaves the original vector unchanged. The other side stays zero, so the vector must be zero."
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "An inverse modulo seven",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "product",
+          "prompt": "In the field of remainders modulo seven, which representative from zero through six is the multiplicative inverse of five?",
+          "fields": [
+            {
+              "id": "multiplier",
+              "label": "Multiplier",
+              "type": "number",
+              "key": 3,
+              "feedback": "Check the remainder of five times your answer. It must be one."
+            }
+          ],
+          "hint": "List the first few positive multiples of five and remove whole multiples of seven.",
+          "review": [
+            {
+              "target": "u02/inverse/five",
+              "label": "Identify an inverse in the row of products"
+            }
+          ],
+          "solution": "Five times three is fifteen. Removing twice seven leaves one. The inverse is unique because multiplying any equation with a factor of five by three cancels that factor."
+        }
+      ]
+    }
+  ]
+}

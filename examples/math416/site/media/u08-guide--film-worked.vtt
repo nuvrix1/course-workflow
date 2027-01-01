@@ -1,0 +1,141 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.561
+At times minus one, zero and one,
+
+00:00:03.561 --> 00:00:07.295
+the sensor reads one
+twice, then seven.
+
+00:00:07.295 --> 00:00:15.515
+Can a line fit all three?
+
+00:00:15.635 --> 00:00:19.885
+The rises are zero and
+six over equal intervals.
+
+00:00:19.885 --> 00:00:22.827
+No line fits exactly. Instead,
+
+00:00:22.827 --> 00:00:26.654
+minimize the sum
+of the three squared errors.
+
+00:00:28.695 --> 00:00:31.880
+The predicted readings form a vector.
+
+00:00:31.880 --> 00:00:36.696
+Its slope contribution is
+a multiple of the time vector.
+
+00:00:36.696 --> 00:00:39.753
+Its intercept
+contribution is a multiple
+
+00:00:39.753 --> 00:00:41.977
+of the all ones vector.
+
+00:00:44.019 --> 00:00:45.328
+The errors form
+
+00:00:45.328 --> 00:00:48.093
+the residual vector. The closest
+
+00:00:48.093 --> 00:00:51.423
+prediction in this
+plane leaves a residual
+
+00:00:51.423 --> 00:00:54.379
+perpendicular to both
+spanning directions.
+
+00:00:56.615 --> 00:00:58.893
+The times sum to zero,
+
+00:00:58.893 --> 00:01:02.839
+so the two spanning
+directions are perpendicular.
+
+00:01:02.839 --> 00:01:05.134
+Pairing with the time vector
+
+00:01:05.134 --> 00:01:07.205
+eliminates the intercept.
+
+00:01:07.205 --> 00:01:15.297
+What slope does that give?
+
+00:01:15.417 --> 00:01:17.048
+The dot product is
+
+00:01:17.048 --> 00:01:20.265
+negative one plus seven, or six.
+
+00:01:20.265 --> 00:01:24.417
+Divide by the squared
+norm of the time vector,
+
+00:01:24.417 --> 00:01:27.066
+which is two. The slope is
+
+00:01:27.066 --> 00:01:28.266
+three.
+
+00:01:29.798 --> 00:01:33.013
+Now pair with the all ones vector.
+
+00:01:33.013 --> 00:01:35.827
+The slope contribution drops out.
+
+00:01:35.827 --> 00:01:37.184
+The intercept is
+
+00:01:37.184 --> 00:01:40.174
+the average of the readings, also
+
+00:01:40.174 --> 00:01:41.374
+three.
+
+00:01:42.907 --> 00:01:45.672
+The predicted readings are zero,
+
+00:01:45.672 --> 00:01:49.777
+three and six. Subtract
+them from the data.
+
+00:01:49.777 --> 00:01:53.831
+The residual is one,
+negative two, one.
+
+00:01:55.726 --> 00:02:00.914
+The residual sums to zero and
+its two endpoint values agree.
+
+00:02:00.914 --> 00:02:04.714
+Those are exactly the two
+orthogonality tests.
+
+00:02:04.714 --> 00:02:06.022
+The minimum sum
+
+00:02:06.022 --> 00:02:07.751
+of squared errors is
+
+00:02:07.751 --> 00:02:08.951
+six.
+
+00:02:10.386 --> 00:02:13.326
+Shift the time origin and the best
+
+00:02:13.326 --> 00:02:16.140
+predicted readings stay the same.
+
+00:02:16.140 --> 00:02:19.177
+Adding a constant vector to the time
+
+00:02:19.177 --> 00:02:21.765
+vector changes the coordinates but
+
+00:02:21.765 --> 00:02:24.252
+preserves the prediction plane.
+

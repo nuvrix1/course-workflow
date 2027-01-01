@@ -1,0 +1,78 @@
+{
+  "title": "Jordan form, trace and determinant",
+  "model": 10,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Shifted powers",
+      "body": [
+        "Write \\(A=T-\\lambda I\\) on a space of dimension \\(n\\). The ordinary eigenspace is \\(E(\\lambda,T)=\\ker A\\) and the generalized eigenspace is \\(G(\\lambda,T)=\\ker A^n\\). Over \\(\\mathbb C\\) the generalized eigenspaces give a direct sum decomposition."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Nilpotence and chains",
+      "body": [
+        "An operator \\(N\\) is nilpotent if \\(N^k=0\\) for some positive \\(k\\). Extend successive kernel bases to obtain a strictly upper triangular representation. A chain basis is more specific. If \\(Nw_j=w_{j-1}\\) and \\(Nw_1=0\\), order the vectors from \\(w_1\\) through \\(w_m\\) to place ones above the diagonal."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Jordan data",
+      "body": [
+        "On \\(G(\\lambda,T)\\) the shift is nilpotent. The chain theorem yields Jordan blocks after restoring \\(\\lambda I\\). For each eigenvalue, the sum of its block sizes is the algebraic multiplicity \\(\\dim G\\), and the number of blocks is the geometric multiplicity \\(\\dim E\\). The increase from \\(\\dim\\ker A^{j-1}\\) to \\(\\dim\\ker A^j\\) counts blocks reaching length \\(j\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Trace",
+      "body": [
+        "\\(\\operatorname{tr}(A)=\\sum_i a_{ii}\\) is linear and invariant under transpose. For compatible products \\(\\operatorname{tr}(AB)=\\operatorname{tr}(BA)\\). Similarity preserves trace, so a convenient basis can be chosen. Over \\(\\mathbb C\\) sum the eigenvalues with algebraic multiplicity."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Determinant properties",
+      "body": [
+        "The determinant is alternating, linear separately in every column, and normalized at \\(I\\). Scaling one column multiplies the value by that scalar. Swapping two columns changes the sign. Adding a multiple of one column to another preserves the determinant. All three rules also hold for rows."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Cofactors and permutations",
+      "body": [
+        "For a single entry \\(\\det([a])=a\\). In two dimensions expand the first row to obtain \\(\\det\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}=ad-bc\\). For a fixed row \\(i\\) in any larger matrix, expand as \\(\\det A=\\sum_j(-1)^{i+j}a_{ij}\\det\\widetilde A_{ij}\\), deleting row \\(i\\) and column \\(j\\). In the equivalent formula \\(\\sum_\\sigma\\operatorname{sgn}(\\sigma)\\prod_j a_{\\sigma(j),j}\\), each permutation selects a different row for each column. Its sign is determined by the parity of the swap count."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Invertibility",
+      "body": [
+        "For square matrices \\(\\det(AB)=\\det A\\det B\\). A matrix is invertible exactly when its determinant is nonzero. The determinant of a triangular matrix is the diagonal product. Similarity preserves determinant, which defines the determinant of an operator independently of coordinates."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Characteristic polynomial",
+      "body": [
+        "\\(p(z)=\\det(zI-T)\\) is monic. In dimension \\(n\\) the coefficient of \\(z^{n-1}\\) is \\(-\\operatorname{tr}T\\) and \\(p(0)=(-1)^n\\det T\\). Over \\(\\mathbb C\\) the roots are the eigenvalues counted with algebraic multiplicity. Cayley–Hamilton gives \\(p(T)=0\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-9",
+      "title": "Tensor products",
+      "body": [
+        "Given bases \\((e_j)\\) of \\(V\\) and \\((f_k)\\) of \\(W\\), the basis \\((e_j\\otimes f_k)\\) gives \\(\\dim(V\\otimes W)=(\\dim V)(\\dim W)\\). Coordinates of a simple tensor multiply pairwise. A density matrix is positive with trace one. A positive linear map sends positive semidefinite matrices to positive semidefinite matrices. A quantum channel \\(\\Phi\\) is a trace-preserving linear map between matrix spaces such that \\(\\operatorname{id}_k\\otimes\\Phi\\) is positive for every \\(k\\ge1\\)."
+      ]
+    }
+  ]
+}

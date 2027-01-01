@@ -1,0 +1,46 @@
+{
+  "title": "MOSFET characteristics and load lines",
+  "model": 12,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Field control",
+      "body": [
+        "For an enhancement nMOS with source tied to body, \\(V_{GS}=V_G-V_S\\). A positive gate bias attracts electrons to the semiconductor surface. Above threshold a channel can conduct. The insulating layer gives essentially zero steady gate current, while changing gate voltage does require charge. An active NPN instead needs base current, with \\(I_C\\approx\\beta I_B\\). Small insulated gates allow dense integration."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Reading a family of curves",
+      "body": [
+        "Define \\(U=V_{GS}-V_{TH}\\). For \\(U\\le0\\) use cutoff, \\(I_D=0\\). With \\(U>0\\) and \\(0\\le V_{DS}<U\\), the piecewise-linear model uses \\(I_D=k U V_{DS}\\) (ohmic). At \\(V_{DS}\\ge U\\) use \\(I_D=kU^2\\) (active, also called saturation in MOSFET datasheets). Both expressions agree at the knee. Real curves bend more gradually."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Parameter and units",
+      "body": [
+        "At a plateau divide \\(I_D\\) by the square of that curve’s overdrive. On a positive rising segment divide by \\(U V_{DS}\\). A current in milliamps gives \\(k\\) in \\(\\mathrm{mA/V^2}\\). Check another curve for the same device. Doubling overdrive doubles the ohmic slope and quadruples the plateau."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Grounded-source load line",
+      "body": [
+        "For \\(V_S=0\\), \\(V_{\\mathrm{out}}=V_{DS}=V_{DD}-I_D R_D\\). Draw the line through \\((V_{DD},0)\\) and \\((0,V_{DD}/R_D)\\) on axes \\((V_{DS},I_D)\\). Where it crosses the selected curve, test the region inequality. With amperes use ohms. With milliamps use kilohms."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Output and inverse design",
+      "body": [
+        "The active trial gives \\(V_{\\mathrm{out}}=V_{DD}-R_DkU^2\\). Below the knee the ohmic model gives \\(V_{\\mathrm{out}}=V_{DD}/(1+R_DkU)\\). To infer gate bias from a measurement, use the resistor to get current, recover \\(U\\) from the appropriate region and add \\(V_{TH}\\). Zero current alone cannot identify a unique gate bias in cutoff."
+      ]
+    }
+  ]
+}

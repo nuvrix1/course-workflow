@@ -1,0 +1,45 @@
+{
+  "title": "A switched indicator",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A switched indicator",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 12 V source powers a 4 kΩ resistor for 10 s. A second resistor connects across the same source only during the last 4 s. In all, 54 mC passes through the source. Find the second branch current while connected and its resistance.",
+          "fields": [
+            {
+              "id": "current",
+              "type": "number",
+              "label": "Second branch current",
+              "unit": "mA",
+              "feedback": "Subtract the charge in the fixed branch before dividing by the time the switch was closed.",
+              "abs": 1e-06,
+              "key": 6
+            },
+            {
+              "id": "resistance",
+              "type": "number",
+              "label": "Second resistance",
+              "unit": "kΩ",
+              "feedback": "Both paths span the full supply voltage. Use only the second path’s current.",
+              "abs": 1e-06,
+              "key": 2
+            }
+          ],
+          "solution": "The fixed branch takes 12/4 = 3 mA for 10 s, or 30 mC. The remaining 24 mC passed in 4 s, so the second branch took 6 mA. Its resistance is 12/6 = 2 kΩ. Check the total as 3 × 6 + 9 × 4 = 54 mC.",
+          "hint": "Give each resistor its own charge budget and its own time interval.",
+          "review": [
+            {
+              "target": "u01-lesson/model/rule",
+              "label": "Charge at a branch point"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

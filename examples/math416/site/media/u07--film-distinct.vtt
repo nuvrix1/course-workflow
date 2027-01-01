@@ -1,0 +1,114 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:05.071
+Eigenvectors for distinct eigenvalues
+point along different lines.
+
+00:00:05.071 --> 00:00:10.259
+But three different lines in
+a plane can still be dependent.
+
+00:00:10.259 --> 00:00:13.245
+What does a shared operator add?
+
+00:00:15.140 --> 00:00:17.210
+Suppose these three vectors
+
+00:00:17.210 --> 00:00:18.648
+sum to zero.
+
+00:00:18.648 --> 00:00:21.510
+Applying T gives another relation,
+
+00:00:21.510 --> 00:00:25.390
+now with coefficients
+two, three and five.
+
+00:00:25.390 --> 00:00:33.434
+How could we eliminate w?
+
+00:00:33.554 --> 00:00:36.983
+Subtract five times
+the original relation.
+
+00:00:36.983 --> 00:00:39.034
+The coefficient of w is
+
+00:00:39.034 --> 00:00:42.365
+zero. The other two
+coefficients survive
+
+00:00:42.365 --> 00:00:46.503
+precisely because their
+eigenvalues differ from five.
+
+00:00:48.446 --> 00:00:51.162
+Repeat with the remaining pair.
+
+00:00:51.162 --> 00:00:55.977
+Applying T minus three times
+the identity kills the v term
+
+00:00:55.977 --> 00:00:59.095
+and leaves three times u. Thus u
+
+00:00:59.095 --> 00:01:02.630
+vanishes, then v and w vanish too.
+
+00:01:04.525 --> 00:01:07.320
+For a general proof, take one
+
+00:01:07.320 --> 00:01:10.181
+vector from each of several distinct
+
+00:01:10.181 --> 00:01:12.673
+eigenspaces. Suppose their sum
+
+00:01:12.673 --> 00:01:15.486
+vanishes with some nonzero terms.
+
+00:01:15.486 --> 00:01:19.927
+Choose such a relation with
+the fewest nonzero terms.
+
+00:01:21.920 --> 00:01:25.652
+It needs at least two.
+Discard zero terms
+
+00:01:25.652 --> 00:01:28.739
+and apply T minus the last eigenvalue
+
+00:01:28.739 --> 00:01:37.916
+times the identity.
+Which terms remain?
+
+00:01:38.036 --> 00:01:43.096
+Every earlier term remains
+nonzero and in its own eigenspace.
+
+00:01:43.096 --> 00:01:45.314
+That contradicts minimality.
+
+00:01:45.314 --> 00:01:48.272
+Consequently zero has only the trivial
+
+00:01:48.272 --> 00:01:51.007
+decomposition. The eigenspaces form
+
+00:01:51.007 --> 00:01:52.538
+a direct sum.
+
+00:01:54.434 --> 00:01:58.184
+Choosing one nonzero
+vector from each now gives
+
+00:01:58.184 --> 00:02:00.012
+an independent list.
+
+00:02:00.012 --> 00:02:03.439
+The number of distinct
+eigenvalues can never
+
+00:02:03.439 --> 00:02:06.425
+exceed the dimension of the space.
+

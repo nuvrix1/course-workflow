@@ -1,0 +1,54 @@
+{
+  "title": "A branch that feeds the supernode",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A branch that feeds the supernode",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "Node A connects to ground through 2 kΩ and B through 4 kΩ. A 9 V source joins A to B with its positive end at A. An additional 3 mA enters A from outside. Find both node voltages and the signed current from B toward ground.",
+          "fields": [
+            {
+              "id": "a",
+              "type": "number",
+              "label": "Node A",
+              "unit": "V",
+              "feedback": "The source sets A relative to B. Ground is a separate reference.",
+              "abs": 1e-06,
+              "key": 7
+            },
+            {
+              "id": "b",
+              "type": "number",
+              "label": "Node B",
+              "unit": "V",
+              "feedback": "A potential below ground is allowed. Check A − B.",
+              "abs": 1e-06,
+              "key": -2
+            },
+            {
+              "id": "current",
+              "type": "number",
+              "label": "B toward ground",
+              "unit": "mA",
+              "feedback": "Keep the sign from B divided by its branch resistance.",
+              "abs": 1e-06,
+              "key": -0.5
+            }
+          ],
+          "solution": "A/2 + B/4 = 3 gives 2A + B = 12. Inserting B = A − 9 gives 3A = 21. Thus A = 7 V and B = −2 V. The B current is −2/4 = −0.5 mA. Current flows from ground into B, supplying the 0.5 mA needed for the A branch to carry 3.5 mA.",
+          "hint": "Look for a solution in which the A branch carries more than the external input.",
+          "review": [
+            {
+              "target": "u08-lesson/model/rule",
+              "label": "Two nodes joined by a voltage source"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

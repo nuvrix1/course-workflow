@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.351
+Last time we wrote
+a linear map as a matrix.
+
+00:00:04.351 --> 00:00:07.291
+In this unit we'll use that matrix
+
+00:00:07.291 --> 00:00:11.121
+to decide whether we
+can recover the input.
+
+00:00:11.121 --> 00:00:14.531
+First we have to agree on coordinates.
+
+00:00:14.531 --> 00:00:17.392
+Suppose two people describe the same
+
+00:00:17.392 --> 00:00:20.968
+polynomial with different
+triples of numbers.
+
+00:00:20.968 --> 00:00:24.088
+One reports three, two, one.
+
+00:00:24.088 --> 00:00:26.932
+The other reports six, four,
+
+00:00:26.932 --> 00:00:35.251
+one. Could both be right?
+
+00:00:35.371 --> 00:00:40.157
+The first uses the familiar
+monomials in increasing degree.
+
+00:00:40.157 --> 00:00:41.466
+The second uses
+
+00:00:41.466 --> 00:00:43.599
+one, x minus one,
+
+00:00:43.599 --> 00:00:46.663
+and the square of x minus one.
+
+00:00:48.559 --> 00:00:51.714
+These three polynomials
+are independent.
+
+00:00:51.714 --> 00:00:53.815
+In a zero combination,
+
+00:00:53.815 --> 00:00:56.824
+read the quadratic coefficient first,
+
+00:00:56.824 --> 00:01:00.948
+then the linear coefficient,
+then the constant.
+
+00:01:00.948 --> 00:01:02.948
+All three must vanish.
+
+00:01:04.989 --> 00:01:09.727
+Three independent vectors in
+dimension three give a basis.
+
+00:01:09.727 --> 00:01:14.104
+Replace x by one plus
+the quantity x minus one.
+
+00:01:14.104 --> 00:01:17.949
+Expanding the polynomial
+gives the second triple.
+
+00:01:19.990 --> 00:01:21.445
+The coordinate map
+
+00:01:21.445 --> 00:01:23.545
+sends each vector to its
+
+00:01:23.545 --> 00:01:25.988
+ordered list of coefficients.
+
+00:01:25.988 --> 00:01:35.809
+Why can we recover
+the vector from this column?
+
+00:01:35.929 --> 00:01:38.097
+Rebuild the combination using
+
+00:01:38.097 --> 00:01:41.008
+the specified basis. Spanning gives
+
+00:01:41.008 --> 00:01:44.808
+an expansion and
+independence makes it unique.
+
+00:01:44.808 --> 00:01:49.718
+A column of zeros therefore
+represents only the zero polynomial.
+
+00:01:51.954 --> 00:01:54.133
+To see why this map is
+
+00:01:54.133 --> 00:01:56.753
+linear, add two expansions.
+
+00:01:56.753 --> 00:02:00.699
+Coefficients of each basis
+vector add separately,
+
+00:02:00.699 --> 00:02:04.203
+and scaling the input
+scales every coefficient.
+

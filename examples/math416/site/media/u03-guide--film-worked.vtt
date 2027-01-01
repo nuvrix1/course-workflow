@@ -1,0 +1,157 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.692
+Work in the real polynomials
+of degree at most two.
+
+00:00:04.692 --> 00:00:09.636
+We want a basis for
+the polynomials that vanish at two,
+
+00:00:09.636 --> 00:00:13.042
+and a complement
+inside the full space.
+
+00:00:15.035 --> 00:00:17.751
+First verify the word subspace.
+
+00:00:17.751 --> 00:00:19.804
+Zero vanishes at two.
+
+00:00:19.804 --> 00:00:23.086
+Evaluate any linear
+combination at two.
+
+00:00:23.086 --> 00:00:25.529
+Both terms vanish separately,
+
+00:00:25.529 --> 00:00:28.515
+so the combination stays in U.
+
+00:00:30.313 --> 00:00:32.705
+Take a general polynomial with
+
+00:00:32.705 --> 00:00:35.355
+coefficients r, s and t.
+
+00:00:35.355 --> 00:00:37.231
+Evaluating at two gives
+
+00:00:37.231 --> 00:00:40.464
+one constraint on these three numbers.
+
+00:00:40.464 --> 00:00:49.513
+Which coefficient is
+easiest to eliminate?
+
+00:00:49.633 --> 00:00:54.644
+The constant term already has
+coefficient one. Replace it by
+
+00:00:54.644 --> 00:00:58.894
+negative twice s minus
+four times t. That leaves
+
+00:00:58.894 --> 00:01:02.368
+the linear and quadratic
+coefficients unrestricted.
+
+00:01:04.702 --> 00:01:07.173
+Now collect the terms with s
+
+00:01:07.173 --> 00:01:09.402
+and the terms with t.
+
+00:01:09.402 --> 00:01:13.007
+The resulting two
+polynomials belong to U,
+
+00:01:13.007 --> 00:01:16.608
+and this expression
+proves they span U.
+
+00:01:18.406 --> 00:01:21.024
+The coefficient of x recovers s
+
+00:01:21.024 --> 00:01:24.902
+and the coefficient
+of x squared recovers t.
+
+00:01:24.902 --> 00:01:27.814
+Hence the representation is unique.
+
+00:01:27.814 --> 00:01:29.622
+We have a basis,
+
+00:01:29.622 --> 00:01:31.202
+of length two.
+
+00:01:33.097 --> 00:01:36.056
+We need one more independent direction
+
+00:01:36.056 --> 00:01:39.241
+for the whole polynomial space. Would
+
+00:01:39.241 --> 00:01:41.957
+the constant polynomial one do?
+
+00:01:41.957 --> 00:01:49.678
+Try evaluating at two.
+
+00:01:49.798 --> 00:01:51.802
+It evaluates to one,
+
+00:01:51.802 --> 00:01:54.548
+so it lies outside the span.
+
+00:01:54.548 --> 00:01:57.994
+Appending it gives three
+independent polynomials
+
+00:01:57.994 --> 00:02:02.096
+in a three dimensional
+space, hence a basis.
+
+00:02:04.088 --> 00:02:07.517
+The constants therefore
+form a complement.
+
+00:02:07.517 --> 00:02:09.696
+Here is a way to split
+
+00:02:09.696 --> 00:02:12.138
+any polynomial by inspection.
+
+00:02:12.138 --> 00:02:15.078
+Subtract its value at two and then
+
+00:02:15.078 --> 00:02:17.224
+add that constant back.
+
+00:02:19.168 --> 00:02:22.060
+The first term vanishes at two.
+
+00:02:22.060 --> 00:02:24.210
+The second is constant.
+
+00:02:24.210 --> 00:02:27.510
+Their intersection
+contains only zero because
+
+00:02:27.510 --> 00:02:31.337
+the only constant
+vanishing at two is zero.
+
+00:02:33.280 --> 00:02:36.026
+Check with x squared plus x.
+
+00:02:36.026 --> 00:02:38.578
+Its value at two is six.
+
+00:02:38.578 --> 00:02:42.796
+The remaining polynomial
+splits into one copy of each
+
+00:02:42.796 --> 00:02:45.070
+of our two basis polynomials.
+

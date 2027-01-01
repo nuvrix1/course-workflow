@@ -1,0 +1,54 @@
+{
+  "title": "Finding an unknown meter resistance",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Finding an unknown meter resistance",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 12 V source drives a 2 kΩ resistor followed by a 4 kΩ resistor in series. A voltmeter across the 4 kΩ resistor reads 6 V with its positive lead at the tap. Find the meter current and resistance. Then remove it and find the unloaded tap voltage relative to the negative supply terminal.",
+          "fields": [
+            {
+              "id": "current",
+              "type": "number",
+              "label": "Meter current",
+              "unit": "mA",
+              "feedback": "At the tap, split the current through the 2 kΩ resistor between the lower resistor and the meter.",
+              "abs": 1e-06,
+              "key": 1.5
+            },
+            {
+              "id": "meter",
+              "type": "number",
+              "label": "Meter resistance",
+              "unit": "kΩ",
+              "feedback": "The meter shares its voltage with the 4 kΩ resistor.",
+              "abs": 1e-06,
+              "key": 4
+            },
+            {
+              "id": "tap",
+              "type": "number",
+              "label": "Unloaded voltage",
+              "unit": "V",
+              "feedback": "After removing the meter, both resistors carry the same current.",
+              "abs": 1e-06,
+              "key": 8
+            }
+          ],
+          "solution": "The upper drop is 12 − 6 = 6 V, so 3 mA reaches the tap. The lower resistor takes 6/4 = 1.5 mA, leaving 1.5 mA in the meter. Its resistance is 6/1.5 = 4 kΩ. With the meter removed the current becomes 12/6 = 2 mA, giving 8 V at the tap.",
+          "hint": "A loop through the meter tells you the voltage across the upper resistor.",
+          "review": [
+            {
+              "target": "u04-lesson/model/rule",
+              "label": "Loading a voltage divider"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

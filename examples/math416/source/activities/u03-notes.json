@@ -1,0 +1,70 @@
+{
+  "title": "Subspaces, independence and bases",
+  "model": 3,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Three tests for a subspace",
+      "body": [
+        "For \\(U\\subseteq V\\) use the operations and field of \\(V\\). Show \\(0\\in U\\), \\(u+v\\in U\\) and \\(au\\in U\\) for all \\(u,v\\in U\\) and all \\(a\\in\\mathbb F\\). The last two tests combine as \\(au+bv\\in U\\). To disprove one test, give a single explicit failure with valid inputs."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Polynomial constraints",
+      "body": [
+        "In \\(P_3(\\mathbb R)\\), let \\(U\\) contain the polynomials with \\(p(-1)=p(2)\\). The zero polynomial qualifies. For \\(p,q\\in U\\), evaluate \\((ap+bq)(-1)=ap(2)+bq(2)=(ap+bq)(2)\\). This proves closure for arbitrary scalars. To test a degree condition instead, try cancelling the leading terms and check the resulting degree."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Span and subspace sums",
+      "body": [
+        "\\(\\operatorname{span}(v_1,\\ldots,v_m)\\) consists of all \\(\\sum_j a_jv_j\\) with \\(a_j\\in\\mathbb F\\). It is the smallest subspace containing the list. A sum \\(U_1+\\cdots+U_m\\) takes one vector from each subspace and adds them. Taking zero in the other positions includes each \\(U_j\\), and any subspace containing them must contain every sum."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Direct sums",
+      "body": [
+        "Write \\(U_1\\oplus\\cdots\\oplus U_m\\) when the summands in each decomposition are unique. Equivalently, \\(\\sum u_j=0\\) with \\(u_j\\in U_j\\) forces every \\(u_j=0\\). For two subspaces this means \\(U\\cap W=\\{0\\}\\). For three or more, pairwise intersections alone can miss a nontrivial relation."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Independence and removal",
+      "body": [
+        "A list is independent when \\(\\sum a_jv_j=0\\) forces all \\(a_j=0\\). In a nontrivial relation, isolate the last term with nonzero coefficient. It can be replaced throughout the span using only earlier vectors. Keep track of which coefficient is nonzero before dividing. The empty list is independent and spans \\(\\{0\\}\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Bases and dimension",
+      "body": [
+        "A basis spans and is independent, so each vector has unique coordinates. In finite dimensions the exchange argument bounds every independent list by the size of every spanning list. All bases have the same length \\(n=\\dim V\\). At length \\(n\\), either independence or spanning suffices. The monomials \\(1,x,\\ldots,x^k\\) give \\(\\dim P_k(\\mathbb F)=k+1\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Subspaces and complements",
+      "body": [
+        "In finite dimensions, select vectors of \\(U\\le V\\) outside the current span until none remain. The length bound guarantees termination. This gives a basis of \\(U\\), hence \\(\\dim U\\le\\dim V\\), with equality only for \\(U=V\\). Extend the basis to one of \\(V\\). The new vectors span a complement \\(W\\) with \\(V=U\\oplus W\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Dimension of a sum",
+      "body": [
+        "For finite-dimensional subspaces \\(U,W\\), start with a basis of their intersection and extend it in both spaces. Counting shared vectors once gives \\(\\dim(U+W)=\\dim U+\\dim W-\\dim(U\\cap W)\\). The upper bound \\(\\dim(U+W)\\le\\dim V\\) gives a lower bound for the intersection."
+      ]
+    }
+  ]
+}

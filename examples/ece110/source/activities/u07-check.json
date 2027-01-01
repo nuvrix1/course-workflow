@@ -1,0 +1,151 @@
+{
+  "title": "Thévenin and Norton equivalents",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A change in internal resistance",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "Keep the open voltage fixed and double the Thévenin resistance. How must the equivalent Norton current change?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Norton current",
+              "choices": {
+                "a": "Halve it",
+                "b": "Keep it fixed",
+                "c": "Double it"
+              },
+              "feedback": "The Norton and Thévenin resistances have the same value. Which product sets the open voltage?",
+              "key": "a"
+            }
+          ],
+          "solution": "Open voltage equals Norton current times resistance. At twice the resistance, half the current gives the same voltage.",
+          "hint": "Write the open voltage as the product of source current and parallel resistance.",
+          "review": [
+            {
+              "target": "u07-lesson/model/rule",
+              "label": "Two models of one source"
+            }
+          ],
+          "note": "Explain how an open terminal measurement can stay fixed while the short current changes."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "A change inside the source",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "Two packs have identical positive open voltages. Pack B delivers twice the outward short current of pack A. Each drives a separate \\(10\\,\\Omega\\) resistor. Which pack delivers more power to its resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Pack A",
+                "b": "Pack B",
+                "c": "Equal power"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which pack has the larger internal resistance?",
+                "c": "Do equal open voltages imply equal loaded voltages?"
+              }
+            }
+          ],
+          "hint": "Find how the ratio of the two intercepts changes. Compare the series loops with the same load.",
+          "solution": "\\(R_{TB}=R_{TA}/2\\). For the same source voltage and load, B draws a larger current through the load, so its \\(I^2 R_L\\) is larger.",
+          "review": [
+            {
+              "target": "u07-lesson/film-endpoints/step-6",
+              "label": "Open and short circuit limits"
+            }
+          ],
+          "note": "Explain how the intercepts affect the internal drop under load."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Reversal of the net Norton current",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A \\(6\\,\\mathrm V\\) source with its positive terminal on top is in series with \\(3\\,\\Omega\\). This branch is in parallel with an independent \\(4\\,\\mathrm A\\) source pointing down. What is the sign of the top terminal voltage when the port is open?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Negative",
+                "b": "Zero",
+                "c": "Positive"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Only external current must vanish at an open circuit. What about the resistor current?",
+                "c": "Which source wins after both are expressed as currents?"
+              }
+            }
+          ],
+          "hint": "Convert the series pair into an upward current source before combining the arrows.",
+          "solution": "The series branch gives \\(2\\,\\mathrm A\\) upward in parallel with \\(3\\,\\Omega\\). The net arrow carries \\(2\\,\\mathrm A\\) downward. The resistor current must run up, giving \\(V_{\\rm OC}=-6\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u07-lesson/film-combine/step-3",
+              "label": "Source transformations and superposition"
+            }
+          ],
+          "note": "Describe the direction of current in the equivalent parallel resistor."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "A source transformation at open circuit",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A \\(5\\,\\mathrm V\\) ideal source in series with \\(5\\,\\Omega\\) is replaced at the port by its Norton equivalent. Leave the terminals open. What happens to the power dissipated by the model resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It stays zero.",
+                "b": "It drops from 5 W to zero.",
+                "c": "It rises from zero to 5 W."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which model has a closed loop inside the box?",
+                "b": "Which model contains an internal path for the source current at open circuit?"
+              }
+            }
+          ],
+          "hint": "Trace the internal current path in each circuit with the external terminals open.",
+          "solution": "In series, no current flows. In the Norton form, the \\(1\\,\\mathrm A\\) source drives \\(1\\,\\mathrm A\\) down the parallel \\(5\\,\\Omega\\) resistor. The models agree on external voltage and current, even though their internal powers differ.",
+          "review": [
+            {
+              "target": "u07-lesson/film-norton/step-4",
+              "label": "Norton current and parallel resistance"
+            }
+          ],
+          "note": "Explain what the load can and cannot distinguish."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

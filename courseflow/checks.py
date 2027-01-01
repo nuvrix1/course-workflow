@@ -15,7 +15,7 @@ MANIFEST = "courseflow.json"
 PUBLIC_NAME = re.compile(
     r"(?:index\.html|outline\.csv|LICENSE\.txt|CREDITS\.txt|(?:pages|print)/[a-z0-9-]+\.html|"
     r"media/[a-z0-9-]+\.(?:vtt|wav)|figures/[a-z0-9-]+\.png|"
-    r"assets/(?:(?:units|calculator|core|lab|player|practice)\.js|course\.css|"
+    r"assets/(?:(?:units|calculator|core|lab|player|practice)\.js|course\.css|models\.(?:js|css)|"
     r"engineering(?:-player|-practice)?\.css|nunito\.woff2|OFL\.txt))"
 )
 

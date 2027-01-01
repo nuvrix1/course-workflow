@@ -1,9 +1,11 @@
-"""Independent calculations for the complete engineering courses' final challenges."""
+"""Independent calculations for each course's unit challenges."""
 
 import json
 import unittest
 from math import ceil, comb, cos, erf, exp, factorial, log, pi, sqrt
 from pathlib import Path
+
+from courseflow.catalog import read_course
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
@@ -13,6 +15,109 @@ def read_source(course, filename):
 
 
 class Challenges(unittest.TestCase):
+    def check_homework(self, course, expected, *, proofs=False):
+        project = read_course(EXAMPLES / course / "source")
+        rubrics = set()
+        for unit, answers in zip(project.units, expected, strict=True):
+            with self.subTest(course=course, unit=unit["id"]):
+                activity = project.activities[unit["homework"]]
+                (part,) = [p for s in activity["slides"] for p in s.get("parts", [])]
+                fields = part["fields"]
+                if proofs:
+                    *fields, proof = fields
+                    self.assertEqual((proof["id"], proof["type"]), ("proof", "written"))
+                    self.assertNotIn("key", proof)
+                    rubric = proof["rubric"].strip()
+                    self.assertTrue(rubric and part["solution"].strip())
+                    self.assertNotIn(rubric, rubrics)
+                    rubrics.add(rubric)
+                self.assertEqual([f["id"] for f in fields], list(answers))
+                for field in fields:
+                    value = answers[field["id"]]
+                    if isinstance(value, str):
+                        self.assertEqual(field["type"], "choice")
+                        self.assertEqual(field["choices"][field["key"]], value)
+                    else:
+                        number, label = value if isinstance(value, tuple) else (value, "")
+                        self.assertEqual(field["type"], "number")
+                        self.assertEqual(field.get("unit", ""), label)
+                        self.assertAlmostEqual(field["key"], number, delta=1e-12)
+                        if "three decimals" in part["prompt"] and field["id"] == "rms":
+                            self.assertLessEqual(abs(round(number, 3) - number), field["abs"])
+
+    def test_introduction_to_electronics(self):
+        # Use volts, kilohms and milliamps unless the field calls for a conversion.
+        branch = (54 - 10 * 12 / 4) / 4
+        # Charge added times mean capacitor voltage.
+        added = 0.4 * (10 - 5) * (10 + 5) / 2
+        heater = 16 / (1 + 2 * (1 / 3 + 1 / 6))
+        meter = (12 - 6) / 2 - 6 / 4
+        cycle = (6**2 * 2 + (-3)**2 * 3) / 3  # mW ms = µJ
+        resistance = (7 - 4) / (5 - 2)
+        emf = 4 + 5 * resistance
+        series = 3 * (15 / 9 - 1)
+        b = (3 - 9 / 2) / (1 / 2 + 1 / 4)
+        clip = 1.8 + 0.6
+        base, limit = (3.1 - 0.7) / 60, (3.8 - 0.2) / 1.5
+        swing = min(12 - 7, 7 - 0.2)
+        self.assertTrue(7 - swing <= 12 / 2 <= 7 + swing)
+        peak = 12**2 / (4 * 3)  # Vertex of v(12 − v)/3.
+        (drain,) = [v for v in (1, 2, 3) if 9 - (3 - v)**2 == 6 - v]
+        rise = 12 * 1.5**2  # Supply energy in pJ, including charging loss.
+        frequency = 2000 / 5000  # Rises per microsecond.
+        points = [("A", 0.2, 19), ("B", 0.4, 16), ("C", 0.5, 11)]
+        point, volts, ma = max(points, key=lambda p: p[1] * p[2])
+        self.check_homework("ece110", [
+            {"current": (branch, "mA"), "resistance": (12 / branch, "kΩ")},
+            {"increase": (added, "J"), "time": (added / (8 * 0.75), "s")},
+            {"voltage": (heater, "V"), "element": (heater**2 / 3, "mW"),
+             "ballast": ((16 - heater)**2 / 2, "mW")},
+            {"current": (meter, "mA"), "meter": (6 / meter, "kΩ"), "tap": (12 * 4 / 6, "V")},
+            {"rms": (sqrt(cycle * 3 / 5), "V"), "power": (cycle / 5, "mW"),
+             "energy": (cycle, "µJ")},
+            {"open": (emf, "V"), "series": (resistance, "kΩ"),
+             "port": (3 * (emf + 3 * resistance), "mW")},
+            {"series": (series, "kΩ"), "short": (15 / series, "mA"),
+             "load": (4 * (15 / (series + 4))**2, "mW")},
+            {"a": (b + 9, "V"), "b": (b, "V"), "current": (b / 4, "mA")},
+            {"low": (min(1, clip), "V"), "high": (min(5.4, clip), "V"),
+             "current": ((5.4 - clip) / 1.5, "mA")},
+            {"drive": (base * 1000, "µA"), "load": (min(75 * base, limit), "mA"),
+             "gain": (limit / base, "A/A")},
+            {"input": (swing / 3, "V"), "peak": (peak, "mW"),
+             "decision": "Exceeded" if peak > 10 else "Sufficient"},
+            {"decision": f"{drain} V", "current": (6 - drain, "mA"),
+             "dissipation": (drain * (6 - drain), "mW")},
+            {"energy": (rise, "pJ"), "average": (rise * frequency, "µW"),
+             "new": (24 * 1**2 * frequency, "µW")},
+            {"decision": point, "load": (1000 * volts / ma, "Ω"),
+             "efficiency": (100 * volts * ma / 40, "%")},
+        ])
+
+    def test_abstract_linear_algebra(self):
+        # Verify S^5 directly, independently of the eigenbasis solution.
+        x, y = 2, 0
+        for _ in range(5):
+            x, y = x + 2 * y, 2 * x + y
+        # A scaled swap squares to ab times the identity.
+        a, b = -4, 4
+        # Enumerate the two-block partitions allowed by dim ker(N) = 2.
+        blocks = [(3, 1), (2, 2)]
+        (sizes,) = [pair for pair in blocks
+                    if [sum(min(k, n) for n in pair) for k in (1, 2, 3)] == [2, 3, 4]]
+        self.check_homework("math416", [
+            {"constant": 3 * (-1) - 4},
+            {"copies": next(n for n in range(1, 6) if n % 5 == 0)},
+            {"dimension": 4 - 1},  # One nonzero linear constraint, p(2) − p(−2).
+            {"nullity": 3 - 2},  # The images of 1 and t span the target.
+            {"low": -1, "high": 1},  # det(T) = a² − 1.
+            {"x": 2 * (5 - 2) - 2, "y": -2},
+            {"x": x, "y": y},
+            {"distance": (5 - 1)**2 / (1**2 + (-1)**2)},
+            {"largest": max(abs(a), abs(b)), "eigen": "None" if a * b < 0 else "Exists"},
+            {"size": max(sizes), "trace": -3 * sum(sizes), "det": (-3)**sum(sizes)},
+        ], proofs=True)
+
     def test_circuits_and_signals(self):
         units = read_source("ece210", "units.json")
 

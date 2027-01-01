@@ -1,0 +1,138 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.206
+A complex operator might have too few
+
+00:00:03.206 --> 00:00:06.069
+ordinary eigenvectors for a basis.
+
+00:00:06.069 --> 00:00:11.196
+Can all the generalized eigenspaces
+together recover every vector?
+
+00:00:11.196 --> 00:00:20.001
+Choose an eigenvalue and subtract it.
+
+00:00:20.121 --> 00:00:21.723
+From stabilization,
+
+00:00:21.723 --> 00:00:23.452
+split the space into
+
+00:00:23.452 --> 00:00:28.201
+the kernel and range
+of the nth power of the shift.
+
+00:00:28.201 --> 00:00:32.837
+The first is exactly
+the generalized eigenspace we want.
+
+00:00:34.781 --> 00:00:37.449
+Both pieces are invariant. For
+
+00:00:37.449 --> 00:00:40.585
+the range, applying the original map
+
+00:00:40.585 --> 00:00:43.799
+to an output of the power just gives
+
+00:00:43.799 --> 00:00:47.450
+another output, since
+the operators commute.
+
+00:00:49.540 --> 00:00:51.446
+Call that range W.
+
+00:00:51.446 --> 00:00:54.825
+Could the chosen
+eigenvalue appear again in
+
+00:00:54.825 --> 00:00:56.878
+the restriction to W?
+
+00:00:56.878 --> 00:01:00.432
+Such an eigenvector
+would be in both pieces
+
+00:01:00.432 --> 00:01:02.286
+of a direct sum.
+
+00:01:04.181 --> 00:01:07.852
+Every new generalized
+eigenvector for a different
+
+00:01:07.852 --> 00:01:11.665
+eigenvalue must lie in W. To see why,
+
+00:01:11.665 --> 00:01:13.521
+write it as the sum
+
+00:01:13.521 --> 00:01:17.122
+of components from the two
+invariant subspaces.
+
+00:01:19.310 --> 00:01:21.088
+The new shifted power
+
+00:01:21.088 --> 00:01:24.711
+kills each component
+separately by directness.
+
+00:01:24.711 --> 00:01:26.714
+But on the first space
+
+00:01:26.714 --> 00:01:30.660
+the original operator has
+only eigenvalue lambda,
+
+00:01:30.660 --> 00:01:33.402
+since its old shift is nilpotent.
+
+00:01:35.590 --> 00:01:38.951
+So the new shift is invertible there,
+
+00:01:38.951 --> 00:01:41.021
+forcing the first component
+
+00:01:41.021 --> 00:01:42.556
+to vanish. All
+
+00:01:42.556 --> 00:01:45.680
+remaining generalized
+eigenspaces are exactly
+
+00:01:45.680 --> 00:01:48.715
+those for the restriction to W.
+
+00:01:50.512 --> 00:01:52.321
+If W is nonzero,
+
+00:01:52.321 --> 00:01:55.798
+the complex field gives
+another eigenvalue.
+
+00:01:55.798 --> 00:01:58.368
+Its dimension is smaller, so
+
+00:01:58.368 --> 00:02:02.381
+repeating the argument yields
+the generalized eigenspace
+
+00:02:02.381 --> 00:02:03.581
+decomposition.
+
+00:02:05.503 --> 00:02:10.308
+Consequently the algebraic
+multiplicities sum to the dimension.
+
+00:02:10.308 --> 00:02:13.285
+Ordinary eigenvectors
+already span exactly
+
+00:02:13.285 --> 00:02:15.824
+when all the ordinary eigenspaces
+
+00:02:15.824 --> 00:02:19.073
+fill their corresponding
+generalized spaces.
+

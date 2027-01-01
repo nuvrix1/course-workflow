@@ -1,0 +1,40 @@
+{
+  "title": "Reconstructing a polynomial from two samples",
+  "solve": 7,
+  "slides": [
+    {
+      "id": "samples",
+      "title": "Reconstructing a polynomial from two samples",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "samples",
+          "prompt": "Consider the linear map \\(S(p)=(p(0),p(2))\\) from real polynomials of degree at most two to real pairs. Find the nullity. Prove that S is onto and give a basis of its kernel.",
+          "fields": [
+            {
+              "id": "nullity",
+              "label": "Nullity of S",
+              "type": "number",
+              "key": 1,
+              "feedback": "Find the dimension of the domain first. Compare it with the number of independent sample values."
+            },
+            {
+              "id": "proof",
+              "label": "Range and kernel proof",
+              "type": "written",
+              "rubric": "Construct a polynomial for every target pair. Characterize every polynomial with both samples zero and establish that your proposed kernel basis is independent."
+            }
+          ],
+          "hint": "A line can interpolate two arbitrary samples. For the kernel, use the factors forced by two distinct roots.",
+          "review": [
+            {
+              "target": "u04/derivative/range",
+              "label": "Account for all possible outputs"
+            }
+          ],
+          "solution": "For any real pair \\((u,v)\\), take \\(p(t)=u+(v-u)t/2\\). It has the prescribed values, so S is onto. A polynomial in the kernel has roots zero and two. The factor theorem and degree bound make it a multiple of \\(t(t-2)\\), including the zero multiple. Every such multiple works. This single nonzero generator is a basis, so the nullity is one, consistent with \\(3=2+1\\)."
+        }
+      ]
+    }
+  ]
+}

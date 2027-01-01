@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.389
+Last time we described
+vectors by their coordinates.
+
+00:00:04.389 --> 00:00:08.658
+Today we'll study linear
+maps between vector spaces.
+
+00:00:08.658 --> 00:00:11.822
+We'll use a basis to describe a map
+
+00:00:11.822 --> 00:00:15.281
+and find out what
+information it loses.
+
+00:00:15.281 --> 00:00:18.838
+A device samples a real
+polynomial twice.
+
+00:00:18.838 --> 00:00:21.779
+The first input is negative one.
+
+00:00:21.779 --> 00:00:24.300
+The second is positive one.
+
+00:00:24.300 --> 00:00:27.515
+Suppose the degree is at most two.
+
+00:00:27.515 --> 00:00:37.306
+Can we recover the polynomial
+from those readings?
+
+00:00:37.426 --> 00:00:40.482
+Compare the constant
+polynomial one with
+
+00:00:40.482 --> 00:00:42.730
+the polynomial x squared.
+
+00:00:42.730 --> 00:00:45.172
+They give identical readings,
+
+00:00:45.172 --> 00:00:49.486
+though their graphs separate
+between the sample points.
+
+00:00:51.527 --> 00:00:54.712
+To understand what the readings miss,
+
+00:00:54.712 --> 00:00:56.491
+combine two inputs.
+
+00:00:56.491 --> 00:00:59.675
+Evaluating a sum at
+either sample point
+
+00:00:59.675 --> 00:01:03.257
+just adds the two
+values at that point.
+
+00:01:05.249 --> 00:01:06.607
+Scaling an input
+
+00:01:06.607 --> 00:01:10.114
+scales both readings
+by the same factor.
+
+00:01:10.114 --> 00:01:11.747
+These two rules,
+
+00:01:11.747 --> 00:01:13.915
+additivity and homogeneity,
+
+00:01:13.915 --> 00:01:16.481
+make sampling a linear map.
+
+00:01:18.377 --> 00:01:21.982
+Now subtract the two
+polynomials we tried.
+
+00:01:21.982 --> 00:01:24.376
+Before doing any arithmetic,
+
+00:01:24.376 --> 00:01:34.666
+predict the pair of readings
+for x squared minus one.
+
+00:01:34.786 --> 00:01:36.662
+Both readings vanish.
+
+00:01:36.662 --> 00:01:40.978
+The difference of two inputs
+with equal readings always
+
+00:01:40.978 --> 00:01:43.676
+goes to zero. That gives us
+
+00:01:43.676 --> 00:01:46.595
+a way to find all such ambiguities.
+
+00:01:48.880 --> 00:01:52.192
+Every linear map sends zero to zero.
+
+00:01:52.192 --> 00:01:55.055
+That alone cannot prove linearity.
+
+00:01:55.055 --> 00:01:58.932
+Squaring a real input
+passes the zero test but
+
+00:01:58.932 --> 00:02:02.241
+fails when we double the input one.
+

@@ -1,0 +1,116 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-field",
+      "title": "Cancellation in a product",
+      "body": [
+        "In a field, \\(ab=ac\\) and \\(a\\ne0\\) imply \\(b=c\\). Consequently, if \\(ab=0\\), at least one factor must be zero."
+      ],
+      "parts": [
+        {
+          "id": "proof-field",
+          "prompt": "Which field axiom turns the left factor \\(a\\) into the multiplicative identity?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "A nonzero element has a multiplicative inverse.",
+                "b": "Every element has an additive inverse."
+              },
+              "key": "a",
+              "errors": {
+                "b": "Adding \\(-a\\) to the product gives \\(ab-a\\), which still depends on \\(a\\)."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u02/film-field/step-5",
+              "label": "Division and the field axioms"
+            }
+          ],
+          "solution": "Insert the same factor on the left of both sides. The grouping matters.\n\nMultiply both sides by \\(a^{-1}\\). Associativity gives \\((a^{-1}a)b=(a^{-1}a)c\\), hence \\(1b=1c\\) and \\(b=c\\).\n\nTo apply this to a zero product, recall \\(a0=0\\). This follows by expanding \\(a(0+0)\\) and cancelling one copy of \\(a0\\) under addition.\n\nNow either \\(a=0\\) or \\(a\\ne0\\). In the second case, \\(ab=a0\\) forces \\(b=0\\).\n\nIn arithmetic modulo six, \\(2\\cdot1=2\\cdot4\\) because \\(8\\) and \\(2\\) have the same remainder. The distinct residues \\(1\\) and \\(4\\) show exactly where cancellation by \\(2\\) fails."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-finite",
+      "title": "A finite count from a reduced system",
+      "body": [
+        "Let a field have \\(q\\) elements. A consistent system with \\(d\\) free variables has exactly \\(q^d\\) solutions."
+      ],
+      "parts": [
+        {
+          "id": "proof-finite",
+          "prompt": "Over \\(\\mathbb F_2\\), how many choices are there for two ordered free coordinates?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Three",
+                "b": "Four"
+              },
+              "key": "b",
+              "errors": {
+                "a": "The pairs \\((0,1)\\) and \\((1,0)\\) use the same scalars. Can you swap variable names while leaving a solution vector unchanged?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u02/film-finite/step-7",
+              "label": "Free parameters over a finite field"
+            }
+          ],
+          "solution": "List \\((0,0),(0,1),(1,0),(1,1)\\). The mixed pairs give different vectors.\n\nReduce the system. Dividing by a nonzero pivot is legitimate because every such scalar has an inverse in the field.\n\nEach free variable admits \\(q\\) choices independently. Reduced pivot rows then give a unique value for each remaining variable.\n\nEvery solution recovers its own list of free values, so none of the \\(q^d\\) choices is counted twice. For \\(d=0\\) there is one empty list and one solution.\n\nOver the reals, even one free variable gives infinitely many choices. The same equation \\(x+y=1\\) therefore behaves differently over \\(\\mathbb F_2\\) and \\(\\mathbb R\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-functions",
+      "title": "Polynomial identity from pointwise tests",
+      "body": [
+        "Over \\(\\mathbb R\\), if \\(p\\) and \\(q\\) have degree at most two and agree at \\(-1,0,1\\), then they are equal as polynomials."
+      ],
+      "parts": [
+        {
+          "id": "proof-functions",
+          "prompt": "For \\(r=p-q=a+bx+cx^2\\), which pair of evaluations separates the odd and even parts?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(r(1)\\) and \\(r(0)\\) alone",
+                "b": "\\(r(1)\\) and \\(r(-1)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "The polynomial \\(x^2-x\\) vanishes at both points. What happens at the third point?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u02/film-functions/step-8",
+              "label": "Function spaces and bounded degree"
+            }
+          ],
+          "solution": "The coefficient of \\(x\\) changes sign and the coefficient of \\(x^2\\) stays fixed.\n\nAt zero, \\(r(0)=0\\) gives \\(a=0\\). At the other points we get \\(b+c=0\\) and \\(-b+c=0\\).\n\nSubtract to obtain \\(2b=0\\). Therefore \\(b=0\\), and the first of the two equations now gives \\(c=0\\).\n\nEvery coefficient of \\(p-q\\) is zero. This establishes equality independently of any further evaluations.\n\nOver \\(\\mathbb F_2\\) the values \\(1\\) and \\(-1\\) coincide. The nonzero formal polynomial \\(x^2-x\\) then vanishes at every point in the field. Even over \\(\\mathbb R\\), allowing degree three admits the nonzero example \\(x(x-1)(x+1)\\)."
+        }
+      ]
+    }
+  ]
+}

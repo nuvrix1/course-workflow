@@ -1,0 +1,137 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.932
+A complex normal operator in finite
+
+00:00:02.932 --> 00:00:06.234
+dimension admits
+an orthonormal eigenbasis.
+
+00:00:06.234 --> 00:00:10.144
+To see why, start
+with a weaker result,
+
+00:00:10.144 --> 00:00:14.458
+an orthonormal basis giving
+an upper triangular matrix.
+
+00:00:16.499 --> 00:00:19.683
+Compare the lengths
+of the first column
+
+00:00:19.683 --> 00:00:22.155
+and first row. The adjoint
+
+00:00:22.155 --> 00:00:24.969
+exchanges them up to conjugation.
+
+00:00:24.969 --> 00:00:27.070
+For a normal operator,
+
+00:00:27.070 --> 00:00:35.613
+what must happen to b and c?
+
+00:00:35.733 --> 00:00:38.869
+Both vanish. The first direction now
+
+00:00:38.869 --> 00:00:42.024
+separates from
+the remaining directions.
+
+00:00:42.024 --> 00:00:46.048
+Compare the second column
+and second row to force
+
+00:00:46.048 --> 00:00:49.405
+the final off diagonal
+entry to vanish.
+
+00:00:51.447 --> 00:00:53.128
+In any dimension,
+
+00:00:53.128 --> 00:00:54.857
+repeat in order down
+
+00:00:54.857 --> 00:00:57.896
+the diagonal. Each earlier row has
+
+00:00:57.896 --> 00:01:00.612
+already lost its extra entries.
+
+00:01:00.612 --> 00:01:04.408
+Thus the columns describe
+an orthonormal eigenbasis.
+
+00:01:06.645 --> 00:01:10.025
+Conversely, the adjoint
+in an orthonormal
+
+00:01:10.025 --> 00:01:13.649
+eigenbasis is diagonal
+with conjugate entries.
+
+00:01:13.649 --> 00:01:17.495
+Diagonal matrices commute,
+which proves normality.
+
+00:01:19.683 --> 00:01:23.043
+Over the reals
+a quarter turn is normal
+
+00:01:23.043 --> 00:01:26.404
+yet has no real eigenvector. The real
+
+00:01:26.404 --> 00:01:29.235
+spectral theorem uses
+self-adjointness as
+
+00:01:29.235 --> 00:01:32.094
+the necessary and
+sufficient condition.
+
+00:01:34.282 --> 00:01:37.321
+For a real symmetric matrix, allow
+
+00:01:37.321 --> 00:01:41.462
+complex inputs temporarily.
+The complex theorem gives
+
+00:01:41.462 --> 00:01:45.701
+an eigenvector, and self-adjointness
+makes its eigenvalue
+
+00:01:45.701 --> 00:01:46.901
+real.
+
+00:01:48.384 --> 00:01:53.024
+Real and imaginary parts both
+satisfy the same equation.
+
+00:01:53.024 --> 00:01:56.709
+At least one is nonzero. Normalize it,
+
+00:01:56.709 --> 00:02:00.576
+restrict to its invariant
+perpendicular complement,
+
+00:02:00.576 --> 00:02:03.045
+and use induction on dimension.
+
+00:02:05.233 --> 00:02:07.869
+The complement is invariant because
+
+00:02:07.869 --> 00:02:09.373
+moving the operator
+
+00:02:09.373 --> 00:02:10.731
+across leaves it
+
+00:02:10.731 --> 00:02:12.754
+unchanged. Conversely,
+
+00:02:12.754 --> 00:02:15.664
+a real diagonal matrix in orthonormal
+
+00:02:15.664 --> 00:02:18.425
+coordinates equals its own transpose.
+

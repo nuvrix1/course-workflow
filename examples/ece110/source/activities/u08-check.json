@@ -1,0 +1,151 @@
+{
+  "title": "Node voltages and supernodes",
+  "slides": [
+    {
+      "id": "test",
+      "title": "Reversing the source with equal resistors",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "Each node has a 2 kΩ path to ground. A 4 mA current enters node A. Reverse the source linking A and B so that A − B changes from 2 V to −2 V. What happens to the sum of the node voltages?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "New sum",
+              "choices": {
+                "a": "4 V",
+                "b": "8 V",
+                "c": "12 V"
+              },
+              "feedback": "The source changes the difference. Which equation fixes the sum?",
+              "key": "b"
+            }
+          ],
+          "solution": "The boundary equation is A/2 + B/2 = 4 in volts and milliamps. It fixes A + B = 8 V for either polarity.",
+          "hint": "Add the two resistor currents. The incoming current stays the same.",
+          "review": [
+            {
+              "target": "u08-lesson/model/rule",
+              "label": "Two nodes joined by a voltage source"
+            }
+          ],
+          "note": "Why is the linking source absent from the current balance?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Current direction from two negative readings",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A \\(2\\,\\Omega\\) resistor joins \\(b\\) at \\(-1\\,\\mathrm V\\) to \\(c\\) at \\(-5\\,\\mathrm V\\). Which current description is correct?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "2 A from c to b",
+                "b": "2 A from b to c",
+                "c": "3 A from b to c"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which of the two negative numbers is greater?",
+                "c": "Should the magnitudes be added before subtracting the signed readings?"
+              }
+            }
+          ],
+          "hint": "Use the signed reading at b minus the signed reading at c.",
+          "solution": "\\(V_b-V_c=-1-(-5)=4\\,\\mathrm V\\). The current from b to c is \\(4/2=2\\,\\mathrm A\\).",
+          "review": [
+            {
+              "target": "u08-lesson/film-reference/step-4",
+              "label": "Node voltage and the ground reference"
+            }
+          ],
+          "note": "Explain which potential is higher relative to the common reference."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Current injection with a reversed arrow",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A node connects to \\(6\\,\\mathrm V\\) through \\(3\\,\\Omega\\) and to ground through \\(6\\,\\Omega\\). A current source now pulls \\(1\\,\\mathrm A\\) out of the node. What is the node voltage?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "2 V",
+                "b": "6 V",
+                "c": "8 V"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which way would the current source point if the six ohm branch alone took all of its current?",
+                "c": "At eight volts would any branch bring current in?"
+              }
+            }
+          ],
+          "hint": "Count the one amp leaving as positive along with both resistor currents.",
+          "solution": "\\((x-6)/3+x/6+1=0\\) gives \\(3x=6\\) and \\(x=2\\,\\mathrm V\\). The branch from six volts supplies both exits.",
+          "review": [
+            {
+              "target": "u08-lesson/film-balance/step-4",
+              "label": "KCL at a node fed by two sources"
+            }
+          ],
+          "note": "Explain the sign of the current source in a leaving sum."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "New path from the fixed supply",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "A supernode contains \\(b\\) and \\(c\\) connected by an ideal voltage source. A resistor \\(R\\) is added between \\(c\\) and a known \\(10\\,\\mathrm V\\) node outside the boundary. Which term is added to the leaving sum?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(V_c/R\\)",
+                "b": "No term",
+                "c": "\\((V_c-10)/R\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which end of the resistor is grounded?",
+                "b": "Is the ten volt node part of the region around b and c?"
+              }
+            }
+          ],
+          "hint": "Start at the terminal inside the boundary. Where is the other end?",
+          "solution": "The new resistor crosses the boundary. Its outward drop is \\(V_c-10\\) in volts. The floating source still fixes the same difference between b and c.",
+          "review": [
+            {
+              "target": "u08-lesson/film-crossings/step-2",
+              "label": "Additional branches crossing a supernode"
+            }
+          ],
+          "note": "Identify both ends of this branch and distinguish it from an internal connection."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

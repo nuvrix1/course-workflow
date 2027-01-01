@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "id": "ece110",
+  "edition": "first",
+  "layout": "engineering",
+  "title": "ECE 110 · Introduction to Electronics",
+  "studyNotice": "An independently authored study resource for ECE 110 at the University of Illinois Urbana-Champaign (UIUC).",
+  "disclaimer": "Independent study edition · No university affiliation or endorsement",
+  "contentNotice": "Introduction to Electronics contributors. Original lessons, drawings and practice for ECE 110. No university affiliation or endorsement.\n\nSource https://github.com/nuvrix1/course-workflow/tree/main/examples/ece110\nTeaching materials licensed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/\nAdapted from the contributors’ independent study lessons. The boards use new silent timing, vector drawings and MathML. The questions include revised explanations, additional examples and links to the new diagrams.",
+  "sections": [
+    {
+      "id": "measurements",
+      "title": "Charge, energy and measurements",
+      "units": [
+        {
+          "id": "u01",
+          "title": "Charge, current and resistor connections",
+          "goal": "Track charge through parallel branches and predict the effect of rewiring them in series.",
+          "prelecture": "u01-lesson",
+          "checkpoint": "u01-check",
+          "homework": "u01-practice",
+          "notes": "u01-notes",
+          "practice": [
+            "u01-guide"
+          ]
+        },
+        {
+          "id": "u02",
+          "title": "Energy storage and efficiency",
+          "goal": "Work backward from a target capacitor voltage to the energy and time required at the supply.",
+          "prelecture": "u02-lesson",
+          "checkpoint": "u02-check",
+          "homework": "u02-practice",
+          "notes": "u02-notes",
+          "practice": [
+            "u02-guide"
+          ]
+        },
+        {
+          "id": "u03",
+          "title": "Resistor networks and power",
+          "goal": "Reduce parallel paths, recover the branch currents and check the sum of the dissipated powers.",
+          "prelecture": "u03-lesson",
+          "checkpoint": "u03-check",
+          "homework": "u03-practice",
+          "notes": "u03-notes",
+          "practice": [
+            "u03-guide"
+          ]
+        },
+        {
+          "id": "u04",
+          "title": "Loop equations and meters",
+          "goal": "Include meter resistance in a loop equation and interpret the sign of the reading.",
+          "prelecture": "u04-lesson",
+          "checkpoint": "u04-check",
+          "homework": "u04-practice",
+          "notes": "u04-notes",
+          "practice": [
+            "u04-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circuits",
+      "title": "Waveforms and circuit models",
+      "units": [
+        {
+          "id": "u05",
+          "title": "Time-average and RMS power",
+          "goal": "Match a waveform to the steady voltage that gives the same resistor heating.",
+          "prelecture": "u05-lesson",
+          "checkpoint": "u05-check",
+          "homework": "u05-practice",
+          "notes": "u05-notes",
+          "practice": [
+            "u05-guide"
+          ]
+        },
+        {
+          "id": "u06",
+          "title": "Source characteristics and signed power",
+          "goal": "Use the direction of a current reference to decide when a source absorbs power.",
+          "prelecture": "u06-lesson",
+          "checkpoint": "u06-check",
+          "homework": "u06-practice",
+          "notes": "u06-notes",
+          "practice": [
+            "u06-guide"
+          ]
+        },
+        {
+          "id": "u07",
+          "title": "Thévenin and Norton equivalents",
+          "goal": "Infer a linear port model from load measurements and predict its behavior with a new load.",
+          "prelecture": "u07-lesson",
+          "checkpoint": "u07-check",
+          "homework": "u07-practice",
+          "notes": "u07-notes",
+          "practice": [
+            "u07-guide"
+          ]
+        },
+        {
+          "id": "u08",
+          "title": "Node voltages and supernodes",
+          "goal": "Draw a boundary around a voltage source between unknown nodes and solve for both node voltages.",
+          "prelecture": "u08-lesson",
+          "checkpoint": "u08-check",
+          "homework": "u08-practice",
+          "notes": "u08-notes",
+          "practice": [
+            "u08-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devices",
+      "title": "Diodes and transistor circuits",
+      "units": [
+        {
+          "id": "u09",
+          "title": "Diodes, rectifiers and clippers",
+          "goal": "Predict when a diode conducts and use its forward drop to find rectified and clipped voltages.",
+          "prelecture": "u09-lesson",
+          "checkpoint": "u09-check",
+          "homework": "u09-practice",
+          "notes": "u09-notes",
+          "practice": [
+            "u09-guide"
+          ]
+        },
+        {
+          "id": "u10",
+          "title": "BJT bias and operating regions",
+          "goal": "Compare base drive with the collector load limit to identify cutoff, active operation or saturation.",
+          "prelecture": "u10-lesson",
+          "checkpoint": "u10-check",
+          "homework": "u10-practice",
+          "notes": "u10-notes",
+          "practice": [
+            "u10-guide"
+          ]
+        },
+        {
+          "id": "u11",
+          "title": "BJT transfer curves and dissipation",
+          "goal": "Trace collector voltage and power as the input moves from cutoff to saturation.",
+          "prelecture": "u11-lesson",
+          "checkpoint": "u11-check",
+          "homework": "u11-practice",
+          "notes": "u11-notes",
+          "practice": [
+            "u11-guide"
+          ]
+        },
+        {
+          "id": "u12",
+          "title": "MOSFET characteristics and load lines",
+          "goal": "Intersect a drain load line with a transistor model and verify the operating region.",
+          "prelecture": "u12-lesson",
+          "checkpoint": "u12-check",
+          "homework": "u12-practice",
+          "notes": "u12-notes",
+          "practice": [
+            "u12-guide"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applications",
+      "title": "Logic and light",
+      "units": [
+        {
+          "id": "u13",
+          "title": "CMOS logic and switching power",
+          "goal": "Trace the conducting path in a CMOS gate and estimate its capacitive switching power.",
+          "prelecture": "u13-lesson",
+          "checkpoint": "u13-check",
+          "homework": "u13-practice",
+          "notes": "u13-notes",
+          "practice": [
+            "u13-guide"
+          ]
+        },
+        {
+          "id": "u14",
+          "title": "Photons, photodiodes and solar cells",
+          "goal": "Convert incident light into photocurrent and check the power available from a solar cell.",
+          "prelecture": "u14-lesson",
+          "checkpoint": "u14-check",
+          "homework": "u14-practice",
+          "notes": "u14-notes",
+          "practice": [
+            "u14-guide"
+          ]
+        }
+      ]
+    }
+  ],
+  "noteModels": "electronics"
+}

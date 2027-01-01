@@ -1,0 +1,116 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-operations",
+      "title": "Reversing a simultaneous row change",
+      "body": [
+        "For two equations write \\(r_i=L_i(x)-b_i\\). Replace their residuals by \\(s_1=r_1+r_2\\) and \\(s_2=r_1-r_2\\). Over the reals, requiring both new residuals to vanish preserves the solution set."
+      ],
+      "parts": [
+        {
+          "id": "proof-operations",
+          "prompt": "What proves that the new equations have no extra solutions?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Substitute \\(r_1=r_2=0\\).",
+                "b": "Recover \\(r_1\\) and \\(r_2\\) from the new pair."
+              },
+              "key": "b",
+              "errors": {
+                "a": "That checks the old solutions. Start with a point satisfying the new equations and work backward."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u01/film-operations/step-4",
+              "label": "Reversible row operations"
+            }
+          ],
+          "solution": "Add and subtract the new residuals. Which number must you divide by?\n\nAn old solution has \\(r_1=r_2=0\\), hence \\(s_1=s_2=0\\).\n\nIn the reverse direction, \\(s_1+s_2=2r_1\\) and \\(s_1-s_2=2r_2\\). Both left sides vanish at any new solution.\n\nDivision by two gives \\(r_1=r_2=0\\). These two implications give equality of solution sets.\n\nReplace the second new residual by \\(2r_1+2r_2\\). The new pair can no longer distinguish \\(r_1=r_2=0\\) from \\(r_1=1,\\ r_2=-1\\). For the original equations \\(x=0,\\ y=0\\) this adds the spurious solution \\((1,-1)\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-parameters",
+      "title": "Free parameters and the solution count",
+      "body": [
+        "A consistent real system with \\(n\\) variables and \\(r\\) pivot columns in its coefficient matrix has exactly one solution for each ordered list of \\(n-r\\) free values."
+      ],
+      "parts": [
+        {
+          "id": "proof-parameters",
+          "prompt": "Once the free values are fixed, why can two different pivot rows be solved independently in reduced echelon form?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "Each pivot column is zero outside its own pivot row.",
+                "b": "Every pivot equals one."
+              },
+              "key": "a",
+              "errors": {
+                "b": "The equations \\(x+y=4,\\ y=1\\) both have leading ones. The first equation still refers to the second pivot variable."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u01/film-parameters/step-3",
+              "label": "Free parameters and solution dimension"
+            }
+          ],
+          "solution": "In each nonzero row, exactly one pivot variable remains after the free values are substituted.\n\nConsistency rules out a pivot in the augmented column. Any row below the last pivot is the equality \\(0=0\\).\n\nAssign real numbers to the nonpivot variables. Each remaining row now reads \\(x_j=b_i-\\sum_k a_{ik}x_k\\), with the sum over free indices only. This supplies one solution.\n\nTwo different parameter lists differ at a free coordinate of the resulting vector. Every solution appears because its own free coordinates force its pivot coordinates.\n\nDrop consistency. The equations \\(x+y=3\\) and \\(x+y=4\\) have a nonpivot variable, yet no value of it can satisfy the contradictory row. Check the augmented column first."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-directions",
+      "title": "Moving the starting point of a solution set",
+      "body": [
+        "Let \\(H\\) be the solutions of \\(Ax=0\\). If \\(p\\) and \\(q\\) solve \\(Ax=b\\), then \\(p+H=q+H\\). Here \\(p+H\\) means all vectors \\(p+h\\) with \\(h\\in H\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-directions",
+          "prompt": "To rewrite an arbitrary \\(p+h\\) starting at \\(q\\), which direction should you use?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\((p-q)+h\\)",
+                "b": "\\((q-p)+h\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Adding \\(q\\) gives \\(2q-p+h\\). Solve the equality \\(p+h=q+k\\) for \\(k\\) first."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u01/film-directions/step-4",
+              "label": "A particular solution and its directions"
+            }
+          ],
+          "solution": "Adding \\(q\\) cancels the negative \\(q\\). Check the right side after applying \\(A\\).\n\nFor any \\(h\\in H\\), set \\(k=p-q+h\\). Distributing each equation over the sum gives \\(Ak=b-b+0=0\\).\n\nThus \\(p+h=q+k\\) belongs to \\(q+H\\). This proves \\(p+H\\subseteq q+H\\).\n\nInterchanging \\(p\\) and \\(q\\) proves the reverse inclusion. For example, both \\((3,0)\\) and \\((1,2)\\) generate the line \\(x+y=3\\) using directions \\((t,-t)\\).\n\nUse a starting point \\(q\\) with \\(Aq\\ne b\\). Every point \\(q+h\\) then has right side \\(Aq\\) and misses the original system. The directions alone do not locate the solution set."
+        }
+      ]
+    }
+  ]
+}

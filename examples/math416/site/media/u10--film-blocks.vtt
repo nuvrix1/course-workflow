@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.236
+A matrix has a block of size three
+
+00:00:03.236 --> 00:00:07.242
+and a block of size
+one at eigenvalue five.
+
+00:00:07.242 --> 00:00:12.524
+A third block of size two belongs
+to eigenvalue negative one.
+
+00:00:14.419 --> 00:00:16.020
+The diagonal contains
+
+00:00:16.020 --> 00:00:18.913
+four fives. Does that mean four
+
+00:00:18.913 --> 00:00:22.068
+independent eigenvectors
+for five? Count
+
+00:00:22.068 --> 00:00:32.650
+the directions killed by a single
+application of the shift.
+
+00:00:32.770 --> 00:00:35.808
+Each block at five supplies just its
+
+00:00:35.808 --> 00:00:40.625
+first vector. The block at
+negative one supplies none.
+
+00:00:40.625 --> 00:00:46.105
+The geometric multiplicity is
+the number of blocks at five, namely
+
+00:00:46.105 --> 00:00:47.305
+two.
+
+00:00:48.740 --> 00:00:52.089
+The generalized eigenspace
+includes the entire
+
+00:00:52.089 --> 00:00:54.659
+two blocks. Its dimension is
+
+00:00:54.659 --> 00:00:58.234
+three plus one, giving
+algebraic multiplicity
+
+00:00:58.234 --> 00:01:01.544
+four. The mismatch rules
+out diagonalization.
+
+00:01:03.926 --> 00:01:07.141
+At negative one, one block of size
+
+00:01:07.141 --> 00:01:10.685
+two contributes one ordinary
+eigenvector direction
+
+00:01:10.685 --> 00:01:13.225
+and two generalized directions.
+
+00:01:13.225 --> 00:01:16.211
+The algebraic counts add to six.
+
+00:01:18.106 --> 00:01:20.712
+The characteristic polynomial includes
+
+00:01:20.712 --> 00:01:23.897
+a factor for every diagonal position.
+
+00:01:23.897 --> 00:01:26.692
+At five the exponent is four.
+
+00:01:26.692 --> 00:01:30.050
+At negative one the exponent is two.
+
+00:01:31.945 --> 00:01:34.983
+We can even recover block sizes from
+
+00:01:34.983 --> 00:01:37.103
+shifted kernel dimensions.
+
+00:01:37.103 --> 00:01:40.013
+Each extra power captures one further
+
+00:01:40.013 --> 00:01:44.679
+vector in every chain long
+enough to reach that step.
+
+00:01:46.623 --> 00:01:47.935
+For five,
+
+00:01:47.935 --> 00:01:49.417
+the first step
+
+00:01:49.417 --> 00:01:50.786
+gains two,
+
+00:01:50.786 --> 00:01:53.201
+the second gains one,
+
+00:01:53.201 --> 00:01:55.558
+the third gains one.
+
+00:01:55.558 --> 00:01:58.145
+That reveals two blocks,
+
+00:01:58.145 --> 00:02:02.022
+only one of which
+reaches length three.
+

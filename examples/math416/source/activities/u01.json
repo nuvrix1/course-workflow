@@ -1,0 +1,4393 @@
+{
+  "title": "Linear systems and row reduction",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-lines",
+      "title": "Common solutions of two equations",
+      "scene": {
+        "alt": "Common solutions of two equations.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "circle",
+            "at": [
+              200.64,
+              137.14
+            ],
+            "r": 49.52,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              200.64,
+              137.14
+            ],
+            "r": 46.06,
+            "color": "none",
+            "fill": "#f4f7fa"
+          },
+          "art-1-3": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              200.64,
+              137.14
+            ],
+            "text": "?",
+            "size": 43.12,
+            "anchor": "middle"
+          },
+          "art-1-4": {
+            "type": "circle",
+            "at": [
+              328.47,
+              137.14
+            ],
+            "r": 49.52,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-5": {
+            "type": "circle",
+            "at": [
+              328.47,
+              137.14
+            ],
+            "r": 46.06,
+            "color": "none",
+            "fill": "#f4f7fa"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              328.47,
+              137.14
+            ],
+            "text": "?",
+            "size": 43.12,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "circle",
+            "at": [
+              456.3,
+              137.14
+            ],
+            "r": 49.52,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-8": {
+            "type": "circle",
+            "at": [
+              456.3,
+              137.14
+            ],
+            "r": 46.06,
+            "color": "none",
+            "fill": "#f4f7fa"
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              456.3,
+              137.14
+            ],
+            "text": "?",
+            "size": 43.12,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "circle",
+            "at": [
+              619.82,
+              96.84
+            ],
+            "r": 19.58,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-11": {
+            "type": "circle",
+            "at": [
+              619.82,
+              96.84
+            ],
+            "r": 17.27,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              619.82,
+              176.3
+            ],
+            "r": 19.58,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              619.82,
+              176.3
+            ],
+            "r": 17.27,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-14": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              740.74,
+              96.84
+            ],
+            "text": "2 points",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              740.74,
+              176.3
+            ],
+            "text": "1 point",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3\\phantom{,\\quad 2x+y=4}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3,\\quad 2x+y\\phantom{=4}",
+            "size": 46
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3,\\quad 2x+y=4",
+            "size": 46
+          },
+          "art-2-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.98,
+            "at": [
+              87.79,
+              198.18
+            ],
+            "to": [
+              316.95,
+              198.18
+            ]
+          },
+          "art-2-2": {
+            "type": "area",
+            "points": [
+              [
+                325.94,
+                198.18
+              ],
+              [
+                312.12,
+                202.88
+              ],
+              [
+                312.12,
+                193.48
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-2-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.98,
+            "at": [
+              151.12,
+              250.0
+            ],
+            "to": [
+              151.12,
+              33.27
+            ]
+          },
+          "art-2-4": {
+            "type": "area",
+            "points": [
+              [
+                151.12,
+                24.29
+              ],
+              [
+                155.82,
+                38.11
+              ],
+              [
+                146.43,
+                38.11
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-2-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              342.06,
+              198.18
+            ],
+            "text": "x",
+            "size": 24.32,
+            "anchor": "middle"
+          },
+          "art-2-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              94.7,
+              32.35
+            ],
+            "text": "y",
+            "size": 24.32,
+            "anchor": "middle"
+          },
+          "art-2-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              132.7,
+              215.45
+            ],
+            "text": "0",
+            "size": 16.58,
+            "anchor": "middle"
+          },
+          "art-2-8": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              189.13,
+              202.74
+            ],
+            "to": [
+              189.13,
+              193.62
+            ]
+          },
+          "art-2-9": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              146.56,
+              160.18
+            ],
+            "to": [
+              155.68,
+              160.18
+            ]
+          },
+          "art-2-10": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              189.13,
+              232.38
+            ],
+            "text": "1",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-11": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              118.82,
+              160.18
+            ],
+            "text": "1",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              227.13,
+              202.74
+            ],
+            "to": [
+              227.13,
+              193.62
+            ]
+          },
+          "art-2-13": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              146.56,
+              122.17
+            ],
+            "to": [
+              155.68,
+              122.17
+            ]
+          },
+          "art-2-14": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              227.13,
+              232.38
+            ],
+            "text": "2",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-15": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              118.82,
+              122.17
+            ],
+            "text": "2",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-16": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              265.13,
+              202.74
+            ],
+            "to": [
+              265.13,
+              193.62
+            ]
+          },
+          "art-2-17": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              146.56,
+              84.17
+            ],
+            "to": [
+              155.68,
+              84.17
+            ]
+          },
+          "art-2-18": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              265.13,
+              232.38
+            ],
+            "text": "3",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-19": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              118.82,
+              84.17
+            ],
+            "text": "3",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-20": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              303.13,
+              202.74
+            ],
+            "to": [
+              303.13,
+              193.62
+            ]
+          },
+          "art-2-21": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.49,
+            "at": [
+              146.56,
+              46.17
+            ],
+            "to": [
+              155.68,
+              46.17
+            ]
+          },
+          "art-2-22": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              303.13,
+              232.38
+            ],
+            "text": "4",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-23": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              118.82,
+              46.17
+            ],
+            "text": "4",
+            "size": 17.69,
+            "anchor": "middle"
+          },
+          "art-2-24": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              633.64,
+              53.08
+            ],
+            "text": "x  blue counters       y  white counters",
+            "size": 24.32,
+            "anchor": "middle"
+          },
+          "art-2-25": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              633.64,
+              121.02
+            ],
+            "text": "x + y = 3",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "art-2-26": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              633.64,
+              187.81
+            ],
+            "text": "2x + y = 4",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "art-5-26": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              633.64,
+              187.81
+            ],
+            "text": "2x + 2y = 4",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "art-7-26": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              633.64,
+              187.81
+            ],
+            "text": "2x + 2y = 6",
+            "size": 28.74,
+            "anchor": "middle"
+          },
+          "art-2-27": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.96,
+            "at": [
+              130.98,
+              64.03
+            ],
+            "to": [
+              289.45,
+              222.5
+            ]
+          },
+          "art-2-28": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              146.18,
+              36.29
+            ],
+            "to": [
+              249.93,
+              243.78
+            ]
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2x+y)-(x+y)\\phantom{=4-3}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(2x+y)-(x+y)=4-3",
+            "size": 46
+          },
+          "art-3-29": {
+            "type": "circle",
+            "at": [
+              189.13,
+              122.17
+            ],
+            "r": 6.91,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)\\phantom{=(1,2)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)=(1,2)",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a_1x_1+\\cdots+a_nx_n\\phantom{=b}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "a_1x_1+\\cdots+a_nx_n=b",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3\\phantom{,\\quad 2x+2y=4}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3,\\quad 2x+2y=4",
+            "size": 46
+          },
+          "art-6-28": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              129.84,
+              100.89
+            ],
+            "to": [
+              251.45,
+              222.5
+            ]
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "2(x+y)\\phantom{=6\\ne4}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "2(x+y)=6\\phantom{\\ne4}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "2(x+y)=6\\ne4",
+            "size": 46
+          },
+          "art-7-28": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              130.98,
+              64.03
+            ],
+            "to": [
+              148.46,
+              81.51
+            ]
+          },
+          "art-7-29": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              166.2,
+              99.25
+            ],
+            "to": [
+              183.68,
+              116.73
+            ]
+          },
+          "art-7-30": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              201.41,
+              134.46
+            ],
+            "to": [
+              218.9,
+              151.94
+            ]
+          },
+          "art-7-31": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              236.63,
+              169.68
+            ],
+            "to": [
+              254.11,
+              187.16
+            ]
+          },
+          "art-7-32": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.96,
+            "at": [
+              271.85,
+              204.89
+            ],
+            "to": [
+              289.33,
+              222.37
+            ]
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3\\phantom{,\\quad 2x+2y=6}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+y=3,\\quad 2x+2y=6",
+            "size": 46
+          },
+          "art-8-33": {
+            "type": "circle",
+            "at": [
+              151.12,
+              84.17
+            ],
+            "r": 6.91,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(x,y)=(t,3-t),\\quad t\\in\\mathbb R",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Common solutions of two equations",
+          "say": "In this unit we'll ask how many solutions a system of linear equations can have. We'll start with two lines in the plane, then use elimination to handle more unknowns. A box holds three counters. Each blue counter scores two points and each white counter scores one. The score is four. Can you recover both counts?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 35,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 48,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Let x count the blue counters and y the white. Subtract the count from the score. Every counter contributes one point, and the blue ones add the difference.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-1",
+                "art-2-2",
+                "art-2-3",
+                "art-2-4",
+                "art-2-5",
+                "art-2-6",
+                "art-2-7",
+                "art-2-8",
+                "art-2-9",
+                "art-2-10",
+                "art-2-11",
+                "art-2-12",
+                "art-2-13",
+                "art-2-14",
+                "art-2-15",
+                "art-2-16",
+                "art-2-17",
+                "art-2-18",
+                "art-2-19",
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "art-2-23",
+                "art-2-24",
+                "art-2-25",
+                "art-2-26",
+                "art-2-27",
+                "art-2-28"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-3",
+                "art-1-6",
+                "art-1-9",
+                "art-1-14",
+                "art-1-15"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-4",
+                "art-1-5",
+                "art-1-7",
+                "art-1-8",
+                "art-1-10",
+                "art-1-11",
+                "art-1-12",
+                "art-1-13"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "That leaves one blue and two white. Check both equations. Even if x and y can be any real numbers, only this pair lies on both lines.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Each equation is linear. The unknowns occur to the first power with fixed coefficients. A product of two unknowns would change the problem.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Change the scoring rule to two points for every counter. Keep the total count of three and the score of four. Where do the new lines meet?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-26",
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-26",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-28",
+                "art-3-29"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "They are parallel and distinct. Twice the count requires six points, yet the score says four. A system with no common solution is inconsistent.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-28"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Correct the score to six. Both equations now describe the same line. Over the reals, every choice of x determines a solution, so there are infinitely many.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-26",
+                "art-7-28",
+                "art-7-29",
+                "art-7-30",
+                "art-7-31",
+                "art-7-32",
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-26",
+                "eq-5-2",
+                "eq-6-3"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-6-28"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "A consistent system has at least one solution. To describe every real solution here, name x as a parameter t. Then y equals three minus t.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-33"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-8-33": [
+                  114.01,
+                  114.01
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-lines",
+      "kind": "problem",
+      "title": "A change of coefficients",
+      "parts": [
+        {
+          "id": "extra-answer-predict-lines",
+          "prompt": "Over \\(\\mathbb R\\), keep \\(x+y=3\\) and replace the second equation by \\(3x+3y=8\\). How many common solutions remain?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "None",
+                "b": "Exactly one",
+                "c": "Infinitely many"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Try subtracting three times the first equation. Is a variable left to solve for?",
+                "c": "When you rescale a line equation, which side besides the coefficients must also change?"
+              }
+            }
+          ],
+          "hint": "What value does the first equation force for the left side of the second?",
+          "solution": "The first equation gives \\(3x+3y=9\\). No pair satisfies both that equality and \\(3x+3y=8\\).",
+          "review": [
+            {
+              "target": "u01/film-lines/step-5",
+              "label": "Common solutions of two equations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-operations",
+      "title": "Reversible row operations",
+      "scene": {
+        "alt": "Reversible row operations.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "R_1:x+2y=7\\phantom{,\\qquad R_2:3x-y=0}",
+            "size": 49
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "R_1:x+2y=7,\\qquad R_2:3x-y=0",
+            "size": 49
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "R_2\\gets R_2-3R_1\\phantom{:\\quad -7y=-21}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "R_2\\gets R_2-3R_1:\\quad -7y\\phantom{=-21}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "R_2\\gets R_2-3R_1:\\quad -7y=-21",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x+2y=7\\phantom{,\\quad -7y=-21}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x+2y=7,\\quad -7y=-21",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "-7y+3(x+2y)\\phantom{=-21+21}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "-7y+3(x+2y)=-21+21",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "-7y=-21\\phantom{\\iff y=3}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "-7y=-21\\iff y=3",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x+2y=7,\\ y=3\\phantom{\\iff x=1,\\ y=3}",
+            "size": 49
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x+2y=7,\\ y=3\\iff x=1,\\ y=3",
+            "size": 49
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\cdot y\\phantom{=0\\cdot 3\\iff 0=0}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\cdot y=0\\cdot 3\\phantom{\\iff 0=0}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\cdot y=0\\cdot 3\\iff 0=0",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_i\\gets R_i+aR_j\\phantom{,\\qquad i\\ne j}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_i\\gets R_i+aR_j,\\qquad i\\ne j",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Reversible row operations",
+          "say": "Consider x plus twice y equals seven, and three x minus y equals zero. What would cancel x in the second equation while keeping all the information?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 8,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Keep the first equation. Subtract three times that equation from the second. The x terms cancel and the right side becomes zero minus twenty one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Every original solution satisfies the new equation because subtracting equal quantities preserves equality. But how do we know the new system has no extra solutions?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Add three copies of the retained first row back. Anyone satisfying the new equations must satisfy the old second equation too. The reverse operation proves the other inclusion.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Return to negative seven y equals negative twenty one. Divide both sides by negative seven. Any factor except zero has a reciprocal, so scaling is reversible.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Use this in the first row. Subtract twice the new second equation, giving x equals one. Exchanging the order of equations also preserves every solution.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "What if the scale factor is zero? Multiplying the equation for y by zero would make a true statement for every y. The reverse step is lost.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "That is the test for an allowed move. Specify how to undo it. For a row replacement, keep the source row and reverse the sign of its multiplier.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -162
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-operations",
+      "kind": "problem",
+      "title": "Information lost in elimination",
+      "parts": [
+        {
+          "id": "extra-answer-predict-operations",
+          "prompt": "For \\(x+y=7,\\ x-y=1\\), a student replaces both equations simultaneously by their sum, leaving two copies of \\(2x=8\\). Which statement is correct?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Every new solution satisfies both original equations.",
+                "b": "The new system has extra solutions.",
+                "c": "The new system is inconsistent."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check \\((4,0)\\) against each system.",
+                "c": "Do the two new equations impose different values on \\(x\\)?"
+              }
+            }
+          ],
+          "hint": "After both replacements, which equation determines \\(y\\)?",
+          "solution": "The new system accepts every \\((4,y)\\), including \\((4,0)\\). The original requires \\((4,3)\\). Keeping one original equation would let us undo a single row replacement.",
+          "review": [
+            {
+              "target": "u01/film-operations/step-3",
+              "label": "Reversible row operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-augmented",
+      "title": "Augmented matrices and column order",
+      "scene": {
+        "alt": "Augmented matrices and column order.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "y-z=-1,\\quad x+2z=5,\\quad 2x+y+3z=9",
+            "size": 38
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\begin{array}{ccc|c}x&y&z&b\\\\0&1&-1&-1\\end{array}",
+            "size": 32
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}0&1&-1&-1\\\\1&0&2&5\\\\2&1&3&9\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_1\\leftrightarrow\\;?",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&0&2&5\\\\0&1&-1&-1\\\\2&1&3&9\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_3-2R_1\\phantom{=\\left[\\begin{array}{ccc|c}0&1&-1&-1\\end{array}\\right]}",
+            "size": 32
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_3-2R_1=\\left[\\begin{array}{ccc|c}0&1&-1&-1\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&0&2&5\\\\0&1&-1&-1\\\\0&0&0&0\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x=5-2z\\phantom{,\\qquad y=z-1}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x=5-2z,\\qquad y=z-1",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Augmented matrices and column order",
+          "say": "Three unknowns appear across three equations. One row has no x term. Another has no y term. How can we keep their coefficients aligned during elimination?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Fix the column order as x, y, z, then the right side. A missing term gets a zero. Read the first equation across in that order.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The rectangular block of coefficients is the coefficient matrix. Appending the right sides gives this augmented matrix. Check the second row against the original equation.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "A leading entry is the first nonzero entry in a nonzero row. Can we move a leading entry into the first column of the top row?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Swap the top two rows, including their right sides. Now the first row starts with one. That entry is our first pivot for elimination.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -324
+                ],
+                "eq-4-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Subtract twice the first row from the last. The third coefficient becomes three minus four. The right side becomes nine minus ten.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -324
+                ],
+                "eq-5-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "The last two rows now match. Subtract the second from the third to get an all zero row. It imposes no additional condition.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The two pivot columns give x and y in terms of z. With z equal to one, for instance, we get three comma zero comma one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-augmented",
+      "kind": "problem",
+      "title": "A missing variable in the middle",
+      "parts": [
+        {
+          "id": "extra-answer-predict-augmented",
+          "prompt": "Use column order \\(x,y,z\\) and then the right side. Which row represents \\(2z-3x=7\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\([2,0,-3\\mid7]\\)",
+                "b": "\\([-3,2,0\\mid7]\\)",
+                "c": "\\([-3,0,2\\mid7]\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "What coefficient does this row assign to \\(x\\)?",
+                "b": "Which variable is missing from the equation?"
+              }
+            }
+          ],
+          "hint": "Write a coefficient beside each variable in the fixed order, including absent variables.",
+          "solution": "Write \\(-3x+0y+2z=7\\). The middle zero belongs to \\(y\\), and the last entry is the right side.",
+          "review": [
+            {
+              "target": "u01/film-augmented/step-2",
+              "label": "Augmented matrices and column order"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-pivots",
+      "title": "From echelon form to reduced form",
+      "scene": {
+        "alt": "From echelon form to reduced form.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&2&-1&5\\\\-1&0&3&-1\\\\2&4&1&13\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "R_2\\gets R_2+R_1\\phantom{,\\quad R_3\\gets R_3-2R_1}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "R_2\\gets R_2+R_1,\\quad R_3\\gets R_3-2R_1",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&2&-1&5\\\\0&2&2&4\\\\0&0&3&3\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&2&-1&5\\\\0&1&1&2\\\\0&0&1&1\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_1\\gets R_1+R_3\\phantom{,\\quad R_2\\gets R_2-R_3}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_1\\gets R_1+R_3,\\quad R_2\\gets R_2-R_3",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&2&0&6\\\\0&1&0&1\\\\0&0&1&1\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&0&0&4\\\\0&1&0&1\\\\0&0&1&1\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(4)+4(1)+1\\phantom{=13}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(4)+4(1)+1=13",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "From echelon form to reduced form",
+          "say": "Start with this augmented matrix. The first row reads x plus twice y minus z equals five. Use its leading one to clear the column below.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Add the first row to the second. Subtract twice the first row from the third. Include the right side in both operations.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The leading entries are now one, two and three, stepping rightward. Each has only zeros below. This is echelon form. Any all zero rows would go last.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "For reduced echelon form each pivot must be one and alone in its column. Divide the second row by two and the third by three. What still needs clearing?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Start at the rightmost pivot, in column three. Add the last row to the first to cancel negative one. Subtract it from the second to cancel positive one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -324
+                ],
+                "eq-4-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Now column three is clear above its pivot. The first equation is x plus twice y equals six. The second tells us y is one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Subtract twice the second row from the first. Each pivot stands alone. Reading the final column gives x equals four, y equals one and z equals one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Different legal choices can produce different echelon forms. The reduced form is unique. Check our solution against the original third equation, including the coefficient four on y.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-1": [
+                  0,
+                  -324
+                ],
+                "eq-7-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-pivots",
+      "kind": "problem",
+      "title": "An entry above a pivot",
+      "parts": [
+        {
+          "id": "extra-answer-predict-pivots",
+          "prompt": "Consider \\(\\left[\\begin{array}{ccc|c}1&4&0&2\\\\0&1&-2&3\\\\0&0&0&0\\end{array}\\right]\\). What is its present form?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Echelon but not reduced",
+                "b": "Reduced echelon",
+                "c": "Neither"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Read down column two. Is the leading one the only nonzero entry?",
+                "c": "Which part of the ordinary echelon test concerns entries above a pivot?"
+              }
+            }
+          ],
+          "hint": "Locate the leading one in each nonzero row. Inspect the entire column above and below each one.",
+          "solution": "The leading entries step to the right and the zero row is last. Column two contains \\(4\\) above its pivot. Subtracting four times row two from row one clears it. The nonpivot third column need not be cleared.",
+          "review": [
+            {
+              "target": "u01/film-pivots/step-3",
+              "label": "From echelon form to reduced form"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-consistency",
+      "title": "A pivot in the augmented column",
+      "scene": {
+        "alt": "A pivot in the augmented column.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{cc|c}1&0&2\\\\0&1&-1\\\\0&0&0\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{cc|c}1&0&2\\\\0&1&-1\\\\0&0&1\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "0x+0y\\phantom{=1}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "0x+0y=1",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[0\\ \\cdots\\ 0\\mid b]\\phantom{,\\qquad b\\ne0}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[0\\ \\cdots\\ 0\\mid b],\\qquad b\\ne0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&2&-1&6\\\\0&0&3&9\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "y=0\\phantom{,\\quad z=3,\\quad x=9}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "y=0,\\quad z\\phantom{=3,\\quad x=9}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "y=0,\\quad z=3\\phantom{,\\quad x=9}",
+            "size": 50
+          },
+          "eq-6-4": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "y=0,\\quad z=3,\\quad x\\phantom{=9}",
+            "size": 50
+          },
+          "eq-6-5": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "y=0,\\quad z=3,\\quad x=9",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "y=t,\\quad z=3,\\quad x=9-2t",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A pivot in the augmented column",
+          "say": "A reduced matrix has one pivot in each variable column, and a bottom row of zeros. The first two rows give x equals two and y equals negative one.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Now change just the last entry from zero to one. We still have a pivot for every variable. How many solutions remain?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "None. The bottom equation reads zero equals one. That final pivot is in the augmented column. It records an impossibility, even before we finish reducing above it.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "In any echelon form a pivot in the last column gives a contradiction. Without one, every nonzero row starts with a variable coefficient.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Why does the absence of that contradiction guarantee a solution? Start at the bottom. Set every variable without a pivot to any convenient value.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Here column two has no pivot, so set y to zero. The bottom row gives z equals three. The first then gives x equals nine.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 7,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-4"
+              ]
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-6-4"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "More generally each pivot is nonzero, so working upwards we can solve for its variable. Only after testing consistency should we count free choices.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-consistency",
+      "kind": "problem",
+      "title": "Consistency before counting parameters",
+      "parts": [
+        {
+          "id": "extra-answer-predict-consistency",
+          "prompt": "The echelon rows of an augmented matrix are \\([1,0,4\\mid 2]\\), \\([0,0,2\\mid 1]\\), \\([0,0,0\\mid -3]\\). What follows over \\(\\mathbb R\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "One solution",
+                "b": "Infinitely many solutions",
+                "c": "No solution"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Do the last two entries of the bottom row describe a variable or a constant?",
+                "b": "Before counting free variables, check the pivot farthest to the right."
+              }
+            }
+          ],
+          "hint": "Translate the last row back into an equation.",
+          "solution": "The last row demands \\(0=-3\\). No choice of the variable in column two can repair this contradiction.",
+          "review": [
+            {
+              "target": "u01/film-consistency/step-2",
+              "label": "A pivot in the augmented column"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-parameters",
+      "title": "Free parameters and solution dimension",
+      "scene": {
+        "alt": "Free parameters and solution dimension.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{cccc|c}1&2&0&-3&4\\\\0&0&1&-2&-1\\end{array}\\right]",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x_2=s\\phantom{,\\qquad x_4=t}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x_2=s,\\qquad x_4=t",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x_1\\phantom{=4-2s+3t,\\quad x_3=-1+2t}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x_1=4-2s+3t\\phantom{,\\quad x_3=-1+2t}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x_1=4-2s+3t,\\quad x_3=-1+2t",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x\\phantom{=(4-2s+3t,s,-1+2t,t)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x=(4-2s+3t,s,-1+2t,t)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p\\phantom{=(4,0,-1,0),\\quad u=(-2,1,0,0)}",
+            "size": 47
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p=(4\\phantom{,0,-1,0),\\quad u=(-2,1,0,0)}",
+            "size": 47
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p=(4,0,-1,0),\\quad u=(-2,1,0,0)",
+            "size": 47
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v\\phantom{=(3,0,2,1),\\qquad x=p+su+tv}",
+            "size": 49
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=(3\\phantom{,0,2,1),\\qquad x=p+su+tv}",
+            "size": 49
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=(3,0,2,1),\\qquad x=p+su+tv",
+            "size": 49
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "d\\phantom{=4-2=2}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "d=4-2\\phantom{=2}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "d=4-2=2",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[0\\ 0\\ 0\\ 0\\mid0]\\quad\\phantom{\\Rightarrow\\quad d=2}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[0\\ 0\\ 0\\ 0\\mid0]\\quad\\Rightarrow\\quad d=2",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Free parameters and solution dimension",
+          "say": "Here is a reduced matrix with four variables. The augmented column has no pivot. Which two variables can we choose independently?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The pivots belong to the first and third columns. Name the second variable s and the fourth t. Each can be any real number.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Move the free terms to the right. The first variable becomes four minus twice s plus three times t. The third becomes negative one plus twice t.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Assemble the four entries in the original variable order. Each choice of s and t gives one solution, and the second and fourth entries recover those parameters.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Set both parameters to zero. This gives a particular solution. Increasing s by one changes the first entry by negative two and the second by one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Increasing t by one adds three, zero, two, one. These two directions are independent because they change different free coordinates.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "We have a translated plane, of dimension two. For any consistent system the dimension equals the number of variables minus the number of coefficient pivots.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Now add an entirely zero row. Does the dimension change? The equation zero equals zero fixes no coordinate, so our two parameters remain free.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -324
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-directions",
+      "title": "A particular solution and its directions",
+      "scene": {
+        "alt": "A particular solution and its directions.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.53,
+            "at": [
+              69.46,
+              136.15
+            ],
+            "to": [
+              556.02,
+              136.15
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                564.65,
+                136.15
+              ],
+              [
+                551.38,
+                140.66
+              ],
+              [
+                551.38,
+                131.64
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.53,
+            "at": [
+              317.05,
+              250.0
+            ],
+            "to": [
+              317.05,
+              30.93
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                317.05,
+                22.3
+              ],
+              [
+                321.56,
+                35.57
+              ],
+              [
+                312.54,
+                35.57
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              582.33,
+              136.15
+            ],
+            "text": "x",
+            "size": 22.28,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              301.58,
+              31.15
+            ],
+            "text": "y",
+            "size": 22.28,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              307.11,
+              154.94
+            ],
+            "text": "0",
+            "size": 18.04,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.33,
+            "at": [
+              250.73,
+              140.13
+            ],
+            "to": [
+              250.73,
+              132.17
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              250.73,
+              157.71
+            ],
+            "text": "-2",
+            "size": 16.98,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.33,
+            "at": [
+              383.37,
+              140.13
+            ],
+            "to": [
+              383.37,
+              132.17
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              383.37,
+              157.71
+            ],
+            "text": "2",
+            "size": 16.98,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.33,
+            "at": [
+              449.69,
+              140.13
+            ],
+            "to": [
+              449.69,
+              132.17
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              449.69,
+              157.71
+            ],
+            "text": "4",
+            "size": 16.98,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.33,
+            "at": [
+              516.01,
+              140.13
+            ],
+            "to": [
+              516.01,
+              132.17
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              516.01,
+              157.71
+            ],
+            "text": "6",
+            "size": 16.98,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.8,
+            "at": [
+              254.05,
+              38.33
+            ],
+            "to": [
+              535.91,
+              179.26
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              819.97,
+              77.57
+            ],
+            "text": "x + 2y = 4",
+            "size": 26.53,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "circle",
+            "at": [
+              449.69,
+              136.15
+            ],
+            "r": 6.63,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              462.96,
+              112.28
+            ],
+            "text": "p",
+            "size": 25.47,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+2y=4\\phantom{,\\quad p=(4,0)}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+2y=4,\\quad p=(4,0)",
+            "size": 46
+          },
+          "art-2-20": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.7,
+            "at": [
+              449.69,
+              136.15
+            ],
+            "to": [
+              383.37,
+              102.99
+            ]
+          },
+          "art-2-21": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              415.54,
+              94.04
+            ],
+            "text": "u",
+            "size": 24.41,
+            "anchor": "middle"
+          },
+          "art-2-22": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              819.97,
+              132.84
+            ],
+            "text": "u = (−2, 1)",
+            "size": 26.53,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u=(-2\\phantom{,1),\\qquad -2+2(1)=0}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u=(-2,1),\\qquad -2+2(1)\\phantom{=0}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u=(-2,1),\\qquad -2+2(1)=0",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p+tu\\phantom{=(4-2t,t)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p+tu=(4-2t,t)",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Ap=Aq=b\\ \\phantom{\\Rightarrow\\ A(q-p)=0}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Ap=Aq=b\\ \\Rightarrow\\ A(q-p)=0",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Ap=b\\phantom{,\\ Au=0\\ \\Rightarrow\\ A(p+u)=b}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Ap=b,\\ Au=0\\ \\phantom{\\Rightarrow\\ A(p+u)=b}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Ap=b,\\ Au=0\\ \\Rightarrow\\ A(p+u)=b",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\{x:Ax\\phantom{=b\\}=p+\\{u:Au=0\\}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\{x:Ax=b\\}=p+\\{u:Au=0\\}",
+            "size": 46
+          },
+          "art-7-23": {
+            "type": "line",
+            "color": "#007141",
+            "width": 3.8,
+            "at": [
+              124.73,
+              39.99
+            ],
+            "to": [
+              509.38,
+              232.31
+            ]
+          },
+          "art-7-24": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.7,
+            "at": [
+              317.05,
+              136.15
+            ],
+            "to": [
+              250.73,
+              102.99
+            ]
+          },
+          "art-7-25": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              819.97,
+              188.1
+            ],
+            "text": "x + 2y = 0",
+            "size": 26.53,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+2y=0\\phantom{,\\qquad (x,y)=t(-2,1)}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "x+2y=0,\\qquad (x,y)=t(-2,1)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A particular solution and its directions",
+          "say": "Take the line x plus twice y equals four. A point on that line is four comma zero. Can we move away from it without changing the right side?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 9,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Increase y by one and decrease x by two. The changes cancel. That direction solves the equation with zero on the right, the homogeneous equation.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Any real multiple works as well. Starting at four comma zero and adding t copies of the direction gives every solution because y equals t.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Compare two solutions, p and q. Subtracting their equations makes the right sides cancel. This holds row by row for a whole system.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Here A collects the coefficients, and A times a vector means taking the left side in every row. Conversely, adding any homogeneous solution preserves the given right sides.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "This separates location from direction. Changing a consistent right side can move the solution set. As long as it stays consistent, the possible differences stay the same.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "For our line, move the right side to zero. The new line runs parallel through the origin. Its direction is still negative two comma one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-23",
+                "art-7-24",
+                "art-7-25"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-directions",
+      "kind": "problem",
+      "title": "A change of right side",
+      "parts": [
+        {
+          "id": "extra-answer-predict-directions",
+          "prompt": "The real system \\(Ax=b\\) has two distinct solutions. Replace \\(b\\) by zero. What must hold?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The new system has only its zero solution.",
+                "b": "The new system has a nonzero solution.",
+                "c": "The new system may be inconsistent."
+              },
+              "key": "b",
+              "errors": {
+                "a": "What can be said about the difference between distinct vectors?",
+                "c": "What does the zero vector give on the left side?"
+              }
+            }
+          ],
+          "hint": "Subtract the equations for two distinct solutions before choosing any coordinates.",
+          "solution": "If \\(Ap=Aq=b\\) and \\(p\\ne q\\), then \\(A(p-q)=0\\) and \\(p-q\\ne0\\). Every real multiple of that difference also solves the homogeneous system.",
+          "review": [
+            {
+              "target": "u01/film-directions/step-4",
+              "label": "A particular solution and its directions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parallel",
+      "title": "Consistency of two linear equations",
+      "kind": "film",
+      "scene": {
+        "alt": "A blue line shows x plus twice y equal to five. The second equation doubles both coefficients and uses a right side b. Its graph appears after the row reduction.",
+        "start": [
+          "first",
+          "second",
+          "graph"
+        ],
+        "items": {
+          "first": {
+            "type": "math",
+            "at": [
+              715,
+              72
+            ],
+            "text": "x+2y=5",
+            "size": 44,
+            "color": "blue"
+          },
+          "second": {
+            "type": "math",
+            "at": [
+              715,
+              145
+            ],
+            "text": "2x+4y=b",
+            "size": 42,
+            "color": "red"
+          },
+          "graph": {
+            "type": "curve",
+            "points": [
+              [
+                -1,
+                3
+              ],
+              [
+                7,
+                -1
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "operation": {
+            "type": "math",
+            "at": [
+              715,
+              228
+            ],
+            "text": "R_2 \\to R_2 - 2R_1",
+            "size": 36,
+            "color": "ink"
+          },
+          "row": {
+            "type": "math",
+            "at": [
+              715,
+              311
+            ],
+            "text": "0=b-10",
+            "size": 44,
+            "color": "ink"
+          },
+          "same": {
+            "type": "math",
+            "at": [
+              715,
+              402
+            ],
+            "text": "b=10 \\to 0=0",
+            "size": 36,
+            "color": "green"
+          },
+          "other": {
+            "type": "math",
+            "at": [
+              715,
+              485
+            ],
+            "text": "b=12 \\to 0=2",
+            "size": 36,
+            "color": "red"
+          },
+          "parallel": {
+            "type": "curve",
+            "points": [
+              [
+                -1,
+                3.5
+              ],
+              [
+                7,
+                -0.5
+              ]
+            ],
+            "color": "red",
+            "dash": true,
+            "width": 5
+          },
+          "samegraph": {
+            "type": "curve",
+            "points": [
+              [
+                -1,
+                3
+              ],
+              [
+                7,
+                -1
+              ]
+            ],
+            "color": "red",
+            "dash": true,
+            "width": 5
+          }
+        },
+        "axes": {
+          "x": [
+            "Coordinate x",
+            -1,
+            7,
+            1
+          ],
+          "y": [
+            "Coordinate y",
+            -1,
+            4,
+            1
+          ],
+          "area": [
+            120,
+            100,
+            360,
+            320
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "One line of candidates",
+          "say": "In this unit we will use row reduction to decide whether two equations can hold at once. The blue line shows all real pairs where x plus twice y equals five. The second equation doubles both coefficients. Its right side is b."
+        },
+        {
+          "id": "subtract",
+          "label": "A reversible operation",
+          "say": "Subtract twice the first equation from the second. This keeps every solution. We can always add twice the first equation back, so the new system has exactly the same solutions as the old one.",
+          "events": [
+            {
+              "at": "Subtract",
+              "show": [
+                "operation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "predict",
+          "label": "Cancellation on the left",
+          "say": "Both variables cancel. We are left with zero equals b minus ten. If b is ten, does the second row pick a single point on the blue line?",
+          "predict": true,
+          "events": [
+            {
+              "at": "zero",
+              "show": [
+                "row"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "redundant",
+          "label": "A redundant row",
+          "say": "Zero equals zero for every point. The second line lies right on the first. Choose any real y, then take x equal to five minus twice y. Each choice gives a different solution.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "same"
+              ],
+              "answer": true
+            },
+            {
+              "at": "second line",
+              "trace": [
+                "samegraph"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "contrast",
+          "label": "A contradiction",
+          "say": "Now change b to twelve. Zero would have to equal two. The dashed line moves up and stays parallel to the blue line. No point satisfies both equations.",
+          "events": [
+            {
+              "at": "twelve",
+              "hide": [
+                "samegraph"
+              ]
+            },
+            {
+              "at": "Zero",
+              "show": [
+                "other"
+              ]
+            },
+            {
+              "at": "dashed",
+              "trace": [
+                "parallel"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pivot",
+      "title": "A changed coefficient",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "pivot",
+          "prompt": "Keep \\(x+2y=5\\) and replace the second equation by \\(2x+5y=12\\). How many real pairs satisfy both?",
+          "fields": [
+            {
+              "id": "count",
+              "label": "Number of real solutions",
+              "type": "choice",
+              "choices": {
+                "none": "None",
+                "one": "One",
+                "many": "Infinitely many"
+              },
+              "key": "one",
+              "errors": {
+                "none": "Recheck the coefficient of y after subtracting twice the first row.",
+                "many": "A free variable would have to survive the second row. What does that row say about y?"
+              }
+            }
+          ],
+          "hint": "Subtract twice the first equation. Compare the remaining coefficient of y with zero.",
+          "review": [
+            {
+              "target": "u01/parallel/subtract",
+              "label": "Revisit the row operation"
+            }
+          ],
+          "solution": "The second row reduces to \\(y=2\\). Substitution gives \\(x=1\\). Each value is forced and the pair satisfies both original equations."
+        }
+      ]
+    }
+  ]
+}

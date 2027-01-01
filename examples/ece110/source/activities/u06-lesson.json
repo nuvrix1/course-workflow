@@ -1,0 +1,5048 @@
+{
+  "title": "Source characteristics and signed power",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-port",
+      "title": "A charger and its terminal references",
+      "scene": {
+        "alt": "An ideal cell connects to the upper and lower leads of a charger. Both devices share the voltage reference, positive at the top.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "area",
+            "points": [
+              [
+                304.15,
+                40.08
+              ],
+              [
+                308.47,
+                40.94
+              ],
+              [
+                312.12,
+                43.39
+              ],
+              [
+                314.57,
+                47.04
+              ],
+              [
+                315.43,
+                51.37
+              ],
+              [
+                315.43,
+                238.71
+              ],
+              [
+                314.57,
+                243.04
+              ],
+              [
+                312.12,
+                246.69
+              ],
+              [
+                308.47,
+                249.14
+              ],
+              [
+                304.15,
+                250.0
+              ],
+              [
+                49.08,
+                250.0
+              ],
+              [
+                44.76,
+                249.14
+              ],
+              [
+                41.1,
+                246.69
+              ],
+              [
+                38.65,
+                243.04
+              ],
+              [
+                37.8,
+                238.71
+              ],
+              [
+                37.8,
+                51.37
+              ],
+              [
+                38.65,
+                47.04
+              ],
+              [
+                41.1,
+                43.39
+              ],
+              [
+                44.76,
+                40.94
+              ],
+              [
+                49.08,
+                40.08
+              ]
+            ],
+            "color": "#2857b9",
+            "fill": "#f6faff",
+            "width": 2.82
+          },
+          "art-1-2": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              176.61,
+              145.04
+            ],
+            "text": "Charger",
+            "size": 30.97,
+            "anchor": "middle"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.91,
+            "at": [
+              315.43,
+              69.42
+            ],
+            "to": [
+              704.8,
+              69.42
+            ]
+          },
+          "art-1-4": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.91,
+            "at": [
+              315.43,
+              221.78
+            ],
+            "to": [
+              704.8,
+              221.78
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.91,
+            "at": [
+              704.8,
+              69.42
+            ],
+            "to": [
+              704.8,
+              111.75
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.91,
+            "at": [
+              704.8,
+              179.46
+            ],
+            "to": [
+              704.8,
+              221.78
+            ]
+          },
+          "art-1-7": {
+            "type": "circle",
+            "at": [
+              704.8,
+              145.6
+            ],
+            "r": 34.99,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-1-8": {
+            "type": "circle",
+            "at": [
+              704.8,
+              145.6
+            ],
+            "r": 31.6,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-9": {
+            "type": "line",
+            "width": 2.57,
+            "color": "#cd151c",
+            "at": [
+              697.9,
+              130.93
+            ],
+            "to": [
+              711.7,
+              130.93
+            ]
+          },
+          "art-1-10": {
+            "type": "line",
+            "width": 2.57,
+            "color": "#cd151c",
+            "at": [
+              704.8,
+              124.03
+            ],
+            "to": [
+              704.8,
+              137.83
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "width": 2.57,
+            "color": "#cd151c",
+            "at": [
+              697.9,
+              160.28
+            ],
+            "to": [
+              711.7,
+              160.28
+            ]
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              752.2,
+              145.6
+            ],
+            "text": "Cell",
+            "size": 26.54,
+            "anchor": "start"
+          },
+          "art-1-13": {
+            "type": "circle",
+            "at": [
+              551.31,
+              69.42
+            ],
+            "r": 7.9,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              551.31,
+              69.42
+            ],
+            "r": 4.51,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              551.31,
+              221.78
+            ],
+            "r": 7.9,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-16": {
+            "type": "circle",
+            "at": [
+              551.31,
+              221.78
+            ],
+            "r": 4.51,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              551.31,
+              101.02
+            ],
+            "text": "+",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              551.31,
+              190.18
+            ],
+            "text": "−",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              551.31,
+              145.6
+            ],
+            "text": "V",
+            "size": 25.44,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V=V_{\\rm top}-V_{\\rm bottom}",
+            "size": 46
+          },
+          "art-3-19": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              551.31,
+              145.6
+            ],
+            "text": "4 V",
+            "size": 25.44,
+            "anchor": "middle"
+          },
+          "art-5-19": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              551.31,
+              145.6
+            ],
+            "text": "8 V",
+            "size": 25.44,
+            "anchor": "middle"
+          },
+          "art-2-20": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.88,
+            "at": [
+              352.68,
+              69.42
+            ],
+            "to": [
+              477.95,
+              69.42
+            ]
+          },
+          "art-2-21": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              414.75,
+              38.95
+            ],
+            "text": "I",
+            "size": 24.33,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}\\phantom{=V I}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=V I",
+            "size": 46
+          },
+          "art-3-22": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.88,
+            "at": [
+              356.06,
+              134.88
+            ],
+            "to": [
+              480.21,
+              134.88
+            ]
+          },
+          "art-5-22": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.88,
+            "at": [
+              480.21,
+              134.88
+            ],
+            "to": [
+              356.06,
+              134.88
+            ]
+          },
+          "art-3-23": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              418.13,
+              172.13
+            ],
+            "text": "0.5 A",
+            "size": 24.33,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=4\\,\\mathrm V,\\quad I\\phantom{=0.5\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=4\\,\\mathrm V,\\quad I=0.5\\,\\mathrm A",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=(4\\,\\mathrm V)(0.5\\,\\mathrm A)\\phantom{=2\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=(4\\,\\mathrm V)(0.5\\,\\mathrm A)=2\\,\\mathrm W",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V=8\\,\\mathrm V,\\quad I=\\,?",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=(8\\,\\mathrm V)(-0.5\\,\\mathrm A)\\phantom{=-4\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=(8\\,\\mathrm V)(-0.5\\,\\mathrm A)=-4\\,\\mathrm W",
+            "size": 46
+          },
+          "art-7-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              218.37,
+              165.35
+            ],
+            "to": [
+              769.69,
+              165.35
+            ]
+          },
+          "art-7-2": {
+            "type": "area",
+            "points": [
+              [
+                779.96,
+                165.35
+              ],
+              [
+                764.16,
+                171.99
+              ],
+              [
+                764.16,
+                158.72
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              229.66,
+              235.33
+            ],
+            "to": [
+              229.66,
+              48.09
+            ]
+          },
+          "art-7-4": {
+            "type": "area",
+            "points": [
+              [
+                229.66,
+                37.82
+              ],
+              [
+                236.29,
+                53.62
+              ],
+              [
+                223.02,
+                53.62
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              213.86,
+              31.05
+            ],
+            "text": "Current (A)",
+            "size": 22.12,
+            "anchor": "end"
+          },
+          "art-7-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              791.25,
+              165.35
+            ],
+            "text": "Voltage (V)",
+            "size": 22.12,
+            "anchor": "start"
+          },
+          "art-7-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              243.2,
+              148.43
+            ],
+            "text": "0",
+            "size": 18.8,
+            "anchor": "middle"
+          },
+          "art-7-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              468.92,
+              160.84
+            ],
+            "to": [
+              468.92,
+              169.87
+            ]
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              468.92,
+              189.06
+            ],
+            "text": "4",
+            "size": 21.01,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              708.19,
+              160.84
+            ],
+            "to": [
+              708.19,
+              169.87
+            ]
+          },
+          "art-7-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              723.99,
+              145.04
+            ],
+            "text": "8",
+            "size": 21.01,
+            "anchor": "middle"
+          },
+          "art-7-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              225.14,
+              199.78
+            ],
+            "to": [
+              234.17,
+              199.78
+            ]
+          },
+          "art-7-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              217.24,
+              199.78
+            ],
+            "text": "−0.5",
+            "size": 19.91,
+            "anchor": "end"
+          },
+          "art-7-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.94,
+            "at": [
+              225.14,
+              130.93
+            ],
+            "to": [
+              234.17,
+              130.93
+            ]
+          },
+          "art-7-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              217.24,
+              130.93
+            ],
+            "text": "0.5",
+            "size": 19.91,
+            "anchor": "end"
+          },
+          "art-7-16": {
+            "type": "circle",
+            "at": [
+              468.92,
+              130.93
+            ],
+            "r": 7.9,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-7-17": {
+            "type": "circle",
+            "at": [
+              708.19,
+              199.78
+            ],
+            "r": 7.9,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(V,I)=(4,0.5),\\;(8,-0.5)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A charger and its terminal references",
+          "say": "Today we'll find when two connected sources exchange roles. A charger can send current into a cell, but a strong enough cell can send it back. Let's use a graph to find the boundary.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Treat the cell as an adjustable ideal voltage source. Keep the plus sign at the top. Our current arrow points right, into that positive terminal.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-20",
+                "art-2-21"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "At four volts, suppose half an amp flows to the right. Is the cell supplying or absorbing electrical power?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-19",
+                "art-3-22",
+                "art-3-23"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Current enters the positive terminal. The cell absorbs four volts times half an amp, or two watts. Exactly that much power leaves the charger at its terminals.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Now raise the cell voltage to eight volts. Suppose current flows back toward the charger at half an amp. What signed current belongs on our original arrow?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-19",
+                "art-5-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-22"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Negative half an amp. That makes the absorbed power negative four watts. The cell now supplies four watts. The reference arrow stayed fixed while the physical current reversed.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Mark those two readings with voltage horizontal and current vertical. Between them lies a voltage where current vanishes. A straight source line will tell us exactly where.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-6",
+                "art-7-7",
+                "art-7-8",
+                "art-7-9",
+                "art-7-10",
+                "art-7-11",
+                "art-7-12",
+                "art-7-13",
+                "art-7-14",
+                "art-7-15",
+                "art-7-16",
+                "art-7-17"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-2",
+                "art-1-12",
+                "art-1-17",
+                "art-1-18",
+                "art-5-19",
+                "art-2-21",
+                "art-3-23"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-3",
+                "art-1-4",
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-8",
+                "art-1-9",
+                "art-1-10",
+                "art-1-11",
+                "art-1-13",
+                "art-1-14",
+                "art-1-15",
+                "art-1-16",
+                "art-2-20",
+                "art-5-22"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-port",
+      "kind": "problem",
+      "title": "Power at the other end of a lead",
+      "parts": [
+        {
+          "id": "extra-answer-predict-port",
+          "prompt": "A charger has \\(+5\\,\\mathrm V\\) at its upper terminal. A current of \\(0.2\\,\\mathrm A\\) flows out of that terminal. Find the signed power absorbed by the charger at the port.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "+1 W",
+                "b": "−1 W",
+                "c": "0 W"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which end of the lead receives the current?",
+                "c": "Zero loss in an ideal lead does not mean zero transfer. What voltage spans the port?"
+              }
+            }
+          ],
+          "hint": "Does the indicated current enter or leave the positive terminal of the charger?",
+          "solution": "\\(P_{\\rm charger}=-VI=-1\\,\\mathrm W\\). The receiving device absorbs one watt.",
+          "review": [
+            {
+              "target": "u06-lesson/film-port/step-4",
+              "label": "A charger and its terminal references"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-line",
+      "title": "Slope and intercept of a source characteristic",
+      "scene": {
+        "alt": "A current versus voltage plot joins points at four volts and half an amp, and eight volts and negative half an amp.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              182.23,
+              171.01
+            ],
+            "to": [
+              751.08,
+              171.01
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                761.67,
+                171.01
+              ],
+              [
+                745.37,
+                177.86
+              ],
+              [
+                745.37,
+                164.16
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              193.87,
+              243.21
+            ],
+            "to": [
+              193.87,
+              50.02
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                193.87,
+                39.42
+              ],
+              [
+                200.72,
+                55.73
+              ],
+              [
+                187.03,
+                55.73
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              177.57,
+              32.44
+            ],
+            "text": "Current (A)",
+            "size": 22.82,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              773.32,
+              171.01
+            ],
+            "text": "Voltage (V)",
+            "size": 22.82,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              207.85,
+              153.54
+            ],
+            "text": "0",
+            "size": 19.4,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              440.74,
+              166.35
+            ],
+            "to": [
+              440.74,
+              175.67
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              440.74,
+              195.46
+            ],
+            "text": "4",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              687.61,
+              166.35
+            ],
+            "to": [
+              687.61,
+              175.67
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              703.92,
+              150.05
+            ],
+            "text": "8",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-6-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              564.18,
+              166.35
+            ],
+            "to": [
+              564.18,
+              175.67
+            ]
+          },
+          "art-6-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              564.18,
+              195.46
+            ],
+            "text": "6",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              189.22,
+              206.53
+            ],
+            "to": [
+              198.53,
+              206.53
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              181.06,
+              206.53
+            ],
+            "text": "−0.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              189.22,
+              135.49
+            ],
+            "to": [
+              198.53,
+              135.49
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              181.06,
+              135.49
+            ],
+            "text": "0.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.01,
+            "at": [
+              440.74,
+              135.49
+            ],
+            "to": [
+              687.61,
+              206.53
+            ]
+          },
+          "art-2-17": {
+            "type": "path",
+            "color": "#272727",
+            "width": 2.0,
+            "points": [
+              [
+                440.74,
+                135.49
+              ],
+              [
+                687.61,
+                135.49
+              ],
+              [
+                687.61,
+                206.53
+              ]
+            ]
+          },
+          "art-2-18": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              564.18,
+              104.95
+            ],
+            "text": "4 V",
+            "size": 22.82,
+            "anchor": "middle"
+          },
+          "art-2-19": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              644.41,
+              68.01
+            ],
+            "text": "ΔI = −1 A",
+            "size": 22.82,
+            "anchor": "middle"
+          },
+          "art-5-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              189.22,
+              64.46
+            ],
+            "to": [
+              198.53,
+              64.46
+            ]
+          },
+          "art-5-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              181.06,
+              64.46
+            ],
+            "text": "1.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-4-16": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.01,
+            "at": [
+              193.87,
+              64.46
+            ],
+            "to": [
+              749.33,
+              224.28
+            ]
+          },
+          "art-1-17": {
+            "type": "circle",
+            "at": [
+              440.74,
+              135.49
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-18": {
+            "type": "circle",
+            "at": [
+              687.61,
+              206.53
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I=mV+b",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "m=\\frac{-0.5-0.5}{8-4}\\frac{\\mathrm A}{\\mathrm V}\\phantom{=-0.25\\frac{\\mathrm A}{\\mathrm V}}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "m=\\frac{-0.5-0.5}{8-4}\\frac{\\mathrm A}{\\mathrm V}=-0.25\\frac{\\mathrm A}{\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0.5\\phantom{=-0.25(4)+b}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0.5=-0.25(4)+b",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I\\phantom{=1.5\\,\\mathrm A-\\left(0.25\\,\\mathrm{A/V}\\right)V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=1.5\\,\\mathrm A-\\left(0.25\\,\\mathrm{A/V}\\right)V",
+            "size": 46
+          },
+          "art-5-21": {
+            "type": "circle",
+            "at": [
+              193.87,
+              64.46
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=0\\quad\\Rightarrow\\quad V\\phantom{=6\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=0\\quad\\Rightarrow\\quad V=6\\,\\mathrm V",
+            "size": 46
+          },
+          "art-6-24": {
+            "type": "circle",
+            "at": [
+              564.18,
+              171.01
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=0\\quad\\Rightarrow\\quad I\\phantom{=1.5\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=0\\quad\\Rightarrow\\quad I=1.5\\,\\mathrm A",
+            "size": 46
+          },
+          "art-7-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              188.05,
+              110.46
+            ],
+            "to": [
+              788.81,
+              110.46
+            ]
+          },
+          "art-7-2": {
+            "type": "area",
+            "points": [
+              [
+                799.4,
+                110.46
+              ],
+              [
+                783.1,
+                117.3
+              ],
+              [
+                783.1,
+                103.61
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              202.02,
+              249.03
+            ],
+            "to": [
+              202.02,
+              46.53
+            ]
+          },
+          "art-7-4": {
+            "type": "area",
+            "points": [
+              [
+                202.02,
+                35.93
+              ],
+              [
+                208.87,
+                52.23
+              ],
+              [
+                195.18,
+                52.23
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              185.72,
+              32.44
+            ],
+            "text": "Current in (A)",
+            "size": 22.82,
+            "anchor": "end"
+          },
+          "art-7-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              809.88,
+              110.46
+            ],
+            "text": "Voltage (V)",
+            "size": 22.82,
+            "anchor": "start"
+          },
+          "art-7-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              216.0,
+              92.99
+            ],
+            "text": "0",
+            "size": 19.4,
+            "anchor": "middle"
+          },
+          "art-7-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              467.53,
+              105.8
+            ],
+            "to": [
+              467.53,
+              115.11
+            ]
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              467.53,
+              88.33
+            ],
+            "text": "4",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              600.28,
+              105.8
+            ],
+            "to": [
+              600.28,
+              115.11
+            ]
+          },
+          "art-7-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              600.28,
+              134.91
+            ],
+            "text": "6",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-7-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              733.03,
+              105.8
+            ],
+            "to": [
+              733.03,
+              115.11
+            ]
+          },
+          "art-7-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              733.03,
+              134.91
+            ],
+            "text": "8",
+            "size": 21.68,
+            "anchor": "middle"
+          },
+          "art-7-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              197.37,
+              211.77
+            ],
+            "to": [
+              206.68,
+              211.77
+            ]
+          },
+          "art-7-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              189.22,
+              211.77
+            ],
+            "text": "−1.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-7-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              197.37,
+              144.23
+            ],
+            "to": [
+              206.68,
+              144.23
+            ]
+          },
+          "art-7-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              189.22,
+              144.23
+            ],
+            "text": "−0.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-7-18": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.0,
+            "at": [
+              197.37,
+              76.69
+            ],
+            "to": [
+              206.68,
+              76.69
+            ]
+          },
+          "art-7-19": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              189.22,
+              76.69
+            ],
+            "text": "0.5",
+            "size": 20.54,
+            "anchor": "end"
+          },
+          "art-7-20": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.01,
+            "at": [
+              202.02,
+              211.77
+            ],
+            "to": [
+              799.4,
+              59.8
+            ]
+          },
+          "art-7-21": {
+            "type": "circle",
+            "at": [
+              202.02,
+              211.77
+            ],
+            "r": 6.99,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-7-22": {
+            "type": "circle",
+            "at": [
+              467.53,
+              144.23
+            ],
+            "r": 6.99,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-7-23": {
+            "type": "circle",
+            "at": [
+              600.28,
+              110.46
+            ],
+            "r": 6.99,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-7-24": {
+            "type": "circle",
+            "at": [
+              733.03,
+              76.69
+            ],
+            "r": 6.99,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{\\rm in}\\phantom{=\\left(0.25\\,\\mathrm{A/V}\\right)V-1.5\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{\\rm in}=\\left(0.25\\,\\mathrm{A/V}\\right)V-1.5\\,\\mathrm A",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Slope and intercept of a source characteristic",
+          "say": "Our model charger contains ideal sources and fixed linear resistors. Its current versus voltage plot is a straight line. The points are four volts at half an amp and eight volts at negative half an amp.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "As voltage increases by four volts, current changes by negative one amp. Divide the current change by the voltage change. The slope is negative one quarter amp per volt.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-17",
+                "art-2-18",
+                "art-2-19"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 23,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Use the first point. Half an amp equals negative one quarter amp per volt times four volts, plus the intercept. What is the intercept in amps?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "The slope term contributes negative one amp. To get positive half an amp we need an intercept of one and a half amps. This is the current at zero voltage.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-18",
+                "art-2-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-16",
+                "art-2-17"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Set current to zero. Divide one and a half by one quarter. The horizontal intercept is six volts, the open circuit voltage.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-16",
+                "art-5-17",
+                "art-5-21"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Zero voltage corresponds to a short in the model. Use the line to predict short current. Physically shorting a charger or battery can damage it.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-12",
+                "art-6-13",
+                "art-6-24"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Changing just the current arrow reflects every point across the voltage axis. Both the slope and the current intercept change sign. The open voltage stays fixed.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-6",
+                "art-7-7",
+                "art-7-8",
+                "art-7-9",
+                "art-7-10",
+                "art-7-11",
+                "art-7-12",
+                "art-7-13",
+                "art-7-14",
+                "art-7-15",
+                "art-7-16",
+                "art-7-17",
+                "art-7-18",
+                "art-7-19",
+                "art-7-20",
+                "art-7-21",
+                "art-7-22",
+                "art-7-23",
+                "art-7-24"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-5",
+                "art-1-6",
+                "art-1-7",
+                "art-1-9",
+                "art-1-11",
+                "art-6-13",
+                "art-1-13",
+                "art-1-15",
+                "art-5-17"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-4",
+                "art-1-8",
+                "art-1-10",
+                "art-6-12",
+                "art-1-12",
+                "art-1-14",
+                "art-5-16",
+                "art-4-16",
+                "art-1-17",
+                "art-1-18",
+                "art-5-21",
+                "art-6-24"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-line",
+      "kind": "problem",
+      "title": "Reversal of one axis",
+      "parts": [
+        {
+          "id": "extra-answer-predict-line",
+          "prompt": "With current leaving a source, \\(I=2-0.4V\\) in amps for volts. Keep the same voltage polarity and measure current entering instead. Choose the new equation.",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(I=0.4V-2\\)",
+                "b": "\\(I=-0.4V-2\\)",
+                "c": "\\(I=0.4V+2\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "With this slope, is the open voltage still positive five volts?",
+                "c": "When voltage is zero, which direction does the two amp current actually flow?"
+              }
+            }
+          ],
+          "hint": "Evaluate both references at zero voltage and then at zero current.",
+          "solution": "Multiply the entire original expression by \\(-1\\). The current intercept becomes \\(-2\\,\\mathrm A\\) and the open voltage remains \\(5\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u06-lesson/film-line/step-7",
+              "label": "Slope and intercept of a source characteristic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-junction",
+      "title": "Deriving a port equation with a current source",
+      "scene": {
+        "alt": "An upward two amp source and a four ohm resistor share a junction. A two ohm resistor connects that junction to the positive output terminal.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.24,
+            "at": [
+              138.29,
+              73.06
+            ],
+            "to": [
+              138.29,
+              119.49
+            ]
+          },
+          "art-1-2": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.24,
+            "at": [
+              138.29,
+              194.78
+            ],
+            "to": [
+              138.29,
+              241.22
+            ]
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              138.29,
+              157.14
+            ],
+            "r": 38.9,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-4": {
+            "type": "circle",
+            "at": [
+              138.29,
+              157.14
+            ],
+            "r": 35.14,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.32,
+            "at": [
+              138.29,
+              180.98
+            ],
+            "to": [
+              138.29,
+              144.71
+            ]
+          },
+          "art-1-6": {
+            "type": "area",
+            "points": [
+              [
+                138.29,
+                133.3
+              ],
+              [
+                145.67,
+                150.86
+              ],
+              [
+                130.91,
+                150.86
+              ]
+            ],
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              85.59,
+              157.14
+            ],
+            "text": "2 A",
+            "size": 29.52,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.24,
+            "at": [
+              138.29,
+              73.06
+            ],
+            "to": [
+              410.6,
+              73.06
+            ]
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.24,
+            "at": [
+              138.29,
+              241.22
+            ],
+            "to": [
+              911.31,
+              241.22
+            ]
+          },
+          "art-1-10": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.24,
+            "points": [
+              [
+                410.6,
+                73.06
+              ],
+              [
+                410.6,
+                106.94
+              ],
+              [
+                398.06,
+                113.22
+              ],
+              [
+                423.15,
+                125.77
+              ],
+              [
+                398.06,
+                138.31
+              ],
+              [
+                423.15,
+                150.86
+              ],
+              [
+                398.06,
+                163.41
+              ],
+              [
+                423.15,
+                175.96
+              ],
+              [
+                398.06,
+                188.51
+              ],
+              [
+                423.15,
+                201.06
+              ],
+              [
+                410.6,
+                207.33
+              ],
+              [
+                410.6,
+                241.22
+              ]
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              383.0,
+              157.14
+            ],
+            "text": "4 Ω",
+            "size": 28.29,
+            "anchor": "end"
+          },
+          "art-1-12": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.24,
+            "points": [
+              [
+                410.6,
+                73.06
+              ],
+              [
+                610.76,
+                73.06
+              ],
+              [
+                617.03,
+                85.61
+              ],
+              [
+                629.58,
+                60.51
+              ],
+              [
+                642.13,
+                85.61
+              ],
+              [
+                654.68,
+                60.51
+              ],
+              [
+                667.23,
+                85.61
+              ],
+              [
+                679.78,
+                60.51
+              ],
+              [
+                692.33,
+                85.61
+              ],
+              [
+                704.88,
+                60.51
+              ],
+              [
+                711.15,
+                73.06
+              ],
+              [
+                911.31,
+                73.06
+              ]
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              660.96,
+              36.67
+            ],
+            "text": "2 Ω",
+            "size": 28.29,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              410.6,
+              73.06
+            ],
+            "r": 6.27,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              410.6,
+              241.22
+            ],
+            "r": 6.27,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              410.6,
+              35.41
+            ],
+            "text": "a",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "art-1-17": {
+            "type": "circle",
+            "at": [
+              911.31,
+              73.06
+            ],
+            "r": 8.78,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-18": {
+            "type": "circle",
+            "at": [
+              911.31,
+              73.06
+            ],
+            "r": 5.02,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-19": {
+            "type": "circle",
+            "at": [
+              911.31,
+              241.22
+            ],
+            "r": 8.78,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-20": {
+            "type": "circle",
+            "at": [
+              911.31,
+              241.22
+            ],
+            "r": 5.02,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              911.31,
+              108.2
+            ],
+            "text": "+",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              911.31,
+              206.08
+            ],
+            "text": "−",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "art-1-23": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              911.31,
+              157.14
+            ],
+            "text": "V",
+            "size": 28.29,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_s=2\\,\\mathrm A,\\quad R_1=4\\,\\Omega,\\quad R_2=2\\,\\Omega",
+            "size": 46
+          },
+          "art-2-24": {
+            "type": "arrow",
+            "color": "#cd151c",
+            "width": 4.32,
+            "at": [
+              892.48,
+              73.06
+            ],
+            "to": [
+              768.25,
+              73.06
+            ]
+          },
+          "art-2-25": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              832.25,
+              35.41
+            ],
+            "text": "I",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I\\ \\leftarrow,\\qquad I_s\\ \\uparrow",
+            "size": 46
+          },
+          "art-3-26": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.32,
+            "at": [
+              460.8,
+              111.96
+            ],
+            "to": [
+              460.8,
+              193.53
+            ]
+          },
+          "art-3-27": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              505.98,
+              154.63
+            ],
+            "text": "I₁",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_1\\phantom{=I_s+I}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_1=I_s+I",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_a\\phantom{=(4\\,\\Omega)(2\\,\\mathrm A+I)}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_a=(4\\,\\Omega)(2\\,\\mathrm A+I)",
+            "size": 46
+          },
+          "art-5-28": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              581.27,
+              122.0
+            ],
+            "text": "−",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "art-5-29": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              741.9,
+              122.0
+            ],
+            "text": "+",
+            "size": 29.52,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V\\phantom{=V_a+(2\\,\\Omega)I}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=V_a+(2\\,\\Omega)I",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V\\phantom{=8\\,\\mathrm V+(6\\,\\Omega)I}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=8\\,\\mathrm V+\\phantom{(6\\,\\Omega)I}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=8\\,\\mathrm V+(6\\,\\Omega)I",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=\\frac{V-8\\,\\mathrm V}{6\\,\\Omega}\\phantom{=\\frac{V}{6\\,\\Omega}-\\frac43\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=\\frac{V-8\\,\\mathrm V}{6\\,\\Omega}=\\frac{V}{6\\,\\Omega}-\\frac43\\,\\mathrm A",
+            "size": 46
+          },
+          "art-8-28": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              824.72,
+              124.51
+            ],
+            "text": "0 A",
+            "size": 25.83,
+            "anchor": "middle"
+          },
+          "art-8-29": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              521.03,
+              37.92
+            ],
+            "text": "8 V",
+            "size": 25.83,
+            "anchor": "middle"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=0\\quad\\Rightarrow\\quad V\\phantom{=8\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I=0\\quad\\Rightarrow\\quad V=8\\,\\mathrm V",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Deriving a port equation with a current source",
+          "say": "Let's find a line directly from the circuit. Two amps flow upward into a junction. A four ohm resistor runs from the junction to the return. Two ohms separate the junction from the upper terminal.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Choose port current positive into the box. The current through two ohms points left. At the junction, does it add to or subtract from the two amps coming up?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-24",
+                "art-2-25"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Both arrows enter, so the current down through four ohms is their sum. If the port current turns out negative, that signed sum still works.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-26",
+                "art-3-27"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The junction voltage above the return is four ohms times that total current. Now walk from the return up to the junction, then right to the upper terminal.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Moving right takes us against the port current arrow. That gives a rise of two ohms times the port current. Add this rise to the junction voltage.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-28",
+                "art-5-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Substitute for the junction voltage. Four times two gives eight volts. Collect the two current terms to get six ohms times the port current.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Subtract eight volts and divide by six ohms. The slope is positive one sixth amp per volt. At zero volts the entering current is negative four thirds of an amp.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Check at open circuit. No current flows in the two ohm resistor. All two amps flow down through four ohms. The port voltage must be eight volts, just as our line predicts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-28",
+                "art-8-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-28",
+                "art-5-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-junction",
+      "kind": "problem",
+      "title": "A larger series resistor",
+      "parts": [
+        {
+          "id": "extra-answer-predict-junction",
+          "prompt": "An upward \\(2\\,\\mathrm A\\) source feeds a \\(4\\,\\Omega\\) shunt resistor. Increase the resistance from their top junction to the open output from \\(2\\) to \\(10\\,\\Omega\\). What changes in \\(I(V)\\) with inward current?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The open voltage rises.",
+                "b": "The slope becomes steeper.",
+                "c": "The slope becomes smaller and the open voltage stays fixed."
+              },
+              "key": "c",
+              "errors": {
+                "a": "At open circuit, what current produces a drop in the increased resistance?",
+                "b": "Is the graph current versus voltage or voltage versus current?"
+              }
+            }
+          ],
+          "hint": "Set port current to zero first. Then examine the coefficient of current in the expression for voltage.",
+          "solution": "\\(V=8+(4+10)I\\) in volts and amps. At \\(I=0\\), \\(V=8\\,\\mathrm V\\) still. The slope of \\(I(V)\\) falls from \\(1/6\\) to \\(1/14\\,\\mathrm{A/V}\\).",
+          "review": [
+            {
+              "target": "u06-lesson/film-junction/step-6",
+              "label": "Deriving a port equation with a current source"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-boundary",
+      "title": "The interval of power absorption",
+      "scene": {
+        "alt": "The current into the cell falls from one and a half amps at zero volts as the cell voltage rises.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              270.18,
+              177.8
+            ],
+            "to": [
+              794.33,
+              177.8
+            ]
+          },
+          "art-5-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              144.86,
+              177.8
+            ],
+            "to": [
+              794.33,
+              177.8
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                804.48,
+                177.8
+              ],
+              [
+                788.87,
+                184.35
+              ],
+              [
+                788.87,
+                171.24
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              281.33,
+              241.35
+            ],
+            "to": [
+              281.33,
+              56.38
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                281.33,
+                46.23
+              ],
+              [
+                287.88,
+                61.84
+              ],
+              [
+                274.77,
+                61.84
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              265.72,
+              39.54
+            ],
+            "text": "Current (A)",
+            "size": 21.85,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              815.63,
+              177.8
+            ],
+            "text": "Voltage (V)",
+            "size": 21.85,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              294.71,
+              161.07
+            ],
+            "text": "0",
+            "size": 18.58,
+            "anchor": "middle"
+          },
+          "art-5-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              167.6,
+              173.34
+            ],
+            "to": [
+              167.6,
+              182.26
+            ]
+          },
+          "art-5-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              167.6,
+              201.21
+            ],
+            "text": "−2",
+            "size": 20.76,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              508.78,
+              173.34
+            ],
+            "to": [
+              508.78,
+              182.26
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              508.78,
+              201.21
+            ],
+            "text": "4",
+            "size": 20.76,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              736.24,
+              173.34
+            ],
+            "to": [
+              736.24,
+              182.26
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              751.85,
+              157.73
+            ],
+            "text": "8",
+            "size": 20.76,
+            "anchor": "middle"
+          },
+          "art-3-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              622.51,
+              173.34
+            ],
+            "to": [
+              622.51,
+              182.26
+            ]
+          },
+          "art-3-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              622.51,
+              201.21
+            ],
+            "text": "6",
+            "size": 20.76,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              276.87,
+              205.67
+            ],
+            "to": [
+              285.79,
+              205.67
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              269.06,
+              205.67
+            ],
+            "text": "−0.5",
+            "size": 19.67,
+            "anchor": "end"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              276.87,
+              149.92
+            ],
+            "to": [
+              285.79,
+              149.92
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              269.06,
+              149.92
+            ],
+            "text": "0.5",
+            "size": 19.67,
+            "anchor": "end"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.92,
+            "at": [
+              276.87,
+              94.18
+            ],
+            "to": [
+              285.79,
+              94.18
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              269.06,
+              94.18
+            ],
+            "text": "1.5",
+            "size": 19.67,
+            "anchor": "end"
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.84,
+            "at": [
+              281.33,
+              94.18
+            ],
+            "to": [
+              793.1,
+              219.61
+            ]
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I=1.5\\,\\mathrm A-(0.25\\,\\mathrm{A/V})V",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=VI\\phantom{=0}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}=VI=0",
+            "size": 46
+          },
+          "art-5-21": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              269.06,
+              109.78
+            ],
+            "text": "1.5",
+            "size": 19.67,
+            "anchor": "end"
+          },
+          "art-4-20": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 4.79,
+            "at": [
+              281.33,
+              94.18
+            ],
+            "to": [
+              622.51,
+              177.8
+            ]
+          },
+          "art-4-21": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.79,
+            "at": [
+              622.51,
+              177.8
+            ],
+            "to": [
+              793.1,
+              219.61
+            ]
+          },
+          "art-4-22": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              519.93,
+              85.26
+            ],
+            "text": "Absorbs",
+            "size": 22.95,
+            "anchor": "middle"
+          },
+          "art-4-23": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              755.19,
+              115.36
+            ],
+            "text": "Supplies",
+            "size": 22.95,
+            "anchor": "middle"
+          },
+          "art-5-26": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.79,
+            "at": [
+              167.6,
+              66.3
+            ],
+            "to": [
+              281.33,
+              94.18
+            ]
+          },
+          "art-5-27": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              65.02,
+              115.36
+            ],
+            "text": "Supplies",
+            "size": 22.95,
+            "anchor": "middle"
+          },
+          "art-3-21": {
+            "type": "circle",
+            "at": [
+              281.33,
+              94.18
+            ],
+            "r": 7.8,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-3-22": {
+            "type": "circle",
+            "at": [
+              622.51,
+              177.8
+            ],
+            "r": 7.8,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=0\\quad\\text{or}\\quad V\\phantom{=6\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=0\\quad\\text{or}\\quad V=6\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0<V<6\\,\\mathrm V\\quad\\phantom{\\Rightarrow\\quad VI>0}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "0<V<6\\,\\mathrm V\\quad\\Rightarrow\\quad VI>0",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V<0,\\quad I>0\\quad\\phantom{\\Rightarrow\\quad VI<0}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V<0,\\quad I>0\\quad\\Rightarrow\\quad VI<0",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}\\ge0\\quad\\phantom{\\Longleftrightarrow\\quad 0\\le V\\le6\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm cell}\\ge0\\quad\\Longleftrightarrow\\quad 0\\le V\\le6\\,\\mathrm V",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The interval of power absorption",
+          "say": "Return to the charger line. Current into the positive terminal of the adjustable cell is one and a half amps minus one quarter amp per volt times the cell voltage.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The cell supplies power when its absorbed power is negative. To find the boundary, set voltage times current to zero. How many voltage values accomplish this?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 6,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "There are two. At zero volts the current can be large but the power is zero. At six volts the current itself is zero.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-12",
+                "art-3-13",
+                "art-3-21",
+                "art-3-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Between zero and six volts, voltage and current are both positive. The cell absorbs energy. Above six volts current reverses and the cell supplies energy.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-20",
+                "art-4-21",
+                "art-4-22",
+                "art-4-23"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-18"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Allow signed values of the adjustable voltage. Below zero the current stays positive while voltage is negative. The product is negative, so the cell supplies energy there too.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-1",
+                "art-5-8",
+                "art-5-9",
+                "art-5-21",
+                "art-5-26",
+                "art-5-27"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-17"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Include the endpoints if the requirement is simply that the cell supply no power. The greatest allowed voltage is six volts. Strict absorption would exclude both endpoints.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-boundary",
+      "kind": "problem",
+      "title": "A zero power endpoint",
+      "parts": [
+        {
+          "id": "extra-answer-predict-boundary",
+          "prompt": "A source absorbs \\(P=V(2-0.2V)\\) watts for \\(V\\) in volts. What is the greatest \\(V\\) at which the source does not supply power?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "5 V",
+                "b": "10 V",
+                "c": "There is no greatest value."
+              },
+              "key": "b",
+              "errors": {
+                "a": "That gives the largest absorption. Is the question asking for a power maximum?",
+                "c": "The upper endpoint is allowed when the condition includes zero power."
+              }
+            }
+          ],
+          "hint": "Include points where the product vanishes. Test a voltage just above the larger zero.",
+          "solution": "\\(P\\ge0\\) for \\(0\\le V\\le10\\). At \\(10\\,\\mathrm V\\) current is zero. Any increase makes the source deliver power.",
+          "review": [
+            {
+              "target": "u06-lesson/film-boundary/step-6",
+              "label": "The interval of power absorption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-operating",
+      "title": "Intersection of source and load lines",
+      "scene": {
+        "alt": "A downward source line crosses the current axis at one and a half amps and the voltage axis at six volts.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              176.58,
+              209.88
+            ],
+            "to": [
+              765.46,
+              209.88
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                776.2,
+                209.88
+              ],
+              [
+                759.68,
+                216.82
+              ],
+              [
+                759.68,
+                202.94
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              190.74,
+              220.51
+            ],
+            "to": [
+              190.74,
+              64.82
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                190.74,
+                54.08
+              ],
+              [
+                197.68,
+                70.6
+              ],
+              [
+                183.8,
+                70.6
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              173.03,
+              231.13
+            ],
+            "text": "0",
+            "size": 20.82,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              791.54,
+              209.88
+            ],
+            "text": "Voltage (V)",
+            "size": 23.14,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              175.4,
+              31.65
+            ],
+            "text": "Current (A)",
+            "size": 23.14,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              743.15,
+              203.98
+            ],
+            "to": [
+              743.15,
+              215.79
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              743.15,
+              237.03
+            ],
+            "text": "6",
+            "size": 21.98,
+            "anchor": "middle"
+          },
+          "art-6-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              559.01,
+              203.98
+            ],
+            "to": [
+              559.01,
+              215.79
+            ]
+          },
+          "art-6-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              559.01,
+              237.03
+            ],
+            "text": "4",
+            "size": 21.98,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              184.84,
+              68.24
+            ],
+            "to": [
+              196.64,
+              68.24
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              171.85,
+              68.24
+            ],
+            "text": "1.5",
+            "size": 21.98,
+            "anchor": "end"
+          },
+          "art-6-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 2.03,
+            "at": [
+              184.84,
+              162.67
+            ],
+            "to": [
+              196.64,
+              162.67
+            ]
+          },
+          "art-6-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              171.85,
+              162.67
+            ],
+            "text": "0.5",
+            "size": 21.98,
+            "anchor": "end"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.06,
+            "at": [
+              190.74,
+              68.24
+            ],
+            "to": [
+              743.15,
+              209.88
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              374.88,
+              74.85
+            ],
+            "text": "Source",
+            "size": 23.14,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R_L=8\\,\\Omega",
+            "size": 46
+          },
+          "art-2-14": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.06,
+            "at": [
+              190.74,
+              209.88
+            ],
+            "to": [
+              743.15,
+              139.06
+            ]
+          },
+          "art-2-15": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              785.5,
+              109.79
+            ],
+            "text": "8 Ω",
+            "size": 23.14,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_L\\phantom{=\\frac{V}{8\\,\\Omega}}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_L=\\frac{V}{8\\,\\Omega}",
+            "size": 46
+          },
+          "art-3-16": {
+            "type": "circle",
+            "at": [
+              559.01,
+              162.67
+            ],
+            "r": 7.08,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "1.5-\\frac V4\\phantom{=\\frac V8}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "1.5-\\frac V4=\\frac V8",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "12-2V=V\\quad\\phantom{\\Rightarrow\\quad12=3V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "12-2V=V\\quad\\Rightarrow\\quad12=3V",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V\\phantom{=4\\,\\mathrm V,\\qquad I=0.5\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=4\\,\\mathrm V,\\qquad I\\phantom{=0.5\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V=4\\,\\mathrm V,\\qquad I=0.5\\,\\mathrm A",
+            "size": 46
+          },
+          "art-6-18": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 4.06,
+            "at": [
+              190.74,
+              209.88
+            ],
+            "to": [
+              743.15,
+              139.06
+            ]
+          },
+          "art-6-19": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              785.5,
+              109.79
+            ],
+            "text": "8 Ω",
+            "size": 23.14,
+            "anchor": "middle"
+          },
+          "art-6-20": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 4.06,
+            "at": [
+              190.74,
+              209.88
+            ],
+            "to": [
+              743.15,
+              174.47
+            ]
+          },
+          "art-6-21": {
+            "type": "circle",
+            "at": [
+              559.01,
+              162.67
+            ],
+            "r": 8.26,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-6-22": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              814.96,
+              163.61
+            ],
+            "text": "Rₗ ↑",
+            "size": 24.29,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_L\\uparrow\\quad\\phantom{\\Rightarrow\\quad V\\uparrow,\\quad I\\downarrow}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_L\\uparrow\\quad\\Rightarrow\\quad V\\uparrow,\\quad I\\downarrow",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Intersection of source and load lines",
+          "say": "Replace the cell with an ordinary eight ohm resistor. A cell can set the voltage, but this load sets a ratio. Which point on our charger line will it select?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Current leaves the charger and enters the resistor. Both sides use the same arrow and the same voltage. The resistor line rises from the origin with slope one eighth amp per volt.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-14",
+                "art-2-15"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The operating point is the intersection. Set one and a half minus a quarter times the voltage equal to one eighth times that voltage, using volts and amps.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Multiply both sides by eight. Twelve minus twice the voltage equals the voltage. Add twice the voltage to both sides to obtain twelve equals three times the voltage.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "The operating voltage is four volts. Dividing by eight ohms gives half an amp. The resistor reproduces the first cell reading exactly.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-5-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "If we increase the load resistance, its line becomes flatter. The intersection moves toward the open voltage. Voltage increases even as less current flows.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-10",
+                "art-6-11",
+                "art-6-14",
+                "art-6-15",
+                "art-6-18",
+                "art-6-19",
+                "art-6-20",
+                "art-6-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-6-21"
+              ],
+              "ms": 120
+            },
+            {
+              "at": 0,
+              "move": {
+                "art-6-21": [
+                  73.66,
+                  18.89
+                ]
+              },
+              "ms": 1140
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-15"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-14",
+                "art-3-16"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "Terminal voltage and power direction",
+      "kind": "film",
+      "scene": {
+        "alt": "Terminal voltage falls linearly from ten volts at zero outgoing current. The line extends to negative current.",
+        "items": {
+          "port": {
+            "type": "curve",
+            "points": [
+              [
+                -2,
+                14
+              ],
+              [
+                5,
+                0
+              ]
+            ],
+            "color": "blue",
+            "width": 5
+          },
+          "open": {
+            "type": "dot",
+            "at": [
+              0,
+              10
+            ],
+            "r": 8,
+            "color": "blue"
+          },
+          "charge": {
+            "type": "dot",
+            "at": [
+              -1,
+              12
+            ],
+            "r": 9,
+            "color": "green"
+          },
+          "zero": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                0,
+                14
+              ]
+            ],
+            "color": "gray",
+            "width": 2,
+            "dash": true
+          },
+          "method": {
+            "type": "text",
+            "at": [
+              480,
+              360
+            ],
+            "text": "V = 10 − 2 I      P (absorbed) = −V I",
+            "size": 38,
+            "color": "blue"
+          },
+          "result": {
+            "type": "text",
+            "at": [
+              480,
+              445
+            ],
+            "text": "V = 10 + 2 = 12 V      P = +12 mW",
+            "size": 40,
+            "color": "green",
+            "bold": true
+          },
+          "limit": {
+            "type": "text",
+            "at": [
+              480,
+              532
+            ],
+            "text": "Open port      I = 0      P = 0",
+            "size": 34,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "port",
+          "open",
+          "zero"
+        ],
+        "axes": {
+          "area": [
+            156,
+            35,
+            744,
+            215
+          ],
+          "x": [
+            "Outgoing current (mA)",
+            -2,
+            5,
+            1
+          ],
+          "y": [
+            "Voltage (V)",
+            0,
+            14,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "setup",
+          "label": "The outgoing current reference",
+          "say": "Today we will use a source characteristic to tell which way energy travels. The horizontal axis counts current leaving the positive terminal. At zero current the source reads ten volts. Each milliamp leaving lowers that voltage by two volts.",
+          "events": []
+        },
+        {
+          "id": "rule",
+          "label": "Model and units",
+          "say": "The slope corresponds to two kilohms in series with a ten volt ideal source. At three milliamps out, the terminal voltage is four volts. The source delivers twelve milliwatts. For absorbed power, use current entering the positive terminal.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "method"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "predict",
+          "label": "Prediction",
+          "say": "A charger now forces one milliamp into the positive terminal. With our outgoing reference, current is negative one milliamp. What is the absorbed power?",
+          "events": [
+            {
+              "at": "one milliamp into",
+              "show": [
+                "charge"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "result",
+          "label": "Calculation",
+          "say": "Positive twelve milliwatts. The terminal voltage rises to twelve volts. Multiplying by the one milliamp entering the positive terminal gives the absorbed power.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "result"
+              ],
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "limit",
+          "label": "A check on the model",
+          "say": "At open circuit the voltage is ten volts, yet the current is zero. The port exchanges no power.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "Power with an inward current",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A cell holds 4 V while 25 mA enters its positive terminal. Give the signed power absorbed by the cell.",
+          "fields": [
+            {
+              "id": "absorbed",
+              "type": "number",
+              "label": "Absorbed power",
+              "unit": "mW",
+              "feedback": "The stated current already points into the positive terminal.",
+              "abs": 1e-06,
+              "key": 100
+            }
+          ],
+          "solution": "The cell takes in energy at 4 × 25 = +100 mW.",
+          "hint": "With inward current as positive, multiply the two signed quantities directly.",
+          "review": [
+            {
+              "target": "u06-lesson/model/rule",
+              "label": "Terminal voltage and power direction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "kind": "lab",
+      "title": "Delivered power and outgoing current",
+      "body": [
+        "An ideal 8 V source has a series resistance. Sweep your eye from negative to positive current and identify both zeros of the delivered power. Which zero moves when the resistance changes?"
+      ],
+      "lab": {
+        "x": [
+          "Outgoing current (mA)",
+          -1,
+          4,
+          1
+        ],
+        "y": [
+          "Delivered power (mW)",
+          -32,
+          8,
+          4
+        ],
+        "controls": [
+          {
+            "id": "r",
+            "label": "Series resistance",
+            "unit": "kΩ",
+            "min": 2,
+            "max": 4,
+            "step": 0.5,
+            "value": 2
+          }
+        ],
+        "curves": [
+          {
+            "label": "Port power",
+            "expr": "(8-r*x)*x"
+          }
+        ],
+        "readings": [
+          {
+            "label": "Current at zero voltage",
+            "expr": "8/r",
+            "unit": "mA"
+          }
+        ]
+      }
+    }
+  ]
+}

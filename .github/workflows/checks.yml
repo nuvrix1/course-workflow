@@ -65,13 +65,13 @@ jobs:
               raise SystemExit("Checkout-only files in Python distribution")
           PY
 
-      - name: Check the installed CLI with the demo and both ECE templates
+      - name: Check the installed CLI with the demo and all course templates
         working-directory: ${{ runner.temp }}
         run: |
           python -m pip install --no-index --no-deps dist/*.whl
           courseflow demo basin --strict
           courseflow check basin
-          for id in ece210 ece313; do
+          for id in ece110 ece210 ece313 math416; do
             (cd kit && python -m courseflow init "../$id-project" --template "$id")
             courseflow build "$id-project" "$id" --strict
             courseflow check "$id"
@@ -109,10 +109,13 @@ jobs:
           hash=$(jq -er '.site_sha256 | select(test("^[0-9a-f]{64}$"))' "$RUNNER_TEMP/inventory.json")
           echo "site_sha256=$hash" >> "$GITHUB_OUTPUT"
 
-      - name: Exercise both complete courses from files and over loopback
+      - name: Exercise the standalone players from files and over loopback
         run: |
           python examples/ece210/source/browser_test.py
           python examples/ece313/source/browser_test.py
+          for id in ece110 math416; do
+            python tools/browser_check.py "examples/$id/site"
+          done
 
   stage:
     needs: [verify, browser]

@@ -1,0 +1,43 @@
+{
+  "title": "A parameter in the right side",
+  "solve": 5,
+  "slides": [
+    {
+      "id": "parameter",
+      "title": "A parameter in the right side",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "parameter",
+          "prompt": "Let c be real. Find the value of c for which the system has a solution. Prove your condition is necessary and sufficient, then describe every solution.",
+          "fields": [
+            {
+              "id": "constant",
+              "label": "Value of c",
+              "type": "number",
+              "key": -7,
+              "feedback": "Check the multiplier on the first row. Apply that multiple to its constant term too."
+            },
+            {
+              "id": "proof",
+              "label": "Proof and solution set",
+              "type": "written",
+              "rubric": "Derive a necessary value of c, give a family with a free real parameter and check that the family includes every solution."
+            }
+          ],
+          "hint": "Compare the second left side with a multiple of the first. Choose y as a parameter only after you verify consistency.",
+          "review": [
+            {
+              "target": "u01/parallel/contrast",
+              "label": "Trace a mismatch in the right side"
+            }
+          ],
+          "solution": "Three times the first row gives \\(3x-6y=-3\\). Hence \\(c+4=-3\\), forcing \\(c=-7\\). For this c the two equations are equivalent. Every real t gives a solution \\((2t-1,t)\\), and conversely the first equation forces \\(x=2t-1\\) whenever \\(y=t\\)."
+        }
+      ],
+      "body": [
+        "The equations are \\(x-2y=-1\\) and \\(3x-6y=c+4\\), with real unknowns x and y."
+      ]
+    }
+  ]
+}

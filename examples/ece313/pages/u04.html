@@ -39,11 +39,11 @@
 <h1><span class="badge">Prelecture</span><i>Inference from counts</i></h1>
 <a id="back" href="#slide-overview" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Do 25 passes prove reliability?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-overview" tabindex="-1" data-stage="prelecture" data-title="Connector reliability after 25 tests">
+<p class="goal">Decide how many tests a reliability claim needs.</p><h2><span>Connector reliability after 25 tests</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-overview.mp4" poster="../assets/boards/u04-overview-start.webp" aria-label="Do 25 passes prove reliability?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-overview.mp4" poster="../assets/boards/u04-overview-start.webp" aria-label="Connector reliability after 25 tests"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.486
@@ -115,9 +115,9 @@ from the data and what
 the tests can rule out.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-overview-end.webp" width="960" height="720" alt="Do 25 passes prove reliability?" loading="lazy">
+<img class="board" src="../assets/boards/u04-overview-end.webp" width="960" height="720" alt="Connector reliability after 25 tests" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 13 <b>Overview</b></span>
+<span>Slide 1 of 13 <b>Connector reliability after 25 tests</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-poisson">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -147,11 +147,11 @@ the tests can rule out.
 <div>
 
 <p>We&#39;ll consider defects spread over a surface, then come back to the connectors. Watch the difference between the best estimate from the data and what the tests can rule out.</p></div></li></ol></details></article>
-<article id="slide-poisson" tabindex="-1" data-stage="prelecture" data-title="Must every tile have a flaw?">
-<h2><span>Must every tile have a flaw?</span></h2>
+<article id="slide-poisson" tabindex="-1" data-stage="prelecture" data-title="Poisson counts of surface flaws">
+<h2><span>Poisson counts of surface flaws</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-poisson.mp4" poster="../assets/boards/u04-poisson-start.webp" aria-label="Must every tile have a flaw?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-poisson.mp4" poster="../assets/boards/u04-poisson-start.webp" aria-label="Poisson counts of surface flaws"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.046
@@ -252,9 +252,9 @@ Both double, while the chance
 of a clean inspection falls.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-poisson-end.webp" width="960" height="720" alt="Must every tile have a flaw?" loading="lazy">
+<img class="board" src="../assets/boards/u04-poisson-end.webp" width="960" height="720" alt="Poisson counts of surface flaws" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 2 of 13 <b>Must every tile have a flaw?</b></span>
+<span>Slide 2 of 13 <b>Poisson counts of surface flaws</b></span>
 <a class="prev" href="#slide-overview">Prev</a>
 <a class="next" href="#slide-q-poisson">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -289,8 +289,8 @@ of a clean inspection falls.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>E</mi><mo stretchy="false">[</mo><mi>X</mi><mo stretchy="false">]</mo><mo>=</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mi>λ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle E[X]=\mathrm{Var}(X)=\lambda</annotation></semantics></math></span></div>
 <p>For a Poisson count, the mean and variance both equal lambda. Double the inspected area at the same rate. Both double, while the chance of a clean inspection falls.</p></div></li></ol></details></article>
-<article id="slide-q-poisson" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-q-poisson" tabindex="-1" data-stage="prelecture" data-title="Inspection area and zero flaws">
+<h2><span>Inspection area and zero flaws</span></h2>
 <form class="exercise" id="q-poisson" tabindex="-1" data-correct="0" data-tolerance="0">
 <fieldset><legend id="p-q-poisson">Flaws follow a uniform Poisson process with mean one per tile. Which inspected area is more likely to be clean?</legend>
 <img class="figure" src="../assets/figures/u04-tile.svg" alt="Two identical tiles. The first inspection covers half of a tile and the second covers a whole tile. Flaws have the same mean rate per unit of area." loading="lazy"><label class="choice">
@@ -305,7 +305,7 @@ of a clean inspection falls.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-poisson" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-poisson" hidden>What has to happen on each half for the entire tile to be clean?<div class="reviews"><a href="u04.html?at=68.45#slide-poisson">1:08 · Must every tile have a flaw?</a>
+<div class="hint" id="hint-q-poisson" hidden>What has to happen on each half for the entire tile to be clean?<div class="reviews"><a href="u04.html?at=68.45#slide-poisson">1:08 · Poisson counts of surface flaws</a>
 <a href="u04.html#topic-1">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -321,14 +321,14 @@ of a clean inspection falls.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Half a tile</b> For an area fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> the mean is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, so the zero-count mass is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-a}</annotation></semantics></math></span>. Half a tile has chance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-1/2}</annotation></semantics></math></span>, larger than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">e^{-1}</annotation></semantics></math></span> for the whole tile.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 13 <b>Question 1</b></span>
+<span>Slide 3 of 13 <b>Inspection area and zero flaws</b></span>
 <a class="prev" href="#slide-poisson">Prev</a>
 <a class="next" href="#slide-likelihood">Next</a></nav></article>
-<article id="slide-likelihood" tabindex="-1" data-stage="prelecture" data-title="Which rate would explain the counts?">
-<h2><span>Which rate would explain the counts?</span></h2>
+<article id="slide-likelihood" tabindex="-1" data-stage="prelecture" data-title="Maximum likelihood for count data">
+<h2><span>Maximum likelihood for count data</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-likelihood.mp4" poster="../assets/boards/u04-likelihood-start.webp" aria-label="Which rate would explain the counts?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-likelihood.mp4" poster="../assets/boards/u04-likelihood-start.webp" aria-label="Maximum likelihood for count data"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.672
@@ -456,9 +456,9 @@ every trial succeeds
 or every trial fails.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-likelihood-end.webp" width="960" height="720" alt="Which rate would explain the counts?" loading="lazy">
+<img class="board" src="../assets/boards/u04-likelihood-end.webp" width="960" height="720" alt="Maximum likelihood for count data" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 4 of 13 <b>Which rate would explain the counts?</b></span>
+<span>Slide 4 of 13 <b>Maximum likelihood for count data</b></span>
 <a class="prev" href="#slide-q-poisson">Prev</a>
 <a class="next" href="#slide-q-likelihood">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -498,8 +498,8 @@ or every trial fails.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>p</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mn>2</mn><mi mathvariant="normal">/</mi><mn>5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \widehat{p}=2/5</annotation></semantics></math></span></div>
 <p>Only the number of possible orders changes. Our last test must pass. The counting factor is constant in p, so the estimate remains two fifths. Check endpoints separately when every trial succeeds or every trial fails.</p></div></li></ol></details></article>
-<article id="slide-q-likelihood" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-q-likelihood" tabindex="-1" data-stage="prelecture" data-title="A change in the observed flaw count">
+<h2><span>A change in the observed flaw count</span></h2>
 <form class="exercise" id="q-likelihood" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-likelihood">Three equally sized tiles have independent Poisson counts with a common mean. Replace the eight-flaw observation by a clean tile. What happens to the maximum likelihood estimate of the mean?</legend>
 <img class="figure" src="../assets/figures/u04-replace.svg" alt="Three equal inspections show counts 0, 1 and 8. The new data replace the 8 with 0." loading="lazy"><label class="choice">
@@ -514,7 +514,7 @@ or every trial fails.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-likelihood" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-likelihood" hidden>Count again how many tiles were inspected.<div class="reviews"><a href="u04.html?at=72.55#slide-likelihood">1:12 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-q-likelihood" hidden>Count again how many tiles were inspected.<div class="reviews"><a href="u04.html?at=72.55#slide-likelihood">1:12 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -530,14 +530,14 @@ or every trial fails.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It decreases</b> The exposure is still three tiles, but the total falls from nine to one. The fitted mean falls from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">9/3</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span>.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 13 <b>Question 2</b></span>
+<span>Slide 5 of 13 <b>A change in the observed flaw count</b></span>
 <a class="prev" href="#slide-likelihood">Prev</a>
 <a class="next" href="#slide-exposure">Next</a></nav></article>
-<article id="slide-exposure" tabindex="-1" data-stage="prelecture" data-title="How much does a quiet hour tell us?">
-<h2><span>How much does a quiet hour tell us?</span></h2>
+<article id="slide-exposure" tabindex="-1" data-stage="prelecture" data-title="Poisson rates and observation time">
+<h2><span>Poisson rates and observation time</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-exposure.mp4" poster="../assets/boards/u04-exposure-start.webp" aria-label="How much does a quiet hour tell us?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-exposure.mp4" poster="../assets/boards/u04-exposure-start.webp" aria-label="Poisson rates and observation time"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.156
@@ -705,9 +705,9 @@ between reaching a maximum
 and approaching it.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-exposure-end.webp" width="960" height="720" alt="How much does a quiet hour tell us?" loading="lazy">
+<img class="board" src="../assets/boards/u04-exposure-end.webp" width="960" height="720" alt="Poisson rates and observation time" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 13 <b>How much does a quiet hour tell us?</b></span>
+<span>Slide 6 of 13 <b>Poisson rates and observation time</b></span>
 <a class="prev" href="#slide-q-likelihood">Prev</a>
 <a class="next" href="#slide-bounds">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -762,11 +762,11 @@ and approaching it.
 <div>
 
 <p>For any positive rate you choose, half that rate makes these observations more likely. A derivative test alone can miss the distinction between reaching a maximum and approaching it.</p></div></li></ol></details></article>
-<article id="slide-bounds" tabindex="-1" data-stage="prelecture" data-title="How much can hide in the tail?">
-<h2><span>How much can hide in the tail?</span></h2>
+<article id="slide-bounds" tabindex="-1" data-stage="prelecture" data-title="Markov and Chebyshev bounds">
+<h2><span>Markov and Chebyshev bounds</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-bounds.mp4" poster="../assets/boards/u04-bounds-start.webp" aria-label="How much can hide in the tail?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-bounds.mp4" poster="../assets/boards/u04-bounds-start.webp" aria-label="Markov and Chebyshev bounds"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.574
@@ -866,9 +866,9 @@ The bound used the variance
 without requiring a Poisson model.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-bounds-end.webp" width="960" height="720" alt="How much can hide in the tail?" loading="lazy">
+<img class="board" src="../assets/boards/u04-bounds-end.webp" width="960" height="720" alt="Markov and Chebyshev bounds" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 7 of 13 <b>How much can hide in the tail?</b></span>
+<span>Slide 7 of 13 <b>Markov and Chebyshev bounds</b></span>
 <a class="prev" href="#slide-exposure">Prev</a>
 <a class="next" href="#slide-q-bounds">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -903,8 +903,8 @@ without requiring a Poisson model.
 <div>
 <div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>≥</mo><mn>9</mn><mo stretchy="false">)</mo><mo>≤</mo><mn>3</mn><mi mathvariant="normal">/</mi><mn>36</mn><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>12</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(X\geq 9)\leq 3/36=1/12</annotation></semantics></math></span></div>
 <p>A count of at least nine certainly qualifies. That probability is at most three over thirty six, or one twelfth. The bound used the variance without requiring a Poisson model.</p></div></li></ol></details></article>
-<article id="slide-q-bounds" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-q-bounds" tabindex="-1" data-stage="prelecture" data-title="Markov’s inequality for signed errors">
+<h2><span>Markov’s inequality for signed errors</span></h2>
 <form class="exercise" id="q-bounds" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-bounds">A signed instrument error has mean zero. Can Markov’s inequality applied directly to that error prove it is never positive?</legend>
 <img class="figure" src="../assets/figures/u04-signed.svg" alt="The instrument allows negative and positive errors. Its mean is at zero." loading="lazy"><label class="choice">
@@ -916,7 +916,7 @@ without requiring a Poisson model.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-bounds" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-bounds" hidden>Check the hypothesis of the inequality before using the mean.<div class="reviews"><a href="u04.html?at=34.65#slide-bounds">0:34 · How much can hide in the tail?</a>
+<div class="hint" id="hint-q-bounds" hidden>Check the hypothesis of the inequality before using the mean.<div class="reviews"><a href="u04.html?at=34.65#slide-bounds">0:34 · Markov and Chebyshev bounds</a>
 <a href="u04.html#topic-4">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -932,14 +932,14 @@ without requiring a Poisson model.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>No</b> Equally likely errors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> have mean zero. The nonnegativity condition fails. One could instead bound the tail of the squared error if its mean were known.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 13 <b>Question 3</b></span>
+<span>Slide 8 of 13 <b>Markov’s inequality for signed errors</b></span>
 <a class="prev" href="#slide-bounds">Prev</a>
 <a class="next" href="#slide-lln">Next</a></nav></article>
-<article id="slide-lln" tabindex="-1" data-stage="prelecture" data-title="What improves with more tiles?">
-<h2><span>What improves with more tiles?</span></h2>
+<article id="slide-lln" tabindex="-1" data-stage="prelecture" data-title="The weak law of large numbers">
+<h2><span>The weak law of large numbers</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-lln.mp4" poster="../assets/boards/u04-lln-start.webp" aria-label="What improves with more tiles?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-lln.mp4" poster="../assets/boards/u04-lln-start.webp" aria-label="The weak law of large numbers"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.882
@@ -1019,9 +1019,9 @@ Copying the same reading four
 times gives no such benefit.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-lln-end.webp" width="960" height="720" alt="What improves with more tiles?" loading="lazy">
+<img class="board" src="../assets/boards/u04-lln-end.webp" width="960" height="720" alt="The weak law of large numbers" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 13 <b>What improves with more tiles?</b></span>
+<span>Slide 9 of 13 <b>The weak law of large numbers</b></span>
 <a class="prev" href="#slide-q-bounds">Prev</a>
 <a class="next" href="#slide-testing">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1051,11 +1051,11 @@ times gives no such benefit.
 <div>
 
 <p>This bound tends to zero, giving the weak law of large numbers here. Quadrupling the sample size halves the standard deviation. Copying the same reading four times gives no such benefit.</p></div></li></ol></details></article>
-<article id="slide-testing" tabindex="-1" data-stage="prelecture" data-title="Should the line stop?">
-<h2><span>Should the line stop?</span></h2>
+<article id="slide-testing" tabindex="-1" data-stage="prelecture" data-title="False alarms and missed defects">
+<h2><span>False alarms and missed defects</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-testing.mp4" poster="../assets/boards/u04-testing-start.webp" aria-label="Should the line stop?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-testing.mp4" poster="../assets/boards/u04-testing-start.webp" aria-label="False alarms and missed defects"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.979
@@ -1164,9 +1164,9 @@ probabilities can skip
 over a requested value.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-testing-end.webp" width="960" height="720" alt="Should the line stop?" loading="lazy">
+<img class="board" src="../assets/boards/u04-testing-end.webp" width="960" height="720" alt="False alarms and missed defects" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 10 of 13 <b>Should the line stop?</b></span>
+<span>Slide 10 of 13 <b>False alarms and missed defects</b></span>
 <a class="prev" href="#slide-lln">Prev</a>
 <a class="next" href="#slide-q-testing">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1201,8 +1201,8 @@ over a requested value.
 <div>
 
 <p>The false alarm probability falls, while the miss probability rises. The threshold moves in whole steps, so the attainable error probabilities can skip over a requested value.</p></div></li></ol></details></article>
-<article id="slide-q-testing" tabindex="-1" data-stage="prelecture" data-title="Question 4">
-<h2><span>Question</span></h2>
+<article id="slide-q-testing" tabindex="-1" data-stage="prelecture" data-title="Errors at a lower stop threshold">
+<h2><span>Errors at a lower stop threshold</span></h2>
 <form class="exercise" id="q-testing" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-q-testing">Both settings of a production line have Poisson flaw counts with positive means. The operator lowers the stop threshold from three flaws to two. Which conditional error becomes more likely?</legend>
 <img class="figure" src="../assets/figures/u04-threshold.svg" alt="The old rule stops for three or more flaws. The new rule stops for two or more. Count two is the only column where the actions differ." loading="lazy"><label class="choice">
@@ -1217,7 +1217,7 @@ over a requested value.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-q-testing" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-q-testing" hidden>Which count changes the action? Consider it first under calibration and then under misalignment.<div class="reviews"><a href="u04.html?at=72.25#slide-testing">1:12 · Should the line stop?</a>
+<div class="hint" id="hint-q-testing" hidden>Which count changes the action? Consider it first under calibration and then under misalignment.<div class="reviews"><a href="u04.html?at=72.25#slide-testing">1:12 · False alarms and missed defects</a>
 <a href="u04.html#topic-6">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1233,14 +1233,14 @@ over a requested value.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>A false alarm</b> At two flaws a calibrated line now stops, adding positive mass to the false-alarm probability. A misaligned line at that count now stops too, so its miss probability falls.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 11 of 13 <b>Question 4</b></span>
+<span>Slide 11 of 13 <b>Errors at a lower stop threshold</b></span>
 <a class="prev" href="#slide-testing">Prev</a>
 <a class="next" href="#slide-interval">Next</a></nav></article>
-<article id="slide-interval" tabindex="-1" data-stage="prelecture" data-title="What does the interval promise?">
-<h2><span>What does the interval promise?</span></h2>
+<article id="slide-interval" tabindex="-1" data-stage="prelecture" data-title="Confidence interval coverage">
+<h2><span>Confidence interval coverage</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-interval.mp4" poster="../assets/boards/u04-interval-start.webp" aria-label="What does the interval promise?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-interval.mp4" poster="../assets/boards/u04-interval-start.webp" aria-label="Confidence interval coverage"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.180
@@ -1351,9 +1351,9 @@ while failing to meet
 the desired coverage.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-interval-end.webp" width="960" height="720" alt="What does the interval promise?" loading="lazy">
+<img class="board" src="../assets/boards/u04-interval-end.webp" width="960" height="720" alt="Confidence interval coverage" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 13 <b>What does the interval promise?</b></span>
+<span>Slide 12 of 13 <b>Confidence interval coverage</b></span>
 <a class="prev" href="#slide-q-testing">Prev</a>
 <a class="next" href="#slide-summary">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1388,11 +1388,11 @@ the desired coverage.
 <div>
 
 <p>The guarantee concerns repeated samples. After inspection, the interval is fixed and either covers the true rate or misses it. A narrow interval can be attractive while failing to meet the desired coverage.</p></div></li></ol></details></article>
-<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="How many clean tests would be convincing?">
-<h2><span>Summary</span></h2>
+<article id="slide-summary" tabindex="-1" data-stage="prelecture" data-title="Sample size for a failure rate test">
+<h2><span>Sample size for a failure rate test</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-summary.mp4" poster="../assets/boards/u04-summary-start.webp" aria-label="How many clean tests would be convincing?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-summary.mp4" poster="../assets/boards/u04-summary-start.webp" aria-label="Sample size for a failure rate test"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.010
@@ -1537,9 +1537,9 @@ that this particular design
 is bad after seeing a perfect record.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-summary-end.webp" width="960" height="720" alt="How many clean tests would be convincing?" loading="lazy">
+<img class="board" src="../assets/boards/u04-summary-end.webp" width="960" height="720" alt="Sample size for a failure rate test" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 13 of 13 <b>Summary</b></span>
+<span>Slide 13 of 13 <b>Sample size for a failure rate test</b></span>
 <a class="prev" href="#slide-interval">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1607,7 +1607,7 @@ is bad after seeing a perfect record.
 <label>Separate the allowed parameter values from the observed counts. What happens as the mean approaches the boundary?<textarea rows="3" id="reason-check-1-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-1" hidden>Try halving any positive rate.<div class="reviews"><a href="u04.html?at=17.05#slide-likelihood">0:17 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-check-1-1" hidden>Try halving any positive rate.<div class="reviews"><a href="u04.html?at=17.05#slide-likelihood">0:17 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1637,7 +1637,7 @@ is bad after seeing a perfect record.
 <label>What feature of the parameter set changed, and why does it matter for this data set?<textarea rows="3" id="reason-check-1-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-1-2" hidden>Evaluate the probability of these data at the newly allowed value.<div class="reviews"><a href="u04.html?at=114.95#slide-likelihood">1:54 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-check-1-2" hidden>Evaluate the probability of these data at the newly allowed value.<div class="reviews"><a href="u04.html?at=114.95#slide-likelihood">1:54 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1671,7 +1671,7 @@ is bad after seeing a perfect record.
 <label>Explain exactly where the nonnegative assumption enters your argument.<textarea rows="3" id="reason-check-2-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-2-1" hidden>What is the smallest contribution to the mean from outcomes in this tail?<div class="reviews"><a href="u04.html?at=19.4#slide-bounds">0:19 · How much can hide in the tail?</a>
+<div class="hint" id="hint-check-2-1" hidden>What is the smallest contribution to the mean from outcomes in this tail?<div class="reviews"><a href="u04.html?at=19.4#slide-bounds">0:19 · Markov and Chebyshev bounds</a>
 <a href="u04.html#topic-4">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1708,7 +1708,7 @@ is bad after seeing a perfect record.
 <label>Explain which step in the variance calculation needs independence.<textarea rows="3" id="reason-check-3-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-3-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-3-1" hidden>What is the average of nine identical copies?<div class="reviews"><a href="u04.html?at=34.5#slide-lln">0:34 · What improves with more tiles?</a>
+<div class="hint" id="hint-check-3-1" hidden>What is the average of nine identical copies?<div class="reviews"><a href="u04.html?at=34.5#slide-lln">0:34 · The weak law of large numbers</a>
 <a href="u04.html#topic-5">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1745,7 +1745,7 @@ is bad after seeing a perfect record.
 <label>How does a change in the permitted miss probability affect the radius?<textarea rows="3" id="reason-check-4-1" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-4-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-4-1" hidden>Hold the sample size fixed in the expression for the radius.<div class="reviews"><a href="u04.html?at=75.3#slide-interval">1:15 · What does the interval promise?</a>
+<div class="hint" id="hint-check-4-1" hidden>Hold the sample size fixed in the expression for the radius.<div class="reviews"><a href="u04.html?at=75.3#slide-interval">1:15 · Confidence interval coverage</a>
 <a href="u04.html#topic-7">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1775,7 +1775,7 @@ is bad after seeing a perfect record.
 <label>Explain how a change in sample size can offset a change in the miss limit.<textarea rows="3" id="reason-check-4-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-4-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-4-2" hidden>Compare the products of sample size and miss limit.<div class="reviews"><a href="u04.html?at=59#slide-interval">0:59 · What does the interval promise?</a>
+<div class="hint" id="hint-check-4-2" hidden>Compare the products of sample size and miss limit.<div class="reviews"><a href="u04.html?at=59#slide-interval">0:59 · Confidence interval coverage</a>
 <a href="u04.html#topic-7">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1808,7 +1808,7 @@ is bad after seeing a perfect record.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-5-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-5-1" hidden>Compare the frequency of this count in four calibrated batches with its frequency in one equally large misaligned batch.<div class="reviews"><a href="u03.html?at=70.9#slide-tree">1:10 · Where did the warning come from?</a>
+<div class="hint" id="hint-check-5-1" hidden>Compare the frequency of this count in four calibrated batches with its frequency in one equally large misaligned batch.<div class="reviews"><a href="u03.html?at=70.9#slide-tree">1:10 · Bayes’ rule on a probability tree</a>
 <a href="u03.html#topic-2">Unit 3 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1838,7 +1838,7 @@ is bad after seeing a perfect record.
 <label>Explain how the more frequent state affects both the MAP decision and the error calculation.<textarea rows="3" id="reason-check-5-2" maxlength="3000"></textarea></label></details><template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-check-5-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-check-5-2" hidden>Consider 80 calibrated cases and 20 misaligned cases. Count errors within each group.<div class="reviews"><a href="u04.html?at=72.25#slide-testing">1:12 · Should the line stop?</a>
+<div class="hint" id="hint-check-5-2" hidden>Consider 80 calibrated cases and 20 misaligned cases. Count errors within each group.<div class="reviews"><a href="u04.html?at=72.25#slide-testing">1:12 · False alarms and missed defects</a>
 <a href="u04.html#topic-6">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -1857,11 +1857,11 @@ is bad after seeing a perfect record.
 <span>Problem 5 of 5 <b>When evidence meets a prior</b></span>
 <a class="prev" href="#check-4">Prev</a>
 <a class="next" href="#challenge">Homework</a></nav></article></div>
-<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="How many photons signal a flash?">
-<h2><span>How many photons signal a flash?</span></h2>
+<div id="print-homework" class="activity"><article id="slide-worked" tabindex="-1" data-stage="homework" data-title="Photon counts and detection thresholds">
+<h2><span>Photon counts and detection thresholds</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-worked.mp4" poster="../assets/boards/u04-worked-start.webp" aria-label="How many photons signal a flash?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-worked.mp4" poster="../assets/boards/u04-worked-start.webp" aria-label="Photon counts and detection thresholds"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:04.774
@@ -2105,7 +2105,7 @@ The five percent limit decided
 where to draw the line.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-worked-end.webp" width="960" height="720" alt="How many photons signal a flash?" loading="lazy">
+<img class="board" src="../assets/boards/u04-worked-end.webp" width="960" height="720" alt="Photon counts and detection thresholds" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -2186,11 +2186,11 @@ where to draw the line.
 <p>That would catch more flashes, but we already checked its eight percent false alarm rate. The model gave us the two distributions. The five percent limit decided where to draw the line.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice">
 <a href="#challenge">Problem 1</a>
 <a href="#slide-example">Worked Example 2</a></nav></article>
-<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Does the unfinished test count?">
-<h2><span>Does the unfinished test count?</span></h2>
+<article id="slide-example" tabindex="-1" data-stage="homework" data-title="Likelihood with an unfinished test">
+<h2><span>Likelihood with an unfinished test</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-example.mp4" poster="../assets/boards/u04-example-start.webp" aria-label="Does the unfinished test count?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u04-example.mp4" poster="../assets/boards/u04-example-start.webp" aria-label="Likelihood with an unfinished test"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.550 --&gt; 00:00:03.820
@@ -2453,7 +2453,7 @@ Allowing zero would put
 the maximum at that endpoint.
 </template>
 </div>
-<img class="board" src="../assets/boards/u04-example-end.webp" width="960" height="720" alt="Does the unfinished test count?" loading="lazy">
+<img class="board" src="../assets/boards/u04-example-end.webp" width="960" height="720" alt="Likelihood with an unfinished test" loading="lazy">
 <div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
 
@@ -2529,8 +2529,8 @@ the maximum at that endpoint.
 <p>Now the likelihood is one minus p to the eighth power. It grows as p approaches zero. Our model excludes zero, so there is no maximizing value. Allowing zero would put the maximum at that endpoint.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice">
 <a href="#slide-worked">Worked Example 1</a>
 <a href="#guided-1">Guided Practice 1</a></nav></article>
-<article id="guided-1" tabindex="-1" data-stage="homework" data-title="How long should we average?">
-<h2><span>How long should we average?</span></h2>
+<article id="guided-1" tabindex="-1" data-stage="homework" data-title="Sample size for a target precision">
+<h2><span>Sample size for a target precision</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-1-1" aria-label="Part 1">1</a><a href="#step-1-2" aria-label="Part 2">2</a><a href="#step-1-3" aria-label="Part 3">3</a><a href="#step-1-4" aria-label="Part 4">4</a><a href="#step-1-5" aria-label="Part 5">5</a><a href="#step-1-6" aria-label="Part 6">6</a></nav>
 <p class="scenario">Independent readings have common mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> and variance 9. Use the average of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> readings to estimate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>.</p><img class="figure" src="../assets/figures/u04-practice.svg" alt="Independent readings with common mean m and variance 9 are added, then divided by n." loading="lazy"><form class="exercise part" id="step-1-1" tabindex="-1" data-correct="0.36" data-tolerance="0.00035999999999999997">
 <fieldset><legend id="p-step-1-1">1) For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">n=25</annotation></semantics></math></span>, find the variance of the average.</legend>
@@ -2539,7 +2539,7 @@ the maximum at that endpoint.
 <template data-value="225" data-radius="1e-9">That is the variance of the sum. What factor turns the sum into the average?</template><template data-value="0.0144" data-radius="0.000072">This uses the weight of just one reading. How many independent variance contributions are there?</template><template data-value="9" data-radius="1e-9">What happens to the variance of an average when independent readings are added?</template><template data-value="0.6" data-radius="0.0005">This is the standard deviation of the average. Which quantity is in squared units?</template><template class="retry">Write the average as a weighted sum. Which weights must be squared when computing its variance?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-1" hidden>Scale the variance of the sum by the square of the averaging factor.<div class="reviews"><a href="u04.html?at=0#slide-lln">0:00 · What improves with more tiles?</a>
+<div class="hint" id="hint-step-1-1" hidden>Scale the variance of the sum by the square of the averaging factor.<div class="reviews"><a href="u04.html?at=0#slide-lln">0:00 · The weak law of large numbers</a>
 <a href="u04.html#topic-5">Unit 4 notes</a></div><div class="probe">
 <p>What happens to the variance when a sum is divided by 25?</p><div class="options"><button type="button" aria-pressed="false">Divide by 25</button><button type="button" aria-pressed="false">Divide by 625</button></div><div class="reply" hidden>The mean scales that way. Take the square of the scale factor when measuring the spread.<div class="probe">
 <p>A sum lands 50 units above its mean. After division by 25, what is the new squared deviation?</p><div class="options"><button type="button" aria-pressed="false">Four</button><button type="button" aria-pressed="false">One hundred</button></div><div class="reply" hidden>The deviation shrinks to two. Compare the new squared deviation with the original square before averaging over trials.</div><div class="reply" hidden>That divides the original square by 25. First divide the actual deviation by 25, then square the result.</div></div></div><div class="reply" hidden>Apply this factor to the sum of the independent variances.</div></div>
@@ -2565,7 +2565,7 @@ the maximum at that endpoint.
 <template data-value="0.36" data-radius="0.0005">That is the variance of the average. How does Chebyshev use the error threshold?</template><template data-value="0.18" data-radius="0.0005">The threshold is an absolute distance. What is the threshold for a squared deviation?</template><template data-value="2.25" data-radius="0.0005">That uses the variance of one reading. Which variance belongs to the estimate?</template><template data-value="0.91" data-radius="0.0005">This bounds the probability of a small error from below. Which tail did the question ask about?</template><template class="retry">Use the centered squared error. How large is it whenever the absolute error reaches two?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-2" hidden>Compare variance with the squared error threshold.<div class="reviews"><a href="u04.html?at=0#slide-bounds">0:00 · How much can hide in the tail?</a>
+<div class="hint" id="hint-step-1-2" hidden>Compare variance with the squared error threshold.<div class="reviews"><a href="u04.html?at=0#slide-bounds">0:00 · Markov and Chebyshev bounds</a>
 <a href="u04.html#topic-4">Unit 4 notes</a></div><div class="probe">
 <p>An absolute error of at least 2 guarantees what about the squared error?</p><div class="options"><button type="button" aria-pressed="false">It is at least 4</button><button type="button" aria-pressed="false">It is at most 4</button></div><div class="reply" hidden>Both signs give the same minimum squared error. Compare the mean squared error to this threshold.</div><div class="reply" hidden>An error of 3 qualifies for the event. Its square exceeds this proposed maximum.<div class="probe">
 <p>If the estimate is three below the target, does that trial belong to the error event?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Its signed error is negative, but its magnitude exceeds two. Check the size of its square against the proposed bound.</div><div class="reply" hidden>The error criterion includes both directions. Compare the distance from the target with the allowed distance.</div></div></div></div>
@@ -2591,7 +2591,7 @@ the maximum at that endpoint.
 <template data-value="180" data-radius="1e-9">This size corresponds to a unit error threshold. Which threshold was used in the previous step?</template><template data-value="90" data-radius="1e-9">Square the allowable error before solving for the number of readings.</template><template data-value="44" data-radius="1e-9">Evaluate the bound for that integer. Is it already at most five percent?</template><template data-value="46" data-radius="1e-9">The bound can equal the target. Check what one fewer reading gives.</template><template data-value="25" data-radius="1e-9">Compare the bound you obtained with 25 readings to the tighter target.</template><template class="retry">Keep the error threshold at two. Solve the bound for the sample size, then check the preceding integer.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-3" hidden>Keep the error threshold at 2. Let n vary in the variance.<div class="reviews"><a href="u04.html?at=0#slide-interval">0:00 · What does the interval promise?</a>
+<div class="hint" id="hint-step-1-3" hidden>Keep the error threshold at 2. Let n vary in the variance.<div class="reviews"><a href="u04.html?at=0#slide-interval">0:00 · Confidence interval coverage</a>
 <a href="u04.html#topic-7">Unit 4 notes</a></div><div class="probe">
 <p>After solving the inequality, how can you test a candidate for the smallest sample size?</p><div class="options"><button type="button" aria-pressed="false">Check that size and one smaller</button><button type="button" aria-pressed="false">Round to the nearest integer</button></div><div class="reply" hidden>The bound decreases with sample size. The smaller neighbor must fail for the answer to be minimal.</div><div class="reply" hidden>A rounded-down value can break a guarantee. Check the inequality after rounding.<div class="probe">
 <p>Suppose a different design rule gives n ≥ 18.1. Which whole number would you test first?</p><div class="options"><button type="button" aria-pressed="false">Eighteen</button><button type="button" aria-pressed="false">Nineteen</button></div><div class="reply" hidden>This choice is below the lower bound. Substitute it and check the inequality direction.</div><div class="reply" hidden>Check the next smaller integer too. When the bound itself is an integer, equality is allowed.</div></div></div></div>
@@ -2619,7 +2619,7 @@ the maximum at that endpoint.
 <template data-value="2" data-radius="1e-9">The error tolerance halves. What happens to its square?</template><template data-value="180" data-radius="1e-9">This is a new sample size. How many times the original required size is it?</template><template data-value="0.25" data-radius="0.0005">A smaller error tolerance is harder to meet. Should that require more or fewer readings?</template><template data-value="135" data-radius="1e-9">The subtraction gives the extra readings. How would you find a multiplicative change?</template><template class="retry">To leave the bound unchanged, what product involving the number of readings and the tolerance must stay fixed?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-4" hidden>Hold the product of sample size and squared tolerance fixed.<div class="reviews"><a href="u04.html?at=0#slide-interval">0:00 · What does the interval promise?</a>
+<div class="hint" id="hint-step-1-4" hidden>Hold the product of sample size and squared tolerance fixed.<div class="reviews"><a href="u04.html?at=0#slide-interval">0:00 · Confidence interval coverage</a>
 <a href="u04.html#topic-7">Unit 4 notes</a></div><div class="probe">
 <p>In the bound, which power of the allowed error appears in the denominator?</p><div class="options"><button type="button" aria-pressed="false">First power</button><button type="button" aria-pressed="false">Second power</button></div><div class="reply" hidden>Chebyshev controls the squared deviation event. Square the distance before comparing it with the variance.<div class="probe">
 <p>How does the square of a tolerance change if the tolerance is halved?</p><div class="options"><button type="button" aria-pressed="false">It halves</button><button type="button" aria-pressed="false">It becomes one quarter</button></div><div class="reply" hidden>The tolerance appears twice in its square. Apply the factor of one half to each copy.</div><div class="reply" hidden>To hold the same bound, identify what must compensate for the smaller squared tolerance.</div></div></div><div class="reply" hidden>Hold the whole denominator fixed and change the allowed error.</div></div>
@@ -2646,7 +2646,7 @@ the maximum at that endpoint.
 <label>How many independent readings contribute to the average?<textarea rows="3" id="reason-step-1-5" maxlength="3000"></textarea></label></details><template data-value="0.01" data-radius="0.00005">This treats all log entries as independent. If one reading is high, what happens to its four copies?</template><template data-value="0.45" data-radius="0.0005">This is the variance of the average. Which squared error threshold goes into the bound?</template><template data-value="0.15" data-radius="0.0005">The threshold is three in the original units. What threshold applies to the squared error?</template><template data-value="0.2" data-radius="0.0005">There are five copies per observation. How many distinct observations contribute independent variation?</template><template class="retry">Group equal copies together before computing the variance. What weight does one original reading have?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-5" hidden>Rewrite the average using only the original readings.<div class="reviews"><a href="u04.html?at=0#slide-lln">0:00 · What improves with more tiles?</a>
+<div class="hint" id="hint-step-1-5" hidden>Rewrite the average using only the original readings.<div class="reviews"><a href="u04.html?at=0#slide-lln">0:00 · The weak law of large numbers</a>
 <a href="u04.html#topic-5">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2669,7 +2669,7 @@ the maximum at that endpoint.
 <label>Compare this bound to the one for the unweighted average of the four original readings.<textarea rows="3" id="reason-step-1-6" maxlength="3000"></textarea></label></details><template data-value="0.125" data-radius="0.0005">Do the four entries from the final reading represent independent measurements?</template><template data-value="0.25" data-radius="0.0005">There are four independent measurements. Does each contribute equally to the stored average?</template><template data-value="1" data-radius="1e-9">Squaring the sum of all weights would treat the four originals as identical. Which terms have zero covariance?</template><template data-value="3.09375" data-radius="0.0005">This is the variance after weighting. What threshold is used for the squared error?</template><template class="retry">Write the weight of each original reading as a fraction of all eight entries. How does its weight enter the variance?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-1-6" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-1-6" hidden>Write the average as a weighted sum of four independent variables. Square each total weight when computing its contribution to the variance.<div class="reviews"><a href="u04.html?at=34.5#slide-lln">0:34 · What improves with more tiles?</a>
+<div class="hint" id="hint-step-1-6" hidden>Write the average as a weighted sum of four independent variables. Square each total weight when computing its contribution to the variance.<div class="reviews"><a href="u04.html?at=34.5#slide-lln">0:34 · The weak law of large numbers</a>
 <a href="u04.html#topic-5">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2687,8 +2687,8 @@ the maximum at that endpoint.
 <nav class="practice-links" aria-label="Practice">
 <a href="#slide-example">Worked Example 2</a>
 <a href="#guided-2">Guided Practice 2</a></nav></article>
-<article id="guided-2" tabindex="-1" data-stage="homework" data-title="What did the quiet window tell us?">
-<h2><span>What did the quiet window tell us?</span></h2>
+<article id="guided-2" tabindex="-1" data-stage="homework" data-title="Rate estimation across two windows">
+<h2><span>Rate estimation across two windows</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-2-1" aria-label="Part 1">1</a><a href="#step-2-2" aria-label="Part 2">2</a><a href="#step-2-3" aria-label="Part 3">3</a><a href="#step-2-4" aria-label="Part 4">4</a><a href="#step-2-5" aria-label="Part 5">5</a></nav>
 <p class="scenario">A station records independent Poisson counts at an unknown constant rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\lambda&gt;0</annotation></semantics></math></span> per minute. It observes four calls in a two-minute window and no calls in a separate three-minute window.</p><img class="figure" src="../assets/figures/u04-calls.svg" alt="The two-minute window has four calls. The separate three-minute window has no calls." loading="lazy"><form class="exercise part" id="step-2-1" tabindex="-1" data-correct="1" data-tolerance="0">
 <fieldset><legend id="p-step-2-1">1) Which factor in the likelihood comes from the window with no calls?</legend>
@@ -2704,7 +2704,7 @@ the maximum at that endpoint.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-1" hidden>Write the Poisson mean for the actual duration of this window. Set the observed count to zero.<div class="reviews"><a href="u04.html?at=30.75#slide-exposure">0:30 · How much does a quiet hour tell us?</a>
+<div class="hint" id="hint-step-2-1" hidden>Write the Poisson mean for the actual duration of this window. Set the observed count to zero.<div class="reviews"><a href="u04.html?at=30.75#slide-exposure">0:30 · Poisson rates and observation time</a>
 <a href="u04.html#topic-3">Unit 4 notes</a></div><div class="probe">
 <p>What happens to the mean count if the observation time doubles?</p><div class="options"><button type="button" aria-pressed="false">It doubles</button><button type="button" aria-pressed="false">It stays fixed</button></div><div class="reply" hidden>Multiply the rate by the new duration.</div><div class="reply" hidden>The rate is unchanged. A longer window allows more events.<div class="probe">
 <p>Which quantity has units of calls per minute?</p><div class="options"><button type="button" aria-pressed="false">The rate</button><button type="button" aria-pressed="false">The count</button></div><div class="reply" hidden>Multiplying by minutes gives an expected count.</div><div class="reply" hidden>A number of calls alone carries no time denominator.</div></div></div></div>
@@ -2730,7 +2730,7 @@ the maximum at that endpoint.
 <template data-value="2" data-radius="1e-9">That counts only the window with calls. Does the other window also constrain the rate?</template><template data-value="3" data-radius="1e-9">That uses only the quiet time. Where is the exponential factor in the first count probability?</template><template data-value="4" data-radius="1e-9">Four counts the calls. What quantity multiplies the rate in each individual exponent?</template><template class="retry">Which records tell you how much time was observed?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-2" hidden>Include the exponential factor from both windows, even if only one produced a call.<div class="reviews"><a href="u04.html?at=35.2#slide-likelihood">0:35 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-step-2-2" hidden>Include the exponential factor from both windows, even if only one produced a call.<div class="reviews"><a href="u04.html?at=35.2#slide-likelihood">0:35 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div><div class="probe">
 <p>In <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>λ</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\log(2\lambda)</annotation></semantics></math></span>, which term is constant as the rate varies?</p><div class="options"><button type="button" aria-pressed="false">log 2</button><button type="button" aria-pressed="false">log λ</button></div><div class="reply" hidden>The logarithm of a product splits into a sum.</div><div class="reply" hidden>Changing the rate changes this part of the logarithm.</div></div>
 <details class="explore"><summary>Combine exposures</summary><div class="probe">
@@ -2755,7 +2755,7 @@ the maximum at that endpoint.
 <template data-value="1" data-radius="1e-9">A plain average of the two separate rates gives equal weight to unequal durations. Try combining counts first.</template><template data-value="2" data-radius="1e-9">This is the observed rate during the first window. How does the quiet period affect your estimate?</template><template data-value="1.25" data-radius="0.0005">This is time per call. Reverse the units for a rate.</template><template class="retry">Do your units express calls per minute or minutes per call?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-3" hidden>Differentiate the log-likelihood and check its slope on both sides of the candidate.<div class="reviews"><a href="u04.html?at=48.1#slide-exposure">0:48 · How much does a quiet hour tell us?</a>
+<div class="hint" id="hint-step-2-3" hidden>Differentiate the log-likelihood and check its slope on both sides of the candidate.<div class="reviews"><a href="u04.html?at=48.1#slide-exposure">0:48 · Poisson rates and observation time</a>
 <a href="u04.html#topic-3">Unit 4 notes</a></div><div class="probe">
 <p>On the positive half-line, what happens to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">4/\lambda</annotation></semantics></math></span> as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> increases?</p><div class="options"><button type="button" aria-pressed="false">It decreases</button><button type="button" aria-pressed="false">It increases</button></div><div class="reply" hidden>The derivative of the log-likelihood crosses zero from above.</div><div class="reply" hidden>Compare a rate of one with a rate of two.<div class="probe">
 <p>Is the reciprocal of two smaller than the reciprocal of one?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>A larger positive denominator gives a smaller reciprocal.</div><div class="reply" hidden>Write both values as decimals.</div></div></div></div>
@@ -2783,7 +2783,7 @@ the maximum at that endpoint.
 <template data-value="0.44932896411722156" data-radius="0.0005">This uses a one-minute wait. What if both minutes must be quiet?</template><template data-value="0.01831563888873418" data-radius="0.00009157819444367089">This uses all five observed minutes again. Which future window is the prediction for?</template><template data-value="0.7981034820053446" data-radius="0.0005">This would predict at least one call. Which event did the question ask for?</template><template class="retry">Which duration belongs to the new event?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-4" hidden>Find the expected count in the new window. Substitute it in the probability of zero.<div class="reviews"><a href="u04.html?at=84.95#slide-exposure">1:24 · How much does a quiet hour tell us?</a>
+<div class="hint" id="hint-step-2-4" hidden>Find the expected count in the new window. Substitute it in the probability of zero.<div class="reviews"><a href="u04.html?at=84.95#slide-exposure">1:24 · Poisson rates and observation time</a>
 <a href="u04.html#topic-3">Unit 4 notes</a></div><div class="probe">
 <p>Should two quiet minutes be more likely than one quiet minute?</p><div class="options"><button type="button" aria-pressed="false">Yes</button><button type="button" aria-pressed="false">No</button></div><div class="reply" hidden>Two quiet minutes include the requirement that the first minute be quiet.</div><div class="reply" hidden>Independence lets you multiply the two one-minute probabilities.</div></div>
 <details class="explore"><summary>Set the count</summary><div class="probe">
@@ -2809,7 +2809,7 @@ the maximum at that endpoint.
 <label>Write a likelihood for the four records and justify why your estimate is a maximum.<textarea rows="3" id="reason-step-2-5" maxlength="3000"></textarea></label></details><template data-value="0.42857142857142855" data-radius="0.0005">This drops the incomplete record. What outcome did its single observed try give?</template><template data-value="0.5" data-radius="0.0005">Did the fourth run ever succeed during the observation?</template><template data-value="0.625" data-radius="0.0005">This is the observed fraction of failures. Which event has probability p?</template><template data-value="0.6" data-radius="0.0005">That compares successes with failures. What is the total number of trials?</template><template class="retry">How many successes were actually observed? How many tries were observed in total?</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-step-2-5" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-step-2-5" hidden>List the successes and failures in each observed record. Stop at the last observation.<div class="reviews"><a href="u04.html?at=90.55#slide-likelihood">1:30 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-step-2-5" hidden>List the successes and failures in each observed record. Stop at the last observation.<div class="reviews"><a href="u04.html?at=90.55#slide-likelihood">1:30 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2837,7 +2837,7 @@ the maximum at that endpoint.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-1" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-1" hidden>Collect the total time and total count before differentiating the log likelihood.<div class="reviews"><a href="u04.html?at=0#slide-likelihood">0:00 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-try-1" hidden>Collect the total time and total count before differentiating the log likelihood.<div class="reviews"><a href="u04.html?at=0#slide-likelihood">0:00 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2859,7 +2859,7 @@ the maximum at that endpoint.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-2" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-2" hidden>Use the ratio in the requested order. A value below one favors the normal mode.<div class="reviews"><a href="u04.html?at=0#slide-likelihood">0:00 · Which rate would explain the counts?</a>
+<div class="hint" id="hint-try-2" hidden>Use the ratio in the requested order. A value below one favors the normal mode.<div class="reviews"><a href="u04.html?at=0#slide-likelihood">0:00 · Maximum likelihood for count data</a>
 <a href="u04.html#topic-2">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2881,7 +2881,7 @@ the maximum at that endpoint.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-3" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-3" hidden>Solve for the count where the likelihood ratio crosses one.<div class="reviews"><a href="u04.html?at=0#slide-testing">0:00 · Should the line stop?</a>
+<div class="hint" id="hint-try-3" hidden>Solve for the count where the likelihood ratio crosses one.<div class="reviews"><a href="u04.html?at=0#slide-testing">0:00 · False alarms and missed defects</a>
 <a href="u04.html#topic-6">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2903,7 +2903,7 @@ the maximum at that endpoint.
 <template class="retry">Incorrect. Try again.</template>
 <div class="actions"><button type="submit">Submit</button>
 <button type="button" data-hint aria-controls="hint-try-4" aria-expanded="false">Hint</button></div>
-<div class="hint" id="hint-try-4" hidden>Compute the complement of the probability of observing at most four pulses under normal operation.<div class="reviews"><a href="u04.html?at=0#slide-poisson">0:00 · Must every tile have a flaw?</a>
+<div class="hint" id="hint-try-4" hidden>Compute the complement of the probability of observing at most four pulses under normal operation.<div class="reviews"><a href="u04.html?at=0#slide-poisson">0:00 · Poisson counts of surface flaws</a>
 <a href="u04.html#topic-1">Unit 4 notes</a></div></div>
 <div class="feedback" hidden>
 <div class="invalid" role="alert" hidden></div>
@@ -2923,12 +2923,13 @@ the maximum at that endpoint.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u05.html">Unit 5</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Counts in a fixed exposure">
-<h2><span>Counts in a fixed exposure</span></h2>
+<p>Today we&#39;ll ask how much a count can tell us about an unknown failure rate. A new connector passes twenty-five tests in a row. The tests are independent, each with the same probability of failure. A customer wants that probability below one tenth.</p>
+<p>Have we seen enough? Think about a connector that really does fail one time in ten. How surprising would a perfect set of twenty-five tests be?</p><h2><span>Counts in a fixed exposure</span></h2>
 <p>The Poisson parameter <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> is the expected number of occurrences in the observed interval. It also equals the variance. A binomial count with many independent opportunities and small success probability often admits a Poisson approximation with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mi>n</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">\lambda=np</annotation></semantics></math></span>.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup><mfrac><msup><mi>λ</mi><mi>k</mi></msup><mrow><mi>k</mi><mo stretchy="false">!</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="1em"/><mi>k</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\quad k=0,1,\ldots</annotation></semantics></math></span></div>
 <p class="example">For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>200</mn></mrow><annotation encoding="application/x-tex">200</annotation></semantics></math></span> independent sites with flaw probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.01</mn></mrow><annotation encoding="application/x-tex">0.01</annotation></semantics></math></span>, the expected count is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span>. The exact chance of no flaws is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.99</mn><mn>200</mn></msup><mo>≈</mo><mn>0.134</mn></mrow><annotation encoding="application/x-tex">0.99^{200}\approx0.134</annotation></semantics></math></span>. The Poisson estimate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>0.135</mn></mrow><annotation encoding="application/x-tex">e^{-2}\approx0.135</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Counts in a fixed exposure"><a href="#slide-overview">Do 25 passes prove reliability?</a> · <a href="#slide-poisson">Must every tile have a flaw?</a></nav>
+<nav class="watch" aria-label="Related animations for Counts in a fixed exposure"><a href="#slide-overview">Connector reliability after 25 tests</a> · <a href="#slide-poisson">Poisson counts of surface flaws</a></nav>
 </article>
 <article id="topic-2" tabindex="-1" data-stage="notes" data-title="Estimating a count parameter">
 <h2><span>Estimating a count parameter</span></h2>
@@ -2936,7 +2937,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>λ</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub></mrow><mi>n</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \widehat{\lambda}=\frac{\sum_i x_i}{n}</annotation></semantics></math></span></div>
 <p class="example">Four equal runs with counts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2,1,0,5</annotation></semantics></math></span> give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>λ</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\widehat{\lambda}=2</annotation></semantics></math></span>. If each record instead marks only whether the count was positive, the Bernoulli maximum likelihood estimate of a positive run is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4</annotation></semantics></math></span>.</p>
 <div data-experiment="likelihood"></div>
-<nav class="watch" aria-label="Related animations for Estimating a count parameter"><a href="#slide-likelihood">Which rate would explain the counts?</a></nav>
+<nav class="watch" aria-label="Related animations for Estimating a count parameter"><a href="#slide-likelihood">Maximum likelihood for count data</a></nav>
 </article>
 <article id="topic-3" tabindex="-1" data-stage="notes" data-title="Rates for unequal observation times">
 <h2><span>Rates for unequal observation times</span></h2>
@@ -2944,7 +2945,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mover accent="true"><mi>r</mi><mo stretchy="true">^</mo></mover><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>x</mi><mi>i</mi></msub></mrow><mrow><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>t</mi><mi>i</mi></msub></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \widehat r=\frac{\sum_i x_i}{\sum_i t_i}</annotation></semantics></math></span></div>
 <p class="example">A monitor logs six hits in two hours and none in the next three. The estimated rate is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">6/5</annotation></semantics></math></span> per hour. Using that rate, the estimated probability of no hits in half an hour is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>0.6</mn></mrow></msup><mo>≈</mo><mn>0.549</mn></mrow><annotation encoding="application/x-tex">e^{-0.6}\approx0.549</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Rates for unequal observation times"><a href="#slide-exposure">How much does a quiet hour tell us?</a></nav>
+<nav class="watch" aria-label="Related animations for Rates for unequal observation times"><a href="#slide-exposure">Poisson rates and observation time</a></nav>
 </article>
 <article id="topic-4" tabindex="-1" data-stage="notes" data-title="Tail probabilities from moments">
 <h2><span>Tail probabilities from moments</span></h2>
@@ -2952,7 +2953,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mi>X</mi><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>d</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><msup><mi>d</mi><mn>2</mn></msup></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(|X-\mu|\ge d)\le\frac{\sigma^2}{d^2}</annotation></semantics></math></span></div>
 <p class="example">A nonnegative load has mean <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn></mrow><annotation encoding="application/x-tex">12</annotation></semantics></math></span> and variance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span>. For a load of at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>18</mn></mrow><annotation encoding="application/x-tex">18</annotation></semantics></math></span>, Markov gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mi mathvariant="normal">/</mi><mn>18</mn></mrow><annotation encoding="application/x-tex">12/18</annotation></semantics></math></span>. That event also requires a deviation of at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span>, so Chebyshev gives the tighter bound <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi mathvariant="normal">/</mi><mn>36</mn></mrow><annotation encoding="application/x-tex">4/36</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Tail probabilities from moments"><a href="#slide-bounds">How much can hide in the tail?</a></nav>
+<nav class="watch" aria-label="Related animations for Tail probabilities from moments"><a href="#slide-bounds">Markov and Chebyshev bounds</a></nav>
 </article>
 <article id="topic-5" tabindex="-1" data-stage="notes" data-title="Why averages stabilize">
 <h2><span>Why averages stabilize</span></h2>
@@ -2960,7 +2961,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>P</mi><mo stretchy="false">(</mo><mi mathvariant="normal">∣</mi><mover accent="true"><mi>X</mi><mo>ˉ</mo></mover><mo>−</mo><mi>μ</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mi>ϵ</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><msup><mi>σ</mi><mn>2</mn></msup><mrow><mi>n</mi><msup><mi>ϵ</mi><mn>2</mn></msup></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P(|\bar X-\mu|\ge\epsilon)\le\frac{\sigma^2}{n\epsilon^2}</annotation></semantics></math></span></div>
 <p class="example">With standard deviation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> and tolerance <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.5</annotation></semantics></math></span>, the bound is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi mathvariant="normal">/</mi><mi>n</mi></mrow><annotation encoding="application/x-tex">16/n</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>320</mn></mrow><annotation encoding="application/x-tex">n=320</annotation></semantics></math></span> the probability of missing the target by at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.5</mn></mrow><annotation encoding="application/x-tex">0.5</annotation></semantics></math></span> is at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.05</mn></mrow><annotation encoding="application/x-tex">0.05</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for Why averages stabilize"><a href="#slide-lln">What improves with more tiles?</a></nav>
+<nav class="watch" aria-label="Related animations for Why averages stabilize"><a href="#slide-lln">The weak law of large numbers</a></nav>
 </article>
 <article id="topic-6" tabindex="-1" data-stage="notes" data-title="Comparing two Poisson hypotheses">
 <h2><span>Comparing two Poisson hypotheses</span></h2>
@@ -2968,7 +2969,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Λ</mi><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>e</mi><mrow><msub><mi>λ</mi><mn>0</mn></msub><mo>−</mo><msub><mi>λ</mi><mn>1</mn></msub></mrow></msup><msup><mrow><mo fence="true">(</mo><mfrac><msub><mi>λ</mi><mn>1</mn></msub><msub><mi>λ</mi><mn>0</mn></msub></mfrac><mo fence="true">)</mo></mrow><mi>k</mi></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Lambda(k)=e^{\lambda_0-\lambda_1}\left(\frac{\lambda_1}{\lambda_0}\right)^k</annotation></semantics></math></span></div>
 <p class="example">For means <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span> the ratio is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><msup><mn>3</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">e^{-4}3^k</annotation></semantics></math></span>. At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math></span> it is about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.49</mn></mrow><annotation encoding="application/x-tex">0.49</annotation></semantics></math></span>, and at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k=4</annotation></semantics></math></span> it is about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.48</mn></mrow><annotation encoding="application/x-tex">1.48</annotation></semantics></math></span>. The maximum likelihood rule chooses the larger mean starting at four.</p>
 
-<nav class="watch" aria-label="Related animations for Comparing two Poisson hypotheses"><a href="#slide-testing">Should the line stop?</a></nav>
+<nav class="watch" aria-label="Related animations for Comparing two Poisson hypotheses"><a href="#slide-testing">False alarms and missed defects</a></nav>
 </article>
 <article id="topic-7" tabindex="-1" data-stage="notes" data-title="A conservative confidence interval">
 <h2><span>A conservative confidence interval</span></h2>
@@ -2976,7 +2977,7 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>h</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msqrt><mrow><mi>n</mi><mi>α</mi></mrow></msqrt></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle h=\frac{1}{2\sqrt{n\alpha}}</annotation></semantics></math></span></div>
 <p class="example">With <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>400</mn></mrow><annotation encoding="application/x-tex">n=400</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mn>0.04</mn></mrow><annotation encoding="application/x-tex">\alpha=0.04</annotation></semantics></math></span>, the half-width is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">1/8</annotation></semantics></math></span>. An observed proportion of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.30</mn></mrow><annotation encoding="application/x-tex">0.30</annotation></semantics></math></span> yields the interval <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0.175</mn><mo separator="true">,</mo><mn>0.425</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0.175,0.425]</annotation></semantics></math></span>.</p>
 
-<nav class="watch" aria-label="Related animations for A conservative confidence interval"><a href="#slide-interval">What does the interval promise?</a></nav>
+<nav class="watch" aria-label="Related animations for A conservative confidence interval"><a href="#slide-interval">Confidence interval coverage</a></nav>
 </article>
 <article id="topic-8" tabindex="-1" data-stage="notes" data-title="Evidence from zero failures">
 <h2><span>Evidence from zero failures</span></h2>
@@ -2984,25 +2985,25 @@ the maximum at that endpoint.
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>P</mi><msub><mi>p</mi><mn>0</mn></msub></msub><mo stretchy="false">(</mo><mi>K</mi><mo>=</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mn>0</mn></msub><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle P_{p_0}(K=0)=(1-p_0)^n</annotation></semantics></math></span></div>
 <p class="example">At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>0</mn></msub><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">p_0=0.2</annotation></semantics></math></span>, thirteen passes have probability <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0.8</mn><mn>13</mn></msup><mo>≈</mo><mn>0.055</mn></mrow><annotation encoding="application/x-tex">0.8^{13}\approx0.055</annotation></semantics></math></span>. Fourteen have probability about <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.044</mn></mrow><annotation encoding="application/x-tex">0.044</annotation></semantics></math></span>. The first sample size bringing the all-pass probability below <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mi mathvariant="normal">%</mi></mrow><annotation encoding="application/x-tex">5\%</annotation></semantics></math></span> is fourteen.</p>
 
-<nav class="watch" aria-label="Related animations for Evidence from zero failures"><a href="#slide-summary">How many clean tests would be convincing?</a></nav>
+<nav class="watch" aria-label="Related animations for Evidence from zero failures"><a href="#slide-summary">Sample size for a failure rate test</a></nav>
 </article></div></main>
 <div id="topics" role="navigation" aria-labelledby="topics-title"><div class="heading">
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-overview-start.webp" alt=""></span><b>Overview</b></a>
-<a href="#slide-poisson"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-poisson-start.webp" alt=""></span><b>Must every tile have a flaw?</b></a>
-<a href="#slide-q-poisson"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
-<a href="#slide-likelihood"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-likelihood-start.webp" alt=""></span><b>Which rate would explain the counts?</b></a>
-<a href="#slide-q-likelihood"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
-<a href="#slide-exposure"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-exposure-start.webp" alt=""></span><b>How much does a quiet hour tell us?</b></a>
-<a href="#slide-bounds"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-bounds-start.webp" alt=""></span><b>How much can hide in the tail?</b></a>
-<a href="#slide-q-bounds"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
-<a href="#slide-lln"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-lln-start.webp" alt=""></span><b>What improves with more tiles?</b></a>
-<a href="#slide-testing"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-testing-start.webp" alt=""></span><b>Should the line stop?</b></a>
-<a href="#slide-q-testing"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 4</b></a>
-<a href="#slide-interval"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-interval-start.webp" alt=""></span><b>What does the interval promise?</b></a>
-<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-summary-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<div class="items"><a href="#slide-overview"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-overview-start.webp" alt=""></span><b>Connector reliability after 25 tests</b></a>
+<a href="#slide-poisson"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-poisson-start.webp" alt=""></span><b>Poisson counts of surface flaws</b></a>
+<a href="#slide-q-poisson"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Inspection area and zero flaws</b></a>
+<a href="#slide-likelihood"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-likelihood-start.webp" alt=""></span><b>Maximum likelihood for count data</b></a>
+<a href="#slide-q-likelihood"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>A change in the observed flaw count</b></a>
+<a href="#slide-exposure"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-exposure-start.webp" alt=""></span><b>Poisson rates and observation time</b></a>
+<a href="#slide-bounds"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-bounds-start.webp" alt=""></span><b>Markov and Chebyshev bounds</b></a>
+<a href="#slide-q-bounds"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Markov’s inequality for signed errors</b></a>
+<a href="#slide-lln"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-lln-start.webp" alt=""></span><b>The weak law of large numbers</b></a>
+<a href="#slide-testing"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-testing-start.webp" alt=""></span><b>False alarms and missed defects</b></a>
+<a href="#slide-q-testing"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Errors at a lower stop threshold</b></a>
+<a href="#slide-interval"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-interval-start.webp" alt=""></span><b>Confidence interval coverage</b></a>
+<a href="#slide-summary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u04-summary-start.webp" alt=""></span><b>Sample size for a failure rate test</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>An empty inspection</b></a>
@@ -3012,10 +3013,10 @@ the maximum at that endpoint.
 <a href="#check-5"><span>Problem 5</span><b>When evidence meets a prior</b></a></div></div>
 <div data-list="homework">
 <a class="print-link" href="#print-homework">Print Assignment View</a>
-<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>How many photons signal a flash?</b></a>
-<a href="#slide-example"><span>Worked Example 2</span><b>Does the unfinished test count?</b></a>
-<a href="#guided-1"><span>Guided Practice 1</span><b>How long should we average?</b></a>
-<a href="#guided-2"><span>Guided Practice 2</span><b>What did the quiet window tell us?</b></a>
+<div class="items"><a href="#slide-worked"><span>Worked Example 1</span><b>Photon counts and detection thresholds</b></a>
+<a href="#slide-example"><span>Worked Example 2</span><b>Likelihood with an unfinished test</b></a>
+<a href="#guided-1"><span>Guided Practice 1</span><b>Sample size for a target precision</b></a>
+<a href="#guided-2"><span>Guided Practice 2</span><b>Rate estimation across two windows</b></a>
 <a href="#challenge"><span>Problem 1</span><b>Dark counts in a photon sensor</b></a></div></div></div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
 <img alt=""></dialog>

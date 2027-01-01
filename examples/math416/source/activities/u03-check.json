@@ -1,0 +1,245 @@
+{
+  "title": "Subspaces, independence and bases",
+  "solve": 13,
+  "slides": [
+    {
+      "id": "shift",
+      "title": "A nonzero evaluation condition",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "shift",
+          "prompt": "Consider real polynomials of degree at most two with \\(p(1)=4\\). Is this set a subspace? Choose a reason that decides the question.",
+          "fields": [
+            {
+              "id": "test",
+              "label": "Subspace",
+              "type": "choice",
+              "choices": {
+                "yes": "Yes",
+                "no": "No"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "Evaluate the zero polynomial at one."
+              }
+            },
+            {
+              "id": "reason",
+              "label": "Decisive reason",
+              "type": "choice",
+              "choices": {
+                "degree": "Adding two such polynomials can give degree four.",
+                "zero": "The zero polynomial fails the condition.",
+                "common": "Every member passes through the same point."
+              },
+              "key": "zero",
+              "errors": {
+                "degree": "Addition only combines coefficients of like powers.",
+                "common": "A family with a common root also shares a point. What is different about the value here?"
+              }
+            }
+          ],
+          "hint": "Test the additive identity or multiply a member by zero.",
+          "review": [
+            {
+              "target": "u03/roots/closure",
+              "label": "Revisit the subspace test"
+            }
+          ],
+          "solution": "The zero polynomial takes the value zero at one, so it fails the condition. A subspace must contain it. The constant polynomial four belongs, but multiplying it by zero leaves the set.",
+          "note": "Which axiom fails when you change the required value?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Evaluation conditions for polynomials",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "In \\(P_3(\\mathbb R)\\) consider \\(U_c=\\{p:p(1)=c\\}\\). For which real \\(c\\) is this a subspace?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "All real \\(c\\)",
+                "b": "Only \\(c=0\\)",
+                "c": "Only \\(c=1\\)",
+                "d": "No real \\(c\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does even the zero polynomial belong for every \\(c\\)?",
+                "c": "Distinguish the input to the polynomial from its prescribed output.",
+                "d": "Try forming a combination of two polynomials that vanish at one."
+              }
+            }
+          ],
+          "hint": "Test the zero polynomial before testing \\(ap+bq\\).",
+          "solution": "The zero polynomial evaluates to zero, excluding every nonzero \\(c\\). For \\(c=0\\) we have \\((ap+bq)(1)=ap(1)+bq(1)=0\\), which proves closure.",
+          "review": [
+            {
+              "target": "u03/film-closure/step-5",
+              "label": "Subspace tests on two lines"
+            }
+          ],
+          "note": "Give an argument excluding the other values, then verify closure for your choice."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Scalar closure of a line in the complex plane",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "Keep the set \\(L=\\{t(1+i):t\\in\\mathbb R\\}\\) fixed. Regard \\(\\mathbb C\\) first as a real vector space and then as a complex one. Where is \\(L\\) a subspace?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Both spaces",
+                "b": "Only the complex space",
+                "c": "Neither space",
+                "d": "Only the real space"
+              },
+              "key": "d",
+              "errors": {
+                "a": "The set stays fixed. Does the list of required scalars stay fixed?",
+                "b": "Every real scalar is also a complex scalar. Which test asks for more?",
+                "c": "Check how multiplying two real numbers changes the type of coefficient."
+              }
+            }
+          ],
+          "hint": "Compare the real and imaginary parts after scaling \\(1+i\\) by \\(i\\).",
+          "solution": "The sum of two real multiples is a real multiple, as is any real scaling. But \\(i(1+i)=-1+i\\) has unequal real and imaginary parts and is outside \\(L\\).",
+          "review": [
+            {
+              "target": "u03/film-span/step-7",
+              "label": "Span and the choice of scalars"
+            }
+          ],
+          "note": "Name a scalar that distinguishes the two tests and calculate its effect."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Dependence after a list is shortened",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "In a real space, \\(u,v\\) are independent. Set \\(w=2u-v\\). If we discard \\(v\\) from \\((u,v,w)\\), what remains?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "An independent pair spanning the original span",
+                "b": "A dependent pair spanning the original span",
+                "c": "An independent pair spanning a smaller space"
+              },
+              "key": "a",
+              "errors": {
+                "b": "For \\(au+bw=0\\), what must happen to the coefficient of \\(v\\)?",
+                "c": "Can the missing vector be expressed using the two that remain?"
+              }
+            }
+          ],
+          "hint": "Expand \\(au+bw\\) in the independent pair, and also solve for \\(v\\).",
+          "solution": "\\(au+bw=(a+2b)u-bv\\) vanishes only when \\(b=a=0\\). We can rebuild \\(v=2u-w\\), so the span stays the same.",
+          "review": [
+            {
+              "target": "u03/film-dependence/step-4",
+              "label": "Dependence and a removable vector"
+            }
+          ],
+          "note": "Write one identity to test independence and another to recover the deleted vector."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-4",
+      "kind": "problem",
+      "title": "Equal dimensions at the boundary",
+      "parts": [
+        {
+          "id": "extra-answer-check-4",
+          "prompt": "Let \\(U,W\\le\\mathbb R^4\\) both have dimension two. As the two planes vary, which list gives all possible values of \\(\\dim(U\\cap W)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Zero only",
+                "b": "One only",
+                "c": "Zero, one or two"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Is there a rule excluding \\(U=W\\)?",
+                "b": "Try two planes spanned by disjoint pairs of standard basis vectors."
+              }
+            }
+          ],
+          "hint": "Fix \\(U\\) as the first coordinate plane. Let \\(W\\) use different pairs of coordinate axes.",
+          "solution": "With \\(U=\\operatorname{span}(e_1,e_2)\\), take the span of \\((e_3,e_4)\\), \\((e_2,e_3)\\) or \\((e_1,e_2)\\) for \\(W\\). The dimensions of the intersections are respectively zero, one and two. Larger values exceed \\(\\dim U\\).",
+          "review": [
+            {
+              "target": "u03/film-dimension/step-1",
+              "label": "Counting dimensions in a sum"
+            }
+          ],
+          "note": "Give coordinate examples that establish the possibilities you allow."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-5",
+      "kind": "problem",
+      "title": "A hypothesis in the extension argument",
+      "parts": [
+        {
+          "id": "extra-answer-check-5",
+          "prompt": "A student claims that appending \\(w\\) outside \\(\\operatorname{span}(u,v)\\) always gives an independent list. From \\(au+bv+cw=0\\) they obtain \\(c=0\\) and then \\(a=b=0\\). Which step needs a missing hypothesis?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Concluding \\(c=0\\)",
+                "b": "Concluding \\(a=b=0\\) after \\(c=0\\)",
+                "c": "Neither step"
+              },
+              "key": "b",
+              "errors": {
+                "a": "If \\(c\\) were nonzero, which vector could you isolate? What would this contradict?",
+                "c": "What prevents a nontrivial relation on the first two vectors alone?"
+              }
+            }
+          ],
+          "hint": "Try \\(u=(1,0)\\), \\(v=(2,0)\\) and \\(w=(0,1)\\). Can there be a relation that ignores \\(w\\)?",
+          "solution": "If \\(c\\ne0\\), solving for \\(w\\) contradicts the given span condition, so the first step is valid. The remaining equation \\(au+bv=0\\) can have nontrivial solutions. For \\(u=(1,0)\\) and \\(v=(2,0)\\) we have \\(2u-v=0\\), even after appending \\(w=(0,1)\\). Requiring \\((u,v)\\) to be independent justifies the final step.",
+          "review": [
+            {
+              "target": "u03/film-dependence/step-5",
+              "label": "Dependence and a removable vector"
+            }
+          ],
+          "note": "Give a counterexample to the claim and state a hypothesis that repairs the proof."
+        }
+      ]
+    }
+  ]
+}

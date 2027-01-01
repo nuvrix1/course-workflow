@@ -1,0 +1,105 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.158
+Model the sensor by a voltage source
+
+00:00:03.158 --> 00:00:06.391
+and a twenty kilohm series resistance.
+
+00:00:06.391 --> 00:00:09.204
+We'll vary the source voltage until
+
+00:00:09.204 --> 00:00:11.672
+the base draws fifty microamps.
+
+00:00:14.060 --> 00:00:18.974
+Use the offset diode model
+between base and emitter. Below
+
+00:00:18.974 --> 00:00:23.449
+seven tenths of a volt
+the base draws no current.
+
+00:00:23.449 --> 00:00:28.182
+With positive base current that
+junction takes seven tenths.
+
+00:00:30.424 --> 00:00:33.463
+Follow the input loop from ground.
+
+00:00:33.463 --> 00:00:35.662
+Rise through the source.
+
+00:00:35.662 --> 00:00:40.155
+Drop the product of base
+current and base resistance.
+
+00:00:40.155 --> 00:00:43.564
+Then drop the base
+to emitter voltage to
+
+00:00:43.564 --> 00:00:45.144
+return to ground.
+
+00:00:47.385 --> 00:00:52.317
+The resistor alone needs fifty
+microamps times twenty kilohms.
+
+00:00:52.317 --> 00:00:55.454
+Micro times kilo gives a thousandth,
+
+00:00:55.454 --> 00:00:57.797
+so one thousand millivolts is
+
+00:00:57.797 --> 00:00:58.997
+one volt.
+
+00:01:01.053 --> 00:01:03.154
+Add the junction drop.
+
+00:01:03.154 --> 00:01:05.498
+The sensor source must supply
+
+00:01:05.498 --> 00:01:07.599
+one point seven volts.
+
+00:01:07.599 --> 00:01:10.832
+Its terminal at
+the transistor base sits
+
+00:01:10.832 --> 00:01:13.897
+at just seven tenths of a volt.
+
+00:01:16.041 --> 00:01:19.530
+Now lower the source to half a volt.
+
+00:01:19.530 --> 00:01:22.713
+If you subtract seven
+tenths and divide
+
+00:01:22.713 --> 00:01:25.186
+by twenty kilohms, you get
+
+00:01:25.186 --> 00:01:27.160
+negative ten microamps.
+
+00:01:27.160 --> 00:01:35.642
+What's wrong with that prediction?
+
+00:01:35.762 --> 00:01:39.854
+A conducting base junction
+requires forward current.
+
+00:01:39.854 --> 00:01:42.424
+Instead the junction is off.
+
+00:01:42.424 --> 00:01:45.463
+No current means no resistor drop.
+
+00:01:45.463 --> 00:01:48.971
+Half a volt appears
+across the junction,
+
+00:01:48.971 --> 00:01:50.843
+consistent with cutoff.
+

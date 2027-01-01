@@ -1,0 +1,94 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.560
+Suppose A has m rows and n columns,
+
+00:00:03.560 --> 00:00:06.805
+and B has n rows and p columns.
+
+00:00:06.805 --> 00:00:10.564
+Pick row j and column
+k of their product.
+
+00:00:12.654 --> 00:00:14.109
+Match entries from
+
+00:00:14.109 --> 00:00:17.158
+row j of A with column k of B
+
+00:00:17.158 --> 00:00:19.210
+and sum the products.
+
+00:00:19.210 --> 00:00:28.679
+Which index moves through
+the shared dimension?
+
+00:00:28.799 --> 00:00:31.789
+Only the middle index moves. Hold
+
+00:00:31.789 --> 00:00:35.375
+the column fixed and let the row vary.
+
+00:00:35.375 --> 00:00:40.094
+The resulting column is
+a combination of columns of A,
+
+00:00:40.094 --> 00:00:42.240
+with weights from B.
+
+00:00:44.038 --> 00:00:48.610
+Instead hold the row fixed
+and let the column vary.
+
+00:00:48.610 --> 00:00:54.244
+Each weight from that row
+of A multiplies a whole row of B.
+
+00:00:56.042 --> 00:00:59.617
+Transposition swaps row
+and column positions.
+
+00:00:59.617 --> 00:01:02.704
+If we transpose the entire product,
+
+00:01:02.704 --> 00:01:12.154
+which dimensions do we
+need on the outside?
+
+00:01:12.274 --> 00:01:15.538
+The transpose of B supplies p rows.
+
+00:01:15.538 --> 00:01:18.948
+The transpose of A supplies m columns.
+
+00:01:18.948 --> 00:01:21.518
+Their shared dimension is n.
+
+00:01:21.518 --> 00:01:30.206
+Is a shape check alone a proof?
+
+00:01:30.326 --> 00:01:33.268
+No. To prove equality, compare
+
+00:01:33.268 --> 00:01:37.276
+a general entry.
+The entry in position k,
+
+00:01:37.276 --> 00:01:39.845
+j of the transposed product is
+
+00:01:39.845 --> 00:01:43.575
+the original entry in position j, k.
+
+00:01:45.372 --> 00:01:50.333
+Expand that original entry and
+read the two scalar factors in
+
+00:01:50.333 --> 00:01:54.311
+reverse order. When
+the entries are complex,
+
+00:01:54.311 --> 00:01:58.058
+ordinary transpose still
+just swaps the indices.
+

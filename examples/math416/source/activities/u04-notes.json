@@ -1,0 +1,70 @@
+{
+  "title": "Linear maps, null spaces and ranges",
+  "model": 4,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Linearity",
+      "body": [
+        "For vector spaces over the same field, \\(T:V\\to W\\) is linear when \\(T(au+bv)=aTu+bTv\\) for every choice of vectors and scalars. A single counterexample disproves linearity. The zero test \\(T0=0\\) is necessary but insufficient."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Basis extension of a map",
+      "body": [
+        "Given a basis \\((v_1,\\ldots,v_n)\\) of \\(V\\), any choices \\(w_j\\in W\\) extend uniquely to a linear map. Define \\(T(\\sum a_jv_j)=\\sum a_jw_j\\) using uniqueness of the coordinates. For a dependent input list, every relation among inputs must also hold among their prescribed images."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Arithmetic in the space of maps",
+      "body": [
+        "\\(\\mathcal L(V,W)\\) uses pointwise addition and scaling. Compare two maps by evaluating at arbitrary \\(v\\), or at a basis when both are linear. For \\(T:U\\to V\\) and \\(S:V\\to W\\), \\((ST)u=S(Tu)\\). Parentheses can move by associativity of function composition. Reversing factors may change the result or fail the domain check."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Null space and range",
+      "body": [
+        "\\(\\operatorname{null}T=\\{v:Tv=0\\}\\le V\\) and \\(\\operatorname{range}T=\\{Tv:v\\in V\\}\\le W\\). To prove closure of a range, write each member as an image first. The inputs producing \\(Tv\\) are exactly \\(v+\\operatorname{null}T\\). Injectivity means zero nullity. Surjectivity means the range equals \\(W\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Rank–nullity theorem",
+      "body": [
+        "For finite-dimensional \\(V\\), \\(\\dim V=\\dim\\operatorname{null}T+\\dim\\operatorname{range}T\\). Extend a basis of the null space to one of \\(V\\). The images of the added vectors span the range. A dependence would put a combination of the added vectors inside the original null space, contradicting independence."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Complexification",
+      "body": [
+        "For a real vector space \\(V\\), the pair \\((u,v)\\) is denoted \\(u+iv\\) in \\(V_{\\mathbb C}\\). Multiplication by \\(i\\) sends \\((u,v)\\) to \\((-v,u)\\). For a real linear map the complex extension sends \\(u+iv\\) to \\(Tu+iTv\\). Compare real and imaginary parts separately."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Matrix representation",
+      "body": [
+        "\\(\\mathcal M(T,B,C)\\) has one column \\([Tb_j]_C\\) per input basis vector and one row per output coordinate. It satisfies \\([Tv]_C=\\mathcal M(T,B,C)[v]_B\\). Addition and scaling of maps become entrywise addition and scaling in fixed bases. Composition becomes matrix multiplication when the intermediate bases agree."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-8",
+      "title": "Products and indices",
+      "body": [
+        "For \\(A\\) of size \\(m\\times n\\) and \\(B\\) of size \\(n\\times p\\), \\((AB)_{jk}=\\sum_{\\ell=1}^n A_{j\\ell}B_{\\ell k}\\). Fixing \\(k\\) gives a combination of columns of \\(A\\). Fixing \\(j\\) gives a combination of rows of \\(B\\). Transposition swaps indices, \\((A^{\\mathsf T})_{kj}=A_{jk}\\), even over the complex field."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "A vector space on positive numbers",
+      "scene": {
+        "alt": "A vector space on positive numbers.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "x\\oplus y=xy\\phantom{,\\qquad a\\odot x=x^a}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "x\\oplus y=xy,\\qquad a\\odot x=x^a",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x,y>0\\phantom{,\\quad a\\in\\mathbb R\\Rightarrow xy,x^a>0}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x,y>0,\\quad a\\in\\mathbb R\\phantom{\\Rightarrow xy,x^a>0}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "x,y>0,\\quad a\\in\\mathbb R\\Rightarrow xy,x^a>0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x\\oplus e=x\\phantom{\\iff xe=x}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x\\oplus e=x\\iff xe=x",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbf0_V\\phantom{=1,\\qquad 3\\oplus\\tfrac13=1}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbf0_V=1\\phantom{,\\qquad 3\\oplus\\tfrac13=1}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathbf0_V=1,\\qquad 3\\oplus\\tfrac13=1",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x\\oplus y=y\\oplus x\\phantom{,\\quad(x\\oplus y)\\oplus z=x\\oplus(y\\oplus z)}",
+            "size": 41
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "x\\oplus y=y\\oplus x,\\quad(x\\oplus y)\\oplus z=x\\oplus(y\\oplus z)",
+            "size": 41
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\odot(b\\odot x)\\phantom{=(x^b)^a=x^{ab}}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\odot(b\\odot x)=(x^b)^a\\phantom{=x^{ab}}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\odot(b\\odot x)=(x^b)^a=x^{ab}",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\odot(x\\oplus y)\\phantom{=(xy)^a}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "a\\odot(x\\oplus y)=(xy)^a",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(xy)^a\\phantom{=x^ay^a=(a\\odot x)\\oplus(a\\odot y)}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(xy)^a=x^ay^a\\phantom{=(a\\odot x)\\oplus(a\\odot y)}",
+            "size": 50
+          },
+          "eq-8-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(xy)^a=x^ay^a=(a\\odot x)\\oplus(a\\odot y)",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a+b)\\odot x\\phantom{=x^{a+b}=x^ax^b}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a+b)\\odot x=x^{a+b}\\phantom{=x^ax^b}",
+            "size": 50
+          },
+          "eq-9-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(a+b)\\odot x=x^{a+b}=x^ax^b",
+            "size": 50
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\odot x\\phantom{=x^0=1=\\mathbf0_V}",
+            "size": 50
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\odot x=x^0\\phantom{=1=\\mathbf0_V}",
+            "size": 50
+          },
+          "eq-10-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\odot x=x^0=1\\phantom{=\\mathbf0_V}",
+            "size": 50
+          },
+          "eq-10-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "0\\odot x=x^0=1=\\mathbf0_V",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A vector space on positive numbers",
+          "say": "Can positive real numbers form a real vector space if zero is missing? Let vector addition mean ordinary multiplication and let scalar multiplication mean raising a positive number to a real power.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 21,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "The inputs x and y must be positive. The scalars can be any real numbers. Positive bases ensure both outputs remain positive, including for negative powers.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Which positive number plays the role of the zero vector? We need an element e such that adding it to any x leaves x unchanged.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 13,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "The identity is one. To undo a vector x under this addition, multiply by its reciprocal. For example, the additive inverse of three here is one third.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Ordinary multiplication is commutative and associative on positive reals. Those two facts prove the required addition laws. We still need the rules relating scalars and vectors.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "The scalar one fixes every vector because x to the first power is x. Two successive scalings multiply exponents, so scalar compatibility holds.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Prediction 7",
+          "say": "For distribution over vector addition, first translate the inner sum. It means a product. Which exponent law splits the resulting expression?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-8",
+          "label": "Result 8",
+          "say": "A power of a product equals the product of the powers. Since multiplication is our vector addition, this gives the first distributive law.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "The second law adds two ordinary scalars. Raising x to the sum of two exponents gives the product of two powers, as required.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -324
+                ],
+                "eq-8-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-9-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "label": "Step 10",
+          "say": "All the vector space laws hold. As a check, scalar zero applied to a positive x gives x to the power zero, namely one. That is exactly our zero vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-8-3": [
+                  0,
+                  -324
+                ],
+                "eq-9-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-10-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-3"
+              ]
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-10-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-4"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "Products of real pairs",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "For real pairs define \\((a,b)\\star(c,d)=(ac+bd,ad+bc)\\) and keep ordinary addition. Which pair acts as a multiplicative identity for \\(\\star\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((1,1)\\)",
+                "b": "\\((0,1)\\)",
+                "c": "\\((1,0)\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Test this candidate against \\((1,0)\\).",
+                "b": "Track the order of the two output coordinates."
+              }
+            }
+          ],
+          "hint": "Multiply an arbitrary pair \\((a,b)\\) by the proposed identity and compare both coordinates.",
+          "solution": "\\((a,b)\\star(1,0)=(a,b)\\), and the formula is symmetric in the two input pairs, so this is also a left identity.",
+          "review": [
+            {
+              "target": "u02/film-field/step-4",
+              "label": "Division and the field axioms"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "A change in the sign of the product",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "Using \\((a,b)\\star(c,d)=(ac+bd,ad+bc)\\), what is the product \\((1,1)\\star(1,-1)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((0,0)\\)",
+                "b": "\\((2,0)\\)",
+                "c": "\\((0,2)\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Is this the same multiplication rule as for complex numbers?",
+                "c": "Evaluate \\(ad\\) with \\(d=-1\\) before adding \\(bc\\)."
+              }
+            }
+          ],
+          "hint": "Use the plus sign in the first coordinate exactly as specified.",
+          "solution": "Both components cancel. The first is \\(1\\cdot1+1\\cdot(-1)=0\\) and the second is \\(1\\cdot(-1)+1\\cdot1=0\\).",
+          "review": [
+            {
+              "target": "u02/film-complex/step-6",
+              "label": "Multiplication in the complex plane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "An inverse equation for a pair",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "Under \\((a,b)\\star(c,d)=(ac+bd,ad+bc)\\) the identity is \\((1,0)\\). Can \\((1,1)\\) have a multiplicative inverse?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes, its inverse is \\((1,-1)\\).",
+                "b": "No, its product with every pair has equal coordinates.",
+                "c": "Yes, its inverse is \\((1/2,1/2)\\)."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check whether this product gives the additive or multiplicative identity.",
+                "c": "Check the second coordinate of this proposed product."
+              }
+            }
+          ],
+          "hint": "Multiply \\((1,1)\\) by an arbitrary \\((c,d)\\). Compare the result with \\((1,0)\\).",
+          "solution": "The product is \\((c+d,d+c)\\). Its coordinates agree and therefore cannot be \\(1\\) and \\(0\\). This nonzero pair violates the multiplicative inverse requirement for a field.",
+          "review": [
+            {
+              "target": "u02/film-conjugate/step-7",
+              "label": "Complex conjugation and division"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "The same pair with complex multiplication",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "Now replace the product by \\((a,b)(c,d)=(ac-bd,ad+bc)\\). Which pair is the inverse of \\((1,1)\\) under this multiplication?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((1,-1)\\)",
+                "b": "No inverse exists.",
+                "c": "\\((1/2,-1/2)\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Is the resulting first coordinate exactly one?",
+                "b": "Do the two product coordinates still have to agree?"
+              }
+            }
+          ],
+          "hint": "Match both coordinates to the identity \\((1,0)\\) using the changed sign.",
+          "solution": "We need \\(c-d=1\\) and \\(d+c=0\\), giving \\(c=1/2\\) and \\(d=-1/2\\). This is the complex reciprocal of \\(1+i\\).",
+          "review": [
+            {
+              "target": "u02/film-conjugate/step-3",
+              "label": "Complex conjugation and division"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "Changing the multiplication law",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "For real pairs define \\((a,b)\\circ(c,d)=(ac,ad+bc)\\). How many pairs \\((c,d)\\) satisfy \\((0,1)\\circ(c,d)=(1,0)\\)? Decide whether ordinary addition with this product can make a field.",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "Exactly one",
+                "b": "Infinitely many",
+                "c": "None"
+              },
+              "key": "c",
+              "id": "result",
+              "label": "Number of pairs",
+              "feedback": "Compute the first component of the product before solving for the second."
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Consequence for the field axioms",
+              "rubric": "Identify the identity, exhibit the nonzero element and rule out every possible inverse. One unsuccessful trial is insufficient."
+            }
+          ],
+          "hint": "First test whether \\((1,0)\\) acts as a multiplicative identity on arbitrary pairs. Then examine the special nonzero factor.",
+          "review": [
+            {
+              "target": "u02/film-field/step-5",
+              "label": "Testing the field axioms"
+            }
+          ],
+          "solution": "Multiplication by \\((1,0)\\) on either side gives the original pair. But \\((0,1)\\circ(c,d)=(0,c)\\) never has first coordinate one. Thus the nonzero element \\((0,1)\\) has no multiplicative inverse. Failure of this one axiom rules out a field."
+        }
+      ]
+    }
+  ]
+}

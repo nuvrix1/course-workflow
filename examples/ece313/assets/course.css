@@ -127,6 +127,8 @@ footer a {color:#376888}
 #assignments section div:hover {background:#f2f5f8}
 .menu,#topics .dismiss {display:none}
 .reader h1 {margin:12px 0 44px;font-size:20px;font-weight:400;line-height:30px}
+.reader h1:has(~ .activity:not([hidden]) article:not([hidden]) > .goal) {margin-bottom:4px}
+.goal {min-height:40px;line-height:18px;padding-bottom:4px}
 .badge {display:inline-block;vertical-align:2px;margin-right:7px;color:white;background:#007ac3;
   border-radius:4px;font-size:14px;line-height:21px;padding:0 8px}
 [data-stage=checkpoint] .badge {background:#28843b}
@@ -178,6 +180,8 @@ math {font-family:"Cambria Math","STIX Two Math","DejaVu Math TeX Gyre",math}
 .katex.math-fits, .math.math-fits {overflow:visible}
 article[data-stage=notes] {font-size:16px;line-height:24px}
 article[data-stage=notes] p {margin-top:12px}
+article[data-stage=notes] > p:first-child {margin-top:0}
+article[data-stage=notes] > p + h2 {margin-top:28px}
 .note {margin:18px 0 14px}
 article[data-stage=notes] + article {margin-top:28px}
 body:is([data-stage=notes],.printing) .reader {display:block}

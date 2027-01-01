@@ -1,0 +1,125 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.962
+In this unit we'll build a basis
+
+00:00:02.962 --> 00:00:05.454
+of perpendicular unit vectors.
+
+00:00:05.454 --> 00:00:08.765
+We'll use it to find the closest point
+
+00:00:08.765 --> 00:00:13.465
+in a subspace and to compute
+the adjoint of a map.
+
+00:00:13.465 --> 00:00:18.604
+Start with such a basis in
+a two dimensional complex space.
+
+00:00:18.604 --> 00:00:22.628
+Suppose a vector has
+coefficient two on the first
+
+00:00:22.628 --> 00:00:26.825
+and three times the imaginary
+unit on the second.
+
+00:00:28.866 --> 00:00:31.142
+We want to read off that
+
+00:00:31.142 --> 00:00:34.571
+second coefficient
+with one inner product.
+
+00:00:34.571 --> 00:00:36.154
+Put the vector in
+
+00:00:36.154 --> 00:00:45.232
+which slot to recover
+positive three i?
+
+00:00:45.352 --> 00:00:46.904
+Our convention makes
+
+00:00:46.904 --> 00:00:49.006
+the first slot linear.
+
+00:00:49.006 --> 00:00:53.792
+The first term vanishes by
+orthogonality. The inner product
+
+00:00:53.792 --> 00:00:57.201
+of the second unit
+vector with itself is
+
+00:00:57.201 --> 00:00:58.401
+one.
+
+00:00:59.836 --> 00:01:01.535
+Interchanging the slots
+
+00:01:01.535 --> 00:01:04.300
+conjugates the result. This time
+
+00:01:04.300 --> 00:01:05.981
+the sign changes.
+
+00:01:05.981 --> 00:01:09.037
+You could miss this
+distinction entirely
+
+00:01:09.037 --> 00:01:11.926
+by working only with
+real coefficients.
+
+00:01:14.260 --> 00:01:16.975
+In an orthonormal list every pair
+
+00:01:16.975 --> 00:01:20.549
+of different vectors is
+perpendicular and every
+
+00:01:20.549 --> 00:01:23.588
+vector has length one. Those facts
+
+00:01:23.588 --> 00:01:26.075
+isolate each coefficient separately.
+
+00:01:28.311 --> 00:01:29.670
+In particular,
+
+00:01:29.670 --> 00:01:32.337
+if the combination gives zero,
+
+00:01:32.337 --> 00:01:34.506
+every coefficient vanishes.
+
+00:01:34.506 --> 00:01:38.161
+That proves independence.
+In dimension n,
+
+00:01:38.161 --> 00:01:42.115
+an orthonormal list
+of length n is a basis.
+
+00:01:44.107 --> 00:01:45.417
+Finally, take
+
+00:01:45.417 --> 00:01:48.649
+the inner product
+of our original vector
+
+00:01:48.649 --> 00:01:51.737
+with itself. The cross terms vanish
+
+00:01:51.737 --> 00:01:55.361
+and each coefficient
+multiplies its conjugate,
+
+00:01:55.361 --> 00:01:57.363
+so the squared norm is
+
+00:01:57.363 --> 00:01:58.563
+thirteen.
+

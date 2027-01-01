@@ -1,0 +1,151 @@
+{
+  "title": "MOSFET characteristics and load lines",
+  "slides": [
+    {
+      "id": "check",
+      "title": "An intersection below the knee",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "check-result",
+          "prompt": "A grounded-source NMOS has 2 V overdrive. Its current rises from zero to 4 mA as the drain reaches 2 V and stays flat thereafter. Keep the 8 V rail but increase the drain resistor to 1.75 kΩ. Which region now contains the intersection?",
+          "fields": [
+            {
+              "id": "decision",
+              "type": "choice",
+              "label": "Region",
+              "choices": {
+                "cutoff": "Cutoff",
+                "triode": "Triode",
+                "flat": "Saturation"
+              },
+              "feedback": "A positive drain voltage alone does not establish saturation. Compare it with the knee.",
+              "key": "triode"
+            }
+          ],
+          "solution": "Using the flat 4 mA would leave 8 − 1.75 × 4 = 1 V at the drain. This is below the 2 V required for the flat region. The rising device curve meets the falling load line in triode.",
+          "hint": "Assume 4 mA first. Use the resulting voltage to test the assumption.",
+          "review": [
+            {
+              "target": "u12-lesson/intersection/knee",
+              "label": "Overdrive and the saturation region"
+            }
+          ],
+          "note": "What inequality must the drain voltage satisfy for saturation?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Changing the voltage reference",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "An nMOS has gate, drain and source at \\(4\\), \\(5\\) and \\(0\\,\\mathrm V\\) respectively. Shift all three up by \\(1\\,\\mathrm V\\), moving the body with the source. In the same device model, what happens to \\(I_D\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It decreases.",
+                "b": "It increases.",
+                "c": "It stays the same."
+              },
+              "key": "c",
+              "errors": {
+                "a": "What happens to the gate potential as the source rises?",
+                "b": "Does a larger gate potential relative to ground change the field if the source also moves?"
+              }
+            }
+          ],
+          "hint": "Identify both voltage differences that select a point on the plot.",
+          "solution": "\\(V_{GS}=5-1=4\\,\\mathrm V\\) and \\(V_{DS}=6-1=5\\,\\mathrm V\\). Both the curve and the horizontal coordinate are unchanged.",
+          "review": [
+            {
+              "target": "u12-lesson/film-channel/step-7",
+              "label": "Gate voltage and the conducting channel"
+            }
+          ],
+          "note": "Describe the effect of the shift on the curve label and on the point within that curve."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "Supply change at the knee",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "At \\(U=2\\,\\mathrm V\\) the plateau current is \\(6\\,\\mathrm{mA}\\). With a \\(1\\,\\mathrm{k\\Omega}\\) drain resistor and grounded source, lower the supply from \\(10\\) to \\(7\\,\\mathrm V\\). Which region contains the new point?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Ohmic",
+                "b": "Active",
+                "c": "Cutoff"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Compare the remaining voltage with overdrive, even if the remainder is positive.",
+                "c": "Which voltage controls whether the channel exists?"
+              }
+            }
+          ],
+          "hint": "Use the plateau current as a trial. How much voltage remains after the resistor drop?",
+          "solution": "The trial gives \\(7-6=1\\,\\mathrm V\\), below the \\(2\\,\\mathrm V\\) knee. With conductance \\(6\\,\\mathrm{mA}/2\\,\\mathrm V\\), the ohmic solution is \\(V_{DS}=7/4=1.75\\,\\mathrm V\\), which passes the test.",
+          "review": [
+            {
+              "target": "u12-lesson/film-ohmic/step-3",
+              "label": "Testing the region at higher gate drive"
+            }
+          ],
+          "note": "Explain which curve or line moved and why the old current can or cannot persist."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Two measurements of the same curve",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "At fixed gate voltage, a drain sweep gives \\(4\\,\\mathrm{mA}\\) at \\(1\\,\\mathrm V\\) and \\(12\\,\\mathrm{mA}\\) along a plateau starting at \\(3\\,\\mathrm V\\). What current should you expect at \\(2\\,\\mathrm V\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(12\\,\\mathrm{mA}\\)",
+                "b": "\\(8\\,\\mathrm{mA}\\)",
+                "c": "\\(16\\,\\mathrm{mA}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does the plateau start before or after this point?",
+                "c": "Which voltage enters as a square on the plateau?"
+              }
+            }
+          ],
+          "hint": "Sketch the segment from the origin to the knee. Which coordinate doubled?",
+          "solution": "Both \\(1\\) and \\(2\\,\\mathrm V\\) are below the knee. At constant \\(U\\), \\(I_D=k U V_{DS}\\), so doubling \\(V_{DS}\\) doubles current. The plateau is an upper bound.",
+          "review": [
+            {
+              "target": "u12-lesson/film-curves/step-2",
+              "label": "Drain characteristics and the parameter k"
+            }
+          ],
+          "note": "Identify the fixed voltage and the swept voltage. Explain why one factor of two applies."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

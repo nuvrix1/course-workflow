@@ -6,14 +6,19 @@ import sys
 from pathlib import Path
 
 from . import __version__, assets, evidence, materials, packs, templates, usage
-from .build import compile_course
+from .build import compile_course, project_notices
 from .catalog import read_course
 from .checks import MANIFEST, check_site, inventory
 from .common import EXAMPLES, PACKAGE, Problem, require, separate, serial
 from .output import archive
 from .server import server
 
-PILOTS = ("ece210", "ece313")
+CHECKOUT_TEMPLATES = {
+    "ece110": "ece110/source",
+    "ece210": "pilots/ece210",
+    "ece313": "pilots/ece313",
+    "math416": "math416/source",
+}
 
 
 def directory(command, name):
@@ -30,9 +35,9 @@ def options():
     directory(init, "project")
     init.add_argument(
         "--template",
-        choices=("starter", "demo", "workbook", *PILOTS),
+        choices=("starter", "demo", "workbook", *CHECKOUT_TEMPLATES),
         default="starter",
-        help="ECE templates require the repository checkout.",
+        help="ECE and MATH templates require the repository checkout.",
     )
     fetch = actions.add_parser("assets", help="Download the voice and font")
     directory(fetch, "destination")
@@ -178,17 +183,24 @@ def run(args):
             not args.project.exists() and not args.project.is_symlink(),
             "Choose a new project folder",
         )
-        if args.template in PILOTS:
-            origin = PACKAGE.parent / "examples" / "pilots" / args.template
+        if args.template in CHECKOUT_TEMPLATES:
+            origin = PACKAGE.parent / "examples" / CHECKOUT_TEMPLATES[args.template]
             require(
                 (PACKAGE.parent / "convert-course").is_dir() and origin.is_dir(),
                 f"Run python -m courseflow init from the repository root for {args.template}. "
-                "The installed package omits the engineering examples.",
+                "The installed package omits the course examples.",
             )
         else:
             origin = EXAMPLES / args.template
         course = read_course(origin)
+        models = assets.model_files(origin, course.data.get("noteModels"))
+        if models:
+            license_data, credits = project_notices(course)
+            models["LICENSE.txt"] = license_data
+            models["CREDITS.txt"] = ("\n\n".join(credits) + "\n").encode("utf-8")
         (args.project / "activities").mkdir(parents=True)
+        for path, contents in models.items():
+            (args.project / path).write_bytes(contents)
         tables = sorted({f for paths in course.sheets.values() for f in paths})
         for path in ["course.json", *(f"activities/{a}.json" for a in course.activities), *tables]:
             (args.project / path).parent.mkdir(parents=True, exist_ok=True)

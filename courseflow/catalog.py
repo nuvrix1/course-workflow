@@ -7,6 +7,7 @@ from dataclasses import dataclass, field
 from math import isfinite
 from pathlib import Path
 
+from .assets import NOTE_MODELS
 from .common import Problem, inside, load, plain, require, slug
 from .templates import board_lesson, import_table, storyboard
 from .timeline import ACTIONS, locate
@@ -471,7 +472,15 @@ class Course:
 
     def read_activity(self, aid, links):
         data = load(inside(self.root, f"activities/{aid}.json"))
-        keys(data, "title slides", "solve")
+        keys(data, "title slides", "solve model")
+        if "model" in data:
+            family = self.data.get("noteModels")
+            require(
+                family and self.kinds[aid] == "notes" and self.engineering,
+                "Interactive models belong in engineering Notes with noteModels set",
+            )
+            require(type(data["model"]) is int, "Use a model number")
+            number(data["model"], 1, 14 if family == "electronics" else 10)
         check_title(data["title"])
         number(data.get("solve", 0), 0, 100000)
         slides, parts, titles, counts = set(), set(), set(), Counter()
@@ -534,7 +543,10 @@ class Course:
 def read_course(root):
     data = load(inside(root, "course.json"))
     keys(data, "schema id edition title sections",
-         "pronounce figures language contentNotice layout studyNotice disclaimer")
+         "pronounce figures language contentNotice layout studyNotice disclaimer noteModels")
+    if "noteModels" in data:
+        name = data["noteModels"]
+        require(isinstance(name, str) and name in NOTE_MODELS, "Unknown Notes models")
     require(data.get("layout", "default") in ("default", "engineering"), "Unknown course layout")
     texts(data, "studyNotice disclaimer")
     require(type(data["schema"]) is int and data["schema"] == 1, "Expected schema version 1")

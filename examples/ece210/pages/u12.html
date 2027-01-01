@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Impulses, step responses, and sampling</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="What information does a sample keep?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Sampling with an impulse train">
+<p class="goal">Use impulses to model sampling and identify tones that produce the same samples.</p><h2><span>Sampling with an impulse train</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-start.mp4" poster="../assets/boards/u12-start-start.webp" aria-label="What information does a sample keep?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-start.mp4" poster="../assets/boards/u12-start-start.webp" aria-label="Sampling with an impulse train"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.887 --&gt; 00:00:05.323
@@ -88,9 +88,9 @@ First we need to know what
 the weight of one impulse means.
 </template>
 </div>
-<img class="board" src="../assets/boards/u12-start-end.webp" width="960" height="720" alt="What information does a sample keep?" loading="lazy">
+<img class="board" src="../assets/boards/u12-start-end.webp" width="960" height="720" alt="Sampling with an impulse train" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 12 <b>Overview</b></span>
+<span>Slide 1 of 12 <b>Sampling with an impulse train</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -190,8 +190,8 @@ us for a downward jump?
 <button class="seek" type="button" aria-label="Seek to 0:38, A jump in the step response">0:38</button>
 <div><strong>A jump in the step response</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Weight</mtext><mo>=</mo><mtext>final</mtext><mo>−</mo><mtext>initial</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Weight}=\text{final}-\text{initial}</annotation></semantics></math></span></div>
 <p>We also encounter impulses when we differentiate a signal that jumps. Integrating the derivative across the jump gives the change in the signal. So the impulse weight equals the final value minus the initial value. What sign will that give us for a downward jump?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Impulse weight at a downward jump">
+<h2><span>Impulse weight at a downward jump</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-2">A step response jumps from 3 to 1. What is the weight of the impulse in its derivative at the jump?</legend>
 <img class="figure" src="../assets/figures/u12-question-2.svg" alt="The step response falls abruptly from a value of 3 on the left to 1 on the right." loading="lazy"><label class="choice">
@@ -222,7 +222,7 @@ us for a downward jump?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>−2</b> Subtract the old value from the new one. The jump is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>3</mn><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1-3=-2</annotation></semantics></math></span>.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 12 <b>Question 1</b></span>
+<span>Slide 3 of 12 <b>Impulse weight at a downward jump</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-shift">Next</a></nav></article>
 <article id="slide-shift" tabindex="-1" data-stage="prelecture" data-title="Impulses as samplers and delays">
@@ -466,8 +466,8 @@ where the step response ends.
 <button class="seek" type="button" aria-label="Seek to 1:17, Integrate to check">1:17</button>
 <div><strong>Integrate to check</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>2</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>×</mo><mn>2</mn><mo>=</mo><mn>0</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 2+(-1)\times2=0</annotation></semantics></math></span></div>
 <p>Integrate the impulse response to recover the step response. The impulse starts us at two, then the negative rectangle brings us down. The net area is two plus negative one times two, or zero. That&#39;s where the step response ends.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Impulse response at a change of slope">
+<h2><span>Impulse response at a change of slope</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-probe">A step response falls with slope −1 just before <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span> and is flat just afterward. The two pieces meet continuously. What impulse occurs at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math></span> in the impulse response?</legend>
 <img class="figure" src="../assets/figures/u12-question-probe.svg" alt="The descending segment joins a horizontal segment with no change in height at time two." loading="lazy"><label class="choice">
@@ -498,7 +498,7 @@ where the step response ends.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>No impulse</b> The impulse weight equals the jump in the step response. At a continuous corner the derivative changes value but contains no impulse.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 12 <b>Question 2</b></span>
+<span>Slide 6 of 12 <b>Impulse response at a change of slope</b></span>
 <a class="prev" href="#slide-derivative">Prev</a>
 <a class="next" href="#slide-lines">Next</a></nav></article>
 <article id="slide-lines" tabindex="-1" data-stage="prelecture" data-title="Fourier transform of a cosine">
@@ -793,8 +793,8 @@ we started with seven.
 <button class="seek" type="button" aria-label="Seek to 1:43, The alias frequency">1:43</button>
 <div><strong>The alias frequency</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>a</mi></msub><mo>=</mo><mn>0.3</mn><msub><mi>f</mi><mi>s</mi></msub><mo>=</mo><mn>3</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_a=0.3 f_s=3\,\mathrm{kHz}</annotation></semantics></math></span></div>
 <p>The frequency of that slower cosine is the alias frequency. It equals zero point three times the sampling rate, or three kilohertz. An ideal low-pass reconstruction keeps frequencies below half the sampling rate, here five kilohertz. So we recover the three-kilohertz cosine, even though we started with seven.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Alias of a sampled cosine">
+<h2><span>Alias of a sampled cosine</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-4">A zero-phase 8 kHz cosine is sampled at 10 kHz. Which slower cosine with the same amplitude and initial phase gives the same samples?</legend>
 <img class="figure" src="../assets/figures/u12-question-4.svg" alt="An 8 kHz cosine over one millisecond. The dots mark eleven samples spaced a tenth of a millisecond apart, including both endpoints." loading="lazy"><label class="choice">
@@ -825,7 +825,7 @@ we started with seven.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>2 kHz</b> Advancing 0.8 cycle per sample gives the same cosine values as going back 0.2 cycle. That corresponds to 2 kHz.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 12 <b>Question 3</b></span>
+<span>Slide 9 of 12 <b>Alias of a sampled cosine</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Nyquist rate after modulation">
@@ -1015,11 +1015,11 @@ between the spectral copies.
 <button class="seek" type="button" aria-label="Seek to 0:53, Leave room between spectral copies">0:53</button>
 <div><strong>Leave room between spectral copies</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mi>s</mi></msub><mo>&gt;</mo><mn>2</mn><mi>B</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_s&gt;2B</annotation></semantics></math></span></div>
 <p>If we sample faster, the samples no longer all land on zero crossings. So, to cover arbitrary phase at the band edge, use a sampling frequency strictly greater than twice B. Twice B is called the Nyquist rate. Going above it leaves room between the spectral copies.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="What a sample can tell us">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Sampling and delay with impulses">
+<h2><span>Sampling and delay with impulses</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-recap.mp4" poster="../assets/boards/u12-recap-start.webp" aria-label="What a sample can tell us"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u12-recap.mp4" poster="../assets/boards/u12-recap-start.webp" aria-label="Sampling and delay with impulses"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:03.920
@@ -1068,9 +1068,9 @@ If we modulate the signal first,
 check that highest frequency again.
 </template>
 </div>
-<img class="board" src="../assets/boards/u12-recap-end.webp" width="960" height="720" alt="What a sample can tell us" loading="lazy">
+<img class="board" src="../assets/boards/u12-recap-end.webp" width="960" height="720" alt="Sampling and delay with impulses" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 12 <b>Summary</b></span>
+<span>Slide 12 of 12 <b>Sampling and delay with impulses</b></span>
 <a class="prev" href="#slide-boundary">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1541,7 +1541,8 @@ we were asked to reproduce.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u13.html">Unit 13</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="An impulse can sample a value or shift a whole signal">
-<h2><span>An impulse can sample a value or shift a whole signal</span></h2>
+<p>In this unit we&#39;ll ask how often we need to sample a signal to tell which frequencies it contains. Start by measuring the height of a signal at one instant. Now repeat that measurement at equally spaced times. If we keep just the dots, could two different curves fit them exactly?</p>
+<p>We&#39;ll use an impulse to describe a single measurement, then a row of impulses to represent sampling. That will let us ask how close the samples must be to distinguish a fast oscillation from a slow one. First we need to know what the weight of one impulse means.</p><h2><span>An impulse can sample a value or shift a whole signal</span></h2>
 <p>Multiply a continuous f by an impulse at t = a and its value f(a) becomes the impulse weight. In a convolution integral, the same impulse selects the value of the other signal at a displaced time. Compare the two operations below.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f(t)\delta(t-a)=f(a)\delta(t-a)</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>f</mi><mo>∗</mo><mi>δ</mi><mo stretchy="false">(</mo><mo>⋅</mo><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \bigl(f\ast\delta(\cdot-a)\bigr)(t)=f(t-a)</annotation></semantics></math></span></div>
 
@@ -1579,18 +1580,18 @@ we were asked to reproduce.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-start-start.webp" alt=""></span><b>Sampling with an impulse train</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-overview-start.webp" alt=""></span><b>Impulse weights</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Impulse weight at a downward jump</b></a>
 <a href="#slide-shift"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-shift-start.webp" alt=""></span><b>Impulses as samplers and delays</b></a>
 <a href="#slide-derivative"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-derivative-start.webp" alt=""></span><b>Differentiating the step response</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Impulse response at a change of slope</b></a>
 <a href="#slide-lines"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-lines-start.webp" alt=""></span><b>Fourier transform of a cosine</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-start.webp" alt=""></span><b>Aliasing of a 7 kHz tone</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Alias of a sampled cosine</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-summary-start.webp" alt=""></span><b>Nyquist rate after modulation</b></a>
 <a href="#slide-boundary"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-boundary-start.webp" alt=""></span><b>Sine wave at the Nyquist frequency</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u12-recap-start.webp" alt=""></span><b>Sampling and delay with impulses</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>The outer edge</b></a>

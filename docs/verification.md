@@ -20,7 +20,18 @@ python -B convert-course/scripts/cue_sheet.py ../rehearsal/media/calibration--de
 
 For your own course, run `python -B -m courseflow lint ../project` and [check the sources and keys](production.md#reconcile-sources-and-keys). Solve one problem independently. Follow each shared assignment from every unit that links to it.
 
-## Verify the engineering examples
+## Verify the study guides
+
+Check the two courseflow editions and inspect the first 20 seconds of each unit with the [conversion skill](../convert-course/SKILL.md). The opening review uses `lxml` and accepts a course index for all four editions.
+
+```sh
+python -B -m courseflow check examples/ece110/site
+python -B -m courseflow check examples/math416/site
+python -B convert-course/scripts/trace_unit.py examples/math416/site/index.html --openings 20
+python -B convert-course/scripts/trace_unit.py examples/ece210/index.html --openings 20
+```
+
+The test suite rebuilds both sites from their editable sources and compares them with the checked-in files. It also checks independent calculations for all four courses.
 
 Use Node 20+, Python 3.11+ and FFprobe. Omit `--media` to skip stream checks.
 
@@ -39,6 +50,8 @@ python -m pip install "playwright>=1.55,<2"
 python -m playwright install chromium
 python -B tools/browser_check.py ../rehearsal --http
 python -B tools/learner_check.py ../rehearsal --silent
+python -B tools/browser_check.py examples/ece110/site
+python -B tools/browser_check.py examples/math416/site --http
 python -B examples/ece210/source/browser_test.py
 python -B examples/ece313/source/browser_test.py
 ```
@@ -47,7 +60,7 @@ Try a wrong answer, follow a timed hint, then reload and check the draft. Test k
 
 ## Preview and deploy the study site
 
-Use a new output directory and the [browser setup](#exercise-the-browser) above. The browser check builds the two editable templates in a temporary folder outside the public site.
+Use a new output directory and the [browser setup](#exercise-the-browser) above. The browser check builds the two small ECE 210 and ECE 313 pilots in a temporary folder outside the public site.
 
 ```sh
 python -B tools/pages.py ../study-site
@@ -56,7 +69,7 @@ python -B tools/pages_check.py ../study-site
 
 Pushes and manual runs on `main` in `nuvrix1/course-workflow` trigger [deployment](../.github/workflows/checks.yml). Both test jobs must pass and a fresh build must match the tested site digest. Pull requests and forks only run checks.
 
-On the [live site](https://nuvrix1.github.io/course-workflow/), try a lesson and save a draft in each course. Confirm that `ece210/source/units.json` and `ece313/serve.py` both return 404. Projects on the same Pages host share browser storage.
+On the [live site](https://nuvrix1.github.io/course-workflow/), try a lesson and save a draft in each course. Confirm that `ece110/source/course.json`, `ece210/source/units.json`, `ece313/serve.py` and `math416/courseflow.json` return 404. Projects on the same Pages host share browser storage.
 
 To host a fork, update the URLs in [index.html](../pages/index.html), `HOME` in [pages.py](../tools/pages.py) and the URL and path prefix in [pages_check.py](../tools/pages_check.py).
 

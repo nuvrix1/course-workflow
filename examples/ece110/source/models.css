@@ -1,0 +1,97 @@
+/* Introduction to Electronics contributors. Software under MIT, teaching materials under CC BY 4.0. */
+[data-model-unit], [data-model-unit] dialog {
+  container-type:inline-size;
+  color:#212529;
+  font:16px/1.5 Nunito,Arial,sans-serif;
+}
+[data-model-unit] p {margin:12px 0}
+[data-model-unit] .model-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(16rem,40%);
+  gap:1rem;
+  align-items:center;
+  margin-block:1rem;
+}
+[data-model-unit] .model-plot {
+  display:block;
+  margin:auto;
+  width:min(100%,31rem);
+  padding:0;
+  border:none;
+  background:white;
+  cursor:zoom-in;
+}
+[data-model-unit] svg {display:block;width:100%;height:auto}
+[data-model-unit] .model-controls {
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  padding:1rem;
+  background:#f2f6f9;
+  border:1px solid #c6d3dc;
+  border-radius:.4rem;
+}
+[data-model-unit] label {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+  gap:4px 10px;
+  font-weight:700;
+}
+[data-model-unit] label + label {margin-top:.6rem}
+[data-model-unit] b {color:#005993}
+[data-model-unit] :is(input,select) {
+  width:100%;
+  margin:0;
+  min-width:0;
+  font:400 16px/1.4 Nunito,Arial,sans-serif;
+  cursor:pointer;
+  accent-color:#006daa;
+}
+[data-model-unit] select {background:white}
+[data-model-unit] input {height:2rem}
+[data-model-unit] button[aria-pressed] {
+  min-height:42px;
+  min-width:3.9em;
+  margin:0 6px 4px 0;
+  font-size:16px;
+  background:white;
+}
+[data-model-unit] button[aria-pressed=true] {color:white;background:#006daa;border-color:#006daa}
+[data-model-unit] dl {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,auto);
+  gap:.3rem .6rem;
+  margin:1rem 0 0;
+  padding-top:.8rem;
+  border-top:1px solid #c6d3dc;
+}
+[data-model-unit] dd {margin:0;text-align:right;font-weight:700}
+[data-model-unit] .model-controls p {margin-bottom:0}
+[data-model-unit] p:empty {display:none}
+[data-model-unit] summary {width:fit-content}
+[data-model-unit] summary:hover {text-decoration:underline}
+[data-model-unit] dialog {
+  width:min(74rem,100vw / var(--zoom,1) - 20px);
+  max-width:none;
+  max-height:calc(100dvh / var(--zoom,1) - 20px);
+  padding:10px 14px;
+  border:0;
+  border-radius:6px;
+}
+[data-model-unit] dialog::backdrop {background:#0009}
+[data-model-unit] dialog .model-layout {margin-block:.5rem;grid-template-columns:minmax(0,1fr) minmax(16rem,30%)}
+[data-model-unit] dialog > button {display:block;margin-left:auto;position:sticky;top:0;z-index:1}
+[data-model-unit] .model-zoom {overflow:auto}
+[data-model-unit] .model-zoom svg {min-width:30rem}
+@container (max-width:40rem) {
+  [data-model-unit] .model-layout, [data-model-unit] dialog .model-layout {grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:21rem) {
+  [data-model-unit] .model-controls {padding:.7rem}
+  [data-model-unit] dl {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media print {
+  [data-model-unit] .model-layout {break-inside:avoid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  [data-model-unit] input {display:none}
+}

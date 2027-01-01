@@ -1,0 +1,40 @@
+{
+  "title": "A plane with equal first entries",
+  "solve": 7,
+  "slides": [
+    {
+      "id": "average",
+      "title": "A plane with equal first entries",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "average",
+          "prompt": "In real three-space with the usual dot product, set \\(P(x,y,z)=(m,m,z)\\) with \\(m=(x+y)/2\\). Compute the squared distance from \\((5,1,-3)\\) to the plane \\(x=y\\). Prove P is the orthogonal projection onto this plane and show that it is self-adjoint.",
+          "fields": [
+            {
+              "id": "distance",
+              "label": "Squared distance",
+              "type": "number",
+              "key": 8,
+              "feedback": "Subtract the projected vector. Include the squares of both changed entries."
+            },
+            {
+              "id": "proof",
+              "label": "Projection and adjoint proof",
+              "type": "written",
+              "rubric": "Show that P lands in the plane and fixes it. Test every residual against an arbitrary vector in the plane. Use the transpose or the defining identity for the adjoint."
+            }
+          ],
+          "hint": "Write the error as \\((d,-d,0)\\). For self-adjointness check \\(Pv\\cdot w=v\\cdot Pw\\) for arbitrary v and w.",
+          "review": [
+            {
+              "target": "u08/closest/adjoint",
+              "label": "Connect the adjoint with the transpose"
+            }
+          ],
+          "solution": "P is linear by its coordinate formula. Its outputs lie in the plane and it fixes each point there. The residual is \\((d,-d,0)\\) with \\(d=(x-y)/2\\). Its dot product with every \\((a,a,b)\\) vanishes, so P is the orthogonal projection. Its matrix has rows (1/2, 1/2, 0), (1/2, 1/2, 0) and (0, 0, 1). This matrix equals its transpose, hence P equals its adjoint. For the given point the image is (3, 3, −3) and the squared distance is \\(2^2+(-2)^2=8\\)."
+        }
+      ]
+    }
+  ]
+}

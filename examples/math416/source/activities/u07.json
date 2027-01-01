@@ -1,0 +1,5387 @@
+{
+  "title": "Diagonalization and inner products",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-shift",
+      "title": "Eigenspaces with a repeated diagonal value",
+      "scene": {
+        "alt": "Eigenspaces with a repeated diagonal value.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              149.39,
+              205.02
+            ],
+            "to": [
+              528.4,
+              205.02
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                537.64,
+                205.02
+              ],
+              [
+                523.43,
+                209.85
+              ],
+              [
+                523.43,
+                200.19
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              279.6,
+              250.0
+            ],
+            "to": [
+              279.6,
+              27.23
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                279.6,
+                18.0
+              ],
+              [
+                284.43,
+                32.2
+              ],
+              [
+                274.77,
+                32.2
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              558.94,
+              205.02
+            ],
+            "text": "x",
+            "size": 23.86,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              262,
+              22
+            ],
+            "text": "y",
+            "size": 23.86,
+            "anchor": "end"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              263.03,
+              226.33
+            ],
+            "text": "0",
+            "size": 19.32,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              316.29,
+              200.29
+            ],
+            "to": [
+              316.29,
+              209.76
+            ]
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              274.86,
+              168.33
+            ],
+            "to": [
+              284.33,
+              168.33
+            ]
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              352.98,
+              200.29
+            ],
+            "to": [
+              352.98,
+              209.76
+            ]
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              274.86,
+              131.63
+            ],
+            "to": [
+              284.33,
+              131.63
+            ]
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              389.68,
+              200.29
+            ],
+            "to": [
+              389.68,
+              209.76
+            ]
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              274.86,
+              94.94
+            ],
+            "to": [
+              284.33,
+              94.94
+            ]
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              426.37,
+              200.29
+            ],
+            "to": [
+              426.37,
+              209.76
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.63,
+            "at": [
+              274.86,
+              58.24
+            ],
+            "to": [
+              284.33,
+              58.24
+            ]
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              254.74,
+              58.24
+            ],
+            "text": "4",
+            "size": 22.73,
+            "anchor": "middle"
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              426.37,
+              229.88
+            ],
+            "text": "4",
+            "size": 22.73,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 6.11,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              303.98,
+              205.02
+            ]
+          },
+          "art-1-19": {
+            "type": "area",
+            "points": [
+              [
+                316.29,
+                205.02
+              ],
+              [
+                297.35,
+                211.46
+              ],
+              [
+                297.35,
+                198.58
+              ]
+            ],
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#007141",
+            "width": 6.11,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              279.6,
+              180.64
+            ]
+          },
+          "art-1-21": {
+            "type": "area",
+            "points": [
+              [
+                279.6,
+                168.33
+              ],
+              [
+                286.04,
+                187.27
+              ],
+              [
+                273.16,
+                187.27
+              ]
+            ],
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              709.27,
+              96.12
+            ],
+            "text": "e₁ = (1, 0)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "art-1-23": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              709.27,
+              168.33
+            ],
+            "text": "e₂ = (0, 1)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "A_t=\\begin{pmatrix}4&t\\\\0&4\\end{pmatrix}\\phantom{,\\qquad t\\in\\mathbb R}",
+            "size": 32
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "A_t=\\begin{pmatrix}4&t\\\\0&4\\end{pmatrix},\\qquad t\\in\\mathbb R",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "A_t-4I\\phantom{=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "A_t-4I=\\begin{pmatrix}0&t\\\\0&0\\end{pmatrix}",
+            "size": 32
+          },
+          "art-3-18": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 5.09,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              426.37,
+              205.02
+            ]
+          },
+          "art-3-19": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.09,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              279.6,
+              58.24
+            ]
+          },
+          "art-4-19": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 3.05,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              279.6,
+              58.24
+            ]
+          },
+          "art-4-20": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.09,
+            "at": [
+              279.6,
+              205.02
+            ],
+            "to": [
+              316.29,
+              58.24
+            ]
+          },
+          "art-3-20": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              709.27,
+              96.12
+            ],
+            "text": "Aₜe₁ = (4, 0)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "art-3-21": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              709.27,
+              168.33
+            ],
+            "text": "Aₜe₂ = (0, 4)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "t=0\\phantom{:\\quad E(4,A_0)=\\mathbb R^2}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "t=0:\\quad E(4,A_0)=\\mathbb R^2",
+            "size": 46
+          },
+          "art-4-22": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              709.27,
+              168.33
+            ],
+            "text": "Aₜe₂ = (1, 4)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(A_1-4I)\\binom xy\\phantom{=\\binom y0}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(A_1-4I)\\binom xy=\\binom y0",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E(4,A_1)\\phantom{=\\operatorname{span}\\{(1,0)\\}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E(4,A_1)=\\operatorname{span}\\{(1,0)\\}",
+            "size": 46
+          },
+          "art-6-18": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 5.09,
+            "at": [
+              170.7,
+              205.02
+            ],
+            "to": [
+              511.6,
+              205.02
+            ]
+          },
+          "art-6-19": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              729.39,
+              139.92
+            ],
+            "text": "E(4, A₁)",
+            "size": 29.54,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "E(\\lambda,T)\\phantom{=\\operatorname{null}(T-\\lambda I)}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "E(\\lambda,T)=\\operatorname{null}(T-\\lambda I)",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim E(\\lambda,T)\\phantom{=\\dim V-\\operatorname{rank}(T-\\lambda I)}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\dim E(\\lambda,T)=\\dim V-\\operatorname{rank}(T-\\lambda I)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Eigenspaces with a repeated diagonal value",
+          "say": "Last time we saw that every complex square matrix can be made triangular by changing the basis. In this unit we'll ask when we can make it diagonal. Then we'll use inner products to measure lengths and angles. Take two triangular matrices with the same diagonal, four and four. Change just one entry above the diagonal. Could that destroy an entire direction of eigenvectors?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 49,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Both diagonal entries supply the same candidate, four. Subtract four times the identity and ask which vectors the shifted matrix sends to zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The only constraint is t times y equals zero. If t vanishes, both coordinates are free. Every nonzero vector is then an eigenvector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-18",
+                "art-3-19",
+                "art-3-20",
+                "art-3-21"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-22",
+                "art-1-23"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-18",
+                "art-1-19",
+                "art-1-20",
+                "art-1-21"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Now set t equal to one. Predict the surviving line by finding the coordinate the shifted matrix reads.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-19",
+                "art-4-20",
+                "art-4-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-21"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-19"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "We need y equal to zero. Only the horizontal line survives. Its nonzero vectors are eigenvectors. The full line, including zero, is the eigenspace.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "For an operator T, the eigenspace at lambda is the entire null space of T minus lambda times the identity. A basis for that null space records independent directions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-18",
+                "art-6-19"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-20",
+                "art-4-22"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-18",
+                "art-4-19",
+                "art-4-20"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "A scalar is an eigenvalue exactly when this dimension is positive. A repeated diagonal entry alone tells us neither the number of free variables nor that dimension.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-shift",
+      "kind": "problem",
+      "title": "A free coordinate in an eigenspace",
+      "parts": [
+        {
+          "id": "extra-answer-predict-shift",
+          "prompt": "On \\(\\mathbb R^3\\), let \\(T(x,y,z)=(4x+z,4y,4z)\\). What is the dimension of \\(E(4,T)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "One",
+                "b": "Two",
+                "c": "Three"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does the remaining nonzero equation count lost or free directions?",
+                "c": "Which off-diagonal term remains after the subtraction?"
+              }
+            }
+          ],
+          "hint": "Subtract four times the original input component by component.",
+          "solution": "\\((T-4I)(x,y,z)=(z,0,0)\\). Thus \\(z=0\\) and both \\(x\\) and \\(y\\) are free. A basis is \\((1,0,0),(0,1,0)\\).",
+          "review": [
+            {
+              "target": "u07/film-shift/step-4",
+              "label": "Eigenspaces with a repeated diagonal value"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-distinct",
+      "title": "Direct sums of distinct eigenspaces",
+      "scene": {
+        "alt": "Direct sums of distinct eigenspaces.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "Tu=2u,\\quad Tv=3v,\\quad Tw=5w",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u+v+w=0\\phantom{,\\quad 2u+3v+5w=0}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u+v+w=0,\\quad 2u+3v+5w=0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "-3u-2v\\phantom{=0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "-3u-2v=0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(T-3I)(-3u-2v)\\phantom{=3u=0}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(T-3I)(-3u-2v)=3u\\phantom{=0}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(T-3I)(-3u-2v)=3u=0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\sum_{j=1}^m u_j\\phantom{=0,\\quad Tu_j=\\lambda_j u_j}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\sum_{j=1}^m u_j=0,\\quad Tu_j=\\lambda_j u_j",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\sum_{j<m}(\\lambda_j-\\lambda_m)u_j=0",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(\\lambda_1,T)\\oplus\\phantom{\\cdots\\oplus E(\\lambda_m,T)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "E(\\lambda_1,T)\\oplus\\cdots\\oplus E(\\lambda_m,T)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "m\\phantom{\\le\\sum_j\\dim E(\\lambda_j,T)\\le\\dim V}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "m\\le\\sum_j\\dim E(\\lambda_j,T)\\phantom{\\le\\dim V}",
+            "size": 50
+          },
+          "eq-8-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "m\\le\\sum_j\\dim E(\\lambda_j,T)\\le\\dim V",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Direct sums of distinct eigenspaces",
+          "say": "Eigenvectors for distinct eigenvalues point along different lines. But three different lines in a plane can still be dependent. What does a shared operator add?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Suppose these three vectors sum to zero. Applying T gives another relation, now with coefficients two, three and five. How could we eliminate w?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Subtract five times the original relation. The coefficient of w is zero. The other two coefficients survive precisely because their eigenvalues differ from five.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Repeat with the remaining pair. Applying T minus three times the identity kills the v term and leaves three times u. Thus u vanishes, then v and w vanish too.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For a general proof, take one vector from each of several distinct eigenspaces. Suppose their sum vanishes with some nonzero terms. Choose such a relation with the fewest nonzero terms.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2",
+                "eq-3-2",
+                "eq-4-3"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "It needs at least two. Discard zero terms and apply T minus the last eigenvalue times the identity. Which terms remain?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 9,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Every earlier term remains nonzero and in its own eigenspace. That contradicts minimality. Consequently zero has only the trivial decomposition. The eigenspaces form a direct sum.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Choosing one nonzero vector from each now gives an independent list. The number of distinct eigenvalues can never exceed the dimension of the space.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-1": [
+                  0,
+                  -162
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-distinct",
+      "kind": "problem",
+      "title": "The distinctness hypothesis",
+      "parts": [
+        {
+          "id": "extra-answer-predict-distinct",
+          "prompt": "For a real linear operator \\(T\\), nonzero vectors \\(u,v,w\\) satisfy \\(Tu=2u\\), \\(Tv=2v\\), \\(Tw=5w\\). What is guaranteed?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(u,v,w\\) form an independent list.",
+                "b": "\\(u,v\\) are dependent.",
+                "c": "\\(w\\) lies outside \\(\\operatorname{span}(u,v)\\)."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Could the two vectors for the first eigenvalue be equal?",
+                "b": "Could a two-dimensional eigenspace contain both of those vectors?"
+              }
+            }
+          ],
+          "hint": "Group the terms by eigenvalue before applying the direct sum result.",
+          "solution": "Every combination of \\(u,v\\) belongs to \\(E(2,T)\\). Its intersection with \\(E(5,T)\\) is zero, so \\(w\\) cannot belong to their span. Either dependence or independence is possible inside a single eigenspace.",
+          "review": [
+            {
+              "target": "u07/film-distinct/step-5",
+              "label": "Direct sums of distinct eigenspaces"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-diagonal",
+      "title": "An eigenbasis and the diagonalization criterion",
+      "scene": {
+        "alt": "An eigenbasis and the diagonalization criterion.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A=\\begin{pmatrix}-1&4\\\\0&3\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E(-1,A)\\phantom{=\\operatorname{span}\\{(1,0)\\},\\quad E(3,A)=\\operatorname{span}\\{(1,1)\\}}",
+            "size": 34
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E(-1\\phantom{,A)=\\operatorname{span}\\{(1,0)\\},\\quad E(3,A)=\\operatorname{span}\\{(1,1)\\}}",
+            "size": 34
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E(-1,A)=\\operatorname{span}\\{(1,0)\\},\\quad E(3,A)\\phantom{=\\operatorname{span}\\{(1,1)\\}}",
+            "size": 34
+          },
+          "eq-2-4": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E(-1,A)=\\operatorname{span}\\{(1,0)\\},\\quad E(3,A)=\\operatorname{span}\\{(1,1)\\}",
+            "size": 34
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "AP\\phantom{=P\\begin{pmatrix}-1&0\\\\0&3\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "AP=P\\begin{pmatrix}-1&0\\\\0&3\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P^{-1}AP\\phantom{=D,\\qquad A^k=PD^kP^{-1}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P^{-1}AP=D\\phantom{,\\qquad A^k=PD^kP^{-1}}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P^{-1}AP=D,\\qquad A^k\\phantom{=PD^kP^{-1}}",
+            "size": 50
+          },
+          "eq-4-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "P^{-1}AP=D,\\qquad A^k=PD^kP^{-1}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "Tv_j\\phantom{=\\lambda_j v_j\\qquad(1\\le j\\le n)}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "Tv_j=\\lambda_j v_j\\qquad(1\\le j\\le n)",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E_j=E(\\lambda_j\\phantom{,T),\\quad \\dim\\bigoplus_j E_j=\\sum_j\\dim E_j}",
+            "size": 40
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E_j=E(\\lambda_j,T),\\quad \\dim\\bigoplus_j E_j\\phantom{=\\sum_j\\dim E_j}",
+            "size": 40
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "E_j=E(\\lambda_j,T),\\quad \\dim\\bigoplus_j E_j=\\sum_j\\dim E_j",
+            "size": 40
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T\\text{ diagonalizable}\\phantom{\\iff\\sum_j\\dim E_j=\\dim V}",
+            "size": 42
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T\\text{ diagonalizable}\\iff\\sum_j\\dim E_j\\phantom{=\\dim V}",
+            "size": 42
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T\\text{ diagonalizable}\\iff\\sum_j\\dim E_j=\\dim V",
+            "size": 42
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\begin{pmatrix}4&1\\\\0&4\\end{pmatrix}\\phantom{:\\quad 1<2}",
+            "size": 32
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\begin{pmatrix}4&1\\\\0&4\\end{pmatrix}:\\quad 1<2",
+            "size": 32
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "An eigenbasis and the diagonalization criterion",
+          "say": "This triangular matrix sends x, y to negative x plus four y, three y. Its eigenvalues are negative one and positive three. Can we remove the off-diagonal four?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "For negative one, add identity and solve. The equations force y to vanish. For three, subtract three times the identity and the first equation says x equals y.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Use those generators as the columns of P. Multiplying A by P just scales each column by its own eigenvalue.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 5,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Distinct eigenvalues give independence, so P is invertible. The matrix in the new basis is diagonal. Repeated application now amounts to raising each diagonal entry to a power.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-4": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "In general a basis gives a diagonal matrix exactly when every basis vector is an eigenvector. A diagonal column uses only the vector corresponding to that column.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-4",
+                "eq-3-2",
+                "eq-4-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Take a basis of each distinct eigenspace and combine the lists. To test independence, group a zero combination by eigenspace. Directness kills each group and independence within it kills each coefficient.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Now count. The combined list is a basis exactly when these dimensions add to the ambient dimension. This is the diagonalization test.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Return to the plane with four repeated on the diagonal. With the extra one above it, only one independent eigenvector remains. No basis can diagonalize that map.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -162
+                ],
+                "eq-7-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-diagonal",
+      "kind": "problem",
+      "title": "A dimension count for diagonalization",
+      "parts": [
+        {
+          "id": "extra-answer-predict-diagonal",
+          "prompt": "An operator on \\(\\mathbb C^5\\) has exactly two eigenvalues. Their eigenspaces have dimensions \\(2\\) and \\(3\\). Can the operator be diagonalized?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "Yes",
+                "b": "No",
+                "c": "Only if the two eigenspaces are perpendicular"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does a basis require one distinct eigenvalue per vector?",
+                "c": "Where does an inner product enter the basis criterion?"
+              }
+            }
+          ],
+          "hint": "Count vectors in the union of the two eigenspace bases.",
+          "solution": "Distinct eigenspaces sum directly. The combined list is independent and has \\(2+3=5\\) members, so it is an eigenbasis. No inner product is required.",
+          "review": [
+            {
+              "target": "u07/film-diagonal/step-6",
+              "label": "An eigenbasis and the diagonalization criterion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-inner",
+      "title": "Conjugation in the second slot",
+      "scene": {
+        "alt": "Conjugation in the second slot.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u=(1\\phantom{,i),\\qquad 1^2+i^2=0}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u=(1,i),\\qquad 1^2+i^2\\phantom{=0}",
+            "size": 50
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u=(1,i),\\qquad 1^2+i^2=0",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "1\\cdot\\overline1+i\\overline i\\phantom{=1+i(-i)=2}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "1\\cdot\\overline1+i\\overline i=1+i(-i)\\phantom{=2}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "1\\cdot\\overline1+i\\overline i=1+i(-i)=2",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,v\\rangle\\phantom{=\\sum_j u_j\\overline{v_j}}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,v\\rangle=\\sum_j u_j\\overline{v_j}",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,u\\rangle\\phantom{=\\overline{\\langle u,v\\rangle}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,u\\rangle=\\overline{\\langle u,v\\rangle}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,iv\\rangle=\\,?",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,iv\\rangle\\phantom{=\\overline{i\\langle v,u\\rangle}=-i\\langle u,v\\rangle}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,iv\\rangle=\\overline{i\\langle v,u\\rangle}\\phantom{=-i\\langle u,v\\rangle}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle u,iv\\rangle=\\overline{i\\langle v,u\\rangle}=-i\\langle u,v\\rangle",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle (1,i),(i,1)\\rangle\\phantom{=-i+i=0}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle (1,i),(i,1)\\rangle=-i+i\\phantom{=0}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle (1,i),(i,1)\\rangle=-i+i=0",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Conjugation in the second slot",
+          "say": "Try measuring the size of the complex vector one, i by squaring its two entries and adding. The result is zero. What went wrong?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 11,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "A squared length must be positive on a nonzero vector. Multiply each entry by its conjugate instead. Now i contributes one and the squared length is two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "In the standard complex inner product, conjugate the entries in the second slot. This convention makes the first slot linear.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Try exchanging the inputs. Each product becomes its complex conjugate, so the whole sum is conjugated. This rule is conjugate symmetry.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "For an abstract inner product we require first slot linearity, conjugate symmetry and positive definiteness. What happens when we multiply the second input by i?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Swap slots, use linearity, then conjugate. Pulling out i from the second slot contributes negative i. Over the real numbers conjugation has no effect.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "For a concrete check, put one, i in the first slot and i, one in the second. The two terms cancel. We call vectors with zero inner product orthogonal.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -324
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-inner",
+      "kind": "problem",
+      "title": "A scalar in each slot",
+      "parts": [
+        {
+          "id": "extra-answer-predict-inner",
+          "prompt": "In a complex inner product space, \\(\\langle u,v\\rangle=2+i\\). What is \\(\\langle iu,iv\\rangle\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-2-i\\)",
+                "b": "\\(2-i\\)",
+                "c": "\\(2+i\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Do both copies of the imaginary unit leave their slots with the same sign?",
+                "b": "Did the vectors exchange positions?"
+              }
+            }
+          ],
+          "hint": "Move the two scalars out separately and check which one is conjugated.",
+          "solution": "The multiplier is \\(i\\overline i=i(-i)=1\\). The original order of \\(u,v\\) has not changed, so the result remains \\(2+i\\).",
+          "review": [
+            {
+              "target": "u07/film-inner/step-5",
+              "label": "Conjugation in the second slot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-norm",
+      "title": "Lengths, orthogonality and eigenvalue bounds",
+      "scene": {
+        "alt": "Lengths, orthogonality and eigenvalue bounds.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\|v\\|=\\sqrt{\\langle v,v\\rangle}",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\|av\\|^2\\phantom{=a\\bar a\\|v\\|^2,\\quad \\|av\\|=|a|\\|v\\|}",
+            "size": 43
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\|av\\|^2=a\\bar a\\|v\\|^2\\phantom{,\\quad \\|av\\|=|a|\\|v\\|}",
+            "size": 43
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\|av\\|^2=a\\bar a\\|v\\|^2,\\quad \\|av\\|=|a|\\|v\\|",
+            "size": 43
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Tv\\|\\phantom{\\le\\tfrac12\\|v\\|,\\qquad Tv=\\lambda v,\\quad v\\ne0}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Tv\\|\\le\\tfrac12\\|v\\|\\phantom{,\\qquad Tv=\\lambda v,\\quad v\\ne0}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Tv\\|\\le\\tfrac12\\|v\\|,\\qquad Tv\\phantom{=\\lambda v,\\quad v\\ne0}",
+            "size": 46
+          },
+          "eq-3-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Tv\\|\\le\\tfrac12\\|v\\|,\\qquad Tv=\\lambda v,\\quad v\\ne0",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\lambda|\\|v\\|\\phantom{\\le\\tfrac12\\|v\\|\\implies|\\lambda|\\le\\tfrac12}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\lambda|\\|v\\|\\le\\tfrac12\\|v\\|\\phantom{\\implies|\\lambda|\\le\\tfrac12}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\lambda|\\|v\\|\\le\\tfrac12\\|v\\|\\implies|\\lambda|\\phantom{\\le\\tfrac12}",
+            "size": 50
+          },
+          "eq-4-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\lambda|\\|v\\|\\le\\tfrac12\\|v\\|\\implies|\\lambda|\\le\\tfrac12",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\|u+v\\|^2\\phantom{=\\|u\\|^2+\\|v\\|^2+2\\operatorname{Re}\\langle u,v\\rangle}",
+            "size": 43
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\|u+v\\|^2=\\|u\\|^2+\\phantom{\\|v\\|^2+2\\operatorname{Re}\\langle u,v\\rangle}",
+            "size": 43
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2+2\\operatorname{Re}\\langle u,v\\rangle",
+            "size": 43
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u\\perp v\\phantom{\\implies\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "u\\perp v\\implies\\|u+v\\|^2=\\|u\\|^2+\\|v\\|^2",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|1+i|^2=2\\phantom{,\\quad\\langle1,i\\rangle=-i}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|1+i|^2=2,\\quad\\langle1,i\\rangle\\phantom{=-i}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|1+i|^2=2,\\quad\\langle1,i\\rangle=-i",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Lengths, orthogonality and eigenvalue bounds",
+          "say": "The norm of a vector is the nonnegative square root of its inner product with itself. Multiplying by a complex scalar affects both slots. What happens to the norm?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "One scalar comes out unchanged, the other conjugated. Together they give the squared modulus. Take the square root. Length scales by the modulus.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Suppose every vector is shortened to at most half its length by T. An eigenvector is multiplied by lambda. What bound must lambda obey?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-4"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Replace the norm of the image by the modulus of lambda times the original norm. Divide by that positive norm. The modulus is at most one half.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -162
+                ],
+                "eq-3-4": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Now add two vectors. Expanding the squared length gives two squared norms and a pair of cross terms. Conjugate symmetry turns that pair into twice a real part.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3",
+                "eq-3-4",
+                "eq-4-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "For orthogonal vectors the cross terms vanish. This is Pythagoras. Over complex scalars, could the squared lengths add even if the vectors are not orthogonal?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Yes. Take one and i on the complex line. Their inner product is negative i, with real part zero. The length identity alone misses the imaginary part.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-norm",
+      "kind": "problem",
+      "title": "An excluded eigenvalue",
+      "parts": [
+        {
+          "id": "extra-answer-predict-norm",
+          "prompt": "An operator \\(T\\) satisfies \\(\\|Tv\\|\\le 2\\|v\\|\\) for every \\(v\\). Which shift is guaranteed to be injective over \\(\\mathbb C\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(T-2I\\)",
+                "b": "\\(T-(2+i)I\\)",
+                "c": "\\(T+iI\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does the inequality exclude equality at its upper bound?",
+                "c": "Check the magnitude of the scalar that would be an eigenvalue."
+              }
+            }
+          ],
+          "hint": "What would a nonzero vector killed by each shift imply about \\(T\\)?",
+          "solution": "Any eigenvalue has modulus at most \\(2\\), since \\(\\|Tv\\|=|\\lambda|\\|v\\|\\) on its eigenvectors. The modulus of \\(2+i\\) is \\(\\sqrt5>2\\). The other candidates are realized by \\(T=2I\\) and \\(T=-iI\\).",
+          "review": [
+            {
+              "target": "u07/film-norm/step-3",
+              "label": "Lengths, orthogonality and eigenvalue bounds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-residual",
+      "title": "An orthogonal residual along a line",
+      "scene": {
+        "alt": "An orthogonal residual along a line.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              138.27,
+              218.84
+            ],
+            "to": [
+              571.34,
+              218.84
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                580.34,
+                218.84
+              ],
+              [
+                566.49,
+                223.55
+              ],
+              [
+                566.49,
+                214.13
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              230.61,
+              250.0
+            ],
+            "to": [
+              230.61,
+              27.0
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                230.61,
+                18.0
+              ],
+              [
+                235.32,
+                31.85
+              ],
+              [
+                225.9,
+                31.85
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              601.11,
+              218.84
+            ],
+            "text": "x",
+            "size": 23.27,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              217.91,
+              31.85
+            ],
+            "text": "y",
+            "size": 23.27,
+            "anchor": "end"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 3.97,
+            "at": [
+              204.06,
+              245.38
+            ],
+            "to": [
+              423.36,
+              26.08
+            ]
+          },
+          "art-1-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.96,
+            "at": [
+              230.61,
+              218.84
+            ],
+            "to": [
+              445.29,
+              147.27
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              462.61,
+              147.27
+            ],
+            "text": "v",
+            "size": 26.59,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.96,
+            "at": [
+              230.61,
+              218.84
+            ],
+            "to": [
+              302.17,
+              147.27
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              274.47,
+              133.42
+            ],
+            "text": "u",
+            "size": 26.59,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              740.78,
+              89.56
+            ],
+            "text": "v = (3, 1)",
+            "size": 28.81,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              740.78,
+              159.97
+            ],
+            "text": "u = (1, 1)",
+            "size": 28.81,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=(3\\phantom{,1),\\quad u=(1,1),\\quad w=v-cu}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=(3,1)\\phantom{,\\quad u=(1,1),\\quad w=v-cu}",
+            "size": 46
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=(3,1),\\quad u=(1,1),\\quad w=v-cu",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle w,u\\rangle\\phantom{=4-2c=0\\implies c=2}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle w,u\\rangle=4-2c\\phantom{=0\\implies c=2}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle w,u\\rangle=4-2c=0\\phantom{\\implies c=2}",
+            "size": 46
+          },
+          "eq-2-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle w,u\\rangle=4-2c=0\\implies c\\phantom{=2}",
+            "size": 46
+          },
+          "eq-2-5": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle w,u\\rangle=4-2c=0\\implies c=2",
+            "size": 46
+          },
+          "art-3-10": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.96,
+            "at": [
+              230.61,
+              218.84
+            ],
+            "to": [
+              373.73,
+              75.71
+            ]
+          },
+          "art-3-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              346.03,
+              61.86
+            ],
+            "text": "cu",
+            "size": 26.59,
+            "anchor": "middle"
+          },
+          "art-3-12": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 3.97,
+            "at": [
+              373.73,
+              75.71
+            ],
+            "to": [
+              445.29,
+              147.27
+            ]
+          },
+          "art-3-13": {
+            "type": "path",
+            "color": "#0c0c0c",
+            "width": 1.99,
+            "points": [
+              [
+                362.19,
+                87.25
+              ],
+              [
+                373.73,
+                98.8
+              ],
+              [
+                385.27,
+                87.25
+              ]
+            ]
+          },
+          "art-3-14": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              432.6,
+              91.87
+            ],
+            "text": "w",
+            "size": 26.59,
+            "anchor": "middle"
+          },
+          "art-3-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              740.78,
+              84.95
+            ],
+            "text": "cu = (2, 2)",
+            "size": 28.81,
+            "anchor": "middle"
+          },
+          "art-3-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              740.78,
+              158.82
+            ],
+            "text": "w = (1, −1)",
+            "size": 28.81,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v\\phantom{=(2,2)+(1,-1),\\qquad 10=8+2}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=(2,2)+\\phantom{(1,-1),\\qquad 10=8+2}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=(2\\phantom{,2)+(1,-1),\\qquad 10=8+2}",
+            "size": 46
+          },
+          "eq-3-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=(2,2)+(1,-1),\\qquad 10=8+2",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "0=\\langle v-cu,u\\rangle\\phantom{=\\langle v,u\\rangle-c\\|u\\|^2}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "0=\\langle v-cu,u\\rangle=\\langle v,u\\rangle-c\\|u\\|^2",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "c=\\frac{\\langle v,u\\rangle}{\\|u\\|^2}\\phantom{,\\quad v=cu+w,\\quad w\\perp u}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "c=\\frac{\\langle v,u\\rangle}{\\|u\\|^2},\\quad v=cu+w,\\quad w\\perp u",
+            "size": 46
+          },
+          "art-6-15": {
+            "type": "circle",
+            "at": [
+              277.12,
+              172.32
+            ],
+            "r": 5.77,
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-6-16": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              263.27,
+              140.0
+            ],
+            "text": "du",
+            "size": 25.49,
+            "anchor": "middle"
+          },
+          "art-6-17": {
+            "type": "arrow",
+            "color": "#171717",
+            "width": 2.98,
+            "at": [
+              277.12,
+              172.32
+            ],
+            "to": [
+              445.29,
+              147.27
+            ]
+          },
+          "art-6-18": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              743.08,
+              93.02
+            ],
+            "text": "w = v − cu",
+            "size": 27.7,
+            "anchor": "middle"
+          },
+          "art-6-19": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              743.08,
+              159.97
+            ],
+            "text": "v − du",
+            "size": 27.7,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v-du\\phantom{=w+(c-d)u}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v-du=w+\\phantom{(c-d)u}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v-du=w+(c-d)u",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v-du\\|^2\\phantom{=\\|w\\|^2+|c-d|^2\\|u\\|^2}",
+            "size": 45
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v-du\\|^2=\\|w\\|^2+|c-d|^2\\|u\\|^2",
+            "size": 45
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "An orthogonal residual along a line",
+          "say": "Take the vector three, one in the real plane. Subtract a multiple of the diagonal vector one, one. Which multiple makes the remaining vector perpendicular to that diagonal?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 9,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "The remainder is three minus c, one minus c. Its dot product with one, one adds those coordinates. Setting that sum to zero gives c equal to two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-4"
+              ]
+            },
+            {
+              "at": 27,
+              "hide": [
+                "eq-2-4"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "This splits three, one into two, two along the diagonal and one, negative one perpendicular to it. Their squared lengths, eight and two, add to ten.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-10",
+                "art-3-11",
+                "art-3-12",
+                "art-3-13",
+                "art-3-14",
+                "art-3-15",
+                "art-3-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-11",
+                "art-1-12",
+                "art-1-13"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-10"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-5": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The same method works in a complex inner product space. For nonzero u, put the residual in the first slot and expand using linearity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-5",
+                "eq-3-4"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 15,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Divide by the squared norm of u. The order in this numerator matters because the coefficient is allowed to be complex.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Try another multiple, say d times u. Its error is our perpendicular residual plus the vector c minus d times u. Can these two errors cancel?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-15",
+                "art-6-16",
+                "art-6-17",
+                "art-6-18",
+                "art-6-19"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-15",
+                "art-3-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Pythagoras adds their squared lengths. Choosing d equal to c removes the second term, and any other choice gives a strictly larger squared error.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-residual",
+      "kind": "problem",
+      "title": "A complex residual",
+      "parts": [
+        {
+          "id": "extra-answer-predict-residual",
+          "prompt": "Use the standard inner product on \\(\\mathbb C^2\\). For \\(v=(1,i)\\) and \\(u=(i,0)\\), which coefficient \\(c\\) makes \\(v-cu\\) orthogonal to \\(u\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-i\\)",
+                "b": "\\(i\\)",
+                "c": "\\(1\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which argument of the inner product gets conjugated?",
+                "c": "What must the first coordinate of the residual equal?"
+              }
+            }
+          ],
+          "hint": "Only the first coordinate can be changed by this subtraction.",
+          "solution": "\\(\\langle v,u\\rangle=1\\cdot(-i)+i\\cdot0=-i\\) and \\(\\|u\\|^2=1\\). Hence \\(c=-i\\) and the residual is \\((0,i)\\).",
+          "review": [
+            {
+              "target": "u07/film-residual/step-4",
+              "label": "An orthogonal residual along a line"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-schwarz",
+      "title": "Cauchy–Schwarz and equality",
+      "scene": {
+        "alt": "Cauchy–Schwarz and equality.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "|\\langle v,u\\rangle|\\le\\,?",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "v\\phantom{=\\frac{\\langle v,u\\rangle}{\\|u\\|^2}u+w,\\qquad w\\perp u}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "v=\\frac{\\langle v,u\\rangle}{\\|u\\|^2}u+\\phantom{w,\\qquad w\\perp u}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "v=\\frac{\\langle v,u\\rangle}{\\|u\\|^2}u+w\\phantom{,\\qquad w\\perp u}",
+            "size": 50
+          },
+          "eq-2-4": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "v=\\frac{\\langle v,u\\rangle}{\\|u\\|^2}u+w,\\qquad w\\perp u",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2\\phantom{=\\frac{|\\langle v,u\\rangle|^2}{\\|u\\|^2}+\\|w\\|^2}",
+            "size": 35
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2=\\frac{|\\langle v,u\\rangle|^2}{\\|u\\|^2}+\\|w\\|^2",
+            "size": 35
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\langle v,u\\rangle|\\phantom{\\le\\|v\\|\\|u\\|}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\langle v,u\\rangle|\\le\\|v\\|\\|u\\|",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|w\\|^2\\ge0",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\langle v,u\\rangle|=\\|v\\|\\|u\\|\\phantom{\\iff (v,u)\\ \\text{dependent}}",
+            "size": 41
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "|\\langle v,u\\rangle|=\\|v\\|\\|u\\|\\iff (v,u)\\ \\text{dependent}",
+            "size": 41
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=iu\\phantom{\\implies\\langle v,u\\rangle=i\\|u\\|^2}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=iu\\implies\\langle v,u\\rangle=i\\|u\\|^2",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Cauchy–Schwarz and equality",
+          "say": "The inner product of two real vectors measures how much they point together. How large can its absolute value become if their lengths are fixed?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "If u is zero, the inner product vanishes. Otherwise split v into a multiple of u and a perpendicular residual w, just as before.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Use Pythagoras. The squared norm of the first term contains a fourth power in the denominator, canceled in part by the squared length of u.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Dropping the nonnegative last term gives a lower bound for the squared length of v. Multiply by the squared length of u and take square roots.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-4": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "This is the Cauchy Schwarz inequality, valid over real and complex fields. Which step could be strict, and when does equality survive?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-4"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Only the dropped term matters. Equality means w is zero, so v is a multiple of u. Including the zero case, equality holds exactly for dependent pairs.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "In particular, multiplying a nonzero vector by i preserves equality in this bound. But the inner product itself can then be imaginary.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-triangle",
+      "title": "Triangle inequality and the parallelogram identity",
+      "scene": {
+        "alt": "Triangle inequality and the parallelogram identity.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.83,
+            "at": [
+              179.2,
+              189.82
+            ],
+            "to": [
+              340.91,
+              189.82
+            ]
+          },
+          "art-1-2": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              260.06,
+              215.64
+            ],
+            "text": "u",
+            "size": 26.95,
+            "anchor": "middle"
+          },
+          "art-1-3": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.83,
+            "at": [
+              340.91,
+              179.71
+            ],
+            "to": [
+              179.2,
+              179.71
+            ]
+          },
+          "art-1-4": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              260.06,
+              150.51
+            ],
+            "text": "v",
+            "size": 26.95,
+            "anchor": "middle"
+          },
+          "art-5-3": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.83,
+            "at": [
+              340.91,
+              179.71
+            ],
+            "to": [
+              502.62,
+              179.71
+            ]
+          },
+          "art-5-4": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              421.77,
+              150.51
+            ],
+            "text": "v",
+            "size": 26.95,
+            "anchor": "middle"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              732.83,
+              123.56
+            ],
+            "text": "‖u‖ = ‖v‖",
+            "size": 32.34,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\|u+v\\|\\le\\|u\\|+\\|v\\|",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{Re}\\langle u,v\\rangle\\phantom{\\le|\\langle u,v\\rangle|}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{Re}\\langle u,v\\rangle\\le|\\langle u,v\\rangle|",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|u+v\\|^2\\phantom{\\le\\|u\\|^2+2\\|u\\|\\|v\\|+\\|v\\|^2}",
+            "size": 41
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|u+v\\|^2\\le\\|u\\|^2+2\\|u\\|\\|v\\|+\\|v\\|^2",
+            "size": 41
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle u,v\\rangle\\phantom{=\\|u\\|\\|v\\|}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\langle u,v\\rangle=\\|u\\|\\|v\\|",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u=av\\phantom{,\\quad a>0\\quad(u,v\\ne0)}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u=av,\\quad a>0\\quad(u,v\\ne0)",
+            "size": 46
+          },
+          "art-6-1": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 2.9,
+            "at": [
+              253.32,
+              73.03
+            ],
+            "to": [
+              483.53,
+              73.03
+            ]
+          },
+          "art-6-2": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 2.9,
+            "at": [
+              376.85,
+              212.28
+            ],
+            "to": [
+              483.53,
+              73.03
+            ]
+          },
+          "art-6-3": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.83,
+            "at": [
+              146.64,
+              212.28
+            ],
+            "to": [
+              376.85,
+              212.28
+            ]
+          },
+          "art-6-4": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.83,
+            "at": [
+              146.64,
+              212.28
+            ],
+            "to": [
+              253.32,
+              73.03
+            ]
+          },
+          "art-6-5": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              261.74,
+              234.73
+            ],
+            "text": "u",
+            "size": 25.87,
+            "anchor": "middle"
+          },
+          "art-6-6": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              173.03,
+              142.65
+            ],
+            "text": "v",
+            "size": 25.87,
+            "anchor": "middle"
+          },
+          "art-6-7": {
+            "type": "arrow",
+            "color": "#0c0c0c",
+            "width": 3.86,
+            "at": [
+              146.64,
+              212.28
+            ],
+            "to": [
+              483.53,
+              73.03
+            ]
+          },
+          "art-6-8": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 3.86,
+            "at": [
+              253.32,
+              73.03
+            ],
+            "to": [
+              376.85,
+              212.28
+            ]
+          },
+          "art-6-9": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              705.88,
+              88.75
+            ],
+            "text": "u + v",
+            "size": 29.11,
+            "anchor": "middle"
+          },
+          "art-6-10": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              705.88,
+              159.5
+            ],
+            "text": "u − v",
+            "size": 29.11,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\|u\\pm v\\|^2\\phantom{=\\|u\\|^2+\\|v\\|^2\\pm2\\operatorname{Re}\\langle u,v\\rangle}",
+            "size": 43
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\|u\\pm v\\|^2=\\|u\\|^2+\\|v\\|^2\\phantom{\\pm2\\operatorname{Re}\\langle u,v\\rangle}",
+            "size": 43
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "\\|u\\pm v\\|^2=\\|u\\|^2+\\|v\\|^2\\pm2\\operatorname{Re}\\langle u,v\\rangle",
+            "size": 43
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|u+v\\|^2+\\|u-v\\|^2\\phantom{=2(\\|u\\|^2+\\|v\\|^2)}",
+            "size": 39
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|u+v\\|^2+\\|u-v\\|^2=2(\\|u\\|^2+\\|v\\|^2)",
+            "size": 39
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Triangle inequality and the parallelogram identity",
+          "say": "Take two steps of equal length. If the second step reverses the first, their sum vanishes. When can the length of the sum reach the sum of the lengths?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Expand the squared norm. We need to control twice the real part of the inner product. First bound the real part by the modulus.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Next use Cauchy Schwarz. Twice the product of the lengths is exactly the missing middle term of a perfect square.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Taking square roots gives the triangle inequality. For equality, dependent vectors alone are insufficient. The inner product must also be real and nonnegative.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "So when both vectors are nonzero they must point the same way, one a positive real multiple of the other. A zero vector always gives equality.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-3",
+                "art-5-4"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-4"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-3"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Now compare the two diagonals formed by u and v. Changing plus to minus reverses the sign of both cross terms. What happens if we add the squared diagonal lengths?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-1",
+                "art-6-2",
+                "art-6-3",
+                "art-6-4",
+                "art-6-5",
+                "art-6-6",
+                "art-6-7",
+                "art-6-8",
+                "art-6-9",
+                "art-6-10"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-2",
+                "art-5-4",
+                "art-1-5"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-5-3"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "The cross terms cancel. This is the parallelogram identity. It holds for all pairs in an inner product space, even when the two original steps are far from perpendicular.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-list",
+      "title": "Orthogonal coordinates and an incomplete list",
+      "scene": {
+        "alt": "Orthogonal coordinates and an incomplete list.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\|e_1\\|=\\|e_2\\|=1,\\quad e_1\\perp e_2",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "p\\phantom{=\\langle v,e_1\\rangle e_1+\\langle v,e_2\\rangle e_2}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "p=\\langle v,e_1\\rangle e_1+\\langle v,e_2\\rangle e_2",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle p,e_j\\rangle\\phantom{=\\langle v,e_j\\rangle\\qquad(j=1,2)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle p,e_j\\rangle=\\langle v,e_j\\rangle\\qquad(j=1,2)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2\\phantom{=\\|p\\|^2+\\|v-p\\|^2}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2=\\|p\\|^2+\\phantom{\\|v-p\\|^2}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2=\\|p\\|^2+\\|v-p\\|^2",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|p\\|^2\\phantom{=|\\langle v,e_1\\rangle|^2+|\\langle v,e_2\\rangle|^2}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|p\\|^2=|\\langle v,e_1\\rangle|^2+|\\langle v,e_2\\rangle|^2",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v-p\\|^2=0\\phantom{\\iff v=p}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v-p\\|^2=0\\iff v=p",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Orthogonal coordinates and an incomplete list",
+          "say": "Take two perpendicular unit vectors in a three dimensional space. If we know the components of v along these directions, do we necessarily know its length?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "A perpendicular third component could be hidden. To detect it, form the vector p from our measured coefficients. Such pairwise orthogonal unit vectors form an orthonormal list.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Compute the inner product of p with the first vector. Only the first term survives. The same argument recovers our second measured coefficient.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "So the residual v minus p is orthogonal to each listed vector and therefore to p itself. Pythagoras separates the measured part from the missing part.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "The squared length of p is the sum of the squared moduli of the two coefficients. Which condition makes these two terms account for the entire length?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Only a zero residual. In that case the original vector equals the measured part. For any longer orthonormal list, the same cancellation works one coordinate at a time.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "oblique",
+      "title": "Two independent eigenvectors in the plane",
+      "kind": "film",
+      "scene": {
+        "alt": "Two arrows from the origin show the directions u and v. Labels give their coordinates, their images and the dot product used to check the angle.",
+        "start": [
+          "rule",
+          "u",
+          "v",
+          "origin",
+          "u-label",
+          "v-label"
+        ],
+        "items": {
+          "rule": {
+            "type": "math",
+            "at": [
+              480,
+              51
+            ],
+            "text": "A(x,y)=(2x+y,3y)",
+            "size": 40,
+            "color": "ink"
+          },
+          "u": {
+            "type": "arrow",
+            "at": [
+              105,
+              404
+            ],
+            "to": [
+              373,
+              404
+            ],
+            "color": "blue",
+            "width": 6
+          },
+          "v": {
+            "type": "arrow",
+            "at": [
+              105,
+              404
+            ],
+            "to": [
+              373,
+              136
+            ],
+            "color": "green",
+            "width": 6
+          },
+          "origin": {
+            "type": "circle",
+            "at": [
+              105,
+              404
+            ],
+            "r": 7,
+            "color": "ink"
+          },
+          "u-label": {
+            "type": "math",
+            "at": [
+              263,
+              462
+            ],
+            "text": "u=(1,0)",
+            "size": 36,
+            "color": "blue"
+          },
+          "v-label": {
+            "type": "math",
+            "at": [
+              190,
+              145
+            ],
+            "text": "v=(1,1)",
+            "size": 36,
+            "color": "green"
+          },
+          "au": {
+            "type": "math",
+            "at": [
+              690,
+              151
+            ],
+            "text": "Au=(2,0)=2u",
+            "size": 36,
+            "color": "blue"
+          },
+          "av": {
+            "type": "math",
+            "at": [
+              690,
+              236
+            ],
+            "text": "Av=(3,3)=3v",
+            "size": 36,
+            "color": "green"
+          },
+          "scale": {
+            "type": "math",
+            "at": [
+              690,
+              320
+            ],
+            "text": "A(au+bv)=2au+3bv",
+            "size": 32,
+            "color": "ink"
+          },
+          "dot": {
+            "type": "math",
+            "at": [
+              690,
+              429
+            ],
+            "text": "u\\cdot v=1+0=1",
+            "size": 36,
+            "color": "ink"
+          },
+          "result": {
+            "type": "text",
+            "at": [
+              690,
+              511
+            ],
+            "text": "Oblique eigenbasis",
+            "size": 32,
+            "color": "gold"
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "Independent directions",
+          "say": "In this unit we will check two different properties of a basis. Can it make the matrix of a map diagonal? Do its vectors meet at right angles? Start with the two arrows in the real plane. Their different directions make them independent."
+        },
+        {
+          "id": "action",
+          "label": "Testing each column",
+          "say": "The map doubles the first entry and adds the second, then triples the original second entry for the other coordinate. The image of u is twice u. For v the first entry is two plus one and the second is three. We get three times v. Each basis vector has an image along its own line.",
+          "events": [
+            {
+              "at": "twice u",
+              "show": [
+                "au"
+              ]
+            },
+            {
+              "at": "three times v",
+              "show": [
+                "av"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "diagonal",
+          "label": "Scaling without mixing coordinates",
+          "say": "On a combination of the two vectors, the first coefficient doubles and the second triples. This is diagonalization. In an eigenbasis each coordinate scales separately. Does this guarantee that the two vectors are perpendicular?",
+          "predict": true,
+          "events": [
+            {
+              "at": "doubles",
+              "show": [
+                "scale"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "angle",
+          "label": "Dot product test",
+          "say": "No. In the usual inner product, multiply matching entries and add. One times one plus zero times one gives one. Perpendicular vectors would have dot product zero. This eigenbasis is oblique.",
+          "events": [
+            {
+              "at": "No",
+              "focus": [
+                "u",
+                "v"
+              ],
+              "answer": true
+            },
+            {
+              "at": "gives one",
+              "show": [
+                "dot"
+              ]
+            },
+            {
+              "at": "oblique",
+              "show": [
+                "result"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "normalize",
+          "label": "The limit of rescaling",
+          "say": "Rescaling either vector by a nonzero number multiplies the dot product by that same number. We can give both vectors unit length, but rescaling cannot turn this nonzero dot product into zero."
+        }
+      ]
+    },
+    {
+      "id": "rescale",
+      "title": "A unit vector along the diagonal",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "rescale",
+          "prompt": "In the usual dot product, let \\(u=(1,0)\\) and \\(w=(1,1)/\\sqrt{2}\\). What is \\(u\\cdot w\\)?",
+          "fields": [
+            {
+              "id": "dot",
+              "label": "Dot product",
+              "type": "number",
+              "key": 0.7071067811865476,
+              "feedback": "Use the first entry of w. The second entry is multiplied by zero."
+            }
+          ],
+          "hint": "Dividing a vector by its length divides its dot product with u by the same length. Enter sqrt(2) for the square root of two.",
+          "review": [
+            {
+              "target": "u07/oblique/angle",
+              "label": "Check the product of matching entries"
+            }
+          ],
+          "solution": "Only the first pair of entries contributes. The dot product is \\(1/\\sqrt{2}\\). Normalizing the diagonal arrow preserves its direction."
+        }
+      ]
+    }
+  ]
+}

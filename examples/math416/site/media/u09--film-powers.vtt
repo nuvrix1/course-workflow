@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.786
+A map on three coordinates moves
+
+00:00:02.786 --> 00:00:05.874
+the second into the first position,
+
+00:00:05.874 --> 00:00:09.656
+zeros the second,
+and doubles the third.
+
+00:00:09.656 --> 00:00:19.808
+Which inputs eventually disappear
+under repeated application?
+
+00:00:19.928 --> 00:00:23.728
+One step kills the first
+coordinate direction.
+
+00:00:23.728 --> 00:00:25.457
+After two steps only
+
+00:00:25.457 --> 00:00:28.788
+four times the last
+coordinate survives.
+
+00:00:28.788 --> 00:00:32.956
+A third step cannot eliminate
+any additional direction.
+
+00:00:35.143 --> 00:00:38.259
+Write K sub j for the kernel after
+
+00:00:38.259 --> 00:00:41.103
+j steps. Begin with the kernel
+
+00:00:41.103 --> 00:00:42.735
+of the identity.
+
+00:00:42.735 --> 00:00:45.257
+Once a vector reaches zero,
+
+00:00:45.257 --> 00:00:48.584
+every further application
+keeps it there.
+
+00:00:50.577 --> 00:00:53.517
+Can a chain of these kernels pause
+
+00:00:53.517 --> 00:00:57.523
+for one step and then
+grow again? To decide
+
+00:00:57.523 --> 00:01:00.142
+membership at the next stage,
+
+00:01:00.142 --> 00:01:09.963
+apply the map once and
+test the current kernel.
+
+00:01:10.083 --> 00:01:12.475
+If two consecutive kernels are
+
+00:01:12.475 --> 00:01:15.709
+equal, the membership tests using them
+
+00:01:15.709 --> 00:01:18.651
+give the same answer. Thus their
+
+00:01:18.651 --> 00:01:20.898
+successors agree as well.
+
+00:01:20.898 --> 00:01:23.708
+The first equality persists forever.
+
+00:01:25.798 --> 00:01:30.438
+Every strict inclusion raises
+dimension by at least one.
+
+00:01:30.438 --> 00:01:33.800
+In dimension n, starting from zero,
+
+00:01:33.800 --> 00:01:37.109
+at most n strict
+increases are possible.
+
+00:01:39.248 --> 00:01:41.349
+Return to the example.
+
+00:01:41.349 --> 00:01:43.078
+The stable kernel is
+
+00:01:43.078 --> 00:01:45.667
+the horizontal coordinate plane.
+
+00:01:45.667 --> 00:01:48.509
+The range of the second power is
+
+00:01:48.509 --> 00:01:52.416
+the third axis.
+They meet only at zero.
+
+00:01:54.359 --> 00:01:57.867
+To test such
+an intersection in general,
+
+00:01:57.867 --> 00:02:02.389
+express its member as
+an output of the power and ask
+
+00:02:02.389 --> 00:02:07.400
+whether the same power kills
+that output. Watch the exponent
+
+00:02:07.400 --> 00:02:08.600
+double.
+

@@ -1,0 +1,4831 @@
+{
+  "title": "Change of basis and eigenvalues",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-transition",
+      "title": "The identity map between two bases",
+      "scene": {
+        "alt": "The identity map between two bases.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              123.28,
+              216.2
+            ],
+            "to": [
+              537.21,
+              216.2
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                546.2,
+                216.2
+              ],
+              [
+                532.37,
+                220.91
+              ],
+              [
+                532.37,
+                211.5
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.59,
+            "at": [
+              270.79,
+              243.86
+            ],
+            "to": [
+              270.79,
+              26.99
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                270.79,
+                18.0
+              ],
+              [
+                275.49,
+                31.83
+              ],
+              [
+                266.08,
+                31.83
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              566.94,
+              216.2
+            ],
+            "text": "x",
+            "size": 23.23,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              258.11,
+              31.83
+            ],
+            "text": "y",
+            "size": 23.23,
+            "anchor": "end"
+          },
+          "art-1-7": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.96,
+            "at": [
+              270.79,
+              216.2
+            ],
+            "to": [
+              402.15,
+              110.19
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              739.79,
+              124.02
+            ],
+            "text": "Same vector",
+            "size": 29.87,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I v=v\\phantom{,\\qquad \\mathcal M(I,B,S)=\\,?}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I v=v,\\qquad \\mathcal M(I,B,S)=\\,?",
+            "size": 46
+          },
+          "art-2-7": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.96,
+            "at": [
+              270.79,
+              216.2
+            ],
+            "to": [
+              404.46,
+              82.53
+            ]
+          },
+          "art-2-8": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.96,
+            "at": [
+              270.79,
+              216.2
+            ],
+            "to": [
+              270.79,
+              82.53
+            ]
+          },
+          "art-2-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              430.96,
+              79.07
+            ],
+            "text": "b₁",
+            "size": 27.66,
+            "anchor": "middle"
+          },
+          "art-2-10": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              241.98,
+              74.47
+            ],
+            "text": "b₂",
+            "size": 27.66,
+            "anchor": "middle"
+          },
+          "art-2-11": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              732.88,
+              82.53
+            ],
+            "text": "b₁ = (1, 1)",
+            "size": 28.76,
+            "anchor": "middle"
+          },
+          "art-2-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              732.88,
+              152.82
+            ],
+            "text": "b₂ = (0, 1)",
+            "size": 28.76,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "B=(b_1,b_2)\\phantom{=\\left(\\binom11,\\binom01\\right)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "B=(b_1,b_2)=\\left(\\binom11,\\binom01\\right)",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "[b_1]_B=\\binom10,\\quad [I b_1]_S=\\,?",
+            "size": 46
+          },
+          "art-4-13": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 1.98,
+            "at": [
+              404.46,
+              82.53
+            ],
+            "to": [
+              404.46,
+              216.2
+            ]
+          },
+          "art-4-14": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 1.98,
+            "at": [
+              284.61,
+              82.53
+            ],
+            "to": [
+              404.46,
+              82.53
+            ]
+          },
+          "art-4-15": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              252.35,
+              238.1
+            ],
+            "text": "0",
+            "size": 18.81,
+            "anchor": "middle"
+          },
+          "art-4-16": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              404.46,
+              236.95
+            ],
+            "text": "1",
+            "size": 22.13,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P=\\mathcal M(I,B,S)\\phantom{=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P=\\mathcal M(I,B,S)=\\begin{pmatrix}1&0\\\\1&1\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P[v]_B=P\\binom ab=\\binom{a}{a+b}=[v]_S",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "[v]_B=\\binom{x}{y-x}=\\begin{pmatrix}1&0\\\\-1&1\\end{pmatrix}\\binom xy",
+            "size": 32
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\mathcal M(I,S,B)\\,P\\phantom{=I_2}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\mathcal M(I,S,B)\\,P=I_2",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The identity map between two bases",
+          "say": "Today we'll change the basis and keep the same linear map. We'll look for directions the map preserves and see when we can make its matrix triangular. The identity sends every vector to itself. Can its matrix have a nonzero entry below the diagonal if we change just the input basis?",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 34,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Keep standard coordinates for the output. For the input use the diagonal vector one, one, followed by the vertical vector zero, one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-7",
+                "art-2-8",
+                "art-2-9",
+                "art-2-10",
+                "art-2-11",
+                "art-2-12"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-7"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Feed in the first basis vector. Its new coordinates are one, zero. What should appear in the first column, where we must report standard coordinates?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "We need one, one. Repeat with the vertical vector. The columns of the transition matrix P are the two input basis vectors written in standard coordinates.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-13",
+                "art-4-14",
+                "art-4-15",
+                "art-4-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Read the input basis first and the output basis second. A copies of the diagonal and b copies of the vertical produce a, a plus b.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Reverse the trip. From x equals a and y equals a plus b, we recover a equals x and b equals y minus x.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "A round trip restores every coordinate column. That gives an inverse even before computing any entries. Switching the basis labels reverses the conversion.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ],
+          "speed": 0.68
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-transition",
+      "kind": "problem",
+      "title": "Direction of a coordinate change",
+      "parts": [
+        {
+          "id": "extra-answer-predict-transition",
+          "prompt": "Let \\(S\\) be standard and \\(C=((1,2),(1,3))\\) in \\(\\mathbb R^2\\). Which column is \\([(3,8)]_C\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((3,8)^{\\mathsf T}\\)",
+                "b": "\\((1,2)^{\\mathsf T}\\)",
+                "c": "\\((11,30)^{\\mathsf T}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Do these coefficients reconstruct the given vector using the two new basis vectors?",
+                "c": "The matrix with columns from \\(C\\) expects which coordinates as input?"
+              }
+            }
+          ],
+          "hint": "Start with \\(a(1,2)+b(1,3)=(3,8)\\).",
+          "solution": "The equations are \\(a+b=3\\) and \\(2a+3b=8\\). Subtracting twice the first gives \\(b=2\\), hence \\(a=1\\). The matrix whose columns are \\((1,2)\\) and \\((1,3)\\) takes these coordinates back to \\((3,8)\\).",
+          "review": [
+            {
+              "target": "u06/film-transition/step-5",
+              "label": "The identity map between two bases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-similarity",
+      "title": "Similarity for the coordinate swap",
+      "scene": {
+        "alt": "Similarity for the coordinate swap.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x\\phantom{,y)=(y,x),\\quad A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y)=(y,x),\\quad A=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "b_1=(1\\phantom{,1),\\quad b_2=(0,1)}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "b_1=(1,1),\\quad b_2=(0,1)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tb_1=b_1\\phantom{,\\qquad Tb_2=b_1-b_2}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tb_1=b_1,\\qquad Tb_2\\phantom{=b_1-b_2}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tb_1=b_1,\\qquad Tb_2=b_1-b_2",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=\\mathcal M(T,B,B)\\phantom{=\\begin{pmatrix}1&1\\\\0&-1\\end{pmatrix}}",
+            "size": 32
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=\\mathcal M(T,B,B)=\\begin{pmatrix}1&1\\\\0&-1\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[v]_B\\phantom{\\xrightarrow{P}[v]_S\\xrightarrow{A}[Tv]_S}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[v]_B\\xrightarrow{P}[v]_S\\phantom{\\xrightarrow{A}[Tv]_S}",
+            "size": 50
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[v]_B\\xrightarrow{P}[v]_S\\xrightarrow{A}[Tv]_S",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "[Tv]_B=P^{-1}AP[v]_B",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=P^{-1}AP\\phantom{\\iff PD=AP}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=P^{-1}AP\\iff PD=AP",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Similarity for the coordinate swap",
+          "say": "Swap the two coordinates of a vector. In the standard basis this exchanges the basis vectors, so both diagonal entries of the matrix are zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Use the diagonal vector and the vertical vector again. Swapping leaves the first vector fixed. Predict the first column when both input and output use this basis.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "One copy of the first vector, zero of the second. The vertical vector turns horizontal. That takes one copy of the first minus one of the second.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "The new matrix D has a one and a negative one on its diagonal. Same operator, different entries. Can we reproduce this matrix using the old one?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Start with a column in basis B. The transition matrix P converts it to standard coordinates. Only now can the standard matrix A act on it.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "To finish in basis B, convert the output with P inverse. Reading the product from right to left gives D equals P inverse times A times P.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Matrices related this way are similar. For a check without an inverse, multiply on the left by P. Column j on either side reports the same image in standard coordinates.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -324
+                ],
+                "eq-6-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-similarity",
+      "kind": "problem",
+      "title": "Composing the coordinate conversions",
+      "parts": [
+        {
+          "id": "extra-answer-predict-similarity",
+          "prompt": "Let \\(S\\) be the standard basis and \\(B\\) another basis of \\(\\mathbb R^n\\). With \\(P=\\mathcal M(I,B,S)\\) and \\(D=\\mathcal M(T,B,B)\\), which product always takes \\([v]_S\\) to \\([Tv]_S\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(P^{-1}DP\\)",
+                "b": "\\(DP^{-1}\\)",
+                "c": "\\(PDP^{-1}\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "What input does the rightmost \\(P\\) expect?",
+                "b": "Which basis describes the output after applying \\(D\\)?"
+              }
+            }
+          ],
+          "hint": "Follow \\([v]_S\\) through each factor from right to left.",
+          "solution": "First \\(P^{-1}\\) converts from \\(S\\) to \\(B\\). Apply \\(D\\), then \\(P\\) converts the output from \\(B\\) to \\(S\\). Thus \\([Tv]_S=PDP^{-1}[v]_S\\).",
+          "review": [
+            {
+              "target": "u06/film-similarity/step-5",
+              "label": "Similarity for the coordinate swap"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-invariant",
+      "title": "Invariant subspaces and eigenvectors",
+      "scene": {
+        "alt": "Invariant subspaces and eigenvectors.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              123.13,
+              136.22
+            ],
+            "to": [
+              535.25,
+              136.22
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                544.13,
+                136.22
+              ],
+              [
+                530.47,
+                140.86
+              ],
+              [
+                530.47,
+                131.57
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              333.63,
+              250.0
+            ],
+            "to": [
+              333.63,
+              31.31
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                333.63,
+                22.43
+              ],
+              [
+                338.27,
+                36.09
+              ],
+              [
+                328.99,
+                36.09
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              562.33,
+              136.22
+            ],
+            "text": "x",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              317.7,
+              31.53
+            ],
+            "text": "y",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 4.89,
+            "at": [
+              225.53,
+              28.12
+            ],
+            "to": [
+              441.72,
+              244.31
+            ]
+          },
+          "art-1-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.89,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              420.1,
+              222.69
+            ]
+          },
+          "art-1-9": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.89,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              247.15,
+              49.74
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              737.56,
+              90.7
+            ],
+            "text": "v = (1, −1)",
+            "size": 28.4,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              737.56,
+              163.52
+            ],
+            "text": "Tv = (−1, 1)",
+            "size": 28.4,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "T(1,-1)\\phantom{=(-1,1)}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "T(1,-1)=(-1,1)",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T\\big(\\operatorname{span}\\{(1,-1)\\}\\big)\\phantom{\\subseteq\\operatorname{span}\\{(1,-1)\\}}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T\\big(\\operatorname{span}\\{(1,-1)\\}\\big)\\subseteq\\operatorname{span}\\{(1,-1)\\}",
+            "size": 46
+          },
+          "art-3-8": {
+            "type": "arrow",
+            "color": "#171717",
+            "width": 2.94,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              420.1,
+              222.69
+            ]
+          },
+          "art-3-9": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              759.18,
+              135.08
+            ],
+            "text": "Image in U",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u\\in U\\phantom{\\implies Tu\\in U}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "u\\in U\\implies Tu\\in U",
+            "size": 46
+          },
+          "art-4-10": {
+            "type": "circle",
+            "at": [
+              333.63,
+              136.22
+            ],
+            "r": 7.96,
+            "color": "none",
+            "fill": "#a00000"
+          },
+          "art-4-11": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              356.38,
+              113.46
+            ],
+            "text": "0",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(\\operatorname{null}T)=\\{0\\}",
+            "size": 46
+          },
+          "art-5-8": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.89,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              420.1,
+              222.69
+            ]
+          },
+          "art-5-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              743.25,
+              131.66
+            ],
+            "text": "span {v}",
+            "size": 29.49,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v\\ne0\\phantom{,\\qquad Tv=\\lambda v}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v\\ne0,\\qquad Tv\\phantom{=\\lambda v}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v\\ne0,\\qquad Tv=\\lambda v",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Tv=0v\\phantom{\\quad\\text{or}\\quad T0=\\lambda 0\\,?}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "Tv=0v\\quad\\text{or}\\quad T0=\\lambda 0\\,?",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{null}(T-\\lambda I)\\phantom{\\ne\\{0\\}}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\operatorname{null}(T-\\lambda I)\\ne\\{0\\}",
+            "size": 46
+          },
+          "art-8-9": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.89,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              247.15,
+              49.74
+            ]
+          },
+          "art-8-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              737.56,
+              90.7
+            ],
+            "text": "v = (1, −1)",
+            "size": 28.4,
+            "anchor": "middle"
+          },
+          "art-8-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              737.56,
+              163.52
+            ],
+            "text": "Tv = (−1, 1)",
+            "size": 28.4,
+            "anchor": "middle"
+          },
+          "art-8-12": {
+            "type": "line",
+            "color": "#c5d3dc",
+            "width": 4.89,
+            "at": [
+              225.53,
+              244.31
+            ],
+            "to": [
+              441.72,
+              28.12
+            ]
+          },
+          "art-8-13": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 4.89,
+            "at": [
+              333.63,
+              136.22
+            ],
+            "to": [
+              420.1,
+              49.74
+            ]
+          },
+          "art-8-14": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              735.29,
+              223.83
+            ],
+            "text": "Tw = w = (1, 1)",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(1,\\pm1)\\phantom{=\\pm(1,\\pm1)}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(1,\\pm1)=\\pm(1,\\pm1)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Invariant subspaces and eigenvectors",
+          "say": "After a swap, the diagonal line stays in place. What about the other diagonal? Its vector one, negative one becomes negative one, one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 19,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "The vector moved, but its image remains on the line. Every multiple also stays there, by linearity. We call this line invariant under T.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "In general a subspace U is invariant when every image of a vector in U also belongs to U. May the entire subspace collapse to zero?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-8",
+                "art-3-9"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-10",
+                "art-1-11"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8",
+                "art-1-9"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Yes. Zero belongs to every subspace. The null space itself is invariant under an operator, even if every nonzero vector in it moves.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-10",
+                "art-4-11"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Now take a line generated by a nonzero vector v. Its image stays on the line exactly when T sends v to some scalar multiple of v.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-8",
+                "art-5-9"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-9",
+                "art-4-11"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-8",
+                "art-4-10"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "That scalar is an eigenvalue and v is an eigenvector. The scalar may be zero. Why must the vector be nonzero?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 11,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Every scalar works on the zero vector. For a real test, subtract lambda times the identity and look for a nonzero vector in the null space.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "In finite dimensions this shifted operator fails to be invertible exactly then. For the swap, test both diagonals to find eigenvalues one and negative one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-9",
+                "art-8-10",
+                "art-8-11",
+                "art-8-12",
+                "art-8-13",
+                "art-8-14"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-9"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-invariant",
+      "kind": "problem",
+      "title": "An invariant line for a projection",
+      "parts": [
+        {
+          "id": "extra-answer-predict-invariant",
+          "prompt": "For \\(T(x,y)=(x,0)\\) on \\(\\mathbb R^2\\), which line is invariant even though no nonzero vector on it is fixed?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\operatorname{span}\\{(0,1)\\}\\)",
+                "b": "\\(\\operatorname{span}\\{(1,1)\\}\\)",
+                "c": "\\(\\operatorname{span}\\{(1,0)\\}\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Can the horizontal image be a multiple of the diagonal generator?",
+                "c": "How does the projection act on every horizontal vector?"
+              }
+            }
+          ],
+          "hint": "Compare the image of each generator with all its scalar multiples.",
+          "solution": "The vertical axis maps to zero, a member of the vertical axis. Its nonzero vectors have eigenvalue zero. The horizontal axis is fixed pointwise, and \\((1,1)\\) leaves its line.",
+          "review": [
+            {
+              "target": "u06/film-invariant/step-3",
+              "label": "Invariant subspaces and eigenvectors"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-rotation",
+      "title": "A quarter turn over two fields",
+      "scene": {
+        "alt": "A quarter turn over two fields.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              120.01,
+              136.22
+            ],
+            "to": [
+              472.97,
+              136.22
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                481.84,
+                136.22
+              ],
+              [
+                468.19,
+                140.86
+              ],
+              [
+                468.19,
+                131.57
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 1.57,
+            "at": [
+              300.93,
+              250.0
+            ],
+            "to": [
+              300.93,
+              31.31
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                300.93,
+                22.43
+              ],
+              [
+                305.57,
+                36.09
+              ],
+              [
+                296.28,
+                36.09
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              500.05,
+              136.22
+            ],
+            "text": "x",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              285.0,
+              31.53
+            ],
+            "text": "y",
+            "size": 22.94,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.89,
+            "at": [
+              300.93,
+              136.22
+            ],
+            "to": [
+              391.95,
+              136.22
+            ]
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#c5d3dc",
+            "width": 3.91,
+            "points": [
+              [
+                391.95,
+                136.22
+              ],
+              [
+                391.93,
+                134.43
+              ],
+              [
+                391.89,
+                132.64
+              ],
+              [
+                391.79,
+                130.86
+              ],
+              [
+                391.67,
+                129.07
+              ],
+              [
+                391.51,
+                127.29
+              ],
+              [
+                391.33,
+                125.52
+              ],
+              [
+                391.1,
+                123.74
+              ],
+              [
+                390.84,
+                121.98
+              ],
+              [
+                390.53,
+                120.22
+              ],
+              [
+                390.2,
+                118.45
+              ],
+              [
+                389.84,
+                116.71
+              ],
+              [
+                389.44,
+                114.96
+              ],
+              [
+                389.01,
+                113.23
+              ],
+              [
+                388.54,
+                111.5
+              ],
+              [
+                388.04,
+                109.79
+              ],
+              [
+                387.49,
+                108.09
+              ],
+              [
+                386.92,
+                106.39
+              ],
+              [
+                386.33,
+                104.71
+              ],
+              [
+                385.7,
+                103.04
+              ],
+              [
+                385.02,
+                101.39
+              ],
+              [
+                384.33,
+                99.74
+              ],
+              [
+                383.59,
+                98.11
+              ],
+              [
+                382.83,
+                96.49
+              ],
+              [
+                382.03,
+                94.89
+              ],
+              [
+                381.2,
+                93.31
+              ],
+              [
+                380.35,
+                91.74
+              ],
+              [
+                379.46,
+                90.19
+              ],
+              [
+                378.54,
+                88.65
+              ],
+              [
+                377.59,
+                87.14
+              ],
+              [
+                376.62,
+                85.64
+              ],
+              [
+                375.6,
+                84.17
+              ],
+              [
+                374.57,
+                82.71
+              ],
+              [
+                373.51,
+                81.28
+              ],
+              [
+                372.42,
+                79.86
+              ],
+              [
+                371.29,
+                78.47
+              ],
+              [
+                370.14,
+                77.09
+              ],
+              [
+                368.97,
+                75.75
+              ],
+              [
+                367.77,
+                74.43
+              ],
+              [
+                366.55,
+                73.12
+              ],
+              [
+                365.29,
+                71.85
+              ],
+              [
+                364.02,
+                70.6
+              ],
+              [
+                362.71,
+                69.37
+              ],
+              [
+                361.39,
+                68.17
+              ],
+              [
+                360.05,
+                67.0
+              ],
+              [
+                358.67,
+                65.85
+              ],
+              [
+                357.28,
+                64.72
+              ],
+              [
+                355.86,
+                63.63
+              ],
+              [
+                354.43,
+                62.57
+              ],
+              [
+                352.97,
+                61.54
+              ],
+              [
+                351.5,
+                60.53
+              ],
+              [
+                350.0,
+                59.55
+              ],
+              [
+                348.49,
+                58.6
+              ],
+              [
+                346.95,
+                57.68
+              ],
+              [
+                345.4,
+                56.79
+              ],
+              [
+                343.83,
+                55.94
+              ],
+              [
+                342.25,
+                55.11
+              ],
+              [
+                340.65,
+                54.31
+              ],
+              [
+                339.03,
+                53.55
+              ],
+              [
+                337.41,
+                52.81
+              ],
+              [
+                335.76,
+                52.12
+              ],
+              [
+                334.11,
+                51.45
+              ],
+              [
+                332.43,
+                50.81
+              ],
+              [
+                330.75,
+                50.22
+              ],
+              [
+                329.05,
+                49.65
+              ],
+              [
+                327.35,
+                49.1
+              ],
+              [
+                325.64,
+                48.6
+              ],
+              [
+                323.91,
+                48.14
+              ],
+              [
+                322.18,
+                47.7
+              ],
+              [
+                320.43,
+                47.3
+              ],
+              [
+                318.69,
+                46.94
+              ],
+              [
+                316.92,
+                46.61
+              ],
+              [
+                315.16,
+                46.3
+              ],
+              [
+                313.4,
+                46.04
+              ],
+              [
+                311.62,
+                45.81
+              ],
+              [
+                309.85,
+                45.63
+              ],
+              [
+                308.07,
+                45.47
+              ],
+              [
+                306.29,
+                45.35
+              ],
+              [
+                304.5,
+                45.26
+              ],
+              [
+                302.71,
+                45.21
+              ],
+              [
+                300.93,
+                45.19
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.89,
+            "at": [
+              300.93,
+              136.22
+            ],
+            "to": [
+              300.93,
+              45.19
+            ]
+          },
+          "art-2-8": {
+            "type": "path",
+            "color": "#c5d3dc",
+            "width": 3.91,
+            "points": [
+              [
+                391.95,
+                136.22
+              ],
+              [
+                391.89,
+                132.64
+              ],
+              [
+                391.67,
+                129.07
+              ],
+              [
+                391.33,
+                125.52
+              ],
+              [
+                390.84,
+                121.98
+              ],
+              [
+                390.2,
+                118.45
+              ],
+              [
+                389.44,
+                114.96
+              ],
+              [
+                388.54,
+                111.5
+              ],
+              [
+                387.49,
+                108.09
+              ],
+              [
+                386.33,
+                104.71
+              ],
+              [
+                385.02,
+                101.39
+              ],
+              [
+                383.59,
+                98.11
+              ],
+              [
+                382.03,
+                94.89
+              ],
+              [
+                380.35,
+                91.74
+              ],
+              [
+                378.54,
+                88.65
+              ],
+              [
+                376.62,
+                85.64
+              ],
+              [
+                374.57,
+                82.71
+              ],
+              [
+                372.42,
+                79.86
+              ],
+              [
+                370.14,
+                77.09
+              ],
+              [
+                367.77,
+                74.43
+              ],
+              [
+                365.29,
+                71.85
+              ],
+              [
+                362.71,
+                69.37
+              ],
+              [
+                360.05,
+                67.0
+              ],
+              [
+                357.28,
+                64.72
+              ],
+              [
+                354.43,
+                62.57
+              ],
+              [
+                351.5,
+                60.53
+              ],
+              [
+                348.49,
+                58.6
+              ],
+              [
+                345.4,
+                56.79
+              ],
+              [
+                342.25,
+                55.11
+              ],
+              [
+                339.03,
+                53.55
+              ],
+              [
+                335.76,
+                52.12
+              ],
+              [
+                332.43,
+                50.81
+              ],
+              [
+                329.05,
+                49.65
+              ],
+              [
+                325.64,
+                48.6
+              ],
+              [
+                322.18,
+                47.7
+              ],
+              [
+                318.69,
+                46.94
+              ],
+              [
+                315.16,
+                46.3
+              ],
+              [
+                311.62,
+                45.81
+              ],
+              [
+                308.07,
+                45.47
+              ],
+              [
+                304.5,
+                45.26
+              ],
+              [
+                300.93,
+                45.19
+              ],
+              [
+                297.35,
+                45.26
+              ],
+              [
+                293.78,
+                45.47
+              ],
+              [
+                290.23,
+                45.81
+              ],
+              [
+                286.69,
+                46.3
+              ],
+              [
+                283.16,
+                46.94
+              ],
+              [
+                279.67,
+                47.7
+              ],
+              [
+                276.21,
+                48.6
+              ],
+              [
+                272.8,
+                49.65
+              ],
+              [
+                269.42,
+                50.81
+              ],
+              [
+                266.1,
+                52.12
+              ],
+              [
+                262.82,
+                53.55
+              ],
+              [
+                259.6,
+                55.11
+              ],
+              [
+                256.45,
+                56.79
+              ],
+              [
+                253.36,
+                58.6
+              ],
+              [
+                250.35,
+                60.53
+              ],
+              [
+                247.42,
+                62.57
+              ],
+              [
+                244.57,
+                64.72
+              ],
+              [
+                241.8,
+                67.0
+              ],
+              [
+                239.14,
+                69.37
+              ],
+              [
+                236.56,
+                71.85
+              ],
+              [
+                234.08,
+                74.43
+              ],
+              [
+                231.71,
+                77.09
+              ],
+              [
+                229.44,
+                79.86
+              ],
+              [
+                227.28,
+                82.71
+              ],
+              [
+                225.24,
+                85.64
+              ],
+              [
+                223.31,
+                88.65
+              ],
+              [
+                221.5,
+                91.74
+              ],
+              [
+                219.82,
+                94.89
+              ],
+              [
+                218.26,
+                98.11
+              ],
+              [
+                216.83,
+                101.39
+              ],
+              [
+                215.52,
+                104.71
+              ],
+              [
+                214.36,
+                108.09
+              ],
+              [
+                213.31,
+                111.5
+              ],
+              [
+                212.41,
+                114.96
+              ],
+              [
+                211.65,
+                118.45
+              ],
+              [
+                211.01,
+                121.98
+              ],
+              [
+                210.52,
+                125.52
+              ],
+              [
+                210.18,
+                129.07
+              ],
+              [
+                209.97,
+                132.64
+              ],
+              [
+                209.9,
+                136.22
+              ]
+            ]
+          },
+          "art-2-9": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 3.91,
+            "at": [
+              300.93,
+              136.22
+            ],
+            "to": [
+              300.93,
+              45.19
+            ]
+          },
+          "art-2-10": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 4.89,
+            "at": [
+              300.93,
+              136.22
+            ],
+            "to": [
+              209.9,
+              136.22
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              404.47,
+              157.83
+            ],
+            "text": "v",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              386.26,
+              44.05
+            ],
+            "text": "Rv",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "art-2-13": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              184.87,
+              164.66
+            ],
+            "text": "R²v",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              703.72,
+              71.36
+            ],
+            "text": "Real plane",
+            "size": 26.22,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              703.72,
+              131.66
+            ],
+            "text": "R(x, y) = (−y, x)",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R(x,y)\\phantom{=(-y,x)}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R(x,y)=(-y,x)",
+            "size": 46
+          },
+          "art-2-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              703.72,
+              190.83
+            ],
+            "text": "R²(x, y) = (−x, −y)",
+            "size": 27.31,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R^2(x,y)\\phantom{=(-x,-y)}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R^2(x,y)=(-x,-y)",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R^2v\\phantom{=\\lambda^2 v=-v,\\qquad v\\ne0}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R^2v=\\lambda^2 v\\phantom{=-v,\\qquad v\\ne0}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R^2v=\\lambda^2 v=-v,\\qquad v\\ne0",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\lambda^2=-1\\ \\phantom{\\Longrightarrow\\ \\lambda=\\pm i\\ \\text{over }\\mathbb C}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\lambda^2=-1\\ \\Longrightarrow\\ \\lambda=\\pm i\\ \\text{over }\\mathbb C",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R(1,-i)\\phantom{=(i,1)=i(1,-i)}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R(1,-i)=(i,1)\\phantom{=i(1,-i)}",
+            "size": 46
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R(1,-i)=(i,1)=i(1,-i)",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R(1,i)=(-i,1)\\phantom{=-i(1,i)}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R(1,i)=(-i,1)=-i(1,i)",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T^2=I\\phantom{\\implies\\lambda^2=1}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T^2=I\\implies\\lambda^2=1",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "A quarter turn over two fields",
+          "say": "A quarter turn takes x, y to negative y, x. In the real plane, do any lines through the origin survive this turn?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 7,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Apply it twice. We have a half turn, so the square of the operator is negative identity. This avoids solving two simultaneous equations.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "trace": [
+                "art-2-8"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-2-9",
+                "art-2-10",
+                "art-2-13",
+                "art-2-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8",
+                "art-1-9"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "If a nonzero vector v has eigenvalue lambda, applying the operator twice gives lambda squared times v. Compare that with negative v.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Thus lambda squared equals negative one, impossible over the reals. Now allow complex coordinates and complex scalars. Are both roots actually eigenvalues?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Test one, negative i. Its image is i, one. That is i times the original vector because i times negative i is one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Changing the sign gives an eigenvector for negative i as well. The formula stayed the same, while the allowed vectors and scalars changed.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "In general a polynomial identity for an operator gives a necessary equation for every eigenvalue. Individual roots still need checking. The identity operator also squares to the identity.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-rotation",
+      "kind": "problem",
+      "title": "Candidates from a polynomial identity",
+      "parts": [
+        {
+          "id": "extra-answer-predict-rotation",
+          "prompt": "On a nonzero complex space \\(T^2=3T\\). Which set of distinct eigenvalues is possible?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(\\{3,-3\\}\\)",
+                "b": "\\(\\{3\\}\\)",
+                "c": "\\(\\{0,1\\}\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Test the negative candidate in \\(\\lambda^2=3\\lambda\\).",
+                "c": "What would the left and right sides do to a fixed nonzero vector?"
+              }
+            }
+          ],
+          "hint": "Apply both sides to an eigenvector. Then try scalar operators.",
+          "solution": "\\(Tv=\\lambda v\\) and \\(v\\ne0\\) give \\(\\lambda(\\lambda-3)=0\\). Only \\(0\\) and \\(3\\) are candidates. Taking \\(T=3I\\) realizes the set \\(\\{3\\}\\) alone.",
+          "review": [
+            {
+              "target": "u06/film-rotation/step-7",
+              "label": "A quarter turn over two fields"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-existence",
+      "title": "Eigenvalue existence by polynomial factorization",
+      "scene": {
+        "alt": "Eigenvalue existence by polynomial factorization.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "u,\\ Tu,\\ T^2u,\\ldots,T^nu",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "0\\phantom{=a_0u+a_1Tu+\\cdots+a_nT^nu}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "0=a_0u+a_1Tu+\\cdots+a_nT^nu",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(T)u=0,\\qquad T^0=I",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(z)\\phantom{=c(z-\\lambda_1)\\cdots(z-\\lambda_m),\\quad c\\ne0}",
+            "size": 47
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "p(z)=c(z-\\lambda_1)\\cdots(z-\\lambda_m),\\quad c\\ne0",
+            "size": 47
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(T-\\lambda_1 I)\\cdots(T-\\lambda_m I)u\\phantom{=0}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(T-\\lambda_1 I)\\cdots(T-\\lambda_m I)u=0",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "w\\ne0,\\quad (T-\\lambda_j I)w=0",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tw=\\lambda_j w",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Eigenvalue existence by polynomial factorization",
+          "say": "Take an operator on a nonzero complex space of finite dimension n. Start with any nonzero vector u and keep applying the operator. When is dependence guaranteed?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "We have n plus one vectors in dimension n. Some linear combination vanishes, with coefficients not all zero. Package the coefficients in a polynomial p.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "The constant term acts by multiplying the identity. Our equation says p of T kills u. Can this nonzero polynomial be constant?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "A nonzero constant times u would survive. So the degree is positive. Over the complex numbers, the fundamental theorem of algebra splits p into linear factors.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Substitute T. Each factor subtracts a scalar multiple of the identity. Their product sends our chosen vector to zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -324
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Follow the factors from right to left. The first one to send the running vector to zero received a nonzero vector w.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "So w is an eigenvector. It may differ from u. Finite dimension gave dependence, and the complex field gave the linear factors that exposed the eigenvalue.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-existence",
+      "kind": "problem",
+      "title": "A factor that kills a vector",
+      "parts": [
+        {
+          "id": "extra-answer-predict-existence",
+          "prompt": "For a complex linear operator \\(T\\) and \\(u\\ne0\\) suppose \\((T-4I)(T+I)u=0\\) but \\((T+I)u\\ne0\\). Which conclusion must follow?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(Tu=-u\\)",
+                "b": "\\(Tu=4u\\)",
+                "c": "\\(T((T+I)u)=4(T+I)u\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Would \\((T+I)u\\) then be nonzero?",
+                "b": "Can you cancel \\(T+I\\) without knowing whether it is injective?"
+              }
+            }
+          ],
+          "hint": "Name the vector that enters the left factor.",
+          "solution": "Set \\(w=(T+I)u\\ne0\\). Since \\((T-4I)w=0\\), \\(Tw=4w\\). The original \\(u\\) may have components for both eigenvalues, as with \\(T=\\operatorname{diag}(4,-1)\\) and \\(u=(1,1)\\).",
+          "review": [
+            {
+              "target": "u06/film-existence/step-6",
+              "label": "Eigenvalue existence by polynomial factorization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-triangle",
+      "title": "Upper triangular matrices and invariant spans",
+      "scene": {
+        "alt": "Upper triangular matrices and invariant spans.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "D=\\begin{pmatrix}1&1\\\\0&-1\\end{pmatrix}",
+            "size": 32
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A\\phantom{=\\begin{pmatrix}a&b&c\\\\0&d&e\\\\0&0&f\\end{pmatrix}}",
+            "size": 24
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A=\\begin{pmatrix}a&b&c\\\\0&d&e\\\\0&0&f\\end{pmatrix}",
+            "size": 24
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "Tv_1=av_1\\phantom{,\\qquad Tv_2=bv_1+dv_2}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "Tv_1=av_1,\\qquad Tv_2=bv_1+dv_2",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tv_j\\phantom{\\in\\operatorname{span}(v_1,\\ldots,v_j)}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tv_j\\in\\operatorname{span}(v_1,\\ldots,v_j)",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U_j=\\operatorname{span}(v_1\\phantom{,\\ldots,v_j),\\quad T(U_j)\\subseteq U_j}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U_j=\\operatorname{span}(v_1,\\ldots,v_j),\\quad T(U_j)\\subseteq U_j",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A-\\lambda I\\phantom{,\\qquad a_{jj}-\\lambda\\ne0\\ \\ (\\text{all }j)}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A-\\lambda I,\\qquad a_{jj}-\\lambda\\ne0\\ \\ (\\text{all }j)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a_{jj}-\\lambda=0\\phantom{\\implies\\operatorname{rank}(A-\\lambda I)<n}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a_{jj}-\\lambda=0\\implies\\operatorname{rank}(A-\\lambda I)<n",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=\\begin{pmatrix}1&1\\\\0&-1\\end{pmatrix}\\phantom{,\\quad D\\binom01=\\binom1{-1}}",
+            "size": 32
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "D=\\begin{pmatrix}1&1\\\\0&-1\\end{pmatrix},\\quad D\\binom01=\\binom1{-1}",
+            "size": 32
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Upper triangular matrices and invariant spans",
+          "say": "Return to the swap in our tilted basis. Its matrix has a zero below the diagonal. The first column says the first basis vector stays on its line.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "In three dimensions an upper triangular matrix has three zeros below its diagonal. Which plane must be invariant, regardless of the entries above the diagonal?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "The first two columns have no third component. The images of the first two basis vectors, and hence their entire span, stay in that plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "In any dimension, column j has zeros below the diagonal exactly when the image of basis vector j uses only vectors one through j.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Thus every initial span is invariant. Conversely, invariance of every initial span forces those same zeros, one column at a time.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -162
+                ],
+                "eq-4-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "How do we find the eigenvalues? Subtract lambda along the diagonal. If every diagonal entry remains nonzero, back substitution gives a unique solution for every right side.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-2",
+                "eq-5-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "At the first diagonal zero, say position j, the first j columns fit into just j minus one coordinates. They are dependent.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "So the eigenvalues are exactly the diagonal entries. In the tilted basis the swap has eigenvalues one and negative one. Its vertical basis vector still moves off its line.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-triangle",
+      "kind": "problem",
+      "title": "A repeated diagonal entry",
+      "parts": [
+        {
+          "id": "extra-answer-predict-triangle",
+          "prompt": "For \\(A=\\begin{pmatrix}2&5\\\\0&2\\end{pmatrix}\\) on \\(\\mathbb R^2\\), which vector is an eigenvector?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((0,1)\\)",
+                "b": "\\((1,0)\\)",
+                "c": "\\((1,1)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Does the second column stay on the second coordinate axis?",
+                "c": "Compare both components of the image with \\(2(1,1)\\)."
+              }
+            }
+          ],
+          "hint": "Find the null space after subtracting the sole diagonal value.",
+          "solution": "The shifted matrix has first row \\((0,5)\\) and second row zero. Thus \\(y=0\\) and \\(x\\) is free. The nonzero multiples of \\((1,0)\\) are all the eigenvectors.",
+          "review": [
+            {
+              "target": "u06/film-triangle/step-6",
+              "label": "Upper triangular matrices and invariant spans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-induction",
+      "title": "Triangularization by induction on dimension",
+      "scene": {
+        "alt": "Triangularization by induction on dimension.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "0<\\dim V=n\\phantom{,\\quad \\lambda\\ \\text{an eigenvalue of }T}",
+            "size": 45
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "0<\\dim V=n,\\quad \\lambda\\ \\text{an eigenvalue of }T",
+            "size": 45
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "U=\\operatorname{range}(T-\\lambda I)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\dim U\\phantom{=n-\\dim\\operatorname{null}(T-\\lambda I)<n}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\dim U=n-\\dim\\operatorname{null}(T-\\lambda I)\\phantom{<n}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\dim U=n-\\dim\\operatorname{null}(T-\\lambda I)<n",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tu\\phantom{=\\underbrace{(T-\\lambda I)u}_{\\in U}+\\underbrace{\\lambda u}_{\\in U}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tu=\\underbrace{(T-\\lambda I)u}_{\\in U}+\\phantom{\\underbrace{\\lambda u}_{\\in U}}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tu=\\underbrace{(T-\\lambda I)u}_{\\in U}+\\underbrace{\\lambda u}_{\\in U}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(u_1,\\ldots,u_m,w_1,\\ldots,w_{n-m})",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tw_j\\phantom{=(T-\\lambda I)w_j+\\lambda w_j}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tw_j=(T-\\lambda I)w_j+\\lambda w_j",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tw_j\\in U+\\phantom{\\operatorname{span}\\{w_j\\}}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tw_j\\in U+\\operatorname{span}\\{w_j\\}",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U=\\{0\\}\\phantom{\\implies T=\\lambda I}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U=\\{0\\}\\implies T=\\lambda I",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Triangularization by induction on dimension",
+          "say": "Can every complex operator in finite dimensions acquire a triangular matrix? In dimension zero or one we are done. In higher dimensions, choose an eigenvalue lambda.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 22,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Take the range U of T minus lambda times the identity. Why does this give a strictly smaller space on which to try induction?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "An eigenvector lies in the null space of the shifted operator, so rank plus nullity forces its range to have dimension strictly less than n.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Before restricting T, check invariance. For u in U, write T u as the shifted image of u plus lambda times u. Both terms belong to U.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Induction now provides a triangular basis for the restriction to U. Extend this list to a basis of V with new vectors called w.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Pick a newly added vector. Its shifted image belongs to U by definition of range. What can appear in its column below its own position?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Only zeros. The first term uses the old basis vectors. The second uses just the current vector. All old columns remain triangular, which completes the induction.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-1": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "If the shifted range is zero, every vector already scales by lambda. Over the reals the first step may fail, as the quarter turn showed.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "title": "A coordinate swap in two bases",
+      "kind": "film",
+      "scene": {
+        "alt": "The left column expresses a vector in the usual coordinates. The right column uses its coefficients along u and v. Arrows track a single swap.",
+        "start": [
+          "rule",
+          "u",
+          "v"
+        ],
+        "items": {
+          "rule": {
+            "type": "math",
+            "at": [
+              480,
+              55
+            ],
+            "text": "T(x,y)=(y,x)",
+            "size": 42,
+            "color": "ink"
+          },
+          "u": {
+            "type": "math",
+            "at": [
+              242,
+              135
+            ],
+            "text": "u=(1,1)",
+            "size": 40,
+            "color": "blue"
+          },
+          "v": {
+            "type": "math",
+            "at": [
+              718,
+              135
+            ],
+            "text": "v=(1,-1)",
+            "size": 40,
+            "color": "green"
+          },
+          "fixed": {
+            "type": "math",
+            "at": [
+              242,
+              208
+            ],
+            "text": "Tu=u",
+            "size": 40,
+            "color": "blue"
+          },
+          "reversed": {
+            "type": "math",
+            "at": [
+              718,
+              208
+            ],
+            "text": "Tv=-v",
+            "size": 40,
+            "color": "green"
+          },
+          "input": {
+            "type": "math",
+            "at": [
+              242,
+              295
+            ],
+            "text": "(3,1)",
+            "size": 42,
+            "color": "ink"
+          },
+          "equal": {
+            "type": "math",
+            "at": [
+              480,
+              295
+            ],
+            "text": "=",
+            "size": 40,
+            "color": "ink"
+          },
+          "split": {
+            "type": "math",
+            "at": [
+              718,
+              295
+            ],
+            "text": "2u+v",
+            "size": 42,
+            "color": "ink"
+          },
+          "left": {
+            "type": "arrow",
+            "at": [
+              242,
+              346
+            ],
+            "to": [
+              242,
+              436
+            ],
+            "color": "gray",
+            "width": 4
+          },
+          "right": {
+            "type": "arrow",
+            "at": [
+              718,
+              346
+            ],
+            "to": [
+              718,
+              436
+            ],
+            "color": "gray",
+            "width": 4
+          },
+          "swap": {
+            "type": "text",
+            "at": [
+              147,
+              391
+            ],
+            "text": "Swap",
+            "size": 30,
+            "color": "gray"
+          },
+          "act": {
+            "type": "text",
+            "at": [
+              603,
+              391
+            ],
+            "text": "Apply T",
+            "size": 30,
+            "color": "gray"
+          },
+          "output": {
+            "type": "math",
+            "at": [
+              242,
+              495
+            ],
+            "text": "(1,3)",
+            "size": 42,
+            "color": "ink"
+          },
+          "matching": {
+            "type": "math",
+            "at": [
+              480,
+              495
+            ],
+            "text": "=",
+            "size": 40,
+            "color": "ink"
+          },
+          "scaled": {
+            "type": "math",
+            "at": [
+              718,
+              495
+            ],
+            "text": "2u-v",
+            "size": 42,
+            "color": "ink"
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "Two directions for one swap",
+          "say": "Today we will find a basis that turns a coordinate swap into a sign change. Our linear map exchanges the two entries of each real vector. Try the two diagonal directions, u and v. They form a basis because neither is a multiple of the other."
+        },
+        {
+          "id": "eigen",
+          "label": "Eigenvectors and their multipliers",
+          "say": "Swapping the ones in u leaves it fixed. Swapping the entries of v reverses it. A nonzero vector that a map multiplies by a scalar is an eigenvector. The scalar is its eigenvalue. Here the two eigenvalues are one and negative one.",
+          "events": [
+            {
+              "at": "fixed",
+              "show": [
+                "fixed"
+              ]
+            },
+            {
+              "at": "reverses",
+              "show": [
+                "reversed"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "split",
+          "label": "Coordinates in the diagonal basis",
+          "say": "Take the vector three comma one. Two copies of u plus one copy of v give three in the first entry and one in the second. Its coordinates in the ordered basis u, v are two and one. After the swap, which of those two coefficients changes sign?",
+          "predict": true,
+          "events": [
+            {
+              "at": "Take",
+              "show": [
+                "input"
+              ]
+            },
+            {
+              "at": "Two copies",
+              "show": [
+                "equal",
+                "split"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scale",
+          "label": "Applying the map term by term",
+          "say": "Only the second coefficient changes sign. By linearity we apply the map to each term. Twice u stays twice u, and v becomes negative v. The new coefficients are two and negative one.",
+          "events": [
+            {
+              "at": "Only",
+              "show": [
+                "right",
+                "act"
+              ],
+              "answer": true
+            },
+            {
+              "at": "negative v",
+              "show": [
+                "scaled"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "verify",
+          "label": "Reconstruction in the original basis",
+          "say": "Subtract one from two in the first entry and subtract negative one from two in the second. We get one comma three. This agrees with swapping the original entries directly. The basis changed the calculation while the map stayed the same.",
+          "events": [
+            {
+              "at": "one comma three",
+              "show": [
+                "output",
+                "matching"
+              ]
+            },
+            {
+              "at": "swapping",
+              "show": [
+                "left",
+                "swap"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fixed-line",
+      "title": "The fixed line",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "fixed-line",
+          "prompt": "Let \\(T(x,y)=(y,x)\\). Which vector is an eigenvector for eigenvalue one?",
+          "fields": [
+            {
+              "id": "fixed",
+              "label": "Vector",
+              "type": "choice",
+              "choices": {
+                "zero": "(0, 0)",
+                "same": "(−3, −3)",
+                "opposite": "(−3, 3)"
+              },
+              "key": "same",
+              "errors": {
+                "zero": "An eigenvector must be nonzero.",
+                "opposite": "Swap the entries and compare signs with the original vector."
+              }
+            }
+          ],
+          "hint": "Which nonzero vector is unchanged when its entries trade places?",
+          "review": [
+            {
+              "target": "u06/swap/eigen",
+              "label": "Compare the two multipliers"
+            }
+          ],
+          "solution": "Both entries of (−3, −3) are equal. Swapping them preserves the vector, so the multiplier is one. The vector (−3, 3) reverses direction."
+        }
+      ]
+    }
+  ]
+}

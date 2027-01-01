@@ -2,6 +2,7 @@
   "u01": {
     "questions": {
       "q-spaces": {
+        "title": "Patterns behind a nonzero reading",
         "prompt": "Each pair of lamps is equally likely. The display counts lit lamps. How many patterns produce a nonzero reading?",
         "diagram": "u01-lamps",
         "choices": [
@@ -19,6 +20,7 @@
         "review": "01.spaces.4"
       },
       "q-events": {
+        "title": "Possible states of two alarms",
         "prompt": "At least one of two alarms is silent. Could both be sounding?",
         "diagram": "u01-alarms",
         "choices": [
@@ -34,6 +36,7 @@
         "review": "01.events.5"
       },
       "q-count": {
+        "title": "Swapping a plug and a cap",
         "prompt": "A plug and a cap look different. Does exchanging their sockets change the configuration?",
         "diagram": "u01-panel",
         "choices": [
@@ -49,6 +52,7 @@
         "review": "01.count.3"
       },
       "q-choose": {
+        "title": "Grid counts with an extra column",
         "prompt": "Add a fourth column to a two-row display. Which count stays fixed?",
         "diagram": "u01-columns",
         "choices": [
@@ -66,6 +70,7 @@
         "review": "01.choose.2"
       },
       "q-feasible": {
+        "title": "Moving probability to the endpoints",
         "prompt": "A slider can stop at $-3$, $0$ or $3$. Move 0.2 of the probability from zero to the two ends, splitting it equally. What changes?",
         "diagram": "u01-slider",
         "choices": [
@@ -577,7 +582,7 @@
         ]
       },
       {
-        "title": "How variable can a delivery be?",
+        "title": "Variance of daily crate deliveries",
         "prompt": "A van delivers $X$ crates with possible values 0, 1 and 4. Each day has the same distribution. Write $p=P(X=1)$ and $r=P(X=4)$. Keep the expected number of crates at 2.",
         "diagram": "u01-crates",
         "parts": [
@@ -880,6 +885,7 @@
   "u02": {
     "questions": {
       "q-pmf": {
+        "title": "Pairs with a given difference",
         "prompt": "Two independent fair spinners show 1, 2 or 3. Subtract the second reading from the first. How many ordered pairs score $-1$?",
         "diagram": "u02-spinner",
         "choices": [
@@ -897,6 +903,7 @@
         "review": "02.pmf.3"
       },
       "q-mean": {
+        "title": "Shifting all scores by one",
         "prompt": "Every one of nine equally likely scores increases by one. What happens to their mean?",
         "diagram": "u02-shift",
         "choices": [
@@ -914,6 +921,7 @@
         "review": "02.mean.4"
       },
       "q-lotus": {
+        "title": "Payouts based on absolute scores",
         "prompt": "Change the payout to the absolute score. Which input scores now pay one?",
         "diagram": "u02-absolute",
         "choices": [
@@ -931,6 +939,7 @@
         "review": "02.lotus.2"
       },
       "q-variance": {
+        "title": "Standard deviation after sign reversal",
         "prompt": "A score has positive variance. Change every score to its negative. What happens to its standard deviation?",
         "diagram": "u02-reflect",
         "choices": [
@@ -1470,7 +1479,7 @@
         ]
       },
       {
-        "title": "Can the bus keep to its schedule?",
+        "title": "Bus routes and schedule errors",
         "prompt": "A bus takes exactly one route, A through D. Route reports give $P(A\\cup B)=0.45$, $P(B\\cup C)=0.40$ and $P(A\\cup C)=0.55$. Its arrival time relative to schedule is $-2$ minutes on A or B, 0 on C and $m$ on D.",
         "diagram": "u02-bus",
         "parts": [
@@ -1789,6 +1798,7 @@
   "u03": {
     "questions": {
       "q-given": {
+        "title": "Packets that pass a bit filter",
         "prompt": "Three independent fair bits make up a packet. A monitor reports at least two ones. How many equally likely packets remain?",
         "diagram": "u03-packets",
         "choices": [
@@ -1806,6 +1816,7 @@
         "review": "03.given.2"
       },
       "q-pairs": {
+        "title": "A sum given an even first roll",
         "prompt": "Roll a fair four-sided die twice independently. After learning that the first roll was even, what happens to the probability of a sum of two?",
         "diagram": "u03-dice",
         "choices": [
@@ -1823,6 +1834,7 @@
         "review": "03.pairs.2"
       },
       "q-mutual": {
+        "title": "Independence of three lamp states",
         "prompt": "Each of three lamps is on with probability $1/2$. Every pair passes the independence test. Which check remains for mutual independence?",
         "diagram": "u03-pairs",
         "choices": [
@@ -1840,6 +1852,7 @@
         "review": "03.mutual.5"
       },
       "q-binomial": {
+        "title": "Position of a surviving packet",
         "prompt": "Four packets are sent. Each is lost independently with the same probability $0<p<1$. Given that three were lost, which packet was most likely to survive?",
         "diagram": "u03-four",
         "choices": [
@@ -1857,6 +1870,7 @@
         "review": "03.binomial.5"
       },
       "q-restart": {
+        "title": "Remaining attempts after five trials",
         "prompt": "A link needs three successful transmissions. Each attempt succeeds independently with probability $1/4$. The first five attempts went as shown. How many more attempts should we expect?",
         "diagram": "u03-restart",
         "choices": [
@@ -2450,7 +2464,7 @@
         ]
       },
       {
-        "title": "Are there enough reserves?",
+        "title": "Binomial counts of reserve runners",
         "prompt": "Four runners try out for the reserve list. Each independently meets the pace with probability $3/4$. The relay needs at least two reserves. Let $X$ count the runners who meet the pace.",
         "diagram": "u03-team",
         "parts": [
@@ -2764,6 +2778,7 @@
   "u04": {
     "questions": {
       "q-poisson": {
+        "title": "Inspection area and zero flaws",
         "prompt": "Flaws follow a uniform Poisson process with mean one per tile. Which inspected area is more likely to be clean?",
         "diagram": "u04-tile",
         "choices": [
@@ -2781,6 +2796,7 @@
         "review": "04.poisson.5"
       },
       "q-likelihood": {
+        "title": "A change in the observed flaw count",
         "prompt": "Three equally sized tiles have independent Poisson counts with a common mean. Replace the eight-flaw observation by a clean tile. What happens to the maximum likelihood estimate of the mean?",
         "diagram": "u04-replace",
         "choices": [
@@ -2798,6 +2814,7 @@
         "review": "04.likelihood.5"
       },
       "q-bounds": {
+        "title": "Markov’s inequality for signed errors",
         "prompt": "A signed instrument error has mean zero. Can Markov’s inequality applied directly to that error prove it is never positive?",
         "diagram": "u04-signed",
         "choices": [
@@ -2813,6 +2830,7 @@
         "review": "04.bounds.3"
       },
       "q-testing": {
+        "title": "Errors at a lower stop threshold",
         "prompt": "Both settings of a production line have Poisson flaw counts with positive means. The operator lowers the stop threshold from three flaws to two. Which conditional error becomes more likely?",
         "diagram": "u04-threshold",
         "choices": [
@@ -3000,7 +3018,7 @@
     ],
     "guided": [
       {
-        "title": "How long should we average?",
+        "title": "Sample size for a target precision",
         "prompt": "Independent readings have common mean $m$ and variance 9. Use the average of $n$ readings to estimate $m$.",
         "diagram": "u04-practice",
         "parts": [
@@ -3399,7 +3417,7 @@
         ]
       },
       {
-        "title": "What did the quiet window tell us?",
+        "title": "Rate estimation across two windows",
         "prompt": "A station records independent Poisson counts at an unknown constant rate $\\lambda>0$ per minute. It observes four calls in a two-minute window and no calls in a separate three-minute window.",
         "diagram": "u04-calls",
         "parts": [
@@ -3702,6 +3720,7 @@
   "u05": {
     "questions": {
       "q-bayes": {
+        "title": "Posterior decisions with equal priors",
         "prompt": "Old and new transmitters now send equally many packets. One quarter of old packets and three quarters of new packets carry a flag. Which source does the posterior rule favor after a flag?",
         "diagram": "u05-flags",
         "choices": [
@@ -3719,6 +3738,7 @@
         "review": "05.bayes.4"
       },
       "q-decide": {
+        "title": "Evidence from another failed attempt",
         "prompt": "Independent attempts succeed with probability $1/2$ under new and $1/8$ under old. The first three attempts fail. How does a fourth failure change the new-to-old likelihood ratio?",
         "diagram": "u05-failure",
         "choices": [
@@ -3736,6 +3756,7 @@
         "review": "05.decide.3"
       },
       "q-risk": {
+        "title": "Error frequencies across packet sources",
         "prompt": "A receiver confuses two packet sources at the rates shown. Nine packets in ten come from the old source. Which mistake occurs more often across all traffic?",
         "diagram": "u05-traffic",
         "choices": [
@@ -3753,6 +3774,7 @@
         "review": "05.risk.5"
       },
       "q-cdf": {
+        "title": "CDF at the last possible arrival",
         "prompt": "Half the packets arrive uniformly between zero and two seconds. The other half now arrive at exactly four seconds. When does the CDF first reach one?",
         "diagram": "u05-groups",
         "choices": [
@@ -3770,6 +3792,7 @@
         "review": "05.cdf.3"
       },
       "q-jumps": {
+        "title": "Point probability at a continuous CDF",
         "prompt": "If a CDF is continuous at seven, what probability is assigned to exactly seven?",
         "diagram": "u05-continuous",
         "choices": [
@@ -3912,7 +3935,7 @@
     ],
     "guided": [
       {
-        "title": "Which sender was active?",
+        "title": "Sender identification from a click",
         "prompt": "A receiver hears one click or silence. The chance of a click is 0.8 under $H_1$ and 0.2 under $H_0$. Before listening, $P(H_1)=0.1$. Use equal costs for the two errors.",
         "diagram": "u05-practice",
         "parts": [
@@ -4288,7 +4311,7 @@
         ]
       },
       {
-        "title": "Which charges count toward the rebate?",
+        "title": "Rebates for a range of fees",
         "prompt": "A bike station charges a fee $X$ in dollars. A filled dot gives the cumulative probability at that fee. A rider receives a rebate when the fee is between 1 and 4 dollars, including both limits.",
         "diagram": "u05-fees",
         "parts": [
@@ -4601,6 +4624,7 @@
   "u06": {
     "questions": {
       "q-density": {
+        "title": "Uniform density over a shorter interval",
         "prompt": "A reading is uniform on the first quarter second. What height, in inverse seconds, gives total area one?",
         "diagram": "u06-area",
         "choices": [
@@ -4618,6 +4642,7 @@
         "review": "06.density.2"
       },
       "q-exponential": {
+        "title": "Survival beyond the median wait",
         "prompt": "An exponential wait has already exceeded its median $m$. What is the probability of surviving one more median duration?",
         "diagram": "u06-medians",
         "choices": [
@@ -4635,6 +4660,7 @@
         "review": "06.exponential.4"
       },
       "q-erlang": {
+        "title": "Counts before the fourth arrival",
         "prompt": "The fourth arrival in a Poisson process of positive rate occurs after noon. The count started before noon. Which option describes exactly the set of possible counts by noon?",
         "diagram": "u06-noon",
         "choices": [
@@ -4652,6 +4678,7 @@
         "review": "06.erlang.2"
       },
       "q-scale": {
+        "title": "Sensor range under negative scaling",
         "prompt": "A sensor sends $Y=-3X$ for $0<X<2$. What is the range of $Y$?",
         "diagram": "u06-negative",
         "choices": [
@@ -4669,6 +4696,7 @@
         "review": "06.scale.3"
       },
       "q-normal": {
+        "title": "Alarm on a squared Gaussian reading",
         "prompt": "A Gaussian offset $X$ has mean 1 and standard deviation 2. A detector trips when $X^2>9$. Which probability describes a trip?",
         "diagram": "u06-offset",
         "choices": [
@@ -5437,7 +5465,7 @@
         ]
       },
       {
-        "title": "How much ribbon is left?",
+        "title": "Remaining length after a random cut",
         "prompt": "A machine cuts a 12 cm ribbon at a position $X$ measured from the left. The cut is uniform on an unknown interval $[a,b]$. Its mean position is 6 cm and the variance is $4/3$ square centimeters.",
         "diagram": "u06-ribbon",
         "parts": [
@@ -5746,6 +5774,7 @@
   "u07": {
     "questions": {
       "q-process": {
+        "title": "Counting cars in overlapping intervals",
         "prompt": "One camera watches minutes 1 and 2. The other watches minutes 2 and 3 of the same stream of cars. Each reports two cars. If exactly one was shared, how many different cars passed?",
         "diagram": "u07-cars",
         "choices": [
@@ -5763,6 +5792,7 @@
         "review": "07.process.2"
       },
       "q-clt": {
+        "title": "Boundary for an integer threshold",
         "prompt": "A normal approximation replaces each integer count by a unit cell. For at least 17 successes, where does the shaded region start?",
         "diagram": "u07-cells",
         "choices": [
@@ -5780,6 +5810,7 @@
         "review": "07.clt.5"
       },
       "q-fit": {
+        "title": "A variance with an open lower bound",
         "prompt": "A Gaussian meter has known mean 6. The only reading is exactly 6. The variance $v$ must satisfy $1<v\\leq 4$. Which value maximizes the likelihood?",
         "diagram": "u07-openlimit",
         "choices": [
@@ -5797,6 +5828,7 @@
         "review": "07.fit.7"
       },
       "q-transform": {
+        "title": "Squared inputs below a cutoff",
         "prompt": "A uniform input lies between zero and four. What fraction of inputs square to at most four?",
         "diagram": "u07-square",
         "choices": [
@@ -5814,6 +5846,7 @@
         "review": "07.transform.2"
       },
       "q-quantize": {
+        "title": "Distribution of a constant output",
         "prompt": "A continuous input is mapped to the same value $c$ for every reading. What is the output distribution?",
         "diagram": "u07-constant",
         "choices": [
@@ -6256,7 +6289,7 @@
         ]
       },
       {
-        "title": "Does the overflow room open?",
+        "title": "Workshop attendance and capacity",
         "prompt": "One hundred visitors independently decide whether to join a workshop. Each joins with probability 0.2. The main room has 27 seats. Let $X$ be the number who join.",
         "diagram": "u07-room",
         "normal_table": true,
@@ -6571,7 +6604,7 @@
         ]
       },
       {
-        "title": "Did both counters see the same call?",
+        "title": "Calls in overlapping time windows",
         "prompt": "Calls follow a Poisson process at one per minute. A counter reports two calls in $(0,2]$. A second reports one in $(1,3]$. Let $D$ be the event that both reports occur. Write $A,B,C$ for the counts in the three successive one-minute intervals.",
         "diagram": "u07-calls",
         "parts": [
@@ -6881,7 +6914,7 @@
         ]
       },
       {
-        "title": "How wide should the bell be?",
+        "title": "Likelihood from one Gaussian reading",
         "prompt": "A meter gives one Gaussian reading $x=-2$. In each experiment, choose the unknown parameter that gives this reading the largest density. Write $v$ for the variance.",
         "diagram": "u07-reading",
         "parts": [
@@ -7190,6 +7223,7 @@
   "u08": {
     "questions": {
       "q-detect": {
+        "title": "Density comparison at half a volt",
         "prompt": "Under normal operation the voltage is uniform from 0 to 2. Under a fault its density is $2x$ for $0\\leq x\\leq 1$ and zero elsewhere. At half a volt, which density is larger?",
         "diagram": "u08-detect",
         "choices": [
@@ -7207,6 +7241,7 @@
         "review": "08.detect.3"
       },
       "q-regions": {
+        "title": "Misses with a wider alarm region",
         "prompt": "Expand the alarm region while keeping both sensor models fixed. What must be true of the miss probability?",
         "diagram": "u08-alarm",
         "choices": [
@@ -7224,6 +7259,7 @@
         "review": "08.regions.3"
       },
       "q-jointcdf": {
+        "title": "Joint probability at later deadlines",
         "prompt": "For the same pair of report times, move both deadlines later. What can happen to the probability of meeting both?",
         "diagram": "u08-deadlines",
         "choices": [
@@ -7239,6 +7275,7 @@
         "review": "08.jointcdf.2"
       },
       "q-table": {
+        "title": "Block counts for a given defect slot",
         "prompt": "A message has two slots per block. Defect positions are numbered from one across the whole message. The defect is in slot eight. What is the smallest possible block count?",
         "diagram": "u08-blocks",
         "choices": [
@@ -7404,7 +7441,7 @@
     ],
     "guided": [
       {
-        "title": "When does low pressure suggest a fault?",
+        "title": "Fault detection from pump pressure",
         "prompt": "A pump reports a normalized pressure $X$ between 0 and 1. During normal operation $f_0(x)=1$. During a fault $f_1(x)=2(1-x)$. Both densities vanish outside the unit interval. Declare normal operation in a tie.",
         "diagram": "u08-pressure",
         "parts": [
@@ -8074,6 +8111,7 @@
   "u09": {
     "questions": {
       "q-support": {
+        "title": "Assignments of two arrival times",
         "prompt": "Two customers arrive at distinct times. We keep the earlier and later times but erase the names. How many assignments of the two names give this same record?",
         "diagram": "u09-order",
         "choices": [
@@ -8091,6 +8129,7 @@
         "review": "09.support.2"
       },
       "q-conditional": {
+        "title": "Earlier arrival given the later time",
         "prompt": "Sort two independent uniform arrival times in the first hour. If the later time is $Y=0.6$, where is the earlier time $X$ conditionally uniform?",
         "diagram": "u09-later",
         "choices": [
@@ -8108,6 +8147,7 @@
         "review": "09.conditional.4"
       },
       "q-split": {
+        "title": "Conditional mass across the diagonal",
         "prompt": "Below the diagonal the joint density is twice as high as above it. Now observe $Y=2/3$. Which side of the diagonal gets more conditional probability?",
         "diagram": "u09-balanced",
         "choices": [
@@ -8125,6 +8165,7 @@
         "review": "09.split.6"
       },
       "q-sums": {
+        "title": "Integration limits at a fixed total",
         "prompt": "Two independent delays are uniform on $[0,1]$. At a total of 1.7, how wide is the interval of integration along the horizontal axis?",
         "diagram": "u09-diagonal",
         "choices": [
@@ -8142,6 +8183,7 @@
         "review": "09.sums.6"
       },
       "q-covariance": {
+        "title": "Independence of a reading and its square",
         "prompt": "A sensor samples $X$ uniformly from $[-1,1]$ and also reports its square $Y$. These readings have covariance zero. Are the two readings independent?",
         "diagram": "u09-parabola",
         "choices": [
@@ -8635,7 +8677,7 @@
         ]
       },
       {
-        "title": "What changes under reflection?",
+        "title": "Reflection symmetry in a joint table",
         "prompt": "A grid sensor reports a horizontal coordinate $X$ and vertical coordinate $Y$. The table gives joint probabilities. The grid is symmetric about $x=3$.",
         "diagram": "u09-mirror",
         "parts": [
@@ -8942,7 +8984,7 @@
         ]
       },
       {
-        "title": "How many tries went to the first link?",
+        "title": "Attempts on two successive links",
         "prompt": "A device connects to link A before trying link B. On each try the success probability is $2/3$ for A and $1/3$ for B. All trials are independent. Let $X$ and $Y$ count the tries on A and B through their first successes. Put $S=X+Y$.",
         "diagram": "u09-links",
         "parts": [
@@ -9303,7 +9345,7 @@
         ]
       },
       {
-        "title": "What does sorting do to a tie?",
+        "title": "Ties in a pair of sorted draws",
         "prompt": "Two independent draws from the same box give a 1, 2 or 4 with probabilities $1/2,1/3,1/6$, respectively. Return the first token before drawing the second. The smaller reading is $X$ and the larger is $Y$. For a tie, both record the common reading.",
         "diagram": "u09-box",
         "parts": [
@@ -9724,6 +9766,7 @@
   "u10": {
     "questions": {
       "q-sample": {
+        "title": "Sample size for a smaller standard error",
         "prompt": "Averaging 25 independent readings gives standard error 2 g. How many independent readings give 1 g with the same instrument and the same variance per reading?",
         "diagram": "u10-error",
         "choices": [
@@ -9741,6 +9784,7 @@
         "review": "10.sample.5"
       },
       "q-bias": {
+        "title": "Variance from one reading at a known mean",
         "prompt": "A single reading is available. The population mean is known. Can one squared deviation from that known mean estimate a finite variance without bias?",
         "diagram": "u10-center",
         "choices": [
@@ -9756,6 +9800,7 @@
         "review": "10.bias.5"
       },
       "q-mmse": {
+        "title": "Predicting the later delivery",
         "prompt": "Two independent delivery times are uniform from zero to six minutes. The earlier delivery is at four minutes. What prediction of the later time minimizes mean squared error?",
         "diagram": "u10-first",
         "choices": [
@@ -9773,6 +9818,7 @@
         "review": "10.mmse.2"
       },
       "q-linear": {
+        "title": "Prediction error with reversed correlation",
         "prompt": "Change $\\rho$ from $0.7$ to $-0.7$ and keep both variances fixed and positive. How does the best linear mean squared error change?",
         "diagram": "u10-trend",
         "choices": [
@@ -9790,6 +9836,7 @@
         "review": "10.linear.5"
       },
       "q-slope": {
+        "title": "Intercept for a fixed slope",
         "prompt": "An instrument fixes the slope of its prediction line at $-1/2$. You can adjust only the intercept $b$. If $E[X]=4$ and $E[Y]=7$, which intercept minimizes mean squared error?",
         "diagram": "u10-intercept",
         "choices": [
@@ -10368,7 +10415,7 @@
         ]
       },
       {
-        "title": "How precise is the average trip time?",
+        "title": "Precision of the mean trip time",
         "prompt": "On four independent trips the ride takes 4, 5, 8 and 11 minutes. Assume the times have the same distribution with unknown mean and finite variance.",
         "diagram": "u10-routes",
         "parts": [
@@ -10668,7 +10715,7 @@
         ]
       },
       {
-        "title": "Which time did the sensor report?",
+        "title": "Earlier and later signal times",
         "prompt": "Two signals arrive independently and uniformly during the first four seconds. Record the later time as $X$ and the earlier time as $Y$. The joint density is $1/8$ for $0<y<x<4$ and zero elsewhere. Use squared error to score predictions.",
         "diagram": "u10-signals",
         "parts": [
@@ -11033,6 +11080,7 @@
   "u11": {
     "questions": {
       "q-confidence": {
+        "title": "Sample size and interval width",
         "prompt": "Use the same confidence multiplier and worst-case variance for a sample proportion. Double the desired half-width. What happens to the planned sample size before rounding?",
         "diagram": "u11-width",
         "choices": [
@@ -11050,6 +11098,7 @@
         "review": "11.confidence.4"
       },
       "q-joint": {
+        "title": "A random sign change in a Gaussian pair",
         "prompt": "An independent switch copies a standard normal $X$ or reverses its sign to give $Y$. Now reversal occurs one time in three. What is the probability that $X+Y=0$?",
         "diagram": "u11-switch",
         "choices": [
@@ -11067,6 +11116,7 @@
         "review": "11.joint.2"
       },
       "q-regression": {
+        "title": "Prediction with negative correlation",
         "prompt": "Standardized jointly Gaussian readings have correlation $-0.6$. The first reading is 2. Predict the second under squared loss.",
         "diagram": "u11-regression",
         "choices": [
@@ -11084,6 +11134,7 @@
         "review": "11.regression.3"
       },
       "q-nonlinear": {
+        "title": "Third moment at zero conditional mean",
         "prompt": "A conditional Gaussian signal has variance one. Change its conditional mean to zero. What is the conditional expectation of its cube?",
         "diagram": "u11-cube",
         "choices": [
@@ -11103,7 +11154,7 @@
     },
     "checks": [
       {
-        "title": "What gets covered?",
+        "title": "Coverage in repeated samples",
         "prompt": "Two independent teams each take a fresh sample and report a 95% confidence interval for the same parameter using the same procedure.",
         "diagram": "u11-teams",
         "parts": [
@@ -11662,7 +11713,7 @@
         ]
       },
       {
-        "title": "How large a sample should the bottler inspect?",
+        "title": "Sample size for bottle inspections",
         "prompt": "The filling machine produces independent bottles with the same unknown mean volume and standard deviation 9 mL. Use their average to estimate the mean. You want a margin of 3 mL with at least 98% coverage.",
         "diagram": "u11-bottler",
         "normal_table": true,

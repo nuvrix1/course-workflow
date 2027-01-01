@@ -97,10 +97,19 @@
     };
   }
 
-  function describe(root, answer, f) {
+  // Only the compiler produces MathML. Never parse a stored response as markup.
+  function authored(node, value, templates) {
+    node.append(templates.get(value)?.cloneNode(true) ?? String(value));
+  }
+  function describe(root, answer, f, templates) {
     if (f?.choices) {
       const choices = Array.isArray(answer) ? answer : [answer];
-      text(root,'span',choices.map(key => f.choices[key] || key).join(', '));
+      const list = text(root,'span','');
+      choices.forEach((key,i) => {
+        if (i) list.append(', ');
+        if (Object.hasOwn(f.choices,key)) authored(list,f.choices[key],templates);
+        else list.append(String(key));
+      });
     } else if (Array.isArray(answer?.lines)) {
       if (answer.lines.length) {
         const canvas = document.createElement('canvas');
@@ -112,12 +121,18 @@
       }
       if (answer.text) text(root,'span',answer.text);
     } else {
-      text(root,'span',String(answer)+(f?.unit ? ' '+f.unit : ''));
+      const value = text(root,'span',String(answer));
+      if (f?.unit) {
+        value.append(' ');
+        authored(value,f.unit,templates);
+      }
     }
   }
 
   for (const form of all('form[data-question]')) {
     const fields = JSON.parse(form.dataset.fields);
+    const templates = new Map(all('template[data-history-text]',form)
+      .map(node => [node.dataset.historyText,node.content]));
     const root = part+form.id+':';
     const key = root+form.dataset.version;
     const editors = all('[data-field]',form).map((node,i) => fieldEditor(node,fields[i],update));
@@ -180,10 +195,10 @@
         const f = fields[i], row = document.createElement('div');
         row.className = 'submitted';
         row.dataset.result = r.state;
-        text(row,'strong',f.label);
-        describe(row,attempt.answers[f.id],f);
+        authored(text(row,'strong',''),f.label,templates);
+        describe(row,attempt.answers[f.id],f,templates);
         text(row,'b',labels[r.state],'mark');
-        if (r.message) text(row,'div',r.message,'diagnostic');
+        if (r.message) authored(text(row,'div','','diagnostic'),r.message,templates);
         panel.append(row);
       });
       if (attempt.note) text(panel,'p',attempt.note);

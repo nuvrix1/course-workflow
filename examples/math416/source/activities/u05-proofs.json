@@ -1,0 +1,182 @@
+{
+  "title": "Proofs",
+  "slides": [
+    {
+      "kind": "problem",
+      "id": "proof-factor",
+      "title": "Equality of row and column rank",
+      "body": [
+        "For any \\(m\\times n\\) matrix \\(A\\) over a field, the dimension of the span of its rows equals the dimension of the span of its columns."
+      ],
+      "parts": [
+        {
+          "id": "proof-factor",
+          "prompt": "Choose a basis of \\(r\\) columns of \\(A\\) and put them into \\(C\\). Write \\(A=CR\\). Which list spans all rows of \\(A\\)?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The \\(r\\) rows of \\(R\\)",
+                "b": "The \\(m\\) rows of \\(C\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "The rows of \\(C\\) have length \\(r\\), while rows of \\(A\\) have length \\(n\\). Check the space in which the combination must live."
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u05/film-factor/step-5",
+              "label": "Equality of row rank and column rank"
+            }
+          ],
+          "solution": "For row \\(i\\), the coefficients in the linear combination come from row \\(i\\) of \\(C\\).\n\nIf \\(A\\) is zero both dimensions are zero. Otherwise let \\(r\\) be its column rank. Use as column \\(j\\) of \\(R\\) the coordinates of column \\(j\\) of \\(A\\) in the chosen basis. This constructs the factorization.\n\nBy the product rule, row \\(i\\) of \\(A\\) is \\(\\sum_{k=1}^r C_{ik}R_{k,\\cdot}\\). Hence row rank is at most \\(r\\), the column rank.\n\nApply this same inequality to \\(A^{\\mathsf T}\\). Transposition exchanges the two ranks and yields the opposite inequality.\n\nEqual dimensions do not identify the two spaces. For the row matrix \\([1\\ \\ 2]\\), the row space is a line in \\(\\mathbb F^2\\) while the column space is all of \\(\\mathbb F\\)."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-onesided",
+      "title": "One-sided inverses in equal finite dimensions",
+      "body": [
+        "Suppose \\(T:V\\to W\\) and \\(S:W\\to V\\) are linear and \\(ST=I_V\\). If \\(V\\) and \\(W\\) have the same finite dimension, then \\(TS=I_W\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-onesided",
+          "prompt": "Which fact follows from \\(ST=I_V\\) before any dimension assumption is used?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "\\(T\\) is onto \\(W\\).",
+                "b": "\\(T\\) is injective."
+              },
+              "key": "b",
+              "errors": {
+                "a": "An inclusion of a line into the plane can have a left inverse. Can that inclusion hit every point of the plane?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u05/film-onesided/step-5",
+              "label": "One-sided inverses and dimension"
+            }
+          ],
+          "solution": "Apply \\(S\\) to an equality \\(Tu=Tv\\).\n\nIf \\(Tu=Tv\\), then \\(u=STu=STv=v\\). Thus \\(\\ker T=\\{0\\}\\).\n\nRank–nullity gives \\(\\dim\\operatorname{range}T=\\dim V=\\dim W\\). In finite dimension a subspace with the full dimension is the whole space.\n\nGiven \\(w\\in W\\), choose \\(v\\) with \\(Tv=w\\). Then \\(TSw=TSTv=Tv=w\\). This is the second identity.\n\nOn the infinite-dimensional space of real polynomials let \\(T\\) multiply by \\(x\\) and let \\(S\\) erase the constant coefficient and lower the other degrees by one. Then \\(ST=I\\) but \\(TS\\) kills constants."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "proof-elimination",
+      "title": "Inversion by reduction of an augmented matrix",
+      "body": [
+        "For a square matrix \\(A\\), if elementary row operations transform \\([A\\mid I]\\) into \\([I\\mid C]\\), then \\(C=A^{-1}\\)."
+      ],
+      "parts": [
+        {
+          "id": "proof-elimination",
+          "prompt": "What must stay synchronized throughout reduction?",
+          "fields": [
+            {
+              "id": "step",
+              "type": "choice",
+              "label": "Proof step",
+              "choices": {
+                "a": "The operation and its row indices on both blocks",
+                "b": "Only the pivot positions in the two blocks"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Different row additions can have the same pivot positions. Which calculation records the exact transformation of \\(A\\)?"
+              }
+            }
+          ],
+          "note": "Your argument",
+          "review": [
+            {
+              "target": "u05/film-elimination/step-6",
+              "label": "Inverse matrices by augmented row reduction"
+            }
+          ],
+          "solution": "Each step multiplies the whole array on the left by a single elementary matrix.\n\nLet \\(E_1,\\ldots,E_k\\) be the elementary matrices in chronological order. The total left multiplier is \\(E=E_k\\cdots E_1\\).\n\nThe augmented matrix becomes \\([EA\\mid EI]=[EA\\mid E]\\). Matching blocks gives \\(EA=I\\) and \\(E=C\\).\n\nEach elementary matrix is invertible by reversing its operation. Thus \\(A=E^{-1}\\) and \\(C=E=A^{-1}\\).\n\nIf the initial right block is \\(B\\), the same operations produce \\([I\\mid A^{-1}B]\\). For instance, starting with \\(B=2I\\) over the reals doubles the right block of the answer."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-dual-case",
+      "title": "Linear functionals and dual bases",
+      "body": [
+        "A linear functional takes a vector to a scalar. These functionals form \\(V^*\\) under pointwise addition and scaling. Suppose your two readings of \\((x,y)\\) are \\(f(x,y)=x+y\\) and \\(g(x,y)=x-y\\).",
+        "Over \\(\\mathbb R\\), find a direction \\(b_1\\) on which the first reading is one and the second is zero."
+      ],
+      "parts": [
+        {
+          "id": "extra-dual-case-response",
+          "prompt": "Which vector produces \\((f(b_1),g(b_1))=(1,0)\\)?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "\\((1/2,1/2)\\)",
+                "b": "\\((1,0)\\)",
+                "c": "\\((1/2,-1/2)\\)"
+              },
+              "key": "a",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "b": "This is the requested output. Evaluate both readings on this input.",
+                "c": "Addition gives zero. This vector isolates the other reading."
+              }
+            }
+          ],
+          "solution": "Addition gives one, subtraction gives zero."
+        }
+      ]
+    },
+    {
+      "kind": "problem",
+      "id": "extra-dual-test",
+      "title": "Dual coordinates in characteristic two",
+      "body": [
+        "A linear functional takes a vector to a scalar. These functionals form \\(V^*\\) under pointwise addition and scaling. Suppose your two readings of \\((x,y)\\) are \\(f(x,y)=x+y\\) and \\(g(x,y)=x-y\\).",
+        "Adding and subtracting \\(x+y=s\\) and \\(x-y=t\\) gives \\(x=(s+t)/2\\) and \\(y=(s-t)/2\\). Thus every reading pair has exactly one input.",
+        "The input for \\((0,1)\\) is \\(b_2=(1/2,-1/2)\\). The general input is \\(sb_1+tb_2\\). Hence \\(b_1,b_2\\) are a basis and \\(f,g\\) recover its two coefficients. This makes \\(f,g\\) the dual basis.",
+        "If \\(af+bg\\) vanishes on every vector, evaluate it first at \\(b_1\\) and then at \\(b_2\\). This forces \\(a=0\\) and \\(b=0\\). Test a relation between functions by choosing inputs."
+      ],
+      "parts": [
+        {
+          "id": "extra-dual-test-response",
+          "prompt": "Use the same formulas over \\(\\mathbb F_2\\). What breaks?",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "The readings lose linearity.",
+                "b": "The two readings coincide."
+              },
+              "key": "b",
+              "id": "prediction",
+              "label": "Prediction",
+              "errors": {
+                "a": "Addition and subtraction are still linear over this field. Compare their values instead."
+              }
+            }
+          ],
+          "solution": "Here \\(-1=1\\). The pair of readings always lies on the diagonal. Division by two was essential."
+        }
+      ]
+    }
+  ]
+}

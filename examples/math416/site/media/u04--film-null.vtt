@@ -1,0 +1,110 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.888
+Return to sampling a quadratic
+at negative one and one.
+
+00:00:04.888 --> 00:00:07.651
+The null space contains all inputs
+
+00:00:07.651 --> 00:00:10.221
+that give two zero readings.
+
+00:00:10.221 --> 00:00:20.159
+What conditions does that
+impose on the coefficients?
+
+00:00:20.279 --> 00:00:23.318
+Subtract the equations. Twice b is
+
+00:00:23.318 --> 00:00:25.724
+zero, so b is zero.
+
+00:00:25.724 --> 00:00:29.651
+The remaining condition
+says a is negative c.
+
+00:00:29.651 --> 00:00:32.443
+The only free choice is c.
+
+00:00:34.240 --> 00:00:37.326
+Every multiple of x squared minus one
+
+00:00:37.326 --> 00:00:40.462
+vanishes at both sample points. This
+
+00:00:40.462 --> 00:00:43.451
+line in the domain accounts for all
+
+00:00:43.451 --> 00:00:46.310
+the information the readings lose.
+
+00:00:48.254 --> 00:00:49.885
+If two inputs have
+
+00:00:49.885 --> 00:00:51.713
+equal outputs, their
+
+00:00:51.713 --> 00:00:54.752
+difference lies in the null space.
+
+00:00:54.752 --> 00:00:59.436
+Conversely adding any null vector
+leaves the output unchanged.
+
+00:01:01.624 --> 00:01:06.489
+A map is injective when equal
+outputs force equal inputs.
+
+00:01:06.489 --> 00:01:08.686
+For linear maps this means
+
+00:01:08.686 --> 00:01:10.982
+the null space consists only
+
+00:01:10.982 --> 00:01:14.614
+of zero. Our sampler fails that test.
+
+00:01:16.558 --> 00:01:19.904
+Now switch to the output side.
+
+00:01:19.904 --> 00:01:21.271
+The range is
+
+00:01:21.271 --> 00:01:25.834
+the set of readings we
+can actually produce.
+
+00:01:25.834 --> 00:01:28.743
+Can we realize every pair,
+
+00:01:28.743 --> 00:01:38.604
+even though the input
+cannot be recovered?
+
+00:01:38.724 --> 00:01:40.728
+Use a straight line.
+
+00:01:40.728 --> 00:01:43.296
+The average of the two desired
+
+00:01:43.296 --> 00:01:46.256
+readings supplies its constant term.
+
+00:01:46.256 --> 00:01:51.440
+Half the second reading minus
+half the first gives the slope.
+
+00:01:53.433 --> 00:01:56.033
+At negative one we get r,
+
+00:01:56.033 --> 00:01:58.389
+and at one we get s.
+
+00:01:58.389 --> 00:01:59.698
+The range fills
+
+00:01:59.698 --> 00:02:03.135
+the codomain, so our
+map is surjective.
+

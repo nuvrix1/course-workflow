@@ -6,7 +6,7 @@ import matplotlib as mpl
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.figure import Figure
 from matplotlib.mathtext import MathTextParser
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 from pathlib import Path
 import json
 
@@ -298,15 +298,21 @@ def draw_marks(img, cues, step, slide, marks):
     img.paste(ink,(0,0),ink)
 
 
+@lru_cache(maxsize=1)
+def sky():
+    """Fade from white to sky blue over the lower third of the board."""
+    fade = Image.new("RGB", (1, 240))
+    for y in range(240):
+        t = y / 239
+        fade.putpixel((0, y), (round(255-127*t), round(255-55*t), 255))
+    return fade.resize((960, 240))
+
+
 def diagram(key, lesson, step, progress):
     n = int(key[1:3])
     module = "circuit" if n<=4 else "ac" if n<=8 else "signal" if n<=11 else "systems"
     topic = importlib.import_module(module+"_boards")
     img = Image.new("RGB", (960,720), "white")
-    pen = ImageDraw.Draw(img)
-    for y in range(610,720):
-        t=((y-610)/110)**1.35
-        pen.line((0,y,960,y),fill=(int(255-129*t),int(255-56*t),255))
     cue = lesson["cues"][step]
     art = Image.new("RGB",(960,480),"white")
     if "art" in cue:
@@ -316,6 +322,8 @@ def diagram(key, lesson, step, progress):
         topic.draw(ImageDraw.Draw(art),key,step,progress)
     # Leave the lower fifth of the movie clear for two lines of captions.
     img.paste(art.resize((884,442), Image.Resampling.LANCZOS), (38,132))
+    # Multiply only the lower third to avoid a seam at the edge of the drawing.
+    img.paste(ImageChops.multiply(img.crop((0, 480, 960, 720)), sky()), (0, 480))
     return img
 
 

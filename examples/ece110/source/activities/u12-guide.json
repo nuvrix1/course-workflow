@@ -1,0 +1,1592 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Designing a drain resistor for a target output",
+      "scene": {
+        "alt": "A five volt supply and an unknown drain resistor must give a one volt output. The horizontal axis shows drain voltage and the vertical axis shows current.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "art-1-30",
+          "art-1-31",
+          "art-1-32",
+          "art-1-33",
+          "art-1-34",
+          "art-1-35",
+          "art-1-36",
+          "art-1-37",
+          "art-1-38",
+          "art-1-39",
+          "art-1-40",
+          "art-1-41",
+          "art-1-42",
+          "art-1-43",
+          "art-1-44",
+          "art-1-45",
+          "art-1-46",
+          "art-1-47",
+          "art-1-48",
+          "art-1-49",
+          "art-1-50",
+          "art-1-51",
+          "art-1-52",
+          "art-1-53",
+          "art-1-54",
+          "art-1-55",
+          "art-1-56",
+          "art-1-57",
+          "art-1-58",
+          "art-1-59",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              144.29,
+              40.46
+            ],
+            "to": [
+              176.84,
+              40.46
+            ]
+          },
+          "art-1-2": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              132.35,
+              40.46
+            ],
+            "text": "5 V",
+            "size": 26.58,
+            "anchor": "end"
+          },
+          "art-1-3": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.8,
+            "points": [
+              [
+                160.56,
+                40.46
+              ],
+              [
+                160.56,
+                56.74
+              ],
+              [
+                169.24,
+                60.99
+              ],
+              [
+                151.88,
+                69.49
+              ],
+              [
+                169.24,
+                77.98
+              ],
+              [
+                151.88,
+                86.49
+              ],
+              [
+                169.24,
+                94.98
+              ],
+              [
+                151.88,
+                103.48
+              ],
+              [
+                160.56,
+                107.73
+              ]
+            ]
+          },
+          "art-1-4": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              136.69,
+              80.61
+            ],
+            "text": "Rᴅ ?",
+            "size": 24.46,
+            "anchor": "end"
+          },
+          "art-7-4": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              136.69,
+              80.61
+            ],
+            "text": "667 Ω",
+            "size": 24.46,
+            "anchor": "end"
+          },
+          "art-1-5": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              160.56,
+              107.73
+            ],
+            "to": [
+              160.56,
+              142.45
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.8,
+            "at": [
+              160.56,
+              124.01
+            ],
+            "to": [
+              210.47,
+              124.01
+            ]
+          },
+          "art-1-7": {
+            "type": "circle",
+            "at": [
+              213.73,
+              124.01
+            ],
+            "r": 6.51,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-8": {
+            "type": "circle",
+            "at": [
+              213.73,
+              124.01
+            ],
+            "r": 3.69,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-9": {
+            "type": "circle",
+            "at": [
+              160.56,
+              124.01
+            ],
+            "r": 4.34,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              232.17,
+              124.01
+            ],
+            "text": "1 V",
+            "size": 25.52,
+            "anchor": "start"
+          },
+          "art-1-11": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.8,
+            "points": [
+              [
+                160.56,
+                142.45
+              ],
+              [
+                135.61,
+                142.45
+              ],
+              [
+                135.61,
+                197.78
+              ],
+              [
+                160.56,
+                197.78
+              ],
+              [
+                160.56,
+                222.74
+              ]
+            ]
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 3.73,
+            "at": [
+              123.67,
+              142.45
+            ],
+            "to": [
+              123.67,
+              197.78
+            ]
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 2.8,
+            "at": [
+              123.67,
+              169.58
+            ],
+            "to": [
+              72.68,
+              169.58
+            ]
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              67.26,
+              169.58
+            ],
+            "r": 6.51,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              67.26,
+              169.58
+            ],
+            "r": 3.69,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              53.15,
+              169.58
+            ],
+            "text": "G",
+            "size": 24.46,
+            "anchor": "end"
+          },
+          "art-2-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              53.15,
+              169.58
+            ],
+            "text": "3 V",
+            "size": 24.46,
+            "anchor": "end"
+          },
+          "art-1-17": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              144.29,
+              222.74
+            ],
+            "to": [
+              176.84,
+              222.74
+            ]
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              149.71,
+              229.25
+            ],
+            "to": [
+              171.41,
+              229.25
+            ]
+          },
+          "art-1-19": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              155.14,
+              235.76
+            ],
+            "to": [
+              165.99,
+              235.76
+            ]
+          },
+          "art-1-20": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              188.77,
+              201.04
+            ],
+            "text": "S",
+            "size": 23.39,
+            "anchor": "start"
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 3.73,
+            "at": [
+              199.62,
+              50.23
+            ],
+            "to": [
+              199.62,
+              93.52
+            ]
+          },
+          "art-1-22": {
+            "type": "area",
+            "points": [
+              [
+                199.62,
+                103.39
+              ],
+              [
+                193.24,
+                88.2
+              ],
+              [
+                206.0,
+                88.2
+              ]
+            ],
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-1-23": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              216.98,
+              77.35
+            ],
+            "text": "Iᴅ",
+            "size": 24.46,
+            "anchor": "start"
+          },
+          "art-1-24": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              476.29,
+              207.55
+            ],
+            "to": [
+              476.29,
+              57.82
+            ]
+          },
+          "art-1-25": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              476.29,
+              231.42
+            ],
+            "text": "1",
+            "size": 20.2,
+            "anchor": "middle"
+          },
+          "art-1-26": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              563.09,
+              207.55
+            ],
+            "to": [
+              563.09,
+              57.82
+            ]
+          },
+          "art-1-27": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              563.09,
+              231.42
+            ],
+            "text": "2",
+            "size": 20.2,
+            "anchor": "middle"
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              649.89,
+              207.55
+            ],
+            "to": [
+              649.89,
+              57.82
+            ]
+          },
+          "art-1-29": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              649.89,
+              231.42
+            ],
+            "text": "3",
+            "size": 20.2,
+            "anchor": "middle"
+          },
+          "art-1-30": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              736.68,
+              207.55
+            ],
+            "to": [
+              736.68,
+              57.82
+            ]
+          },
+          "art-1-31": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              736.68,
+              231.42
+            ],
+            "text": "4",
+            "size": 20.2,
+            "anchor": "middle"
+          },
+          "art-1-32": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              823.48,
+              207.55
+            ],
+            "to": [
+              823.48,
+              57.82
+            ]
+          },
+          "art-1-33": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              823.48,
+              231.42
+            ],
+            "text": "5",
+            "size": 20.2,
+            "anchor": "middle"
+          },
+          "art-1-34": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              389.49,
+              170.12
+            ],
+            "to": [
+              823.48,
+              170.12
+            ]
+          },
+          "art-1-35": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              377.56,
+              170.12
+            ],
+            "text": "3",
+            "size": 20.2,
+            "anchor": "end"
+          },
+          "art-1-36": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              389.49,
+              132.69
+            ],
+            "to": [
+              823.48,
+              132.69
+            ]
+          },
+          "art-1-37": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              377.56,
+              132.69
+            ],
+            "text": "6",
+            "size": 20.2,
+            "anchor": "end"
+          },
+          "art-1-38": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              389.49,
+              95.25
+            ],
+            "to": [
+              823.48,
+              95.25
+            ]
+          },
+          "art-1-39": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              377.56,
+              95.25
+            ],
+            "text": "9",
+            "size": 20.2,
+            "anchor": "end"
+          },
+          "art-1-40": {
+            "type": "line",
+            "color": "#d7d7d7",
+            "width": 1.3,
+            "at": [
+              389.49,
+              57.82
+            ],
+            "to": [
+              823.48,
+              57.82
+            ]
+          },
+          "art-1-41": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              377.56,
+              57.82
+            ],
+            "text": "12",
+            "size": 20.2,
+            "anchor": "end"
+          },
+          "art-1-42": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              378.64,
+              224.91
+            ],
+            "text": "0",
+            "size": 20.2,
+            "anchor": "end"
+          },
+          "art-1-43": {
+            "type": "line",
+            "color": "#111111",
+            "width": 1.87,
+            "at": [
+              389.49,
+              207.55
+            ],
+            "to": [
+              389.49,
+              37.32
+            ]
+          },
+          "art-1-44": {
+            "type": "area",
+            "points": [
+              [
+                389.49,
+                27.44
+              ],
+              [
+                395.87,
+                42.63
+              ],
+              [
+                383.11,
+                42.63
+              ]
+            ],
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-45": {
+            "type": "line",
+            "color": "#111111",
+            "width": 1.87,
+            "at": [
+              389.49,
+              207.55
+            ],
+            "to": [
+              843.99,
+              207.55
+            ]
+          },
+          "art-1-46": {
+            "type": "area",
+            "points": [
+              [
+                853.86,
+                207.55
+              ],
+              [
+                838.67,
+                213.93
+              ],
+              [
+                838.67,
+                201.17
+              ]
+            ],
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-47": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              347.18,
+              37.21
+            ],
+            "text": "Iᴅ (mA)",
+            "size": 22.33,
+            "anchor": "end"
+          },
+          "art-1-48": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              945.0,
+              231.42
+            ],
+            "text": "Vᴅꜱ (V)",
+            "size": 21.27,
+            "anchor": "end"
+          },
+          "art-1-49": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              207.55
+            ],
+            "to": [
+              476.29,
+              201.42
+            ]
+          },
+          "art-1-50": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              193.93
+            ],
+            "to": [
+              476.29,
+              187.81
+            ]
+          },
+          "art-1-51": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              180.33
+            ],
+            "to": [
+              476.29,
+              174.2
+            ]
+          },
+          "art-1-52": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              166.71
+            ],
+            "to": [
+              476.29,
+              160.59
+            ]
+          },
+          "art-1-53": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              153.11
+            ],
+            "to": [
+              476.29,
+              146.98
+            ]
+          },
+          "art-1-54": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              139.49
+            ],
+            "to": [
+              476.29,
+              133.37
+            ]
+          },
+          "art-1-55": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              125.88
+            ],
+            "to": [
+              476.29,
+              119.75
+            ]
+          },
+          "art-1-56": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              112.27
+            ],
+            "to": [
+              476.29,
+              106.15
+            ]
+          },
+          "art-1-57": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              98.66
+            ],
+            "to": [
+              476.29,
+              92.53
+            ]
+          },
+          "art-1-58": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              85.04
+            ],
+            "to": [
+              476.29,
+              78.93
+            ]
+          },
+          "art-1-59": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              71.44
+            ],
+            "to": [
+              476.29,
+              65.31
+            ]
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_{DD}=5\\,\\mathrm V,\\quad V_{DS}=1\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "U=3\\,\\mathrm V-1\\,\\mathrm V\\phantom{=2\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "U=3\\,\\mathrm V-1\\,\\mathrm V=2\\,\\mathrm V",
+            "size": 46
+          },
+          "art-3-60": {
+            "type": "path",
+            "color": "#00703c",
+            "width": 2.8,
+            "points": [
+              [
+                389.49,
+                207.55
+              ],
+              [
+                563.09,
+                57.82
+              ],
+              [
+                823.48,
+                57.82
+              ]
+            ]
+          },
+          "art-3-61": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              835.42,
+              57.82
+            ],
+            "text": "2 V",
+            "size": 21.27,
+            "anchor": "start"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{\\mathrm{flat}}=12\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "k=\\frac{12\\,\\mathrm{mA}}{(2\\,\\mathrm V)^2}\\phantom{=3\\,\\mathrm{mA/V^2}}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "k=\\frac{12\\,\\mathrm{mA}}{(2\\,\\mathrm V)^2}=3\\,\\mathrm{mA/V^2}",
+            "size": 46
+          },
+          "art-5-62": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              389.49,
+              132.69
+            ],
+            "to": [
+              396.0,
+              132.69
+            ]
+          },
+          "art-5-63": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              403.96,
+              132.69
+            ],
+            "to": [
+              410.47,
+              132.69
+            ]
+          },
+          "art-5-64": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              418.43,
+              132.69
+            ],
+            "to": [
+              424.94,
+              132.69
+            ]
+          },
+          "art-5-65": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              432.89,
+              132.69
+            ],
+            "to": [
+              439.4,
+              132.69
+            ]
+          },
+          "art-5-66": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              447.35,
+              132.69
+            ],
+            "to": [
+              453.86,
+              132.69
+            ]
+          },
+          "art-5-67": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              461.83,
+              132.69
+            ],
+            "to": [
+              468.34,
+              132.69
+            ]
+          },
+          "art-5-68": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              207.55
+            ],
+            "to": [
+              476.29,
+              200.81
+            ]
+          },
+          "art-5-69": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              192.58
+            ],
+            "to": [
+              476.29,
+              185.84
+            ]
+          },
+          "art-5-70": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              177.6
+            ],
+            "to": [
+              476.29,
+              170.87
+            ]
+          },
+          "art-5-71": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              162.63
+            ],
+            "to": [
+              476.29,
+              155.89
+            ]
+          },
+          "art-5-72": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.87,
+            "at": [
+              476.29,
+              147.66
+            ],
+            "to": [
+              476.29,
+              140.92
+            ]
+          },
+          "art-5-73": {
+            "type": "circle",
+            "at": [
+              476.29,
+              132.69
+            ],
+            "r": 10.85,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-5-74": {
+            "type": "circle",
+            "at": [
+              476.29,
+              132.69
+            ],
+            "r": 7.59,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_D=k U V_{DS}\\phantom{=6\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_D=k U V_{DS}=6\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_D=\\frac{5\\,\\mathrm V-1\\,\\mathrm V}{6\\,\\mathrm{mA}}\\phantom{\\approx667\\,\\Omega}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_D=\\frac{5\\,\\mathrm V-1\\,\\mathrm V}{6\\,\\mathrm{mA}}\\approx667\\,\\Omega",
+            "size": 46
+          },
+          "art-7-75": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 2.8,
+            "at": [
+              389.49,
+              113.97
+            ],
+            "to": [
+              823.48,
+              207.55
+            ]
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(V_{DS},I_D)=(1\\,\\mathrm V,6\\,\\mathrm{mA})",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Designing a drain resistor for a target output",
+          "say": "A five volt supply feeds the drain through a resistor we must choose. We want a drain voltage of one volt. The source is grounded.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Our device has a threshold of one volt. At three volts on the gate, the overdrive is two volts. Compare the target voltage with this knee.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 17,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "One volt lies on the rising segment. A separate measurement gives a plateau of twelve milliamps at this same overdrive. Can we use that reading to find k?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-60",
+                "art-3-61"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Yes. Divide twelve milliamps by two volts squared. That's three milliamps per volt squared. The same parameter applies on both sides of the knee.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For the actual current, multiply k by two volts of overdrive and one volt at the drain. That gives six milliamps, half the plateau value.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-62",
+                "art-5-63",
+                "art-5-64",
+                "art-5-65",
+                "art-5-66",
+                "art-5-67",
+                "art-5-68",
+                "art-5-69",
+                "art-5-70",
+                "art-5-71",
+                "art-5-72",
+                "art-5-73",
+                "art-5-74"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "The resistor must drop five volts minus one volt, or four volts. Divide by six milliamps to get approximately six hundred sixty seven ohms.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Check graphically. The load line joins five volts at zero current to seven and a half milliamps at zero voltage. It crosses the selected curve at the target.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-4",
+                "art-7-75"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-4"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "The selected curve",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Design for \\(V_{DS}=4\\,\\mathrm V\\) with \\(V_{DD}=8\\,\\mathrm V\\), \\(V_{GS}=4\\,\\mathrm V\\) and \\(V_{TH}=1\\,\\mathrm V\\). Which curve and region apply?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(U=3\\,\\mathrm V\\), active",
+                "b": "\\(U=4\\,\\mathrm V\\), active",
+                "c": "\\(U=3\\,\\mathrm V\\), ohmic"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Read the curve label carefully. Is it the full gate bias?",
+                "c": "On which side of the knee does current stop rising?"
+              }
+            }
+          ],
+          "hint": "Mark the knee from gate bias, then place the target relative to that point.",
+          "solution": "\\(U=4-1=3\\,\\mathrm V\\) and \\(4\\ge3\\). We use the plateau.",
+          "review": [
+            {
+              "target": "u12-lesson/film-curves/step-3",
+              "label": "Drain characteristics and the parameter k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "A second curve for calibration",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "For that device the \\(U=2\\,\\mathrm V\\) curve levels off at \\(8\\,\\mathrm{mA}\\). Which value of \\(k\\) also applies to the selected \\(3\\,\\mathrm V\\) curve?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(8/9\\,\\mathrm{mA/V^2}\\)",
+                "b": "\\(4\\,\\mathrm{mA/V^2}\\)",
+                "c": "\\(2\\,\\mathrm{mA/V^2}\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "At what overdrive was the calibration current measured?",
+                "b": "Count the factors of overdrive in the active model."
+              }
+            }
+          ],
+          "hint": "Pair a plateau reading with its own overdrive before switching curves.",
+          "solution": "\\(k=8\\,\\mathrm{mA}/(2\\,\\mathrm V)^2=2\\,\\mathrm{mA/V^2}\\).",
+          "review": [
+            {
+              "target": "u12-lesson/film-curves/step-5",
+              "label": "Drain characteristics and the parameter k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "The resistor from the load line",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "At the \\(4\\,\\mathrm V\\) target on the \\(U=3\\,\\mathrm V\\) curve, use \\(k=2\\,\\mathrm{mA/V^2}\\) and an \\(8\\,\\mathrm V\\) supply. Which resistor is closest?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(444\\,\\Omega\\)",
+                "b": "\\(222\\,\\Omega\\)",
+                "c": "\\(500\\,\\Omega\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "How much of the supply appears across the transistor?",
+                "c": "Which overdrive gives the current you used?"
+              }
+            }
+          ],
+          "hint": "Find the active current on the chosen curve. Use the voltage dropped across the resistor.",
+          "solution": "\\(I_D=2(3)^2=18\\,\\mathrm{mA}\\). The required resistance is \\((8-4)/0.018\\approx222\\,\\Omega\\).",
+          "review": [
+            {
+              "target": "u12-lesson/film-load/step-3",
+              "label": "Load line and the active operating point"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

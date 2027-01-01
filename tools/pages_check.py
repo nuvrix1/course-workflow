@@ -22,6 +22,7 @@ TEMPLATES = {
     "ece313": ("unit-readings", "ECE 313 · Probability at the display", pilot_check.probability),
 }
 ACTIVITIES = ["Prelecture", "Checkpoint", "Homework"]
+CATALOG = {"ece110": "ECE 110", "ece210": "ECE 210", "ece313": "ECE 313", "math416": "MATH 416"}
 
 
 class ProjectHandler(SimpleHTTPRequestHandler):
@@ -53,33 +54,33 @@ def serving(site):
 
 def course_list(page):
     pw(page.locator("thead th")).to_have_text(["Course Name", "Units", "Questions", "Action"])
-    pw(page.locator("tbody a")).to_have_text(["ECE 210", "ECE 313"])
+    pw(page.locator("tbody a")).to_have_text(list(CATALOG.values()))
     pw(page.locator("main nav a")).to_have_text(["Study offline", "Build a course", "GitHub"])
     active = page.get_by_role("tab", name="Active Courses", exact=True)
     inactive = page.get_by_role("tab", name="Inactive Courses", exact=True)
     names = page.locator("tbody tr:visible th a")
     pw(active).to_have_attribute("aria-selected", "true")
-    pw(names).to_have_text(["ECE 210", "ECE 313"])
+    pw(names).to_have_text(list(CATALOG.values()))
     names.first.hover()
     pw(page.locator("tbody tr").first).to_have_css("background-color", "rgb(242, 245, 188)")
     active.press("ArrowRight")
     pw(inactive).to_be_focused()
     pw(page.locator("#empty-inactive")).to_be_visible()
     inactive.press("Home")
-    for course in ("ECE 210", "ECE 313"):
+    for course in CATALOG.values():
         page.get_by_role("button", name=f"Make inactive · {course}").click()
         pw(active).to_be_focused()
     pw(page.locator("#empty-active")).to_be_visible()
     inactive.click()
     page.reload()
     pw(inactive).to_have_attribute("aria-selected", "true")
-    pw(names).to_have_text(["ECE 210", "ECE 313"])
+    pw(names).to_have_text(list(CATALOG.values()))
     check_width(page)
-    page.get_by_role("button", name="Make active · ECE 210").click()
-    pw(names).to_have_text(["ECE 313"])
-    page.get_by_role("button", name="Make active · ECE 313").click()
+    for i, course in enumerate(CATALOG.values()):
+        page.get_by_role("button", name=f"Make active · {course}").click()
+        pw(names).to_have_text(list(CATALOG.values())[i + 1:])
     inactive.press("ArrowLeft")
-    pw(names).to_have_text(["ECE 210", "ECE 313"])
+    pw(names).to_have_text(list(CATALOG.values()))
 
 
 def blocked_storage(browser, base):
@@ -378,14 +379,15 @@ def social_preview(page, href=""):
 
     home = "https://nuvrix1.github.io/course-workflow/"
     image = "social-preview.png"
-    courses = tuple(TEMPLATES)
+    courses = tuple(CATALOG)
     if href:
         course = href.rstrip("/")
         image = f"previews/{course}.png"
         courses = (course,)
-        pw(page).to_have_title(page.get_by_role("heading", level=1).inner_text())
+        title = page.get_by_role("heading", level=1).inner_text()
+        pw(page).to_have_title(title if course in TEMPLATES else "Course outline · " + title)
     description = meta("description") or ""
-    labels = [f"ECE {course.removeprefix('ece')}" for course in courses]
+    labels = [CATALOG[course] for course in courses]
     for phrase in ("Independently authored", "UIUC", *labels):
         expect(phrase in description, f"Missing {phrase!r} in description on {page.url}")
     expect(meta("og:type") == "website", "Wrong preview type")
@@ -401,6 +403,64 @@ def social_preview(page, href=""):
         expect(meta(f"{prefix}:description") == description, "Mismatched description")
 
 
+def compiled_courses(page, base):
+    """Follow optional material, then try a partial calculation or a written proof."""
+    for course, count in (("ece110", 14), ("math416", 10)):
+        href = course + "/"
+        page.locator(f'tbody a[href="{href}"]').click()
+        social_preview(page, href)
+        pw(page.locator("#catalog .unit")).to_have_count(count)
+        check_width(page)
+        pilot_check.follow(page.locator('#catalog .unit[open] a[data-to="prelecture"]'))
+        player_controls(page, True)
+        check_width(page)
+        pilot_check.follow(page.locator('.stages a[data-to="notes"]'))
+        model = page.locator('[data-model-unit="1"]')
+        control = model.locator('input[type="range"]').first
+        pw(control).to_be_visible()
+        readings = model.locator("dl, .plot-values").first
+        old = readings.inner_text()
+        control.press("End")
+        pw(readings).not_to_have_text(old)
+        check_width(page)
+        pilot_check.follow(page.locator('.stages a[href="u01-guide.html"]'))
+        pw(page.locator("#slide-film-worked .film")).to_be_visible()
+        check_width(page)
+        if course == "ece110":
+            pilot_check.retry(page, "solve", "The 2 kΩ resistor", "Both carry the same amount", "rule")
+        else:
+            pilot_check.follow(page.locator('.stages a[href="u01-proofs.html"]'))
+            pw(page.locator("#part-proof-operations math").first).to_be_visible()
+            check_width(page)
+        pilot_check.follow(page.locator('.stages a[data-to="homework"]'))
+        form = page.locator("form[data-question]")
+        fields = form.locator("[data-field]")
+        first = fields.first.locator("input")
+        first.fill("24/4" if course == "ece110" else "-7")
+        form.locator(".submit").click()
+        pw(fields.first).to_have_attribute("data-result", "correct")
+        pw(fields.last).to_have_attribute("data-result", "blank")
+        pw(form.locator(".solution")).to_be_hidden()
+        if course == "ece110":
+            fields.last.locator("input").fill("2")
+            form.locator(".submit").click()
+            pw(form).to_have_attribute("data-grade", "correct")
+        else:
+            proof = "Triple the first equation. Then c + 4 = -3. Take y = t and x = 2t - 1."
+            fields.last.locator("textarea").fill(proof)
+            form.locator(".submit").click()
+            pw(fields.last).to_have_attribute("data-result", "compare")
+            pw(form.locator(".solution")).to_be_hidden()
+            form.locator(".reveal").click()
+        pw(form.locator(".solution")).to_be_visible()
+        check_width(page)
+        page.reload()
+        pw(form.locator('[role="tab"]')).to_have_count(2)
+        if course == "math416":
+            pw(form.locator("textarea")).to_have_value(proof)
+        page.goto(base)
+
+
 def walk(browser, base, size, template_bases):
     with session(browser, base, size=size) as context:
         page = context.new_page()
@@ -411,6 +471,7 @@ def walk(browser, base, size, template_bases):
         check_no_continue(page)
         check_width(page)
         course_list(page)
+        compiled_courses(page, base)
         for course, template_base in template_bases.items():
             compare_courses(page, base, course, size, template_base)
         for section in ("offline", "authors"):
@@ -422,6 +483,17 @@ def walk(browser, base, size, template_bases):
         course_links(page, base)
 
 
+def offline_courses(browser, site):
+    base = site.resolve().as_uri() + "/"
+    with session(browser, base) as context:
+        page = context.new_page()
+        for key, label in CATALOG.items():
+            page.goto(base + "index.html")
+            page.locator("tbody").get_by_role("link", name=label, exact=True).click()
+            pw(page).to_have_url(base + key + "/index.html")
+            pw(page.locator("#catalog")).to_be_visible()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("site", type=Path, help="Directory created by tools/pages.py")
@@ -431,6 +503,7 @@ def main():
     with serving(args.site) as base, sync_playwright() as driver:
         browser = driver.chromium.launch(headless=True)
         try:
+            offline_courses(browser, args.site)
             blocked_storage(browser, base)
             with templates(browser, args.site) as template_bases:
                 for size in ((1280, 900), (390, 844), (320, 640)):

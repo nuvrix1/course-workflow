@@ -1,0 +1,46 @@
+{
+  "title": "Thévenin and Norton equivalents",
+  "model": 7,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "A two-terminal model",
+      "body": [
+        "The Thévenin model has an ideal voltage source \\(V_T=V_{\\rm OC}\\) in series with \\(R_T\\). For \\(V\\) positive at the top and \\(I\\) leaving there, \\(V=V_T-I R_T\\). Two distinct points on a straight characteristic determine the model, with \\(R_T=-\\Delta V/\\Delta I\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Two separate limiting cases",
+      "body": [
+        "Open means \\(I=0\\). Shorted means \\(V=0\\). When the outward short current is nonzero, \\(R_T=V_{\\rm OC}/I_{\\rm SC}\\). Reverse the sign of a quoted inward current before using that ratio. Use a model to calculate short current. Shorting physical cells can cause severe heating."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Norton and source transformations",
+      "body": [
+        "For finite positive \\(R_T\\), place \\(R_N=R_T\\) in parallel with a source pointing up, \\(I_N=V_T/R_T\\). Then \\(I=I_N-V/R_N\\). Match both terminal nodes. The models predict the same external behavior. Their internal currents and losses can differ."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Independent sources",
+      "body": [
+        "Disconnect the load. For \\(R_T\\), replace each independent voltage source by a short and each independent current source by an open circuit. Find the resistance seen from the terminals. Restore the sources to find \\(V_{\\rm OC}\\) or \\(I_{\\rm SC}\\). In a linear circuit you can also calculate signed contributions to a voltage or current one source at a time and add. Compute power from the combined result."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Power in a resistive load",
+      "body": [
+        "For \\(R_T,R_L>0\\), \\(I=V_T/(R_T+R_L)\\) and \\(P_L=I^2R_L\\). The identity \\((R_T+R_L)^2=4R_TR_L+(R_T-R_L)^2\\) shows \\(P_L\\le V_T^2/(4R_T)\\) with equality at \\(R_L=R_T\\). The formula only applies while the source follows its straight line."
+      ]
+    }
+  ]
+}

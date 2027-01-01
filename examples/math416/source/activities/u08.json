@@ -1,0 +1,5190 @@
+{
+  "title": "Orthogonal projections and adjoints",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-coordinates",
+      "title": "Coordinates in an orthonormal basis",
+      "scene": {
+        "alt": "Coordinates in an orthonormal basis.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "v=2e_1+\\phantom{3i e_2}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "v=2e_1+3i e_2",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle v,e_2\\rangle\\phantom{\\quad\\text{or}\\quad\\langle e_2,v\\rangle}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle v,e_2\\rangle\\quad\\text{or}\\quad\\langle e_2,v\\rangle",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,e_2\\rangle\\phantom{=2\\cdot0+3i\\cdot1=3i}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,e_2\\rangle=2\\cdot0+\\phantom{3i\\cdot1=3i}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,e_2\\rangle=2\\cdot0+3i\\cdot1\\phantom{=3i}",
+            "size": 50
+          },
+          "eq-3-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,e_2\\rangle=2\\cdot0+3i\\cdot1=3i",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle e_2,v\\rangle\\phantom{=\\overline{3i}=-3i}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle e_2,v\\rangle=\\overline{3i}\\phantom{=-3i}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle e_2,v\\rangle=\\overline{3i}=-3i",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left\\langle\\sum_j a_je_j,e_k\\right\\rangle\\phantom{=a_k}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left\\langle\\sum_j a_je_j,e_k\\right\\rangle=a_k",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_j a_je_j=0\\phantom{\\implies a_k=0\\quad(\\forall k)}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\sum_j a_je_j=0\\implies a_k=0\\quad(\\forall k)",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2\\phantom{=|2|^2+|3i|^2=13}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2=|2|^2+|3i|^2\\phantom{=13}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|v\\|^2=|2|^2+|3i|^2=13",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Coordinates in an orthonormal basis",
+          "say": "In this unit we'll build a basis of perpendicular unit vectors. We'll use it to find the closest point in a subspace and to compute the adjoint of a map. Start with such a basis in a two dimensional complex space. Suppose a vector has coefficient two on the first and three times the imaginary unit on the second.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 51,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "We want to read off that second coefficient with one inner product. Put the vector in which slot to recover positive three i?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 6,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Our convention makes the first slot linear. The first term vanishes by orthogonality. The inner product of the second unit vector with itself is one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            },
+            {
+              "at": 24,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Interchanging the slots conjugates the result. This time the sign changes. You could miss this distinction entirely by working only with real coefficients.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-4": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "In an orthonormal list every pair of different vectors is perpendicular and every vector has length one. Those facts isolate each coefficient separately.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-4": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "In particular, if the combination gives zero, every coefficient vanishes. That proves independence. In dimension n, an orthonormal list of length n is a basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-4"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Finally, take the inner product of our original vector with itself. The cross terms vanish and each coefficient multiplies its conjugate, so the squared norm is thirteen.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 26,
+              "show": [
+                "eq-7-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-coordinates",
+      "kind": "problem",
+      "title": "Complex coordinates and conjugation",
+      "parts": [
+        {
+          "id": "extra-answer-predict-coordinates",
+          "prompt": "In an orthonormal basis, \\(\\langle e_1,v\\rangle=2-i\\). What is the coefficient of \\(e_1\\) in \\(v\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2-i\\)",
+                "b": "\\(2+i\\)",
+                "c": "\\(5\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "What happens to a scalar in the second slot?",
+                "c": "The squared magnitude loses the phase. Would it recover the original coordinate?"
+              }
+            }
+          ],
+          "hint": "Expand the vector in the slot in which it occurs. Which slot is linear?",
+          "solution": "The coefficient is \\(\\langle v,e_1\\rangle=\\overline{\\langle e_1,v\\rangle}=2+i\\).",
+          "review": [
+            {
+              "target": "u08/film-coordinates/step-3",
+              "label": "Coordinates in an orthonormal basis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-gram",
+      "title": "Gram–Schmidt and preservation of initial spans",
+      "scene": {
+        "alt": "Gram–Schmidt and preservation of initial spans.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a=(1\\phantom{,1,0),\\quad b=(2,0,2)}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "a=(1,1,0),\\quad b=(2,0,2)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "e_1\\phantom{=\\frac{1}{\\sqrt2}(1,1,0)}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "e_1=\\frac{1}{\\sqrt2}(1,1,0)",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle b-t e_1,e_1\\rangle\\phantom{=0}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle b-t e_1,e_1\\rangle=0",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "t\\phantom{=\\langle b,e_1\\rangle=\\sqrt2}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "t=\\langle b,e_1\\rangle\\phantom{=\\sqrt2}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "t=\\langle b,e_1\\rangle=\\sqrt2",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r=(1\\phantom{,-1,2),\\quad e_2=r/\\sqrt6}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r=(1,-1,2),\\quad e_2=r/\\sqrt6",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "b\\phantom{=\\sqrt2\\,e_1+\\sqrt6\\,e_2}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "b=\\sqrt2\\,e_1+\\phantom{\\sqrt6\\,e_2}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "b=\\sqrt2\\,e_1+\\sqrt6\\,e_2",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r_j=v_j-\\phantom{\\sum_{k<j}\\langle v_j,e_k\\rangle e_k}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "r_j=v_j-\\sum_{k<j}\\langle v_j,e_k\\rangle e_k",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "e_j=r_j/\\|r_j\\|,\\quad r_j\\ne0",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "TU_j\\subseteq U_j\\phantom{,\\quad U_j=\\operatorname{span}(e_1,\\ldots,e_j)}",
+            "size": 49
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "TU_j\\subseteq U_j,\\quad U_j=\\operatorname{span}(e_1,\\ldots,e_j)",
+            "size": 49
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Gram–Schmidt and preservation of initial spans",
+          "say": "In real three space, start with one, one, zero. Follow it by two, zero, two. Can we make them orthogonal while keeping the first direction?",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "The first step of Gram Schmidt is to divide the first vector by its norm. That gives a unit vector along the line we promised to keep.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "We can subtract any multiple of that unit vector from the second vector. Which multiple makes the residual perpendicular to the first direction?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Expand the first slot. Since the unit vector has squared norm one, the required coefficient is the inner product of b with that vector, namely square root of two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-4-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Subtracting gives one, negative one, two. Its dot product with our first vector vanishes, and dividing by square root of six finishes the normalization.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Check the plane. We built the two new vectors from the old ones. Conversely, recover b by adding back the discarded component and undoing the normalization.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ],
+          "speed": 0.68
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "At every later step subtract the components along all earlier unit vectors. Each subtraction leaves the other components alone because the earlier directions are orthogonal.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "A zero residual would put the new input in the earlier span. Independence rules that out. Dividing by the residual length therefore preserves every initial span.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "That matters for triangular matrices. An upper triangular representation means each initial span is invariant. Keeping those spans keeps the representation upper triangular in the new orthonormal basis.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -324
+                ],
+                "eq-8-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-gram",
+      "kind": "problem",
+      "title": "A vanishing Gram–Schmidt residual",
+      "parts": [
+        {
+          "id": "extra-answer-predict-gram",
+          "prompt": "Apply Gram–Schmidt to \\((1,0,1)\\), \\((0,1,0)\\) and \\((2,-1,2)\\) in that order. What happens at the third step?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "A third unit vector appears.",
+                "b": "The residual has norm one.",
+                "c": "The residual vanishes."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Are the three inputs independent?",
+                "b": "Subtract the component along the second direction as well as the first."
+              }
+            }
+          ],
+          "hint": "Test whether the third input adds a direction to the first two.",
+          "solution": "The third vector is twice the first minus the second. Subtracting all components in their span leaves zero. This list cannot be normalized into three orthonormal vectors.",
+          "review": [
+            {
+              "target": "u08/film-gram/step-7",
+              "label": "Gram–Schmidt and preservation of initial spans"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-complement",
+      "title": "Orthogonal complements and the double complement",
+      "scene": {
+        "alt": "Orthogonal complements and the double complement.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "U=\\operatorname{span}\\{(1,1,0)\\}",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "U^\\perp\\phantom{=\\{(x,y,z):x+y=0\\}}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "U^\\perp=\\{(x,y,z):x+y=0\\}",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "W^\\perp\\phantom{=\\{(x,-x,0):x\\in\\mathbb R\\}}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "W^\\perp=\\{(x,-x,0):x\\in\\mathbb R\\}",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "U^\\perp\\phantom{=\\{w:\\langle w,u\\rangle=0\\ \\forall u\\in U\\}}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "U^\\perp=\\{w:\\langle w,u\\rangle=0\\ \\forall u\\in U\\}",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "w\\in U\\cap U^\\perp\\phantom{\\implies\\|w\\|^2=0}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "w\\in U\\cap U^\\perp\\implies\\|w\\|^2=0",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v\\phantom{=\\sum_{j\\le m}a_je_j+\\sum_{j>m}a_je_j}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=\\sum_{j\\le m}a_je_j+\\phantom{\\sum_{j>m}a_je_j}",
+            "size": 50
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=\\sum_{j\\le m}a_je_j+\\sum_{j>m}a_je_j",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "V\\phantom{=U\\oplus U^\\perp}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "V=U\\oplus U^\\perp",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U\\subseteq(U^\\perp)^\\perp\\phantom{,\\quad\\dim (U^\\perp)^\\perp=\\dim U}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "U\\subseteq(U^\\perp)^\\perp,\\quad\\dim (U^\\perp)^\\perp=\\dim U",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Orthogonal complements and the double complement",
+          "say": "In real three space take the line through one, one, zero. We seek every vector perpendicular to the entire line. How many equations do we need?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "One equation suffices. Orthogonality to a spanning vector gives orthogonality to every multiple. The third coordinate stays free, so the answer is a plane.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 3,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "If we enlarge the line by adding the vertical direction, perpendicular vectors must satisfy a second equation. Enlarging a subspace shrinks its orthogonal complement.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "For any subspace, the orthogonal complement is itself a subspace. Each required inner product is linear in the test vector and must be zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1",
+                "eq-2-2",
+                "eq-3-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "The two spaces meet only at zero. A vector belonging to both would be perpendicular to itself, and its squared norm would have to vanish.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 9,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Now work in finite dimension. Extend an orthonormal basis of the subspace to one of the whole space. Group the coordinates into the original and added directions.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 3,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "The second group is perpendicular to the subspace. This gives a unique orthogonal decomposition, and the two dimensions add to the dimension of the ambient space.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -162
+                ],
+                "eq-6-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Taking the complement twice brings us back. Every original vector survives the two tests, and counting dimensions twice leaves no room for an extra vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-3": [
+                  0,
+                  -324
+                ],
+                "eq-7-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-nearest",
+      "title": "Orthogonal projection and the nearest point",
+      "scene": {
+        "alt": "Orthogonal projection and the nearest point.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#171717",
+            "width": 2.09,
+            "at": [
+              157.97,
+              234.86
+            ],
+            "to": [
+              459.57,
+              234.86
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                469.05,
+                234.86
+              ],
+              [
+                454.46,
+                239.82
+              ],
+              [
+                454.46,
+                229.9
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#171717",
+            "width": 2.09,
+            "at": [
+              176.19,
+              244.58
+            ],
+            "to": [
+              176.19,
+              31.68
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                176.19,
+                22.21
+              ],
+              [
+                181.15,
+                36.79
+              ],
+              [
+                171.24,
+                36.79
+              ]
+            ],
+            "color": "none",
+            "fill": "#171717"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              490.92,
+              234.86
+            ],
+            "text": "x",
+            "size": 25.66,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              154.32,
+              33.14
+            ],
+            "text": "y",
+            "size": 25.66,
+            "anchor": "middle"
+          },
+          "art-1-7": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 4.18,
+            "at": [
+              176.19,
+              234.86
+            ],
+            "to": [
+              387.63,
+              23.42
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              257.61,
+              86.61
+            ],
+            "text": "U",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "circle",
+            "at": [
+              365.76,
+              140.08
+            ],
+            "r": 7.29,
+            "color": "none",
+            "fill": "#0c0c0c"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              392.49,
+              140.08
+            ],
+            "text": "v",
+            "size": 26.83,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              699.93,
+              93.9
+            ],
+            "text": "v = (4, 2)",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              699.93,
+              161.95
+            ],
+            "text": "u = (t, t)",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=(4\\phantom{,2),\\quad u=(t,t)}",
+            "size": 46
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=(4,2),\\quad u=(t,t)",
+            "size": 46
+          },
+          "art-2-11": {
+            "type": "circle",
+            "at": [
+              318.37,
+              92.68
+            ],
+            "r": 7.29,
+            "color": "none",
+            "fill": "#007141"
+          },
+          "art-2-12": {
+            "type": "arrow",
+            "color": "#a00000",
+            "width": 4.18,
+            "at": [
+              318.37,
+              92.68
+            ],
+            "to": [
+              365.76,
+              140.08
+            ]
+          },
+          "art-2-13": {
+            "type": "path",
+            "color": "#0c0c0c",
+            "width": 2.09,
+            "points": [
+              [
+                306.21,
+                104.84
+              ],
+              [
+                318.37,
+                116.99
+              ],
+              [
+                330.52,
+                104.84
+              ]
+            ]
+          },
+          "art-2-14": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.23,
+            "at": [
+              176.19,
+              234.86
+            ],
+            "to": [
+              318.37,
+              92.68
+            ]
+          },
+          "art-2-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              725.44,
+              96.33
+            ],
+            "text": "Projection",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "art-2-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              725.44,
+              170.45
+            ],
+            "text": "Residual",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4-t)+(2-t)\\phantom{=0\\implies t=3}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4-t)+(2-t)=0\\phantom{\\implies t=3}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4-t)+(2-t)=0\\implies t\\phantom{=3}",
+            "size": 46
+          },
+          "eq-2-4": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "(4-t)+(2-t)=0\\implies t=3",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=(3,3)+\\phantom{(1,-1)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "v=(3,3)+(1,-1)",
+            "size": 46
+          },
+          "art-4-14": {
+            "type": "line",
+            "color": "#007141",
+            "width": 5.23,
+            "at": [
+              223.58,
+              187.47
+            ],
+            "to": [
+              318.37,
+              92.68
+            ]
+          },
+          "art-4-15": {
+            "type": "line",
+            "color": "#0c0c0c",
+            "width": 3.14,
+            "at": [
+              223.58,
+              187.47
+            ],
+            "to": [
+              365.76,
+              140.08
+            ]
+          },
+          "art-4-16": {
+            "type": "circle",
+            "at": [
+              223.58,
+              187.47
+            ],
+            "r": 7.29,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-4-17": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              201.71,
+              172.89
+            ],
+            "text": "u",
+            "size": 26.83,
+            "anchor": "middle"
+          },
+          "art-4-18": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              707.22,
+              63.52
+            ],
+            "text": "v − u",
+            "size": 30.33,
+            "anchor": "middle"
+          },
+          "art-4-19": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              707.22,
+              135.22
+            ],
+            "text": "v − Pv",
+            "size": 30.33,
+            "anchor": "middle"
+          },
+          "art-4-20": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              707.22,
+              206.91
+            ],
+            "text": "Pv − u",
+            "size": 30.33,
+            "anchor": "middle"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v-u\\phantom{=(v-P_Uv)+(P_Uv-u)}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v-u=(v-P_Uv)+\\phantom{(P_Uv-u)}",
+            "size": 46
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v-u=(v-P_Uv)+(P_Uv-u)",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v-u\\|^2\\phantom{=\\|v-P_Uv\\|^2+\\|P_Uv-u\\|^2}",
+            "size": 41
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v-u\\|^2=\\|v-P_Uv\\|^2+\\phantom{\\|P_Uv-u\\|^2}",
+            "size": 41
+          },
+          "eq-5-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v-u\\|^2=\\|v-P_Uv\\|^2+\\|P_Uv-u\\|^2",
+            "size": 41
+          },
+          "art-6-14": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 5.23,
+            "at": [
+              176.19,
+              234.86
+            ],
+            "to": [
+              318.37,
+              92.68
+            ]
+          },
+          "art-6-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              725.44,
+              96.33
+            ],
+            "text": "Projection",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "art-6-16": {
+            "type": "text",
+            "color": "#a00000",
+            "at": [
+              725.44,
+              170.45
+            ],
+            "text": "Residual",
+            "size": 31.5,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_Uv\\phantom{=\\sum_j\\langle v,e_j\\rangle e_j}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_Uv=\\sum_j\\langle v,e_j\\rangle e_j",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_U^2\\phantom{=P_U,\\quad\\ker P_U=U^\\perp}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_U^2=P_U\\phantom{,\\quad\\ker P_U=U^\\perp}",
+            "size": 46
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_U^2=P_U,\\quad\\ker P_U=U^\\perp",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v\\|^2\\phantom{=\\|P_Uv\\|^2+\\|v-P_Uv\\|^2}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v\\|^2=\\|P_Uv\\|^2+\\phantom{\\|v-P_Uv\\|^2}",
+            "size": 46
+          },
+          "eq-8-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\|v\\|^2=\\|P_Uv\\|^2+\\|v-P_Uv\\|^2",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Orthogonal projection and the nearest point",
+          "say": "Approximate the point four, two by a point on the diagonal line in the real plane. What condition on the error should select the closest point?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 5,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Require the error to be perpendicular to the line. Its two coordinates must sum to zero, forcing both coordinates of the closest point to equal three.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-11",
+                "art-2-12",
+                "art-2-13",
+                "art-2-14",
+                "art-2-15",
+                "art-2-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-11",
+                "art-1-12"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-2-4"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The projection is three, three. The residual is one, negative one. This is the orthogonal decomposition into a point on the line and a perpendicular error.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-4": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Here is the proof of optimality. For any competitor on a subspace, add and subtract the projection. This breaks the error into two perpendicular pieces.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-14",
+                "art-4-15",
+                "art-4-16",
+                "art-4-17",
+                "art-4-18",
+                "art-4-19",
+                "art-4-20"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-15",
+                "art-2-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-4",
+                "eq-3-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "By Pythagoras, moving away from the projection increases the squared error by exactly the squared distance moved. Only the projection minimizes the error.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "To compute a projection onto any finite dimensional subspace, sum the coordinates along an orthonormal basis for that subspace. This formula is linear in the input.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-14",
+                "art-6-15",
+                "art-6-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-17",
+                "art-4-18",
+                "art-4-19",
+                "art-4-20"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-14",
+                "art-4-15",
+                "art-4-16"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Project a second time and nothing changes. Every output lies in the subspace, every vector there is fixed, and the kernel is the perpendicular complement.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Finally, the output can never be longer than the original. Equality holds exactly when there is no perpendicular component to discard.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 2,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-nearest",
+      "kind": "problem",
+      "title": "Testing the residual",
+      "parts": [
+        {
+          "id": "extra-answer-predict-nearest",
+          "prompt": "In the standard real plane, what is the orthogonal projection of \\((3,0)\\) onto the line spanned by \\((1,2)\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((3,6)\\)",
+                "b": "\\((3/5,6/5)\\)",
+                "c": "\\((12/5,-6/5)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "The direction vector has squared length five. What is the dot product of the error with it?",
+                "c": "This is perpendicular to the line. Which vector in the decomposition must belong to the line?"
+              }
+            }
+          ],
+          "hint": "Check two conditions. The point belongs to the line and the residual is perpendicular to it.",
+          "solution": "For a point \\((t,2t)\\) the residual has dot product \\(3-5t\\) with \\((1,2)\\). Thus \\(t=3/5\\).",
+          "review": [
+            {
+              "target": "u08/film-nearest/step-2",
+              "label": "Orthogonal projection and the nearest point"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-invariance",
+      "title": "Projection order and invariant subspaces",
+      "scene": {
+        "alt": "Projection order and invariant subspaces.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              75.91,
+              86.1
+            ],
+            "text": "P then T",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-2": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              75.91,
+              206.31
+            ],
+            "text": "T then P",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-3": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              86.1
+            ],
+            "text": "(0, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-5-3": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              86.1
+            ],
+            "text": "u + w",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-8-3": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              86.1
+            ],
+            "text": "(0, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-4": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.14,
+            "at": [
+              340.38,
+              86.1
+            ],
+            "to": [
+              450.97,
+              86.1
+            ]
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              393.27,
+              59.65
+            ],
+            "text": "P",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-6": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 4.14,
+            "at": [
+              640.91,
+              86.1
+            ],
+            "to": [
+              751.51,
+              86.1
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              696.21,
+              59.65
+            ],
+            "text": "T",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              544.74,
+              86.1
+            ],
+            "text": "?",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              836.86,
+              86.1
+            ],
+            "text": "?",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-2-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              544.74,
+              86.1
+            ],
+            "text": "(0, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-2-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              836.86,
+              86.1
+            ],
+            "text": "(0, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              206.31
+            ],
+            "text": "(0, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-5-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              544.74,
+              86.1
+            ],
+            "text": "u",
+            "size": 28.85,
+            "anchor": "middle"
+          },
+          "art-5-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              836.86,
+              86.1
+            ],
+            "text": "Tu",
+            "size": 28.85,
+            "anchor": "middle"
+          },
+          "art-5-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              206.31
+            ],
+            "text": "u + w",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-8-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              544.74,
+              86.1
+            ],
+            "text": "(0, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-8-9": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              836.86,
+              86.1
+            ],
+            "text": "(0, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-8-10": {
+            "type": "text",
+            "color": "#0c0c0c",
+            "at": [
+              257.43,
+              206.31
+            ],
+            "text": "(0, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.14,
+            "at": [
+              340.38,
+              206.31
+            ],
+            "to": [
+              450.97,
+              206.31
+            ]
+          },
+          "art-1-12": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              393.27,
+              179.86
+            ],
+            "text": "T",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-13": {
+            "type": "arrow",
+            "color": "#007141",
+            "width": 4.14,
+            "at": [
+              640.91,
+              206.31
+            ],
+            "to": [
+              751.51,
+              206.31
+            ]
+          },
+          "art-1-14": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              696.21,
+              179.86
+            ],
+            "text": "P",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              544.74,
+              206.31
+            ],
+            "text": "?",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#171717",
+            "at": [
+              836.86,
+              206.31
+            ],
+            "text": "?",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "P(x\\phantom{,y)=(x,0),\\quad T(x,y)=(x+y,y)}",
+            "size": 44
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "P(x,y)=(x,0),\\quad T(x,y)=(x+y,y)",
+            "size": 44
+          },
+          "art-2-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              544.74,
+              206.31
+            ],
+            "text": "(1, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-2-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              836.86,
+              206.31
+            ],
+            "text": "(1, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TP(x\\phantom{,y)=(x,0),\\quad PT(x,y)=(x+y,0)}",
+            "size": 41
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TP(x,y)=(x,0),\\quad PT(x,y)=(x+y,0)",
+            "size": 41
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(x,0)\\phantom{=(x,0)}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(x,0)=(x,0)",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(0,1)\\phantom{=(1,1)}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T(0,1)=(1,1)",
+            "size": 46
+          },
+          "art-5-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              544.74,
+              206.31
+            ],
+            "text": "Tu + Tw",
+            "size": 28.85,
+            "anchor": "middle"
+          },
+          "art-5-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              875.32,
+              206.31
+            ],
+            "text": "PTu + PTw",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "PT(u+w)\\phantom{=PTu+PTw}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "PT(u+w)=PTu+PTw",
+            "size": 46
+          },
+          "art-6-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              875.32,
+              206.31
+            ],
+            "text": "Tu + PTw",
+            "size": 26.54,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TU\\subseteq U\\phantom{\\implies PTu=Tu}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TU\\subseteq U\\implies PTu=Tu",
+            "size": 46
+          },
+          "art-7-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              836.86,
+              206.31
+            ],
+            "text": "Tu",
+            "size": 28.85,
+            "anchor": "middle"
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TU^\\perp\\subseteq U^\\perp\\phantom{\\implies PTw=0}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "TU^\\perp\\subseteq U^\\perp\\implies PTw=0",
+            "size": 46
+          },
+          "art-8-15": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              544.74,
+              206.31
+            ],
+            "text": "(1, 1)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "art-8-16": {
+            "type": "text",
+            "color": "#007141",
+            "at": [
+              836.86,
+              206.31
+            ],
+            "text": "(1, 0)",
+            "size": 30.01,
+            "anchor": "middle"
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PTP(x,y)\\phantom{=(x,0)}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "PTP(x,y)=(x,0)",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Projection order and invariant subspaces",
+          "say": "Project onto the horizontal axis. Then apply a shear that adds the vertical coordinate to the horizontal one. Would reversing those two operations matter?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 5,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Project first and the shear has no vertical coordinate left to add. Shear first and the projection preserves the sum. The two orders differ.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-8",
+                "art-2-9",
+                "art-2-15",
+                "art-2-16",
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8",
+                "art-1-9",
+                "art-1-15",
+                "art-1-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "Yet the horizontal axis is invariant under the shear. Inputs already on that line stay there. Invariance of the range alone cannot force commutation.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Locate the obstruction. Feed a vertical vector to the shear. Its horizontal component was zero, but a horizontal component now appears.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For a general orthogonal projection, split the input into its two components. Applying the operator and then projecting keeps any contribution from either component to the chosen subspace.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-3",
+                "art-5-8",
+                "art-5-9",
+                "art-5-10",
+                "art-5-15",
+                "art-5-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-3",
+                "art-2-8",
+                "art-2-9",
+                "art-1-10",
+                "art-2-15",
+                "art-2-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "When the chosen subspace is invariant, the first term is just the image of u. The second term still measures a possible contribution from the perpendicular subspace.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Preserve the perpendicular subspace as well and the second term disappears. Both orders now give the image of u, even if the operator changes its length.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-6-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Return to the shear. An extra projection on the input side removes the vertical component before it can contribute. That changes the identity we can expect.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-8-3",
+                "art-8-8",
+                "art-8-9",
+                "art-8-10",
+                "art-8-15",
+                "art-8-16"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-3",
+                "art-5-8",
+                "art-5-9",
+                "art-5-10",
+                "art-5-15",
+                "art-7-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-invariance",
+      "kind": "problem",
+      "title": "The two orders on one vector",
+      "parts": [
+        {
+          "id": "extra-answer-predict-invariance",
+          "prompt": "Let \\(P(x,y)=(x,0)\\) and \\(S(x,y)=(x,2x+y)\\). On \\(v=(1,0)\\), which pair is correct?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(PSv=(1,0),\\ SPv=(1,2)\\)",
+                "b": "\\(PSv=SPv=(1,0)\\)",
+                "c": "\\(PSv=SPv=(1,2)\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Does a projection at the start prevent the next map from producing a vertical component?",
+                "c": "What is the range of the leftmost factor in the first product?"
+              }
+            }
+          ],
+          "hint": "Start with the operation next to the input in each product.",
+          "solution": "\\(Pv=v\\), so \\(SPv=Sv=(1,2)\\). The last projection in \\(PSv\\) discards the second coordinate. This shear fails to preserve the horizontal axis.",
+          "review": [
+            {
+              "target": "u08/film-invariance/step-2",
+              "label": "Projection order and invariant subspaces"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-adjoint",
+      "title": "The adjoint and its conjugate transpose matrix",
+      "scene": {
+        "alt": "The adjoint and its conjugate transpose matrix.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y)\\phantom{=x+iy}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y)=x+\\phantom{iy}",
+            "size": 50
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y)=x+iy",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle T(x,y),z\\rangle\\phantom{=x\\bar z+iy\\bar z}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle T(x,y),z\\rangle=x\\bar z+iy\\bar z",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^*z\\phantom{=(z,-iz)}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^*z=(z,-iz)",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle Tv,w\\rangle_W\\phantom{=\\langle v,T^*w\\rangle_V}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle Tv,w\\rangle_W=\\langle v,T^*w\\rangle_V",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A_{jk}\\phantom{=\\langle Te_k,f_j\\rangle}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "A_{jk}=\\langle Te_k,f_j\\rangle",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\overline{A_{jk}}\\phantom{=\\langle T^*f_j,e_k\\rangle}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\overline{A_{jk}}=\\langle T^*f_j,e_k\\rangle",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\mathcal M(T^*)=\\overline A^{\\mathsf T}",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle e_j,e_k\\rangle=\\delta_{jk}\\quad\\text{was used}",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "The adjoint and its conjugate transpose matrix",
+          "say": "A map takes two complex coordinates to a single number, the first coordinate plus i times the second. Can a vector in the original space represent this measurement?",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 11,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Pair the output with a complex number z. With the first slot linear we multiply by the conjugate of z. Which vector in the second slot reproduces that expression?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "The second coordinate needs a negative i. Conjugating negative i times z produces the positive i times conjugate z that we need.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "This reverse map is the adjoint. Its defining equality must hold for every input and every test vector, in their respective inner product spaces.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Take orthonormal bases in both spaces. The entry in row j and column k of the original matrix is the coefficient along output vector j.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 20,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Move the operator to the other slot. Reverse the slots by conjugating, and the entry becomes the conjugate of the entry with indices exchanged in the adjoint matrix.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 11,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "So the conjugate transpose works. The identity on basis vectors extends to all pairs by expansion. And those entries fix the entire map uniquely.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Always check the bases. In nonorthonormal coordinates the simple coefficient formula we used can fail, even for a real matrix.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -162
+                ],
+                "eq-7-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-adjoint",
+      "kind": "problem",
+      "title": "Scalar factors in adjoints",
+      "parts": [
+        {
+          "id": "extra-answer-predict-adjoint",
+          "prompt": "Which expression equals \\((2iT)^*\\) for every linear map \\(T\\) between finite-dimensional complex inner product spaces?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2iT^*\\)",
+                "b": "\\(-2iT^*\\)",
+                "c": "\\(T^*/(2i)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which scalar in the second slot produces positive \\(2i\\) outside?",
+                "c": "An adjoint reverses the direction of a map. Does its definition require solving for an inverse?"
+              }
+            }
+          ],
+          "hint": "Track the coefficient as the operator moves from the first slot to the second.",
+          "solution": "\\(\\langle 2iTv,w\\rangle\\) \\(=2i\\langle v,T^*w\\rangle\\) \\(=\\langle v,-2iT^*w\\rangle\\). Uniqueness identifies the adjoint.",
+          "review": [
+            {
+              "target": "u08/film-adjoint/step-3",
+              "label": "The adjoint and its conjugate transpose matrix"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-tests",
+      "title": "Adjoint tests for the range and its complement",
+      "scene": {
+        "alt": "Adjoint tests for the range and its complement.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T(x,y)=(x,y,x+y)",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle T(x,y),(1,1,-1)\\rangle\\phantom{=0}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\langle T(x,y),(1,1,-1)\\rangle=0",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,T^*w\\rangle\\phantom{=0\\quad\\text{for all }v}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\langle v,T^*w\\rangle=0\\quad\\text{for all }v",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=T^*w\\phantom{\\implies\\|T^*w\\|^2=0}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=T^*w\\implies\\|T^*w\\|^2\\phantom{=0}",
+            "size": 50
+          },
+          "eq-4-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=T^*w\\implies\\|T^*w\\|^2=0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\ker T^*\\phantom{=(\\operatorname{range}T)^\\perp}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\ker T^*=(\\operatorname{range}T)^\\perp",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}T=W\\phantom{\\iff\\ker T^*=\\{0\\}}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\operatorname{range}T=W\\iff\\ker T^*=\\{0\\}",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^*(a,b,c)\\phantom{=(a+c,b+c)}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "T^*(a,b,c)=(a+c,b+c)",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\langle STv,u\\rangle\\phantom{=\\langle Tv,S^*u\\rangle}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\langle STv,u\\rangle=\\langle Tv,S^*u\\rangle",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Adjoint tests for the range and its complement",
+          "say": "Suppose a map into real three space always gives a third coordinate equal to the sum of the first two. Can one vector detect this restriction?",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Pair every output with one, one, negative one. The first two contributions cancel the third. This vector is perpendicular to the whole range.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Transfer the map to the other slot. Its adjoint sends that test vector to something perpendicular to every input. What vector could that be?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 5,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Choose the input to equal the adjoint applied to the test vector. The pairing becomes a squared norm, so the adjoint must send the test vector to zero.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            },
+            {
+              "at": 27,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "The argument reverses. If the adjoint sends the test vector to zero, every output is perpendicular to that vector. This identifies a subspace of the codomain.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-3": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "A finite dimensional codomain leaves no perpendicular direction exactly when the range fills the whole space. Surjectivity becomes an injectivity test in the opposite direction.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-3": [
+                  0,
+                  -324
+                ],
+                "eq-5-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "In our example the adjoint adds the third coordinate to each of the first two. Its kernel is precisely the line through our original test vector.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -324
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "The same technique handles a composition. In a pairing, move the outer map across first. Its adjoint acts first on the test vector, so factor order matters.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2",
+                "eq-6-2",
+                "eq-7-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-hermitian",
+      "title": "Self-adjoint operators and real quadratic values",
+      "scene": {
+        "alt": "Self-adjoint operators and real quadratic values.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T=T^*\\phantom{,\\quad q(v)=\\langle Tv,v\\rangle}",
+            "size": 50
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "T=T^*,\\quad q(v)=\\langle Tv,v\\rangle",
+            "size": 50
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "q(v)\\phantom{=\\langle v,Tv\\rangle=\\overline{q(v)}}",
+            "size": 50
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "q(v)=\\langle v,Tv\\rangle\\phantom{=\\overline{q(v)}}",
+            "size": 50
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "q(v)=\\langle v,Tv\\rangle=\\overline{q(v)}",
+            "size": 50
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tv=\\lambda v\\phantom{\\implies q(v)=\\lambda\\|v\\|^2}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tv=\\lambda v\\implies q(v)\\phantom{=\\lambda\\|v\\|^2}",
+            "size": 50
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "Tv=\\lambda v\\implies q(v)=\\lambda\\|v\\|^2",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "D=T-T^*\\phantom{,\\quad\\langle Dv,v\\rangle=0}",
+            "size": 50
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "D=T-T^*,\\quad\\langle Dv,v\\rangle=0",
+            "size": 50
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a=\\langle Du\\phantom{,w\\rangle,\\quad b=\\langle Dw,u\\rangle}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "a=\\langle Du,w\\rangle,\\quad b=\\langle Dw,u\\rangle",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+w\\phantom{\\implies a+b=0}",
+            "size": 50
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+w\\implies a+b=0",
+            "size": 50
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+iw\\phantom{\\implies -ia+ib=0}",
+            "size": 50
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+iw\\implies -ia+\\phantom{ib=0}",
+            "size": 50
+          },
+          "eq-7-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+iw\\implies -ia+ib\\phantom{=0}",
+            "size": 50
+          },
+          "eq-7-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "v=u+iw\\implies -ia+ib=0",
+            "size": 50
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Du\\|^2=0\\quad(\\forall u)\\phantom{\\implies T=T^*}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\|Du\\|^2=0\\quad(\\forall u)\\implies T=T^*",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "R(x\\phantom{,y)=(-y,x),\\quad R^*=-R}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "R(x,y)=(-y,x),\\quad R^*=-R",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Self-adjoint operators and real quadratic values",
+          "say": "Can a self-adjoint operator on a complex inner product space have a nonreal eigenvalue? Start with a vector and its image.",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 14,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Move the operator to the second slot. Self-adjointness leaves the operator unchanged. Reversing the slots conjugates the original number, so that number is real.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 5,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "On an eigenvector the same number is the eigenvalue times the squared norm. That squared norm is positive, so every eigenvalue must be real.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 8,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "For the converse test, assume all quadratic values are real. Subtract the adjoint from the operator. The difference now gives zero on every diagonal pairing.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-2",
+                "eq-2-3",
+                "eq-3-3"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-4-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Do those diagonal tests determine the mixed pairings? Call them a and b, switching the two input vectors in the second expression.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Test the sum of the two vectors. Both diagonal terms drop out, leaving a plus b equal to zero. We need one more relation.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Now test u plus i times w. The second slot conjugates i. So negative i times a plus i times b equals zero. Both pairings must vanish.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -162
+                ],
+                "eq-6-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            },
+            {
+              "at": 17,
+              "hide": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-3"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-7-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Choose w equal to the image of u under the difference. That image has norm zero. This proves the converse over the complex numbers.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -324
+                ],
+                "eq-7-4": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "Over the reals the second test is unavailable. A quarter turn always gives a perpendicular image, yet its transpose is the opposite quarter turn.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2",
+                "eq-7-4",
+                "eq-8-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-hermitian",
+      "kind": "problem",
+      "title": "Quadratic values over the real field",
+      "parts": [
+        {
+          "id": "extra-answer-predict-hermitian",
+          "prompt": "On \\(\\mathbb R^2\\), let \\(S(x,y)=(2x-y,x+2y)\\). Which statement holds?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(S\\) is self-adjoint because \\(\\langle Sv,v\\rangle\\) is real.",
+                "b": "\\(S\\) is self-adjoint because \\(\\langle Sv,v\\rangle=2\\|v\\|^2\\).",
+                "c": "\\(S\\) fails the self-adjoint test on the two standard basis vectors."
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can any inner product on a real space give a nonreal value?",
+                "b": "The identity about squared norms is true. What happens in a pairing with different inputs?"
+              }
+            }
+          ],
+          "hint": "Compare the off-diagonal entries in the standard orthonormal basis.",
+          "solution": "\\(\\langle Se_1,e_2\\rangle=1\\) while \\(\\langle e_1,Se_2\\rangle=-1\\). The extra quarter turn contributes zero to every diagonal pairing.",
+          "review": [
+            {
+              "target": "u08/film-hermitian/step-7",
+              "label": "Self-adjoint operators and real quadratic values"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "closest",
+      "title": "The perpendicular residual",
+      "kind": "film",
+      "scene": {
+        "alt": "In the real plane the blue arrow ends at (1, 3). The green line has direction (2, 1). A point on this line and the residual from that point to the blue arrow form a triangle.",
+        "start": [
+          "line",
+          "vector",
+          "v",
+          "u"
+        ],
+        "items": {
+          "line": {
+            "type": "line",
+            "at": [
+              240,
+              455
+            ],
+            "to": [
+              540,
+              305
+            ],
+            "color": "green",
+            "width": 5
+          },
+          "vector": {
+            "type": "arrow",
+            "at": [
+              240,
+              455
+            ],
+            "to": [
+              340,
+              155
+            ],
+            "color": "blue",
+            "width": 6
+          },
+          "v": {
+            "type": "math",
+            "at": [
+              740,
+              52
+            ],
+            "text": "v=(1,3)",
+            "size": 36,
+            "color": "blue"
+          },
+          "u": {
+            "type": "math",
+            "at": [
+              740,
+              121
+            ],
+            "text": "u=(2,1)",
+            "size": 36,
+            "color": "green"
+          },
+          "condition": {
+            "type": "math",
+            "at": [
+              740,
+              209
+            ],
+            "text": "(v-tu)\\cdot u=0",
+            "size": 36,
+            "color": "ink"
+          },
+          "equation": {
+            "type": "math",
+            "at": [
+              740,
+              285
+            ],
+            "text": "5-5t=0",
+            "size": 36,
+            "color": "ink"
+          },
+          "scale": {
+            "type": "math",
+            "at": [
+              740,
+              362
+            ],
+            "text": "t=1",
+            "size": 36,
+            "color": "green"
+          },
+          "foot": {
+            "type": "circle",
+            "at": [
+              440,
+              355
+            ],
+            "r": 8,
+            "color": "green"
+          },
+          "residual": {
+            "type": "arrow",
+            "at": [
+              440,
+              355
+            ],
+            "to": [
+              340,
+              155
+            ],
+            "color": "gold",
+            "width": 5
+          },
+          "right": {
+            "type": "path",
+            "points": [
+              [
+                428,
+                331
+              ],
+              [
+                404,
+                343
+              ],
+              [
+                416,
+                367
+              ]
+            ],
+            "color": "ink",
+            "width": 3
+          },
+          "error": {
+            "type": "math",
+            "at": [
+              740,
+              439
+            ],
+            "text": "v-u=(-1,2)",
+            "size": 34,
+            "color": "gold"
+          },
+          "verify": {
+            "type": "math",
+            "at": [
+              740,
+              518
+            ],
+            "text": "(-1,2)\\cdot u=0",
+            "size": 34,
+            "color": "ink"
+          }
+        },
+        "axes": {
+          "x": [
+            "First coordinate",
+            -1,
+            3,
+            1
+          ],
+          "y": [
+            "Second coordinate",
+            0,
+            4,
+            1
+          ],
+          "area": [
+            140,
+            55,
+            400,
+            400
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "open",
+          "label": "Closest point on a line",
+          "say": "Today we will project a vector onto a line through the origin. The blue vector ends at one comma three. Every point on the green line is a real multiple of the vector two comma one. We want the point closest to the blue tip."
+        },
+        {
+          "id": "normal",
+          "label": "An equation for the scale factor",
+          "say": "Call the point t times u. The shortest path from the line to the blue tip must meet the line at a right angle. So the residual, v minus t times u, has dot product zero with u.",
+          "events": [
+            {
+              "at": "residual",
+              "show": [
+                "condition"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "products",
+          "label": "Two dot products",
+          "say": "Take the dot product of v with u. Two plus three gives five. The dot product of u with itself is four plus one, also five. What value of t makes the residual perpendicular to the line?",
+          "predict": true,
+          "events": [
+            {
+              "at": "also five",
+              "show": [
+                "equation"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "foot",
+          "label": "The projection and the error",
+          "say": "One is the scale factor. Our point is u itself. Subtract it from v to get the residual, negative one comma two. Its dot product with u is negative two plus two, which vanishes.",
+          "events": [
+            {
+              "at": "One is",
+              "show": [
+                "scale",
+                "foot"
+              ],
+              "answer": true
+            },
+            {
+              "at": "residual",
+              "show": [
+                "residual",
+                "error"
+              ]
+            },
+            {
+              "at": "vanishes",
+              "show": [
+                "verify",
+                "right"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "minimum",
+          "label": "A right triangle for every other choice",
+          "say": "Move the point anywhere else along the line. The new distance to the blue tip is the hypotenuse of a right triangle. The original residual is a leg, so every move makes the distance longer. This proves uniqueness."
+        },
+        {
+          "id": "adjoint",
+          "label": "Testing a projection with the inner product",
+          "say": "A projection fixes every vector in its range. An orthogonal projection also equals its own adjoint. The adjoint moves the map from the first side of a dot product to the second. In standard real coordinates its matrix is the transpose."
+        },
+        {
+          "id": "horizontal",
+          "label": "A projection that equals its adjoint",
+          "say": "For example, projection onto the horizontal axis leaves the first coordinate alone and sets the second to zero. Project either vector before taking the dot product. In both cases only the product of the first coordinates survives. This is what it means for the projection to equal its own adjoint."
+        }
+      ]
+    },
+    {
+      "id": "new-length",
+      "title": "A longer direction vector",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "new-length",
+          "prompt": "The closest point to \\((1,3)\\) on a line is \\((2,1)\\). Write the same point as \\(s(4,2)\\). What is s?",
+          "fields": [
+            {
+              "id": "s",
+              "label": "Scale factor",
+              "type": "number",
+              "key": 0.5,
+              "feedback": "Doubling the direction vector changes the coefficient needed for the same point."
+            }
+          ],
+          "hint": "Compare the first entries of the two representations.",
+          "review": [
+            {
+              "target": "u08/closest/foot",
+              "label": "Identify the point before its coefficient"
+            }
+          ],
+          "solution": "The equation \\(4s=2\\) gives \\(s=1/2\\). The second entry is then one, as required. Doubling the direction vector halves the coefficient while the point stays put."
+        }
+      ]
+    }
+  ]
+}

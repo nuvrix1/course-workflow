@@ -1,0 +1,62 @@
+{
+  "title": "Change of basis and eigenvalues",
+  "model": 6,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Basis order",
+      "body": [
+        "In \\(\\mathcal M(T,B,C)\\) the input uses \\(B\\) and the output uses \\(C\\). Column \\(j\\) is \\([Tb_j]_C\\). For the identity, \\(P=\\mathcal M(I,B,S)\\) converts \\(B\\) coordinates into \\(S\\) coordinates. Its inverse is \\(\\mathcal M(I,S,B)\\). Reduce \\([P\\mid I]\\) to \\([I\\mid P^{-1}]\\) or solve \\(Pz=x\\) for the coefficients of a general input."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Similarity and invertibility",
+      "body": [
+        "If \\(A=\\mathcal M(T,S,S)\\) then \\(D=\\mathcal M(T,B,B)=P^{-1}AP\\). Check \\(AP=PD\\) one column at a time. This describes the same operator twice and preserves eigenvalues. Using unrelated input and output bases still preserves rank and invertibility, but the diagonal of such a mixed matrix need not encode the spectrum, even if triangular."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Invariant subspaces",
+      "body": [
+        "For \\(T\\in\\mathcal L(V)\\), a subspace \\(U\\) is invariant if \\(T(U)\\subseteq U\\). It suffices to check generators. Then \\(T|_U\\) is an operator on \\(U\\). Examples include \\(\\operatorname{null} T\\) and \\(\\operatorname{range}T\\). An invariant line has a generator \\(v\\ne0\\) with \\(Tv=\\lambda v\\). The scalar \\(\\lambda\\) may be zero."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Shifted operators",
+      "body": [
+        "In finite dimensions \\(\\lambda\\) is an eigenvalue precisely when \\(T-\\lambda I\\) fails to be injective, surjective or invertible. For a matrix in the same input and output basis, solve \\((A-\\lambda I)x=0\\) and exclude zero from the eigenvectors. All solutions including zero form the eigenspace."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Existence over the complex field",
+      "body": [
+        "If \\(0<\\dim V=n<\\infty\\), choose \\(u\\ne0\\). Dependence among \\(u,Tu,\\ldots,T^nu\\) gives \\(p(T)u=0\\) for a nonconstant polynomial. Over \\(\\mathbb C\\), split \\(p\\) into linear factors. A product of injective maps is injective, so one factor \\(T-\\lambda I\\) has nonzero null space. A real quarter turn shows why the field matters."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Upper triangular form",
+      "body": [
+        "In the basis \\((v_1,\\ldots,v_n)\\), upper triangular form is equivalent to invariance of each initial span. Then \\(A-\\lambda I\\) is singular exactly when a diagonal entry vanishes. The distinct values on the diagonal give all eigenvalues. Entries above the diagonal can still affect eigenspaces."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-7",
+      "title": "Induction on dimension",
+      "body": [
+        "Over \\(\\mathbb C\\) a triangular basis exists. Choose an eigenvalue \\(\\lambda\\) and set \\(U=\\operatorname{range}(T-\\lambda I)\\). The shift has a nontrivial null space, so \\(\\dim U<\\dim V\\). Since \\(Tu=(T-\\lambda I)u+\\lambda u\\), \\(U\\) is invariant. Triangularize the restriction by induction and extend its basis. Each added vector \\(w\\) satisfies \\(Tw\\in U+\\operatorname{span}\\{w\\}\\)."
+      ]
+    }
+  ]
+}

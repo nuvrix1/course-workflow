@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.804
+Last time we divided
+by a nonzero pivot.
+
+00:00:03.804 --> 00:00:07.634
+Today we'll ask what
+makes that step legal.
+
+00:00:07.634 --> 00:00:10.849
+That question leads us to a field,
+
+00:00:10.849 --> 00:00:15.324
+the system of scalars we
+need for a vector space.
+
+00:00:15.324 --> 00:00:18.734
+Suppose we agree to use integers only.
+
+00:00:18.734 --> 00:00:29.102
+What becomes of a row that
+says twice x equals one?
+
+00:00:29.222 --> 00:00:32.066
+The real solution is one half.
+
+00:00:32.066 --> 00:00:33.747
+No integer works.
+
+00:00:33.747 --> 00:00:37.723
+Dividing by two takes
+us outside the integers.
+
+00:00:37.723 --> 00:00:42.682
+Our elimination procedure depends
+on what counts as a scalar.
+
+00:00:44.723 --> 00:00:46.081
+A field supplies
+
+00:00:46.081 --> 00:00:48.103
+two operations, addition
+
+00:00:48.103 --> 00:00:51.983
+and multiplication.
+Both stay in the field.
+
+00:00:51.983 --> 00:00:54.943
+Each is commutative and associative,
+
+00:00:54.943 --> 00:00:59.384
+so order and grouping can
+change within either operation.
+
+00:01:01.572 --> 00:01:03.027
+There are distinct
+
+00:01:03.027 --> 00:01:05.226
+identities zero and one.
+
+00:01:05.226 --> 00:01:07.991
+Adding zero fixes every element.
+
+00:01:07.991 --> 00:01:12.338
+Multiplying by one does
+the same. Each element has
+
+00:01:12.338 --> 00:01:14.016
+an additive inverse.
+
+00:01:16.106 --> 00:01:18.078
+Every nonzero element has
+
+00:01:18.078 --> 00:01:20.150
+a multiplicative inverse.
+
+00:01:20.150 --> 00:01:22.670
+This is the guarantee we need
+
+00:01:22.670 --> 00:01:25.787
+to scale a nonzero pivot to one,
+
+00:01:25.787 --> 00:01:28.774
+including when the pivot is negative.
+
+00:01:30.912 --> 00:01:34.907
+Distributivity connects
+the operations. To see why
+
+00:01:34.907 --> 00:01:37.623
+zero is excluded from division,
+
+00:01:37.623 --> 00:01:41.630
+expand a times zero
+plus zero, with the sum
+
+00:01:41.630 --> 00:01:42.936
+grouped first.
+
+00:01:44.928 --> 00:01:49.823
+Add the additive inverse
+of a times zero to each side.
+
+00:01:49.823 --> 00:01:51.874
+The result says a times
+
+00:01:51.874 --> 00:01:53.360
+zero is zero.
+
+00:01:53.360 --> 00:01:56.669
+No multiplier can turn it into one.
+
+00:01:58.564 --> 00:02:02.023
+The rationals and
+the reals are fields.
+
+00:02:02.023 --> 00:02:06.535
+The integers are closed under
+addition and multiplication,
+
+00:02:06.535 --> 00:02:09.445
+yet the first equation showed exactly
+
+00:02:09.445 --> 00:02:11.884
+which field requirement fails.
+

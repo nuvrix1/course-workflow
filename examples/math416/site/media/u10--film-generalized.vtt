@@ -1,0 +1,136 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.962
+In this last unit we'll ask what
+
+00:00:02.962 --> 00:00:06.214
+happens when there
+aren't enough independent
+
+00:00:06.214 --> 00:00:08.832
+eigenvectors to form a basis.
+
+00:00:08.832 --> 00:00:11.919
+We'll build chains of vectors to fill
+
+00:00:11.919 --> 00:00:16.754
+the gaps and use determinants
+to count repeated eigenvalues.
+
+00:00:16.754 --> 00:00:19.099
+On two complex coordinates,
+
+00:00:19.099 --> 00:00:23.866
+double each coordinate and
+add the second to the first.
+
+00:00:23.866 --> 00:00:26.484
+Is the horizontal axis the only
+
+00:00:26.484 --> 00:00:35.581
+direction that behaves
+like an eigenvector?
+
+00:00:35.701 --> 00:00:39.970
+The upper triangular matrix
+has only eigenvalue two.
+
+00:00:39.970 --> 00:00:42.363
+Subtract twice the identity.
+
+00:00:42.363 --> 00:00:45.450
+The shifted map keeps just the second
+
+00:00:45.450 --> 00:00:48.016
+coordinate and puts it first.
+
+00:00:50.009 --> 00:00:54.034
+Only horizontal vectors
+are killed in one step.
+
+00:00:54.034 --> 00:00:56.231
+But the second unit vector
+
+00:00:56.231 --> 00:00:59.124
+moves to the first unit vector,
+
+00:00:59.124 --> 00:01:00.607
+then to zero.
+
+00:01:02.550 --> 00:01:03.908
+A nonzero vector
+
+00:01:03.908 --> 00:01:05.168
+killed by some
+
+00:01:05.168 --> 00:01:07.736
+positive power of the shift is
+
+00:01:07.736 --> 00:01:09.856
+a generalized eigenvector.
+
+00:01:09.856 --> 00:01:12.425
+The shift must be taken before
+
+00:01:12.425 --> 00:01:15.314
+raising the operator to a power.
+
+00:01:17.306 --> 00:01:20.247
+Include zero to form a subspace.
+
+00:01:20.247 --> 00:01:21.831
+In dimension n,
+
+00:01:21.831 --> 00:01:25.612
+the kernels stop growing
+by the nth power.
+
+00:01:25.612 --> 00:01:28.374
+This gives the generalized eigenspace.
+
+00:01:30.610 --> 00:01:31.919
+For our example
+
+00:01:31.919 --> 00:01:34.652
+the ordinary eigenspace has dimension
+
+00:01:34.652 --> 00:01:38.228
+one. The generalized
+eigenspace has dimension
+
+00:01:38.228 --> 00:01:40.798
+two. These are the geometric
+
+00:01:40.798 --> 00:01:43.755
+and algebraic multiplicities,
+respectively.
+
+00:01:46.089 --> 00:01:48.189
+Every power of the shift
+
+00:01:48.189 --> 00:01:51.149
+commutes with the original operator.
+
+00:01:51.149 --> 00:01:53.895
+If the power kills a vector,
+
+00:01:53.895 --> 00:01:56.270
+it also kills its image.
+
+00:01:56.270 --> 00:01:59.841
+The generalized eigenspace
+is therefore invariant.
+
+00:02:02.029 --> 00:02:05.614
+On that subspace
+a power of the shift is
+
+00:02:05.614 --> 00:02:08.878
+the zero map. An operator with this
+
+00:02:08.878 --> 00:02:12.111
+property is called nilpotent. Its only
+
+00:02:12.111 --> 00:02:14.501
+possible eigenvalue is zero.
+

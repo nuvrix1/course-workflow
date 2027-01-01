@@ -1,0 +1,1413 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Undoing a reduction to find branch power",
+      "scene": {
+        "alt": "A fifteen volt supply feeds three ohms and two paths. One contains twelve ohms and one contains four and eight ohms in series.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 2.8,
+            "at": [
+              181.26,
+              60.68
+            ],
+            "to": [
+              181.26,
+              211.66
+            ]
+          },
+          "art-1-2": {
+            "type": "circle",
+            "at": [
+              181.26,
+              136.17
+            ],
+            "r": 31.5,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              181.26,
+              136.17
+            ],
+            "r": 28.24,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-4": {
+            "type": "line",
+            "width": 2.37,
+            "color": "#2857b9",
+            "at": [
+              174.9,
+              123.14
+            ],
+            "to": [
+              187.62,
+              123.14
+            ]
+          },
+          "art-1-5": {
+            "type": "line",
+            "width": 2.37,
+            "color": "#2857b9",
+            "at": [
+              181.26,
+              116.78
+            ],
+            "to": [
+              181.26,
+              129.5
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "width": 2.37,
+            "color": "#2857b9",
+            "at": [
+              174.9,
+              149.21
+            ],
+            "to": [
+              187.62,
+              149.21
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              138.9,
+              136.17
+            ],
+            "text": "15 V",
+            "size": 24.48,
+            "anchor": "end"
+          },
+          "art-1-8": {
+            "type": "path",
+            "color": "#111111",
+            "width": 2.8,
+            "points": [
+              [
+                181.26,
+                60.68
+              ],
+              [
+                302.37,
+                60.68
+              ],
+              [
+                307.8,
+                72.63
+              ],
+              [
+                316.49,
+                48.74
+              ],
+              [
+                325.18,
+                72.63
+              ],
+              [
+                333.87,
+                48.74
+              ],
+              [
+                342.55,
+                72.63
+              ],
+              [
+                351.24,
+                48.74
+              ],
+              [
+                359.93,
+                72.63
+              ],
+              [
+                368.62,
+                48.74
+              ],
+              [
+                377.31,
+                72.63
+              ],
+              [
+                382.74,
+                60.68
+              ],
+              [
+                503.85,
+                60.68
+              ]
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              342.55,
+              32.44
+            ],
+            "text": "3 Ω",
+            "size": 24.48,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "circle",
+            "at": [
+              503.85,
+              60.68
+            ],
+            "r": 5.97,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              503.85,
+              33.53
+            ],
+            "text": "X",
+            "size": 24.48,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "circle",
+            "at": [
+              503.85,
+              211.66
+            ],
+            "r": 5.97,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              503.85,
+              235.56
+            ],
+            "text": "B",
+            "size": 24.48,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              181.26,
+              211.66
+            ],
+            "to": [
+              790.59,
+              211.66
+            ]
+          },
+          "art-4-14": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              181.26,
+              211.66
+            ],
+            "to": [
+              503.85,
+              211.66
+            ]
+          },
+          "art-6-14": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              181.26,
+              211.66
+            ],
+            "to": [
+              790.59,
+              211.66
+            ]
+          },
+          "art-1-15": {
+            "type": "path",
+            "color": "#00703c",
+            "width": 2.8,
+            "points": [
+              [
+                503.85,
+                60.68
+              ],
+              [
+                503.85,
+                95.98
+              ],
+              [
+                491.9,
+                101.42
+              ],
+              [
+                515.8,
+                110.1
+              ],
+              [
+                491.9,
+                118.79
+              ],
+              [
+                515.8,
+                127.48
+              ],
+              [
+                491.9,
+                136.17
+              ],
+              [
+                515.8,
+                144.86
+              ],
+              [
+                491.9,
+                153.55
+              ],
+              [
+                515.8,
+                162.24
+              ],
+              [
+                491.9,
+                170.93
+              ],
+              [
+                503.85,
+                176.36
+              ],
+              [
+                503.85,
+                211.66
+              ]
+            ]
+          },
+          "art-1-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              527.74,
+              136.17
+            ],
+            "text": "12 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-1-17": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              503.85,
+              60.68
+            ],
+            "to": [
+              790.59,
+              60.68
+            ]
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.8,
+            "points": [
+              [
+                790.59,
+                60.68
+              ],
+              [
+                790.59,
+                69.86
+              ],
+              [
+                782.19,
+                73.69
+              ],
+              [
+                799.0,
+                79.8
+              ],
+              [
+                782.19,
+                85.92
+              ],
+              [
+                799.0,
+                92.04
+              ],
+              [
+                782.19,
+                98.16
+              ],
+              [
+                799.0,
+                104.27
+              ],
+              [
+                782.19,
+                110.4
+              ],
+              [
+                799.0,
+                116.51
+              ],
+              [
+                782.19,
+                122.63
+              ],
+              [
+                790.59,
+                126.45
+              ],
+              [
+                790.59,
+                135.63
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              814.49,
+              98.16
+            ],
+            "text": "4 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-1-20": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 2.8,
+            "points": [
+              [
+                790.59,
+                135.63
+              ],
+              [
+                790.59,
+                144.94
+              ],
+              [
+                782.06,
+                148.82
+              ],
+              [
+                799.13,
+                155.03
+              ],
+              [
+                782.06,
+                161.23
+              ],
+              [
+                799.13,
+                167.44
+              ],
+              [
+                782.06,
+                173.64
+              ],
+              [
+                799.13,
+                179.85
+              ],
+              [
+                782.06,
+                186.06
+              ],
+              [
+                799.13,
+                192.26
+              ],
+              [
+                782.06,
+                198.47
+              ],
+              [
+                790.59,
+                202.35
+              ],
+              [
+                790.59,
+                211.66
+              ]
+            ]
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              814.49,
+              173.64
+            ],
+            "text": "8 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_s=15\\,\\mathrm V,\\quad P_8=\\;?",
+            "size": 46
+          },
+          "art-2-22": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.74,
+            "at": [
+              724.34,
+              105.22
+            ],
+            "to": [
+              724.34,
+              173.64
+            ]
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_8\\stackrel{?}{=}V_{XB}",
+            "size": 46
+          },
+          "art-3-18": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.8,
+            "points": [
+              [
+                790.59,
+                60.68
+              ],
+              [
+                790.59,
+                95.98
+              ],
+              [
+                778.65,
+                101.42
+              ],
+              [
+                802.54,
+                110.1
+              ],
+              [
+                778.65,
+                118.79
+              ],
+              [
+                802.54,
+                127.48
+              ],
+              [
+                778.65,
+                136.17
+              ],
+              [
+                802.54,
+                144.86
+              ],
+              [
+                778.65,
+                153.55
+              ],
+              [
+                802.54,
+                162.24
+              ],
+              [
+                778.65,
+                170.93
+              ],
+              [
+                790.59,
+                176.36
+              ],
+              [
+                790.59,
+                211.66
+              ]
+            ]
+          },
+          "art-3-19": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              814.49,
+              136.17
+            ],
+            "text": "12 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_{\\rm branch}=4\\,\\Omega+8\\,\\Omega\\phantom{=12\\,\\Omega}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_{\\rm branch}=4\\,\\Omega+8\\,\\Omega=12\\,\\Omega",
+            "size": 46
+          },
+          "art-4-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              527.74,
+              136.17
+            ],
+            "text": "6 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-6-16": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              527.74,
+              136.17
+            ],
+            "text": "12 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-6-17": {
+            "type": "line",
+            "color": "#111111",
+            "width": 2.8,
+            "at": [
+              503.85,
+              60.68
+            ],
+            "to": [
+              790.59,
+              60.68
+            ]
+          },
+          "art-6-18": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 2.8,
+            "points": [
+              [
+                790.59,
+                60.68
+              ],
+              [
+                790.59,
+                69.86
+              ],
+              [
+                782.19,
+                73.69
+              ],
+              [
+                799.0,
+                79.8
+              ],
+              [
+                782.19,
+                85.92
+              ],
+              [
+                799.0,
+                92.04
+              ],
+              [
+                782.19,
+                98.16
+              ],
+              [
+                799.0,
+                104.27
+              ],
+              [
+                782.19,
+                110.4
+              ],
+              [
+                799.0,
+                116.51
+              ],
+              [
+                782.19,
+                122.63
+              ],
+              [
+                790.59,
+                126.45
+              ],
+              [
+                790.59,
+                135.63
+              ]
+            ]
+          },
+          "art-6-19": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              814.49,
+              98.16
+            ],
+            "text": "4 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-6-20": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 2.8,
+            "points": [
+              [
+                790.59,
+                135.63
+              ],
+              [
+                790.59,
+                144.94
+              ],
+              [
+                782.06,
+                148.82
+              ],
+              [
+                799.13,
+                155.03
+              ],
+              [
+                782.06,
+                161.23
+              ],
+              [
+                799.13,
+                167.44
+              ],
+              [
+                782.06,
+                173.64
+              ],
+              [
+                799.13,
+                179.85
+              ],
+              [
+                782.06,
+                186.06
+              ],
+              [
+                799.13,
+                192.26
+              ],
+              [
+                782.06,
+                198.47
+              ],
+              [
+                790.59,
+                202.35
+              ],
+              [
+                790.59,
+                211.66
+              ]
+            ]
+          },
+          "art-6-21": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              814.49,
+              173.64
+            ],
+            "text": "8 Ω",
+            "size": 24.48,
+            "anchor": "start"
+          },
+          "art-6-22": {
+            "type": "arrow",
+            "color": "#2857b9",
+            "width": 3.74,
+            "at": [
+              724.34,
+              105.22
+            ],
+            "to": [
+              724.34,
+              173.64
+            ]
+          },
+          "art-4-17": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 3.74,
+            "at": [
+              211.67,
+              60.68
+            ],
+            "to": [
+              283.36,
+              60.68
+            ]
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_{\\rm eq}=[3+(12\\parallel12)]\\,\\Omega\\phantom{=9\\,\\Omega}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_{\\rm eq}=[3+(12\\parallel12)]\\,\\Omega=9\\,\\Omega",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_s=\\frac{15\\,\\mathrm V}{9\\,\\Omega}\\phantom{=\\frac53\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_s=\\frac{15\\,\\mathrm V}{9\\,\\Omega}=\\frac53\\,\\mathrm A",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_8=\\frac{I_s}{2}\\phantom{=\\frac56\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_8=\\frac{I_s}{2}=\\frac56\\,\\mathrm A",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_8=8\\left(\\tfrac56\\right)^2\\,\\mathrm W\\phantom{=\\tfrac{50}{9}\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_8=8\\left(\\tfrac56\\right)^2\\,\\mathrm W=\\tfrac{50}{9}\\,\\mathrm W",
+            "size": 46
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_8=\\frac{15-5}{12}\\,\\mathrm A\\phantom{=\\frac56\\,\\mathrm A}",
+            "size": 46
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_8=\\frac{15-5}{12}\\,\\mathrm A=\\frac56\\,\\mathrm A",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Undoing a reduction to find branch power",
+          "say": "A fifteen volt source feeds a three ohm resistor and then two branches. One contains twelve ohms. The other contains four ohms followed by eight ohms. Find the power in the eight ohm resistor.",
+          "hold": 1.7,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "Our target is inside the second branch. Does the eight ohm resistor have the entire branch voltage across it?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-22",
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "No. It shares the branch voltage with the four ohm resistor. Both carry the same current, so replace them with a single twelve ohm resistor.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "trace": [
+                "art-3-18"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-3-19"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-19",
+                "art-1-21"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-18",
+                "art-1-20",
+                "art-2-22"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 22,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The two twelve ohm branches in parallel make six ohms. Add three ohms in series for a total of nine ohms.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-14",
+                "art-4-16",
+                "art-4-17"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-16",
+                "art-3-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-14",
+                "art-1-17",
+                "art-3-18"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "The source current is fifteen volts divided by nine ohms, or five thirds of an amp. Keep the fraction for the next step.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Restore the branches. Each has the same voltage and the same total resistance, so each gets half the current. Five sixths of an amp passes through the eight ohm resistor.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-14",
+                "art-6-16",
+                "art-6-17",
+                "art-6-19",
+                "art-6-21",
+                "art-6-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-6-18",
+                "art-6-20"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-16"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-14"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 19,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 19,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Square that current and multiply by eight ohms. The result is fifty ninths of a watt, or about five point five six watts.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 11,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "As a check, the three ohm resistor drops five volts. That leaves ten volts across the branch. Ten divided by twelve gives five sixths of an amp again.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 22,
+              "show": [
+                "eq-8-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "The first reduction",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "A \\(24\\,\\mathrm V\\) supply drives a \\(4\\,\\Omega\\) resistor followed by two branches. One has \\(12\\,\\Omega\\). The other has \\(2\\,\\Omega\\) and \\(4\\,\\Omega\\) in series. Which is the equivalent resistance in ohms?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(4+12+2+4\\)",
+                "b": "\\(4+[12\\parallel(2+4)]\\)",
+                "c": "\\((4+12)\\parallel(2+4)\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which node gives the current a choice?",
+                "c": "Does the input resistor carry only the current in the twelve ohm path?"
+              }
+            }
+          ],
+          "hint": "Trace which resistor carries all the current before the split.",
+          "solution": "Only the input \\(4\\,\\Omega\\) carries the total. \\(2+4=6\\) in one branch, then \\(12\\parallel6=4\\). The overall resistance is \\(8\\,\\Omega\\).",
+          "review": [
+            {
+              "target": "u03-lesson/film-ladder/step-4",
+              "label": "Reducing a resistor ladder from the far end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "Voltage available to the branches",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "A \\(24\\,\\mathrm V\\) source drives a \\(4\\,\\Omega\\) series resistor followed by two parallel branches. The source current is \\(24/8=3\\) amps. What voltage spans the two branches?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(12\\,\\mathrm V\\)",
+                "b": "\\(24\\,\\mathrm V\\)",
+                "c": "\\(6\\,\\mathrm V\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Did you account for the input drop?",
+                "c": "Do parallel paths divide voltage or share it?"
+              }
+            }
+          ],
+          "hint": "Find the drop across the input resistor first.",
+          "solution": "The input drop is \\(3(4)=12\\) volts, leaving \\(24-12=12\\) volts for the two parallel paths.",
+          "review": [
+            {
+              "target": "u03-lesson/film-ladder/step-7",
+              "label": "Reducing a resistor ladder from the far end"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Power in the inner resistor",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "The \\(2\\,\\Omega\\) and \\(4\\,\\Omega\\) branch has \\(12\\,\\mathrm V\\) across it. What power heats the \\(2\\,\\Omega\\) resistor?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(72\\,\\mathrm W\\)",
+                "b": "\\(18\\,\\mathrm W\\)",
+                "c": "\\(8\\,\\mathrm W\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Which two terminals span all twelve volts?",
+                "b": "Does the entire supply current pass through this branch?"
+              }
+            }
+          ],
+          "hint": "Compute current through the entire series branch before using the individual resistance.",
+          "solution": "The branch current is \\(12/(2+4)=2\\,\\mathrm A\\). Power in the target resistor is \\(2^2(2)=8\\,\\mathrm W\\).",
+          "review": [
+            {
+              "target": "u03-lesson/film-heat/step-4",
+              "label": "Power absorbed by resistors and sources"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

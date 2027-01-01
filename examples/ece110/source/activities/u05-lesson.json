@@ -1,0 +1,6700 @@
+{
+  "title": "Time-average and RMS power",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-cycle",
+      "title": "Energy in a repeating power pulse",
+      "scene": {
+        "alt": "Power versus time shows a six watt pulse lasting one second, followed by two seconds at zero. The pattern repeats.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-3-1": {
+            "type": "area",
+            "points": [
+              [
+                167.08,
+                88.62
+              ],
+              [
+                271.1,
+                88.62
+              ],
+              [
+                271.1,
+                210.26
+              ],
+              [
+                167.08,
+                210.26
+              ]
+            ],
+            "color": "none",
+            "fill": "#def1ec",
+            "width": 0.57
+          },
+          "art-6-2": {
+            "type": "area",
+            "points": [
+              [
+                479.14,
+                88.62
+              ],
+              [
+                583.16,
+                88.62
+              ],
+              [
+                583.16,
+                210.26
+              ],
+              [
+                479.14,
+                210.26
+              ]
+            ],
+            "color": "none",
+            "fill": "#def1ec",
+            "width": 0.57
+          },
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              153.44,
+              210.26
+            ],
+            "to": [
+              814.96,
+              210.26
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                825.31,
+                210.26
+              ],
+              [
+                809.39,
+                216.94
+              ],
+              [
+                809.39,
+                203.57
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              167.08,
+              219.35
+            ],
+            "to": [
+              167.08,
+              52.35
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                167.08,
+                42.01
+              ],
+              [
+                173.77,
+                57.92
+              ],
+              [
+                160.4,
+                57.92
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              34.05
+            ],
+            "text": "Power (W)",
+            "size": 23.4,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              836.68,
+              210.26
+            ],
+            "text": "Time (s)",
+            "size": 23.4,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              228.45
+            ],
+            "text": "0",
+            "size": 20.05,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              271.1,
+              205.71
+            ],
+            "to": [
+              271.1,
+              214.8
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              289.29,
+              235.27
+            ],
+            "text": "1",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              479.14,
+              205.71
+            ],
+            "to": [
+              479.14,
+              214.8
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              497.33,
+              235.27
+            ],
+            "text": "3",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              583.16,
+              205.71
+            ],
+            "to": [
+              583.16,
+              214.8
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              601.35,
+              235.27
+            ],
+            "text": "4",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              791.2,
+              205.71
+            ],
+            "to": [
+              791.2,
+              214.8
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              809.39,
+              235.27
+            ],
+            "text": "6",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              162.53,
+              88.62
+            ],
+            "to": [
+              171.63,
+              88.62
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              88.62
+            ],
+            "text": "6",
+            "size": 21.17,
+            "anchor": "end"
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.91,
+            "points": [
+              [
+                167.08,
+                210.26
+              ],
+              [
+                167.08,
+                88.62
+              ],
+              [
+                271.1,
+                88.62
+              ],
+              [
+                271.1,
+                210.26
+              ],
+              [
+                479.14,
+                210.26
+              ],
+              [
+                479.14,
+                88.62
+              ],
+              [
+                583.16,
+                88.62
+              ],
+              [
+                583.16,
+                210.26
+              ],
+              [
+                791.2,
+                210.26
+              ]
+            ]
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "p(t)\\quad [\\mathrm W]",
+            "size": 46
+          },
+          "art-2-19": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 1.96,
+            "at": [
+              168.22,
+              48.83
+            ],
+            "to": [
+              469.37,
+              48.83
+            ]
+          },
+          "art-2-20": {
+            "type": "area",
+            "points": [
+              [
+                479.71,
+                48.83
+              ],
+              [
+                463.79,
+                55.51
+              ],
+              [
+                463.79,
+                42.14
+              ]
+            ],
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-2-21": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 1.96,
+            "at": [
+              479.71,
+              48.83
+            ],
+            "to": [
+              178.56,
+              48.83
+            ]
+          },
+          "art-6-21": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 1.96,
+            "at": [
+              168.22,
+              48.83
+            ],
+            "to": [
+              780.86,
+              48.83
+            ]
+          },
+          "art-6-22": {
+            "type": "area",
+            "points": [
+              [
+                791.2,
+                48.83
+              ],
+              [
+                775.29,
+                55.51
+              ],
+              [
+                775.29,
+                42.14
+              ]
+            ],
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-6-23": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 1.96,
+            "at": [
+              791.2,
+              48.83
+            ],
+            "to": [
+              178.56,
+              48.83
+            ]
+          },
+          "art-2-22": {
+            "type": "area",
+            "points": [
+              [
+                168.22,
+                48.83
+              ],
+              [
+                184.13,
+                42.14
+              ],
+              [
+                184.13,
+                55.51
+              ]
+            ],
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-2-23": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              323.96,
+              70.43
+            ],
+            "text": "T",
+            "size": 22.28,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "T=t_2-t_1",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E=(6\\,\\mathrm W)(1\\,\\mathrm s)\\phantom{=6\\,\\mathrm J}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E=(6\\,\\mathrm W)(1\\,\\mathrm s)=6\\,\\mathrm J",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}T=E",
+            "size": 46
+          },
+          "art-6-25": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              479.71,
+              70.43
+            ],
+            "text": "2T",
+            "size": 22.28,
+            "anchor": "middle"
+          },
+          "art-5-25": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 2.93,
+            "at": [
+              167.08,
+              169.33
+            ],
+            "to": [
+              791.2,
+              169.33
+            ]
+          },
+          "art-5-26": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              808.26,
+              169.33
+            ],
+            "text": "2 W",
+            "size": 24.51,
+            "anchor": "start"
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\frac{6\\,\\mathrm J}{3\\,\\mathrm s}\\phantom{=2\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\frac{6\\,\\mathrm J}{3\\,\\mathrm s}=2\\,\\mathrm W",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\frac{2E}{2T}\\phantom{=\\frac{E}{T}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\frac{2E}{2T}=\\frac{E}{T}",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "P_{\\rm avg}=\\frac1T\\int_{0}^{T} p(t)\\,dt",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Energy in a repeating power pulse",
+          "say": "In this unit we'll predict heating from a changing voltage and find that voltage inside a circuit. First watch a heater draw six watts for one second, then switch off for two.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The pulse repeats. Mark two successive rising edges. How many seconds make up one complete cycle, including the time the heater stays off?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-19",
+                "art-2-20",
+                "art-2-21",
+                "art-2-22",
+                "art-2-23"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Three seconds. The heater draws six joules per second during the first second. The rectangle has area six watts times one second, or six joules.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 23,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Prediction 4",
+          "say": "Spread those six joules evenly across the whole three seconds. What constant power delivers the same energy in that time?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-5",
+          "label": "Result 5",
+          "say": "Six joules divided by three seconds gives two watts. We averaged the power over the entire period, including the silent part of the cycle.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-25",
+                "art-5-26"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Two cycles deliver twelve joules in six seconds. Both energy and elapsed time double. Their ratio stays at two watts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-2",
+                "art-6-21",
+                "art-6-22",
+                "art-6-23",
+                "art-6-25"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-23"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-19",
+                "art-2-20",
+                "art-2-21"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "For any repeating power trace, add up the signed area over one full period and divide by the period. The integral is shorthand for that area.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "art-6-25",
+                "art-5-26"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-6-2",
+                "art-6-21",
+                "art-6-22",
+                "art-6-23",
+                "art-2-22",
+                "art-5-25"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-cycle",
+      "kind": "problem",
+      "title": "A different off time",
+      "parts": [
+        {
+          "id": "extra-answer-predict-cycle",
+          "prompt": "A heater draws \\(6\\,\\mathrm W\\) for one second and then turns off for five seconds. The pattern repeats. What is the average power?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "6 W",
+                "b": "1 W",
+                "c": "1.2 W"
+              },
+              "key": "b",
+              "errors": {
+                "a": "How long does the heater actually draw this power?",
+                "c": "Have you counted the on time in the period?"
+              }
+            }
+          ],
+          "hint": "Measure the time from one rising edge to the next.",
+          "solution": "One period is six seconds and one pulse supplies six joules. Their ratio is \\(1\\,\\mathrm W\\).",
+          "review": [
+            {
+              "target": "u05-lesson/film-cycle/step-5",
+              "label": "Energy in a repeating power pulse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-ramps",
+      "title": "Signed area under a power ramp",
+      "scene": {
+        "alt": "Motor input power decreases along a straight line from three watts at zero seconds to negative one watt at four seconds.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-3-1": {
+            "type": "area",
+            "points": [
+              [
+                167.08,
+                76.11
+              ],
+              [
+                479.14,
+                188.66
+              ],
+              [
+                479.14,
+                188.66
+              ],
+              [
+                167.08,
+                188.66
+              ]
+            ],
+            "color": "none",
+            "fill": "#def1ec",
+            "width": 0.57
+          },
+          "art-3-2": {
+            "type": "area",
+            "points": [
+              [
+                479.14,
+                188.66
+              ],
+              [
+                583.16,
+                226.17
+              ],
+              [
+                583.16,
+                188.66
+              ],
+              [
+                479.14,
+                188.66
+              ]
+            ],
+            "color": "none",
+            "fill": "#f9e3d3",
+            "width": 0.57
+          },
+          "art-5-3": {
+            "type": "area",
+            "points": [
+              [
+                583.16,
+                226.17
+              ],
+              [
+                791.2,
+                226.17
+              ],
+              [
+                791.2,
+                188.66
+              ],
+              [
+                583.16,
+                188.66
+              ]
+            ],
+            "color": "none",
+            "fill": "#f9e3d3",
+            "width": 0.57
+          },
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              153.44,
+              188.66
+            ],
+            "to": [
+              814.96,
+              188.66
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                825.31,
+                188.66
+              ],
+              [
+                809.39,
+                195.34
+              ],
+              [
+                809.39,
+                181.97
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              167.08,
+              237.54
+            ],
+            "to": [
+              167.08,
+              61.45
+            ]
+          },
+          "art-7-1": {
+            "type": "area",
+            "points": [
+              [
+                167.08,
+                77.25
+              ],
+              [
+                479.14,
+                151.14
+              ],
+              [
+                479.14,
+                151.14
+              ],
+              [
+                167.08,
+                151.14
+              ]
+            ],
+            "color": "none",
+            "fill": "#def1ec",
+            "width": 0.57
+          },
+          "art-7-2": {
+            "type": "area",
+            "points": [
+              [
+                479.14,
+                151.14
+              ],
+              [
+                791.2,
+                225.04
+              ],
+              [
+                791.2,
+                151.14
+              ],
+              [
+                479.14,
+                151.14
+              ]
+            ],
+            "color": "none",
+            "fill": "#f9e3d3",
+            "width": 0.57
+          },
+          "art-7-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              153.44,
+              151.14
+            ],
+            "to": [
+              814.96,
+              151.14
+            ]
+          },
+          "art-7-4": {
+            "type": "area",
+            "points": [
+              [
+                825.31,
+                151.14
+              ],
+              [
+                809.39,
+                157.83
+              ],
+              [
+                809.39,
+                144.46
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-5": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              167.08,
+              236.4
+            ],
+            "to": [
+              167.08,
+              61.45
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                167.08,
+                51.1
+              ],
+              [
+                173.77,
+                67.02
+              ],
+              [
+                160.4,
+                67.02
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              43.14
+            ],
+            "text": "Power (W)",
+            "size": 23.4,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              836.68,
+              188.66
+            ],
+            "text": "Time (s)",
+            "size": 23.4,
+            "anchor": "start"
+          },
+          "art-7-8": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              836.68,
+              151.14
+            ],
+            "text": "Time (s)",
+            "size": 23.4,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              140,
+              192
+            ],
+            "text": "0",
+            "size": 20.05,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              479.14,
+              184.11
+            ],
+            "to": [
+              479.14,
+              193.2
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              497.33,
+              213.67
+            ],
+            "text": "3",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              583.16,
+              184.11
+            ],
+            "to": [
+              583.16,
+              193.2
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              601.35,
+              213.67
+            ],
+            "text": "4",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              791.2,
+              184.11
+            ],
+            "to": [
+              791.2,
+              193.2
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              809.39,
+              213.67
+            ],
+            "text": "6",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              162.53,
+              226.17
+            ],
+            "to": [
+              171.63,
+              226.17
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              226.17
+            ],
+            "text": "−1",
+            "size": 21.17,
+            "anchor": "end"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              162.53,
+              76.11
+            ],
+            "to": [
+              171.63,
+              76.11
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              76.11
+            ],
+            "text": "3",
+            "size": 21.17,
+            "anchor": "end"
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.91,
+            "at": [
+              167.08,
+              76.11
+            ],
+            "to": [
+              583.16,
+              226.17
+            ]
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "p(0)=3\\,\\mathrm W,\\quad p(4\\,\\mathrm s)=-1\\,\\mathrm W",
+            "size": 46
+          },
+          "art-5-21": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.91,
+            "points": [
+              [
+                167.08,
+                76.11
+              ],
+              [
+                583.16,
+                226.17
+              ],
+              [
+                791.2,
+                226.17
+              ],
+              [
+                791.2,
+                76.11
+              ]
+            ]
+          },
+          "art-2-19": {
+            "type": "circle",
+            "at": [
+              479.14,
+              188.66
+            ],
+            "r": 6.82,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "t_0=3\\,\\mathrm s",
+            "size": 46
+          },
+          "art-3-22": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              242.11,
+              156.83
+            ],
+            "text": "+",
+            "size": 26.74,
+            "anchor": "middle"
+          },
+          "art-3-23": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              518.36,
+              215.94
+            ],
+            "text": "−",
+            "size": 26.74,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_1\\phantom{=(4.5-0.5)\\,\\mathrm J=4\\,\\mathrm J}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_1=(4.5-0.5)\\,\\mathrm J\\phantom{=4\\,\\mathrm J}",
+            "size": 46
+          },
+          "eq-3-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_1=(4.5-0.5)\\,\\mathrm J=4\\,\\mathrm J",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_1=4\\,\\mathrm s\\left(\\frac{3-1}{2}\\,\\mathrm W\\right)",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_2=(-1\\,\\mathrm W)(2\\,\\mathrm s)\\phantom{=-2\\,\\mathrm J}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "E_2=(-1\\,\\mathrm W)(2\\,\\mathrm s)=-2\\,\\mathrm J",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}\\phantom{=\\frac{(4-2)\\,\\mathrm J}{6\\,\\mathrm s}=\\frac13\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\frac{(4-2)\\,\\mathrm J}{6\\,\\mathrm s}\\phantom{=\\frac13\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-6-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\frac{(4-2)\\,\\mathrm J}{6\\,\\mathrm s}=\\frac13\\,\\mathrm W",
+            "size": 46
+          },
+          "art-7-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              479.14,
+              146.59
+            ],
+            "to": [
+              479.14,
+              155.69
+            ]
+          },
+          "art-7-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              497.33,
+              176.15
+            ],
+            "text": "2",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-7-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              791.2,
+              146.59
+            ],
+            "to": [
+              791.2,
+              155.69
+            ]
+          },
+          "art-7-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              809.39,
+              176.15
+            ],
+            "text": "4",
+            "size": 21.17,
+            "anchor": "middle"
+          },
+          "art-7-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              162.53,
+              225.04
+            ],
+            "to": [
+              171.63,
+              225.04
+            ]
+          },
+          "art-7-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              225.04
+            ],
+            "text": "−2",
+            "size": 21.17,
+            "anchor": "end"
+          },
+          "art-7-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.96,
+            "at": [
+              162.53,
+              77.25
+            ],
+            "to": [
+              171.63,
+              77.25
+            ]
+          },
+          "art-7-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.17,
+              77.25
+            ],
+            "text": "2",
+            "size": 21.17,
+            "anchor": "end"
+          },
+          "art-7-18": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.91,
+            "at": [
+              167.08,
+              77.25
+            ],
+            "to": [
+              791.2,
+              225.04
+            ]
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "p_b=-p_a\\quad\\Rightarrow\\quad E_{ab}=0",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Signed area under a power ramp",
+          "say": "A motor can return energy while braking. Here positive power means electrical energy enters the motor. During the first four seconds its power falls steadily from three watts to negative one watt.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The slope is negative one watt per second. The line crosses zero after three seconds. Should we add or subtract the small triangle below the axis?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-19"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "Subtract it. The upper triangle contributes half times three seconds times three watts, or four and a half joules. The lower triangle returns half a joule.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-1",
+                "art-3-2",
+                "art-3-22",
+                "art-3-23"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 3,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Here is a shortcut for any straight ramp. Its signed area is its duration times the mean of the two endpoint powers. Three and negative one average to one watt.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 9,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "For two more seconds the motor stays at negative one watt. This flat part returns another two joules. Then the six second cycle repeats.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-3"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-5-21"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-18"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 16,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "The net input is four minus two, or two joules. Divide by six seconds and we have an average input of one third of a watt.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 4,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-6-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-6-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-6-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "A straight ramp with equal and opposite endpoint powers contributes zero net energy. Keep its time in the denominator even if its area cancels.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-3",
+                "art-7-4",
+                "art-7-5",
+                "art-7-8",
+                "art-7-10",
+                "art-7-11",
+                "art-7-12",
+                "art-7-13",
+                "art-7-14",
+                "art-7-15",
+                "art-7-16",
+                "art-7-17",
+                "art-7-18"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-6",
+                "art-1-9",
+                "art-1-11",
+                "art-1-13",
+                "art-1-15",
+                "art-1-17",
+                "art-3-22",
+                "art-3-23"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-3-1",
+                "art-3-2",
+                "art-5-3",
+                "art-1-1",
+                "art-1-2",
+                "art-1-3",
+                "art-1-8",
+                "art-1-10",
+                "art-1-12",
+                "art-1-14",
+                "art-1-16",
+                "art-5-21",
+                "art-2-19"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2",
+                "eq-6-3"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-ramps",
+      "kind": "problem",
+      "title": "A ramp and a plateau",
+      "parts": [
+        {
+          "id": "extra-answer-predict-ramps",
+          "prompt": "Power rises linearly from \\(-4\\) to \\(+4\\,\\mathrm W\\) in \\(2\\,\\mathrm s\\), stays at \\(+4\\,\\mathrm W\\) for \\(2\\,\\mathrm s\\), then jumps back to start. What is its average?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "2 W",
+                "b": "4 W",
+                "c": "3 W"
+              },
+              "key": "a",
+              "errors": {
+                "b": "A zero area interval still contributes time.",
+                "c": "Have you counted the negative triangle as returned energy?"
+              }
+            }
+          ],
+          "hint": "Find the signed area of the ramp separately from the plateau.",
+          "solution": "The two ramp triangles cancel. The plateau contributes \\(8\\,\\mathrm J\\) over a total period of \\(4\\,\\mathrm s\\), so the average is \\(2\\,\\mathrm W\\).",
+          "review": [
+            {
+              "target": "u05-lesson/film-ramps/step-7",
+              "label": "Signed area under a power ramp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-rms",
+      "title": "RMS voltage and resistor heating",
+      "scene": {
+        "alt": "Voltage across two ohms alternates between positive and negative four volts at one second intervals.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              154.24,
+              150.39
+            ],
+            "to": [
+              591.54,
+              150.39
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                601.77,
+                150.39
+              ],
+              [
+                586.03,
+                157.0
+              ],
+              [
+                586.03,
+                143.78
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-7-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              154.24,
+              150.39
+            ],
+            "to": [
+              808.55,
+              150.39
+            ]
+          },
+          "art-7-2": {
+            "type": "area",
+            "points": [
+              [
+                818.78,
+                150.39
+              ],
+              [
+                803.04,
+                157.0
+              ],
+              [
+                803.04,
+                143.78
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              167.74,
+              238.1
+            ],
+            "to": [
+              167.74,
+              60.55
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                167.74,
+                50.32
+              ],
+              [
+                174.35,
+                66.06
+              ],
+              [
+                161.12,
+                66.06
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.99,
+              42.45
+            ],
+            "text": "Voltage (V)",
+            "size": 23.14,
+            "anchor": "end"
+          },
+          "art-1-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              613.01,
+              150.39
+            ],
+            "text": "Time (s)",
+            "size": 23.14,
+            "anchor": "start"
+          },
+          "art-7-6": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              830.03,
+              150.39
+            ],
+            "text": "Time (s)",
+            "size": 23.14,
+            "anchor": "start"
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.99,
+              168.38
+            ],
+            "text": "0",
+            "size": 19.84,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              267.81,
+              145.89
+            ],
+            "to": [
+              267.81,
+              154.89
+            ]
+          },
+          "art-1-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              285.8,
+              175.13
+            ],
+            "text": "1",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-1-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              367.89,
+              145.89
+            ],
+            "to": [
+              367.89,
+              154.89
+            ]
+          },
+          "art-1-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              385.88,
+              175.13
+            ],
+            "text": "2",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              467.96,
+              145.89
+            ],
+            "to": [
+              467.96,
+              154.89
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              485.95,
+              175.13
+            ],
+            "text": "3",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              568.04,
+              145.89
+            ],
+            "to": [
+              568.04,
+              154.89
+            ]
+          },
+          "art-1-15": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              586.03,
+              175.13
+            ],
+            "text": "4",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-7-8": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              476.39,
+              145.89
+            ],
+            "to": [
+              476.39,
+              154.89
+            ]
+          },
+          "art-7-9": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              494.38,
+              175.13
+            ],
+            "text": "1",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-7-10": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              785.05,
+              145.89
+            ],
+            "to": [
+              785.05,
+              154.89
+            ]
+          },
+          "art-7-11": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              803.04,
+              175.13
+            ],
+            "text": "2",
+            "size": 20.94,
+            "anchor": "middle"
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              163.24,
+              226.85
+            ],
+            "to": [
+              172.23,
+              226.85
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.99,
+              226.85
+            ],
+            "text": "−4",
+            "size": 20.94,
+            "anchor": "end"
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.93,
+            "at": [
+              163.24,
+              73.93
+            ],
+            "to": [
+              172.23,
+              73.93
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              151.99,
+              73.93
+            ],
+            "text": "4",
+            "size": 20.94,
+            "anchor": "end"
+          },
+          "art-1-20": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.87,
+            "points": [
+              [
+                167.74,
+                73.93
+              ],
+              [
+                267.81,
+                73.93
+              ],
+              [
+                267.81,
+                226.85
+              ],
+              [
+                367.89,
+                226.85
+              ],
+              [
+                367.89,
+                73.93
+              ],
+              [
+                467.96,
+                73.93
+              ],
+              [
+                467.96,
+                226.85
+              ],
+              [
+                568.04,
+                226.85
+              ]
+            ]
+          },
+          "art-5-20": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.87,
+            "points": [
+              [
+                167.74,
+                73.93
+              ],
+              [
+                267.81,
+                73.93
+              ],
+              [
+                267.81,
+                150.39
+              ],
+              [
+                367.89,
+                150.39
+              ],
+              [
+                367.89,
+                73.93
+              ],
+              [
+                467.96,
+                73.93
+              ],
+              [
+                467.96,
+                150.39
+              ],
+              [
+                568.04,
+                150.39
+              ]
+            ]
+          },
+          "art-1-21": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 2.9,
+            "points": [
+              [
+                873.88,
+                72.81
+              ],
+              [
+                873.88,
+                106.54
+              ],
+              [
+                862.64,
+                112.16
+              ],
+              [
+                885.13,
+                123.41
+              ],
+              [
+                862.64,
+                134.65
+              ],
+              [
+                885.13,
+                145.89
+              ],
+              [
+                862.64,
+                157.14
+              ],
+              [
+                885.13,
+                168.38
+              ],
+              [
+                862.64,
+                179.63
+              ],
+              [
+                885.13,
+                190.87
+              ],
+              [
+                873.88,
+                196.49
+              ],
+              [
+                873.88,
+                230.23
+              ]
+            ]
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              898.62,
+              151.52
+            ],
+            "text": "2 Ω",
+            "size": 25.34,
+            "anchor": "start"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "R=2\\,\\Omega,\\qquad v=\\pm4\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=vi\\phantom{=\\frac{v^2}{R}=8\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=vi=\\frac{v^2}{R}\\phantom{=8\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-2-3": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "p=vi=\\frac{v^2}{R}=8\\,\\mathrm W",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\overline v=0,\\qquad \\overline{v^2}\\phantom{=16\\,\\mathrm V^2}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\overline v=0,\\qquad \\overline{v^2}=16\\,\\mathrm V^2",
+            "size": 46
+          },
+          "art-4-23": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 2.9,
+            "at": [
+              167.74,
+              73.93
+            ],
+            "to": [
+              568.04,
+              73.93
+            ]
+          },
+          "art-4-24": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              598.39,
+              73.93
+            ],
+            "text": "+4 V DC",
+            "size": 24.24,
+            "anchor": "start"
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm RMS}=\\sqrt{\\overline{v^2}}\\phantom{=4\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm RMS}=\\sqrt{\\overline{v^2}}=4\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=4\\,\\mathrm V\\quad\\text{or}\\quad 0\\,\\mathrm V",
+            "size": 46
+          },
+          "art-6-23": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 2.9,
+            "at": [
+              167.74,
+              96.42
+            ],
+            "to": [
+              568.04,
+              96.42
+            ]
+          },
+          "art-6-24": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              598.39,
+              96.42
+            ],
+            "text": "2.83 V DC",
+            "size": 24.24,
+            "anchor": "start"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm RMS}=\\sqrt8\\,\\mathrm V,\\qquad P_{\\rm avg}\\phantom{=4\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{\\rm RMS}=\\sqrt8\\,\\mathrm V,\\qquad P_{\\rm avg}=4\\,\\mathrm W",
+            "size": 46
+          },
+          "art-7-16": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.87,
+            "points": [
+              [
+                167.74,
+                150.39
+              ],
+              [
+                170.83,
+                145.59
+              ],
+              [
+                173.91,
+                140.81
+              ],
+              [
+                177.0,
+                136.07
+              ],
+              [
+                180.08,
+                131.38
+              ],
+              [
+                183.16,
+                126.77
+              ],
+              [
+                186.26,
+                122.25
+              ],
+              [
+                189.35,
+                117.84
+              ],
+              [
+                192.43,
+                113.56
+              ],
+              [
+                195.51,
+                109.42
+              ],
+              [
+                198.6,
+                105.45
+              ],
+              [
+                201.68,
+                101.66
+              ],
+              [
+                204.77,
+                98.05
+              ],
+              [
+                207.87,
+                94.65
+              ],
+              [
+                210.95,
+                91.48
+              ],
+              [
+                214.04,
+                88.54
+              ],
+              [
+                217.12,
+                85.84
+              ],
+              [
+                220.21,
+                83.39
+              ],
+              [
+                223.29,
+                81.21
+              ],
+              [
+                226.38,
+                79.31
+              ],
+              [
+                229.47,
+                77.68
+              ],
+              [
+                232.55,
+                76.34
+              ],
+              [
+                235.64,
+                75.28
+              ],
+              [
+                238.72,
+                74.54
+              ],
+              [
+                241.81,
+                74.08
+              ],
+              [
+                244.89,
+                73.93
+              ],
+              [
+                247.99,
+                74.08
+              ],
+              [
+                251.08,
+                74.54
+              ],
+              [
+                254.16,
+                75.28
+              ],
+              [
+                257.25,
+                76.34
+              ],
+              [
+                260.33,
+                77.68
+              ],
+              [
+                263.43,
+                79.31
+              ],
+              [
+                266.51,
+                81.21
+              ],
+              [
+                269.6,
+                83.39
+              ],
+              [
+                272.68,
+                85.84
+              ],
+              [
+                275.76,
+                88.54
+              ],
+              [
+                278.85,
+                91.48
+              ],
+              [
+                281.93,
+                94.65
+              ],
+              [
+                285.03,
+                98.05
+              ],
+              [
+                288.12,
+                101.66
+              ],
+              [
+                291.2,
+                105.45
+              ],
+              [
+                294.28,
+                109.42
+              ],
+              [
+                297.37,
+                113.56
+              ],
+              [
+                300.45,
+                117.84
+              ],
+              [
+                303.55,
+                122.25
+              ],
+              [
+                306.63,
+                126.77
+              ],
+              [
+                309.72,
+                131.38
+              ],
+              [
+                312.8,
+                136.07
+              ],
+              [
+                315.89,
+                140.81
+              ],
+              [
+                318.97,
+                145.59
+              ],
+              [
+                322.06,
+                150.39
+              ],
+              [
+                325.16,
+                155.19
+              ],
+              [
+                328.24,
+                159.97
+              ],
+              [
+                331.33,
+                164.72
+              ],
+              [
+                334.41,
+                169.41
+              ],
+              [
+                337.5,
+                174.02
+              ],
+              [
+                340.58,
+                178.54
+              ],
+              [
+                343.67,
+                182.94
+              ],
+              [
+                346.76,
+                187.23
+              ],
+              [
+                349.84,
+                191.37
+              ],
+              [
+                352.93,
+                195.34
+              ],
+              [
+                356.01,
+                199.13
+              ],
+              [
+                359.1,
+                202.73
+              ],
+              [
+                362.2,
+                206.13
+              ],
+              [
+                365.28,
+                209.3
+              ],
+              [
+                368.37,
+                212.25
+              ],
+              [
+                371.45,
+                214.95
+              ],
+              [
+                374.54,
+                217.4
+              ],
+              [
+                377.62,
+                219.58
+              ],
+              [
+                380.7,
+                221.48
+              ],
+              [
+                383.8,
+                223.11
+              ],
+              [
+                386.88,
+                224.45
+              ],
+              [
+                389.97,
+                225.5
+              ],
+              [
+                393.05,
+                226.25
+              ],
+              [
+                396.14,
+                226.71
+              ],
+              [
+                399.23,
+                226.85
+              ],
+              [
+                402.32,
+                226.71
+              ],
+              [
+                405.41,
+                226.25
+              ],
+              [
+                408.49,
+                225.5
+              ],
+              [
+                411.58,
+                224.45
+              ],
+              [
+                414.66,
+                223.11
+              ],
+              [
+                417.75,
+                221.48
+              ],
+              [
+                420.84,
+                219.58
+              ],
+              [
+                423.92,
+                217.4
+              ],
+              [
+                427.01,
+                214.95
+              ],
+              [
+                430.09,
+                212.25
+              ],
+              [
+                433.18,
+                209.3
+              ],
+              [
+                436.26,
+                206.13
+              ],
+              [
+                439.35,
+                202.73
+              ],
+              [
+                442.45,
+                199.13
+              ],
+              [
+                445.53,
+                195.34
+              ],
+              [
+                448.62,
+                191.37
+              ],
+              [
+                451.7,
+                187.23
+              ],
+              [
+                454.79,
+                182.94
+              ],
+              [
+                457.87,
+                178.54
+              ],
+              [
+                460.96,
+                174.02
+              ],
+              [
+                464.05,
+                169.41
+              ],
+              [
+                467.13,
+                164.72
+              ],
+              [
+                470.22,
+                159.97
+              ],
+              [
+                473.3,
+                155.19
+              ],
+              [
+                476.39,
+                150.39
+              ],
+              [
+                479.49,
+                145.59
+              ],
+              [
+                482.57,
+                140.81
+              ],
+              [
+                485.66,
+                136.07
+              ],
+              [
+                488.74,
+                131.38
+              ],
+              [
+                491.83,
+                126.77
+              ],
+              [
+                494.91,
+                122.25
+              ],
+              [
+                498.01,
+                117.84
+              ],
+              [
+                501.09,
+                113.56
+              ],
+              [
+                504.18,
+                109.42
+              ],
+              [
+                507.26,
+                105.45
+              ],
+              [
+                510.35,
+                101.66
+              ],
+              [
+                513.43,
+                98.05
+              ],
+              [
+                516.51,
+                94.65
+              ],
+              [
+                519.61,
+                91.48
+              ],
+              [
+                522.69,
+                88.54
+              ],
+              [
+                525.78,
+                85.84
+              ],
+              [
+                528.86,
+                83.39
+              ],
+              [
+                531.95,
+                81.21
+              ],
+              [
+                535.03,
+                79.31
+              ],
+              [
+                538.13,
+                77.68
+              ],
+              [
+                541.21,
+                76.34
+              ],
+              [
+                544.3,
+                75.28
+              ],
+              [
+                547.38,
+                74.54
+              ],
+              [
+                550.47,
+                74.08
+              ],
+              [
+                553.55,
+                73.93
+              ],
+              [
+                556.64,
+                74.08
+              ],
+              [
+                559.74,
+                74.54
+              ],
+              [
+                562.82,
+                75.28
+              ],
+              [
+                565.91,
+                76.34
+              ],
+              [
+                568.99,
+                77.68
+              ],
+              [
+                572.08,
+                79.31
+              ],
+              [
+                575.16,
+                81.21
+              ],
+              [
+                578.26,
+                83.39
+              ],
+              [
+                581.34,
+                85.84
+              ],
+              [
+                584.43,
+                88.54
+              ],
+              [
+                587.51,
+                91.48
+              ],
+              [
+                590.6,
+                94.65
+              ],
+              [
+                593.68,
+                98.05
+              ],
+              [
+                596.76,
+                101.66
+              ],
+              [
+                599.86,
+                105.45
+              ],
+              [
+                602.94,
+                109.42
+              ],
+              [
+                606.03,
+                113.56
+              ],
+              [
+                609.11,
+                117.84
+              ],
+              [
+                612.2,
+                122.25
+              ],
+              [
+                615.28,
+                126.77
+              ],
+              [
+                618.38,
+                131.38
+              ],
+              [
+                621.46,
+                136.07
+              ],
+              [
+                624.55,
+                140.81
+              ],
+              [
+                627.63,
+                145.59
+              ],
+              [
+                630.72,
+                150.39
+              ],
+              [
+                633.81,
+                155.19
+              ],
+              [
+                636.9,
+                159.97
+              ],
+              [
+                639.99,
+                164.72
+              ],
+              [
+                643.07,
+                169.41
+              ],
+              [
+                646.16,
+                174.02
+              ],
+              [
+                649.24,
+                178.54
+              ],
+              [
+                652.33,
+                182.94
+              ],
+              [
+                655.41,
+                187.23
+              ],
+              [
+                658.51,
+                191.37
+              ],
+              [
+                661.59,
+                195.34
+              ],
+              [
+                664.68,
+                199.13
+              ],
+              [
+                667.76,
+                202.73
+              ],
+              [
+                670.84,
+                206.13
+              ],
+              [
+                673.93,
+                209.3
+              ],
+              [
+                677.02,
+                212.25
+              ],
+              [
+                680.11,
+                214.95
+              ],
+              [
+                683.19,
+                217.4
+              ],
+              [
+                686.28,
+                219.58
+              ],
+              [
+                689.36,
+                221.48
+              ],
+              [
+                692.45,
+                223.11
+              ],
+              [
+                695.53,
+                224.45
+              ],
+              [
+                698.63,
+                225.5
+              ],
+              [
+                701.71,
+                226.25
+              ],
+              [
+                704.8,
+                226.71
+              ],
+              [
+                707.89,
+                226.85
+              ],
+              [
+                710.97,
+                226.71
+              ],
+              [
+                714.07,
+                226.25
+              ],
+              [
+                717.15,
+                225.5
+              ],
+              [
+                720.24,
+                224.45
+              ],
+              [
+                723.32,
+                223.11
+              ],
+              [
+                726.41,
+                221.48
+              ],
+              [
+                729.49,
+                219.58
+              ],
+              [
+                732.58,
+                217.4
+              ],
+              [
+                735.67,
+                214.95
+              ],
+              [
+                738.76,
+                212.25
+              ],
+              [
+                741.84,
+                209.3
+              ],
+              [
+                744.93,
+                206.13
+              ],
+              [
+                748.01,
+                202.73
+              ],
+              [
+                751.09,
+                199.13
+              ],
+              [
+                754.19,
+                195.34
+              ],
+              [
+                757.27,
+                191.37
+              ],
+              [
+                760.36,
+                187.23
+              ],
+              [
+                763.44,
+                182.94
+              ],
+              [
+                766.53,
+                178.54
+              ],
+              [
+                769.61,
+                174.02
+              ],
+              [
+                772.7,
+                169.41
+              ],
+              [
+                775.79,
+                164.72
+              ],
+              [
+                778.88,
+                159.97
+              ],
+              [
+                781.96,
+                155.19
+              ],
+              [
+                785.05,
+                150.39
+              ]
+            ]
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=V_p\\sin(\\omega t),\\quad V_{\\rm RMS}\\phantom{=V_p/\\sqrt2}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "v=V_p\\sin(\\omega t),\\quad V_{\\rm RMS}=V_p/\\sqrt2",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "RMS voltage and resistor heating",
+          "say": "Now the graph shows voltage across a two ohm resistor. The voltage alternates between positive four and negative four volts for equal times. Does the resistor heat up?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Yes. When the voltage reverses so does the current. Their product stays positive. Squaring either voltage gives sixteen volts squared, so the power stays at eight watts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 10,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-2-2"
+              ]
+            },
+            {
+              "at": 25,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 25,
+              "show": [
+                "eq-2-3"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The average voltage here is zero. Squaring that average would predict no heating. We need to square the voltage first, then average the squares.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-3": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Take the square root to return to volts. This root mean square voltage is four volts. A constant four volts would heat this resistor just as much.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-23",
+                "art-4-24"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 14,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Change the negative interval to zero volts. Now half of each cycle contributes sixteen volts squared and half contributes zero. What is the new mean square?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "trace": [
+                "art-5-20"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-4-24",
+                "eq-3-2",
+                "eq-4-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-20",
+                "art-4-23"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "The mean square is eight volts squared. The effective voltage is the square root of eight volts. The average power is eight volts squared divided by two ohms, or four watts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-23",
+                "art-6-24"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 29,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 29,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "For a pure sine wave the squared sine also averages to one half. Divide its peak voltage by the square root of two. Other waveforms can give different ratios.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-1",
+                "art-7-2",
+                "art-7-6",
+                "art-7-8",
+                "art-7-9",
+                "art-7-10",
+                "art-7-11"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "trace": [
+                "art-7-16"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-6",
+                "art-1-9",
+                "art-1-11",
+                "art-1-13",
+                "art-1-15",
+                "art-1-22",
+                "art-6-24"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-1",
+                "art-1-2",
+                "art-1-8",
+                "art-1-10",
+                "art-1-12",
+                "art-1-14",
+                "art-5-20",
+                "art-1-21",
+                "art-6-23"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-1",
+                "eq-6-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-rms",
+      "kind": "problem",
+      "title": "Equal magnitudes of opposite sign",
+      "parts": [
+        {
+          "id": "extra-answer-predict-rms",
+          "prompt": "A resistor sees \\(+3\\,\\mathrm V\\) for one quarter of a period and \\(-3\\,\\mathrm V\\) for the rest. What is the RMS voltage?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(1.5\\,\\mathrm V\\)",
+                "b": "\\(3/\\sqrt2\\,\\mathrm V\\)",
+                "c": "\\(3\\,\\mathrm V\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Is the magnitude of the mean equal to the root of the mean square here?",
+                "b": "Is this a sinusoid?"
+              }
+            }
+          ],
+          "hint": "Sketch the square of the voltage before averaging.",
+          "solution": "\\(v^2\\) stays at \\(9\\,\\mathrm V^2\\) throughout. The positive square root gives \\(3\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u05-lesson/film-rms/step-3",
+              "label": "RMS voltage and resistor heating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-branches",
+      "title": "Reduction of a loaded voltage divider",
+      "scene": {
+        "alt": "Twelve volts feeds two ohms before splitting between a six ohm branch and a series path of two and four ohms. The output is across the four ohm resistor.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "art-1-29",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              115.33,
+              76.57
+            ],
+            "to": [
+              115.33,
+              119.63
+            ]
+          },
+          "art-1-2": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              115.33,
+              189.45
+            ],
+            "to": [
+              115.33,
+              232.5
+            ]
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              115.33,
+              154.54
+            ],
+            "r": 36.07,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-4": {
+            "type": "circle",
+            "at": [
+              115.33,
+              154.54
+            ],
+            "r": 32.58,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-5": {
+            "type": "line",
+            "width": 2.65,
+            "color": "#2857b9",
+            "at": [
+              108.21,
+              139.41
+            ],
+            "to": [
+              122.45,
+              139.41
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "width": 2.65,
+            "color": "#2857b9",
+            "at": [
+              115.33,
+              132.29
+            ],
+            "to": [
+              115.33,
+              146.53
+            ]
+          },
+          "art-1-7": {
+            "type": "line",
+            "width": 2.65,
+            "color": "#2857b9",
+            "at": [
+              108.21,
+              169.67
+            ],
+            "to": [
+              122.45,
+              169.67
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              66.45,
+              154.54
+            ],
+            "text": "12 V",
+            "size": 27.37,
+            "anchor": "end"
+          },
+          "art-1-9": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.0,
+            "points": [
+              [
+                115.33,
+                76.57
+              ],
+              [
+                207.26,
+                76.57
+              ],
+              [
+                213.08,
+                88.21
+              ],
+              [
+                224.71,
+                64.94
+              ],
+              [
+                236.35,
+                88.21
+              ],
+              [
+                247.99,
+                64.94
+              ],
+              [
+                259.62,
+                88.21
+              ],
+              [
+                271.26,
+                64.94
+              ],
+              [
+                282.9,
+                88.21
+              ],
+              [
+                294.54,
+                64.94
+              ],
+              [
+                300.35,
+                76.57
+              ],
+              [
+                392.28,
+                76.57
+              ]
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              253.81,
+              42.83
+            ],
+            "text": "2 Ω",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              115.33,
+              232.5
+            ],
+            "to": [
+              392.28,
+              232.5
+            ]
+          },
+          "art-1-12": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.0,
+            "points": [
+              [
+                392.28,
+                76.57
+              ],
+              [
+                392.28,
+                107.99
+              ],
+              [
+                380.65,
+                113.81
+              ],
+              [
+                403.92,
+                125.45
+              ],
+              [
+                380.65,
+                137.08
+              ],
+              [
+                403.92,
+                148.72
+              ],
+              [
+                380.65,
+                160.36
+              ],
+              [
+                403.92,
+                171.99
+              ],
+              [
+                380.65,
+                183.63
+              ],
+              [
+                403.92,
+                195.27
+              ],
+              [
+                392.28,
+                201.09
+              ],
+              [
+                392.28,
+                232.5
+              ]
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              366.68,
+              154.54
+            ],
+            "text": "6 Ω",
+            "size": 26.23,
+            "anchor": "end"
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              392.28,
+              76.57
+            ],
+            "r": 5.82,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              392.28,
+              232.5
+            ],
+            "r": 5.82,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-16": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.0,
+            "points": [
+              [
+                392.28,
+                76.57
+              ],
+              [
+                533.67,
+                76.57
+              ],
+              [
+                539.49,
+                88.21
+              ],
+              [
+                551.13,
+                64.94
+              ],
+              [
+                562.76,
+                88.21
+              ],
+              [
+                574.4,
+                64.94
+              ],
+              [
+                586.04,
+                88.21
+              ],
+              [
+                597.67,
+                64.94
+              ],
+              [
+                609.31,
+                88.21
+              ],
+              [
+                620.95,
+                64.94
+              ],
+              [
+                626.76,
+                76.57
+              ],
+              [
+                768.15,
+                76.57
+              ]
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              580.22,
+              42.83
+            ],
+            "text": "2 Ω",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "art-4-16": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              392.28,
+              76.57
+            ],
+            "to": [
+              768.15,
+              76.57
+            ]
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.0,
+            "points": [
+              [
+                768.15,
+                76.57
+              ],
+              [
+                768.15,
+                107.99
+              ],
+              [
+                756.51,
+                113.81
+              ],
+              [
+                779.79,
+                125.45
+              ],
+              [
+                756.51,
+                137.08
+              ],
+              [
+                779.79,
+                148.72
+              ],
+              [
+                756.51,
+                160.36
+              ],
+              [
+                779.79,
+                171.99
+              ],
+              [
+                756.51,
+                183.63
+              ],
+              [
+                779.79,
+                195.27
+              ],
+              [
+                768.15,
+                201.09
+              ],
+              [
+                768.15,
+                232.5
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              793.75,
+              154.54
+            ],
+            "text": "4 Ω",
+            "size": 26.23,
+            "anchor": "start"
+          },
+          "art-4-18": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              793.75,
+              154.54
+            ],
+            "text": "6 Ω",
+            "size": 26.23,
+            "anchor": "start"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              392.28,
+              232.5
+            ],
+            "to": [
+              768.15,
+              232.5
+            ]
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              768.15,
+              76.57
+            ],
+            "to": [
+              928.74,
+              76.57
+            ]
+          },
+          "art-1-22": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              768.15,
+              232.5
+            ],
+            "to": [
+              928.74,
+              232.5
+            ]
+          },
+          "art-1-23": {
+            "type": "circle",
+            "at": [
+              928.74,
+              76.57
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-24": {
+            "type": "circle",
+            "at": [
+              928.74,
+              76.57
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-25": {
+            "type": "circle",
+            "at": [
+              928.74,
+              232.5
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-26": {
+            "type": "circle",
+            "at": [
+              928.74,
+              232.5
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-27": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              109.15
+            ],
+            "text": "+",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-1-28": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              199.92
+            ],
+            "text": "−",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-1-29": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              154.54
+            ],
+            "text": "Vₗ",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_s=12\\,\\mathrm V,\\quad R_L=4\\,\\Omega",
+            "size": 46
+          },
+          "art-2-21": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              129.29,
+              76.57
+            ],
+            "to": [
+              196.79,
+              76.57
+            ]
+          },
+          "art-2-22": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              406.25,
+              76.57
+            ],
+            "to": [
+              481.89,
+              76.57
+            ]
+          },
+          "art-2-23": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              437.67,
+              116.14
+            ],
+            "to": [
+              437.67,
+              189.45
+            ]
+          },
+          "art-2-24": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              168.86,
+              107.99
+            ],
+            "text": "Iₛ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "art-2-25": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              493.52,
+              153.37
+            ],
+            "text": "Iₐ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "art-2-26": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              472.58,
+              107.99
+            ],
+            "text": "Iᵦ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_s=I_a+I_b",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_b=2\\,\\Omega+4\\,\\Omega\\phantom{=6\\,\\Omega}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_b=2\\,\\Omega+4\\,\\Omega=6\\,\\Omega",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_p=6\\,\\Omega\\parallel 6\\,\\Omega\\phantom{=3\\,\\Omega}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_p=6\\,\\Omega\\parallel 6\\,\\Omega=3\\,\\Omega",
+            "size": 46
+          },
+          "art-5-12": {
+            "type": "path",
+            "color": "#2857b9",
+            "width": 3.0,
+            "points": [
+              [
+                392.28,
+                76.57
+              ],
+              [
+                392.28,
+                107.99
+              ],
+              [
+                380.65,
+                113.81
+              ],
+              [
+                403.92,
+                125.45
+              ],
+              [
+                380.65,
+                137.08
+              ],
+              [
+                403.92,
+                148.72
+              ],
+              [
+                380.65,
+                160.36
+              ],
+              [
+                403.92,
+                171.99
+              ],
+              [
+                380.65,
+                183.63
+              ],
+              [
+                403.92,
+                195.27
+              ],
+              [
+                392.28,
+                201.09
+              ],
+              [
+                392.28,
+                232.5
+              ]
+            ]
+          },
+          "art-5-13": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              417.88,
+              154.54
+            ],
+            "text": "3 Ω",
+            "size": 26.23,
+            "anchor": "start"
+          },
+          "art-5-14": {
+            "type": "circle",
+            "at": [
+              621.53,
+              76.57
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-5-15": {
+            "type": "circle",
+            "at": [
+              621.53,
+              76.57
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-5-16": {
+            "type": "circle",
+            "at": [
+              621.53,
+              232.5
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-5-17": {
+            "type": "circle",
+            "at": [
+              621.53,
+              232.5
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-5-18": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              621.53,
+              109.15
+            ],
+            "text": "+",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-5-19": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              621.53,
+              199.92
+            ],
+            "text": "−",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-5-20": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              621.53,
+              154.54
+            ],
+            "text": "Vₐ",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "art-5-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              392.28,
+              76.57
+            ],
+            "to": [
+              613.38,
+              76.57
+            ]
+          },
+          "art-5-22": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              392.28,
+              232.5
+            ],
+            "to": [
+              613.38,
+              232.5
+            ]
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_a=12\\,\\mathrm V\\frac{3}{2+3}\\phantom{=7.2\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_a=12\\,\\mathrm V\\frac{3}{2+3}=7.2\\,\\mathrm V",
+            "size": 46
+          },
+          "art-6-12": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.0,
+            "points": [
+              [
+                392.28,
+                76.57
+              ],
+              [
+                392.28,
+                107.99
+              ],
+              [
+                380.65,
+                113.81
+              ],
+              [
+                403.92,
+                125.45
+              ],
+              [
+                380.65,
+                137.08
+              ],
+              [
+                403.92,
+                148.72
+              ],
+              [
+                380.65,
+                160.36
+              ],
+              [
+                403.92,
+                171.99
+              ],
+              [
+                380.65,
+                183.63
+              ],
+              [
+                403.92,
+                195.27
+              ],
+              [
+                392.28,
+                201.09
+              ],
+              [
+                392.28,
+                232.5
+              ]
+            ]
+          },
+          "art-6-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              366.68,
+              154.54
+            ],
+            "text": "6 Ω",
+            "size": 26.23,
+            "anchor": "end"
+          },
+          "art-6-14": {
+            "type": "circle",
+            "at": [
+              392.28,
+              76.57
+            ],
+            "r": 5.82,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-6-15": {
+            "type": "circle",
+            "at": [
+              392.28,
+              232.5
+            ],
+            "r": 5.82,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-6-16": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.0,
+            "points": [
+              [
+                392.28,
+                76.57
+              ],
+              [
+                533.67,
+                76.57
+              ],
+              [
+                539.49,
+                88.21
+              ],
+              [
+                551.13,
+                64.94
+              ],
+              [
+                562.76,
+                88.21
+              ],
+              [
+                574.4,
+                64.94
+              ],
+              [
+                586.04,
+                88.21
+              ],
+              [
+                597.67,
+                64.94
+              ],
+              [
+                609.31,
+                88.21
+              ],
+              [
+                620.95,
+                64.94
+              ],
+              [
+                626.76,
+                76.57
+              ],
+              [
+                768.15,
+                76.57
+              ]
+            ]
+          },
+          "art-6-17": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              580.22,
+              42.83
+            ],
+            "text": "2 Ω",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "art-6-18": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.0,
+            "points": [
+              [
+                768.15,
+                76.57
+              ],
+              [
+                768.15,
+                107.99
+              ],
+              [
+                756.51,
+                113.81
+              ],
+              [
+                779.79,
+                125.45
+              ],
+              [
+                756.51,
+                137.08
+              ],
+              [
+                779.79,
+                148.72
+              ],
+              [
+                756.51,
+                160.36
+              ],
+              [
+                779.79,
+                171.99
+              ],
+              [
+                756.51,
+                183.63
+              ],
+              [
+                779.79,
+                195.27
+              ],
+              [
+                768.15,
+                201.09
+              ],
+              [
+                768.15,
+                232.5
+              ]
+            ]
+          },
+          "art-6-19": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              793.75,
+              154.54
+            ],
+            "text": "4 Ω",
+            "size": 26.23,
+            "anchor": "start"
+          },
+          "art-6-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              392.28,
+              232.5
+            ],
+            "to": [
+              768.15,
+              232.5
+            ]
+          },
+          "art-7-21": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              129.29,
+              76.57
+            ],
+            "to": [
+              196.79,
+              76.57
+            ]
+          },
+          "art-7-22": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              406.25,
+              76.57
+            ],
+            "to": [
+              481.89,
+              76.57
+            ]
+          },
+          "art-7-23": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.0,
+            "at": [
+              437.67,
+              116.14
+            ],
+            "to": [
+              437.67,
+              189.45
+            ]
+          },
+          "art-7-24": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              168.86,
+              107.99
+            ],
+            "text": "Iₛ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "art-7-25": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              493.52,
+              153.37
+            ],
+            "text": "Iₐ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "art-7-26": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              472.58,
+              107.99
+            ],
+            "text": "Iᵦ",
+            "size": 25.09,
+            "anchor": "middle"
+          },
+          "art-6-21": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              768.15,
+              76.57
+            ],
+            "to": [
+              928.74,
+              76.57
+            ]
+          },
+          "art-6-22": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.0,
+            "at": [
+              768.15,
+              232.5
+            ],
+            "to": [
+              928.74,
+              232.5
+            ]
+          },
+          "art-6-23": {
+            "type": "circle",
+            "at": [
+              928.74,
+              76.57
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-6-24": {
+            "type": "circle",
+            "at": [
+              928.74,
+              76.57
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-6-25": {
+            "type": "circle",
+            "at": [
+              928.74,
+              232.5
+            ],
+            "r": 8.15,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-6-26": {
+            "type": "circle",
+            "at": [
+              928.74,
+              232.5
+            ],
+            "r": 4.65,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-6-27": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              109.15
+            ],
+            "text": "+",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-6-28": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              199.92
+            ],
+            "text": "−",
+            "size": 27.37,
+            "anchor": "middle"
+          },
+          "art-6-29": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              928.74,
+              154.54
+            ],
+            "text": "Vₗ",
+            "size": 26.23,
+            "anchor": "middle"
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_L=7.2\\,\\mathrm V\\frac{4}{2+4}\\phantom{=4.8\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_L=7.2\\,\\mathrm V\\frac{4}{2+4}=4.8\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "12\\,\\mathrm V-(2.4\\,\\mathrm A)(2\\,\\Omega)\\phantom{=7.2\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "12\\,\\mathrm V-(2.4\\,\\mathrm A)(2\\,\\Omega)=7.2\\,\\mathrm V",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Reduction of a loaded voltage divider",
+          "say": "To calculate heating, we first need the voltage at the resistor. A twelve volt source feeds two ohms, then two paths back. We want the voltage across the last four ohms.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The upper two ohm resistor carries current for both paths. Can we treat it and the four ohm load as a simple series divider?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-21",
+                "art-2-22",
+                "art-2-23",
+                "art-2-24",
+                "art-2-25",
+                "art-2-26"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-27",
+                "art-1-28",
+                "art-1-29"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-21",
+                "art-1-22",
+                "art-1-23",
+                "art-1-24",
+                "art-1-25",
+                "art-1-26"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "No. A branch takes some of the source current. Follow the right hand path alone. Its two ohms and four ohms carry the same current, so together they give six ohms.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "art-2-24",
+                "art-2-25",
+                "art-2-26"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-2-21",
+                "art-2-22",
+                "art-2-23"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 11,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 29,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 29,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "That six ohm path shares both ends with the middle six ohm resistor. Combining these parallel paths gives three ohms between the junction and the return.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-4-16",
+                "art-4-18"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-17",
+                "art-1-19"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-16"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 18,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 18,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "The source now sees two ohms in series with three ohms. The junction voltage is twelve volts times three fifths, or seven point two volts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "trace": [
+                "art-5-12"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-5-13",
+                "art-5-14",
+                "art-5-15",
+                "art-5-16",
+                "art-5-17",
+                "art-5-18",
+                "art-5-19",
+                "art-5-20",
+                "art-5-21",
+                "art-5-22"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-13",
+                "art-4-18"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-12",
+                "art-1-14",
+                "art-1-15",
+                "art-4-16",
+                "art-1-18",
+                "art-1-20"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 21,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "Restore the right path. It has that same seven point two volts across it. Four of its six ohms belong to the load, so the load gets four point eight volts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "trace": [
+                "art-6-12",
+                "art-6-16",
+                "art-6-18"
+              ],
+              "ms": 1040
+            },
+            {
+              "at": 0,
+              "show": [
+                "art-6-13",
+                "art-6-14",
+                "art-6-15",
+                "art-6-17",
+                "art-6-19",
+                "art-6-20",
+                "art-6-21",
+                "art-6-22",
+                "art-6-23",
+                "art-6-24",
+                "art-6-25",
+                "art-6-26",
+                "art-6-27",
+                "art-6-28",
+                "art-6-29"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-13",
+                "art-5-18",
+                "art-5-19",
+                "art-5-20"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-5-12",
+                "art-5-14",
+                "art-5-15",
+                "art-5-16",
+                "art-5-17",
+                "art-5-21",
+                "art-5-22"
+              ],
+              "ms": 180
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 8,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 27,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 27,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Check with current. Each six ohm branch draws one point two amps. Twice that current flows through the first two ohms. Its drop leaves exactly the junction voltage.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-7-21",
+                "art-7-22",
+                "art-7-23",
+                "art-7-24",
+                "art-7-25",
+                "art-7-26"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 26,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-7-2"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-predict-branches",
+      "kind": "problem",
+      "title": "Adding a third branch",
+      "parts": [
+        {
+          "id": "extra-answer-predict-branches",
+          "prompt": "An ideal positive supply feeds a fixed series resistor and two positive resistive branches in parallel. Add a third positive branch in parallel. What happens to the voltage across the first branch?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "It rises.",
+                "b": "It falls.",
+                "c": "It stays the same."
+              },
+              "key": "b",
+              "errors": {
+                "a": "Which resistor sees the larger current before the split?",
+                "c": "The branches share a voltage. Is that voltage fixed directly by an ideal source?"
+              }
+            }
+          ],
+          "hint": "How does the extra parallel branch change the drop on the series resistor?",
+          "solution": "The parallel resistance falls. Total current rises, increasing the drop on the fixed series resistor. Every parallel branch now has less voltage.",
+          "review": [
+            {
+              "target": "u05-lesson/film-branches/step-5",
+              "label": "Reduction of a loaded voltage divider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "film",
+      "id": "film-polarity",
+      "title": "Reference polarity and power in one branch",
+      "scene": {
+        "alt": "In the right branch, current points from node a to b through two ohms. The voltage reference is positive at b and negative at a.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.26,
+            "at": [
+              179.89,
+              73.88
+            ],
+            "to": [
+              179.89,
+              120.65
+            ]
+          },
+          "art-1-2": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.26,
+            "at": [
+              179.89,
+              196.5
+            ],
+            "to": [
+              179.89,
+              243.27
+            ]
+          },
+          "art-1-3": {
+            "type": "circle",
+            "at": [
+              179.89,
+              158.57
+            ],
+            "r": 39.19,
+            "color": "none",
+            "fill": "#2857b9"
+          },
+          "art-1-4": {
+            "type": "circle",
+            "at": [
+              179.89,
+              158.57
+            ],
+            "r": 35.4,
+            "color": "none",
+            "fill": "#ffffff"
+          },
+          "art-1-5": {
+            "type": "line",
+            "width": 2.88,
+            "color": "#2857b9",
+            "at": [
+              172.16,
+              142.14
+            ],
+            "to": [
+              187.62,
+              142.14
+            ]
+          },
+          "art-1-6": {
+            "type": "line",
+            "width": 2.88,
+            "color": "#2857b9",
+            "at": [
+              179.89,
+              134.41
+            ],
+            "to": [
+              179.89,
+              149.87
+            ]
+          },
+          "art-1-7": {
+            "type": "line",
+            "width": 2.88,
+            "color": "#2857b9",
+            "at": [
+              172.16,
+              175.01
+            ],
+            "to": [
+              187.62,
+              175.01
+            ]
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              126.79,
+              158.57
+            ],
+            "text": "12 V",
+            "size": 29.73,
+            "anchor": "end"
+          },
+          "art-6-8": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              126.79,
+              158.57
+            ],
+            "text": "12 / 0 V",
+            "size": 29.73,
+            "anchor": "end"
+          },
+          "art-1-9": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.26,
+            "points": [
+              [
+                179.89,
+                73.88
+              ],
+              [
+                267.74,
+                73.88
+              ],
+              [
+                274.06,
+                86.52
+              ],
+              [
+                286.71,
+                61.23
+              ],
+              [
+                299.35,
+                86.52
+              ],
+              [
+                311.99,
+                61.23
+              ],
+              [
+                324.63,
+                86.52
+              ],
+              [
+                337.27,
+                61.23
+              ],
+              [
+                349.91,
+                86.52
+              ],
+              [
+                362.55,
+                61.23
+              ],
+              [
+                368.87,
+                73.88
+              ],
+              [
+                456.73,
+                73.88
+              ]
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              318.31,
+              37.22
+            ],
+            "text": "2 Ω",
+            "size": 28.49,
+            "anchor": "middle"
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.26,
+            "at": [
+              179.89,
+              243.27
+            ],
+            "to": [
+              456.73,
+              243.27
+            ]
+          },
+          "art-1-12": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.26,
+            "points": [
+              [
+                456.73,
+                73.88
+              ],
+              [
+                456.73,
+                108.01
+              ],
+              [
+                444.09,
+                114.33
+              ],
+              [
+                469.37,
+                126.97
+              ],
+              [
+                444.09,
+                139.61
+              ],
+              [
+                469.37,
+                152.25
+              ],
+              [
+                444.09,
+                164.89
+              ],
+              [
+                469.37,
+                177.53
+              ],
+              [
+                444.09,
+                190.18
+              ],
+              [
+                469.37,
+                202.82
+              ],
+              [
+                456.73,
+                209.14
+              ],
+              [
+                456.73,
+                243.27
+              ]
+            ]
+          },
+          "art-1-13": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              428.92,
+              158.57
+            ],
+            "text": "6 Ω",
+            "size": 28.49,
+            "anchor": "end"
+          },
+          "art-1-14": {
+            "type": "circle",
+            "at": [
+              456.73,
+              73.88
+            ],
+            "r": 6.32,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-15": {
+            "type": "circle",
+            "at": [
+              456.73,
+              243.27
+            ],
+            "r": 6.32,
+            "color": "none",
+            "fill": "#111111"
+          },
+          "art-1-16": {
+            "type": "path",
+            "color": "#cd151c",
+            "width": 3.26,
+            "points": [
+              [
+                456.73,
+                73.88
+              ],
+              [
+                610.32,
+                73.88
+              ],
+              [
+                616.64,
+                86.52
+              ],
+              [
+                629.29,
+                61.23
+              ],
+              [
+                641.93,
+                86.52
+              ],
+              [
+                654.57,
+                61.23
+              ],
+              [
+                667.21,
+                86.52
+              ],
+              [
+                679.85,
+                61.23
+              ],
+              [
+                692.49,
+                86.52
+              ],
+              [
+                705.13,
+                61.23
+              ],
+              [
+                711.45,
+                73.88
+              ],
+              [
+                865.05,
+                73.88
+              ]
+            ]
+          },
+          "art-1-17": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              660.89,
+              37.22
+            ],
+            "text": "2 Ω",
+            "size": 28.49,
+            "anchor": "middle"
+          },
+          "art-1-18": {
+            "type": "path",
+            "color": "#111111",
+            "width": 3.26,
+            "points": [
+              [
+                865.05,
+                73.88
+              ],
+              [
+                865.05,
+                108.01
+              ],
+              [
+                852.4,
+                114.33
+              ],
+              [
+                877.69,
+                126.97
+              ],
+              [
+                852.4,
+                139.61
+              ],
+              [
+                877.69,
+                152.25
+              ],
+              [
+                852.4,
+                164.89
+              ],
+              [
+                877.69,
+                177.53
+              ],
+              [
+                852.4,
+                190.18
+              ],
+              [
+                877.69,
+                202.82
+              ],
+              [
+                865.05,
+                209.14
+              ],
+              [
+                865.05,
+                243.27
+              ]
+            ]
+          },
+          "art-1-19": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              892.86,
+              158.57
+            ],
+            "text": "4 Ω",
+            "size": 28.49,
+            "anchor": "start"
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#111111",
+            "width": 3.26,
+            "at": [
+              456.73,
+              243.27
+            ],
+            "to": [
+              865.05,
+              243.27
+            ]
+          },
+          "art-1-21": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              456.73,
+              35.95
+            ],
+            "text": "a",
+            "size": 29.73,
+            "anchor": "middle"
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              865.05,
+              35.95
+            ],
+            "text": "b",
+            "size": 29.73,
+            "anchor": "middle"
+          },
+          "art-1-23": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              556.6,
+              124.44
+            ],
+            "text": "−",
+            "size": 29.73,
+            "anchor": "middle"
+          },
+          "art-1-24": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              761.39,
+              124.44
+            ],
+            "text": "+",
+            "size": 29.73,
+            "anchor": "middle"
+          },
+          "art-1-25": {
+            "type": "text",
+            "color": "#cd151c",
+            "at": [
+              660.26,
+              124.44
+            ],
+            "text": "Vᵦₐ",
+            "size": 29.73,
+            "anchor": "middle"
+          },
+          "art-1-26": {
+            "type": "arrow",
+            "color": "#00703c",
+            "width": 4.35,
+            "at": [
+              569.24,
+              183.86
+            ],
+            "to": [
+              744.95,
+              183.86
+            ]
+          },
+          "art-1-27": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              660.26,
+              215.46
+            ],
+            "text": "Iᵦ",
+            "size": 27.25,
+            "anchor": "middle"
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "V_a=7.2\\,\\mathrm V,\\qquad V_b=4.8\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{ba}=V_b-V_a",
+            "size": 46
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{ba}=(4.8-7.2)\\,\\mathrm V\\phantom{=-2.4\\,\\mathrm V}",
+            "size": 46
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "V_{ba}=(4.8-7.2)\\,\\mathrm V=-2.4\\,\\mathrm V",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm abs}=-V_{ba}I_b",
+            "size": 46
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm abs}=I_b^2 R\\phantom{=2.88\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm abs}=I_b^2 R=2.88\\,\\mathrm W",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\tfrac12(2.88\\,\\mathrm W)\\phantom{=1.44\\,\\mathrm W}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "P_{\\rm avg}=\\tfrac12(2.88\\,\\mathrm W)=1.44\\,\\mathrm W",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Reference polarity and power in one branch",
+          "say": "Keep the same circuit. A probe measures the right end of the branch resistor relative to its left end. The two nodes read four point eight and seven point two volts.",
+          "hold": 1.8,
+          "events": []
+        },
+        {
+          "id": "step-2",
+          "label": "Prediction 2",
+          "say": "The plus sign of our measurement is on the right. With current flowing to the right, will the meter display a positive or a negative value?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 1,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-3",
+          "label": "Result 3",
+          "say": "The right end is lower. Four point eight minus seven point two gives negative two point four volts. Reversing the probes would give a positive reading.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-3-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "The branch current enters the marked negative terminal. To get absorbed power, multiply the measured voltage by the negative of that current.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 10,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Negative two point four volts times negative one point two amps gives positive two point eight eight watts. Squaring the current and multiplying by two ohms agrees.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-4-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 12,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Step 6",
+          "say": "If the supply switches off for half of every cycle, the resistor dissipates this much only half the time. Its average drops to one point four four watts.",
+          "hold": 1.8,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-6-8"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "art-1-8"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-5-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 16,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 23,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model",
+      "title": "Heating from a pulsed voltage",
+      "kind": "film",
+      "scene": {
+        "alt": "An eight volt pulse spans the first millisecond of a four millisecond repeating cycle.",
+        "items": {
+          "pulse": {
+            "type": "curve",
+            "points": [
+              [
+                0,
+                8
+              ],
+              [
+                1,
+                8
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                8
+              ],
+              [
+                5,
+                8
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                8,
+                0
+              ]
+            ],
+            "color": "blue",
+            "width": 6
+          },
+          "first": {
+            "type": "arrow",
+            "at": [
+              156,
+              50
+            ],
+            "to": [
+              528,
+              50
+            ],
+            "color": "green",
+            "width": 3
+          },
+          "period": {
+            "type": "text",
+            "at": [
+              342,
+              20
+            ],
+            "text": "One cycle",
+            "size": 24,
+            "color": "green"
+          },
+          "method": {
+            "type": "text",
+            "at": [
+              480,
+              360
+            ],
+            "text": "Mean of V² = (8² + 0 + 0 + 0) / 4",
+            "size": 38,
+            "color": "blue"
+          },
+          "result": {
+            "type": "text",
+            "at": [
+              480,
+              445
+            ],
+            "text": "RMS voltage = √(64 / 4) = 4 V",
+            "size": 40,
+            "color": "green",
+            "bold": true
+          },
+          "limit": {
+            "type": "text",
+            "at": [
+              480,
+              532
+            ],
+            "text": "For a 2 kΩ load      P = 4² / 2 = 8 mW",
+            "size": 34,
+            "color": "ink"
+          }
+        },
+        "start": [
+          "pulse",
+          "first",
+          "period"
+        ],
+        "axes": {
+          "area": [
+            156,
+            70,
+            744,
+            180
+          ],
+          "x": [
+            "Time (ms)",
+            0,
+            8,
+            1
+          ],
+          "y": [
+            "Voltage (V)",
+            0,
+            8,
+            2
+          ]
+        }
+      },
+      "cues": [
+        {
+          "id": "setup",
+          "label": "The on fraction",
+          "say": "In this unit we will replace a pulse train with a steady voltage that heats a resistor just as much. Each cycle applies eight volts for one millisecond and zero for three. The on fraction is one quarter.",
+          "events": []
+        },
+        {
+          "id": "rule",
+          "label": "Model and units",
+          "say": "Power in a resistor is voltage squared divided by resistance. The resistance stays fixed. Square the eight volts first. Average that square by counting the fraction of time the pulse is on.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "method"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "predict",
+          "label": "Prediction",
+          "say": "The ordinary average voltage is two volts. What positive steady voltage gives the same heating as the pulses?",
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "result",
+          "label": "Calculation",
+          "say": "Four volts. The mean square is sixteen square volts. Its square root gives the root mean square voltage, or RMS. A steady four volts has exactly the same square.",
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "result"
+              ],
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "limit",
+          "label": "A check on the model",
+          "say": "Reverse every pulse. The ordinary average changes sign, while squaring removes that sign. The heating is unchanged. A two kilohm resistor dissipates eight milliwatts on average.",
+          "events": [
+            {
+              "at": "A two",
+              "show": [
+                "limit"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "title": "A symmetric square wave",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A square wave spends half a cycle at +3 V and half at −3 V. What is its RMS voltage?",
+          "fields": [
+            {
+              "id": "rms",
+              "type": "number",
+              "label": "RMS voltage",
+              "unit": "V",
+              "feedback": "Both halves have the same squared voltage.",
+              "abs": 1e-06,
+              "key": 3
+            }
+          ],
+          "solution": "Both levels square to 9 V². Their mean square is also 9 V² and its positive square root is 3 V.",
+          "hint": "Compare the square of each level before averaging.",
+          "review": [
+            {
+              "target": "u05-lesson/model/rule",
+              "label": "Heating from a pulsed voltage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "kind": "lab",
+      "title": "Pulse width and heating",
+      "body": [
+        "Drive a 1 kΩ resistor with positive rectangular pulses separated by zero volts. Find the on fraction where the average power is half the continuous power. How does the equivalent steady voltage compare with half the pulse height?"
+      ],
+      "lab": {
+        "x": [
+          "On time (%)",
+          0,
+          100,
+          10
+        ],
+        "y": [
+          "Mean power (mW)",
+          0,
+          100,
+          10
+        ],
+        "controls": [
+          {
+            "id": "v",
+            "label": "Pulse height",
+            "unit": "V",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "value": 8
+          }
+        ],
+        "curves": [
+          {
+            "label": "Pulse train",
+            "expr": "v^2*x/100"
+          },
+          {
+            "label": "Continuous",
+            "expr": "v^2"
+          }
+        ],
+        "readings": [
+          {
+            "label": "RMS at half duty",
+            "expr": "v/sqrt(2)",
+            "unit": "V"
+          }
+        ]
+      }
+    }
+  ]
+}

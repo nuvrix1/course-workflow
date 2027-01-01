@@ -1,0 +1,116 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.756
+Could three independent vectors fit
+
+00:00:02.756 --> 00:00:05.502
+into a plane spanned by two?
+
+00:00:05.502 --> 00:00:08.540
+Start with any spanning list and try
+
+00:00:08.540 --> 00:00:11.566
+inserting independent
+vectors while keeping
+
+00:00:11.566 --> 00:00:14.035
+the number of places fixed.
+
+00:00:16.028 --> 00:00:19.182
+Express the first
+independent vector using
+
+00:00:19.182 --> 00:00:22.447
+the spanning list. It is nonzero,
+
+00:00:22.447 --> 00:00:25.163
+so some coefficient is nonzero.
+
+00:00:25.163 --> 00:00:29.702
+Renumber the old vectors
+to put that coefficient first.
+
+00:00:31.694 --> 00:00:34.586
+Solve for the old first vector.
+
+00:00:34.586 --> 00:00:37.673
+Replacing it by the new one preserves
+
+00:00:37.673 --> 00:00:41.919
+the span because the missing
+vector can be rebuilt.
+
+00:00:44.009 --> 00:00:47.017
+Suppose the first k
+independent vectors
+
+00:00:47.017 --> 00:00:49.538
+have been inserted. When we
+
+00:00:49.538 --> 00:00:53.611
+express the next one,
+could every coefficient on
+
+00:00:53.611 --> 00:01:02.045
+the remaining old vectors vanish?
+
+00:01:02.165 --> 00:01:05.671
+Then the new vector
+would be a combination
+
+00:01:05.671 --> 00:01:08.211
+of earlier independent vectors,
+
+00:01:08.211 --> 00:01:11.737
+contradicting independence
+of the full list.
+
+00:01:11.737 --> 00:01:15.613
+Another old vector must
+have a nonzero coefficient.
+
+00:01:17.897 --> 00:01:20.145
+Exchange that old vector.
+
+00:01:20.145 --> 00:01:24.766
+After at most n exchanges
+the old list is exhausted,
+
+00:01:24.766 --> 00:01:28.371
+and any further vector
+would be dependent.
+
+00:01:28.371 --> 00:01:32.861
+This rules out three independent
+vectors in the plane.
+
+00:01:34.853 --> 00:01:38.038
+Compare two bases in both directions.
+
+00:01:38.038 --> 00:01:41.545
+Each is independent
+and the other spans.
+
+00:01:41.545 --> 00:01:44.457
+Their lengths must therefore agree.
+
+00:01:44.457 --> 00:01:46.234
+This common length is
+
+00:01:46.234 --> 00:01:47.434
+the dimension.
+
+00:01:49.533 --> 00:01:53.039
+Now a spanning list
+of exactly that length
+
+00:01:53.039 --> 00:01:57.144
+cannot lose a vector,
+so it is independent.
+
+00:01:57.144 --> 00:01:59.908
+An independent list of that length
+
+00:01:59.908 --> 00:02:02.925
+cannot gain one, so it spans.
+

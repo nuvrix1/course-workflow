@@ -1,0 +1,54 @@
+{
+  "title": "A heater with a ballast resistor",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A heater with a ballast resistor",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 16 V supply drives a 2 kΩ ballast resistor in series with a heater. The heater has 3 kΩ and 6 kΩ elements in parallel. What voltage appears across the heater? Find the power in its 3 kΩ element and the total power in the ballast.",
+          "fields": [
+            {
+              "id": "voltage",
+              "type": "number",
+              "label": "Heater voltage",
+              "unit": "V",
+              "feedback": "Reduce the heater to a single resistor before dividing the voltage.",
+              "abs": 1e-06,
+              "key": 8
+            },
+            {
+              "id": "element",
+              "type": "number",
+              "label": "3 kΩ power",
+              "unit": "mW",
+              "feedback": "Use the entire heater voltage across this path. Enter a fraction for an exact answer.",
+              "abs": 0.01,
+              "key": 21.333333333333332
+            },
+            {
+              "id": "ballast",
+              "type": "number",
+              "label": "Ballast power",
+              "unit": "mW",
+              "feedback": "The ballast carries the sum of the branch currents.",
+              "abs": 1e-06,
+              "key": 32
+            }
+          ],
+          "solution": "The heater conductance is 1/3 + 1/6 = 1/2 in reciprocal kilohms, so it acts like 2 kΩ. The supply sees 4 kΩ and delivers 4 mA. Each 2 kΩ section drops 8 V. The 3 kΩ element takes 8²/3 = 64/3 mW. The ballast takes 8 × 4 = 32 mW. The other element takes 64/6 mW, bringing the total to 64 mW.",
+          "hint": "For unequal branches, add the currents at 1 V. The reciprocal of this sum in milliamps gives the equivalent resistance in kilohms.",
+          "review": [
+            {
+              "target": "u03-lesson/model/rule",
+              "label": "Power in a resistor network"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

@@ -1,0 +1,53 @@
+{
+  "title": "A family of scaled swaps",
+  "solve": 7,
+  "slides": [
+    {
+      "id": "parameters",
+      "title": "A family of scaled swaps",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "parameters",
+          "prompt": "For real a and b let \\(F(x,y)=(ay,bx)\\) on the usual real plane. Prove a necessary and sufficient condition on a and b for F to be normal. For \\(a=-4\\) and \\(b=4\\), give the largest singular value and decide whether F has a real eigenvector.",
+          "fields": [
+            {
+              "id": "largest",
+              "label": "Largest singular value",
+              "type": "number",
+              "key": 4,
+              "feedback": "Use the nonnegative square root of the largest eigenvalue of the adjoint product."
+            },
+            {
+              "id": "eigen",
+              "label": "Real eigenvector",
+              "type": "choice",
+              "choices": {
+                "yes": "Exists",
+                "no": "None"
+              },
+              "key": "no",
+              "errors": {
+                "yes": "If F had a real eigenvalue, its square would be a nonnegative eigenvalue of the square of F."
+              }
+            },
+            {
+              "id": "proof",
+              "label": "Normality criterion and eigenvector argument",
+              "type": "written",
+              "rubric": "Find the adjoint and compare the two products on arbitrary inputs. Include zero and opposite signs. Explain the eigenvector decision using two applications of F."
+            }
+          ],
+          "hint": "Transpose the matrix by exchanging the two off-diagonal entries. For the special case, distinguish the square of F from its adjoint product.",
+          "review": [
+            {
+              "target": "u09/ellipse/order",
+              "label": "Compare the products in both orders"
+            }
+          ],
+          "solution": "We have \\(F^*(x,y)=(by,ax)\\), so \\(F^*F(x,y)=(b^2x,a^2y)\\) and \\(FF^*(x,y)=(a^2x,b^2y)\\). Equality on (1, 0) requires \\(a^2=b^2\\), and that condition makes both products equal everywhere. Thus normality holds exactly when \\(a=b\\) or \\(a=-b\\). In the specified case the adjoint product is 16 times the identity, so both singular values are 4. But \\(F^2=-16I\\). A real eigenvalue would have square −16, which is impossible."
+        }
+      ]
+    }
+  ]
+}

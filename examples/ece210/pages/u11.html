@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Convolution and signed overlap</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How does a system remember earlier inputs?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Output after an input pulse">
+<p class="goal">Find the interval of overlap and integrate the signed product to predict the output.</p><h2><span>Output after an input pulse</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-start.mp4" poster="../assets/boards/u11-start-start.webp" aria-label="How does a system remember earlier inputs?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-start.mp4" poster="../assets/boards/u11-start-start.webp" aria-label="Output after an input pulse"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.067 --&gt; 00:00:04.881
@@ -95,9 +95,9 @@ that lasts exactly one second.
 That gives us a window we can follow.
 </template>
 </div>
-<img class="board" src="../assets/boards/u11-start-end.webp" width="960" height="720" alt="How does a system remember earlier inputs?" loading="lazy">
+<img class="board" src="../assets/boards/u11-start-end.webp" width="960" height="720" alt="Output after an input pulse" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 12 <b>Overview</b></span>
+<span>Slide 1 of 12 <b>Output after an input pulse</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-tests">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -492,8 +492,8 @@ of the product have?
 <button class="seek" type="button" aria-label="Seek to 0:41, Predicting the sign">0:41</button>
 <div><strong>Predicting the sign</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>t</mi><mo>=</mo><mn>2.5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle t=2.5</annotation></semantics></math></span></div>
 <p>Let&#39;s move the right edge to t equals two and a half. The left edge is one second earlier, at one and a half. The pulse is positive inside and zero outside. What sign will the integral of the product have?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Sign of the overlap integral">
+<h2><span>Sign of the overlap integral</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-2">The signal is +1 on (0, 1), −1 on (2, 3) and zero elsewhere. A positive pulse spans (1.25, 2.25). What sign does the integral of their product have?</legend>
 <img class="figure" src="../assets/figures/u11-question-2.svg" alt="Signal of height +1 from 0 to 1 and −1 from 2 to 3. The highlighted window extends from 1.25 to 2.25." loading="lazy"><label class="choice">
@@ -524,7 +524,7 @@ of the product have?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>Negative</b> The product is negative from 2 to 2.25 and zero everywhere else.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 12 <b>Question 1</b></span>
+<span>Slide 5 of 12 <b>Sign of the overlap integral</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Convolution as signed area">
@@ -664,8 +664,8 @@ disappears altogether?
 <button class="seek" type="button" aria-label="Seek to 1:30, The last half second of overlap">1:30</button>
 <div><strong>The last half second of overlap</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mn>2.5</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>0.5</mn><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>0.5</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(2.5)=(-1)(0.5)=-0.5</annotation></semantics></math></span></div>
 <p>Slide one more second. Now only half a second of the negative pulse remains inside. So y at two and a half equals minus one times one half, or minus one half. How much farther must the window move before the overlap disappears altogether?</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Area in a fixed window">
+<h2><span>Area in a fixed window</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-4">A signal is +1 from 0 to 1 and −1 from 1 to 2. A unit-height window covers 0.5 to 1.5. What is the signed area inside the window?</legend>
 <img class="figure" src="../assets/figures/u11-question-4.svg" alt="Signal of height +1 until 1 and −1 after 1. The highlighted window extends from 0.5 to 1.5." loading="lazy"><label class="choice">
@@ -696,7 +696,7 @@ disappears altogether?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>0</b> The two halves contribute +0.5 and −0.5. Their sum is zero.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 7 of 12 <b>Question 2</b></span>
+<span>Slide 7 of 12 <b>Area in a fixed window</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-pieces">Next</a></nav></article>
 <article id="slide-pieces" tabindex="-1" data-stage="prelecture" data-title="Piecewise convolution">
@@ -843,8 +843,8 @@ is a check on each formula.
 <button class="seek" type="button" aria-label="Seek to 1:31, Check the slopes">1:31</button>
 <div><strong>Check the slopes</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Slope</mtext><mspace width="1em"/><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Slope}\quad +1</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mo>−</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to -2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo>→</mo><mo>+</mo><mn>1</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \to +1</annotation></semantics></math></span></div>
 <p>Join the three pieces. First the area grows by one unit per second. Then it falls by two units per second because both edges work against us. Finally it rises by one unit per second as the negative area disappears. That change of slope is a check on each formula.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Rate of change of area in a moving window">
+<h2><span>Rate of change of area in a moving window</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-probe">A unit-height window straddles a jump from +1 to −1. Now slide it to the left at one unit per second. While the edges stay on opposite sides of the jump, how fast does the signed area inside the window change?</legend>
 <img class="figure" src="../assets/figures/u11-question-probe.svg" alt="Signal of height +1 until 1 and −1 after 1. The window moves left with one edge on each side of the jump." loading="lazy"><label class="choice">
@@ -875,7 +875,7 @@ is a check on each formula.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It increases by 2 units per second.</b> The left edge adds positive area at one unit per second. Removing negative area on the right adds another unit per second. Together they increase the total by two units per second.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 9 of 12 <b>Question 3</b></span>
+<span>Slide 9 of 12 <b>Rate of change of area in a moving window</b></span>
 <a class="prev" href="#slide-pieces">Prev</a>
 <a class="next" href="#slide-5">Next</a></nav></article>
 <article id="slide-5" tabindex="-1" data-stage="prelecture" data-title="Cancellation of signed areas">
@@ -1068,11 +1068,11 @@ holds the value it has reached.
 <button class="seek" type="button" aria-label="Seek to 1:08, After the pulse">1:08</button>
 <div><strong>After the pulse</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mi>t</mi><mo>≥</mo><mn>2</mn><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (t\geq2)</annotation></semantics></math></span></div>
 <p>It keeps increasing. The right half adds one more unit of area. So y of t equals two for t greater than or equal to two. After that the input is zero, and the integral holds the value it has reached.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Overlap and signed area">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Convolution from signed areas">
+<h2><span>Convolution from signed areas</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-recap.mp4" poster="../assets/boards/u11-recap-start.webp" aria-label="Overlap and signed area"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u11-recap.mp4" poster="../assets/boards/u11-recap-start.webp" aria-label="Convolution from signed areas"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.720 --&gt; 00:00:02.420
@@ -1126,9 +1126,9 @@ We keep all the area
 accumulated so far.
 </template>
 </div>
-<img class="board" src="../assets/boards/u11-recap-end.webp" width="960" height="720" alt="Overlap and signed area" loading="lazy">
+<img class="board" src="../assets/boards/u11-recap-end.webp" width="960" height="720" alt="Convolution from signed areas" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 12 <b>Summary</b></span>
+<span>Slide 12 of 12 <b>Convolution from signed areas</b></span>
 <a class="prev" href="#slide-step">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1616,7 +1616,8 @@ where the overlap disappears.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u12.html">Unit 12</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Flip a pulse and slide it">
-<h2><span>Flip a pulse and slide it</span></h2>
+<p>We&#39;ve used the frequency response to find a filter&#39;s output. In this unit we&#39;ll find that same output directly in time. Send in a short pulse. What remains at the output after the pulse ends? A capacitor can keep discharging long after the source has returned to zero.</p>
+<p>For a linear time-invariant system, we can add the responses to all the little pieces of an input. The operation that does that is called convolution. At any particular instant, which earlier times actually contribute? We&#39;ll first test for linearity and time invariance. Then we&#39;ll see how the overlap of two signals sets the limits of integration.</p><h2><span>Flip a pulse and slide it</span></h2>
 <p>Hold f(τ) fixed. Let g be a unit-height pulse from 0 to 2 s. Reflecting and shifting g gives a moving window from t − 2 to t. Its right edge tracks t.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><mi>f</mi><mo stretchy="false">(</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi>g</mi><mo stretchy="false">(</mo><mi>t</mi><mo>−</mo><mi>τ</mi><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">d</mi><mi>τ</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=\int_{-\infty}^\infty f(\tau)\,g(t-\tau)\,\mathrm{d}\tau</annotation></semantics></math></span></div>
 
@@ -1654,18 +1655,18 @@ where the overlap disappears.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-start-start.webp" alt=""></span><b>Output after an input pulse</b></a>
 <a href="#slide-tests"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-tests-start.webp" alt=""></span><b>Linearity and time invariance</b></a>
 <a href="#slide-integral"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-integral-start.webp" alt=""></span><b>The convolution integral</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-overview-start.webp" alt=""></span><b>Integration limits for convolution</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Sign of the overlap integral</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-start.webp" alt=""></span><b>Convolution as signed area</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Area in a fixed window</b></a>
 <a href="#slide-pieces"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-pieces-start.webp" alt=""></span><b>Piecewise convolution</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Rate of change of area in a moving window</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-summary-start.webp" alt=""></span><b>Cancellation of signed areas</b></a>
 <a href="#slide-step"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-step-start.webp" alt=""></span><b>Convolution with a unit step</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u11-recap-start.webp" alt=""></span><b>Convolution from signed areas</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Unequal heights</b></a>

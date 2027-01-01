@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.109
+Suppose a map into real three space
+
+00:00:03.109 --> 00:00:06.019
+always gives a third coordinate equal
+
+00:00:06.019 --> 00:00:08.941
+to the sum of the first two.
+
+00:00:08.941 --> 00:00:11.879
+Can one vector detect
+this restriction?
+
+00:00:14.164 --> 00:00:17.380
+Pair every output with one, one,
+
+00:00:17.380 --> 00:00:20.760
+negative one.
+The first two contributions
+
+00:00:20.760 --> 00:00:23.702
+cancel the third. This vector is
+
+00:00:23.702 --> 00:00:26.463
+perpendicular to the whole range.
+
+00:00:28.455 --> 00:00:29.813
+Transfer the map
+
+00:00:29.813 --> 00:00:32.656
+to the other slot. Its adjoint
+
+00:00:32.656 --> 00:00:35.469
+sends that test vector to something
+
+00:00:35.469 --> 00:00:37.911
+perpendicular to every input.
+
+00:00:37.911 --> 00:00:46.004
+What vector could that be?
+
+00:00:46.124 --> 00:00:49.210
+Choose the input to equal the adjoint
+
+00:00:49.210 --> 00:00:51.732
+applied to the test vector.
+
+00:00:51.732 --> 00:00:54.819
+The pairing becomes a squared norm,
+
+00:00:54.819 --> 00:00:58.228
+so the adjoint must
+send the test vector
+
+00:00:58.228 --> 00:00:59.428
+to zero.
+
+00:01:01.234 --> 00:01:03.482
+The argument reverses. If
+
+00:01:03.482 --> 00:01:07.263
+the adjoint sends
+the test vector to zero,
+
+00:01:07.263 --> 00:01:11.014
+every output is
+perpendicular to that vector.
+
+00:01:11.014 --> 00:01:14.469
+This identifies a subspace
+of the codomain.
+
+00:01:16.608 --> 00:01:19.293
+A finite dimensional codomain leaves
+
+00:01:19.293 --> 00:01:22.124
+no perpendicular
+direction exactly when
+
+00:01:22.124 --> 00:01:26.442
+the range fills the whole
+space. Surjectivity becomes
+
+00:01:26.442 --> 00:01:29.994
+an injectivity test in
+the opposite direction.
+
+00:01:32.182 --> 00:01:34.380
+In our example the adjoint
+
+00:01:34.380 --> 00:01:38.952
+adds the third coordinate
+to each of the first two.
+
+00:01:38.952 --> 00:01:41.618
+Its kernel is precisely the line
+
+00:01:41.618 --> 00:01:44.331
+through our original test vector.
+
+00:01:46.372 --> 00:01:49.752
+The same technique
+handles a composition.
+
+00:01:49.752 --> 00:01:51.238
+In a pairing,
+
+00:01:51.238 --> 00:01:54.180
+move the outer map across first.
+
+00:01:54.180 --> 00:01:57.961
+Its adjoint acts first
+on the test vector,
+
+00:01:57.961 --> 00:02:00.010
+so factor order matters.
+

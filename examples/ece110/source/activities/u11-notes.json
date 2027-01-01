@@ -1,0 +1,54 @@
+{
+  "title": "BJT transfer curves and dissipation",
+  "model": 11,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Reading a transfer characteristic",
+      "body": [
+        "The horizontal axis is \\(V_i\\), the vertical axis is \\(V_o=V_{CE}\\) for a grounded emitter. In cutoff \\(V_o=V_{CC}\\). In saturation \\(V_o=V_{CE,\\rm sat}\\). The first input corner is \\(V_{i1}=V_{BE,\\rm on}\\). The second is \\(V_{i2}=V_{i1}+R_B(V_{CC}-V_{CE,\\rm sat})/(\\beta R_C)\\). These are input limits, even when the output voltage span is much larger."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Slope and intercept",
+      "body": [
+        "In the active region \\(G_V=(V_{o2}-V_{o1})/(V_{i2}-V_{i1})=-\\beta R_C/R_B\\). Use \\(V_o=V_{o1}+G_V(V_i-V_{i1})\\). The gain multiplies a change in voltage. The line generally has a nonzero intercept. A flat section has zero slope in this model."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Signal range",
+      "body": [
+        "For \\(v_i=A+B\\cos(\\omega t)\\) with \\(B\\geq0\\), test both \\(A-B\\) and \\(A+B\\). With bias \\(A\\) in the active interval, the limiting peak amplitude is \\(\\min(A-V_{i1},V_{i2}-A)\\). At equality an extreme just touches a corner. Require a smaller amplitude for strictly interior operation. Peak-to-peak swing is \\(2B\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Clipping",
+      "body": [
+        "In active operation the output bias is \\(V_{o1}+G_V(A-V_{i1})\\) and its oscillation is \\(G_V B\\cos(\\omega t)\\). If the input crosses a corner, evaluate each portion separately. The high plateau replaces the part in cutoff. The low plateau replaces the part in saturation."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Transistor dissipation",
+      "body": [
+        "Compute \\(I_B\\), compare \\(\\beta I_B\\) with the collector limit, and use the actual \\(I_C\\) to find \\(V_{CE}=V_{CC}-I_CR_C\\). With currents entering base and collector, \\(P_Q=V_{BE}I_B+V_{CE}I_C\\). Include both terms, even with zero saturation drop. Check by subtracting \\(I_B^2R_B+I_C^2R_C\\) from the total power delivered by the two supplies."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-6",
+      "title": "Model parameters",
+      "body": [
+        "A datasheet may list current gain as \\(h_{FE}\\), base turn-on voltage as \\(V_{BE(\\mathrm{on})}\\) and saturated collector drop as \\(V_{CE(\\mathrm{sat})}\\). Read the currents and test conditions beside each value. Real gains and junction drops vary with operating point and temperature. Use the specified model for each calculation."
+      ]
+    }
+  ]
+}

@@ -170,9 +170,9 @@
     return {dialog, load, fit};
   }
 
-  // Mouse clicks retain the pilot's one-click controls. Touch opens the choices
-  // directly. Keyboard users can step through them with the up and down arrows.
-  function choices(button, labels, select, cycle) {
+  // Tapping speed advances one step. Tapping CC exposes the caption settings.
+  // Keyboard users can step through either list with the up and down arrows.
+  function choices(button, labels, select, cycle, touchMenu=false) {
     const container = document.createElement('div'), panel = document.createElement('div');
     container.className = 'player-options';
     button.setAttribute('aria-keyshortcuts','ArrowUp ArrowDown');
@@ -198,7 +198,7 @@
     let touch = false;
     button.onpointerdown = e => { touch = e.pointerType === 'touch'; };
     button.onclick = e => {
-      if (touch && e.detail) show(panel.hidden);
+      if (touchMenu && touch && e.detail) show(panel.hidden);
       else cycle();
     };
     container.onpointerenter = e => { if (e.pointerType === 'mouse') show(true); };
@@ -400,7 +400,7 @@
           pause();
           settings.dialog.showModal();
         } else setCC(choice === track);
-      },toggleCC);
+      },toggleCC,true);
       player.onkeydown = e => {
         if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || settings.dialog.open) return;
         switch (e.key.toLowerCase()) {

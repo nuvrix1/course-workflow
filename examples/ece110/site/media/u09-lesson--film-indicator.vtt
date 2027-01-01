@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.919
+Today we'll predict when
+a diode carries current
+
+00:00:03.919 --> 00:00:06.988
+and how it can limit a voltage.
+
+00:00:06.988 --> 00:00:10.026
+Start with a light emitting diode,
+
+00:00:10.026 --> 00:00:12.529
+or L E D, wired through
+
+00:00:12.529 --> 00:00:15.594
+a resistor to a five volt supply.
+
+00:00:17.835 --> 00:00:20.307
+The bar marks the cathode.
+
+00:00:20.307 --> 00:00:21.909
+Measure diode voltage
+
+00:00:21.909 --> 00:00:24.753
+from the anode to the cathode,
+
+00:00:24.753 --> 00:00:28.627
+and take current entering
+the anode as positive.
+
+00:00:30.966 --> 00:00:35.734
+In a real diode the forward
+current rises very steeply.
+
+00:00:35.734 --> 00:00:40.646
+We'll approximate that bend by
+a sharp corner at a specified
+
+00:00:40.646 --> 00:00:44.800
+turn on voltage.
+For this red indicator, use
+
+00:00:44.800 --> 00:00:46.000
+two volts.
+
+00:00:48.104 --> 00:00:50.770
+Below two volts the offset ideal
+
+00:00:50.770 --> 00:00:53.436
+model replaces the diode with an
+
+00:00:53.436 --> 00:00:56.396
+open circuit. Ignore reverse leakage
+
+00:00:56.396 --> 00:00:59.353
+and breakdown throughout
+these examples.
+
+00:01:01.692 --> 00:01:03.616
+On the conducting branch
+
+00:01:03.616 --> 00:01:06.184
+the voltage stays at two volts
+
+00:01:06.184 --> 00:01:09.126
+and current can only go forward.
+
+00:01:09.126 --> 00:01:12.854
+At the corner itself
+the current is zero.
+
+00:01:14.998 --> 00:01:17.519
+Try the open circuit first.
+
+00:01:17.519 --> 00:01:20.880
+No current means no resistor drop, so
+
+00:01:20.880 --> 00:01:24.437
+five volts would appear
+across the diode.
+
+00:01:24.437 --> 00:01:32.432
+Does that fit our model?
+
+00:01:32.552 --> 00:01:35.770
+No. Five exceeds two. Instead,
+
+00:01:35.770 --> 00:01:40.537
+the diode takes two volts
+and the resistor takes three.
+
+00:01:40.537 --> 00:01:44.463
+Divide three volts by
+three hundred ohms to get
+
+00:01:44.463 --> 00:01:47.871
+ten milliamps,
+a valid forward current.
+
+00:01:50.161 --> 00:01:52.311
+Now reverse the supply.
+
+00:01:52.311 --> 00:01:53.942
+An open diode sees
+
+00:01:53.942 --> 00:01:55.770
+negative five volts.
+
+00:01:55.770 --> 00:01:58.583
+That satisfies the off condition,
+
+00:01:58.583 --> 00:02:01.250
+and our indicator goes dark even
+
+00:02:01.250 --> 00:02:04.431
+though the voltage
+magnitude is unchanged.
+

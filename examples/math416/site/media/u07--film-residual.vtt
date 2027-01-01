@@ -1,0 +1,98 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.499
+Take the vector three,
+one in the real plane.
+
+00:00:04.499 --> 00:00:09.219
+Subtract a multiple
+of the diagonal vector one, one.
+
+00:00:09.219 --> 00:00:11.806
+Which multiple makes the remaining
+
+00:00:11.806 --> 00:00:20.484
+vector perpendicular to that diagonal?
+
+00:00:20.604 --> 00:00:24.934
+The remainder is three
+minus c, one minus c.
+
+00:00:24.934 --> 00:00:27.729
+Its dot product with one, one
+
+00:00:27.729 --> 00:00:31.060
+adds those coordinates.
+Setting that sum
+
+00:00:31.060 --> 00:00:33.014
+to zero gives c equal
+
+00:00:33.014 --> 00:00:34.214
+to two.
+
+00:00:35.972 --> 00:00:38.073
+This splits three, one
+
+00:00:38.073 --> 00:00:41.014
+into two, two along the diagonal
+
+00:00:41.014 --> 00:00:44.894
+and one, negative one
+perpendicular to it.
+
+00:00:44.894 --> 00:00:46.820
+Their squared lengths,
+
+00:00:46.820 --> 00:00:49.788
+eight and two, add to ten.
+
+00:00:51.683 --> 00:00:54.623
+The same method works in a complex
+
+00:00:54.623 --> 00:00:57.985
+inner product space. For nonzero u,
+
+00:00:57.985 --> 00:01:00.925
+put the residual in the first slot
+
+00:01:00.925 --> 00:01:03.023
+and expand using linearity.
+
+00:01:05.211 --> 00:01:08.329
+Divide by the squared norm of u.
+
+00:01:08.329 --> 00:01:11.707
+The order in this
+numerator matters because
+
+00:01:11.707 --> 00:01:15.113
+the coefficient is
+allowed to be complex.
+
+00:01:17.203 --> 00:01:20.791
+Try another multiple, say d times u.
+
+00:01:20.791 --> 00:01:23.183
+Its error is our perpendicular
+
+00:01:23.183 --> 00:01:27.189
+residual plus the vector
+c minus d times u.
+
+00:01:27.189 --> 00:01:35.379
+Can these two errors cancel?
+
+00:01:35.499 --> 00:01:37.100
+Pythagoras adds their
+
+00:01:37.100 --> 00:01:39.914
+squared lengths. Choosing d equal
+
+00:01:39.914 --> 00:01:42.709
+to c removes the second term,
+
+00:01:42.709 --> 00:01:47.619
+and any other choice gives
+a strictly larger squared error.
+

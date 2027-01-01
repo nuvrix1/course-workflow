@@ -1,0 +1,54 @@
+{
+  "title": "Recovering two blocks",
+  "solve": 7,
+  "slides": [
+    {
+      "id": "blocks",
+      "title": "Recovering two blocks",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "blocks",
+          "prompt": "A linear operator T on a four-dimensional complex space has only eigenvalue −3. Put \\(N=T+3I\\). The dimensions of the kernels of \\(N,N^2,N^3\\) are 2, 3 and 4 respectively. Find the largest Jordan block size, trace and determinant of T. Prove that exactly one list of block sizes fits these data.",
+          "fields": [
+            {
+              "id": "size",
+              "label": "Largest block size",
+              "type": "number",
+              "key": 3,
+              "feedback": "Compare the first power that kills every vector with the length of the longest chain."
+            },
+            {
+              "id": "trace",
+              "label": "Trace",
+              "type": "number",
+              "key": -12,
+              "feedback": "Every diagonal position of the Jordan form contributes one copy of the eigenvalue."
+            },
+            {
+              "id": "det",
+              "label": "Determinant",
+              "type": "number",
+              "key": 81,
+              "feedback": "Count the factors in the product along the diagonal, including repeated ones."
+            },
+            {
+              "id": "proof",
+              "label": "Proof of the block sizes",
+              "type": "written",
+              "rubric": "Justify why each increase in kernel dimension counts chains reaching a given length. Infer both block sizes and exclude any alternative partition of four."
+            }
+          ],
+          "hint": "Start with kernel dimension zero for the identity. Compare each new dimension with the previous one.",
+          "review": [
+            {
+              "target": "u10/chains/growth",
+              "label": "Count new kernel directions in a chain"
+            }
+          ],
+          "solution": "In each chain of length m the kernel of \\(N^k\\) contains exactly the span of the first k vectors counted from the zero end, or the whole chain when k reaches m. Thus the increases 2, 1, 1 count chains of length at least one, two and three. Two chains exist. One ends after one step and the other has at least three steps. Their lengths sum to four, so they must be 3 and 1. The triangular Jordan form has four copies of −3 on its diagonal. The trace is −12 and the determinant is \\((-3)^4=81\\)."
+        }
+      ]
+    }
+  ]
+}

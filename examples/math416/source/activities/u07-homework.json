@@ -1,0 +1,47 @@
+{
+  "title": "Powers from two perpendicular lines",
+  "solve": 6,
+  "slides": [
+    {
+      "id": "powers",
+      "title": "Powers from two perpendicular lines",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "powers",
+          "prompt": "Let \\(S(x,y)=(x+2y,2x+y)\\) on the real plane. Prove that \\(p=(1,1)\\) and \\(q=(1,-1)\\) form an orthogonal eigenbasis for the usual dot product. Use it to find the usual coordinates of \\(S^5(2,0)\\) without multiplying five matrices.",
+          "fields": [
+            {
+              "id": "x",
+              "label": "First entry",
+              "type": "number",
+              "key": 242,
+              "feedback": "Check the sign of the fifth power of the smaller eigenvalue."
+            },
+            {
+              "id": "y",
+              "label": "Second entry",
+              "type": "number",
+              "key": 244,
+              "feedback": "The second entry of q is negative. Apply that sign when reconstructing the vector."
+            },
+            {
+              "id": "proof",
+              "label": "Eigenbasis proof and power calculation",
+              "type": "written",
+              "rubric": "Compute both images and the dot product. Explain independence, express the input in this basis and justify raising the two multipliers to the fifth power."
+            }
+          ],
+          "hint": "Apply S once to each proposed vector. Then add p and q to identify the starting coefficients.",
+          "review": [
+            {
+              "target": "u07/oblique/diagonal",
+              "label": "Use separate multipliers for repeated applications"
+            }
+          ],
+          "solution": "We have \\(Sp=3p\\), \\(Sq=-q\\) and \\(p\\cdot q=1-1=0\\). Two nonzero perpendicular vectors in the plane form a basis. We start with \\(p+q\\). Each application scales their coefficients by three and negative one respectively. Thus \\(S^5(2,0)=3^5p+(-1)^5q\\). Returning to the usual basis gives \\(243p-q=(242,244)\\)."
+        }
+      ]
+    }
+  ]
+}

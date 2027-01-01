@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:02.690
+Two matrices have trace six.
+
+00:00:02.690 --> 00:00:05.680
+One has eigenvalues two and four,
+
+00:00:05.680 --> 00:00:08.152
+the other three and three.
+
+00:00:08.152 --> 00:00:18.322
+Which coefficient distinguishes
+their characteristic polynomials?
+
+00:00:18.442 --> 00:00:22.388
+In dimension two,
+expanding the determinant gives
+
+00:00:22.388 --> 00:00:24.490
+a monic quadratic. Its
+
+00:00:24.490 --> 00:00:27.498
+linear coefficient is negative trace.
+
+00:00:27.498 --> 00:00:30.338
+Its constant term is the determinant.
+
+00:00:32.623 --> 00:00:34.869
+The constant terms here are
+
+00:00:34.869 --> 00:00:36.453
+eight and nine.
+
+00:00:36.453 --> 00:00:39.315
+The roots recover the eigenvalues,
+
+00:00:39.315 --> 00:00:42.402
+since a root makes the shifted matrix
+
+00:00:42.402 --> 00:00:45.485
+singular and leaves a nonzero kernel.
+
+00:00:47.527 --> 00:00:48.935
+More generally,
+
+00:00:48.935 --> 00:00:52.041
+triangularize over
+the complex numbers.
+
+00:00:52.041 --> 00:00:55.986
+The diagonal product for
+the shifted operator gives
+
+00:00:55.986 --> 00:01:00.008
+one factor for each position,
+including repetitions.
+
+00:01:02.293 --> 00:01:04.539
+Choose one constant to find
+
+00:01:04.539 --> 00:01:09.228
+the coefficient below the leading
+term. These choices sum
+
+00:01:09.228 --> 00:01:11.475
+to negative trace. Taking
+
+00:01:11.475 --> 00:01:12.979
+all constants gives
+
+00:01:12.979 --> 00:01:16.982
+negative one to the power
+n times the determinant.
+
+00:01:19.267 --> 00:01:23.165
+Now substitute the operator
+into its polynomial.
+
+00:01:23.165 --> 00:01:26.087
+On a Jordan block of size k,
+
+00:01:26.087 --> 00:01:30.111
+the shift for that eigenvalue
+raised to k already
+
+00:01:30.111 --> 00:01:32.208
+kills the entire block.
+
+00:01:34.201 --> 00:01:35.510
+The exponent in
+
+00:01:35.510 --> 00:01:38.920
+the polynomial is at least that large.
+
+00:01:38.920 --> 00:01:42.153
+The factors commute, so the polynomial
+
+00:01:42.153 --> 00:01:45.710
+kills every block.
+This proves the Cayley
+
+00:01:45.710 --> 00:01:48.989
+Hamilton theorem over
+the complex field.
+
+00:01:50.981 --> 00:01:54.116
+For our first matrix this replaces its
+
+00:01:54.116 --> 00:01:56.685
+square by six times the matrix
+
+00:01:56.685 --> 00:01:59.401
+minus eight times the identity.
+
+00:01:59.401 --> 00:02:03.823
+Higher powers can be
+reduced one step at a time.
+

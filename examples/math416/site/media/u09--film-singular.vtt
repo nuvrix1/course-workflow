@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.999
+A real matrix maps three
+coordinates to two.
+
+00:00:03.999 --> 00:00:06.940
+It multiplies the first by four,
+
+00:00:06.940 --> 00:00:09.705
+reverses and doubles the second,
+
+00:00:09.705 --> 00:00:11.709
+and drops the third.
+
+00:00:11.709 --> 00:00:20.368
+How many stretches should we list?
+
+00:00:20.488 --> 00:00:22.863
+Look in the input space.
+
+00:00:22.863 --> 00:00:27.064
+The adjoint puts a zero
+in the last coordinate.
+
+00:00:27.064 --> 00:00:28.890
+The adjoint product is
+
+00:00:28.890 --> 00:00:32.913
+diagonal with entries
+sixteen, four and zero.
+
+00:00:34.857 --> 00:00:37.865
+This guide lists
+the nonnegative square
+
+00:00:37.865 --> 00:00:41.763
+roots in decreasing order,
+with multiplicities,
+
+00:00:41.763 --> 00:00:44.997
+including zeros from the input kernel.
+
+00:00:44.997 --> 00:00:46.872
+The singular values are
+
+00:00:46.872 --> 00:00:49.098
+four, two and zero.
+
+00:00:51.042 --> 00:00:52.674
+For the adjoint,
+
+00:00:52.674 --> 00:00:55.713
+the input space has dimension two.
+
+00:00:55.713 --> 00:00:57.588
+Its singular values are
+
+00:00:57.588 --> 00:01:01.322
+four and two.
+The positive lists agree,
+
+00:01:01.322 --> 00:01:03.742
+but the zero counts differ.
+
+00:01:05.783 --> 00:01:07.787
+Why do zeros matter?
+
+00:01:07.787 --> 00:01:10.483
+A vector killed by the map is
+
+00:01:10.483 --> 00:01:13.151
+killed by the adjoint product.
+
+00:01:13.151 --> 00:01:16.238
+Conversely, a vector killed by that
+
+00:01:16.238 --> 00:01:19.693
+product has image
+of squared norm zero.
+
+00:01:21.637 --> 00:01:26.569
+Use an orthonormal eigenbasis
+of the positive adjoint product.
+
+00:01:26.569 --> 00:01:29.432
+The zero directions count nullity.
+
+00:01:29.432 --> 00:01:32.859
+Rank plus nullity
+therefore makes the number
+
+00:01:32.859 --> 00:01:35.398
+of positive singular values equal
+
+00:01:35.398 --> 00:01:36.598
+the rank.
+
+00:01:38.453 --> 00:01:42.174
+Two questions differ.
+Injectivity requires every
+
+00:01:42.174 --> 00:01:45.311
+input singular value to be positive.
+
+00:01:45.311 --> 00:01:46.735
+Surjectivity requires
+
+00:01:46.735 --> 00:01:50.759
+the number of positive
+values to equal the output
+
+00:01:50.759 --> 00:01:51.959
+dimension.
+
+00:01:53.687 --> 00:01:58.035
+The original map is onto
+with a nontrivial kernel.
+
+00:01:58.035 --> 00:02:00.847
+Its adjoint is injective but misses
+
+00:02:00.847 --> 00:02:03.368
+a direction. Both have rank
+
+00:02:03.368 --> 00:02:04.568
+two.
+

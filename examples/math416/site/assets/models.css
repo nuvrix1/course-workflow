@@ -1,0 +1,133 @@
+/* Copyright (c) 2026 Abstract Linear Algebra contributors. MIT license. */
+[data-model-unit] {
+  container: model / inline-size;
+  margin-block: 22px;
+  overflow-wrap: anywhere;
+}
+[data-model-unit] section {
+  margin-block: 24px;
+  break-inside: avoid;
+}
+[data-model-unit] .tabline { margin-bottom: 10px }
+[data-model-unit] .tabline h2 { max-width: 100% }
+[data-model-unit] summary, .model-dialog summary { padding-block: 6px }
+[data-model-unit] summary:hover, .model-dialog summary:hover { text-decoration: underline }
+.explore-body, .large-plot, .row-work {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 420px) minmax(0, 470px);
+  gap: 16px 26px;
+  margin-top: 14px;
+}
+.enlarge-plot {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--edge);
+  background: #fff;
+  cursor: zoom-in;
+}
+.enlarge-plot:hover { border-color: var(--tab); background: white }
+.enlarge-plot svg, .pan-plot svg { display: block; width: 100% }
+.plot-controls, .row-menu {
+  padding: 12px 16px;
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+  background: #f8fafc;
+  font-variant-numeric: tabular-nums;
+}
+.plot-controls label {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.plot-controls input, .plot-controls select { grid-column: 1 / -1; width: 100%; margin: 0 }
+.plot-controls input { min-height: 24px; cursor: pointer }
+.plot-controls b { color: #0d4661 }
+.plot-values { border-top: 1px solid var(--edge); margin-block: 10px 4px; padding-top: 8px; line-height: 1.65 }
+.model-task p { margin: 0 0 10px }
+.model-task button, .row-menu [data-apply] {
+  border-color: #1462aa;
+  background: #1462aa;
+  color: white;
+}
+.model-task button:hover, .row-menu [data-apply]:hover { background: #0d4c85 }
+.hint-explanation:not(:empty) {
+  margin-block: 10px 2px;
+  padding: 7px 10px;
+  border-left: 3px solid #ac6414;
+  background: #fff6e8;
+  color: #65360c;
+}
+.hint-explanation[data-matched=true] {
+  border-color: #28843b;
+  background: #e6f5ec;
+  color: #124c33;
+}
+.model-dialog {
+  container: enlarged / inline-size;
+  padding: 12px;
+  width: min(1250px, 96vw / var(--zoom, 1));
+  max-width: none;
+  max-height: calc(94dvh / var(--zoom, 1));
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  color: inherit;
+}
+.model-dialog::backdrop { background: #071527ad }
+.model-dialog > button { display: block; margin-left: auto; position: sticky; top: 0; z-index: 1 }
+.large-plot { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); margin-top: 4px }
+.pan-plot { overflow: auto }
+.pan-plot svg { min-width: 460px }
+@container enlarged (width < 820px) {
+  .large-plot { grid-template-columns: minmax(0, 1fr) }
+}
+
+.row-menu { container: row-menu / inline-size }
+.row-edit {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 8px 16px;
+}
+.row-edit :is(input, select) { width: 100%; display: block; margin-top: 3px }
+.row-rule { font-size: 16px; margin-block: 10px; min-height: 20px }
+.row-error { color: #98261c }
+.row-actions { display: flex; flex-wrap: wrap; gap: 6px }
+.row-hint, .row-log { margin-top: 8px }
+.row-hint p { margin-block: 2px }
+.matrix-view { overflow-x: auto; padding-bottom: 6px }
+.row-work table {
+  font-variant-numeric: tabular-nums;
+  margin-inline: auto;
+  font-size: 16px;
+  line-height: 22px;
+}
+.row-work caption { font-size: 14px; padding-bottom: 8px; color: #405b6b }
+.row-work :is(th, td) { white-space: nowrap; min-width: 42px; text-align: center; padding: 6px }
+.row-work th { background: #f1f4f7; color: #405b6b }
+.row-work .divider { border-left: 2px solid #3e5668 }
+.row-work .affected > * { background: #e2f1fa }
+.row-log ol { overflow: auto; max-height: 360px; padding-left: 28px; margin: 6px 0 }
+.row-log li { margin-bottom: 14px }
+.read-matrix { max-width: 56rem; margin-top: 16px }
+.read-matrix legend { padding: 0 0 8px; font-weight: 700 }
+.read-matrix button[aria-pressed=true] { background: #dceeff; border-color: var(--tab); color: #094c7c }
+@container model (width < 680px) {
+  .explore-body, .row-work { grid-template-columns: minmax(0, 1fr) }
+}
+@container row-menu (width < 265px) {
+  .row-edit { grid-template-columns: minmax(0, 1fr) }
+}
+@media print {
+  .row-log, .row-menu, .read-matrix, .model-task, .plot-controls input { display: none }
+  .explore-body { grid-template-columns: 1fr 1fr }
+  .row-work { display: block }
+  .enlarge-plot, .plot-controls { border: none; background: transparent }
+  .plot-values { border-color: #777 }
+}

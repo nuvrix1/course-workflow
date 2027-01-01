@@ -1,0 +1,151 @@
+{
+  "title": "Energy storage and efficiency",
+  "slides": [
+    {
+      "id": "test",
+      "title": "An initial charge",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "An ideal converter takes a capacitor from 2 V to 4 V. How much energy does it add compared with the energy needed to go from 0 V to 2 V?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Energy added",
+              "choices": {
+                "a": "The same amount",
+                "b": "Three times as much",
+                "c": "Four times as much"
+              },
+              "feedback": "The capacitor already has some energy at the start of this interval.",
+              "key": "b"
+            }
+          ],
+          "solution": "The first interval adds energy proportional to 4 − 0 = 4. The next adds energy proportional to 16 − 4 = 12. Their ratio is three.",
+          "hint": "Compare the changes in voltage squared for the two intervals.",
+          "review": [
+            {
+              "target": "u02-lesson/model/rule",
+              "label": "Energy in a charged capacitor"
+            }
+          ],
+          "note": "Why can matching voltage changes require different amounts of energy?"
+        }
+      ]
+    },
+    {
+      "id": "extra-check-1",
+      "kind": "problem",
+      "title": "Charging through a cloudy hour",
+      "parts": [
+        {
+          "id": "extra-answer-check-1",
+          "prompt": "A solar panel normally delivers \\(100\\,\\mathrm W\\) to a charger. Now it delivers \\(50\\,\\mathrm W\\) for the first hour and \\(100\\,\\mathrm W\\) thereafter. At \\(80\\%\\) efficiency, how long will storing \\(160\\,\\mathrm{Wh}\\) take?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(2\\,\\mathrm h\\)",
+                "b": "\\(2.5\\,\\mathrm h\\)",
+                "c": "\\(4\\,\\mathrm h\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check the available input during the first hour.",
+                "c": "Does the initial power persist for the whole charge?"
+              }
+            }
+          ],
+          "hint": "Subtract what reaches storage in the first hour. Use the later rate for the remainder.",
+          "solution": "The first hour stores \\(40\\,\\mathrm{Wh}\\). At \\(80\\,\\mathrm W\\) the remaining \\(120\\,\\mathrm{Wh}\\) take \\(1.5\\) more hours.",
+          "review": [
+            {
+              "target": "u02-lesson/film-losses/step-4",
+              "label": "Charging time with conversion losses"
+            }
+          ],
+          "note": "Identify the useful power during each interval."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-2",
+      "kind": "problem",
+      "title": "A higher voltage at the same stored energy",
+      "parts": [
+        {
+          "id": "extra-answer-check-2",
+          "prompt": "A camera redesign doubles the peak capacitor voltage. What capacitance gives the original stored energy at that new voltage?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "One quarter of the original",
+                "b": "Half the original",
+                "c": "Twice the original"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Which quantity would stay constant if you halved the capacitance?",
+                "c": "Would increasing both factors keep the product fixed?"
+              }
+            }
+          ],
+          "hint": "Keep the product of the capacitance and the square of voltage fixed.",
+          "solution": "Equating \\(\\tfrac12 C_{\\rm new}(2V)^2=\\tfrac12 CV^2\\) gives \\(C_{\\rm new}=C/4\\).",
+          "review": [
+            {
+              "target": "u02-lesson/film-storage/step-5",
+              "label": "Stored energy from the voltage–charge graph"
+            }
+          ],
+          "note": "Explain which factor in the energy expression changes by four."
+        }
+      ]
+    },
+    {
+      "id": "extra-check-3",
+      "kind": "problem",
+      "title": "Battery labels at different voltages",
+      "parts": [
+        {
+          "id": "extra-answer-check-3",
+          "prompt": "An ideal \\(12\\,\\mathrm V\\) battery rated \\(1\\,\\mathrm{Ah}\\) and an ideal \\(6\\,\\mathrm V\\) battery rated \\(2\\,\\mathrm{Ah}\\) each power a compatible \\(3\\,\\mathrm W\\) load. Which lasts longer?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "The higher voltage battery",
+                "b": "The higher capacity in amp hours",
+                "c": "They last equally long"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Can you compare voltages alone when the available charge differs?",
+                "b": "Compare the energy transferred per coulomb as well as the number of coulombs."
+              }
+            }
+          ],
+          "hint": "Convert each rating to energy before using the load power.",
+          "solution": "Each has \\(12\\,\\mathrm{Wh}\\) of available energy in this model. At \\(3\\,\\mathrm W\\) either lasts four hours.",
+          "review": [
+            {
+              "target": "u02-lesson/film-capacity/step-3",
+              "label": "Battery ratings and vehicle energy"
+            }
+          ],
+          "note": "Explain how the two labels compensate for each other."
+        }
+      ]
+    }
+  ],
+  "solve": 9
+}

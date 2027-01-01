@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Frequency response and periodicity</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Which frequencies get through?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Frequency response near resonance">
+<p class="goal">Read the resonant peak and half-power bandwidth from a frequency sweep.</p><h2><span>Frequency response near resonance</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-start.mp4" poster="../assets/boards/u07-start-start.webp" aria-label="Which frequencies get through?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-start.mp4" poster="../assets/boards/u07-start-start.webp" aria-label="Frequency response near resonance"></video>
 <template class="vtt">WEBVTT
 
 00:00:01.040 --&gt; 00:00:05.920
@@ -89,9 +89,9 @@ That will depend on how the two
 frequencies are related.
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-start-end.webp" width="960" height="720" alt="Which frequencies get through?" loading="lazy">
+<img class="board" src="../assets/boards/u07-start-end.webp" width="960" height="720" alt="Frequency response near resonance" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 12 <b>Overview</b></span>
+<span>Slide 1 of 12 <b>Frequency response near resonance</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -185,8 +185,8 @@ what happens to the peak current?
 <button class="seek" type="button" aria-label="Seek to 0:36, At the peak">0:36</button>
 <div><strong>At the peak</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">∣</mi><mi>I</mi><mi mathvariant="normal">∣</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">∣</mi><mi>V</mi><mi mathvariant="normal">∣</mi></mrow><mi>R</mi></mfrac><mtext> at resonance</mtext></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle |I|=\frac{|V|}{R}\text{ at resonance}</annotation></semantics></math></span></div>
 <p>Right at the peak, the inductive and capacitive reactances cancel. We call that resonance. At resonance, the current amplitude equals the voltage amplitude divided by the resistance, R. If we keep the voltage fixed and double R, what happens to the peak current?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Resistance and peak current">
+<h2><span>Resistance and peak current</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-2">A series RLC circuit is driven at resonance with a fixed voltage amplitude. If the resistance doubles, what happens to the current amplitude?</legend>
 <img class="figure" src="../assets/figures/u07-question-2.svg" alt="A single loop carries current i through a resistor, an inductor and a capacitor. The voltage amplitude is fixed. Only the resistance changes from R to 2R." loading="lazy"><label class="choice">
@@ -217,7 +217,7 @@ what happens to the peak current?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It halves</b> At resonance the reactances cancel. Dividing the same voltage by twice the resistance gives half the current.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 12 <b>Question 1</b></span>
+<span>Slide 3 of 12 <b>Resistance and peak current</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-resonance">Next</a></nav></article>
 <article id="slide-resonance" tabindex="-1" data-stage="prelecture" data-title="Resonant frequency">
@@ -480,8 +480,8 @@ the peak current in half.
 <button class="seek" type="button" aria-label="Seek to 1:13, Increasing the resistance">1:13</button>
 <div><strong>Increasing the resistance</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>ω</mi><mo>=</mo><msub><mi>ω</mi><mn>2</mn></msub><mo>−</mo><msub><mi>ω</mi><mn>1</mn></msub><mo>=</mo><mfrac><mi>R</mi><mi>L</mi></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Delta\omega=\omega_2-\omega_1=\frac{R}{L}</annotation></semantics></math></span></div>
 <p>Solving for the two positive crossings and subtracting gives a simple result for a series circuit with current as the output. The bandwidth delta omega equals the upper frequency minus the lower frequency, which equals R divided by L. So doubling the resistance doubles the bandwidth, even as it cuts the peak current in half.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Inductance and half-power bandwidth">
+<h2><span>Inductance and half-power bandwidth</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-probe">You double the inductance of a series RLC circuit while keeping its resistance and capacitance fixed. What happens to the half-power bandwidth of the current response?</legend>
 <img class="figure" src="../assets/figures/u07-question-probe.svg" alt="Current magnitude before changing the inductance. Two dots mark the half-power crossings. Their horizontal separation is the bandwidth." loading="lazy"><label class="choice">
@@ -512,7 +512,7 @@ the peak current in half.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>It halves.</b> The bandwidth in radians per second is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">R/L</annotation></semantics></math></span>. Replacing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>L</mi></mrow><annotation encoding="application/x-tex">2L</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">R/(2L)</annotation></semantics></math></span>, half the original width.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 6 of 12 <b>Question 2</b></span>
+<span>Slide 6 of 12 <b>Inductance and half-power bandwidth</b></span>
 <a class="prev" href="#slide-width">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Low-pass filter corner frequency">
@@ -684,8 +684,8 @@ between crests stays the same.
 <button class="seek" type="button" aria-label="Seek to 1:45, Read the delay">1:45</button>
 <div><strong>Read the delay</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>ϕ</mi><mo>=</mo><mo>−</mo><msup><mn>45</mn><mo>∘</mo></msup></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \phi=-45^\circ</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi mathvariant="normal">Δ</mi><mi>t</mi><mo>=</mo><mfrac><mi>T</mi><mn>8</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \Delta t=\frac{T}{8}</annotation></semantics></math></span></div>
 <p>The blue arrow points forty-five degrees below horizontal, so the phase angle is minus forty-five degrees. That&#39;s a delay of forty-five degrees out of three hundred sixty. Delta t equals the period, T, divided by eight. The blue crest comes an eighth of a cycle later, but the spacing between crests stays the same.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Phase at the corner frequency">
+<h2><span>Phase at the corner frequency</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-q-4">At the corner frequency of an RC low-pass filter, the output crest arrives one eighth of a cycle after the input crest. What does this show?</legend>
 <img class="figure" src="../assets/figures/u07-question-4.svg" alt="Two equal-period sinusoids with a one-eighth period displacement between their crests. Both heights have been normalized for comparison." loading="lazy"><label class="choice">
@@ -716,7 +716,7 @@ between crests stays the same.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>The output lags by 45°</b> One eighth of 360° is 45°. Arriving later gives a lag.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 12 <b>Question 3</b></span>
+<span>Slide 8 of 12 <b>Phase at the corner frequency</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-tones">Next</a></nav></article>
 <article id="slide-tones" tabindex="-1" data-stage="prelecture" data-title="Two-tone filter response">
@@ -1022,11 +1022,11 @@ but their sum has no period.
 <button class="seek" type="button" aria-label="Seek to 0:54, Change the second tone">0:54</button>
 <div><strong>Change the second tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>f</mi><mn>2</mn></msub><mo>=</mo><msqrt><mn>2</mn></msqrt><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle f_2=\sqrt{2}\,\mathrm{Hz}</annotation></semantics></math></span> <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><msub><mi>f</mi><mn>1</mn></msub><msub><mi>f</mi><mn>2</mn></msub></mfrac><mo>=</mo><mfrac><mn>2</mn><msqrt><mn>2</mn></msqrt></mfrac><mo>=</mo><msqrt><mn>2</mn></msqrt></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{f_1}{f_2}=\frac{2}{\sqrt{2}}=\sqrt{2}</annotation></semantics></math></span></div>
 <p>Now set the second frequency to the square root of two hertz. Keep the first at two hertz. The frequency ratio is two over the square root of two, which is the square root of two. That&#39;s irrational. No two whole cycle counts can give us this ratio. Each tone repeats, but their sum has no period.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Amplitude, phase and period">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Gain, phase and the common period">
+<h2><span>Gain, phase and the common period</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-recap.mp4" poster="../assets/boards/u07-recap-start.webp" aria-label="Amplitude, phase and period"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u07-recap.mp4" poster="../assets/boards/u07-recap-start.webp" aria-label="Gain, phase and the common period"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.720 --&gt; 00:00:06.000
@@ -1073,9 +1073,9 @@ Which tones would
 we have to add to make it?
 </template>
 </div>
-<img class="board" src="../assets/boards/u07-recap-end.webp" width="960" height="720" alt="Amplitude, phase and period" loading="lazy">
+<img class="board" src="../assets/boards/u07-recap-end.webp" width="960" height="720" alt="Gain, phase and the common period" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 12 <b>Summary</b></span>
+<span>Slide 12 of 12 <b>Gain, phase and the common period</b></span>
 <a class="prev" href="#slide-period">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1443,8 +1443,8 @@ with the ratio we calculated.
 <button class="seek" type="button" aria-label="Seek to 1:56, Write the real output">1:56</button>
 <div><strong>Write the real output</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><msub><mi>y</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≈</mo><mn>6</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>4</mn><mi>t</mi><mo>−</mo><msup><mn>53.1</mn><mo>∘</mo></msup><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y_{\mathrm{ss}}(t)\approx6\cos(4t-53.1^\circ)</annotation></semantics></math></span></div>
 <p>Multiplying the input amplitude of five by six fifths gives six. Then add the phase shift to the input angle. The steady output is approximately six cosine of the quantity four t minus fifty three point one degrees. Its peak is a little higher and arrives later. Both features agree with the ratio we calculated.</p></div></li></ol></details><nav class="practice-links" aria-label="Practice"><a href="#guided">Guided practice</a><a href="#challenge">Problem 1</a></nav></article>
-<article id="guided" tabindex="-1" data-stage="homework" data-title="Current or capacitor voltage?">
-<h2><span>Current or capacitor voltage?</span></h2>
+<article id="guided" tabindex="-1" data-stage="homework" data-title="Capacitor voltage at peak current">
+<h2><span>Capacitor voltage at peak current</span></h2>
 <nav class="parts" aria-label="Question parts"><a href="#step-1" aria-label="Part 1">1</a><a href="#step-2" aria-label="Part 2">2</a><a href="#step-3" aria-label="Part 3">3</a><a href="#step-4" aria-label="Part 4">4</a></nav>
 <p class="scenario">A 6 V peak sinusoid drives a series circuit with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><mn>3</mn><mtext> </mtext><mi mathvariant="normal">Ω</mi></mrow><annotation encoding="application/x-tex">R=3\,\Omega</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">L=0.3</annotation></semantics></math></span> H and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>30</mn></mrow><annotation encoding="application/x-tex">C=1/30</annotation></semantics></math></span> F. The output is the voltage across the capacitor. Evaluate it at the frequency of maximum current.</p><img class="figure" src="../assets/figures/u07-question-guided.svg" alt="Series resistor, inductor and capacitor. The measurement is taken across the capacitor." loading="lazy"><form class="exercise part" id="step-1" tabindex="-1" data-correct="1" data-tolerance="0.005">
 <fieldset><legend id="p-step-1">1) Which condition determines the frequency of maximum current?</legend>
@@ -1577,8 +1577,9 @@ with the ratio we calculated.
 <span>Problem 1 of 1 <b>Inferring inductance from a sweep</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u08.html">Unit 8</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
-<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Where does a series RLC circuit pass the most current?">
-<h2><span>Where does a series RLC circuit pass the most current?</span></h2>
+<div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Peak current in a series RLC circuit">
+<p>In this unit we&#39;ll see how a circuit can pass some frequencies and suppress others. Last time we saw that the voltage drops across an inductor and a capacitor can cancel. At that frequency a series RLC circuit driven by a fixed voltage amplitude draws the most current. How sharp is that peak? We&#39;ll keep the input amplitude fixed and vary the frequency on either side of resonance.</p>
+<p>Then we&#39;ll use a filter. For each tone we&#39;ll track the change in amplitude and the shift in the time of each peak. Once we can follow one tone, we can follow two. Will their sum repeat? That will depend on how the two frequencies are related.</p><h2><span>Peak current in a series RLC circuit</span></h2>
 <p>Apply a sinusoidal voltage and watch the current while sweeping the frequency. At low frequencies the capacitor limits the current. At high frequencies the inductor limits it. Between them, the two reactances cancel.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mfrac><mi>I</mi><mi>V</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mrow><mi>R</mi><mo>+</mo><mi>j</mi><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>ω</mi><mi>L</mi><mo>−</mo><mfrac><mn>1</mn><mrow><mi>ω</mi><mi>C</mi></mrow></mfrac><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \frac{I}{V}=\frac{1}{R+j\bigl(\omega L-\frac{1}{\omega C}\bigr)}</annotation></semantics></math></span></div>
 
@@ -1609,18 +1610,18 @@ with the ratio we calculated.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-start-start.webp" alt=""></span><b>Frequency response near resonance</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-overview-start.webp" alt=""></span><b>Series RLC resonance</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Resistance and peak current</b></a>
 <a href="#slide-resonance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-resonance-start.webp" alt=""></span><b>Resonant frequency</b></a>
 <a href="#slide-width"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-width-start.webp" alt=""></span><b>RLC half-power bandwidth</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Inductance and half-power bandwidth</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-start.webp" alt=""></span><b>Low-pass filter corner frequency</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Phase at the corner frequency</b></a>
 <a href="#slide-tones"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-tones-start.webp" alt=""></span><b>Two-tone filter response</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-summary-start.webp" alt=""></span><b>Two-tone fundamental period</b></a>
 <a href="#slide-period"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-period-start.webp" alt=""></span><b>Frequency ratios and periodicity</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u07-recap-start.webp" alt=""></span><b>Gain, phase and the common period</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>A common period</b></a>
@@ -1629,7 +1630,7 @@ with the ratio we calculated.
 <div data-list="homework">
 <a class="print-link" href="#print-homework">Print Assignment View</a>
 <div class="items"><a href="#slide-worked"><span>Worked Example</span><b>A frequency response from a differential equation</b></a>
-<a href="#guided"><span>Guided Practice</span><b>Current or capacitor voltage?</b></a>
+<a href="#guided"><span>Guided Practice</span><b>Capacitor voltage at peak current</b></a>
 <a href="#challenge"><span>Problem 1</span><b>Inferring inductance from a sweep</b></a></div></div></div></div>
 <dialog id="zoom" aria-label="Enlarged diagram"><button class="dismiss" type="button" aria-label="Close diagram">×</button>
 <img alt=""></dialog>

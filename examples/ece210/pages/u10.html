@@ -44,11 +44,11 @@
 <h1><span class="badge">Prelecture</span><i>Filtering and modulation</i></h1>
 <a id="back" href="#slide-start" hidden>Back to prelecture</a>
 <a id="review-return" hidden>Return to question</a>
-<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="How can a receiver select one station?">
-<h2><span>Overview</span></h2>
+<div id="print-prelecture" class="activity"><article id="slide-start" tabindex="-1" data-stage="prelecture" data-title="Carrier bands in a radio receiver">
+<p class="goal">Follow a message through mixing and filtering to predict the recovered signal.</p><h2><span>Carrier bands in a radio receiver</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-start.mp4" poster="../assets/boards/u10-start-start.webp" aria-label="How can a receiver select one station?"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-start.mp4" poster="../assets/boards/u10-start-start.webp" aria-label="Carrier bands in a radio receiver"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.720 --&gt; 00:00:05.280
@@ -93,9 +93,9 @@ as well as the size
 of the frequency response.
 </template>
 </div>
-<img class="board" src="../assets/boards/u10-start-end.webp" width="960" height="720" alt="How can a receiver select one station?" loading="lazy">
+<img class="board" src="../assets/boards/u10-start-end.webp" width="960" height="720" alt="Carrier bands in a radio receiver" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 1 of 12 <b>Overview</b></span>
+<span>Slide 1 of 12 <b>Carrier bands in a radio receiver</b></span>
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="#slide-1">Next</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -201,8 +201,8 @@ of the positive copy?
 <button class="seek" type="button" aria-label="Seek to 0:49, A different carrier">0:49</button>
 <div><strong>A different carrier</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mtext>Carrier</mtext><mo>=</mo><mn>2,000</mn><mtext> </mtext><mrow><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle \text{Carrier}=2{,}000\,\mathrm{Hz}</annotation></semantics></math></span></div>
 <p>Now take a signal that extends from minus three hundred to plus three hundred hertz. This time the carrier frequency is two thousand hertz. If the offsets from the center stay the same, where are the two edges of the positive copy?</p></div></li></ol></details></article>
-<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Question 1">
-<h2><span>Question</span></h2>
+<article id="slide-2" tabindex="-1" data-stage="prelecture" data-title="Frequency range of a shifted band">
+<h2><span>Frequency range of a shifted band</span></h2>
 <form class="exercise" id="q-2" tabindex="-1" data-correct="0" data-tolerance="0.001">
 <fieldset><legend id="p-q-2">A signal occupies −300 to +300 Hz. You multiply it by a 2,000 Hz cosine. Where is the positive-frequency copy?</legend>
 <img class="figure" src="../assets/figures/u10-question-2.svg" alt="The original input occupies a band from −300 Hz to +300 Hz, centered at zero." loading="lazy"><label class="choice">
@@ -233,7 +233,7 @@ of the positive copy?
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>1,700 to 2,300 Hz</b> Add 2,000 Hz to both edges. The copy keeps its original width of 600 Hz.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 3 of 12 <b>Question 1</b></span>
+<span>Slide 3 of 12 <b>Frequency range of a shifted band</b></span>
 <a class="prev" href="#slide-1">Prev</a>
 <a class="next" href="#slide-3">Next</a></nav></article>
 <article id="slide-3" tabindex="-1" data-stage="prelecture" data-title="Sum and difference frequencies">
@@ -365,8 +365,8 @@ cosine gets through.
 <button class="seek" type="button" aria-label="Seek to 1:20, Selecting one tone">1:20</button>
 <div><strong>Selecting one tone</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>6</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>&lt;</mo><mi mathvariant="normal">∣</mi><mi>f</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>8</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 6\,\mathrm{kHz}&lt;|f|&lt;8\,\mathrm{kHz}</annotation></semantics></math></span></div>
 <p>How could we keep just the lower tone? Let the filter pass only frequencies whose absolute value is greater than six and less than eight kilohertz. Seven lies inside that band and thirteen lies outside. Only the seven-kilohertz cosine gets through.</p></div></li></ol></details></article>
-<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Question 2">
-<h2><span>Question</span></h2>
+<article id="slide-4" tabindex="-1" data-stage="prelecture" data-title="Mixer output after filtering">
+<h2><span>Mixer output after filtering</span></h2>
 <form class="exercise" id="q-4" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-4">A mixer multiplies a 3 kHz cosine by a 10 kHz cosine. A filter passes only frequencies with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>&lt;</mo><mi mathvariant="normal">∣</mi><mi>f</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>14</mn></mrow><annotation encoding="application/x-tex">12&lt;|f|&lt;14</annotation></semantics></math></span> kHz. Which tone reaches the output?</legend>
 <img class="figure" src="../assets/figures/u10-question-4.svg" alt="A 3 kHz cosine enters a mixer driven by a 10 kHz cosine. The result passes through a bandpass filter between 12 and 14 kHz." loading="lazy"><label class="choice">
@@ -397,7 +397,7 @@ cosine gets through.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>13 kHz</b> The sum tone is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">10+3=13</annotation></semantics></math></span> kHz, inside the passband.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 5 of 12 <b>Question 2</b></span>
+<span>Slide 5 of 12 <b>Mixer output after filtering</b></span>
 <a class="prev" href="#slide-3">Prev</a>
 <a class="next" href="#slide-shift">Next</a></nav></article>
 <article id="slide-shift" tabindex="-1" data-stage="prelecture" data-title="Spectral shifts in modulation">
@@ -667,8 +667,8 @@ giving us x of t itself.
 <button class="seek" type="button" aria-label="Seek to 1:12, Restore the amplitude">1:12</button>
 <div><strong>Restore the amplitude</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>y</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle y(t)=2\times\frac12 x(t)=x(t)</annotation></semantics></math></span></div>
 <p>Use an ideal low pass filter with its cutoff between two and eighteen kilohertz. To restore the amplitude, choose a passband gain of two and zero phase shift. Then y of t equals two times one half x of t, giving us x of t itself.</p></div></li></ol></details></article>
-<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Question 3">
-<h2><span>Question</span></h2>
+<article id="slide-probe" tabindex="-1" data-stage="prelecture" data-title="Gain of a coherent receiver">
+<h2><span>Gain of a coherent receiver</span></h2>
 <form class="exercise" id="q-probe" tabindex="-1" data-correct="2" data-tolerance="0.01">
 <fieldset><legend id="p-q-probe">Both multipliers use the same carrier <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\cos(\omega_0t)</annotation></semantics></math></span>. An ideal low-pass filter passes only the baseband copy. Which passband gain restores the original message amplitude?</legend>
 <img class="figure" src="../assets/figures/u10-question-probe.svg" alt="The same cosine of amplitude two feeds both multipliers. A low-pass filter follows the second multiplier." loading="lazy"><label class="choice">
@@ -699,7 +699,7 @@ giving us x of t itself.
 </div></div></div></div></details></div>
 <div class="answer-key" hidden><b>½</b> The two carriers give <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><msup><mrow><mi>cos</mi><mo>⁡</mo></mrow><mn>2</mn></msup><mo stretchy="false">(</mo><msub><mi>ω</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">4\cos^2(\omega_0t)</annotation></semantics></math></span>. The constant term is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">4(1/2)=2</annotation></semantics></math></span>, so the low-pass filter must halve the baseband amplitude.</div></form>
 <nav class="step" aria-label="Sequence">
-<span>Slide 8 of 12 <b>Question 3</b></span>
+<span>Slide 8 of 12 <b>Gain of a coherent receiver</b></span>
 <a class="prev" href="#slide-recover">Prev</a>
 <a class="next" href="#slide-delay">Next</a></nav></article>
 <article id="slide-delay" tabindex="-1" data-stage="prelecture" data-title="Time delay from a phase plot">
@@ -972,11 +972,11 @@ before it reaches the mixer.
 <button class="seek" type="button" aria-label="Seek to 0:36, The image station">0:36</button>
 <div><strong>The image station</strong><div class="math"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mo stretchy="false">(</mo><mn>900</mn><mo>−</mo><mn>800</mn><mo stretchy="false">)</mo><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow><mo>=</mo><mn>100</mn><mtext> </mtext><mrow><mi mathvariant="normal">k</mi><mi mathvariant="normal">H</mi><mi mathvariant="normal">z</mi></mrow></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle (900-800)\,\mathrm{kHz}=100\,\mathrm{kHz}</annotation></semantics></math></span></div>
 <p>Look the same distance to the left. There&#39;s another station at eight hundred kilohertz. Nine hundred minus eight hundred also equals one hundred kilohertz. After mixing, the filter can&#39;t tell the two stations apart. That&#39;s why we filter out the unwanted station, called the image, before it reaches the mixer.</p></div></li></ol></details></article>
-<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Shifting and selecting a band">
-<h2><span>Summary</span></h2>
+<article id="slide-recap" tabindex="-1" data-stage="prelecture" data-title="Band selection and phase alignment">
+<h2><span>Band selection and phase alignment</span></h2>
 
 <div class="film">
-<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-recap.mp4" poster="../assets/boards/u10-recap-start.webp" aria-label="Shifting and selecting a band"></video>
+<video controls playsinline preload="none" width="960" height="720" data-file="../media/u10-recap.mp4" poster="../assets/boards/u10-recap-start.webp" aria-label="Band selection and phase alignment"></video>
 <template class="vtt">WEBVTT
 
 00:00:00.880 --&gt; 00:00:04.240
@@ -1032,9 +1032,9 @@ That gives every component
 the same shift in time.
 </template>
 </div>
-<img class="board" src="../assets/boards/u10-recap-end.webp" width="960" height="720" alt="Shifting and selecting a band" loading="lazy">
+<img class="board" src="../assets/boards/u10-recap-end.webp" width="960" height="720" alt="Band selection and phase alignment" loading="lazy">
 <nav class="step" aria-label="Sequence">
-<span>Slide 12 of 12 <b>Summary</b></span>
+<span>Slide 12 of 12 <b>Band selection and phase alignment</b></span>
 <a class="prev" href="#slide-5">Prev</a>
 <a class="next" href="#check-1">Checkpoint</a></nav><div class="tools"><label><input type="checkbox" class="pause"> Pause after each idea</label></div>
 <details class="transcript"><summary>Transcript</summary>
@@ -1524,7 +1524,8 @@ amplitude, with its sign reversed.
 <button type="button" class="prev" disabled>Prev</button>
 <a class="next" href="u11.html">Unit 11</a></nav><nav class="worksheet" aria-label="Print problem"><a id="worksheet" href="#worksheet">Worksheet</a> · <a id="worked-solution" href="#worked-solution">Worked solution</a></nav></article></div>
 <div id="print-notes" class="activity"><article id="topic-1" tabindex="-1" data-stage="notes" data-title="Move the spectrum with a carrier">
-<h2><span>Move the spectrum with a carrier</span></h2>
+<p>Today we&#39;ll use what we know about frequency bands to see how a radio receiver selects one station. Think of two stations broadcasting speech at the same time. The voices can contain exactly the same audio frequencies. If we just add the two signals, how could a receiver keep the messages apart? Each station first moves its message to a different band of frequencies.</p>
+<p>We&#39;ll see how multiplying by a cosine moves a band, and how a filter can select one of the copies. Once we&#39;ve selected a station, can we bring the message back without changing its shape? We&#39;ll look at the phase of the filter&#39;s response to find out whether all the tones arrive with the same delay.</p><h2><span>Move the spectrum with a carrier</span></h2>
 <p>Suppose a baseband signal occupies −2 to 2 kHz. Multiply it by a 10 kHz cosine. Each input frequency travels along two paths as the cosine contributes one positive and one negative complex exponential.</p>
 <div class="math note"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mi>x</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><msub><mi>f</mi><mn>0</mn></msub><mi>t</mi><mo stretchy="false">)</mo><mo>↔</mo><mfrac><mrow><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo>−</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>X</mi><mo stretchy="false">(</mo><mi>f</mi><mo>+</mo><msub><mi>f</mi><mn>0</mn></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle x(t)\cos(2\pi f_0 t)\leftrightarrow\frac{X(f-f_0)+X(f+f_0)}{2}</annotation></semantics></math></span></div>
 <p class="example">The translated intervals are 8 to 12 kHz and −12 to −8 kHz. Each copy has half the original spectral height.</p>
@@ -1555,18 +1556,18 @@ amplitude, with its sign reversed.
 <h2 id="topics-title">List of Slides</h2><button class="dismiss" type="button" aria-label="Close menu">×</button></div>
 <div data-list="prelecture">
 
-<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-start-start.webp" alt=""></span><b>Overview</b></a>
+<div class="items"><a href="#slide-start"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-start-start.webp" alt=""></span><b>Carrier bands in a radio receiver</b></a>
 <a href="#slide-1"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-overview-start.webp" alt=""></span><b>Band edges after modulation</b></a>
-<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 1</b></a>
+<a href="#slide-2"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Frequency range of a shifted band</b></a>
 <a href="#slide-3"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-start.webp" alt=""></span><b>Sum and difference frequencies</b></a>
-<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 2</b></a>
+<a href="#slide-4"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Mixer output after filtering</b></a>
 <a href="#slide-shift"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-shift-start.webp" alt=""></span><b>Spectral shifts in modulation</b></a>
 <a href="#slide-recover"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-recover-start.webp" alt=""></span><b>Coherent demodulation</b></a>
-<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Question 3</b></a>
+<a href="#slide-probe"><span class="thumb"><span class="question-mark" aria-hidden="true">Q</span></span><b>Gain of a coherent receiver</b></a>
 <a href="#slide-delay"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-delay-start.webp" alt=""></span><b>Time delay from a phase plot</b></a>
 <a href="#slide-advance"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-advance-start.webp" alt=""></span><b>Time advance and phase lead</b></a>
 <a href="#slide-5"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-summary-start.webp" alt=""></span><b>Image frequency in a receiver</b></a>
-<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-recap-start.webp" alt=""></span><b>Summary</b></a></div></div>
+<a href="#slide-recap"><span class="thumb"><img width="50" height="38" src="../assets/boards/u10-recap-start.webp" alt=""></span><b>Band selection and phase alignment</b></a></div></div>
 <div data-list="checkpoint">
 <a class="print-link" href="#print-checkpoint">Print Assignment View</a>
 <div class="items"><a href="#check-1"><span>Problem 1</span><b>Above the oscillator</b></a>

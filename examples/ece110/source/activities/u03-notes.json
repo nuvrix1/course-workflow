@@ -1,0 +1,38 @@
+{
+  "title": "Resistor networks and power",
+  "model": 3,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "Resistive model",
+      "body": [
+        "Choose the current reference entering the positive terminal for \\(V=IR\\). For a straight line through the origin on an \\(I\\) versus \\(V\\) plot the slope is \\(1/R\\). \\(1\\,\\mathrm V/1\\,\\mathrm{k\\Omega}=1\\,\\mathrm{mA}\\). A uniform wire has \\(R=\\rho L/A\\) with circular area \\(A=\\pi d^2/4\\). A long run can need a separate resistance for the return wire too."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Ideal sources",
+      "body": [
+        "A voltage source fixes its terminal voltage. A current source fixes current in its marked direction. On an \\(I\\) versus \\(V\\) graph these give vertical and horizontal lines, respectively. The circuit determines the other quantity. Real supplies have limits and internal resistance."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Current and power checks",
+      "body": [
+        "Kirchhoff’s current law gives \\(\\sum I_{\\rm in}=\\sum I_{\\rm out}\\) at a node or around a group of nodes. Use \\(P_{\\rm abs}=VI\\) for reference current entering the positive terminal and \\(-VI\\) for current referenced into the negative one. \\(\\sum P_{\\rm abs}=0\\) for the complete circuit. A resistor dissipates \\(I^2R=V^2/R\\). Its continuous rating imposes \\(|I|\\le\\sqrt{P_{\\rm rated}/R}\\) under the specified conditions."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Network reduction",
+      "body": [
+        "Series resistors carry the same current and add directly. For parallel branches add reciprocals, \\(1/R_{\\rm eq}=\\sum_k1/R_k\\). For two positive resistances, \\(R_1\\parallel R_2=R_1R_2/(R_1+R_2)\\), below either one. Keep the same endpoint nodes when redrawing. Restore each layer in reverse order to recover individual voltages and currents."
+      ]
+    }
+  ]
+}

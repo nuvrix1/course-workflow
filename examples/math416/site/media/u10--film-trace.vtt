@@ -1,0 +1,118 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:04.224
+One matrix takes a column
+vector to a number.
+
+00:00:04.224 --> 00:00:08.005
+Another turns a number
+back into a vector.
+
+00:00:08.005 --> 00:00:10.965
+Their products have different sizes.
+
+00:00:10.965 --> 00:00:19.721
+Could the diagonal sums still agree?
+
+00:00:19.841 --> 00:00:22.459
+The one by one product contains
+
+00:00:22.459 --> 00:00:25.077
+eleven. The other product has
+
+00:00:25.077 --> 00:00:29.152
+diagonal entries three
+and eight. Both traces,
+
+00:00:29.152 --> 00:00:33.351
+the sums of the diagonal
+entries, equal eleven.
+
+00:00:35.392 --> 00:00:38.546
+For any compatible
+rectangular pair giving
+
+00:00:38.546 --> 00:00:40.002
+square products,
+
+00:00:40.002 --> 00:00:43.978
+sum the diagonal entries
+of the first product.
+
+00:00:43.978 --> 00:00:47.834
+This is a double sum
+over rows and columns.
+
+00:00:49.924 --> 00:00:54.710
+Interchange the finite sums
+and commute the scalar factors.
+
+00:00:54.710 --> 00:00:56.762
+The new inner sum gives
+
+00:00:56.762 --> 00:01:00.318
+a diagonal entry
+of the reversed product.
+
+00:01:00.318 --> 00:01:02.786
+This is cyclicity of trace.
+
+00:01:04.779 --> 00:01:08.510
+For three factors we
+can move the first one
+
+00:01:08.510 --> 00:01:13.308
+to the end by treating
+the other two as one product.
+
+00:01:13.308 --> 00:01:15.701
+This gives cyclic rotations,
+
+00:01:15.701 --> 00:01:18.335
+without promising
+arbitrary permutations.
+
+00:01:20.669 --> 00:01:21.978
+Apply that rule
+
+00:01:21.978 --> 00:01:24.207
+to a change of basis.
+
+00:01:24.207 --> 00:01:28.310
+Move the inverse to the end.
+The basis change
+
+00:01:28.310 --> 00:01:30.138
+cancels its inverse,
+
+00:01:30.138 --> 00:01:33.544
+so trace belongs
+to the operator itself.
+
+00:01:35.585 --> 00:01:38.155
+For a complex operator, read
+
+00:01:38.155 --> 00:01:40.579
+the trace in Jordan form.
+
+00:01:40.579 --> 00:01:44.866
+Every eigenvalue contributes
+once per diagonal position,
+
+00:01:44.866 --> 00:01:47.725
+including its full
+algebraic multiplicity.
+
+00:01:50.059 --> 00:01:53.195
+Return to our earlier Jordan blocks.
+
+00:01:53.195 --> 00:01:54.875
+Four copies of five
+
+00:01:54.875 --> 00:01:57.347
+and two of negative one give
+
+00:01:57.347 --> 00:02:02.033
+eighteen. The links above
+the diagonal contribute nothing.
+

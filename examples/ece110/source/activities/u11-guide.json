@@ -1,0 +1,1544 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Recovering the base resistor from a transfer curve",
+      "scene": {
+        "alt": "A transfer line joins the corners at 0.8 volts in and 9 volts out, then 3.7 volts in and 0.3 volts out. The unknown is the base resistance.",
+        "start": [
+          "art-1-1",
+          "art-1-2",
+          "art-1-3",
+          "art-1-4",
+          "art-1-5",
+          "art-1-6",
+          "art-1-7",
+          "art-1-8",
+          "art-1-9",
+          "art-1-10",
+          "art-1-11",
+          "art-1-12",
+          "art-1-13",
+          "art-1-14",
+          "art-1-15",
+          "art-1-16",
+          "art-1-17",
+          "art-1-18",
+          "art-1-19",
+          "art-1-20",
+          "art-1-21",
+          "art-1-22",
+          "art-1-23",
+          "art-1-24",
+          "art-1-25",
+          "art-1-26",
+          "art-1-27",
+          "art-1-28",
+          "eq-1-1"
+        ],
+        "items": {
+          "art-1-1": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              130.01,
+              208.32
+            ],
+            "to": [
+              859.83,
+              208.32
+            ]
+          },
+          "art-1-2": {
+            "type": "area",
+            "points": [
+              [
+                869.92,
+                208.32
+              ],
+              [
+                854.39,
+                214.85
+              ],
+              [
+                854.39,
+                201.8
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-3": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              130.01,
+              208.32
+            ],
+            "to": [
+              130.01,
+              42.04
+            ]
+          },
+          "art-1-4": {
+            "type": "area",
+            "points": [
+              [
+                130.01,
+                31.94
+              ],
+              [
+                136.54,
+                47.47
+              ],
+              [
+                123.49,
+                47.47
+              ]
+            ],
+            "color": "none",
+            "fill": "#272727"
+          },
+          "art-1-5": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              874.36,
+              209.43
+            ],
+            "text": "Vᵢ (V)",
+            "size": 20.66,
+            "anchor": "start"
+          },
+          "art-1-6": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              130.01,
+              203.89
+            ],
+            "to": [
+              130.01,
+              213.87
+            ]
+          },
+          "art-1-7": {
+            "type": "text",
+            "color": "#272727",
+            "at": [
+              130.01,
+              231.62
+            ],
+            "text": "0",
+            "size": 19.57,
+            "anchor": "middle"
+          },
+          "art-1-8": {
+            "type": "text",
+            "color": "#111111",
+            "at": [
+              85.64,
+              34.16
+            ],
+            "text": "Vₒ (V)",
+            "size": 20.66,
+            "anchor": "end"
+          },
+          "art-1-9": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.82,
+            "at": [
+              130.01,
+              58.57
+            ],
+            "to": [
+              254.26,
+              58.57
+            ]
+          },
+          "art-1-10": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              115.59,
+              58.57
+            ],
+            "text": "9",
+            "size": 20.66,
+            "anchor": "end"
+          },
+          "art-1-11": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              208.32
+            ],
+            "to": [
+              254.26,
+              200.84
+            ]
+          },
+          "art-1-12": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              194.71
+            ],
+            "to": [
+              254.26,
+              187.22
+            ]
+          },
+          "art-1-13": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              181.09
+            ],
+            "to": [
+              254.26,
+              173.6
+            ]
+          },
+          "art-1-14": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              167.48
+            ],
+            "to": [
+              254.26,
+              159.99
+            ]
+          },
+          "art-1-15": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              153.87
+            ],
+            "to": [
+              254.26,
+              146.38
+            ]
+          },
+          "art-1-16": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              140.26
+            ],
+            "to": [
+              254.26,
+              132.77
+            ]
+          },
+          "art-1-17": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              126.63
+            ],
+            "to": [
+              254.26,
+              119.15
+            ]
+          },
+          "art-1-18": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              113.02
+            ],
+            "to": [
+              254.26,
+              105.54
+            ]
+          },
+          "art-1-19": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              99.41
+            ],
+            "to": [
+              254.26,
+              91.92
+            ]
+          },
+          "art-1-20": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              85.8
+            ],
+            "to": [
+              254.26,
+              78.31
+            ]
+          },
+          "art-1-21": {
+            "type": "line",
+            "color": "#272727",
+            "width": 1.91,
+            "at": [
+              254.26,
+              72.18
+            ],
+            "to": [
+              254.26,
+              64.69
+            ]
+          },
+          "art-1-22": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              254.26,
+              233.84
+            ],
+            "text": "0.8",
+            "size": 20.66,
+            "anchor": "middle"
+          },
+          "art-1-23": {
+            "type": "line",
+            "color": "#00703c",
+            "width": 4.77,
+            "at": [
+              254.26,
+              58.57
+            ],
+            "to": [
+              704.63,
+              203.33
+            ]
+          },
+          "art-1-24": {
+            "type": "circle",
+            "at": [
+              254.26,
+              58.57
+            ],
+            "r": 5.55,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-25": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              115.59,
+              203.33
+            ],
+            "text": "0.3",
+            "size": 20.66,
+            "anchor": "end"
+          },
+          "art-1-26": {
+            "type": "text",
+            "color": "#00703c",
+            "at": [
+              704.63,
+              233.84
+            ],
+            "text": "3.7",
+            "size": 20.66,
+            "anchor": "middle"
+          },
+          "art-1-27": {
+            "type": "circle",
+            "at": [
+              704.63,
+              203.33
+            ],
+            "r": 5.55,
+            "color": "none",
+            "fill": "#00703c"
+          },
+          "art-1-28": {
+            "type": "line",
+            "color": "#2857b9",
+            "width": 3.82,
+            "at": [
+              704.63,
+              203.33
+            ],
+            "to": [
+              852.17,
+              203.33
+            ]
+          },
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "(V_{i1},V_{o1})=(0.8,9)\\,\\mathrm V,\\quad(V_{i2},V_{o2})=(3.7,0.3)\\,\\mathrm V",
+            "size": 33
+          },
+          "art-2-29": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              254.26,
+              58.57
+            ],
+            "to": [
+              261.54,
+              58.57
+            ]
+          },
+          "art-2-30": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              267.5,
+              58.57
+            ],
+            "to": [
+              274.79,
+              58.57
+            ]
+          },
+          "art-2-31": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              280.75,
+              58.57
+            ],
+            "to": [
+              288.03,
+              58.57
+            ]
+          },
+          "art-2-32": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              293.99,
+              58.57
+            ],
+            "to": [
+              301.28,
+              58.57
+            ]
+          },
+          "art-2-33": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              307.24,
+              58.57
+            ],
+            "to": [
+              314.52,
+              58.57
+            ]
+          },
+          "art-2-34": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              320.49,
+              58.57
+            ],
+            "to": [
+              327.77,
+              58.57
+            ]
+          },
+          "art-2-35": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              333.74,
+              58.57
+            ],
+            "to": [
+              341.01,
+              58.57
+            ]
+          },
+          "art-2-36": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              346.98,
+              58.57
+            ],
+            "to": [
+              354.27,
+              58.57
+            ]
+          },
+          "art-2-37": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              360.23,
+              58.57
+            ],
+            "to": [
+              367.52,
+              58.57
+            ]
+          },
+          "art-2-38": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              373.47,
+              58.57
+            ],
+            "to": [
+              380.76,
+              58.57
+            ]
+          },
+          "art-2-39": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              386.72,
+              58.57
+            ],
+            "to": [
+              394.01,
+              58.57
+            ]
+          },
+          "art-2-40": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              399.96,
+              58.57
+            ],
+            "to": [
+              407.25,
+              58.57
+            ]
+          },
+          "art-2-41": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              413.21,
+              58.57
+            ],
+            "to": [
+              420.5,
+              58.57
+            ]
+          },
+          "art-2-42": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              426.46,
+              58.57
+            ],
+            "to": [
+              433.74,
+              58.57
+            ]
+          },
+          "art-2-43": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              439.71,
+              58.57
+            ],
+            "to": [
+              446.99,
+              58.57
+            ]
+          },
+          "art-2-44": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              452.96,
+              58.57
+            ],
+            "to": [
+              460.24,
+              58.57
+            ]
+          },
+          "art-2-45": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              466.2,
+              58.57
+            ],
+            "to": [
+              473.49,
+              58.57
+            ]
+          },
+          "art-2-46": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              479.45,
+              58.57
+            ],
+            "to": [
+              486.73,
+              58.57
+            ]
+          },
+          "art-2-47": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              492.69,
+              58.57
+            ],
+            "to": [
+              499.98,
+              58.57
+            ]
+          },
+          "art-2-48": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              505.94,
+              58.57
+            ],
+            "to": [
+              513.22,
+              58.57
+            ]
+          },
+          "art-2-49": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              519.18,
+              58.57
+            ],
+            "to": [
+              526.47,
+              58.57
+            ]
+          },
+          "art-2-50": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              532.43,
+              58.57
+            ],
+            "to": [
+              539.71,
+              58.57
+            ]
+          },
+          "art-2-51": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              545.68,
+              58.57
+            ],
+            "to": [
+              552.96,
+              58.57
+            ]
+          },
+          "art-2-52": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              558.93,
+              58.57
+            ],
+            "to": [
+              566.2,
+              58.57
+            ]
+          },
+          "art-2-53": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              572.17,
+              58.57
+            ],
+            "to": [
+              579.46,
+              58.57
+            ]
+          },
+          "art-2-54": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              585.42,
+              58.57
+            ],
+            "to": [
+              592.71,
+              58.57
+            ]
+          },
+          "art-2-55": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              598.66,
+              58.57
+            ],
+            "to": [
+              605.95,
+              58.57
+            ]
+          },
+          "art-2-56": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              611.91,
+              58.57
+            ],
+            "to": [
+              619.2,
+              58.57
+            ]
+          },
+          "art-2-57": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              625.15,
+              58.57
+            ],
+            "to": [
+              632.44,
+              58.57
+            ]
+          },
+          "art-2-58": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              638.4,
+              58.57
+            ],
+            "to": [
+              645.69,
+              58.57
+            ]
+          },
+          "art-2-59": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              651.65,
+              58.57
+            ],
+            "to": [
+              658.93,
+              58.57
+            ]
+          },
+          "art-2-60": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              664.9,
+              58.57
+            ],
+            "to": [
+              672.18,
+              58.57
+            ]
+          },
+          "art-2-61": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              678.14,
+              58.57
+            ],
+            "to": [
+              685.43,
+              58.57
+            ]
+          },
+          "art-2-62": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              691.39,
+              58.57
+            ],
+            "to": [
+              698.68,
+              58.57
+            ]
+          },
+          "art-2-63": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              58.57
+            ],
+            "to": [
+              704.63,
+              65.8
+            ]
+          },
+          "art-2-64": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              71.72
+            ],
+            "to": [
+              704.63,
+              78.97
+            ]
+          },
+          "art-2-65": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              84.89
+            ],
+            "to": [
+              704.63,
+              92.12
+            ]
+          },
+          "art-2-66": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              98.05
+            ],
+            "to": [
+              704.63,
+              105.29
+            ]
+          },
+          "art-2-67": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              111.2
+            ],
+            "to": [
+              704.63,
+              118.45
+            ]
+          },
+          "art-2-68": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              124.37
+            ],
+            "to": [
+              704.63,
+              131.6
+            ]
+          },
+          "art-2-69": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              137.53
+            ],
+            "to": [
+              704.63,
+              144.77
+            ]
+          },
+          "art-2-70": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              150.7
+            ],
+            "to": [
+              704.63,
+              157.93
+            ]
+          },
+          "art-2-71": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              163.85
+            ],
+            "to": [
+              704.63,
+              171.08
+            ]
+          },
+          "art-2-72": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              177.01
+            ],
+            "to": [
+              704.63,
+              184.25
+            ]
+          },
+          "art-2-73": {
+            "type": "line",
+            "color": "#cd151c",
+            "width": 1.91,
+            "at": [
+              704.63,
+              190.18
+            ],
+            "to": [
+              704.63,
+              197.41
+            ]
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "G_V=\\frac{0.3-9}{3.7-0.8}\\phantom{=-3}",
+            "size": 46
+          },
+          "eq-2-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "G_V=\\frac{0.3-9}{3.7-0.8}=-3",
+            "size": 46
+          },
+          "art-3-74": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              580.39,
+              94.06
+            ],
+            "text": "β = 60",
+            "size": 23.92,
+            "anchor": "middle"
+          },
+          "art-3-75": {
+            "type": "text",
+            "color": "#2857b9",
+            "at": [
+              347.44,
+              166.17
+            ],
+            "text": "Rᴄ = 500 Ω",
+            "size": 23.92,
+            "anchor": "middle"
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "-3=-\\frac{60(500\\,\\Omega)}{R_B}",
+            "size": 46
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_B=\\frac{60(500\\,\\Omega)}{3}\\phantom{=10\\,\\mathrm{k}\\Omega}",
+            "size": 46
+          },
+          "eq-4-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "R_B=\\frac{60(500\\,\\Omega)}{3}=10\\,\\mathrm{k}\\Omega",
+            "size": 46
+          },
+          "art-5-76": {
+            "type": "circle",
+            "at": [
+              704.63,
+              203.33
+            ],
+            "r": 7.77,
+            "color": "none",
+            "fill": "#cd151c"
+          },
+          "art-5-77": {
+            "type": "arrow",
+            "color": "#cd151c",
+            "width": 2.86,
+            "at": [
+              790.05,
+              150.08
+            ],
+            "to": [
+              710.18,
+              194.46
+            ]
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{B,\\rm edge}=\\frac{3.7-0.8}{10}\\,\\mathrm{mA}\\phantom{=0.29\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              323
+            ],
+            "text": "I_{B,\\rm edge}=\\frac{3.7-0.8}{10}\\,\\mathrm{mA}=0.29\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta I_{B,\\rm edge}=60(0.29)\\,\\mathrm{mA}\\phantom{=17.4\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-6-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "\\beta I_{B,\\rm edge}=60(0.29)\\,\\mathrm{mA}=17.4\\,\\mathrm{mA}",
+            "size": 46
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{9-0.3}{500}\\,\\mathrm A\\phantom{=17.4\\,\\mathrm{mA}}",
+            "size": 46
+          },
+          "eq-7-2": {
+            "type": "math",
+            "at": [
+              480,
+              467
+            ],
+            "text": "I_{C,\\rm sat}=\\frac{9-0.3}{500}\\,\\mathrm A=17.4\\,\\mathrm{mA}",
+            "size": 46
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Recovering the base resistor from a transfer curve",
+          "say": "This inverter falls from nine volts to three tenths of a volt between inputs of eight tenths and three point seven volts. Can we infer the missing base resistor?",
+          "hold": 5.5,
+          "events": [],
+          "predict": true
+        },
+        {
+          "id": "step-2",
+          "label": "Result 2",
+          "say": "Read the active slope first. The output change is negative eight point seven volts. The input change is positive two point nine volts. That gives a gain of negative three.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-2-29",
+                "art-2-30",
+                "art-2-31",
+                "art-2-32",
+                "art-2-33",
+                "art-2-34",
+                "art-2-35",
+                "art-2-36",
+                "art-2-37",
+                "art-2-38",
+                "art-2-39",
+                "art-2-40",
+                "art-2-41",
+                "art-2-42",
+                "art-2-43",
+                "art-2-44",
+                "art-2-45",
+                "art-2-46",
+                "art-2-47",
+                "art-2-48",
+                "art-2-49",
+                "art-2-50",
+                "art-2-51",
+                "art-2-52",
+                "art-2-53",
+                "art-2-54",
+                "art-2-55",
+                "art-2-56",
+                "art-2-57",
+                "art-2-58",
+                "art-2-59",
+                "art-2-60",
+                "art-2-61",
+                "art-2-62",
+                "art-2-63",
+                "art-2-64",
+                "art-2-65",
+                "art-2-66",
+                "art-2-67",
+                "art-2-68",
+                "art-2-69",
+                "art-2-70",
+                "art-2-71",
+                "art-2-72",
+                "art-2-73",
+                "eq-2-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 28,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 28,
+              "show": [
+                "eq-2-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Step 3",
+          "say": "The device has beta equal to sixty. Its collector resistor is five hundred ohms. Set the measured gain equal to negative beta times collector resistance divided by base resistance.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-3-74",
+                "art-3-75"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 14,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-4",
+          "label": "Step 4",
+          "say": "Solve for the unknown. Sixty times five hundred ohms divided by three gives ten kilohms. A negative gain has led to a positive resistance, as expected.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-1": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 4,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-4-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-4-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Step 5",
+          "say": "Check at the upper input corner. Three point seven minus eight tenths leaves two point nine volts across ten kilohms. That gives two hundred ninety microamps.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "art-5-76",
+                "art-5-77"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-1",
+                "eq-4-2"
+              ],
+              "ms": 240
+            },
+            {
+              "at": 6,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 22,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 22,
+              "show": [
+                "eq-5-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        },
+        {
+          "id": "step-6",
+          "label": "Prediction 6",
+          "say": "Multiply by sixty. The active prediction is seventeen point four milliamps. What does the collector loop permit at the low output level?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 7,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 7,
+              "show": [
+                "eq-6-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-7",
+          "label": "Result 7",
+          "say": "Nine volts minus three tenths, divided by five hundred ohms, gives the same seventeen point four milliamps. Both models meet at the corner.",
+          "hold": 1.9,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-5-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-6-2": [
+                  0,
+                  -144
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 13,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 13,
+              "show": [
+                "eq-7-2"
+              ],
+              "ms": 1,
+              "answer": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "Matching an active slope",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "Another grounded emitter inverter has corners \\((1,6.5)\\) and \\((2.5,0.5)\\) in volts, listed as input then output. What is the active gain?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(-4\\)",
+                "b": "\\(4\\)",
+                "c": "\\(-0.25\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "What sign does the output change have as the input rises?",
+                "c": "Which variable belongs in the denominator?"
+              }
+            }
+          ],
+          "hint": "Compare the output change with the input change using the same ordering for both.",
+          "solution": "\\(G_V=(0.5-6.5)/(2.5-1)=-4\\).",
+          "review": [
+            {
+              "target": "u11-lesson/film-gain/step-7",
+              "label": "Active voltage gain from two circuit loops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "A component consistent with the slope",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "The gain is \\(-4\\), \\(\\beta=80\\) and \\(R_C=750\\,\\Omega\\). Which \\(R_B\\) fits the curve?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(240\\,\\mathrm{k}\\Omega\\)",
+                "b": "\\(15\\,\\mathrm{k}\\Omega\\)",
+                "c": "\\(60\\,\\mathrm{k}\\Omega\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Substitute this value back into the slope. Does it give four in magnitude?",
+                "c": "Does this choice account for the measured gain?"
+              }
+            }
+          ],
+          "hint": "Rearrange \\(G_V=-\\beta R_C/R_B\\), tracking the sign.",
+          "solution": "\\(R_B=\\beta R_C/|G_V|\\) \\(=80(750\\,\\Omega)/4\\) \\(=15\\,\\mathrm{k}\\Omega\\).",
+          "review": [
+            {
+              "target": "u11-lesson/film-gain/step-6",
+              "label": "Active voltage gain from two circuit loops"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "A waveform at the new bias",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "Keep corners \\((1,6.5)\\) and \\((2.5,0.5)\\) in volts. The input is \\([2+0.25\\cos(\\omega t)]\\,\\mathrm V\\). Which output fits?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\([2.5+\\cos(\\omega t)]\\,\\mathrm V\\)",
+                "b": "\\([-8-\\cos(\\omega t)]\\,\\mathrm V\\)",
+                "c": "\\([2.5-\\cos(\\omega t)]\\,\\mathrm V\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Does the output rise or fall at the input crest?",
+                "b": "Does this sloping line pass through the origin?"
+              }
+            }
+          ],
+          "hint": "Locate the bias on the sloping segment, then apply the gain to the oscillation.",
+          "solution": "The input stays between \\(1.75\\) and \\(2.25\\,\\mathrm V\\). The bias output is \\(6.5-4(2-1)=2.5\\,\\mathrm V\\) and the cosine coefficient is \\(-4(0.25)=-1\\,\\mathrm V\\).",
+          "review": [
+            {
+              "target": "u11-lesson/film-waveform/step-3",
+              "label": "Amplified waveforms and one-sided clipping"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

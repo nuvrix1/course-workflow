@@ -54,6 +54,12 @@ Add `"layout": "engineering"` to `course.json` for the [ECE 210 layout](../examp
 
 The engineering layout uses Nunito. With an installed CLI, run the build from the repository root with `--font examples/ece210/assets` or `--font examples/ece313/assets` to include the font and its license.
 
+The outline and activity menu link to Notes and each optional `practice` activity by title. Use separate activities for guided examples and proofs so learners can return to either without changing the required sequence.
+
+For interactive Notes, start from the [ECE 110 or MATH 416 template](../examples/README.md). Set `noteModels` in `course.json` to `"electronics"` or `"linear-algebra"`. In a Notes activity, set the integer `model` to the example number, 1–14 for electronics or 1–10 for algebra. For instance, [algebra model 1](../examples/math416/source/activities/u01-notes.json) includes a graph and three row-reduction exercises.
+
+`courseflow init` copies the matching `models.js` and `models.css` and includes the credits and license. The build verifies both files against [reviewed hashes](../courseflow/assets.py) and rejects other scripts or styles supplied through these fields. If the files change unexpectedly, restore them from a fresh copy of the same template and rebuild.
+
 ## A first board
 
 Copy the [board template](../templates/board.json) into `slides`. Give each cue an `id`, spoken `say` and optional transcript `label`. Use at most 85 words in `say`, with single spaces.
@@ -123,6 +129,8 @@ Each event needs `at` and at least one action. Match a unique phrase, a numbered
 ## Type mathematics
 
 Use inline math in paragraphs, prompts, labels, solutions and static choices. Escape backslashes in JSON, as in `"Compare \\(r=\\frac{a}{b}\\) with zero."`. A `math` drawing takes the formula alone. See [supported symbols](../courseflow/mathtext.py). Use plain text in titles, select options, speech and numeric answers.
+
+The compiler produces native MathML for fractions, units, proof symbols and matrices. Use `pmatrix` for a matrix in parentheses or `array` with a column pattern like `{cc|c}` for an augmented matrix. In a timed scene, `"x\\phantom{=2y}"` reserves the space for the hidden terms. Reveal `"x=2y"` at the same position on the next step to keep the left side still. Use a blank line between paragraphs of a worked solution.
 
 ## Questions and answers
 

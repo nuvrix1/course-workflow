@@ -1,0 +1,92 @@
+WEBVTT
+
+00:00:00.120 --> 00:00:03.305
+Two devices read the same polynomial,
+
+00:00:03.305 --> 00:00:06.050
+one at negative one and one at
+
+00:00:06.050 --> 00:00:09.461
+positive one. We want their average.
+
+00:00:09.461 --> 00:00:18.844
+How can we build it from the two maps?
+
+00:00:18.964 --> 00:00:22.794
+For maps with the same
+domain and codomain,
+
+00:00:22.794 --> 00:00:26.009
+add the outputs at the same input.
+
+00:00:26.009 --> 00:00:30.480
+Multiply that sum by one
+half to obtain our average.
+
+00:00:32.570 --> 00:00:35.578
+This pointwise
+arithmetic works for any
+
+00:00:35.578 --> 00:00:38.500
+two linear maps from V to W.
+
+00:00:38.500 --> 00:00:41.588
+To verify an identity between maps,
+
+00:00:41.588 --> 00:00:45.140
+evaluate both sides
+at an arbitrary input.
+
+00:00:47.132 --> 00:00:51.900
+For composition the spaces
+have to fit a different way.
+
+00:00:51.900 --> 00:00:56.180
+The output of T must be
+suitable input for S.
+
+00:00:56.180 --> 00:00:59.372
+We write S T and apply T first.
+
+00:01:01.364 --> 00:01:05.164
+Take differentiation D
+and multiplication by x,
+
+00:01:05.164 --> 00:01:08.478
+called M, on all real polynomials.
+
+00:01:08.478 --> 00:01:12.356
+Start with the constant
+one. What happens in
+
+00:01:12.356 --> 00:01:19.189
+each order?
+
+00:01:19.309 --> 00:01:22.074
+Multiplying first gives x, which
+
+00:01:22.074 --> 00:01:23.999
+differentiates to one.
+
+00:01:23.999 --> 00:01:26.830
+Differentiating
+the constant first gives
+
+00:01:26.830 --> 00:01:30.804
+zero, and multiplying
+zero still gives zero.
+
+00:01:32.748 --> 00:01:34.574
+The product rule gives
+
+00:01:34.574 --> 00:01:38.229
+the full difference.
+On every polynomial,
+
+00:01:38.229 --> 00:01:40.536
+D M minus M D acts as
+
+00:01:40.536 --> 00:01:44.978
+the identity. Changing
+the order changes the map.
+

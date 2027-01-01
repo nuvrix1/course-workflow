@@ -26,7 +26,8 @@ For consistent storage across pages, run `python3 -B serve.py` in `examples/ece2
 
 Copy `examples/ece210/` outside the checkout and work in that copy.
 
-- Edit lessons and questions in [units.json](source/units.json) and formulas in [equations.json](source/equations.json).
+- Edit each unit’s `goal`, Notes introduction (`opening`), lessons and questions in [units.json](source/units.json) and formulas in [equations.json](source/equations.json).
+- Give each clip in [films.json](source/films.json) and each practice slide a distinct topic `title`. Keep questions in the lesson and preserve slide IDs when renaming a topic.
 - Number choices from zero. Numeric `tolerance` defaults to the larger of 0.001 and 0.5% of the target magnitude.
 - Use `retry` for a prompt, `mistakes` for specific wrong answers, `feedback` for the solution and `review` for a slide and cue.
 - Follow the [animation guide](source/boards/README.md) for drawings and captions.

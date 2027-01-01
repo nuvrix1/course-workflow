@@ -1,0 +1,54 @@
+{
+  "title": "A two-level drive",
+  "slides": [
+    {
+      "id": "test",
+      "title": "A two-level drive",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "solve",
+          "prompt": "A 3 kΩ heater sees +6 V for 2 ms and −3 V for 3 ms in each repeating 5 ms cycle. Find its RMS voltage, mean power and energy per cycle. Use a square root expression or round voltage to three decimals.",
+          "fields": [
+            {
+              "id": "rms",
+              "type": "number",
+              "label": "RMS voltage",
+              "unit": "V",
+              "feedback": "Use the different durations as weights for the two squared voltages.",
+              "abs": 0.0006,
+              "key": 4.449719092257398
+            },
+            {
+              "id": "power",
+              "type": "number",
+              "label": "Mean power",
+              "unit": "mW",
+              "feedback": "Divide the mean square by the heater resistance.",
+              "abs": 1e-06,
+              "key": 6.6
+            },
+            {
+              "id": "energy",
+              "type": "number",
+              "label": "Energy per cycle",
+              "unit": "µJ",
+              "feedback": "One milliwatt sustained for one millisecond supplies one microjoule.",
+              "abs": 1e-06,
+              "key": 33
+            }
+          ],
+          "solution": "The mean square is (36 × 2 + 9 × 3)/5 = 19.8 V². Its square root is about 4.450 V. The mean power is 19.8/3 = 6.6 mW. Over 5 ms that gives 33 µJ. Directly summing the energies gives 12 × 2 + 3 × 3 = 33 µJ.",
+          "hint": "For each segment, multiply its squared level by the fraction of the cycle it occupies.",
+          "review": [
+            {
+              "target": "u05-lesson/model/rule",
+              "label": "Heating from a pulsed voltage"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "solve": 7
+}

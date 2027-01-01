@@ -17,6 +17,32 @@ FONT_FILES = {
     "assets/nunito.woff2": "ba344451eab25b217a165363b1982048a5e5830a0daf36577973955a04cac793",
     "assets/OFL.txt": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015",
 }
+# The study editions have interactive Notes. Projects can select reviewed
+# modules, but cannot supply arbitrary scripts or styles for the reader.
+NOTE_MODELS = {
+    "electronics": {
+        "models.js": "770ffd1a6934e1d9320254f7df79c6e28ab9d843127adcd6a47a4db8b9c75fa5",
+        "models.css": "a2e754d2e72de93819be103287a395214e6795faff2088a227b739b92dd3fcc9",
+    },
+    "linear-algebra": {
+        "models.js": "27eb26e98a944f19b822ccecd54723b31d7580b9b68b5f8670fcfdb6f8685c18",
+        "models.css": "771a6ca7bf0fd8e134f47f2b51271c0bf251ae618fca996b0601fb3e60d1cfa2",
+    },
+}
+
+
+def model_files(project, name):
+    if name is None:
+        return {}
+    require(isinstance(name, str) and name in NOTE_MODELS, "Unknown Notes models")
+    files = {}
+    for path, expected in NOTE_MODELS[name].items():
+        data = inside(project, path).read_bytes()
+        require(digest(data) == expected, f"Unreviewed Notes models in {path}")
+        files[path] = data
+    return files
+
+
 VOICE = {
     "model.onnx": (
         BASE + "onnx/model.onnx",

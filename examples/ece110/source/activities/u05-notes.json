@@ -1,0 +1,46 @@
+{
+  "title": "Time-average and RMS power",
+  "model": 5,
+  "slides": [
+    {
+      "kind": "reading",
+      "id": "extra-note-1",
+      "title": "The area of a power graph",
+      "body": [
+        "\\(E=\\int p(t)\\,dt\\) over the interval of interest. Under the passive sign convention positive power enters the device and negative power leaves it. A straight ramp from \\(p_a\\) to \\(p_b\\) contributes \\((p_a+p_b)\\Delta t/2\\). Count time even when positive and negative areas cancel."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-2",
+      "title": "Repeating signals",
+      "body": [
+        "A period \\(T\\) reproduces the whole pattern, including plateaus. Its frequency is \\(f=1/T\\). Average power is net energy over one full period divided by \\(T\\). Averaging several whole periods gives the same result."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-3",
+      "title": "Effective voltage",
+      "body": [
+        "For a fixed resistor \\(R\\), \\(p(t)=v(t)^2/R\\) and \\(P_{\\rm avg}=V_{\\rm RMS}^2/R\\) with \\(V_{\\rm RMS}=\\sqrt{\\overline{v^2}}\\). A pulse at \\(V_p\\) for fraction \\(D\\) of each cycle and zero otherwise has \\(V_{\\rm RMS}=|V_p|\\sqrt D\\). A pure sinusoid has \\(V_{\\rm RMS}=|V_p|/\\sqrt2\\)."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-4",
+      "title": "Restoring a branch",
+      "body": [
+        "Combine unbranched series chains first. Replace branches sharing both end nodes by a parallel equivalent. Find the voltage across the equivalent, then restore the branches and divide their common voltage within each series chain. Check that all branch currents sum to the current before the split."
+      ]
+    },
+    {
+      "kind": "reading",
+      "id": "extra-note-5",
+      "title": "Meter polarity",
+      "body": [
+        "The reading \\(V_{ba}\\) means \\(V_b-V_a\\). Use \\(p_{\\rm abs}=vi\\) when the current arrow enters the plus terminal and \\(p_{\\rm abs}=-vi\\) when it enters the minus terminal."
+      ]
+    }
+  ]
+}

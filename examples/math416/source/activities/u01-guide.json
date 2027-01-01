@@ -1,0 +1,747 @@
+{
+  "title": "Guided practice",
+  "slides": [
+    {
+      "kind": "film",
+      "id": "film-worked",
+      "title": "Consistency with a variable right side",
+      "scene": {
+        "alt": "Consistency with a variable right side.",
+        "start": [
+          "eq-1-1"
+        ],
+        "items": {
+          "eq-1-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "x+y+2z=6\\phantom{,\\quad 2x+3y+5z=15,\\quad y-x=k}",
+            "size": 35
+          },
+          "eq-1-2": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "x+y+2z=6,\\quad 2x+3y+5z=15\\phantom{,\\quad y-x=k}",
+            "size": 35
+          },
+          "eq-1-3": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "x+y+2z=6,\\quad 2x+3y+5z=15,\\quad y-x=k",
+            "size": 35
+          },
+          "eq-2-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&1&2&6\\\\2&3&5&15\\\\-1&1&0&k\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-3-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_2\\gets R_2-2R_1\\phantom{,\\quad R_3\\gets R_3+R_1}",
+            "size": 50
+          },
+          "eq-3-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_2\\gets R_2-2R_1,\\quad R_3\\gets R_3+R_1",
+            "size": 50
+          },
+          "eq-4-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&1&2&6\\\\0&1&1&3\\\\0&2&2&k+6\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-5-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_3-2R_2\\phantom{=[0\\ 0\\ 0\\mid k]}",
+            "size": 50
+          },
+          "eq-5-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "R_3-2R_2=[0\\ 0\\ 0\\mid k]",
+            "size": 50
+          },
+          "eq-6-1": {
+            "type": "math",
+            "at": [
+              480,
+              108
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&1&2&6\\\\0&1&1&3\\\\0&0&0&0\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-7-1": {
+            "type": "math",
+            "at": [
+              480,
+              270
+            ],
+            "text": "\\left[\\begin{array}{ccc|c}1&0&1&3\\\\0&1&1&3\\\\0&0&0&0\\end{array}\\right]",
+            "size": 24
+          },
+          "eq-8-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(x,y,z)\\phantom{=(3-t,3-t,t)}",
+            "size": 50
+          },
+          "eq-8-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(x,y,z)=(3-t,3-t,t)",
+            "size": 50
+          },
+          "eq-9-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(3,3,0)+\\phantom{t(-1,-1,1)}",
+            "size": 50
+          },
+          "eq-9-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "(3,3,0)+t(-1,-1,1)",
+            "size": 50
+          },
+          "eq-10-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(3-t)+\\phantom{3(3-t)+5t=15}",
+            "size": 50
+          },
+          "eq-10-2": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(3-t)+3(3-t)+\\phantom{5t=15}",
+            "size": 50
+          },
+          "eq-10-3": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(3-t)+3(3-t)+5t\\phantom{=15}",
+            "size": 50
+          },
+          "eq-10-4": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "2(3-t)+3(3-t)+5t=15",
+            "size": 50
+          },
+          "eq-11-1": {
+            "type": "math",
+            "at": [
+              480,
+              432
+            ],
+            "text": "k=0:\\ d=1,\\qquad k\\ne0:\\ \\varnothing",
+            "size": 50
+          }
+        }
+      },
+      "cues": [
+        {
+          "id": "step-1",
+          "label": "Consistency with a variable right side",
+          "say": "Suppose x plus y plus twice z equals six, and twice x plus three y plus five z equals fifteen. The last equation says y minus x equals k.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 10,
+              "hide": [
+                "eq-1-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-2"
+              ]
+            },
+            {
+              "at": 21,
+              "hide": [
+                "eq-1-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-1-3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-2",
+          "label": "Step 2",
+          "say": "Which values of k let all three equations hold? Put the unknowns in alphabetical order. In the last row, include a zero for the missing z term.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 11,
+              "show": [
+                "eq-2-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-3",
+          "label": "Prediction 3",
+          "say": "Use the first pivot. Subtract twice row one from row two, and add row one to row three. What should appear in the last column?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 4,
+              "show": [
+                "eq-3-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-3-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-3-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-4",
+          "label": "Result 4",
+          "say": "Fifteen minus twelve gives three. The last entry becomes k plus six. The bottom two coefficient rows now look like multiples.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-1-3"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-2-1": [
+                  0,
+                  -162
+                ],
+                "eq-3-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-4-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-5",
+          "label": "Prediction 5",
+          "say": "Subtract twice the second row from the last. Every coefficient cancels. The constant is k plus six minus six. Which values of k can survive this row?",
+          "hold": 5.5,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-2-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-3-2": [
+                  0,
+                  -324
+                ],
+                "eq-4-1": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-5-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 12,
+              "hide": [
+                "eq-5-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-5-2"
+              ]
+            }
+          ],
+          "predict": true
+        },
+        {
+          "id": "step-6",
+          "label": "Result 6",
+          "say": "Only zero. Any other value would give an impossible equation. With k equal to zero the last row is entirely zero. We still need to solve the first two.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-3-2",
+                "eq-4-1",
+                "eq-5-2"
+              ],
+              "ms": 1
+            },
+            {
+              "at": 0,
+              "show": [
+                "eq-6-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-7",
+          "label": "Step 7",
+          "say": "Subtract the second row from the first to clear the entry above the second pivot. Both pivot columns now have a single one surrounded by zeros.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 8,
+              "show": [
+                "eq-7-1"
+              ],
+              "ms": 300
+            }
+          ]
+        },
+        {
+          "id": "step-8",
+          "label": "Step 8",
+          "say": "Column three is free. Take z equal to t. Then x and y both equal three minus t. The third original equation now holds automatically.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "show": [
+                "eq-8-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-8-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-8-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-9",
+          "label": "Step 9",
+          "say": "Separate the constant part from the coefficient of t. We have a line through three comma three comma zero in the direction negative one, negative one, one.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-6-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-7-1": [
+                  0,
+                  -162
+                ],
+                "eq-8-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 2,
+              "show": [
+                "eq-9-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 6,
+              "hide": [
+                "eq-9-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-9-2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-10",
+          "label": "Step 10",
+          "say": "Check the original second equation. Twice three minus t, plus three times the same quantity, plus five t. The variable terms cancel and fifteen remains.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-7-1"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-8-2": [
+                  0,
+                  -324
+                ],
+                "eq-9-2": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 5,
+              "show": [
+                "eq-10-1"
+              ],
+              "ms": 300
+            },
+            {
+              "at": 9,
+              "hide": [
+                "eq-10-1"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-2"
+              ]
+            },
+            {
+              "at": 15,
+              "hide": [
+                "eq-10-2"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-3"
+              ]
+            },
+            {
+              "at": 23,
+              "hide": [
+                "eq-10-3"
+              ],
+              "ms": 1,
+              "show": [
+                "eq-10-4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-11",
+          "label": "Step 11",
+          "say": "For any nonzero k there are no solutions. For zero we have one free parameter. The pivot test settles consistency before we count the dimension.",
+          "hold": 1.7,
+          "events": [
+            {
+              "at": 0,
+              "hide": [
+                "eq-8-2"
+              ],
+              "ms": 55
+            },
+            {
+              "at": 0,
+              "move": {
+                "eq-9-2": [
+                  0,
+                  -324
+                ],
+                "eq-10-4": [
+                  0,
+                  -162
+                ]
+              },
+              "ms": 270
+            },
+            {
+              "at": 1,
+              "show": [
+                "eq-11-1"
+              ],
+              "ms": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-1",
+      "kind": "problem",
+      "title": "Elimination with a missing coefficient",
+      "parts": [
+        {
+          "id": "extra-answer-guide-1",
+          "prompt": "For \\(x+2y+z=4\\), \\(2x+4y-z=5\\), choose the row obtained by replacing \\(R_2\\) with \\(R_2-2R_1\\).",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\([0,0,-3\\mid-3]\\)",
+                "b": "\\([0,0,1\\mid-3]\\)",
+                "c": "\\([0,0,-3\\mid5]\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "What is \\(-1-2(1)\\)?",
+                "c": "The row operation acts on the entire augmented row."
+              }
+            }
+          ],
+          "hint": "Write the second row’s coefficient of \\(z\\) explicitly, then subtract twice every entry of the first row.",
+          "solution": "The new row is \\([2-2,4-4,-1-2\\mid5-8]\\) \\(=[0,0,-3\\mid-3]\\). Keeping row one allows us to reverse the replacement.",
+          "review": [
+            {
+              "target": "u01/film-augmented/step-5",
+              "label": "Augmented matrices and column order"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-2",
+      "kind": "problem",
+      "title": "The pivot after cancellation",
+      "parts": [
+        {
+          "id": "extra-answer-guide-2",
+          "prompt": "With rows \\([1,2,1\\mid4]\\) and \\([0,0,-3\\mid-3]\\), which variable does the second pivot determine?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\(y\\)",
+                "b": "No variable, since the system is inconsistent",
+                "c": "\\(z\\)"
+              },
+              "key": "c",
+              "errors": {
+                "a": "Does row number determine the pivot column?",
+                "b": "Is the first nonzero entry to the right of the divider?"
+              }
+            }
+          ],
+          "hint": "Find the first nonzero entry in the second row, starting from the left.",
+          "solution": "The pivot is in column three. The row means \\(-3z=-3\\), so \\(z=1\\). The augmented column has no pivot.",
+          "review": [
+            {
+              "target": "u01/film-pivots/step-3",
+              "label": "From echelon form to reduced form"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-3",
+      "kind": "problem",
+      "title": "Clearing above the last pivot",
+      "parts": [
+        {
+          "id": "extra-answer-guide-3",
+          "prompt": "The second row has been scaled to \\([0,0,1\\mid1]\\). Reduce the first row \\([1,2,1\\mid4]\\). What remains?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\([1,2,0\\mid4]\\)",
+                "b": "\\([1,2,0\\mid3]\\)",
+                "c": "\\([1,0,0\\mid3]\\)"
+              },
+              "key": "b",
+              "errors": {
+                "a": "Check what happens to the right side when you clear the one in column three.",
+                "c": "The pivot row’s second entry is zero. How could subtracting it change the two?"
+              }
+            }
+          ],
+          "hint": "Subtract the scaled pivot row once, including its final entry.",
+          "solution": "\\([1,2,1\\mid4]-[0,0,1\\mid1]\\) \\(=[1,2,0\\mid3]\\). The entry in the second column is allowed because that column has no pivot.",
+          "review": [
+            {
+              "target": "u01/film-pivots/step-4",
+              "label": "From echelon form to reduced form"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-guide-4",
+      "kind": "problem",
+      "title": "The free direction",
+      "parts": [
+        {
+          "id": "extra-answer-guide-4",
+          "prompt": "For \\(x+2y=3\\) and \\(z=1\\), which expression gives every solution once as \\(t\\) varies over \\(\\mathbb R\\)?",
+          "fields": [
+            {
+              "id": "prediction",
+              "type": "choice",
+              "label": "Prediction",
+              "choices": {
+                "a": "\\((3,0,1)+t(-2,1,0)\\)",
+                "b": "\\((3,0,1)+t(2,1,0)\\)",
+                "c": "\\((3,0,1)+t(-2,0,1)\\)"
+              },
+              "key": "a",
+              "errors": {
+                "b": "Try \\(t=1\\) in the proposed first equation.",
+                "c": "Which coordinate must stay exactly one for all \\(t\\)?"
+              }
+            }
+          ],
+          "hint": "Choose the nonpivot coordinate as \\(t\\) and solve for both pivot coordinates.",
+          "solution": "Taking \\(y=t\\) forces \\(x=3-2t\\) and \\(z=1\\). Every \\(t\\) works, and the second entry recovers it. The solution set has dimension one.",
+          "review": [
+            {
+              "target": "u01/film-parameters/step-3",
+              "label": "Free parameters and solution dimension"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "extra-independent",
+      "title": "An extra equation",
+      "kind": "problem",
+      "parts": [
+        {
+          "id": "extra-independent-case",
+          "prompt": "A new real system is \\(x+2y+z=4\\), \\(2x+4y-z=5\\), \\(3x+6y=11\\). How many solutions are there? Justify the count from the equations.",
+          "fields": [
+            {
+              "type": "choice",
+              "choices": {
+                "a": "None",
+                "b": "Exactly one",
+                "c": "Infinitely many"
+              },
+              "key": "a",
+              "id": "result",
+              "label": "Solutions",
+              "feedback": "Account for the right side in the third equation. Which equalities must hold for the same pair \\(x,y\\)?"
+            },
+            {
+              "id": "argument",
+              "type": "written",
+              "label": "Argument",
+              "rubric": "Show exactly which two equations for the same expression conflict. A count of variables or equations alone cannot establish consistency."
+            }
+          ],
+          "hint": "Try adding the first equation to the second. Then compare the resulting equation with the third condition.",
+          "review": [
+            {
+              "target": "u01/film-consistency/step-4",
+              "label": "Checking a system for consistency"
+            }
+          ],
+          "solution": "Adding the first two equations gives \\(3x+6y=9\\), whereas the third requires \\(3x+6y=11\\). Subtracting leaves \\(0=2\\), so there is no solution. A free variable in a subsystem need not survive an extra constraint."
+        }
+      ]
+    }
+  ]
+}

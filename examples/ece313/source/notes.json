@@ -1,6 +1,11 @@
 {
   "u01": {
     "title": "Outcomes, events and counting",
+    "goal": "Find the chance that at least one end lamp lights up.",
+    "opening": [
+      "In this unit, we'll build a probability model by asking what can happen and how likely each outcome is. A controller has four lamps. On each test it lights exactly two. An engineer can see only the two ends. She records which of those lamps light up.",
+      "Her log shows that each end is on half the time. Is that enough to predict how often at least one end will be on?"
+    ],
     "notes": [
       {
         "title": "Outcomes and reported values",
@@ -74,6 +79,11 @@
   },
   "u02": {
     "title": "Discrete probability and expectation",
+    "goal": "Calculate the expected refund for each delivery schedule.",
+    "opening": [
+      "Today we'll use the distribution of a random variable to work out the cost of a promise. A delivery service records how many minutes early or late each driver arrives. The manager says the average timing error is zero. Does that mean the deliveries are on time?",
+      "Half the deliveries are two minutes early. A quarter are exactly on time. The remaining quarter are four minutes late. These are the long-run proportions for this route. Customers care about late deliveries. The service promises one dollar back for every minute late. Early deliveries earn no extra money. What will this promise cost per delivery on average?"
+    ],
     "notes": [
       {
         "title": "Normalizing a probability mass function",
@@ -147,6 +157,11 @@
   },
   "u03": {
     "title": "Conditioning and independence",
+    "goal": "Test whether two links behave independently in a delivery log.",
+    "opening": [
+      "In this unit, we'll use conditional probability to test whether two events are independent. A transmitter sends two copies of a file, one on each of two independent links. Each link delivers its copy with probability three quarters.",
+      "The receiver logs a file only if at least one copy gets through. For every file on the list, the log shows which links delivered. Pick a file from the log. If the first copy arrived, does that make delivery of the second copy more likely, less likely, or equally likely?"
+    ],
     "notes": [
       {
         "title": "Restricting the sample space",
@@ -226,6 +241,11 @@
   },
   "u04": {
     "title": "Inference from counts",
+    "goal": "Decide how many tests a reliability claim needs.",
+    "opening": [
+      "Today we'll ask how much a count can tell us about an unknown failure rate. A new connector passes twenty-five tests in a row. The tests are independent, each with the same probability of failure. A customer wants that probability below one tenth.",
+      "Have we seen enough? Think about a connector that really does fail one time in ten. How surprising would a perfect set of twenty-five tests be?"
+    ],
     "notes": [
       {
         "title": "Counts in a fixed exposure",
@@ -307,6 +327,11 @@
   },
   "u05": {
     "title": "Decisions and distribution functions",
+    "goal": "Compare false alarms and misses at two warning thresholds.",
+    "opening": [
+      "Last time we used test results to estimate a failure rate. Today we'll use an observation to choose between two explanations. A kiosk prints a ticket in one, two, or three seconds. It usually runs at normal speed. About a quarter of the time it runs in a slow mode.",
+      "A technician wants a light to warn of slow operation. One setting turns the light on after a print time of more than two seconds. Another uses at least two seconds. A customer sees the warning but doesn't know the exact time. Could a change of setting reverse the customer's best guess about the printer?"
+    ],
     "notes": [
       {
         "title": "Prior odds and posterior odds",
@@ -380,6 +405,11 @@
   },
   "u06": {
     "title": "Continuous distributions",
+    "goal": "Compare the chances of an update after six minutes of silence.",
+    "opening": [
+      "Today we'll use areas under a density curve to compare waiting times. Two displays show the next update from two independent sensors. You walk in at a random time and start a clock. The mean wait for each display is five minutes.",
+      "The first sensor updates exactly every ten minutes. You're equally likely to arrive anywhere in that cycle. The second sensor sends updates at random times in a Poisson process. Six minutes go by and neither display has changed. If you had to choose one to watch for the next two minutes, which would you pick?"
+    ],
     "notes": [
       {
         "title": "Density and accumulated area",
@@ -462,6 +492,11 @@
   },
   "u07": {
     "title": "Processes, approximations and transformations",
+    "goal": "Use percentile scores to estimate the chance of a batch alarm.",
+    "opening": [
+      "In this unit, we'll turn readings into scores and predict how often a whole batch will trigger an alarm. A lab instrument can return any value between minus two and minus one, or between one and four. Its density is one quarter throughout those two intervals, and zero elsewhere.",
+      "The lab would like to report a score between zero and one, with every interval of the same width equally likely. Low readings should get low scores. Can we do it with that gap in the middle? Later the lab will use groups of sixty-four independent readings. It will flag a group if at least forty scores exceed a half. How often should we expect a flag?"
+    ],
     "notes": [
       {
         "title": "Counts in overlapping intervals",
@@ -553,6 +588,11 @@
   },
   "u08": {
     "title": "Detection and joint laws",
+    "goal": "Use two message delays to assess the evidence for a fault.",
+    "opening": [
+      "Today we'll ask what a pair of measurements can tell us about a fault. A system sends two messages. Each delay is uniform from zero to one second, whether the system is working properly or has a fault. Looking at either delay alone tells us nothing about the fault.",
+      "A monitor flashes if both messages arrive within a fifth of a second. A colleague thinks a flash suggests a fault. Could that be right if the individual delays have exactly the same distributions either way?"
+    ],
     "notes": [
       {
         "title": "Detection with continuous measurements",
@@ -634,6 +674,11 @@
   },
   "u09": {
     "title": "Joint densities, sums and dependence",
+    "goal": "Find the chance that the second customer must wait.",
+    "opening": [
+      "In this unit, we'll use a joint density to find the chance that one customer has to wait for another. Two customers visit a desk, each at an independent, uniformly random time during one hour. The first customer to arrive needs fifteen minutes of service.",
+      "How often will the other customer have to wait? Before calculating anything, would you expect that to happen more or less than half the time?"
+    ],
     "notes": [
       {
         "title": "Integrating over feasible pairs",
@@ -724,6 +769,11 @@
   },
   "u10": {
     "title": "Estimating from measurements",
+    "goal": "Compare three trip time predictions by their mean squared errors.",
+    "opening": [
+      "Last time we measured how two quantities vary together. Today we'll use one to predict the other and measure the error. A transit display predicts trip times. Routes need zero, one, or two transfers. Each type of route is equally common. The display knows the transfer count, but nothing about today's traffic.",
+      "With no transfers a trip takes four or eight minutes, equally likely. With one it takes seven or eleven. With two it takes sixteen or twenty. In each pair the two times are equally likely. The vendor offers two versions. One can store a different estimate for each count. The cheaper one must add a fixed number of minutes per transfer. Can they predict equally well?"
+    ],
     "notes": [
       {
         "title": "Precision of a sample average",
@@ -806,6 +856,11 @@
   },
   "u11": {
     "title": "Joint Gaussians and large samples",
+    "goal": "Predict how a shared offset affects the average of many readings.",
+    "opening": [
+      "In this unit, we'll ask how accurately we can measure a quantity by averaging repeated readings. A lab measures the length of a part. Every reading includes a calibration offset that stays the same throughout the experiment. Each reading also has its own fresh measurement noise.",
+      "The offset has mean zero and standard deviation one millimeter. Each fresh error has mean zero and standard deviation two millimeters. These sources of error are independent and Gaussian. The lab promises that by taking enough readings, it can make the chance of an average error over two millimeters in magnitude as small as we like. Can it keep that promise?"
+    ],
     "notes": [
       {
         "title": "What interval coverage measures",

@@ -16,16 +16,22 @@ The [dragon icon](previews/gpt-dragon.svg) redraws ZipZipPipe’s white dragon g
 
 ## Engineering courses
 
-These independent UIUC study guides have no university affiliation or endorsement.
+These independent UIUC study guides have no university affiliation or endorsement. The four editions include original examples, illustrations, practice solutions and silent animations. Exclude official assessments and keys, instructor documents, recordings, voice profiles, platform assets, submissions and account data from public updates. A local study copy can contain material without redistribution rights.
 
 | Source | Credit for teaching materials | Software | Nunito |
 |---|---|---|---|
+| [ECE 110](../examples/ece110/README.md) | [Introduction to Electronics contributors](../examples/ece110/LICENSE-content.txt) | [MIT](../examples/ece110/site/LICENSE.txt) | [OFL 1.1](../examples/ece110/site/assets/OFL.txt) |
 | [ECE 210](../examples/ece210/README.md) | [Circuits and Signals contributors](../examples/ece210/LICENSE-content.txt) | [MIT](../examples/ece210/LICENSE) | [OFL 1.1](../examples/ece210/assets/nunito-OFL.txt) |
 | [ECE 313](../examples/ece313/README.md) | [Engineering Probability contributors](../examples/ece313/LICENSE-content.txt) | [MIT, both notices](../examples/ece313/LICENSE) | [OFL 1.1](../examples/ece313/assets/nunito-OFL.txt) |
+| [MATH 416](../examples/math416/README.md) | [Abstract Linear Algebra contributors](../examples/math416/LICENSE-content.txt) | [MIT](../examples/math416/site/LICENSE.txt) | [OFL 1.1](../examples/math416/site/assets/OFL.txt) |
 
 Lessons, exercises, illustrations, captions, video and lesson data use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the contributors, link to the source and license, keep notices and state what changed. Retain software and font notices separately.
 
-The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) templates describe their adaptations in `contentNotice`. The [social preview](../pages/social-preview.png) redraws the ECE 210 voltage follower. The [site previews](../pages/previews/) redraw the filter and normal curve under the same course credits and CC BY 4.0 terms.
+These terms cover the contributions the authors have the right to license. Before opening or indexing a source, check the permitted use. Review redistribution rights separately for each explanation, diagram, question, answer and recording. Keep a private record of the source, permission and changes. Leave unresolved items out of shared files, including hidden data and comments.
+
+ECE 210 and ECE 313 retain the authors’ unit introductions in Notes. ECE 110 and MATH 416 adapt independent scripts and drawings to silent animations, with original reference notes, practice feedback and worked examples. In those two editions, keep the additional contributor notice in `LICENSE.txt` with the interactive Notes code. The models’ example text and illustrations follow the teaching materials license.
+
+The [ECE 210](../examples/pilots/ece210/course.json) and [ECE 313](../examples/pilots/ece313/course.json) templates describe their adaptations in `contentNotice`. The [social preview](../pages/social-preview.png) redraws the ECE 210 voltage follower. The [site previews](../pages/previews/) show a voltage divider, a filter, a normal curve and a vector projection under the same course credits and CC BY 4.0 terms.
 
 ## Optional resources
 
