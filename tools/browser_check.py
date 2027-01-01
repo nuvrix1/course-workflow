@@ -172,6 +172,11 @@ def sweep(browser, base, pages, sizes=SIZES):
             links = page.locator(".step").evaluate_all("nodes=>nodes.map(n=>n.hash)")
             for size in sizes:
                 page.set_viewport_size(dict(zip(("width", "height"), size)))
+                # ResizeObserver updates equation scrolling after the first frame's
+                # animation callbacks. Measure the new layout on the next frame.
+                page.evaluate(
+                    "() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))"
+                )
                 for anchor in links:
                     page.locator('.step[href="' + anchor + '"]').evaluate("e=>e.click()")
                     reasons = page.evaluate(LAYOUT)
