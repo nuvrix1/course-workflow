@@ -1,5 +1,4 @@
 <h1 align="center"><img src="docs/previews/gpt-dragon.svg" width="52" align="absmiddle" alt="GPT, the white dragon girl"> Course Workflow</h1>
-<p align="center"><strong>GPT is the GOAT</strong></p>
 
 Study electronics, signals, probability and linear algebra in your browser or build an offline course with Python.
 
